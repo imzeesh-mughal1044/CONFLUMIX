@@ -1,0 +1,3 @@
+-- Placeholder seed file referenced by the Supabase CLI configuration.
+-- Reference data seeding will be added only after the schema and seed rules are
+-- approved. Do not seed fabricated business transactions.

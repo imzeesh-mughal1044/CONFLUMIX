@@ -1,5 +1,5 @@
 import { emailPattern } from "@/lib/validation";
-import { readFrontendSession } from "@/lib/auth";
+import { getActiveAuthSession } from "@/lib/auth";
 import type { ProductCategory } from "@/types/products";
 import type { ListingEligibility, SellerCompletion, SellerSetup } from "@/types/seller-setup";
 
@@ -14,10 +14,11 @@ export const emptySellerSetup: SellerSetup = {
 export function sellerSetupKeyFor(email:string){return `${sellerSetupKey}:${encodeURIComponent(email.trim().toLowerCase())}`}
 
 export function readSellerSetup(): SellerSetup {
-  try { const email=readFrontendSession()?.email;if(!email)return { ...emptySellerSetup };const raw = localStorage.getItem(sellerSetupKeyFor(email)); return raw ? { ...emptySellerSetup, ...JSON.parse(raw) } : { ...emptySellerSetup }; }
-  catch { return { ...emptySellerSetup }; }
+  const email=getActiveAuthSession()?.email;
+  if(!email)return { ...emptySellerSetup };
+  try { const stored=JSON.parse(localStorage.getItem(sellerSetupKeyFor(email)) ?? "null") as SellerSetup | null;return { ...emptySellerSetup, ...(stored ?? {}) }; } catch { return { ...emptySellerSetup }; }
 }
-export function saveSellerSetup(setup: SellerSetup) { const email=readFrontendSession()?.email;if(!email)throw new Error("Sign in before saving seller information.");localStorage.setItem(sellerSetupKeyFor(email), JSON.stringify({ ...setup, updatedAt: new Date().toISOString() })); }
+export function saveSellerSetup(setup: SellerSetup) { const email=getActiveAuthSession()?.email;if(!email)throw new Error("Sign in before saving seller information.");localStorage.setItem(sellerSetupKeyFor(email),JSON.stringify({ ...setup, updatedAt: new Date().toISOString() })); }
 
 export function calculateSellerCompletion(setup: SellerSetup, identityReady = setup.identityDocumentsSubmitted): SellerCompletion {
   const missing: SellerCompletion["missing"] = [];

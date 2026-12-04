@@ -12,7 +12,7 @@
 
 ## Marketplace-First Design Philosophy — Global Frontend Standard
 
-CONFLUMIX is one unified marketplace for new products, reuse, tasks and skills, and donations. Branding supports discovery; it never competes with it. Public discovery pages prioritize, in order: compact navigation and search, comprehensible modes/categories, real listings, filters and sorting, then supporting marketing. A user must see useful marketplace content without first crossing an oversized promotional hero.
+CONFLUMIX is one unified platform containing TROVE for new products, RELAY for pre-owned goods, FORGE for tasks and skills, and HAVEN for donations and social impact. Branding supports discovery; it never competes with it. Public discovery pages prioritize, in order: compact navigation and search, comprehensible modes/categories, real listings, filters and sorting, then supporting marketing. A user must see useful marketplace content without first crossing an oversized promotional hero.
 
 - Marketing explains the proposition briefly; marketplace discovery shows actual records, prices or budgets, conditions, availability, location, and the next action. Never substitute abstract decoration, fake metrics, ratings, testimonials, demand, or activity for real or clearly labeled demonstration data.
 - New-product cards prioritize image, title, price, stock, seller, and locality. Reuse adds condition. Tasks prioritize outcome, budget, skill, work style, and status. Donations distinguish offer from need and show quantity, condition when known, organization, urgency, and locality. These types share tokens and chrome but must not be flattened into semantically identical cards.
@@ -85,12 +85,12 @@ CONFLUMIX is one unified marketplace for new products, reuse, tasks and skills, 
 
 CONFLUMIX is a unified multi-mode marketplace for local exchange. It brings four forms of exchange into one platform:
 
-1. New Product Marketplace
-2. Reuse / Old Product Marketplace
-3. Task & Soft Skills Marketplace
-4. Donation & Social Impact Network
+1. **TROVE** — New Product Marketplace — *Discover Products Worth Having.*
+2. **RELAY** — Pre-Owned Marketplace — *Give Products Another Life.*
+3. **FORGE** — Task & Skill Marketplace — *Turn Skills Into Solutions.*
+4. **HAVEN** — Donation & Social Impact Marketplace — *Connecting Resources With Real Needs.*
 
-> **Naming note.** The product requirements document (`docs/requirements/PRD.md`) uses the official mode name **“Task & Soft Skills Marketplace.”** Some design drafts refer to it as **“Task & Skill Marketplace.”** This brief uses the PRD's official name (**Task & Soft Skills Marketplace**) for consistency. Where a shorter label is needed in the UI, “Tasks” is acceptable as a navigational shorthand, but the full official name should be used in headings and documentation.
+> **Naming note.** TROVE, RELAY, FORGE, and HAVEN are the authoritative user-facing marketplace names. Technical documentation may pair each brand with its functional description. Existing routes and identifiers remain unchanged. Compact navigation should use the four brand names; functional descriptions may appear as supporting text.
 
 Its core identity is:
 
@@ -850,7 +850,9 @@ CONFLUMIX has four modes, but all four must use the same global design system.
 
 Do not create four separate applications or four competing visual identities.
 
-### 9.1 New Product Marketplace
+### 9.1 TROVE — New Product Marketplace
+
+**Tagline:** Discover Products Worth Having.
 
 Purpose: buying and selling new products.
 
@@ -876,7 +878,9 @@ Recommended presentation:
 
 Price reductions should not rely only on orange; use readable price labels and clear descriptions.
 
-### 9.2 Reuse / Old Product Marketplace
+### 9.2 RELAY — Pre-Owned Marketplace
+
+**Tagline:** Give Products Another Life.
 
 Purpose: discovery and exchange of used, refurbished, and pre-owned products.
 
@@ -895,7 +899,9 @@ Use neutral or pale teal condition labels where appropriate. Use semantic status
 
 Do not make used products look like a separate brand.
 
-### 9.3 Task & Soft Skills Marketplace
+### 9.3 FORGE — Task & Skill Marketplace
+
+**Tagline:** Turn Skills Into Solutions.
 
 Purpose: public remote digital tasks and problem-solving engagements.
 
@@ -913,7 +919,9 @@ Present important task metadata clearly, such as budget, deadline, required skil
 
 Use consistent badges and cards. Do not introduce a separate visual theme for freelancers or task owners.
 
-### 9.4 Donation & Social Impact Network
+### 9.4 HAVEN — Donation & Social Impact Marketplace
+
+**Tagline:** Connecting Resources With Real Needs.
 
 Purpose: structured in-kind donation and resource sharing.
 
@@ -1954,7 +1962,7 @@ The following real logo/icon assets exist at the repository root and should be t
 
 ### 30.3 Mode naming discrepancy (document, do not silently resolve)
 
-- The PRD (`docs/requirements/PRD.md`) uses the official name **“Task & Soft Skills Marketplace.”**
+- The PRD (`docs/requirements/PRD.md`) uses **FORGE** as the official brand and **Task & Skill Marketplace** as its functional description.
 - This brief's source specification used the shorter **“Task & Skill Marketplace.”**
 - **Resolution adopted here:** use the PRD's official name in headings and documentation; “Tasks” is acceptable only as a short navigational label.
 - This is a **documentation/naming conflict, not a functional conflict.** It requires no code change.

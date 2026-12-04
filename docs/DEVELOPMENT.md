@@ -1,0 +1,190 @@
+# Local Development Setup
+
+CONFLUMIX is a portable repository. **WSL is not a runtime requirement.** WSL may
+be used by individual developers for OpenCode or Linux-based tooling, but every
+service can be configured and run from Windows PowerShell with no WSL, Linux,
+Bash, Docker, or local PostgreSQL installed.
+
+The shared development database is **hosted Supabase**. GitHub distributes the
+portable project. Application code must never depend on one developer's machine
+paths or tooling.
+
+## Prerequisites
+
+| Component | Requirement | Notes |
+| --- | --- | --- |
+| Git | Any current version | Clone from GitHub. |
+| Node.js | 20.9+ (Node 24 LTS recommended) | Required for the frontend and the optional Supabase CLI via `npx`. |
+| .NET SDK | 10.0+ | The API targets `net10.0`. |
+| Python | 3.11+ (3.14 used for the pinned manifest) | Analytics uses a local virtual environment. |
+| Supabase CLI | Optional | Only needed for migrations; use `npx supabase@latest`. |
+| Docker / Podman | Optional | Only for `supabase start` local emulation. |
+
+## 1. Clone the repository
+
+```powershell
+git clone <repository-url>
+cd CONFLUMIX
+```
+
+## 2. Frontend (`apps/web`)
+
+```powershell
+cd apps/web
+npm install
+Copy-Item .env.example .env.local
+```
+
+Edit `.env.local` with your own Supabase project values:
+
+```powershell
+NEXT_PUBLIC_SUPABASE_URL=https://<project-ref>.supabase.co
+NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=<publishable-key>
+```
+
+These two values are **public browser configuration**, not secrets. Never put a
+service-role key, database password, or connection string in a `NEXT_PUBLIC_*`
+variable.
+
+Start the development server:
+
+```powershell
+npm run dev
+```
+
+The frontend runs at <http://localhost:3000>. Other available commands:
+
+```powershell
+npm run lint
+npm run typecheck
+npm run build
+```
+
+`package.json` and `package-lock.json` are committed. Install with
+`npm install` (or `npm ci` for a clean, lockfile-exact install) on Windows,
+macOS, or Linux. No Linux-only packages are used.
+
+## 3. ASP.NET Core API (`apps/api`)
+
+The repository contains a minimal portability scaffold: `GET /` and
+`GET /health`. Domain endpoints, database access, and Supabase JWT validation
+are still planned work.
+
+```powershell
+cd apps/api
+dotnet restore
+dotnet run
+```
+
+Default URL: <http://localhost:5000>. Verify with:
+
+```powershell
+Invoke-RestMethod http://localhost:5000/health
+```
+
+Configuration is standard .NET configuration. Options:
+
+- Copy `appsettings.Development.example.json` to
+  `appsettings.Development.json` (ignored by Git), or
+- Set PowerShell environment variables, or
+- Use `dotnet user-secrets`.
+
+See [`apps/api/.env.example`](../apps/api/.env.example) and
+[`apps/api/README.md`](../apps/api/README.md). All connection strings and
+Supabase server keys are server-side only.
+
+## 4. Analytics service (`services/analytics`)
+
+The repository contains a minimal FastAPI portability scaffold with `GET /` and
+`GET /health`. Descriptive analytics endpoints are planned work.
+
+```powershell
+cd services/analytics
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python -m uvicorn src.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+Verify with:
+
+```powershell
+Invoke-RestMethod http://127.0.0.1:8000/health
+```
+
+If PowerShell blocks script activation:
+
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
+```
+
+Development/test dependencies:
+
+```powershell
+python -m pip install -r requirements-dev.txt
+python -m pytest
+```
+
+Runtime versions are pinned in `requirements.txt`; test-only versions are in
+`requirements-dev.txt`. The `.venv/` directory is ignored by Git. No global
+Python installation is assumed.
+
+## 5. Supabase CLI (optional, migration work only)
+
+Ordinary frontend, API, and analytics developers do **not** need the CLI. Each
+developer who works on migrations installs and authenticates it independently.
+Windows PowerShell can use the npm-delivered CLI without WSL:
+
+```powershell
+npx supabase@latest --version
+npx supabase@latest login
+npx supabase@latest link --project-ref <project-ref>
+npx supabase@latest migration new <descriptive_name>
+```
+
+The linked-project and authentication metadata is written to `supabase/.temp/`
+and is ignored by Git. SQL migrations and `supabase/config.jsonc` are
+version-controlled. See [`supabase/README.md`](../supabase/README.md) and
+[`docs/database/MIGRATION_PLAN.md`](database/MIGRATION_PLAN.md) before applying
+anything to the shared hosted project. `supabase start` requires Docker but is
+optional; the team uses hosted Supabase.
+
+## Environment variable ownership
+
+| Variable | Scope | Safe in browser? | Purpose |
+| --- | --- | --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | Frontend | Yes | Public Supabase project URL. |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Frontend | Yes | Public anon/publishable key. |
+| `NEXT_PUBLIC_API_BASE_URL` | Frontend | Yes | Public API base URL when connected. |
+| `ConnectionStrings__Conflumix` | API | No | PostgreSQL/Supabase connection string. |
+| `Supabase__*` | API | No | JWT issuer/audience/URL for server-side validation. |
+| `ANALYTICS_*`, `CONFLUMIX_API_BASE_URL` | Analytics | No | Service configuration. |
+| `ANALYTICS_DATABASE_URL` | Analytics | No | Read-only analysis connection. |
+| `SUPABASE_ACCESS_TOKEN`, `SUPABASE_DB_PASSWORD` | CLI/CI | No | Migration automation secrets. |
+
+Never commit a real `.env`, `.env.local`, `appsettings.Development.json`,
+service-role key, password, or access token.
+
+## Portability rules
+
+- Use relative paths from the repository root; never absolute machine paths.
+- Do not add shell scripts as required startup steps; PowerShell commands are
+  documented for every service.
+- Do not install application dependencies into WSL-only environments.
+- Do not require Docker, PostgreSQL, or Supabase CLI to run the app locally.
+- Keep manifests and lockfiles committed: `package.json`, `package-lock.json`,
+  `Conflumix.Api.csproj`, `requirements.txt`, `requirements-dev.txt`.
+- Validate business rules and authorization server-side, not in browser state.
+- Keep local secrets outside Git and rotate any credential that is committed.
+
+## Known limitations
+
+- The API and analytics services are scaffolds only; no domain workflows are
+  implemented yet.
+- The frontend still stores many marketplace records in browser-local storage.
+- Frontend browser tests under `tests/frontend` are legacy scripts that currently
+  require Playwright and a locally installed Chrome path; they are not part of
+  the standard startup path and will be migrated when auth flows move fully to
+  Supabase SSR.
+- No CI workflow is configured yet.

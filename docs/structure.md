@@ -111,10 +111,12 @@ ASP.NET Core Web API (apps/api)
 
 CONFLUMIX consists of **four finalized marketplace modes** operating as distinct business modules within a **single, unified platform**:
 
-1. **New Product Marketplace** – Facilitates transactions for brand-new products within the local exchange ecosystem.
-2. **Reuse / Old Product Marketplace** – Promotes sustainability by enabling resale and reuse of pre-owned items.
-3. **Task & Soft Skills Marketplace** – Connects users for short-term tasks, freelance work, and skill-based services.
-4. **Donation & Social Impact Network** – Supports donation-based exchanges and community-driven social impact initiatives.
+1. **TROVE (New Product Marketplace)** – Facilitates transactions for brand-new products within the local exchange ecosystem. *Discover Products Worth Having.*
+2. **RELAY (Pre-Owned Marketplace)** – Supports individual sellers and traders dealing in used and imported goods while promoting extended product life. *Give Products Another Life.*
+3. **FORGE (Task & Skill Marketplace)** – Connects task owners and skilled individuals for short remote tasks through proposals and work completion. *Turn Skills Into Solutions.*
+4. **HAVEN (Donation & Social Impact Marketplace)** – Connects eligible organizations and community needs with resources, donors, sellers, and sponsored contributions. *Connecting Resources With Real Needs.*
+
+These official brand names govern presentation. Existing route names, component names, requirement IDs, and technical module identifiers remain unchanged for compatibility.
 
 These modules will share common platform capabilities (users, locations, listings, transactions, matching, reviews, and analytics) rather than existing as four separate applications or backend projects. For this initial structure, these modes are represented as **architectural concepts only** in documentation—no source files or implementations have been created.
 
@@ -131,10 +133,10 @@ These modules will share common platform capabilities (users, locations, listing
 | SELLER-ENTRY | Seller marketplace selection | `/become-a-seller` | Implemented as an authenticated buyer-to-seller entry with independent New Product, Reuse, and Both intent; Reuse records interest only and does not create a seller profile | `BecomeASellerPage`, account-scoped seller onboarding service, seller route guard |
 | NPM-04A | New Product Seller Profile Setup | `/dashboard/seller-center/setup` | Implemented as a four-step browser-local New Product seller profile with personal/contact details, memory-only identity document staging, public store details, conditional business fields, fulfilment preferences, agreements, and a successful prototype completion state | `SellerSetupPage`, seller setup service and types |
 | NPM-04B | New Product Category and Attribute Configuration | `/dashboard/seller-center/new-products/categories` | Implemented with frontend-session protection, the 23-category catalogue, subcategory selection, template preview, and basic custom parent templates | `CategoryConfigurationPage`, seller setup service, product taxonomy and attribute templates |
-| NPM-01 | New Product Marketplace Landing Page | `/new-products` | Implemented with local fixture data | `PublicShell`, `ProductCard`, product catalogue |
+| NPM-01 | TROVE Marketplace Landing Page | `/new-products` | Implemented with local fixture data for the New Product Marketplace | `PublicShell`, `ProductCard`, product catalogue |
 | NPM-02 | Browse All New Products | `/new-products/browse` | Implemented with URL-driven frontend search, filters, sorting, and Load More | `PublicShell`, `Breadcrumb`, `ProductCard`, product service |
 | NPM-03 | Product Details and Purchase Experience | `/new-products/[productId]` where `productId` accepts a stable fixture ID or slug | Implemented with local variants, gallery, requirement checking, deterministic alternatives, evidence summary, and page-local prototype cart | `PublicShell`, `ProductCard`, product details fixture, product service |
-| RUS-01 | Reuse Marketplace Landing Page | `/reuse` | Implemented with the shared shell, all 35 flat Reuse categories, URL-driven search/category entry, and clearly labelled frontend demo discovery sections | `PublicShell`, `ReuseCard`, typed Reuse fixture and service |
+| RUS-01 | RELAY Marketplace Landing Page | `/reuse` | Implemented with the shared shell, all 35 flat Pre-Owned Marketplace categories, URL-driven search/category entry, and clearly labelled frontend demo discovery sections | `PublicShell`, `ReuseCard`, typed Reuse fixture and service |
 | RUS-02 | Browse Reuse Listings | `/reuse/browse` | Implemented with URL-driven search, validated category/price/condition/classification/seller/locality/availability filters, supported sorting, active chips, responsive filters, and incremental display | `PublicShell`, `ReuseCard`, typed Reuse fixture and service |
 | RUS-03 | Reuse Item Details | `/reuse/[itemId]` | Implemented with shared fixture resolution, media fallback, distinct condition/status/availability, public seller context, category attributes, defects, repair disclosures, asking-price history, handover context, eligible offer entry, and an honest unavailable benchmark action | `ReuseDetailPage`, `ReuseCard`, typed Reuse fixture and service |
 | RUS-04A | Reuse Seller Category and Attribute Configuration | `/dashboard/seller-center/reuse/categories` | Browser-local configuration for the exact 35 Reuse main categories with repository-defined, read-only attribute templates and shared seller identity | `ReuseCategoryConfiguration`, Reuse configuration service |

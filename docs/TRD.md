@@ -36,10 +36,10 @@
 13. [Authentication and Authorization](#13-authentication-and-authorization)
 14. [API Design Requirements](#14-api-design-requirements)
 15. [Shared Platform Services](#15-shared-platform-services)
-16. [New Product Marketplace Requirements](#16-new-product-marketplace-requirements)
-17. [Reuse / Old Product Marketplace Requirements](#17-reuse--old-product-marketplace-requirements)
-18. [Task & Soft Skills Marketplace Requirements](#18-task--soft-skills-marketplace-requirements)
-19. [Donation & Social Impact Network Requirements](#19-donation--social-impact-network-requirements)
+16. [TROVE — New Product Marketplace Requirements](#16-trove--new-product-marketplace-requirements)
+17. [RELAY — Pre-Owned Marketplace Requirements](#17-relay--pre-owned-marketplace-requirements)
+18. [FORGE — Task & Skill Marketplace Requirements](#18-forge--task--skill-marketplace-requirements)
+19. [HAVEN — Donation & Social Impact Marketplace Requirements](#19-haven--donation--social-impact-marketplace-requirements)
 20. [Cross-Mode Lifecycle Requirements](#20-cross-mode-lifecycle-requirements)
 21. [Data Science Architecture](#21-data-science-architecture)
 22. [Search, Filtering, Sorting, and Algorithms](#22-search-filtering-sorting-and-algorithms)
@@ -123,12 +123,12 @@ Terms are defined in §38 (Glossary). Requirement identifier conventions are def
 
 | # | Mode | Exchange Type | Distinct Workflow Anchor |
 | --- | --- | --- | --- |
-| 1 | New Product Marketplace | Purchase of new goods | Cart → checkout → order → returns; bulk management; requirement checks |
-| 2 | Reuse / Old Product Marketplace | Resale of pre-owned/refurbished goods | Offers → counteroffers → reservation lock → inspection → handover |
-| 3 | Task & Soft Skills Marketplace | Short-term digital tasks | Problem-first publishing → proposals → solver selection → submission → completion |
-| 4 | Donation & Social Impact Network | Donation of usable resources | Supply → need → claim → approval → handover → recorded impact |
+| 1 | TROVE (New Product Marketplace) | Purchase of new goods | Cart → checkout → order → returns; bulk management; requirement checks |
+| 2 | RELAY (Pre-Owned Marketplace) | Resale of pre-owned/refurbished goods, including trader and imported-goods activity | Offers → counteroffers → reservation lock → inspection → handover |
+| 3 | FORGE (Task & Skill Marketplace) | Short-term remote tasks | Problem-first publishing → proposals → skilled-individual selection → submission → completion |
+| 4 | HAVEN (Donation & Social Impact Marketplace) | Resources matched with eligible organizations and real community needs | Supply → need → claim → approval → allocation → handover → recorded impact |
 
-The official mode name is **Task & Soft Skills Marketplace** (PRD); "Tasks" is acceptable only as a short navigational label (`docs/UI/UX_brief.md` §30.3).
+The official user-facing marketplace names are **TROVE**, **RELAY**, **FORGE**, and **HAVEN**. Functional descriptions remain in technical prose where they clarify the domain. Compatibility-sensitive identifiers such as `NPM`, `RUS`, `TSM`, `DON`, route segments, API paths, and entity names remain unchanged.
 
 These are **business modules within one platform — not four separate applications** (Agreed — `docs/context.md`, `docs/structure.md` §F).
 
@@ -192,10 +192,10 @@ Justified only if time and capacity remain after Must Have scope (PRD §19.1) is
 
 - One shared platform containing all four marketplace modes (PRD goal `G1`).
 - Unified accounts, profiles, role-aware permissions, location-aware discovery, search/filter/sort (PRD `FR-COM-001`–`010`).
-- New Product Marketplace: listings with category attributes, cart and demo checkout, orders, returns, bulk operations with preview and safe rollback, import/export, requirement checks, confidence summaries, alternatives, return-reason analytics, promotions, seller analytics (PRD `FR-NPM-*`).
-- Reuse / Old Product Marketplace: listings with condition grades, offers and counteroffers, reservation locks with expiration, repair disclosure, price history, inspection checklists, handover, fair-market price benchmark, turnover analytics (PRD `FR-RUS-*`).
-- Task & Soft Skills Marketplace: problem-first publishing, proposals, solver selection, submissions, revisions, completion, lifecycle validation (PRD `FR-TSM-*`).
-- Donation & Social Impact Network: donation listings, resource requests, claims, approval, handover, urgency matching, impact reporting, claim controls (PRD `FR-DON-*`).
+- TROVE (New Product Marketplace): listings with category attributes, cart and demo checkout, orders, returns, bulk operations with preview and safe rollback, import/export, requirement checks, confidence summaries, alternatives, return-reason analytics, promotions, seller analytics (PRD `FR-NPM-*`).
+- RELAY (Pre-Owned Marketplace): listings with condition grades, offers and counteroffers, reservation locks with expiration, repair disclosure, price history, inspection checklists, handover, fair-market price benchmark, turnover analytics (PRD `FR-RUS-*`).
+- FORGE (Task & Skill Marketplace): problem-first publishing, proposals, skilled-individual selection, submissions, revisions, completion, lifecycle validation (PRD `FR-TSM-*`).
+- HAVEN (Donation & Social Impact Marketplace): organization eligibility and verification, resources, needs, claims, allocation, handover, matching, sponsored contributions, impact reporting, and claim controls (PRD `FR-DON-*`).
 - Cross-mode lifecycle transitions with identity preservation and duplicate prevention (PRD `FR-XMD-*`).
 - Shared analytics: structured export, validation/cleaning, EDA, per-mode and cross-mode analysis (PRD `FR-DS-*`).
 - Management/administrative dashboards for moderation and platform administration (Proposed; scope bounded by PRD `FR-COM-002`, `FR-COM-008`).
@@ -746,7 +746,7 @@ PostgreSQL is the primary persistent data store (**Agreed**), hosted on Supabase
 | `ActivityRecord` | Append-only audit: actor, action, entity type/id, timestamp, before/after snapshot where required | referenced entities |
 | `UploadedAsset` | File metadata: storage key, mime, size, owner, purpose | owner; referenced by listings/messages |
 
-### 12.3 New Product Marketplace Entities (Proposed)
+### 12.3 TROVE (New Product Marketplace) Entities (Proposed)
 
 | Entity | Responsibility |
 | --- | --- |
@@ -765,7 +765,7 @@ PostgreSQL is the primary persistent data store (**Agreed**), hosted on Supabase
 
 **Consolidation note:** `ProductVariation` and `InventoryRecord` may merge; `RollbackRecord` may be a `BulkOperation` subtype. Decide against real query patterns, not theoretical completeness.
 
-### 12.4 Reuse / Old Product Marketplace Entities (Proposed)
+### 12.4 RELAY (Pre-Owned Marketplace) Entities (Proposed)
 
 | Entity | Responsibility |
 | --- | --- |
@@ -779,7 +779,7 @@ PostgreSQL is the primary persistent data store (**Agreed**), hosted on Supabase
 | `HandoverRecord` | Confirmation of physical exchange: time window, confirmation code, parties |
 | `ReuseOrder` | Demonstrative checkout/order record for reuse transactions (PRD `FR-RUS-016`) |
 
-### 12.5 Task & Soft Skills Marketplace Entities (Proposed)
+### 12.5 FORGE (Task & Skill Marketplace) Entities (Proposed)
 
 | Entity | Responsibility |
 | --- | --- |
@@ -793,7 +793,7 @@ PostgreSQL is the primary persistent data store (**Agreed**), hosted on Supabase
 | `CompletionRecord` | Completion fact: who confirmed, when, outcome |
 | `TaskReview` | Post-completion feedback (subject to review eligibility rules) |
 
-### 12.6 Donation & Social Impact Network Entities (Proposed)
+### 12.6 HAVEN (Donation & Social Impact Marketplace) Entities (Proposed)
 
 | Entity | Responsibility |
 | --- | --- |
@@ -895,15 +895,15 @@ Supabase offers many services. **Selected** (agreed) vs. **not assumed:**
 - IDOR protection: object access always filtered by ownership/visibility policy (§23).
 - Privilege escalation prevention: role assignment endpoints are admin-only; client cannot self-assign roles.
 
-### 13.6 Session Strategy — Open Decision
+### 13.6 Session Strategy — Frontend Supabase SSR; Backend Validation Pending
 
 | Option | Summary | Trade-off |
 | --- | --- | --- |
 | **A. Token in httpOnly cookie (recommended)** | Backend or auth helper sets a secure, httpOnly, `SameSite` cookie; CSRF protection required | Best XSS posture; needs CSRF tokens/origin checks; simplest for server-rendered flows |
 | **B. Bearer token in Authorization header (localStorage/memory + refresh)** | Standard SPA pattern; no CSRF exposure | XSS risk if persisted carelessly; refresh handling required; straightforward with Next.js client |
-| **C. Supabase SSR cookie session (`@supabase/ssr`)** | Provider-managed cookie sessions integrated with Next.js middleware | Convenient route protection in the frontend; backend still validates the JWT |
+| **C. Supabase SSR cookie session (`@supabase/ssr`)** — selected for `apps/web` | Provider-managed cookie sessions integrated with Next.js Proxy, refresh, and a code-exchange callback | Convenient optimistic route protection in the frontend; backend still validates the JWT |
 
-**Recommended default: Option C if Supabase SSR integrates cleanly with the deployed frontend, otherwise Option B with in-memory token + refresh.** Whichever is chosen: expiry enforced server-side, logout revokes client session, `Secure`/`SameSite` flags set in production, and no tokens in logs (§32). Status: **Open Decision** (§34).
+**TRD-DEC-02 resolution for the frontend:** Option C is implemented with `@supabase/ssr`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `apps/web/src/proxy.ts`, and `apps/web/src/app/auth/callback/route.ts`. Proxy checks are optimistic UX checks, not authorization. Still open: ASP.NET Core token validation, backend authorization, deployment/Cookie flags, and logout revocation against the backend. Expiry must be enforced server-side and no tokens may be logged (§32).
 
 ### 13.7 Rate Limiting
 
@@ -1124,7 +1124,7 @@ Response:
 
 ---
 
-## 16. New Product Marketplace Requirements
+## 16. TROVE — New Product Marketplace Requirements
 
 Technical implementation requirements for PRD §7 / `FR-NPM-*`. Standard capabilities (§16.1) plus the project's domain-specific mechanisms (§16.A–F).
 
@@ -1224,7 +1224,7 @@ No aggregate numeric "confidence score" is produced (PRD explicitly forbids arbi
 
 ---
 
-## 17. Reuse / Old Product Marketplace Requirements
+## 17. RELAY — Pre-Owned Marketplace Requirements
 
 Technical requirements for PRD §8 / `FR-RUS-*`.
 
@@ -1318,7 +1318,7 @@ Technical requirements for PRD §8 / `FR-RUS-*`.
 
 ---
 
-## 18. Task & Soft Skills Marketplace Requirements
+## 18. FORGE — Task & Skill Marketplace Requirements
 
 Technical requirements for PRD §9 / `FR-TSM-*`. Problem-first workflow; **no automatic matching** (PRD §9.5).
 
@@ -1369,7 +1369,7 @@ No automatic skill matching, no AI solver ranking, no skill assessments/certific
 
 ---
 
-## 19. Donation & Social Impact Network Requirements
+## 19. HAVEN — Donation & Social Impact Marketplace Requirements
 
 Technical requirements for PRD §10 / `FR-DON-*`.
 
@@ -1951,7 +1951,7 @@ The frontend and backend may be deployed without the analytics service: marketpl
 | `ConnectionStrings__Default` (or `DATABASE_URL`) | PostgreSQL connection string | Required | apps/api |
 | `SUPABASE_URL` | Supabase project URL (auth API base if backend proxies; storage, etc.) | Required if backend calls Supabase services | apps/api |
 | `SUPABASE_JWT_SECRET` | Local validation of Supabase-issued access tokens | Required (auth pattern per §13.6) | apps/api |
-| `SUPABASE_ANON_KEY` | Public client key for frontend auth calls | Required if frontend talks to Supabase Auth directly | apps/web (`NEXT_PUBLIC_SUPABASE_ANON_KEY`) |
+| `SUPABASE_PUBLISHABLE_KEY` / `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Canonical public client key for frontend Supabase Auth calls | Required for frontend auth | apps/web; SSR browser/server/callback clients |
 | `SUPABASE_SERVICE_ROLE_KEY` | Privileged server-side key — only if a server-side Supabase admin/storage need exists | Optional (avoid if possible) | apps/api only — **never** frontend |
 | `NEXT_PUBLIC_API_BASE_URL` | Backend API base URL | Required | apps/web |
 | `AUTH_MODE` | Selects session strategy (§13.6 options) | Optional (default documented at implementation) | apps/web + apps/api |
@@ -2077,7 +2077,7 @@ Likelihood/Severity are **qualitative** (Low/Medium/High) — no invented numeri
 | ID | Decision / Question | Recommended default | Reason | Dependencies | Status |
 | --- | --- | --- | --- | --- | --- |
 | TRD-DEC-01 | Backend structure: four projects vs. single project with folders | Start single `Conflumix.Api` with strict folders; split when boundaries demand (§8.3) | Academic pace vs. isolation | Team preference; §6.3 | **Open** |
-| TRD-DEC-02 | Session/token transport (§13.6) | Supabase SSR cookie sessions if clean; else Bearer in memory + refresh | XSS posture vs. complexity | Supabase Auth chosen (Agreed) | **Open** |
+| TRD-DEC-02 | Session/token transport (§13.6) | Supabase SSR cookie sessions in `apps/web`; backend token validation still to decide | XSS posture vs. complexity | Supabase Auth chosen (Agreed) | **Frontend implemented; backend pending** |
 | TRD-DEC-03 | ORM/data access for ASP.NET Core | EF Core (migrations + LINQ fit the timeline); Dapper only if measured need | Migration tooling, productivity | Schema work Stage 1 | **Open** |
 | TRD-DEC-04 | Supabase services enabled beyond Postgres + Auth | Auth + Postgres now; Storage (§26.3) when uploads ship; RLS optional defense-in-depth (§13.3) | Avoid unused surface | File upload scope | **Open** |
 | TRD-DEC-05 | File storage provider | Supabase Storage (if enabled) else approved object store | Least new accounts | TRD-DEC-04 | **Open** |

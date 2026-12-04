@@ -19,6 +19,8 @@ export type SellerSetup = {
   phone: string;
   phoneVerification: ContactVerificationStatus;
   storeName: string;
+  newProductStoreName?: string;
+  reuseStoreName?: string;
   description: string;
   storeLogo?: string;
   storeBanner?: string;

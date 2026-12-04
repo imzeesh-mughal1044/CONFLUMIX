@@ -25,8 +25,6 @@ export function saveUserProfile(profile: UserProfile) {
   localStorage.setItem(key(profile.email), JSON.stringify(next));
   const id=publicUserId(profile.email);
   if(next.publicProfileEnabled){const setup=readSellerSetup();localStorage.setItem(publicKey(id),JSON.stringify({ownerEmail:next.email,displayName:next.displayName,locality:next.locality,bio:next.bio,avatarUrl:next.avatarUrl,newProductSeller:newProductListingEligibility(setup).eligible,reuseSeller:reuseSetupComplete(setup),storeId:setup.storeName?storeIdForName(setup.storeName):""}))}else localStorage.removeItem(publicKey(id));
-  const session = { email: profile.email, fullName: profile.fullName };
-  localStorage.setItem("conflumix.frontend.session", JSON.stringify(session));
   window.dispatchEvent(new Event(profileEvent));
   return next;
 }

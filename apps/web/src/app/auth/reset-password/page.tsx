@@ -5,7 +5,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { AuthHeader, AuthShell } from "@/components/auth/auth-shell";
 import { PasswordField, SubmitButton } from "@/components/auth/form-controls";
 import { StatusPanel } from "@/components/auth/status-panel";
-import { errorMessage, getAuthClient } from "@/lib/auth";
+import { authSessionEvent, errorMessage, getAuthClient, readAuthSession } from "@/lib/auth";
 import { validatePassword } from "@/lib/validation";
 
 type SessionState = "checking" | "valid" | "invalid" | "success";
@@ -23,10 +23,12 @@ export default function ResetPasswordPage() {
       await Promise.resolve();
       try {
         const auth = getAuthClient().auth;
-        const { data } = await auth.getSession();
-        if (active) setSessionState(data.session ? "valid" : "invalid");
-        const { data: listener } = auth.onAuthStateChange((event, session) => {
-          if (active && (event === "PASSWORD_RECOVERY" || session)) setSessionState("valid");
+        const session = await readAuthSession();
+        if (active) setSessionState(session ? "valid" : "invalid");
+        const { data: listener } = auth.onAuthStateChange((event: string, nextSession: unknown) => {
+          if (active && (event === "PASSWORD_RECOVERY" || nextSession)) {
+            void readAuthSession().then(() => setSessionState("valid"));
+          }
         });
         unsubscribe = () => listener.subscription.unsubscribe();
       } catch (error) {
@@ -56,6 +58,8 @@ export default function ResetPasswordPage() {
     try {
       const { error } = await getAuthClient().auth.updateUser({ password });
       if (error) throw error;
+      await readAuthSession();
+      window.dispatchEvent(new Event(authSessionEvent));
       setSessionState("success");
     } catch (error) {
       setFailure(errorMessage(error));

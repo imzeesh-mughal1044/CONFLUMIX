@@ -15,9 +15,9 @@ const modeOrder: MarketplaceMode[] = ["new-products", "reuse", "tasks", "donatio
 const modeImages: Record<MarketplaceMode, string> = { "new-products": listingImages["new-1"], reuse: listingImages["reuse-2"], tasks: listingImages["task-1"], donations: listingImages["donation-1"] };
 const promotions = [
   { image: "/marketplace/banners/market-sale.jpg", eyebrow: "Marketplace offers", title: "Discover more for less.", action: "Browse all offers", href: "/marketplace" },
-  { image: "/marketplace/banners/fashion-sale.jpg", eyebrow: "Seasonal finds", title: "Fresh styles, local prices.", action: "Shop new products", href: "/marketplace?mode=new-products" },
+  { image: "/marketplace/banners/fashion-sale.jpg", eyebrow: "TROVE · New Product Marketplace", title: "Discover Products Worth Having.", action: "Explore TROVE", href: "/marketplace?mode=new-products" },
   { image: "/marketplace/banners/local-retail.jpg", eyebrow: "Local marketplace", title: "Useful products, close to home.", action: "Explore nearby", href: "/discover" },
-  { image: "/marketplace/banners/skills-work.jpg", eyebrow: "Skills marketplace", title: "Find help for the work ahead.", action: "Browse tasks", href: "/marketplace?mode=tasks" },
+  { image: "/marketplace/banners/skills-work.jpg", eyebrow: "FORGE · Task & Skill Marketplace", title: "Turn Skills Into Solutions.", action: "Explore FORGE", href: "/marketplace?mode=tasks" },
 ];
 
 function PromotionCarousel() {

@@ -1,82 +1,188 @@
-# AGENTS.md
+# CONFLUMIX — Agent Handover
 
-Global guidance for AI coding agents working on **CONFLUMIX**.
+> Read this before coding. It is the operational guide. Read [CONTEXT.md](CONTEXT.md) for project background, decisions, implementation inventory, and history before significant changes. Then inspect relevant source and specifications. Current source and dated implementation notes supersede stale scaffold-era summaries.
 
-## Project
+## 1. Project identity and purpose
 
-CONFLUMIX — **The Multi-Mode Marketplace for Local Exchange.**
-One unified platform, four marketplace modes, one shared data ecosystem.
+CONFLUMIX is a unified multi-mode local exchange marketplace: **one platform, multiple forms of value exchange, one shared data ecosystem**. It is a Semester 3 BS Data Science group project involving Software Engineering, Data Structures and Algorithms in C#, Introduction to Data Science, and Computer Networks.
 
-Four finalized modes:
-1. New Product Marketplace
-2. Reuse / Old Product Marketplace
-3. Task & Soft Skills Marketplace
-4. Donation & Social Impact Network
+| Brand | Functional mode | Tagline |
+|---|---|---|
+| TROVE | New Product Marketplace | Discover Products Worth Having. |
+| RELAY | Pre-Owned Marketplace | Give Products Another Life. |
+| FORGE | Task and Skill Marketplace | Turn Skills Into Solutions. |
+| HAVEN | Donation and Social Impact Marketplace | Connecting Resources With Real Needs. |
 
-## Agreed Stack
+Use branded names in user-facing copy. Local discovery is shared platform capability, **not a fifth marketplace**. Preserve distinct workflows and compatibility-sensitive technical names/routes (`NPM`, `RUS`, `TSM`, `DON`; `new-products`, `reuse`, `tasks`, `donations`).
 
-| Area | Technology |
-| --- | --- |
-| Frontend | Next.js, React, TypeScript, Tailwind CSS (deployed to Vercel) |
-| Backend | C#, ASP.NET Core Web API |
-| Database & Auth | Supabase PostgreSQL, Supabase Auth |
-| Analytics | Python, FastAPI, Pandas, NumPy, Matplotlib, Seaborn |
-| VCS | Git and GitHub |
+## 2. Vision and principles
 
-Do not introduce technologies outside this stack without an explicit team decision.
+One account can participate in multiple contextual roles. Shared accounts, discovery, activity, notifications and analytics coexist with mode-specific rules and lifecycle. Preserve item identity, ownership, references and history during cross-mode transitions. A rendered screen or browser-local prototype is not evidence of durable storage, server authorization, real fulfillment or production integration. Use real data, describe limitations and avoid fabricated status/analytics. Keep scope feasible for a four-person semester team; descriptive data science, not predictive ML/DL, is the baseline.
 
-## Repository Layout
+## 3. Four marketplace modes
 
+### TROVE
+
+Buyers purchase new products from individual or business sellers. Registration creates a buyer only. Seller onboarding begins by intentional choice; available seller intents are TROVE, RELAY or both. Both means TROVE onboarding first; Reuse interest remains separately tracked. TROVE setup supports a shop/storefront, category setup, typed custom category attributes, listing authoring/editing, inventory fields, promotions, bulk/import-export, orders and returns. After category setup land at the Seller Center dashboard, not product authoring. Seller Center uses grouped side navigation. Shop sections are flat, store-scoped, optional listing organization, maximum 30 and not nested/categories.
+
+Implemented route families include `/new-products`, `/new-products/browse`, `/new-products/[productId]`, `/new-products/sell/new`, `/new-products/sell/[productId]/edit`, `/new-products/sell/[productId]/quality`; `/dashboard/new-products` and children `products`, `orders`, `orders/[orderId]`, `sections`, `activity`, `promotions`, `returns`, `bulk-preview`, `import-export`, `test-data`; setup `/dashboard/seller-center/setup` and `/dashboard/seller-center/new-products/categories`; storefront `/stores/[storeId]`. See `src/components/products`, `seller`, `store`; services/types/data matching those areas.
+
+Important boundaries: browser-local seller/listing state; no persistent checkout/cart route despite a local order creation service; no multi-seller checkout, real payment/refund/shipping, inventory decrement, buyer return submission, or backend concurrency. Development test-data route is not production navigation. Local analytics are limited to evidence available in browser records.
+
+### RELAY
+
+Individuals sell personal second-hand goods; commercial traders can sell used, refurbished, imported or surplus inventory. Keep seller type distinction; do not require every seller to provide incorporation documents. Condition, attributes, defects/repair, availability, offers, reservation, purchase and handover are separate concepts/states.
+
+Routes include `/reuse`, `/reuse/browse`, `/reuse/[itemId]`, `/reuse/[itemId]/price-benchmark`, `/reuse/handover/[transactionId]`, `/dashboard/reuse`, `/dashboard/reuse/listings`, `/dashboard/reuse/analytics`, `/dashboard/seller-center/reuse/categories`. Core implementation: `components/reuse`, `data/reuse.ts`, `services/reuse*`, `services/reuse-offers.ts`, `types/reuse.ts`.
+
+Current offers/counteroffers are private browser-local records; prototype supports pending proposals and participant/latest-proposer checks. Acceptance/rejection, response after counter, reservation/expiry lock, purchase, inspection, physical handover and authoritative completed transaction workflow are not complete. Handover route intentionally shows unavailable state absent accepted offer/reservation/transaction. Benchmark has insufficient evidence because no backend/analytics or completed-transaction dataset exists. Current seller analytics derive listing counts/category volume/asking-price reductions only, not sales or demand.
+
+### FORGE
+
+Short-term task owners publish temporary problems; workers have skills, discover tasks and propose; task owners manually select one. This is not long-term freelancing/employment. No AI matching/ranking/automatic selection. Work includes proposal review, assignment, execution, deliverable versioning, revision, completion/cancellation and real activity history.
+
+Routes include `/tasks`, `/tasks/[taskId]`, `/tasks/[taskId]/propose`, `/dashboard/tasks/posted`, `/dashboard/tasks/posted/[taskId]/proposals`, `/dashboard/tasks/proposals`, `/dashboard/tasks/work/[taskId]`, `/dashboard/tasks/work/[taskId]/submit`, `/dashboard/tasks/work/[taskId]/history`. UI in `components/tasks`, data/services/types in similarly named `tasks` modules.
+
+Browser prototype supports owner review without scores, manual selection of exactly one proposal, selected solver workroom, submissions (no file upload—no secure object storage), revision, completion/cancellation and owner/solver-scoped history. Browser local storage/session checks are not production authorization. Analytics should use actual tasks/skills and outcomes; Python service is absent.
+
+### HAVEN
+
+Connect eligible welfare organizations and documented resource needs to donors/contributors and participating sellers. Organization profile and verification status are distinct; simulated/manual verification is not legal certification. Conceptual workflow includes needs/resources, publication/discovery, direct/partial/sponsored contribution, optional sale-based contribution, approval, matching, allocation, handover and impact. Proposed, approved, matched, allocated, sponsored and physically handed-over/completed states must remain distinct.
+
+Routes include `/donations`, `/donations/needs/new`, `/donations/needs/[needId]`, `/donations/new`, `/donations/resources`, `/donations/resources/[resourceId]`, `/donations/resources/[resourceId]/claim`, `/donations/[resourceId]/edit`; `/dashboard/donations` and children `bulk`, `claims`, `matching`, `import-export`, `handover/[handoverId]`. See `components/donations`, `data/donations*`, `services/donation*`, `types/donations.ts`.
+
+Frontend local/demo behavior does not prove government integration, charity certification, tax deductibility, payment gateway, guaranteed delivery, or physical fulfillment by platform.
+
+## 4. Shared capabilities
+
+Shared profile, public identity, account activity, notifications, saved items, reviews, discovery/search, location, admin and dashboard surfaces exist in frontend. Routes include `/discover`, `/marketplace`, `/search`, `/dashboard`, `/account/*`, `/users/[userId]`, `/admin/*`. Discovery aggregates modes without creating another marketplace. Admin pages are not proof of server governance. Protect privacy and scope records to current participant. API must independently enforce authentication, ownership, role, and lifecycle state.
+
+## 5. Cross-mode integration
+
+Approved directions: **TROVE → RELAY**, **TROVE → HAVEN**, **RELAY → HAVEN**. FORGE is not an item lifecycle transition. Purpose: preserve relevant item's identity/history as exchange purpose changes. Production transition should link source and destination records, preserve owner and actor/time/reason/history, prevent duplicates, update availability clearly, and be atomic. Do not mutate source silently or treat request as fulfillment.
+
+Frontend surfaces: `/account/exchange-activity`, `/account/items/[itemId]/lifecycle`, `/account/items/[itemId]/transition`; see account components and `services/item-lifecycle.ts`, `exchange-activity.ts`. Browser-local demonstration only, not backend transaction. Shared notifications/activity/analytics should reference domain records rather than collapse domain states.
+
+## 6. Technology and architecture status
+
+| Area | Established stack | Observed status |
+|---|---|---|
+| Frontend | Next.js, React, TypeScript, Tailwind | Implemented under `apps/web` |
+| API | C#, ASP.NET Core Web API | `apps/api` minimal .NET 10 portability scaffold (`/` and `/health` only); no domain endpoints, auth or DB |
+| Database/auth | PostgreSQL/Supabase, Supabase Auth | SDK/config present; design draft and migration plan in `docs/database/`; no applied migrations/policies |
+| Analytics | Python/FastAPI/Pandas/NumPy/Matplotlib/Seaborn | `services/analytics` minimal FastAPI portability scaffold with pinned requirements; no analytics endpoints |
+| Hosting | Vercel frontend | Agreed target; deployment evidence/config not found |
+| API/analytics host | TBD | Do not assume provider |
+
+`apps/web/package.json`: Next `16.4.2`, React/DOM `19.3.1`, TS `5.9.3`, Tailwind `4.3.3`, Supabase JS `2.118.0`, ESLint `9.39.5`, `exceljs`, `xlsx`; lockfile present. Scripts: `dev`, `build` with `--webpack`, `start`, `lint`, `typecheck`. No npm test script. Nested `apps/web/AGENTS.md` requires reading installed Next docs at `apps/web/node_modules/next/dist/docs/` before code changes; follow it.
+
+Intended path: browser → Next UI → HTTPS REST API → PostgreSQL; Supabase Auth provides identity; API validates identity and enforces rules; optional FastAPI analytical service is separate. This is intended, not implemented end-to-end. The C# API and Python service are health-only scaffolds; no domain endpoints, API contracts, applied migrations or integration exist. `docs/TRD.md` is a draft and proposed content is not evidence.
+
+Portability: WSL is optional OpenCode tooling only, never an application requirement. Windows PowerShell setup for every service is in `docs/DEVELOPMENT.md`; do not add Linux-only startup scripts, absolute machine paths, or WSL dependencies. Supabase CLI authentication/link metadata belongs in ignored `supabase/.temp/`; SQL migrations and `supabase/config.jsonc` are version-controlled.
+
+`apps/web/.env.example` documents `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. `apps/web/src/lib/auth.ts` uses Supabase Auth through `@supabase/ssr` browser/server clients; cookie sessions are refreshed by `apps/web/src/proxy.ts` and exchanged in `apps/web/src/app/auth/callback/route.ts`. The localStorage account/session fallback and hardcoded demo seller login have been removed. Many marketplace records remain browser-local and scope by authenticated email; this is a prototype, not Supabase persistence. Route guards are optimistic checks, not authorization. Never place privileged secrets in browser env. Production should use immutable user IDs and server authorization.
+
+## 7. Repository and frontend architecture
+
+```text
+apps/web/src/app         App Router route adapters/layouts
+apps/web/src/components  shared and mode-specific UI/page components
+apps/web/src/data        fixtures and browser prototype data
+apps/web/src/lib         auth and validation
+apps/web/src/services    typed browser-side service/persistence boundary
+apps/web/src/types       domain types
+apps/api                 minimal .NET 10 scaffold and config examples
+services/analytics       minimal FastAPI scaffold and pinned requirements
+supabase                 portable CLI config, migrations and seed (CLI state ignored)
+docs                     DEVELOPMENT setup guide, PRD, draft TRD, UI brief, database design
+workflow.md              detailed chronological implementation/status notes
+tests/frontend           browser scripts; backend/analytics test dirs placeholders
 ```
-apps/web            Next.js frontend (not yet scaffolded)
-apps/api            ASP.NET Core Web API (not yet scaffolded)
-services/analytics  Python FastAPI analytics service (not yet scaffolded)
-docs                Project documentation
-tests               Tests by component (frontend, backend, analytics)
-scripts             Dev/maintenance scripts
-.github             Issue templates and workflows (placeholders)
-```
 
-## Where Things Live
+Root layout imports `globals.css` and `public.css`. Pages generally render components from `components`; public, account, admin, Seller Center, FORGE and HAVEN use their respective shells/navigation. Reuse the typed domain service boundaries and layouts. Check actual route tree before adding routes; presence of route does not prove complete workflow. Important route families are enumerated in sections 3–5. Analytics-style frontend routes: `/insights`, `/insights/new-products`, `/insights/reuse`, `/insights/tasks`, `/insights/donations`; no Python integration.
 
-- Repository structure rules: `docs/structure.md`
-- Product requirements: `docs/requirements/PRD.md`
-- UI/UX design system: `docs/UI/UX_brief.md`
-- Project context for agents: `docs/context.md`
-- Technical requirements: `docs/TRD.md` (planned — not yet created)
+## 8. Design/UI conventions
 
-## Rules
+Existing language: calm teal/white/soft-gray surfaces, orange accents, Neue Montreal-first sans, clear hierarchy, restrained shadows, semantic state colors, responsive workspace/dashboard. Tokens in `src/app/globals.css`: brand `#0B5D63`, hover `#08484D`, active `#063A3E`, light `#E2F0F0`; accent `#FF6B2C`; page `#F3F6F6`; border `#DDE4E5`; text `#14201F`, secondary `#526365`, muted `#718083`; semantic success/warning/error/info values also defined. `public.css` includes extensive authored page/mode CSS. Tailwind 4 exists; do not introduce a parallel theme or replace CSS wholesale.
 
-- Never commit secrets, credentials, API keys, or populated `.env` files.
-- Preserve existing valid work; do not overwrite files blindly.
-- Do not create the TRD, SRS, database schemas, or application code unless explicitly asked.
-- Keep the four marketplace modes within one unified platform; never split them into separate apps.
-- Keep the Python analytics service separate from the C# API.
-- Do not claim unimplemented features are working.
-- Requirements use stable IDs (`FR-*`, `NFR-*`, `DEC-*`). Follow existing conventions.
-- Prefer CSS transitions over JavaScript animation libraries for the frontend.
-- No comments in code unless requested.
+Brand images are in root and app public area; root layout references `/brand/conflumix-favicon.png`. Follow `docs/UI/UX_brief.md` for logo/accessibility rules but note its old scaffold-era status is stale. Existing patterns: labelled forms/inline validation, explicit confirmations, typed statuses, data tables with mobile alternatives, mode-specific cards, async/empty/error/loading components under `components/system`, responsive sidebar/drawer, inline SVG/local icons, modest CSS transitions, reduced motion. Maintain keyboard focus, labels, mobile layout/touch targets, no horizontal overflow. Reuse components and visual language; no redesign or mode-specific palettes without approval.
 
-## Permanent Frontend Brand and Responsive Rules
+## 9. Data, API, security and backend strategy
 
-- Use `CONFLUMIX_nav.png` for every logo shown in navigation, headers, authentication screens, and shared application chrome. Keep the frontend copy at `apps/web/public/CONFLUMIX_nav.png`, render it with `next/image` or an HTML image, and preserve its intrinsic aspect ratio.
-- On dark surfaces, place the official logo in an intentional white container with suitable padding and border radius. Do not replace it with text, CSS-drawn marks, generic symbols, or alternate brand files.
-- Build frontend layouts mobile-first from a 360 px viewport, then enhance them at tablet and desktop breakpoints.
-- Mobile pages must never create horizontal document scrolling. Main wrappers, forms, controls, media, and layout children must remain within `width: 100%` and `max-width: 100%`; flex and grid children must be allowed to shrink with `min-width: 0`.
-- Long user-controlled text must wrap or truncate without changing the document width.
-- Mobile interactive targets must be at least 44 × 44 CSS pixels.
-- Images and dynamic regions must reserve their dimensions to avoid layout shifts.
-- Frontend responsive verification must include browser checks at 360 × 740 and 390 × 844 before completion.
+There are TypeScript domain models, not a finalized SQL schema. Search `src/types`, `src/data`, `src/services` before proposing entities: they encode useful prototype rules (category `AttributeDefinition`, store-scoped `ShopSection`, order snapshots/status history, offer participants, task proposal/work versions/events, donation claims/handovers, lifecycle references). These are not final DB design. TRD schema/endpoints are proposed; no ERD or generated API client found.
 
-## Commands
+Validation exists in frontend helpers and services; repeat all validation, authorization, ownership, uniqueness, state-transition, inventory, offers/reservations, moderation and concurrency rules server-side and in DB. Open choices: Supabase token validation/ASP.NET identity, DB library/ORM, migration tool, API error/version contract, file storage, backend hosting. Decide with project lead, using TRD decision register.
 
-Run these from `apps/web`:
+Recommended incremental implementation: (1) trace a real UI workflow route→component→service→types/data→PRD; (2) pick one vertical slice with project lead; (3) agree identity/token, API contract/error model and schema/migrations; (4) implement DB constraints and server ownership/state rules; (5) tests for authorization and concurrency; (6) replace one browser service behind its typed boundary; (7) verify existing pages still behave; repeat mode-by-mode; then analytics. Avoid speculative endpoints/schema or a big-bang rewrite. No direct privileged browser-to-database access.
 
-- `npm run typecheck`
-- `npm run lint`
-- `npm run build`
-- `npm run test:e2e` (requires the local development server on `127.0.0.1:3000` and installed Google Chrome)
+## 10. Data science and academic scope
 
-## Current Status
+Current insights pages may calculate limited local summaries; no Python analytics or operational dataset. Planned descriptive topics: TROVE supply/orders; RELAY condition/resale/completed transactions; FORGE actual task and skill demand/outcomes; HAVEN needs, approved/unmatched contributions and handovers; local demand; lifecycle transitions. Workflow: collect authorized structured records → validate/clean → EDA → descriptive statistics/aggregation → Matplotlib/Seaborn visualization → limitations-aware reporting. Use Pandas/NumPy; define source, period, denominator and threshold. Do not call listings sales, proposals completed work, claims deliveries, or prototype counts demand without evidence. Predictive ML/DL is not default.
 
-The Next.js frontend is scaffolded and the New Product Marketplace prototype is implemented with browser-local development persistence. The ASP.NET API and analytics service are not scaffolded, so this is not production persistence or authorization.
+Academic representation: Software Engineering via requirements, architecture, use cases, UML and verification; DSA through actual search/filter/sort/matching operations in C# (no artificial algorithms); Data Science via cleaning/EDA/statistics/visualization; Networks via HTTPS/REST client-server, API/database and service integration. Keep the design understandable and semester-sized.
+
+## 11. Specs, SRS and diagrams
+
+- `docs/requirements/PRD.md`: current product requirement baseline and identifiers.
+- `docs/TRD.md`: Version 1.0 draft technical requirements; proposed designs clearly are not implementation.
+- `docs/UI/UX_brief.md`: design reference, but §30-era “not scaffolded” status is stale.
+- `workflow.md`: detailed implementation journey, group behavior, test evidence, limitations. Consult relevant sections before edits.
+- `docs/context.md`, `docs/structure.md`, `README.md`: helpful early framing but stale “initial documentation phase/not scaffolded” status is contradicted by current source and Git.
+
+No complete 16-chapter SRS was found. PRD is current product baseline and TRD is technical guidance; do not claim the requested SRS is present. `docs/diagrams` has only a placeholder; no actual retained diagrams were found: System Context, DFD 0/1, architecture, component/deployment, mode activity diagrams, transition sequence, moderation swimlane, ERD, class/use-case diagrams and master workflow swimlane are unknown/not in this checkout. Build them from approved requirements if academically needed; do not cite as existing.
+
+## 12. Git/history and development workflow
+
+Visible feature history: `933df9b` structure/specs; `c9e1d18` auth/shared; `e2b46e6` TROVE; `882210e` FORGE; `cd03c91` RELAY; `bd39c0f` HAVEN; `f2d9277` buyer experience; `4cf1571` analytics/cross integration; `e37fb88` admin moderation; `67cc5ba` system states. These feature commits document milestones, not production completeness. At inspection branch was `main` tracking `origin/main`; remote feature refs existed. Current tree contained many user modifications and untracked `apps/web/src/components/seller/seller-workspace.tsx`; preserve them.
+
+Before work inspect `git status --short --branch`, branch and relevant log. Never discard/overwrite user edits; work focused on approved branch/PR. Do not commit to main, reset, force-push, commit or push without explicit authorization. Avoid unrelated dependency/format changes. Existing checks: `npm run lint`, `npm run typecheck`, `npm run build`; tests under `tests/frontend` but no package test script. Report exact verification; never claim unrun checks passed.
+
+## 13. Status and technical debt
+
+**Substantial frontend prototype:** shared buyer/account/discovery, TROVE setup/listings/orders/sections, RELAY discovery/listing/offers/dashboard, FORGE proposals/selection/workroom/submission/history, HAVEN resource/need/claim/matching/management, insights, admin screens and lifecycle UI. Detailed behavior and dated checks are in `workflow.md`.
+
+**Partial/prototype:** localStorage-backed state; conditional Supabase client but no end-to-end production integration; some routes intentionally unavailable; insight screens are not Python analytics; admin is UI; browser guards are not authorization; demo credentials/test data remain.
+
+**Absent:** ASP.NET Core project, API contracts/endpoints, production PostgreSQL schema/migrations, server auth/policies, Python analytics, API/analytics deployment configuration, CI workflows, real payment, secure file storage, government verification, logistics fulfillment.
+
+**Documentation drift:** README/context/structure/UI brief still claim early empty scaffold. Update those claims in a separate focused documentation change. TRD is draft and has old initial repository snapshot plus newer appended frontend boundary notes; prefer explicitly newer notes for current frontend behavior.
+
+## 14. Future agent instructions and restrictions
+
+1. Read this file, nested applicable AGENTS instructions, matching workflow journal, source and PRD/TRD/UI brief. For Next.js edits read installed docs per `apps/web/AGENTS.md`.
+2. Inspect Git status and preserve all user work.
+3. Trace route→component→service→data/types before coding.
+4. Separate verified, partial, proposed, absent and unknown. Route presence is not complete feature evidence.
+5. Ask project leader for genuinely unresolved business decisions; do not invent rules/contracts.
+6. Make incremental changes using existing components, layouts and TypeScript conventions; no unnecessary redesign/rewrites.
+7. Put security and invariants at server/database boundary; do not rely on frontend checks.
+8. Report changes, reason, files, API/DB impact, checks, limitations and follow-up accurately.
+9. Update authoritative docs when approved rules/status change.
+
+Project leader owns business scope. Agents may recommend technical improvements but may not silently change direction. Be practical, accurate, concise, and avoid unnecessary enterprise complexity.
+
+**Never:** convert to generic inventory management; call discovery a fifth mode; flatten the four workflows; make FORGE long-term freelance/employment or auto-select workers; remove RELAY individual/commercial distinction; give buyers seller interface by default; reorder both-mode onboarding; nest/exceed 30 TROVE sections; merge RELAY negotiation/purchase/reservation/handover states; treat HAVEN proposed/approved/matched/allocated/fulfilled as the same; claim legal/government/payment/delivery integrations; assume every seller needs incorporation papers; treat localStorage/fixtures/guards as production data/security; expose secrets or privileged DB access in browser; invent API/schema; introduce predictive ML/DL, libraries or a new design system without approval; break completed frontend routes; perform destructive Git actions without authorization.
+
+## 15. Unknowns and roadmap
+
+Open: Supabase token validation/ASP.NET identity mapping, DB/ORM/migration approach, first backend slice and API contract, API host, analytics host/extraction/refresh, object storage, unresolved RELAY reservation expiry and benchmark minimum evidence threshold. Full SRS/diagrams may exist outside checkout; obtain authoritative source before asserting. UI brief open items: licensed Neue Montreal font files, icon library, vector/transparent logo availability, short FORGE label, orange contrast and breakpoint policy; follow implementation meanwhile.
+
+Next: reconcile stale overview docs; confirm backend/auth/API decisions; build one frontend-driven ASP.NET/PostgreSQL vertical slice with server authorization and tests; replace local persistence incrementally; add descriptive analytics after record/metric contracts; create SRS/diagrams from approved requirements if required.
+
+## 16. Documentation maintenance
+
+This file is the agent entry point, not a duplicate specification. Product rules belong in PRD, technical decisions in TRD/architecture docs, UI rules in UX brief, chronological implementation/test evidence in `workflow.md`. Keep facts and proposed designs separate. When rules change, update PRD and this summary; when implementation changes, date workflow evidence and reconcile stale status in overview docs. Keep links relative and verify targets.
+
+
+## Reference documents
+
+- [Project context, history, and implementation inventory](CONTEXT.md)
+- [Product Requirements Document](docs/requirements/PRD.md)
+- [Technical Requirements Document (draft)](docs/TRD.md)
+- [UI/UX design brief](docs/UI/UX_brief.md)
+- [Implementation workflow journal](workflow.md)
+- [Repository structure notes (scaffold-era status is stale)](docs/structure.md)
+- [Shared project context (scaffold-era status is stale)](docs/context.md)
+
+
+

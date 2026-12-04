@@ -1,0 +1,29 @@
+# Normalize line endings in the repository so Windows, macOS and Linux checkouts
+# produce the same content. Windows developers do not need WSL to work with LF
+# source files; PowerShell, Node.js and .NET handle them correctly.
+* text=auto eol=lf
+
+# Windows-native scripts must keep CRLF so they run from PowerShell/CMD.
+*.ps1 text eol=crlf
+*.psm1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Shell scripts stay LF so they run in Linux/macOS/WSL environments.
+*.sh text eol=lf
+
+# Binary assets must never be line-ending converted.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.webp binary
+*.ico binary
+*.pdf binary
+*.zip binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary
+*.mp4 binary
+*.mov binary

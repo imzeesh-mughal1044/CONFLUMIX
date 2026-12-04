@@ -1,0 +1,120 @@
+using System.Text;
+using Conflumix.Api;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.IdentityModel.Tokens;
+using Npgsql;
+
+var builder = WebApplication.CreateBuilder(args);
+const string corsPolicy = "conflumix-web";
+
+var supabase = builder.Configuration.GetSection(SupabaseOptions.SectionName).Get<SupabaseOptions>() ?? new SupabaseOptions();
+var issuer = string.IsNullOrWhiteSpace(supabase.JwtIssuer)
+    ? string.IsNullOrWhiteSpace(supabase.Url) ? null : $"{supabase.Url.TrimEnd('/')}/auth/v1"
+    : supabase.JwtIssuer.TrimEnd('/');
+var audience = string.IsNullOrWhiteSpace(supabase.JwtAudience) ? "authenticated" : supabase.JwtAudience;
+
+if (string.IsNullOrWhiteSpace(issuer))
+{
+    throw new InvalidOperationException("Supabase:JwtIssuer or Supabase:Url must be configured.");
+}
+
+if (!supabase.UseJwks && string.IsNullOrWhiteSpace(supabase.JwtSecret))
+{
+    throw new InvalidOperationException("Supabase:JwtSecret is required when Supabase:UseJwks is false.");
+}
+
+builder.Services.AddProblemDetails();
+builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+    .AddJwtBearer(options =>
+    {
+        options.RequireHttpsMetadata = true;
+        options.MapInboundClaims = false;
+        options.TokenValidationParameters = new TokenValidationParameters
+        {
+            ValidateIssuer = true,
+            ValidIssuer = issuer,
+            ValidateAudience = true,
+            ValidAudience = audience,
+            ValidateLifetime = true,
+            RequireExpirationTime = true,
+            ClockSkew = TimeSpan.FromMinutes(1),
+            NameClaimType = "sub",
+            RoleClaimType = "role",
+        };
+
+        if (supabase.UseJwks)
+        {
+            options.Authority = issuer;
+            options.MetadataAddress = $"{issuer}/.well-known/openid-configuration";
+        }
+        else
+        {
+            options.TokenValidationParameters.IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(supabase.JwtSecret!));
+            options.TokenValidationParameters.ValidAlgorithms = [SecurityAlgorithms.HmacSha256];
+        }
+    });
+builder.Services.AddAuthorization();
+
+var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy(corsPolicy, policy =>
+    {
+        if (allowedOrigins.Length > 0)
+        {
+            policy.WithOrigins(allowedOrigins).AllowAnyHeader().AllowAnyMethod();
+        }
+    });
+});
+
+builder.Services.AddSingleton<ConflumixDatabase>(provider =>
+{
+    var connectionString = builder.Configuration.GetConnectionString("Conflumix");
+    if (string.IsNullOrWhiteSpace(connectionString))
+    {
+        return new ConflumixDatabase(null);
+    }
+
+    try
+    {
+        return new ConflumixDatabase(new NpgsqlDataSourceBuilder(connectionString).Build());
+    }
+    catch (Exception error)
+    {
+        provider.GetRequiredService<ILoggerFactory>()
+            .CreateLogger("Conflumix.Api.Database")
+            .LogError(error, "The configured database connection string is invalid.");
+        return new ConflumixDatabase(null);
+    }
+});
+builder.Services.AddSingleton(provider =>
+    new ProfileStore(provider.GetRequiredService<ConflumixDatabase>().DataSource));
+
+var app = builder.Build();
+if (allowedOrigins.Length == 0)
+{
+    app.Logger.LogWarning("No browser origins are configured; CORS will block browser API calls.");
+}
+
+app.UseExceptionHandler();
+app.UseCors(corsPolicy);
+app.UseAuthentication();
+app.UseAuthorization();
+
+app.MapGet("/", () => Results.Ok(new
+{
+    service = "CONFLUMIX API",
+    status = "ok",
+    authentication = "Supabase JWT validation",
+    endpoints = new[] { "/api/auth/me", "/health", "/health/db" },
+}));
+app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
+app.MapDatabaseHealth();
+app.MapAuthEndpoints();
+
+app.Run();
+
+internal sealed class ConflumixDatabase(NpgsqlDataSource? dataSource)
+{
+    public NpgsqlDataSource? DataSource { get; } = dataSource;
+}

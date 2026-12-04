@@ -23,7 +23,8 @@ export default function ForgotPasswordPage() {
     if (invalid) return;
     setLoading(true);
     try {
-      const { error } = await getAuthClient().auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/auth/reset-password` });
+      const next = encodeURIComponent("/auth/reset-password");
+      const { error } = await getAuthClient().auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/auth/callback?next=${next}` });
       if (error) throw error;
       setSent(true);
     } catch (error) {
