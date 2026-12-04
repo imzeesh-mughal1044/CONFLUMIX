@@ -18,6 +18,7 @@ import {
   readSellerSetup,
   saveSellerSetup,
 } from "@/services/seller-setup";
+import { readSellerOnboarding } from "@/services/seller-onboarding";
 import type { ProductCategory } from "@/types/products";
 import type {
   AttributeDefinition,
@@ -225,7 +226,7 @@ export function CategoryConfigurationPage() {
     saveSellerSetup(next);
     setSetup(next);
     setNotice("Category and attribute configuration saved.");
-    router.push("/dashboard/new-products");
+    router.push(readSellerOnboarding()?.intent === "both" ? "/dashboard/seller-center/setup?marketplace=reuse" : "/dashboard/new-products");
   }
   function addCustom(item: CustomCategory) {
     const key = item.parentId ? "customSubcategories" : "customCategories";

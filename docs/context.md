@@ -9,12 +9,14 @@ One unified platform, four marketplace modes, one shared data ecosystem.
 
 ## The Four Modes
 
-1. **New Product Marketplace**
-2. **Reuse / Old Product Marketplace**
-3. **Task & Soft Skills Marketplace**
-4. **Donation & Social Impact Network**
+1. **TROVE** — New Product Marketplace — *Discover Products Worth Having.*
+2. **RELAY** — Pre-Owned Marketplace — *Give Products Another Life.*
+3. **FORGE** — Task & Skill Marketplace — *Turn Skills Into Solutions.*
+4. **HAVEN** — Donation & Social Impact Marketplace — *Connecting Resources With Real Needs.*
 
 These are business modules within one platform — not four separate applications.
+
+The branded names are authoritative in user-facing presentation. Functional names remain alongside them in technical documentation where they clarify scope. Existing route segments, requirement prefixes (`NPM`, `RUS`, `TSM`, `DON`), API contracts, and entity names are compatibility-sensitive and are not renamed by terminology-only work.
 
 ## Agreed Stack
 

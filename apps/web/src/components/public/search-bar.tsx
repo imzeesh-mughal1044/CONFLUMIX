@@ -17,7 +17,7 @@ export function SearchBar({ initialValue = "", compact = false, locality }: { in
   }
   return <form className={`public-search${compact ? " public-search--compact" : ""}`} role="search" onSubmit={submit}>
     <Icon name="search" size={19}/><label className="sr-only" htmlFor={compact ? "header-search" : "page-search"}>Search CONFLUMIX</label>
-    <input id={compact ? "header-search" : "page-search"} value={value} onChange={(event) => setValue(event.target.value)} placeholder="Search products, reuse, tasks, or donations" />
+    <input id={compact ? "header-search" : "page-search"} value={value} onChange={(event) => setValue(event.target.value)} placeholder="Search TROVE, RELAY, FORGE, or HAVEN" />
     {value && <button type="button" className="search-clear" aria-label="Clear search" onClick={() => setValue("")}><Icon name="close" size={17}/></button>}
     <button className="search-submit" type="submit">Search</button>
   </form>;

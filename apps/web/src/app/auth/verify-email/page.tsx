@@ -6,7 +6,7 @@ import { Suspense, useEffect, useState } from "react";
 import { AuthHeader, AuthShell } from "@/components/auth/auth-shell";
 import { MailIcon } from "@/components/auth/icons";
 import { StatusPanel } from "@/components/auth/status-panel";
-import { errorMessage, getAuthClient, maskEmail } from "@/lib/auth";
+import { errorMessage, getAuthClient, maskEmail, readAuthSession } from "@/lib/auth";
 
 type State = "pending" | "checking" | "success" | "expired" | "failed" | "resending" | "resent";
 
@@ -23,8 +23,8 @@ function VerifyEmailContent() {
     async function checkSession() {
       await Promise.resolve();
       try {
-        const { data } = await getAuthClient().auth.getSession();
-        if (active) setState(data.session ? "success" : "pending");
+        const session = await readAuthSession();
+        if (active) setState(session ? "success" : "pending");
       } catch (error) {
         if (active) {
           setMessage(errorMessage(error));
@@ -47,7 +47,8 @@ function VerifyEmailContent() {
     setState("resending");
     setMessage("");
     try {
-      const { error } = await getAuthClient().auth.resend({ type: "signup", email, options: { emailRedirectTo: `${window.location.origin}/auth/verify-email` } });
+      const next = encodeURIComponent(`/auth/verify-email?email=${encodeURIComponent(email)}`);
+      const { error } = await getAuthClient().auth.resend({ type: "signup", email, options: { emailRedirectTo: `${window.location.origin}/auth/callback?next=${next}` } });
       if (error) throw error;
       setCooldown(60);
       setState("resent");
@@ -67,7 +68,7 @@ function VerifyEmailContent() {
     resent: ["A new link is on its way", `Check ${email ? maskEmail(email) : "your inbox"} and follow the latest verification link.`],
   }[state];
 
-  return <AuthShell brandTitle="One last step." brandCopy="Verify your email to continue with CONFLUMIX." compact><div className={`feature-icon ${state === "success" ? "feature-icon--success" : ""}`}><MailIcon/></div><AuthHeader title={status[0]} description={status[1]}/>{message && state === "pending" && <StatusPanel tone="warning">{message}</StatusPanel>}{state === "failed" && <StatusPanel tone="error">{message || "Verification failed. Request a new link or return to sign in."}</StatusPanel>}{state === "resent" && <StatusPanel tone="success">The resend request completed successfully.</StatusPanel>}<div className="action-stack">{state === "success" ? <Link className="primary-button" href="/">Continue</Link> : <button type="button" className="primary-button" onClick={resend} disabled={!email || state === "resending" || cooldown > 0}>{state === "resending" ? "Sending…" : cooldown ? `Resend in ${cooldown}s` : "Resend verification email"}</button>}</div><Link className="quiet-link" href="/auth/login">← Back to sign in</Link></AuthShell>;
+  return <AuthShell brandTitle="One last step." brandCopy="Verify your email to continue with CONFLUMIX." compact><div className={`feature-icon ${state === "success" ? "feature-icon--success" : ""}`}><MailIcon/></div><AuthHeader title={status[0]} description={status[1]}/>{message && state === "pending" && <StatusPanel tone="warning">{message}</StatusPanel>}{state === "failed" && <StatusPanel tone="error">{message || "Verification failed. Request a new link or return to sign in."}</StatusPanel>}{state === "resent" && <StatusPanel tone="success">The resend request completed successfully.</StatusPanel>}<div className="action-stack">{state === "success" ? <Link className="primary-button" href="/">Continue to CONFLUMIX</Link> : <button type="button" className="primary-button" onClick={resend} disabled={!email || state === "resending" || cooldown > 0}>{state === "resending" ? "Sending…" : cooldown ? `Resend in ${cooldown}s` : "Resend verification email"}</button>}</div><Link className="quiet-link" href="/auth/login">← Back to sign in</Link></AuthShell>;
 }
 
 export default function VerifyEmailPage() {

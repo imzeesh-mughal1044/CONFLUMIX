@@ -1,0 +1,192 @@
+# Migration Plan
+
+> **Status: REVIEW DRAFT.** Plan for turning [`schema.sql`](./schema.sql) into
+> versioned migrations. **Nothing here has been executed.** Do not run this
+> against the shared Supabase project until the design is approved and a backup
+> exists.
+
+## 1. Preconditions
+
+- Project lead approves the design and the decision register in
+  [`DATABASE_DECISIONS.md`](./DATABASE_DECISIONS.md).
+- A dedicated Supabase project (or local PostgreSQL 15+) is available for
+  validation, separate from any environment with real users.
+- Supabase Auth is configured; `auth.users` exists.
+- Backup/restore procedure is known before touching any shared database.
+- Migrations run as `conflumix_migrator`, never as the API role.
+
+## 2. Environment strategy
+
+| Environment | Purpose | Data |
+| --- | --- | --- |
+| Local PostgreSQL 15+ | Syntax/logic validation, tests | Synthetic only |
+| Supabase staging | Integration with Auth, API, storage | Synthetic only |
+| Supabase production | Real use | Real; migrations reviewed |
+
+Never seed fabricated business transactions into production. Reference data
+(categories, skills, reasons, notification types, localities) is legitimate to
+seed.
+
+## 3. Local validation (plain PostgreSQL)
+
+Supabase provides `auth.users`; a plain instance does not. For an isolated
+syntax check, create a minimal stub **only in the local review database**:
+
+```sql
+-- LOCAL REVIEW ONLY — never in Supabase.
+CREATE SCHEMA IF NOT EXISTS auth;
+CREATE TABLE IF NOT EXISTS auth.users (
+    id uuid PRIMARY KEY
+);
+```
+
+Then apply `schema.sql` (it already creates `pgcrypto`, `pg_trgm`, `ref`, `app`,
+`analytics` and the FKs). If the stub is undesirable, run the file with the
+single `app.app_user.auth_user_id` FK commented out in the isolated review only.
+
+Validation steps:
+
+```bash
+# 1. Create a throwaway database
+createdb conflumix_review
+
+# 2. Apply the stub + schema
+psql -v ON_ERROR_STOP=1 -d conflumix_review -f /tmp/auth_stub.sql
+psql -v ON_ERROR_STOP=1 -d conflumix_review -f docs/database/schema.sql
+
+# 3. Confirm objects
+psql -d conflumix_review -c "\dt ref.*"
+psql -d conflumix_review -c "\dt app.*"
+psql -d conflumix_review -c "\dv analytics.*"
+psql -d conflumix_review -c "\dm analytics.*"
+
+# 4. Confirm the transaction committed (no errors above)
+```
+
+Expected: the `BEGIN … COMMIT` block applies cleanly; materialized views exist
+but are unpopulated (`WITH NO DATA`). Drop the review database afterward.
+
+## 4. Proposed migration sequence
+
+Split the draft into ordered, reviewable migrations. Each migration is
+idempotent where practical and has a stated rollback.
+
+| # | Migration | Contents | Rollback |
+| --- | --- | --- | --- |
+| 0001 | `extensions_and_schemas` | `pgcrypto`, `pg_trgm`, `ref`, `app`, `analytics` | Drop schemas (only if empty) |
+| 0002 | `ref_tables` | All `ref` tables and constraints | Drop `ref` |
+| 0003 | `identity_and_account` | `app_user`, profile, setting, address, role, status history, notification, preferences, asset | Drop in reverse FK order |
+| 0004 | `seller_and_stores` | `seller_profile`, `seller_participation`, `store`, `shop_section` | Drop |
+| 0005 | `organizations` | `organization`, `organization_member` | Drop |
+| 0006 | `verification` | `verification_request`, `verification_document`, deferred org FK | Drop |
+| 0007 | `cross_mode_item` | `item`, `item_transition` | Drop |
+| 0008 | `trove_core` | `product_listing`, media, variant, promotion, scope, cart, cart_item | Drop |
+| 0009 | `trove_orders` | `sales_order`, items, status history, cancellation, return | Drop |
+| 0010 | `trove_bulk` | `bulk_operation`, `bulk_operation_item`, `purchase_requirement` | Drop |
+| 0011 | `relay_core` | `reuse_listing`, media, repair, price history | Drop |
+| 0012 | `relay_workflow` | negotiation, offer, reservation, transaction, inspection, handover, events | Drop |
+| 0013 | `forge` | task, skill, proposal, assignment, submission, revision, activity, completion | Drop |
+| 0014 | `haven` | resource, media, need, claim, events, allocation, match, handover, impact | Drop |
+| 0015 | `shared` | saved_item, review, activity_record, moderation_record, idempotency_key | Drop |
+| 0016 | `updated_at_triggers` | function + triggers | Drop triggers/function |
+| 0017 | `reference_seed` | roles, return reasons, notification types, localities, categories, skills | Delete seeded rows |
+| 0018 | `analytics_views` | views | Drop views |
+| 0019 | `analytics_matviews` | materialized views + unique indexes | Drop matviews |
+| 0020 | `roles_and_grants` | **Excluded from the versioned package**: owner-run provisioning template at `supabase/roles_and_grants.owner-only.sql` | Revoke/drop roles |
+
+Notes:
+
+- `0006` adds the deferred `verification_request.organization_id` FK after
+  `app.organization` exists; keep that ordering.
+- The `updated_at` trigger block must run after all tables exist.
+- The full authoritative TROVE (23) and RELAY (35) taxonomies should be seeded
+  from the frontend taxonomy sources in a dedicated reference-data migration,
+  not fabricated in the core schema.
+- `0020` is not committed as a migration. The owner-only SQL template contains
+  no passwords or service-role keys; credentials are provisioned through the
+  provider/secret manager. This avoids recording a migration that the API role
+  cannot execute and avoids exposing business tables through public Data API
+  grants.
+- The Supabase migration role/project owner applies versioned DDL.
+  `conflumix_migrator` is an owner-provisioned DDL role for future owner-managed
+  objects; it needs schema DDL rights and role-scoped default privileges before
+  objects are created under it.
+
+## 5. Reference data seeding
+
+| Data | Source | Notes |
+| --- | --- | --- |
+| Roles | `schema.sql` §12 | Global roles only |
+| Return reasons | §12 | Controlled vocabulary |
+| Notification types | §12 | Event codes |
+| Localities | §12 | Representative; extend from product data |
+| Categories (TROVE/RELAY) | Frontend taxonomy sources | Full sets in a dedicated migration |
+| Categories (FORGE/HAVEN) | §12 roots | Extend as approved |
+| Skills | §12 | Descriptive vocabulary |
+| Checklist templates | Product/RELAY requirements | Seed when defined |
+
+Base vocabulary seeds use `ON CONFLICT ... DO NOTHING` and stable `slug`/`code`
+keys so they are re-runnable. Source-derived taxonomy rows intentionally use
+`ON CONFLICT (mode, slug) DO UPDATE` so re-running the generator restores names,
+hierarchy, sort order and attribute definitions from the authoritative frontend
+sources. Seeds never delete rows or fabricate business transactions.
+
+## 6. Verification checklist after migration
+
+- [ ] All schemas, tables, views and materialized views exist.
+- [ ] All FKs resolve; no deferred FK left unadded.
+- [ ] `updated_at` triggers attached to every table that has the column.
+- [ ] Reference seeds present and idempotent on re-run.
+- [ ] Partial unique indexes exist (query `pg_indexes`).
+- [ ] `EXPLAIN` on discovery and queue queries uses expected indexes.
+- [ ] `anon`/`authenticated` have no `ref`/`app` privileges.
+- [ ] API role can CRUD `app`, read `ref`, cannot DDL.
+- [ ] Analytics role can read `analytics`, cannot write.
+- [ ] Materialized views refresh `CONCURRENTLY` without error.
+- [ ] Backup/restore verified in staging.
+
+## 7. Rollback strategy
+
+- Prefer **forward-fix** migrations over destructive rollback in production.
+- Each migration documents its inverse; use transactions per migration where
+  PostgreSQL allows (DDL is transactional in PostgreSQL).
+- Never drop a schema/table with data without an explicit, approved plan and a
+  verified backup.
+- Materialized views and views can be dropped and recreated safely.
+- Role/privilege changes are reversible with `REVOKE`/`DROP ROLE`, but confirm
+  no active sessions depend on them.
+
+## 8. Cutover to the API (phased)
+
+1. Apply schema + reference seeds to staging.
+2. Implement JWT validation and `app_user` resolution; test with real tokens.
+3. Implement one vertical slice (recommended: TROVE listing create/edit/read)
+   behind the existing typed service boundary.
+4. Add server authorization and constraint-error mapping (`409`/`422`).
+5. Add tests for ownership, state transitions and concurrency.
+6. Repeat mode-by-mode (RELAY negotiation/reservation, FORGE selection/submission,
+   HAVEN claim/allocation/handover).
+7. Replace browser-local persistence incrementally; keep the frontend working.
+8. Add analytics views consumption after record/metric contracts are agreed.
+
+Do not attempt a big-bang replacement of all browser services.
+
+## 9. Risks and mitigations
+
+| Risk | Mitigation |
+| --- | --- |
+| Draft has a syntax/ordering error | Validate on local PostgreSQL first |
+| Missing `auth.users` in local run | Use the local stub; never in Supabase |
+| Category mode mismatch | API validation; consider a trigger later |
+| Cross-table rules unenforced | API transaction + tests; targeted triggers if needed |
+| Section reordering hits unique constraint | Reorder in one transaction; consider deferrable unique |
+| Materialized views stale | Show freshness; scheduled refresh |
+| Over-granting privileges | Apply least-privilege roles; verify with the checklist |
+| Destructive rollback | Forward-fix; backups; approval |
+
+## 10. Out of scope for this plan
+
+- Executing migrations against the shared Supabase project.
+- Writing the C# API or Python analytics service.
+- Data migration from browser-local prototype state.
+- Production deployment, CI pipelines or secret provisioning.

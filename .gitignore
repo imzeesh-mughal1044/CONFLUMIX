@@ -15,6 +15,8 @@ obj/
 *.suo
 *.userprefs
 *.csproj.user
+appsettings.Development.json
+appsettings.*.local.json
 
 # Python
 __pycache__/
@@ -41,6 +43,12 @@ wheels/
 env/
 venv/
 ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
 
 # Environment files and secrets
 .env.local
@@ -52,6 +60,12 @@ ENV/
 *.pem
 secrets/
 config/local.json
+
+# Supabase CLI machine-local state (never commit link/auth metadata)
+supabase/.temp/
+supabase/.branches/
+supabase/.env
+.supabase/
 
 # IDE and OS artifacts
 .vscode/

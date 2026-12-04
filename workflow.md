@@ -4,6 +4,17 @@
 
 This document records the frontend routes, shared navigation, URL state, and cross-page workflows that are currently implemented. Group 01 authentication and Group 02 public discovery exist in the Next.js frontend. Group 02 uses deterministic local demonstration data; marketplace transactions, live notifications, GPS, and backend persistence remain pending.
 
+## Official marketplace naming
+
+| Brand | Functional module | Tagline | Preserved technical paths and prefixes |
+| --- | --- | --- | --- |
+| TROVE | New Product Marketplace | Discover Products Worth Having. | `/new-products`, `NPM`, `FR-NPM` |
+| RELAY | Pre-Owned Marketplace | Give Products Another Life. | `/reuse`, `RUS`, `FR-RUS` |
+| FORGE | Task & Skill Marketplace | Turn Skills Into Solutions. | `/tasks`, `TSM`, `FR-TSM` |
+| HAVEN | Donation & Social Impact Marketplace | Connecting Resources With Real Needs. | `/donations`, `DON`, `FR-DON` |
+
+The brand names govern user-facing presentation. This workflow retains functional terminology where it documents existing routes, requirement groups, stored data, or compatibility-sensitive implementation details.
+
 ## Route inventory
 
 | ID | Page | Route | Purpose | Access | Status | Related routes |
@@ -25,10 +36,10 @@ This document records the frontend routes, shared navigation, URL state, and cro
 
 - Logo → `/`.
 - Marketplace → `/marketplace`.
-- New Products → `/marketplace?mode=new-products`.
-- Reuse → `/reuse`; the dedicated browse workflow is `/reuse/browse`.
-- Tasks → `/marketplace?mode=tasks`.
-- Donations → `/marketplace?mode=donations`.
+- TROVE → `/marketplace?mode=new-products`.
+- RELAY → `/reuse`; the dedicated browse workflow is `/reuse/browse`.
+- FORGE → `/marketplace?mode=tasks`.
+- HAVEN → `/marketplace?mode=donations`.
 - Header and hero search → `/search?q=<normalized input>` with locality when supplied.
 - Header locality selector updates `/discover` immediately when already on local discovery; other pages retain a local header selection for subsequent search.
 - Sign in and account CTAs use `/auth/login` and `/auth/register`.
@@ -263,7 +274,7 @@ Trend visualization requires at least four requests across two recorded months. 
 
 Purchase failures remain separate from returns. Because the application records no checkout attempts, validation failures, abandonment, payment failures, or order-creation failures, NPM-15 reports unavailable instrumentation and calculates no purchase-failure count or rate.
 
-## New Product frontend integration verification
+## TROVE (New Product Marketplace) frontend integration verification
 
 ## Group 24 — Task landing and browsing
 
@@ -341,14 +352,14 @@ Registration and login create a normal buyer account only. The personal dashboar
 
 Returning users receive a continuation action computed from their actual seller profile and category state. Seller setup, category setup, New Product management, and listing-authoring route layouts re-evaluate the signed-in account on refresh and direct URL navigation. Browser-local seller intent and non-sensitive setup records are keyed by account email; private CNIC files remain memory-only.
 
-## New Product Seller Center navigation
+## TROVE Seller Center navigation
 
 The completed seller journey is `Profile Setup → Category & Attribute Settings → Seller Dashboard`. Category settings save before routing to `/dashboard/new-products`; product creation is intentionally available from the shared Seller Center navigation and dashboard context instead of the category page.
 
 The workspace sidebar groups Overview; Create, Manage, and Import/Export listings; Orders and Returns; Promotions; Bulk Preview and History; Storefront, Profile, and Category settings; and Add Another Marketplace. The expansion link returns to the existing seller marketplace selection without changing the completed New Product profile. Dashboard-wide quick-action duplication has been removed; the dashboard retains only contextual actions and evidence-backed operational summaries.
 
 For a completed New Product-only seller, `My Account` resolves directly to `/dashboard/new-products`. Incomplete New Product onboarding resolves to the next required setup step, while buyers continue to `/dashboard`. Reuse-only intent does not route into the New Product workspace.
-# New Product Shop Sections
+# TROVE Shop Sections
 
 | Flow | Route | Implemented behavior | Persistence |
 | --- | --- | --- | --- |
@@ -358,7 +369,7 @@ For a completed New Product-only seller, `My Account` resolves directly to `/das
 
 Deleting a section preserves its products and clears only their section assignments. All Products continues to include assigned and unassigned eligible products.
 
-## Reuse discovery and item details
+## RELAY discovery and item details
 
 RUS-01, RUS-02, and RUS-03 use one typed frontend fixture service across `/reuse`, `/reuse/browse`, and `/reuse/[itemId]`. Detail records keep product condition, listing status, availability, and classification separate; show only stored category attributes, defects, handover methods, repair disclosures, and asking-price history; and label seller verification as manual or simulated. Same-category related items are resolved from the same source rather than hard-coded on the detail page.
 
@@ -377,3 +388,21 @@ RUS-10 is implemented at `/dashboard/reuse` using the existing frontend session,
 RUS-11 is implemented at `/dashboard/reuse/listings` and connected to RUS-10 summary filters. It requires the account-owned Reuse seller permission, reads only exact owner-email matches from the shared browser-local Reuse listing source, and supports URL-backed title/category/brand/model search plus listing status, draft lifecycle, category, condition, minimum price, maximum price, and bounded pagination. Condition, status, and availability remain separate. Draft and Active records expose the existing edit route; non-Active published records are read-only because no approved edit transition exists, and the edit form enforces the same restriction on direct access. The repository has no Reuse bulk-operation, preview, per-record result, history, or state-checked rollback service, so RUS-11 provides no selection or bulk mutation controls and documents that boundary. No deletion, restoration, expiry, reservation, or donation transition is invented.
 
 RUS-12 is implemented at `/dashboard/reuse/analytics` with the same account-owned Reuse permission and exact owner-email scope as RUS-10 and RUS-11. Its local service derives only traceable evidence from the complete seller-owned browser-local listing set: lifecycle counts, listing-record volume by category, and individual reductions where a later asking-price history entry is lower than the immediately previous entry. These are explicitly not sales, buyer demand, or market benchmark values. Listing edits now append an asking-price history entry when the asking price changes, allowing RUS-03 and RUS-12 to read the same evidence source. Average days listed, offer conversion, completed transactions, category demand, unsold inventory, aggregate price-reduction performance, sample thresholds, reporting periods, and export remain unavailable because their authoritative data or approved definitions do not exist. The ASP.NET API and Python analytics service are unscaffolded, so no backend analytics integration is claimed.
+
+## Supabase SSR authentication integration — 2026-11-26
+
+- `TRD-DEC-02` frontend choice is Option C: `@supabase/ssr` browser/server cookie sessions use `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. The localStorage account/session fallback and hardcoded demo seller login were removed; buyer-first registration and existing auth layouts were preserved.
+- `apps/web/src/proxy.ts` refreshes cookie sessions and applies optimistic redirects for account, dashboard, admin, selling, task-authoring, and donation-authoring routes. `apps/web/src/app/auth/callback/route.ts` exchanges Supabase codes, forwards verification/reset errors, and applies safe return paths.
+- Verification: `npm run lint` passed with one pre-existing warning in `src/components/donations/resource-preview.tsx`; `npm run typecheck` passed; `npm run build` passed with the environment's existing Win32 SWC fallback warnings.
+- Limitations: no Supabase credentials were committed or used in this pass; live sign-up, login, verification, reset, and callback journeys still require configured environment values and browser verification. ASP.NET Core token validation and backend authorization remain absent. Legacy frontend scripts that seed `conflumix.frontend.session` must be migrated before those journeys can run again.
+
+## Portability and service scaffolding — 2026-11-28
+
+- Objective: preserve cross-platform development. WSL remains optional OpenCode tooling; Windows PowerShell is a supported environment for running and developing every service, and hosted Supabase is the shared database.
+- Added `.gitattributes` to normalize line endings and keep Windows-native scripts CRLF. Expanded `.gitignore` for Supabase CLI machine-local state (`supabase/.temp/`, `supabase/.branches/`, `supabase/.env`), Python/tool caches, and local .NET settings.
+- Added Windows PowerShell setup and environment-ownership guidance in `docs/DEVELOPMENT.md`; README now links to it and no longer claims the repository is only in the documentation phase.
+- Added a minimal .NET 10 API scaffold in `apps/api` with `GET /` and `GET /health`, standard configuration examples and a README. No domain endpoints, Npgsql usage, JWT validation, or database access were added; those remain pending project decisions.
+- Added a minimal FastAPI scaffold in `services/analytics` with `GET /` and `GET /health`, pinned runtime/test requirements, and a Windows-compatible venv startup guide. No analytical pipeline was added.
+- Added portable Supabase CLI configuration (`supabase/config.jsonc`), a version-controlled migrations directory with a pending-approval note, a placeholder seed, and CLI setup documentation. CLI authentication/link metadata stays outside Git.
+- Verification (2026-11-28): `npm run lint` passed with the same pre-existing `resource-preview.tsx` warning; `npm run typecheck` passed; `npm run build` passed with the environment's known SWC Win32/WASM fallback warnings. `dotnet restore` and `dotnet build` succeeded for `Conflumix.Api.csproj`; `GET /health` returned `{"status":"ok"}` when started through PowerShell 7. Analytics dependencies installed into a local `.venv`; `python -m pytest -q` passed (one Starlette/httpx deprecation warning) and `GET /health` returned `{"status":"ok"}` when started through PowerShell 7. PowerShell 7 also reported Node v24.19.0 and npm 12.2.0 on the Windows path. Supabase CLI 3.4.0 was available through `npx supabase@latest`; no CLI was installed globally and no link/login was performed.
+- Limitations: API and analytics are scaffolds only; no domain endpoints, database connection, JWT validation, applied migrations, or hosted-Supabase integration was tested. No Linux/PowerShell cross-machine matrix or CI exists. Frontend feature code was not changed; existing uncommitted work was preserved. The new `.gitattributes` normalizes line endings so pre-existing CRLF-only diffs no longer appear as content changes; any future checkout uses LF for source files.

@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect,useState } from "react";
-import { readAuthSession,readFrontendSession,type AuthSession } from "@/lib/auth";
+import { getActiveAuthSession,readAuthSession,type AuthSession } from "@/lib/auth";
 import { markAllNotificationsRead,markNotificationRead,notificationEvent,readNotifications } from "@/services/notifications";
 import type { AccountNotification,ActivityMode } from "@/types/account";
 import { PublicShell } from "@/components/public/public-shell";
@@ -10,7 +10,7 @@ const filters:["all"|ActivityMode,string][]=[["all","All notifications"],["new-p
 export function NotificationsPage(){
  const router=useRouter(),[session,setSession]=useState<AuthSession|null>(null),[items,setItems]=useState<AccountNotification[]>([]),[ready,setReady]=useState(false),[filter,setFilter]=useState<"all"|ActivityMode>("all"),[busy,setBusy]=useState(false),[notice,setNotice]=useState("");
  const load=(value:AuthSession)=>setItems(readNotifications(value));
- useEffect(()=>{void readAuthSession().then(value=>{if(!value){router.replace("/auth/login?next=%2Faccount%2Fnotifications");return}setSession(value);load(value);setReady(true)});const sync=()=>{const value=readFrontendSession();if(value)load(value)};window.addEventListener(notificationEvent,sync);return()=>window.removeEventListener(notificationEvent,sync)},[router]);
+ useEffect(()=>{void readAuthSession().then(value=>{if(!value){router.replace("/auth/login?next=%2Faccount%2Fnotifications");return}setSession(value);load(value);setReady(true)});const sync=()=>{const value=getActiveAuthSession();if(value)load(value)};window.addEventListener(notificationEvent,sync);return()=>window.removeEventListener(notificationEvent,sync)},[router]);
  if(!ready||!session)return <PublicShell><div className="route-loading" role="status">Loading notifications…</div></PublicShell>;
  const shown=items.filter(item=>filter==="all"||item.mode===filter),unread=items.filter(item=>!item.read).length;
  function allRead(){setBusy(true);markAllNotificationsRead(session!);load(session!);setBusy(false);setNotice("All notifications marked as read.")}

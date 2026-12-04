@@ -24,10 +24,10 @@
 4. [Target Users and Stakeholders](#4-target-users-and-stakeholders)
 5. [Proposed Solution](#5-proposed-solution)
 6. [Product Goals and Non-Goals](#6-product-goals-and-non-goals)
-7. [New Product Marketplace — Product Requirements](#7-new-product-marketplace--product-requirements)
-8. [Reuse / Old Product Marketplace — Product Requirements](#8-reuse--old-product-marketplace--product-requirements)
-9. [Task & Soft Skills Marketplace — Product Requirements](#9-task--soft-skills-marketplace--product-requirements)
-10. [Donation & Social Impact Network — Product Requirements](#10-donation--social-impact-network--product-requirements)
+7. [TROVE — New Product Marketplace Requirements](#7-trove--new-product-marketplace-requirements)
+8. [RELAY — Pre-Owned Marketplace Requirements](#8-relay--pre-owned-marketplace-requirements)
+9. [FORGE — Task & Skill Marketplace Requirements](#9-forge--task--skill-marketplace-requirements)
+10. [HAVEN — Donation & Social Impact Marketplace Requirements](#10-haven--donation--social-impact-marketplace-requirements)
 11. [Shared Product Behaviors and Cross-Mode Integration](#11-shared-product-behaviors-and-cross-mode-integration)
 12. [Data Science and Analytics Requirements](#12-data-science-and-analytics-requirements)
 13. [Functional Requirements Catalogue](#13-functional-requirements-catalogue)
@@ -91,10 +91,10 @@ The primary source material for this PRD is the official CONFLUMIX project defin
 | Source | Status at time of writing |
 | --- | --- |
 | Project definition / task specification (all four modes) | Available — used as baseline |
-| New Product Marketplace detailed specification | Represented in this PRD; no separate revised file present in repository |
-| Reuse / Old Product Marketplace detailed specification | Represented in this PRD; no separate revised file present in repository |
-| Task & Soft Skills Marketplace specification | Represented in this PRD |
-| Donation & Social Impact Network specification | Represented in this PRD |
+| TROVE (New Product Marketplace) detailed specification | Represented in this PRD; no separate revised file present in repository |
+| RELAY (Pre-Owned Marketplace) detailed specification | Represented in this PRD; no separate revised file present in repository |
+| FORGE (Task & Skill Marketplace) specification | Represented in this PRD |
+| HAVEN (Donation & Social Impact Marketplace) specification | Represented in this PRD |
 | `docs/structure.md` | Inspected |
 | `README.md` | Inspected |
 
@@ -107,10 +107,10 @@ Functional requirements use stable identifiers grouped by module:
 | Prefix | Module |
 | --- | --- |
 | `FR-COM` | Common / shared platform |
-| `FR-NPM` | New Product Marketplace |
-| `FR-RUS` | Reuse / Old Product Marketplace |
-| `FR-TSM` | Task & Soft Skills Marketplace |
-| `FR-DON` | Donation & Social Impact Network |
+| `FR-NPM` | TROVE — New Product Marketplace |
+| `FR-RUS` | RELAY — Pre-Owned Marketplace |
+| `FR-TSM` | FORGE — Task & Skill Marketplace |
+| `FR-DON` | HAVEN — Donation & Social Impact Marketplace |
 | `FR-DS` | Data Science and analytics |
 | `FR-XMD` | Cross-mode integration |
 
@@ -142,10 +142,10 @@ CONFLUMIX is a unified, multi-mode marketplace designed to support different for
 
 The platform has **four finalized marketplace modes**:
 
-1. **New Product Marketplace**
-2. **Reuse / Old Product Marketplace**
-3. **Task & Soft Skills Marketplace**
-4. **Donation & Social Impact Network**
+1. **TROVE** — New Product Marketplace — *Discover Products Worth Having.*
+2. **RELAY** — Pre-Owned Marketplace — *Give Products Another Life.*
+3. **FORGE** — Task & Skill Marketplace — *Turn Skills Into Solutions.*
+4. **HAVEN** — Donation & Social Impact Marketplace — *Connecting Resources With Real Needs.*
 
 Each mode has its own users, business rules, workflows, listing information, and lifecycle. They share appropriate infrastructure and may exchange relevant information through explicitly defined cross-mode transitions.
 
@@ -169,10 +169,10 @@ Revenue generation, SaaS expansion, and commercial reuse are **potential future 
 
 | # | Mode | Exchange Type | Primary Differentiator |
 | --- | --- | --- | --- |
-| 1 | New Product Marketplace | Purchase of new goods | Requirement-aware purchase confidence and safe reversible bulk operations |
-| 2 | Reuse / Old Product Marketplace | Resale of pre-owned/refurbished goods | Transparent repair/price history and data-supported price benchmarks |
-| 3 | Task & Soft Skills Marketplace | Short-term digital tasks | Problem-first publishing and proposal-based selection |
-| 4 | Donation & Social Impact Network | Donation of usable resources | Rule-based urgency matching and recorded social impact |
+| 1 | TROVE (New Product Marketplace) | Purchase of new goods | Requirement-aware purchase confidence and safe reversible bulk operations |
+| 2 | RELAY (Pre-Owned Marketplace) | Resale of pre-owned/refurbished goods, including trader and imported-goods activity | Transparent repair/price history and data-supported price benchmarks |
+| 3 | FORGE (Task & Skill Marketplace) | Short-term remote tasks | Problem-first publishing and proposal-based selection |
+| 4 | HAVEN (Donation & Social Impact Marketplace) | Donation of usable resources and matching with verified needs | Rule-based urgency matching and recorded social impact |
 
 ---
 
@@ -284,19 +284,19 @@ The intended product includes the following shared capabilities, applied where a
 
 These capabilities must **not** be implemented identically in every mode if the underlying business rules differ.
 
-### 5.2 New Product Marketplace
+### 5.2 TROVE (New Product Marketplace)
 
 Supports the listing, discovery, evaluation, and purchase of new products. Distinguishing mechanisms: category-specific requirement checks, explainable purchase-confidence summaries, requirement-aware alternatives, safe reversible bulk operations, purchase-failure prevention, and a defined lifecycle for products that may later enter reuse or donation modes.
 
-### 5.3 Reuse / Old Product Marketplace
+### 5.3 RELAY (Pre-Owned Marketplace)
 
 Supports used, pre-owned, refurbished, and surplus products. Distinguishing mechanisms: repair-history disclosure, temporary reservation locks following accepted offers, price-history visualization, category-specific handover checklists, data-supported fair-market price benchmarks, turnover analysis, and transitions into donation when appropriate.
 
-### 5.4 Task & Soft Skills Marketplace
+### 5.4 FORGE (Task & Skill Marketplace)
 
 Supports short-term digital tasks and problem-solving opportunities. Organized around **the problem or task being offered**, not around automatically ranking or assigning skilled workers. Task owners publish problems and select from proposals; solvers discover opportunities and apply.
 
-### 5.5 Donation & Social Impact Network
+### 5.5 HAVEN (Donation & Social Impact Marketplace)
 
 Supports donations and resource requests, including surplus supplies, usable goods, and community needs. Supports donation listings, resource requests, verification states, claims, allocation, reservation, handover, urgency, and impact reporting. The initial project **does not** include real-money donations or a logistics fleet.
 
@@ -340,9 +340,9 @@ Commercial scalability and SaaS potential are **future opportunities**, not requ
 
 ---
 
-## 7. New Product Marketplace — Product Requirements
+## 7. TROVE — New Product Marketplace Requirements
 
-The New Product Marketplace specification referenced by the team is treated as authoritative for this module. The requirements below preserve its intent.
+The TROVE (New Product Marketplace) specification referenced by the team is treated as authoritative for this module. The requirements below preserve its intent.
 
 ### 7.1 Seller Profiles and Storefronts
 
@@ -420,9 +420,9 @@ Transitions must preserve relevant product identity and history where appropriat
 
 ---
 
-## 8. Reuse / Old Product Marketplace — Product Requirements
+## 8. RELAY — Pre-Owned Marketplace Requirements
 
-The Reuse / Old Product Marketplace specification referenced by the team is treated as authoritative for this module. The requirements below preserve its intent.
+The RELAY (Pre-Owned Marketplace) specification referenced by the team is treated as authoritative for this module. The requirements below preserve its intent, including support for both individual sellers and traders dealing in used and imported products.
 
 ### 8.1 Seller Types and Profiles
 
@@ -486,11 +486,11 @@ Preserve the intended foundations for listing lifecycle management; demo checkou
 
 ### 8.10 Reuse-to-Donation Transition
 
-An eligible unsold or no-longer-needed used item may be transferred into the Donation & Social Impact Network through a guided handoff. The transition should preserve relevant item information while applying the target mode's own listing and allocation rules.
+An eligible unsold or no-longer-needed RELAY item may be transferred into HAVEN through a guided handoff. The transition should preserve relevant item information while applying HAVEN's own resource, claim, allocation, and handover rules.
 
 ---
 
-## 9. Task & Soft Skills Marketplace — Product Requirements
+## 9. FORGE — Task & Skill Marketplace Requirements
 
 ### 9.1 Purpose
 
@@ -522,7 +522,7 @@ The initial project excludes: automatic skill matching; automatic solver assignm
 
 ---
 
-## 10. Donation & Social Impact Network — Product Requirements
+## 10. HAVEN — Donation & Social Impact Marketplace Requirements
 
 ### 10.1 Purpose
 
@@ -636,7 +636,7 @@ Planned stack: Python; Pandas; NumPy; Matplotlib; Seaborn; FastAPI for the separ
 
 Analytics must consider missing values; duplicate records; inconsistent categories and capitalization; invalid prices or dates; abnormal values; inconsistent location information; insufficient sample sizes; and inconsistent or incomplete transaction records. Derived metrics must use **documented definitions** and suitable source data.
 
-### 12.3 New Product Marketplace Analytics
+### 12.3 TROVE Marketplace Analytics
 
 Potential analyses: product demand and supply; category activity; sales and transaction trends; seller activity; return rates and reasons; recurring purchase-failure patterns; and relevant corrective alerts.
 
@@ -741,7 +741,7 @@ Each requirement lists: **ID**, **Title**, **Description**, **Priority**, **Modu
 - *Acceptance criteria:* Eligible items can transition; ineligible transitions are rejected with explanation; duplicate active listings are prevented.
 - *Dependencies/Limitations:* See §11.4 and FR-XMD requirements.
 
-### 13.2 New Product Marketplace (`FR-NPM`)
+### 13.2 TROVE — New Product Marketplace (`FR-NPM`)
 
 | ID | Title | Priority |
 | --- | --- | --- |
@@ -868,7 +868,7 @@ Each requirement lists: **ID**, **Title**, **Description**, **Priority**, **Modu
 - *Acceptance criteria:* Only eligible products can transition; identity/history is preserved; ownership transfer requires user action and confirmation; no duplicate active listing results.
 - *Dependencies/Limitations:* See FR-XMD-001.
 
-### 13.3 Reuse / Old Product Marketplace (`FR-RUS`)
+### 13.3 RELAY — Pre-Owned Marketplace (`FR-RUS`)
 
 | ID | Title | Priority |
 | --- | --- | --- |
@@ -972,7 +972,7 @@ Each requirement lists: **ID**, **Title**, **Description**, **Priority**, **Modu
 - *Description:* Support a demonstrative checkout and order status for reuse transactions.
 - *Acceptance criteria:* A simulated order can be created after an accepted offer; status is visible; process is clearly demonstrative.
 
-### 13.4 Task & Soft Skills Marketplace (`FR-TSM`)
+### 13.4 FORGE — Task & Skill Marketplace (`FR-TSM`)
 
 | ID | Title | Priority |
 | --- | --- | --- |
@@ -1026,7 +1026,7 @@ Each requirement lists: **ID**, **Title**, **Description**, **Priority**, **Modu
 - *Description:* Provide a minimal solver profile without requiring professional-profile building.
 - *Acceptance criteria:* A solver can participate with minimal profile data; posting tasks does not depend on solver profile completeness.
 
-### 13.5 Donation & Social Impact Network (`FR-DON`)
+### 13.5 HAVEN — Donation & Social Impact Marketplace (`FR-DON`)
 
 | ID | Title | Priority |
 | --- | --- | --- |

@@ -1,0 +1,6 @@
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  // Portable project identifier. Machine-specific link/auth state lives in
+  // supabase/.temp/ and is ignored by Git.
+  "project_id": "conflumix"
+}

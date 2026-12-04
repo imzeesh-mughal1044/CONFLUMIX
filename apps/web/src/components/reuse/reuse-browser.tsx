@@ -214,7 +214,7 @@ export function ReuseBrowser() {
           <Breadcrumb current="Browse Reuse Listings" />
           <header className="reuse-browse__heading">
             <div>
-              <p className="section-kicker">Reuse marketplace</p>
+              <p className="section-kicker">RELAY · Pre-Owned Marketplace</p>
               <h1>Browse Reuse Listings</h1>
               <p>
                 Search and refine the available demo catalogue. Condition and

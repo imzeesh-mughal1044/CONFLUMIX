@@ -1,0 +1,4 @@
+# Supabase CLI machine-local state. Never commit link/auth metadata.
+.temp/
+.branches/
+.env

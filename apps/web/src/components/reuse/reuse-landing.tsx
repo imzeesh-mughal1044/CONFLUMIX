@@ -45,15 +45,15 @@ export function ReuseLanding() {
         <section className="reuse-hero">
           <div className="page-container reuse-hero__grid">
             <div>
-              <p className="section-kicker">Reuse marketplace</p>
-              <h1>Discover Pre-Owned, Refurbished and Surplus Items.</h1>
+              <p className="section-kicker">RELAY · Pre-Owned Marketplace</p>
+              <h1>Give Products Another Life.</h1>
               <p>
                 Search second-hand and refurbished products offered through
                 CONFLUMIX&apos;s local marketplace.
               </p>
               <form className="reuse-search" onSubmit={submit}>
                 <label className="sr-only" htmlFor="reuse-landing-search">
-                  Search Reuse products
+                  Search RELAY products
                 </label>
                 <Icon name="search" />
                 <input
@@ -72,7 +72,7 @@ export function ReuseLanding() {
                     <Icon name="close" />
                   </button>
                 )}
-                <button type="submit">Search Reuse</button>
+                <button type="submit">Search RELAY</button>
               </form>
               <div className="reuse-hero__actions">
                 <Link className="button button--primary" href="/reuse/browse">

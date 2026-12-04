@@ -1,10 +1,10 @@
 import type { MarketplaceListing, MarketplaceMode } from "@/types/marketplace";
 
 export const modeMeta: Record<MarketplaceMode, { label: string; short: string; description: string }> = {
-  "new-products": { label: "New Product Marketplace", short: "New Products", description: "Newly listed essentials from local sellers and businesses." },
-  reuse: { label: "Reuse / Old Product Marketplace", short: "Reuse", description: "Pre-owned, refurbished, and surplus items ready for another chapter." },
-  tasks: { label: "Task & Soft Skills Marketplace", short: "Tasks", description: "Practical short-term opportunities built around real problems and outcomes." },
-  donations: { label: "Donation & Social Impact Network", short: "Donations", description: "Useful resources connected thoughtfully with community needs." },
+  "new-products": { label: "TROVE", short: "TROVE", description: "Discover Products Worth Having. New products from local sellers and businesses." },
+  reuse: { label: "RELAY", short: "RELAY", description: "Give Products Another Life. Pre-owned, refurbished, surplus, and imported goods from individuals and traders." },
+  tasks: { label: "FORGE", short: "FORGE", description: "Turn Skills Into Solutions. Short remote tasks connecting task owners with skilled individuals." },
+  donations: { label: "HAVEN", short: "HAVEN", description: "Connecting Resources With Real Needs through eligible organizations, donors, and community support." },
 };
 
 export const localities = ["DHA Phase 6", "Gulberg", "Johar Town", "Model Town", "Wapda Town"] as const;

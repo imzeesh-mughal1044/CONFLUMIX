@@ -140,7 +140,7 @@ function DashboardContent({ state }: { state: Extract<DashboardState, { kind: "r
           </div>
           <div className="dashboard-primary-actions">
             {state.configured ? <Link className="button button--primary" href="/reuse/sell/new">Create Reuse listing</Link> : <Link className="button button--primary" href="/dashboard/seller-center/reuse/categories">Configure Reuse</Link>}
-            <Link className="button button--secondary" href="/reuse">View Reuse marketplace</Link>
+            <Link className="button button--secondary" href="/reuse">View RELAY · Pre-Owned Marketplace</Link>
           </div>
         </header>
 

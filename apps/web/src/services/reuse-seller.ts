@@ -1,6 +1,6 @@
 import { reuseCategories } from "@/data/reuse";
 import { reuseAttributeDefinitions } from "@/data/reuse-attributes";
-import { readFrontendSession } from "@/lib/auth";
+import { getActiveAuthSession } from "@/lib/auth";
 import { readSellerSetup, saveSellerSetup } from "@/services/seller-setup";
 
 export const reuseConfigurationEvent = "conflumix-reuse-configuration";
@@ -17,7 +17,7 @@ export function readReuseConfiguration() {
 }
 
 export function saveReuseConfiguration(categories: string[]) {
-  if (!readFrontendSession())
+  if (!getActiveAuthSession())
     throw new Error("Your session expired. Sign in again before saving.");
   const valid = Array.from(new Set(categories)).filter((value) =>
     reuseCategories.includes(value as (typeof reuseCategories)[number]),
