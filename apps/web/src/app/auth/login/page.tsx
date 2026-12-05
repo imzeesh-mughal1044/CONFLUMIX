@@ -52,7 +52,6 @@ function LoginContent() {
   const [failure, setFailure] = useState("");
   const [loading, setLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
-  const [remember, setRemember] = useState(false);
   const next = safeReturnPath(params.get("next"), DEFAULT_AUTH_REDIRECT);
   const nextQuery = next !== DEFAULT_AUTH_REDIRECT ? `?next=${encodeURIComponent(next)}` : "";
   const callbackError = callbackErrorMessage(params.get("error"));
@@ -63,7 +62,7 @@ function LoginContent() {
     setFailure("");
     setGoogleLoading(true);
     try {
-      const result = await signInWithGoogle(next, remember);
+      const result = await signInWithGoogle(next);
       if (result === "authenticated") {
         await syncAuthProfile();
         router.replace(next);
@@ -91,7 +90,7 @@ function LoginContent() {
 
     setLoading(true);
     try {
-      await signInAccount(email, password, remember);
+      await signInAccount(email, password);
       await syncAuthProfile();
       router.replace(next);
       router.refresh();
@@ -145,8 +144,7 @@ function LoginContent() {
           error={errors.password}
           disabled={busy}
         />
-        <div className="form-row">
-          <label className="checkbox"><input type="checkbox" checked={remember} onChange={(event) => setRemember(event.target.checked)} disabled={busy} />Remember me</label>
+        <div className="form-row form-row--end">
           <Link href={`/auth/forgot-password${nextQuery}`}>Forgot password?</Link>
         </div>
         <SubmitButton loading={loading} disabled={googleLoading}>Sign in</SubmitButton>
