@@ -3,6 +3,7 @@ import { ensureAuthProfile, ProfileSyncError, type AuthProfile } from "./auth-ap
 import { DEFAULT_AUTH_REDIRECT, safeReturnPath } from "./routes";
 import { getBrowserClient } from "./supabase/client";
 import { supabaseConfigured } from "./supabase/config";
+import { clearRememberMePreference, getRememberMePreference, setRememberMePreference } from "./supabase/session-persistence";
 
 export type { AuthSession } from "./auth-session";
 export { safeReturnPath };
@@ -51,9 +52,16 @@ export async function readAuthSession(): Promise<AuthSession | null> {
   return activeSession;
 }
 
-export async function signInAccount(email: string, password: string) {
-  const { error } = await getAuthClient().auth.signInWithPassword({ email, password });
-  if (error) throw new Error("We couldn't sign you in with those details. Check them and try again.");
+export async function signInAccount(email: string, password: string, remember = false) {
+  const previousPreference = getRememberMePreference();
+  setRememberMePreference(remember);
+  try {
+    const { error } = await getAuthClient().auth.signInWithPassword({ email, password });
+    if (error) throw error;
+  } catch {
+    setRememberMePreference(previousPreference);
+    throw new Error("We couldn't sign you in with those details. Check them and try again.");
+  }
   await readAuthSession();
   dispatchAuthSessionEvent();
 }
@@ -108,30 +116,38 @@ export async function readAuthProfile(): Promise<AuthProfile | null> {
   return activeProfile;
 }
 
-export async function signInWithGoogle(next = DEFAULT_AUTH_REDIRECT) {
+export async function signInWithGoogle(next = DEFAULT_AUTH_REDIRECT, remember = false) {
   const client = getAuthClient();
   const { data: existing, error: sessionError } = await client.auth.getSession();
   if (!sessionError && existing.session?.access_token) {
     return "authenticated" as const;
   }
 
+  const previousPreference = getRememberMePreference();
+  setRememberMePreference(remember);
   const redirectTo = `${window.location.origin}/auth/callback?next=${encodeURIComponent(safeReturnPath(next))}`;
-  const { error } = await client.auth.signInWithOAuth({
-    provider: "google",
-    options: {
-      redirectTo,
-      queryParams: {
-        prompt: "select_account",
+  try {
+    const { error } = await client.auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        redirectTo,
+        queryParams: {
+          prompt: "select_account",
+        },
       },
-    },
-  });
-  if (error) throw new Error("We couldn't open Google sign-in. Try again.");
+    });
+    if (error) throw error;
+  } catch {
+    setRememberMePreference(previousPreference);
+    throw new Error("We couldn't open Google sign-in. Try again.");
+  }
   return "redirecting" as const;
 }
 
 export async function signOutAccount() {
   const { error } = await getAuthClient().auth.signOut();
   if (error) throw error;
+  clearRememberMePreference();
   activeSession = null;
   activeProfile = null;
   dispatchAuthSessionEvent();
