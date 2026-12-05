@@ -9,6 +9,7 @@ import { StatusPanel } from "@/components/auth/status-panel";
 import { authSessionEvent, errorMessage, getAuthClient, readAuthSession, safeReturnPath, signInWithGoogle, syncAuthProfile } from "@/lib/auth";
 import { DEFAULT_AUTH_REDIRECT } from "@/lib/routes";
 import { validateEmail, validatePassword } from "@/lib/validation";
+import { setRememberMePreference } from "@/lib/supabase/session-persistence";
 
 function RegisterContent() {
   const router = useRouter();

@@ -1,0 +1,1594 @@
+# Conflumix Security
+
+> Source: `Conflumix_Security.docx`. This is the team's security checklist for the Computer Networks project. Its controls are requirements and review items; their presence here does not establish that they are implemented or verified.
+
+## 1. SECURE DEVELOPMENT & CODE HYGIENE
+
+### 1.1 Secure by Design
+
+- Consider security requirements during every stage of application development.
+- Review potential security risks before implementing new features.
+- Address identified security weaknesses before releasing the application.
+
+### 1.2 Principle of Least Privilege
+
+- Give users and application services only the permissions required for their tasks.
+- Restrict unnecessary administrative and database privileges.
+- Review existing permissions and remove unnecessary access.
+
+### 1.3 Server-Side Validation
+
+- Validate all incoming requests on the backend.
+- Do not rely only on React forms or frontend validation.
+- Reject invalid or unauthorized requests before processing application data.
+
+### 1.4 Secure Coding Standards
+
+- Follow established security practices for React, C#, Python, and database development.
+- Use existing framework security features instead of unnecessary custom implementations.
+- Review source code for insecure practices and potential vulnerabilities.
+
+### 1.5 AI-Generated Code Review
+
+- Review AI-generated code before integrating it into the application.
+- Check generated code for security vulnerabilities and incorrect implementations.
+- Test important functionality before approving AI-generated changes.
+
+### 1.6 No Hardcoded Credentials
+
+- Keep passwords, API keys, and database credentials outside source code.
+- Use environment variables or secure application configuration for sensitive values.
+- Check existing project files for accidentally hardcoded credentials.
+
+### 1.7 Error Handling
+
+- Display simple and appropriate error messages to users.
+- Prevent stack traces and internal implementation details from appearing in responses.
+- Record necessary technical error information in protected server logs.
+
+### 1.8 Code Review
+
+- Review important source code changes before merging them into the project.
+- Pay particular attention to authentication, authorization, and database operations.
+- Resolve identified security issues before approving changes.
+
+### 1.9 Environment Separation
+
+- Maintain separate configurations for development, testing, and production.
+- Avoid using production credentials and private user data during development.
+- Ensure development and debugging settings are disabled in production.
+
+### 1.10 Security Requirements Tracking
+
+- Maintain a checklist of the application's security requirements.
+- Record the implementation and verification status of each security control.
+- Review outstanding security requirements before deployment.
+
+## 2. INJECTION & INPUT SECURITY
+
+### 2.1 SQL Injection Protection
+
+- Use parameterized SQL queries or safe ORM methods for database operations.
+- Avoid constructing SQL queries by concatenating user input.
+- Review existing database queries for unsafe input handling.
+
+### 2.2 NoSQL Injection Protection
+
+- If NoSQL services are used, validate incoming query structures and values.
+- Use safe query builders instead of accepting unrestricted user-defined queries.
+- Reject unexpected query operators and unsupported input structures.
+
+### 2.3 XSS Protection (Cross-Site Scripting)
+
+- Treat user-generated content as untrusted information.
+- Escape output according to the context in which it is displayed.
+- Sanitize permitted HTML before rendering it in the browser.
+
+### 2.4 DOM-Based XSS Protection
+
+- Preserve React's automatic escaping of user-generated text.
+- Avoid inserting untrusted information directly into the browser DOM.
+- Restrict unsafe HTML rendering and review existing DOM manipulation code.
+
+### 2.5 CSRF Protection (Cross-Site Request Forgery)
+
+- Protect state-changing requests that use cookie-based authentication with appropriate CSRF controls.
+- Use existing framework anti-forgery features where applicable.
+- Verify that unauthorized cross-site requests cannot modify application data.
+
+### 2.6 Command Injection Protection
+
+- Avoid constructing operating system commands using raw user input.
+- Prefer existing application libraries instead of executing system commands.
+- Validate permitted arguments when external command execution is necessary.
+
+### 2.7 SSTI Protection (Server-Side Template Injection)
+
+- Keep server-side template definitions separate from user-provided information.
+- Never compile or execute user input as template expressions.
+- Review existing template processing features where applicable.
+
+### 2.8 SSRF Protection (Server-Side Request Forgery)
+
+- Restrict server-side requests to approved external destinations.
+- Block unauthorized requests to internal services and private network addresses.
+- Validate user-provided URLs and redirected destinations before accessing them.
+
+### 2.9 Path Traversal Protection
+
+- Avoid using unrestricted user-provided file paths.
+- Verify that resolved file paths remain inside approved storage directories.
+- Reject requests attempting to access unauthorized files or directories.
+
+### 2.10 XML External Entity Protection (XXE)
+
+- If XML processing is used, disable external entity resolution and unsafe DTD processing.
+- Use securely configured XML parsing libraries.
+- Reject unsupported or unsafe XML documents.
+
+### 2.11 Input Allowlisting
+
+- Define accepted input types, formats, ranges, and values for application fields.
+- Accept only inputs that meet the defined validation requirements.
+- Reject unexpected values and unsupported input formats.
+
+### 2.12 Input Length Limits
+
+- Define appropriate minimum and maximum lengths for input fields.
+- Reject oversized inputs before performing expensive processing.
+- Apply input length restrictions on both frontend and backend.
+
+### 2.13 File Upload Validation
+
+- Validate uploaded file extensions, MIME types, and actual file signatures.
+- Apply appropriate maximum file size restrictions.
+- Reject unsupported, invalid, or potentially unsafe files.
+
+### 2.14 HTML Sanitization
+
+- Sanitize user-generated HTML where rich-text content is supported.
+- Remove unsafe scripts, event handlers, and unsupported HTML elements.
+- Use trusted sanitization libraries instead of custom filtering methods.
+
+### 2.15 ReDoS Protection
+
+- Review existing regular expressions for patterns that may cause excessive processing.
+- Apply input length limits before regular expression validation.
+- Use safe regular expressions and execution timeouts where supported.
+
+### 2.16 Request Content-Type Validation
+
+- Define accepted content types for existing API endpoints.
+- Reject unsupported or unexpected request content types.
+- Validate request bodies according to their declared and expected formats.
+
+### 2.17 HTTP Method Validation
+
+- Allow only the HTTP methods required by each API endpoint.
+- Reject unsupported methods using appropriate HTTP responses.
+- Ensure state-changing operations are not performed through GET requests.
+
+### 2.18 Mass Assignment Protection
+
+- Explicitly define which fields users are permitted to submit or modify.
+- Use dedicated request models or DTOs for incoming application data.
+- Prevent users from modifying restricted properties such as roles and account permissions.
+
+## 3. AUTHENTICATION & IDENTITY SECURITY
+
+### 3.1 Secure User Registration
+
+- Validate all required registration information before creating user accounts.
+- Apply appropriate restrictions to prevent automated registration abuse.
+- Prevent users from assigning themselves unauthorized roles during registration.
+
+### 3.2 Strong Password Policy
+
+- Define appropriate minimum and maximum password lengths.
+- Reject commonly used or compromised passwords where supported.
+- Apply password requirements consistently during registration and password changes.
+
+### 3.3 Password Hashing
+
+- Store passwords using Argon2id or an appropriately configured bcrypt implementation.
+- Never store user passwords in plain text or reversible encryption.
+- Use trusted password-hashing libraries instead of custom hashing methods.
+
+### 3.4 Password Salt
+
+- Use a unique cryptographic salt for each stored password.
+- Allow the trusted password-hashing library to generate and manage salts.
+- Avoid using fixed or shared salts across user accounts.
+
+### 3.5 Long Password DoS Protection
+
+- Define a reasonable maximum password length.
+- Validate password length before performing computationally expensive hashing.
+- Reject excessively long passwords without unnecessary processing.
+
+### 3.6 Multi-Factor Authentication (MFA)
+
+- Require additional authentication for sensitive accounts and operations where applicable.
+- Use trusted authentication services or existing framework features.
+- Verify that protected operations cannot bypass required MFA checks.
+
+### 3.7 Email Verification
+
+- Verify user email ownership during account registration.
+- Use secure, expiring verification tokens or links.
+- Restrict features requiring verified accounts until email verification is completed.
+
+### 3.8 Secure Password Reset
+
+- Generate secure, random, single-use password-reset tokens.
+- Apply appropriate expiration periods to password-reset links.
+- Invalidate reset tokens after use and revoke existing sessions after a successful password reset.
+
+### 3.9 Login Rate Limiting
+
+- Restrict repeated login attempts within a defined period.
+- Apply appropriate account-based and IP-based request limits.
+- Monitor repeated authentication failures for possible brute-force activity.
+
+### 3.10 Account Lockout Protection
+
+- Apply temporary restrictions after repeated unsuccessful login attempts.
+- Avoid permanent account lockouts that could be abused by unauthorized users.
+- Provide a secure way for legitimate users to recover account access.
+
+### 3.11 Session Management
+
+- Use secure session identifiers or trusted authentication mechanisms.
+- Manage authenticated sessions through existing backend security features.
+- Prevent unauthorized access through invalid or expired sessions.
+
+### 3.12 Session Expiration
+
+- Define appropriate idle and absolute session expiration periods.
+- Enforce session expiration through the backend.
+- Require users to authenticate again when their sessions expire.
+
+### 3.13 Session Invalidation
+
+- Invalidate authenticated sessions when users log out.
+- Revoke existing sessions after password changes or important security events.
+- Ensure invalidated sessions cannot access protected application resources.
+
+### 3.14 Session Fixation Protection
+
+- Generate new session identifiers after successful authentication.
+- Renew session identifiers when user privileges change.
+- Prevent previously issued session identifiers from being reused after renewal.
+
+### 3.15 Secure Cookie Attributes
+
+- Configure authentication cookies with HttpOnly and Secure attributes.
+- Apply appropriate SameSite settings according to application requirements.
+- Review cookie configurations before deploying the application.
+
+### 3.16 JWT Security
+
+- If JWT authentication is used, verify token signatures before accepting requests.
+- Validate token expiration, issuer, audience, and permitted signing algorithms.
+- Reject invalid, expired, or incorrectly signed tokens.
+
+### 3.17 JWT Secret Management
+
+- Store JWT signing keys in secure backend configuration.
+- Restrict access to signing keys and prevent frontend exposure.
+- Support secure key rotation and replace compromised signing keys.
+
+### 3.18 Refresh Token Security
+
+- Use secure, expiring, and revocable refresh tokens where applicable.
+- Rotate refresh tokens and detect unauthorized token reuse.
+- Revoke affected token sessions when suspicious reuse is detected.
+
+### 3.19 Token Revocation
+
+- Provide a mechanism to revoke compromised or invalid authentication tokens.
+- Revoke relevant tokens after logout, password changes, or security incidents.
+- Verify that revoked tokens cannot access protected resources.
+
+### 3.20 No Sensitive LocalStorage Tokens
+
+- Avoid storing sensitive authentication tokens in localStorage or sessionStorage.
+- Use secure authentication storage appropriate to the existing application architecture.
+- Review frontend code for unnecessarily exposed session credentials.
+
+### 3.21 Reauthentication for Sensitive Actions
+
+- Require renewed authentication before critical account or administrative operations.
+- Verify the user's identity before changing sensitive account information.
+- Prevent sensitive operations when the required reauthentication has not been completed.
+
+## 4. AUTHORIZATION & ACCESS CONTROL
+
+### 4.1 Role-Based Access Control (RBAC)
+
+- Define permissions according to existing application user roles.
+- Assign users only the permissions required for their responsibilities.
+- Enforce role-based restrictions through the backend.
+
+### 4.2 Server-Side Permissions
+
+- Verify user permissions before performing protected operations.
+- Do not rely on frontend buttons or navigation restrictions for security.
+- Reject requests when the authenticated user lacks the required permissions.
+
+### 4.3 BOLA/IDOR Protection
+
+- Verify resource ownership and access permissions whenever an object ID is used.
+- Prevent users from accessing another user's private records by changing resource identifiers.
+- Apply object-level authorization to viewing, updating, deleting, and downloading records.
+
+### 4.4 Broken Function-Level Authorization Protection
+
+- Restrict privileged application functions to authorized roles.
+- Verify permissions before executing administrative or restricted API operations.
+- Prevent ordinary users from accessing privileged functions through direct API requests.
+
+### 4.5 Object Property-Level Authorization
+
+- Define which database fields users are permitted to view or modify.
+- Exclude restricted properties from unauthorized API responses.
+- Prevent users from changing protected fields through submitted requests.
+
+### 4.6 Row-Level Security (RLS)
+
+- Apply database-level row access policies where supported.
+- Restrict access to records according to user ownership and authorized permissions.
+- Verify that users cannot retrieve private records belonging to other accounts.
+
+### 4.7 Administrative Access Protection
+
+- Restrict administrative dashboards and functions to authorized accounts.
+- Verify administrative permissions on the backend before performing sensitive actions.
+- Prevent ordinary users from accessing restricted administrative endpoints.
+
+### 4.8 Ownership Verification
+
+- Verify resource ownership or explicitly granted access before performing protected operations.
+- Apply ownership checks to viewing, updating, deleting, and downloading private records.
+- Reject unauthorized requests even when valid resource identifiers are provided.
+
+### 4.9 Permission Checks on Every API
+
+- Independently verify permissions for every protected API request.
+- Avoid relying on previous requests or frontend access restrictions.
+- Return appropriate authorization errors when access is denied.
+
+### 4.10 Privilege Escalation Protection
+
+- Prevent users from assigning themselves higher roles or permissions.
+- Restrict role and permission changes to explicitly authorized accounts.
+- Review account update endpoints for unauthorized privilege changes.
+
+### 4.11 Default Deny Policy
+
+- Deny access to protected resources unless permission is explicitly granted.
+- Define access requirements for new application features and endpoints.
+- Ensure missing or invalid permission configurations do not grant unauthorized access.
+
+### 4.12 Permission Separation
+
+- Maintain separate permissions for users, moderators, administrators, and service accounts where applicable.
+- Avoid sharing administrative privileges with ordinary application accounts.
+- Review existing role configurations to prevent unnecessary permission overlap.
+
+## 5. API & BACKEND SECURITY
+
+### 5.1 API Authentication
+
+- Require valid authentication for all protected API endpoints.
+- Verify authentication credentials before processing protected requests.
+- Reject requests containing missing, invalid, or expired credentials.
+
+### 5.2 API Authorization
+
+- Verify user permissions independently for every protected API request.
+- Apply role-based and resource-level authorization where required.
+- Prevent authenticated users from performing operations outside their permissions.
+
+### 5.3 API Rate Limiting
+
+- Apply appropriate request limits across existing API endpoints.
+- Use stricter limits for authentication and other sensitive operations.
+- Reject excessive requests using appropriate rate-limit responses.
+
+### 5.4 API Request Size Limits
+
+- Define maximum request body sizes for existing API endpoints.
+- Reject oversized payloads before unnecessary processing.
+- Apply appropriate size restrictions through backend and hosting configurations.
+
+### 5.5 API Schema Validation
+
+- Define expected request and response structures for existing APIs.
+- Validate required fields, data types, and permitted values before processing requests.
+- Reject malformed requests and prevent unexpected information from appearing in responses.
+
+### 5.6 API Version Control
+
+- Maintain controlled versions of existing API endpoints where applicable.
+- Document important changes to API request and response structures.
+- Retire unsupported API versions when they are no longer required.
+
+### 5.7 API Inventory Management
+
+- Maintain a documented list of active application endpoints.
+- Review existing APIs for unused, outdated, or forgotten endpoints.
+- Remove or disable endpoints that are no longer required.
+
+### 5.8 API Error Protection
+
+- Return appropriate error messages without exposing internal implementation details.
+- Prevent database errors, stack traces, and credentials from appearing in API responses.
+- Keep necessary technical error information in protected backend logs.
+
+### 5.9 API Key Security
+
+- Store private API keys in secure backend configuration.
+- Restrict API key permissions according to integration requirements.
+- Ensure private API keys are not exposed in React files or public repositories.
+
+### 5.10 Replay Attack Protection
+
+- Use appropriate replay protection for sensitive API operations.
+- Apply timestamps, nonces, or short-lived credentials where required.
+- Reject unauthorized repeated or outdated requests where applicable.
+
+### 5.11 Idempotency Protection
+
+- Prevent duplicate processing of sensitive application operations.
+- Use idempotency keys or existing database constraints where appropriate.
+- Verify that repeated requests do not create unintended duplicate records or transactions.
+
+### 5.12 Mass Request Protection
+
+- Restrict excessive bulk operations and large record retrieval requests.
+- Apply pagination and appropriate maximum record limits.
+- Verify user permissions before processing bulk data operations.
+
+### 5.13 Sensitive Business Flow Protection
+
+- Identify important application operations that could be abused through automation.
+- Apply appropriate request limits and verification to sensitive workflows.
+- Prevent users from bypassing required steps or restrictions in existing business processes.
+
+### 5.14 Unsafe Third-Party API Protection
+
+- Treat information received from external APIs as untrusted data.
+- Validate third-party responses before processing or storing them.
+- Handle external service failures without exposing private application information.
+
+### 5.15 HTTP Response Security
+
+- Return only the information required by the requested application feature.
+- Prevent credentials, restricted database fields, and internal configuration from appearing in responses.
+- Use appropriate HTTP status codes and response content types.
+
+### 5.16 API Documentation Protection
+
+- Restrict private API documentation to authorized project members.
+- Disable unnecessary internal testing endpoints in production.
+- Ensure API documentation does not expose credentials or confidential configuration.
+
+## 6. DATABASE & DATA SECURITY
+
+### 6.1 Parameterized Database Queries
+
+- Use parameterized queries or safe ORM methods for database operations.
+- Avoid directly concatenating user input into database queries.
+- Review existing database access code for unsafe query construction.
+
+### 6.2 Database Access Restrictions
+
+- Restrict direct database access to authorized application services and administrators.
+- Avoid exposing database ports directly to the public internet.
+- Review existing database and hosting access configurations.
+
+### 6.3 Database Least Privilege
+
+- Give database accounts only the permissions required for their operations.
+- Separate application database permissions from administrative permissions where practical.
+- Remove unnecessary database privileges from existing accounts.
+
+### 6.4 Database Encryption at Rest
+
+- Use available database or hosting encryption features for sensitive stored information.
+- Encrypt database backups containing confidential or personal information.
+- Protect encryption keys from unauthorized access.
+
+### 6.5 Encryption in Transit
+
+- Use encrypted connections between backend services and databases.
+- Enable secure database connection settings where supported.
+- Verify server certificates and avoid unnecessary unencrypted database connections.
+
+### 6.6 Sensitive Data Minimization
+
+- Store only the information required by existing application features.
+- Avoid collecting unnecessary personal or confidential information.
+- Review existing database fields for unnecessary sensitive data storage.
+
+### 6.7 Sensitive Data Masking
+
+- Mask sensitive information when full values are not required.
+- Restrict access to complete sensitive values to authorized users.
+- Prevent unnecessary personal information from appearing in application responses and reports.
+
+### 6.8 Database Row-Level Security
+
+- Apply record-level database access policies where supported.
+- Restrict database records according to user ownership and authorized permissions.
+- Test existing policies to ensure private records cannot be accessed without permission.
+
+### 6.9 Database Audit Logging
+
+- Record important database changes and administrative operations where supported.
+- Include relevant action details, timestamps, and responsible accounts.
+- Avoid recording passwords, credentials, or unnecessary confidential information.
+
+### 6.10 Database Backup Security
+
+- Restrict database backup access to authorized project members and services.
+- Protect backup files against unauthorized modification and disclosure.
+- Store backups using secure storage and appropriate encryption.
+
+### 6.11 Backup Restoration Testing
+
+- Verify that existing database backups are available and usable.
+- Test database restoration using an appropriate non-production environment.
+- Confirm that important application records can be recovered successfully.
+
+### 6.12 Database Connection Security
+
+- Store database connection strings and credentials in secure backend configuration.
+- Prevent database credentials from appearing in frontend code or public repositories.
+- Review existing database connection settings for insecure configurations.
+
+### 6.13 Transaction Integrity
+
+- Use database transactions for operations involving multiple related data changes.
+- Roll back incomplete transactions when an operation fails.
+- Verify that critical operations do not leave inconsistent or incomplete records.
+
+### 6.14 Data Retention Policy
+
+- Define appropriate retention periods for personal and sensitive application information.
+- Avoid retaining outdated records without a valid application requirement.
+- Review existing stored information according to defined retention requirements.
+
+### 6.15 Secure Data Deletion
+
+- Verify user permissions before deleting protected application records.
+- Remove unnecessary data according to defined retention and deletion procedures.
+- Handle related records and retained backups according to applicable deletion requirements.
+
+### 6.16 Database Migration Security
+
+- Review database schema changes before applying migrations.
+- Maintain appropriate backups before performing significant database changes.
+- Test migrations in a non-production environment before applying them to production.
+
+### 6.17 No Sensitive Data Exposure
+
+- Return only authorized and necessary database fields through application responses.
+- Exclude password hashes, private credentials, and restricted personal information.
+- Review database queries and API response models for unintended sensitive data exposure.
+
+## 7. FILE UPLOAD SECURITY
+
+### 7.1 File Type Validation
+
+- Validate the file extension and MIME type of every uploaded file on the backend.
+- Allow only file formats required by the application, such as supported product images, listing photos and task attachments.
+- Reject unsupported file types, executable files and potentially dangerous formats.
+- Do not trust the file extension or MIME type provided by the browser.
+
+### 7.2 File Signature Verification
+
+- Verify the actual file signature (magic bytes) wherever supported.
+- Compare the detected file format with the declared extension and MIME type.
+- Reject files whose actual content does not match their declared format.
+- Do not assume that a file is safe merely because it has an approved extension.
+
+### 7.3 File Size Restrictions
+
+- Set maximum file sizes for each supported upload category.
+- Validate file size on both the frontend and backend.
+- Reject oversized files before storing or processing them.
+- Apply appropriate limits to the number of files uploaded in a single request.
+
+### 7.4 Secure File Naming
+
+- Generate a unique random filename for every uploaded file.
+- Do not use user-provided filenames directly as storage paths.
+- Preserve the validated file extension where required.
+- Prevent filename collisions and attempts to overwrite existing files.
+
+### 7.5 Secure File Storage
+
+- Store uploaded files in an appropriate storage location rather than exposing server directories publicly.
+- Use private storage for files that contain personal, confidential or supporting information.
+- Keep storage credentials and configuration on trusted backend services.
+- Do not expose internal storage paths or credentials in frontend responses.
+
+### 7.6 Malware and Unsafe File Detection
+
+- Scan uploaded files for malware where scanning facilities are available.
+- Reject files identified as malicious or unsafe.
+- Do not treat unscanned files as verified or safe.
+- Prevent potentially unsafe files from being processed or distributed before required security checks.
+
+### 7.7 File Download Authorization
+
+- Require authentication before accessing protected files.
+- Verify file ownership or the user's authorized relationship with the associated marketplace record.
+- Prevent users from downloading another user's private attachments by changing file IDs or URLs.
+- Use restricted or time-limited download links where supported.
+
+### 7.8 Directory Traversal Protection
+
+- Normalize and validate file paths before accessing stored files.
+- Reject filenames or paths containing directory traversal patterns.
+- Do not allow user input to determine unrestricted server file locations.
+- Restrict file operations to approved storage directories.
+
+### 7.9 Marketplace File Association
+
+- Associate uploaded files with the correct user and marketplace record.
+- Validate that product images belong to the relevant TROVE or RELAY listing.
+- Verify that task attachments are associated with the correct FORGE task.
+- Verify that supporting documents are associated with the correct HAVEN organization, need or contribution.
+- Prevent users from attaching files to records they do not own or have permission to manage.
+
+## 8. FRONTEND SECURITY
+
+### 8.1 Cross-Site Scripting (XSS) Protection
+
+- Escape user-generated content before displaying it in the React interface.
+- Use React's standard rendering mechanisms for displaying text.
+- Avoid dangerouslySetInnerHTML unless absolutely necessary and the content has been securely sanitized.
+- Prevent user-submitted scripts or HTML from executing in the browser.
+
+### 8.2 DOM-Based XSS Protection
+
+- Avoid inserting untrusted input directly into the DOM.
+- Do not use unsafe DOM manipulation with user-controlled values.
+- Validate and sanitize data before using it in browser-rendered content.
+- Review frontend components that display user descriptions, comments, messages and marketplace listings.
+
+### 8.3 Content Security Policy (CSP)
+
+- Configure a Content Security Policy appropriate for the Next.js application.
+- Restrict scripts, styles, images and network connections to trusted sources.
+- Avoid unsafe CSP directives unless they are required and their risks have been reviewed.
+- Test the policy to ensure that legitimate application functionality continues working.
+
+### 8.4 Security Header Configuration
+
+- Configure appropriate security headers for the deployed frontend and backend.
+- Use CSP frame-ancestors or X-Frame-Options to prevent unauthorized framing.
+- Enable other relevant browser security headers through the existing hosting or application configuration.
+- Verify that the expected headers are present in production responses.
+
+### 8.5 Clickjacking Protection
+
+- Prevent unauthorized websites from embedding protected application pages.
+- Configure appropriate framing restrictions through CSP or X-Frame-Options.
+- Verify that sensitive account and administrative pages cannot be framed by untrusted websites.
+
+### 8.6 Secure Cookie Configuration
+
+- Set authentication cookies with the HttpOnly attribute wherever cookie-based authentication is used.
+- Set the Secure attribute for cookies transmitted over HTTPS.
+- Configure an appropriate SameSite policy based on the application's authentication flow.
+- Review cookie expiration and session handling to prevent unnecessary session persistence.
+
+### 8.7 Browser Storage Protection
+
+- Avoid storing service-role keys, database credentials or privileged secrets in browser storage.
+- Avoid storing sensitive authentication tokens in insecure browser storage.
+- Follow the configured Supabase Auth session-management approach.
+- Review frontend code for unnecessary storage of personal or confidential information.
+
+### 8.8 Clipboard Access Security
+
+- Request clipboard access only after an explicit user interaction.
+- Copy only the information required for the requested operation.
+- Avoid copying passwords, authentication tokens or other confidential information unnecessarily.
+- Handle clipboard permission failures without exposing sensitive data.
+
+### 8.9 Frontend Authorization Separation
+
+- Do not rely on hidden buttons, disabled controls or frontend route restrictions as security controls.
+- Enforce authentication and authorization through the backend for protected operations.
+- Prevent users from accessing restricted functions by manually changing frontend routes or request parameters.
+- Display only the interface elements appropriate to the user's assigned role.
+
+## 9. SECRETS & ENVIRONMENT VARIABLES
+
+### 9.1 Secret Identification
+
+- Review the codebase for hardcoded passwords, API keys, database credentials and private tokens.
+- Identify secrets used by the Next.js frontend, ASP.NET Core API and Python analytics service.
+- Separate public configuration values from confidential credentials.
+- Remove unnecessary credentials and unused API keys.
+
+### 9.2 Environment Variable Configuration
+
+- Store private credentials in protected environment variables or an approved secrets-management facility.
+- Load backend secrets through the ASP.NET Core configuration system.
+- Load Python analytics service credentials through its backend configuration.
+- Use Vercel environment variables for the frontend configuration that is appropriate to expose or require during its build and runtime.
+
+### 9.3 Frontend Secret Protection
+
+- Never include database passwords, service-role keys or private API credentials in frontend code.
+- Do not expose private values through NEXT_PUBLIC_ environment variables or other client-accessible configuration.
+- Review compiled frontend files and browser network requests for accidentally exposed secrets.
+- Keep privileged operations and secret-dependent logic on trusted backend services.
+
+### 9.4 Supabase Key Protection
+
+- Never expose the Supabase service-role key in the frontend.
+- Use the appropriate Supabase publishable or anonymous key for approved client-side operations.
+- Keep privileged Supabase credentials restricted to trusted backend services.
+- Enforce appropriate database access policies, including Row Level Security (RLS) where applicable.
+- Verify that frontend-accessible keys cannot bypass the intended database access restrictions.
+
+### 9.5 Git and Repository Protection
+
+- Exclude .env, .env.local and other secret-containing files from version control.
+- Configure .gitignore to prevent accidental secret-file commits.
+- Review repository changes before committing or pushing code.
+- Never include passwords, tokens or private keys in source code, documentation or example configuration files.
+
+### 9.6 Environment Separation
+
+- Maintain separate credentials for development, testing and production.
+- Do not reuse development database passwords or API keys in production.
+- Verify that each environment connects only to its intended services and databases.
+- Prevent test configuration from being included in production builds.
+
+### 9.7 Secret Access Control
+
+- Grant access to credentials only to services and team members that require them.
+- Apply least-privilege permissions to API keys and database accounts.
+- Avoid sharing production secrets through public repositories, messages or unsecured documents.
+- Restrict access to hosting and deployment environment settings.
+
+### 9.8 Secret Rotation and Exposure Handling
+
+- Rotate credentials immediately if they are accidentally exposed.
+- Update affected application services after rotating credentials.
+- Remove exposed secrets from active code and configuration.
+- Review available repository history and deployment logs for further exposure.
+
+### 9.9 Secret Leakage Prevention
+
+- Prevent secrets from appearing in application logs and error responses.
+- Avoid printing environment variables during debugging or deployment.
+- Review build output and diagnostic information for confidential values.
+- Verify that private credentials are not included in frontend source maps or publicly accessible files.
+
+## 10. AI FEATURE SECURITY
+
+### 10.1 AI Feature Applicability
+
+- Check whether AI or machine learning functionality is explicitly included in the application.
+- Do not introduce AI services, models or dependencies without an approved project requirement.
+- If no AI feature exists, do not create unnecessary AI-related endpoints or integrations.
+- Apply the remaining AI security controls only when an AI feature is implemented.
+
+### 10.2 Prompt Injection Protection
+
+- Keep trusted system instructions separate from user prompts and external content.
+- Treat uploaded documents and retrieved information as untrusted data.
+- Do not allow external content to override the application's trusted instructions.
+- Validate information retrieved from external sources before passing it into an AI request.
+
+### 10.3 AI Input Validation
+
+- Check that prompts are not empty and follow reasonable length limits.
+- Validate uploaded documents and contextual information before processing.
+- Reject unsupported, malformed or invalid inputs.
+- Prevent untrusted input from being interpreted as privileged application instructions.
+
+### 10.4 AI Output Validation
+
+- Review generated responses before displaying them to users.
+- Validate the expected output structure and data types.
+- Reject unexpected or unsafe output formats.
+- Do not execute generated content as application commands, SQL queries or code.
+
+### 10.5 Sensitive Data Protection
+
+- Avoid sending passwords, API keys and confidential information to AI services.
+- Share only the information required to complete the AI request.
+- Check AI requests for unnecessary personal or private data.
+- Prevent confidential application records from being included in prompts without authorization.
+
+### 10.6 AI Access Control
+
+- Restrict AI access to only the data required for its assigned task.
+- Prevent AI components from accessing private user records without permission.
+- Do not expose administrative or restricted application functions to AI unnecessarily.
+- Enforce existing user roles and permissions when retrieving information for AI processing.
+
+### 10.7 Tool Execution Authorization
+
+- Verify user permissions before performing an AI-triggered action.
+- Do not allow AI-generated instructions to bypass existing access controls.
+- Require backend authorization before changing application data.
+- Require explicit user confirmation before carrying out high-impact actions.
+
+### 10.8 AI Usage Rate Limiting
+
+- Apply request limits to existing AI endpoints.
+- Restrict repeated or excessive requests from the same user.
+- Apply suitable input and output size limits.
+- Avoid unnecessary AI requests that increase service usage and cost.
+
+### 10.9 AI File Processing Security
+
+- Validate file type, extension and size before AI processing.
+- Reject unsupported or potentially unsafe files.
+- Apply existing file upload security checks before sending documents to AI services.
+- Verify that the user is authorized to submit the selected file for processing.
+
+### 10.10 AI Data Isolation
+
+- Keep each user's prompts, uploaded documents and contextual information separate.
+- Verify user ownership before retrieving information for AI requests.
+- Prevent private information from one user's session appearing in another user's results.
+- Ensure that AI context is not reused across users without an approved and secure design.
+
+### 10.11 AI Output XSS Protection
+
+- Treat generated HTML and browser-rendered content as untrusted.
+- Escape or sanitize generated content before displaying it.
+- Avoid unsafe HTML rendering unless it is necessary and properly sanitized.
+- Do not allow generated scripts or browser-executable content to run in the application.
+
+### 10.12 Model and API Key Protection
+
+- Keep AI provider API keys on trusted backend services.
+- Store credentials in environment variables instead of source code.
+- Ensure private AI keys are never exposed in frontend files or public repositories.
+- Restrict AI credentials to the minimum permissions required.
+
+### 10.13 AI Activity Monitoring
+
+- Record important AI requests and usage activity where applicable.
+- Monitor repeated failures and unusual AI usage patterns.
+- Avoid recording prompts containing passwords, secrets or unnecessary private information.
+- Restrict access to AI activity logs to authorized project members.
+
+### 10.14 Human Approval for Critical Actions
+
+- Require user confirmation before high-impact AI-triggered actions.
+- Do not allow AI to independently approve sensitive account or administrative changes.
+- Verify the user's permission before carrying out the confirmed action.
+- Record important AI-assisted actions and their final authorization outcomes.
+
+### 10.15 AI Data Retention Control
+
+- Review how existing AI services store prompts and generated responses.
+- Avoid retaining unnecessary uploaded documents and private contextual data.
+- Follow available provider retention settings and existing application data deletion procedures.
+- Remove AI-related stored information when it is no longer required and deletion is supported.
+
+## 11. ABUSE PROTECTION & DoS PREVENTION
+
+### 11.1 Global Rate Limiting
+
+- Implement global request limits for the ASP.NET Core Web API.
+- Configure limits according to the application's expected usage.
+- Prevent a single user or source from overwhelming application services.
+- Return appropriate responses when request limits are exceeded.
+
+### 11.2 Endpoint-Specific Rate Limiting
+
+- Apply stricter rate limits to sensitive endpoints such as registration, login and password reset.
+- Protect listing creation, offer submission, task proposals and donation contribution endpoints against excessive requests.
+- Configure separate limits for resource-intensive operations where necessary.
+- Verify that rate limits are enforced by the backend rather than only by the frontend.
+
+### 11.3 Authentication Abuse Protection
+
+- Detect repeated unsuccessful login attempts.
+- Apply rate limits and temporary restrictions where appropriate.
+- Protect registration, email verification and password reset operations from automated abuse.
+- Avoid revealing whether a particular account exists through unnecessarily detailed authentication error messages.
+
+### 11.4 Request Size Restrictions
+
+- Set maximum request body sizes for API endpoints.
+- Reject oversized requests before unnecessary processing.
+- Apply separate limits to file uploads and other large request types.
+- Validate request size consistently across the frontend, backend and hosting configuration.
+
+### 11.5 Bot Protection
+
+- Identify endpoints that are vulnerable to automated account creation or repeated submissions.
+- Use CAPTCHA or equivalent bot protection where appropriate and supported.
+- Validate bot-protection results on the backend.
+- Avoid adding unnecessary CAPTCHA challenges to ordinary marketplace browsing.
+
+### 11.6 Repeated Request Detection
+
+- Monitor repeated requests to the same endpoint.
+- Identify unusual request frequency from individual accounts or other suitable identifiers.
+- Apply temporary restrictions when activity exceeds configured limits.
+- Review repeated requests for possible automated abuse.
+
+### 11.7 Scraping Protection
+
+- Identify public marketplace information that may be targeted by excessive automated collection.
+- Apply appropriate request limits to public search and listing endpoints.
+- Avoid exposing unnecessary private information through public listing responses.
+- Preserve legitimate browsing and search functionality while limiting abusive collection.
+
+### 11.8 Concurrent Request Restrictions
+
+- Limit concurrent requests for resource-intensive operations where supported.
+- Prevent repeated requests from creating unnecessary background processing.
+- Apply suitable timeouts to long-running API operations.
+- Verify that excessive concurrent requests do not exhaust application resources.
+
+### 11.9 Regular Expression Denial of Service (ReDoS)
+
+- Review regular expressions used for input validation and search.
+- Avoid vulnerable patterns that may require excessive processing time.
+- Prefer simple validation patterns where possible.
+- Apply execution limits where supported by the selected runtime or validation library.
+
+### 11.10 Long Password Denial of Service (LPDoS)
+
+- Enforce a reasonable maximum password length before password hashing.
+- Reject excessively long password inputs before expensive authentication processing.
+- Apply authentication rate limits to reduce repeated hashing abuse.
+- Ensure password restrictions do not prevent legitimate users from using strong passwords within the configured limits.
+
+### 11.11 Expensive Operation Protection
+
+- Identify operations that consume significant processing time, database resources or external service usage.
+- Apply appropriate rate limits and usage quotas to those operations.
+- Avoid unnecessary repeated database queries and background processing.
+- Monitor resource usage to identify abusive or inefficient requests.
+
+### 11.12 Abuse Monitoring and Response
+
+- Record repeated rate-limit violations and suspicious request patterns.
+- Review unusual traffic through available application and hosting logs.
+- Apply temporary restrictions where necessary.
+- Verify that abuse protection does not unnecessarily block legitimate users.
+
+## 12. SECURE DEPLOYMENT & PRODUCTION CONFIGURATION
+
+### 12.1 HTTPS Enforcement
+
+- Ensure all production application endpoints use HTTPS.
+- Redirect insecure HTTP requests to HTTPS where supported.
+- Verify that the frontend and backend communicate securely.
+- Avoid transmitting authentication credentials or sensitive application data over unencrypted connections.
+
+### 12.2 HTTP Strict Transport Security (HSTS)
+
+- Enable HSTS for production domains after confirming HTTPS is correctly configured.
+- Configure the policy through the existing hosting or backend infrastructure.
+- Verify that browsers receive the expected HSTS header.
+- Avoid enabling additional HSTS options unless the domain configuration supports them.
+
+### 12.3 Production Security Headers
+
+- Review the existing production security headers.
+- Configure appropriate headers through Vercel or the ASP.NET Core application as applicable.
+- Verify that the required headers are present in production responses.
+- Remove unnecessary or insecure header configurations.
+
+### 12.4 Debug Mode Disabled
+
+- Disable development and debug settings in production.
+- Ensure debugging tools and detailed error pages are not publicly accessible.
+- Prevent stack traces and internal exception details from appearing in user-facing responses.
+- Keep development and production configurations separate.
+
+### 12.5 Development Credential Removal
+
+- Remove temporary credentials and sample accounts before production deployment.
+- Disable test endpoints that are not required in the live application.
+- Remove unnecessary debugging routes and development-only features.
+- Verify that demonstration accounts cannot access production resources.
+
+### 12.6 Production Secret Configuration
+
+- Verify that all required production secrets are configured securely.
+- Ensure development credentials are not reused in production.
+- Keep private credentials out of frontend files and deployment logs.
+- Confirm that each deployed service receives only the secrets it requires.
+
+### 12.7 Database Access Restriction
+
+- Restrict database access to authorized application services.
+- Keep database credentials and privileged keys away from frontend code.
+- Verify that public access to private database operations is disabled.
+- Review Supabase database access policies and Row Level Security settings where applicable.
+
+### 12.8 Secure CORS Configuration
+
+- Allow requests only from approved production frontend domains.
+- Remove unnecessary wildcard origins from production settings.
+- Configure allowed HTTP methods and headers according to actual application requirements.
+- Verify that unapproved websites cannot access protected APIs through CORS.
+
+### 12.9 Content Security Policy Verification
+
+- Review the existing Content Security Policy configuration.
+- Test the policy for required application resources before enforcing it.
+- Fix unnecessary blocked or unsafe resource permissions.
+- Avoid allowing untrusted scripts, domains or resources.
+
+### 12.10 Backup Configuration
+
+- Verify that regular database backups are enabled through the existing hosting provider.
+- Restrict access to backup files and stored copies.
+- Check that backups are available for recovery when required.
+- Follow the available backup and restoration procedures.
+
+### 12.11 Server and Runtime Updates
+
+- Keep the .NET runtime and ASP.NET Core dependencies updated.
+- Keep Python and its required packages updated.
+- Maintain supported Next.js, React and Node.js versions.
+- Review available hosting updates and security notices.
+- Verify application compatibility after applying runtime updates.
+
+### 12.12 Production Environment Validation
+
+- Review production environment variables and application settings before release.
+- Verify database connectivity, authentication configuration and API endpoints.
+- Confirm that development settings are not enabled in production.
+- Ensure that missing critical configuration causes a safe startup failure rather than insecure fallback behavior.
+
+### 12.13 Deployment Access Control
+
+- Restrict production deployment permissions to authorized team members.
+- Protect deployment credentials and access tokens.
+- Review who can change production environment settings.
+- Avoid exposing sensitive deployment information in build logs.
+
+### 12.14 Production Error Handling
+
+- Display simple error messages to users instead of internal technical details.
+- Prevent stack traces and debugging information from appearing in production responses.
+- Keep detailed error information in protected server logs.
+- Ensure failed deployments or service errors do not expose credentials or confidential configuration.
+
+### 12.15 Production Security Verification
+
+- Review HTTPS, HSTS, CORS, CSP and security headers after deployment.
+- Verify that authentication and protected API endpoints work correctly.
+- Confirm that database access restrictions remain active.
+- Check that the deployed frontend does not expose private environment variables or privileged keys.
+- Resolve critical security configuration issues before approving production release.
+
+## 13. AI & MACHINE LEARNING SECURITY
+
+### 13.1 Prompt Injection Protection
+
+- Keep trusted system instructions separate from user prompts and external content.
+- Treat uploaded documents and retrieved information as untrusted data.
+- Do not allow external content to override the application's trusted instructions.
+
+### 13.2 AI Input Validation
+
+- Check that prompts are not empty and follow reasonable length limits.
+- Validate uploaded documents and contextual information before processing.
+- Reject unsupported or invalid inputs.
+
+### 13.3 AI Output Validation
+
+- Review generated responses before displaying them to users.
+- Reject unexpected or unsafe output formats.
+- Do not execute generated content as application commands or code.
+
+### 13.4 Sensitive Data Protection
+
+- Avoid sending passwords, API keys, and confidential information to AI services.
+- Share only the information required to complete the AI request.
+- Check existing AI requests for unnecessary personal or private data.
+
+### 13.5 AI Access Control
+
+- Restrict AI access to only the data required for its assigned task.
+- Prevent AI components from accessing private user records without permission.
+- Do not expose administrative or restricted application functions to AI unnecessarily.
+
+### 13.6 Tool Execution Authorization
+
+- Verify user permissions before performing an AI-triggered action.
+- Do not allow AI-generated instructions to bypass existing access controls.
+- Require backend authorization before changing application data.
+
+### 13.7 AI Usage Rate Limiting
+
+- Apply request limits to existing AI endpoints.
+- Restrict repeated or excessive requests from the same user.
+- Avoid unnecessary AI requests that increase service usage and cost.
+
+### 13.8 AI File Processing Security
+
+- Validate file type, extension, and size before AI processing.
+- Reject unsupported or potentially unsafe files.
+- Apply existing file upload security checks before sending documents to AI services.
+
+### 13.9 AI Data Isolation
+
+- Keep each user's prompts, uploaded documents, and contextual information separate.
+- Verify user ownership before retrieving information for AI requests.
+- Prevent private information from one user's session appearing in another user's results.
+
+### 13.10 AI Output XSS Protection
+
+- Treat generated HTML and browser-rendered content as untrusted.
+- Escape or sanitize generated content before displaying it.
+- Avoid unsafe HTML rendering unless it is necessary and properly sanitized.
+
+### 13.11 Model and API Key Protection
+
+- Keep AI provider API keys on trusted backend services.
+- Store credentials in environment variables instead of source code.
+- Ensure private AI keys are never exposed in frontend files or public repositories.
+
+### 13.12 AI Activity Monitoring
+
+- Record important AI requests and usage activity where applicable.
+- Monitor repeated failures and unusual AI usage patterns.
+- Avoid recording prompts containing passwords, secrets, or unnecessary private information.
+
+### 13.13 Human Approval for Critical Actions
+
+- Require user confirmation before high-impact AI-triggered actions.
+- Do not allow AI to independently approve sensitive account or administrative changes.
+- Verify the user's permission before carrying out the confirmed action.
+
+### 13.14 AI Data Retention Control
+
+- Review how existing AI services store prompts and generated responses.
+- Avoid retaining unnecessary uploaded documents and private contextual data.
+- Follow available provider retention settings and existing application data deletion procedures.
+
+## 14. LOGGING, MONITORING & INCIDENT DETECTION
+
+### 14.1 Authentication Logging
+
+- Record successful and unsuccessful login attempts.
+- Include the date, time, and related user account where available.
+- Never include passwords or authentication tokens in logs.
+
+### 14.2 Authorization Failure Logging
+
+- Record attempts to access restricted pages, resources, or functions.
+- Include the requested resource and type of access failure.
+- Avoid storing unnecessary sensitive user information.
+
+### 14.3 Suspicious Activity Monitoring
+
+- Monitor repeated failed requests and unusual account activity.
+- Identify unexpected access attempts or repeated suspicious actions.
+- Review suspicious activity using the application's available logs.
+
+### 14.4 API Activity Logging
+
+- Record important API requests and their outcomes.
+- Include the endpoint, request time, and response status where appropriate.
+- Exclude passwords, tokens, and confidential request data.
+
+### 14.5 Administrative Activity Logging
+
+- Record important administrative actions.
+- Include the administrator account, action performed, and date and time.
+- Keep records of sensitive permission and configuration changes.
+
+### 14.6 Security Event Monitoring
+
+- Monitor important authentication, authorization, and application security events.
+- Review errors and failed security checks across existing application services.
+- Use available application and hosting logs for security monitoring.
+
+### 14.7 Clean Production Logs
+
+- Never record passwords, authentication tokens, private keys, or API secrets.
+- Review existing logging statements for accidentally exposed credentials.
+- Keep production logs limited to necessary application and security information.
+
+### 14.8 Sensitive Data Redaction
+
+- Remove unnecessary personal and confidential information from log entries.
+- Mask sensitive values wherever they must be recorded.
+- Review error messages to ensure private data is not exposed.
+
+### 14.9 Centralized Logging
+
+- Use the existing hosting or application logging facilities to collect important logs.
+- Keep logs from available application services accessible for review.
+- Avoid introducing a separate logging platform unless the project requires it.
+
+### 14.10 Log Access Protection
+
+- Restrict log access to authorized project members and administrators.
+- Prevent unauthorized users from viewing or modifying logs.
+- Use the existing hosting and application access permissions.
+
+### 14.11 Alerting System
+
+- Use available hosting or application alerts for critical security events.
+- Highlight repeated login failures and unexpected service errors where supported.
+- Avoid introducing complex notification systems for the project.
+
+### 14.12 Failed Login Detection
+
+- Identify repeated unsuccessful login attempts.
+- Apply the existing login protection and rate limits.
+- Review repeated failures for possible brute-force activity.
+
+### 14.13 Unusual Traffic Detection
+
+- Monitor sudden increases in API requests and resource usage.
+- Identify repeated requests to the same endpoint.
+- Use available hosting or application monitoring to review unusual traffic.
+
+### 14.14 Audit Trail
+
+- Maintain records of important account, permission, and data changes.
+- Include who performed the action and when it occurred.
+- Protect audit records from unauthorized access or modification.
+
+### 14.15 Incident Response Plan
+
+- Define simple steps for identifying and reporting security incidents.
+- Restrict affected accounts or services when necessary to prevent further damage.
+- Review the cause, restore normal operation, and document the incident.
+
+## 15. DEPENDENCY & SOFTWARE SUPPLY CHAIN SECURITY
+
+### 15.1 Dependency Vulnerability Scanning
+
+- Scan existing React, C#, Python, and other project dependencies for known vulnerabilities.
+- Use the security audit features available in the existing package managers.
+- Review reported vulnerabilities and address important issues.
+
+### 15.2 Trusted Package Sources
+
+- Install packages from official and trusted package repositories.
+- Verify package names before adding new dependencies.
+- Avoid unknown or suspicious third-party packages.
+
+### 15.3 Dependency Version Locking
+
+- Maintain existing package lockfiles and dependency version files.
+- Avoid unnecessary changes to locked dependency versions.
+- Ensure team members use consistent dependency versions.
+
+### 15.4 Unused Package Removal
+
+- Review existing dependencies for packages that are no longer used.
+- Remove unnecessary packages from the relevant project configuration.
+- Verify that the application still works after removal.
+
+### 15.5 Dependency Updates
+
+- Check existing dependencies for available security updates.
+- Update vulnerable packages using compatible stable versions.
+- Verify that important application features still work after updates.
+
+### 15.6 Package Integrity Verification
+
+- Use official package managers to install dependencies.
+- Preserve package integrity checks and lockfile verification where supported.
+- Avoid installing modified or unverified package files.
+
+### 15.7 Malicious Package Detection
+
+- Review unfamiliar packages before adding them to the project.
+- Check package names, sources, and available security warnings.
+- Remove suspicious dependencies if they are not required.
+
+### 15.8 Software Bill of Materials (SBOM)
+
+- Maintain an inventory of the main libraries and packages used by the application.
+- Use available package manager reports to review installed dependencies.
+- Keep the inventory updated when dependencies change.
+
+### 15.9 License Review
+
+- Check the licenses of newly added third-party packages.
+- Prefer packages with licenses compatible with the project.
+- Avoid dependencies with unclear or incompatible licensing terms.
+
+### 15.10 Build Tool Security
+
+- Use trusted versions of existing build tools and package managers.
+- Review build scripts for unexpected commands or suspicious changes.
+- Avoid exposing credentials through build configurations.
+
+### 15.11 CI/CD Pipeline Security
+
+- Review existing deployment workflows and restrict access to authorized project members.
+- Keep deployment credentials and secrets protected.
+- Avoid exposing sensitive environment variables in build logs.
+
+### 15.12 Repository Access Control
+
+- Restrict repository access to authorized team members.
+- Review permissions for users who can modify source code and deployment settings.
+- Keep sensitive configuration and secret files out of version control.
+
+## 16. SECURE DEPLOYMENT & PRODUCTION CONFIGURATION
+
+### 16.1 Production HTTPS
+
+- Ensure all production application endpoints use HTTPS.
+- Redirect insecure HTTP requests to HTTPS where supported.
+- Verify that frontend and backend services communicate securely.
+
+### 16.2 Debug Mode Disabled
+
+- Disable development and debug settings in production.
+- Ensure debugging tools and detailed error pages are not publicly accessible.
+- Keep development configurations separate from production settings.
+
+### 16.3 Test Account Removal
+
+- Remove temporary accounts and sample credentials before deployment.
+- Disable test endpoints that are not required in production.
+- Verify that default or demonstration accounts cannot access the live application.
+
+### 16.4 Production Secret Validation
+
+- Verify that all required production secrets are configured securely.
+- Ensure development credentials are not reused in production.
+- Confirm that secrets are not exposed in frontend files or deployment logs.
+
+### 16.5 Secure CORS Configuration
+
+- Allow requests only from approved production frontend domains.
+- Remove unnecessary wildcard origins from production settings.
+- Verify that unapproved websites cannot access protected APIs through CORS.
+
+### 16.6 Security Header Verification
+
+- Review the existing production security headers.
+- Verify that required headers are enabled through the existing hosting or backend configuration.
+- Remove insecure or unnecessary header settings.
+
+### 16.7 CSP Verification
+
+- Review the existing Content Security Policy configuration.
+- Test the policy for required application resources before enforcing it.
+- Fix unnecessary blocked or unsafe resource permissions.
+
+### 16.8 Database Exposure Prevention
+
+- Restrict database access to authorized application services.
+- Keep database credentials and privileged keys away from frontend code.
+- Verify that public access to private database operations is disabled.
+
+### 16.9 Production Error Handling
+
+- Display simple error messages to users instead of internal technical details.
+- Prevent stack traces and debugging information from appearing in production responses.
+- Keep detailed error information in protected server logs.
+
+### 16.10 Backup Configuration
+
+- Verify that regular database backups are enabled through the existing hosting provider.
+- Restrict access to backup files and stored copies.
+- Check that backups are available for recovery when required.
+
+### 16.11 Deployment Access Control
+
+- Restrict production deployment permissions to authorized team members.
+- Protect deployment credentials and access tokens.
+- Review who can change production environment settings.
+
+### 16.12 Configuration Review
+
+- Review production environment variables and application settings before release.
+- Verify CORS, HTTPS, database, and security-related configurations.
+- Remove unnecessary development settings.
+
+### 16.13 Secure Container Configuration
+
+- If Docker or other containers are used, prefer trusted base images.
+- Avoid running containers with unnecessary administrator privileges.
+- Keep container configurations and exposed ports limited to project requirements.
+
+### 16.14 Rollback Plan
+
+- Keep a copy of the last stable application release.
+- Follow the existing hosting platform's rollback procedure when deployment fails.
+- Verify that the restored version works correctly.
+
+### 16.15 Production Smoke Testing
+
+- Open the deployed application and verify its main pages.
+- Test important login, access control, and API functions.
+- Check for deployment errors and confirm that essential security settings remain active.
+
+## 17. PRIVACY & PERSONAL DATA PROTECTION
+
+### 17.1 Personal Data Minimization
+
+- Collect only the personal information required by existing application features.
+- Remove unnecessary fields from forms and data collection.
+- Avoid requesting private information without a clear application purpose.
+
+### 17.2 Data Classification
+
+- Identify information as public, internal, confidential, or sensitive.
+- Review existing user records and application data according to their sensitivity.
+- Apply appropriate access restrictions to confidential and sensitive information.
+
+### 17.3 Sensitive Data Encryption
+
+- Use HTTPS to protect information transmitted between application services.
+- Use existing database or hosting encryption features for stored sensitive information where available.
+- Avoid storing sensitive information in plain text when protection is required.
+
+### 17.4 Data Access Restrictions
+
+- Allow users to access only the personal records they are authorized to view.
+- Verify ownership before displaying or modifying private user data.
+- Restrict administrative and confidential records to authorized roles.
+
+### 17.5 Privacy-Preserving Responses
+
+- Return only the information required by the requested application feature.
+- Exclude passwords, private credentials, and unnecessary personal details from API responses.
+- Verify that one user's response does not contain another user's private information.
+
+### 17.6 Secure Data Export
+
+- Verify user permissions before allowing personal data downloads.
+- Allow users to export only records they are authorized to access.
+- Avoid exposing exported files through public or unrestricted links.
+
+### 17.7 Data Retention Limits
+
+- Review how long personal information is needed by existing application features.
+- Avoid keeping outdated or unnecessary personal records.
+- Follow defined retention periods where applicable.
+
+### 17.8 User Data Deletion
+
+- Provide a way to remove user data where the existing application supports deletion.
+- Verify user authorization before deleting personal records.
+- Ensure related data is handled according to the application's existing deletion procedures.
+
+### 17.9 Privacy-Safe Analytics
+
+- Use only the information required for application analytics and reporting.
+- Avoid including passwords, private contact details, or unnecessary personal records in analytics datasets.
+- Use aggregated information for reports wherever possible.
+
+### 17.10 Third-Party Data Sharing Control
+
+- Review what personal information is shared with external services.
+- Share only the information required by the external service.
+- Avoid sending confidential user data to third parties without an application requirement.
+
+## 18. SECURITY TESTING & FINAL AUDIT
+
+### 18.1 OWASP Top 10 Review
+
+- Review the application against the OWASP Web Application Security Risks.
+- Check existing authentication, input validation, database, and access control protections.
+- Record any identified security issues.
+
+### 18.2 OWASP API Security Review
+
+- Review the existing APIs against the OWASP API Security Top 10.
+- Check authentication, authorization, request validation, and access to user records.
+- Identify and report weaknesses in API protection.
+
+### 18.3 Static Application Security Testing (SAST)
+
+- Review source code using available static security scanning tools.
+- Check for common security issues and unsafe coding practices.
+- Review reported findings and address important vulnerabilities.
+
+### 18.4 Dynamic Application Security Testing (DAST)
+
+- Test the running application using available security testing tools.
+- Check important pages and endpoints for common security weaknesses.
+- Record and review any security issues discovered.
+
+### 18.5 Software Composition Analysis (SCA)
+
+- Scan existing third-party dependencies for known vulnerabilities.
+- Review package manager security reports.
+- Update or remove vulnerable dependencies where appropriate.
+
+### 18.6 Secret Scanning
+
+- Check the repository for accidentally exposed passwords, API keys, and credentials.
+- Verify that secret files are excluded from version control.
+- Protect or replace any credentials found to be exposed.
+
+### 18.7 Authentication Testing
+
+- Test login, logout, registration, and password reset functionality.
+- Verify that invalid credentials are rejected.
+- Check that protected pages cannot be accessed without authentication.
+
+### 18.8 Authorization Testing
+
+- Test access using different user accounts and roles.
+- Verify that users cannot view or modify another user's private records.
+- Confirm that restricted administrative functions are accessible only to authorized users.
+
+### 18.9 Input Validation Testing
+
+- Test forms and APIs with empty, invalid, unexpected, and oversized inputs.
+- Verify that invalid information is rejected.
+- Check that user-provided content is safely displayed.
+
+### 18.10 API Security Testing
+
+- Test protected endpoints without authentication.
+- Verify that users cannot perform actions outside their permissions.
+- Check request validation and existing rate limits.
+
+### 18.11 File Upload Testing
+
+- Test uploads using allowed and unsupported file types.
+- Verify file size restrictions and upload validation.
+- Confirm that private files cannot be downloaded by unauthorized users.
+
+### 18.12 Configuration Security Testing
+
+- Verify HTTPS, CORS, CSP, cookies, and security headers.
+- Check that debug settings are disabled in production.
+- Confirm that development credentials and test configurations are not exposed.
+
+### 18.13 Database Security Review
+
+- Review database access permissions and user ownership restrictions.
+- Check that database credentials are protected and queries use safe methods.
+- Verify that backups are configured and accessible only to authorized users.
+
+### 18.14 Network Security Review
+
+- Review exposed application services and publicly accessible endpoints.
+- Verify that database and internal services are not unnecessarily exposed.
+- Check available hosting firewall and network access settings.
+
+### 18.15 Logging and Monitoring Testing
+
+- Generate test login failures and unauthorized access attempts.
+- Verify that important security events appear in available logs.
+- Confirm that logs do not contain passwords, tokens, or private keys.
+
+### 18.16 Backup Recovery Testing
+
+- Verify that available database backups can be accessed.
+- Test recovery using an available backup procedure where possible.
+- Confirm that important application data can be restored.
+
+### 18.17 Security Regression Testing
+
+- Repeat important security checks after significant application changes.
+- Verify that previously fixed security issues have not returned.
+- Check that security protections continue working after updates.
+
+### 18.18 Final Security Sign-Off
+
+- Review the results of all security checks.
+- Resolve critical security issues before considering the application ready.
+- Document remaining issues and their possible mitigations.
+- Confirm that the final security review has been completed.
