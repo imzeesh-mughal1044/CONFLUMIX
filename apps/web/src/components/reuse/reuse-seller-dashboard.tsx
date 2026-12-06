@@ -1,13 +1,14 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { PublicShell } from "@/components/public/public-shell";
 import { readAuthSession, type AuthSession } from "@/lib/auth";
+import { getOwnReuseStore, SellerApiError, updateOwnStore, uploadStoreMedia, type SellerStore } from "@/lib/seller-api";
 import { readReuseOffers, reuseOfferEvent } from "@/services/reuse-offers";
 import { allReuseListings, reuseListingEvent } from "@/services/reuse";
-import { readSellerOnboarding } from "@/services/seller-onboarding";
 import { readSellerSetup } from "@/services/seller-setup";
 import type { ReuseListing, ReuseOffer } from "@/types/reuse";
 
@@ -17,6 +18,7 @@ type DashboardState =
   | {
       kind: "ready";
       session: AuthSession;
+      store: SellerStore;
       configured: boolean;
       categories: string[];
       listings: ReuseListing[];
@@ -42,9 +44,9 @@ export function ReuseSellerDashboard() {
         router.replace(`/auth/login?next=${encodeURIComponent(pathname)}`);
         return;
       }
-      const onboarding = readSellerOnboarding(session.email);
-      if (!onboarding?.reuseInterestSavedAt) {
-        setState({ kind: "permission" });
+      let store: SellerStore;
+      try { store = await getOwnReuseStore(); } catch (cause) {
+        setState(cause instanceof SellerApiError && [403, 404].includes(cause.status) ? { kind: "permission" } : { kind: "error" });
         return;
       }
       const normalized = session.email.toLowerCase();
@@ -52,6 +54,7 @@ export function ReuseSellerDashboard() {
       setState({
         kind: "ready",
         session,
+        store,
         configured: setup.reuseEnabled && setup.reuseCategories.length > 0,
         categories: setup.reuseCategories,
         listings: allReuseListings().filter(
@@ -135,7 +138,7 @@ function DashboardContent({ state }: { state: Extract<DashboardState, { kind: "r
         <header className="seller-dashboard__header">
           <div>
             <p className="section-kicker">Shared Seller Center · Reuse</p>
-            <h1>Reuse Seller Dashboard</h1>
+            <h1>{state.store.name}</h1>
             <p>Review seller-scoped prototype listings and offers without mixing New Product orders or performance data.</p>
           </div>
           <div className="dashboard-primary-actions">
@@ -143,6 +146,8 @@ function DashboardContent({ state }: { state: Extract<DashboardState, { kind: "r
             <Link className="button button--secondary" href="/reuse">View RELAY · Pre-Owned Marketplace</Link>
           </div>
         </header>
+
+        <ReuseShopConfig initial={state.store}/>
 
         {!state.configured ? (
           <section className="setup-notice" aria-label="Reuse setup incomplete">
@@ -202,4 +207,28 @@ function Panel({ kicker, title, action, children }: { kicker: string; title: str
 }
 function Empty({ text }: { text: string }) {
   return <p className="dashboard-empty">{text}</p>;
+}
+
+function ReuseShopConfig({ initial }: { initial: SellerStore }) {
+  const [store, setStore] = useState(initial);
+  const [saving, setSaving] = useState(false);
+  const [message, setMessage] = useState("");
+  const mediaBase = `${process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/+$/, "") ?? ""}/storage/v1/object/public/seller-shop-media/`;
+  async function save() {
+    setSaving(true); setMessage("");
+    try { setStore(await updateOwnStore(store, "reuse")); setMessage("RELAY shop details saved."); }
+    catch (cause) { setMessage(cause instanceof Error ? cause.message : "Shop details could not be saved."); }
+    finally { setSaving(false); }
+  }
+  async function image(file: File | undefined, kind: "logo" | "banner") {
+    if (!file) return;
+    setSaving(true); setMessage("");
+    try {
+      const path = await uploadStoreMedia(file, kind, "reuse");
+      setStore((current) => ({ ...current, [kind === "logo" ? "logoPath" : "bannerPath"]: path }));
+      setMessage(`${kind === "logo" ? "Logo" : "Banner"} saved.`);
+    } catch (cause) { setMessage(cause instanceof Error ? cause.message : "Shop image could not be saved."); }
+    finally { setSaving(false); }
+  }
+  return <Panel kicker="Store" title="RELAY shop configuration"><div className="setup-fields"><label className="setup-field">Shop name<input value={store.name} maxLength={120} onChange={(event) => setStore({ ...store, name: event.target.value })}/></label><label className="setup-field">Description<textarea value={store.description ?? ""} maxLength={600} onChange={(event) => setStore({ ...store, description: event.target.value })}/></label><label className="setup-field">Public contact<input value={store.publicContact ?? ""} maxLength={80} onChange={(event) => setStore({ ...store, publicContact: event.target.value })}/></label></div><button className="button button--primary" type="button" disabled={saving || !store.name.trim()} onClick={() => void save()}>Save shop details</button><div className="setup-fields">{store.logoPath && <Image src={`${mediaBase}${store.logoPath}`} width={96} height={96} unoptimized alt="Current RELAY shop logo"/>}<label className="setup-field">Shop logo<input type="file" accept="image/jpeg,image/png,image/webp" disabled={saving} onChange={(event) => void image(event.target.files?.[0], "logo")}/></label>{store.bannerPath && <Image src={`${mediaBase}${store.bannerPath}`} width={480} height={160} unoptimized alt="Current RELAY shop banner"/>}<label className="setup-field">Shop banner<input type="file" accept="image/jpeg,image/png,image/webp" disabled={saving} onChange={(event) => void image(event.target.files?.[0], "banner")}/></label></div><p>Shop media is public. Never upload identity documents here.</p>{message && <p role="status">{message}</p>}</Panel>;
 }

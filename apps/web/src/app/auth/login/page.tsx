@@ -6,7 +6,7 @@ import { Suspense, useState, type FormEvent } from "react";
 import { AuthHeader, AuthShell } from "@/components/auth/auth-shell";
 import { AuthDivider, Field, GoogleButton, PasswordField, SubmitButton } from "@/components/auth/form-controls";
 import { StatusPanel } from "@/components/auth/status-panel";
-import { errorMessage, safeReturnPath, signInAccount, signInWithGoogle, syncAuthProfile } from "@/lib/auth";
+import { AuthSignInError, errorMessage, safeReturnPath, signInAccount, signInWithGoogle, syncAuthProfile } from "@/lib/auth";
 import { DEFAULT_AUTH_REDIRECT } from "@/lib/routes";
 import { validateEmail } from "@/lib/validation";
 
@@ -50,6 +50,7 @@ function LoginContent() {
   const params = useSearchParams();
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [failure, setFailure] = useState("");
+  const [verificationEmail, setVerificationEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
   const [remember, setRemember] = useState(false);
@@ -87,6 +88,7 @@ function LoginContent() {
     };
     setErrors(nextErrors);
     setFailure("");
+    setVerificationEmail("");
     if (Object.values(nextErrors).some(Boolean)) return;
 
     setLoading(true);
@@ -97,6 +99,7 @@ function LoginContent() {
       router.refresh();
     } catch (error) {
       setFailure(errorMessage(error));
+      if (error instanceof AuthSignInError && error.code === "email_not_confirmed") setVerificationEmail(email);
     } finally {
       setLoading(false);
     }
@@ -118,7 +121,7 @@ function LoginContent() {
         </StatusPanel>
       )}
 
-      {failure && <StatusPanel tone="error">{failure}</StatusPanel>}
+      {failure && <StatusPanel tone="error">{failure}{verificationEmail && <><br /><Link href={`/auth/verify-email?email=${encodeURIComponent(verificationEmail)}`}>Open email verification</Link></>}</StatusPanel>}
 
       <div className="action-stack">
         <GoogleButton loading={googleLoading} disabled={loading} onClick={googleSignIn} />

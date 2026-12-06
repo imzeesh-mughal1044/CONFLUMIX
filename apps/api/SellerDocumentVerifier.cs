@@ -1,0 +1,100 @@
+using System.Net.Http.Headers;
+using System.Text.RegularExpressions;
+
+namespace Conflumix.Api;
+
+public sealed record VerifiedSellerDocument(string ObjectPath, string MimeType, long ByteSize);
+
+// Uses the caller's validated JWT and the publishable project key. No service key is used.
+public sealed class SellerDocumentVerifier(HttpClient http, IConfiguration configuration)
+{
+    private const long MaximumBytes = 5 * 1024 * 1024;
+    private static readonly Regex ObjectPathPattern = new(
+        @"\A(?<owner>[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/(?<object>[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\.(?<extension>jpg|jpeg|png|webp)\z",
+        RegexOptions.Compiled | RegexOptions.CultureInvariant);
+
+    public static bool ValidObjectPath(string path) => ObjectPathPattern.IsMatch(path);
+
+    public bool IsConfigured =>
+        Uri.TryCreate(configuration["Supabase:Url"], UriKind.Absolute, out var uri) &&
+        uri.Scheme == Uri.UriSchemeHttps &&
+        !string.IsNullOrWhiteSpace(configuration["Supabase:PublishableKey"]);
+
+    public async Task<VerifiedSellerDocument?> VerifyAsync(
+        Guid authUserId, string objectPath, string accessToken, CancellationToken cancellationToken)
+        => await VerifyObjectAsync(authUserId, objectPath, accessToken, "seller-verification", false, cancellationToken);
+
+    public async Task<VerifiedSellerDocument?> VerifyPublicMediaAsync(
+        Guid authUserId, string objectPath, string accessToken, CancellationToken cancellationToken)
+        => await VerifyObjectAsync(authUserId, objectPath, accessToken, "seller-shop-media", true, cancellationToken);
+
+    private async Task<VerifiedSellerDocument?> VerifyObjectAsync(
+        Guid authUserId, string objectPath, string accessToken, string bucket, bool publicObject,
+        CancellationToken cancellationToken)
+    {
+        if (!IsConfigured) return null;
+        var match = ObjectPathPattern.Match(objectPath);
+        if (!match.Success || match.Groups["owner"].Value != authUserId.ToString("D"))
+            return null;
+
+        var extension = match.Groups["extension"].Value;
+        var expectedMime = extension switch
+        {
+            "jpg" or "jpeg" => "image/jpeg",
+            "png" => "image/png",
+            "webp" => "image/webp",
+            _ => null,
+        };
+        if (expectedMime is null) return null;
+
+        var projectUrl = configuration["Supabase:Url"]!.TrimEnd('/');
+        var objectUrl = $"{projectUrl}/storage/v1/object/{(publicObject ? "public" : "authenticated")}/{bucket}/{objectPath}";
+        using var request = new HttpRequestMessage(HttpMethod.Get, objectUrl);
+        request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", accessToken);
+        request.Headers.Add("apikey", configuration["Supabase:PublishableKey"]!);
+        using var response = await http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancellationToken);
+        if (!response.IsSuccessStatusCode) return null;
+
+        var mime = response.Content.Headers.ContentType?.MediaType;
+        var length = response.Content.Headers.ContentLength;
+        if (mime != expectedMime || length is <= 0 or > MaximumBytes) return null;
+
+        await using var stream = await response.Content.ReadAsStreamAsync(cancellationToken);
+        var header = new byte[12];
+        var read = 0;
+        while (read < header.Length)
+        {
+            var count = await stream.ReadAsync(header.AsMemory(read), cancellationToken);
+            if (count == 0) break;
+            read += count;
+        }
+        if (!HasImageSignature(expectedMime, header.AsSpan(0, read))) return null;
+
+        long byteSize;
+        if (length is long knownLength)
+        {
+            byteSize = knownLength;
+        }
+        else
+        {
+            byteSize = read;
+            var buffer = new byte[16384];
+            int count;
+            while ((count = await stream.ReadAsync(buffer, cancellationToken)) > 0)
+            {
+                byteSize += count;
+                if (byteSize > MaximumBytes) return null;
+            }
+        }
+        return byteSize > 0 ? new VerifiedSellerDocument(objectPath, expectedMime, byteSize) : null;
+    }
+
+    private static bool HasImageSignature(string mime, ReadOnlySpan<byte> header) => mime switch
+    {
+        "image/jpeg" => header.Length >= 3 && header[0] == 0xff && header[1] == 0xd8 && header[2] == 0xff,
+        "image/png" => header.Length >= 8 && header[..8].SequenceEqual(new byte[] { 137, 80, 78, 71, 13, 10, 26, 10 }),
+        "image/webp" => header.Length >= 12 &&
+                        header[..4].SequenceEqual("RIFF"u8) && header.Slice(8, 4).SequenceEqual("WEBP"u8),
+        _ => false,
+    };
+}

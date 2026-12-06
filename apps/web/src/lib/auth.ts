@@ -11,6 +11,13 @@ export { safeReturnPath };
 export const authConfigured = supabaseConfigured;
 export const authSessionEvent = "conflumix-auth-session";
 
+export class AuthSignInError extends Error {
+  constructor(message: string, readonly code: "email_not_confirmed" | "invalid_credentials" | "rate_limited" | "network") {
+    super(message);
+    this.name = "AuthSignInError";
+  }
+}
+
 let activeSession: AuthSession | null = null;
 let activeProfile: AuthProfile | null = null;
 
@@ -58,9 +65,19 @@ export async function signInAccount(email: string, password: string, remember = 
   try {
     const { error } = await getAuthClient().auth.signInWithPassword({ email, password });
     if (error) throw error;
-  } catch {
+  } catch (error) {
     setRememberMePreference(previousPreference);
-    throw new Error("We couldn't sign you in with those details. Check them and try again.");
+    const code = error && typeof error === "object" && "code" in error ? String(error.code) : "";
+    if (code === "email_not_confirmed") {
+      throw new AuthSignInError("Confirm your email address before signing in. Check your inbox for the verification link.", "email_not_confirmed");
+    }
+    if (code === "over_request_rate_limit" || code === "over_email_send_rate_limit") {
+      throw new AuthSignInError("Too many sign-in attempts. Wait a few minutes and try again.", "rate_limited");
+    }
+    if (error instanceof Error && error.name === "AuthRetryableFetchError") {
+      throw new AuthSignInError("The authentication service could not be reached. Check your connection and try again.", "network");
+    }
+    throw new AuthSignInError("We couldn't sign you in with those details. Check them and try again.", "invalid_credentials");
   }
   await readAuthSession();
   dispatchAuthSessionEvent();
