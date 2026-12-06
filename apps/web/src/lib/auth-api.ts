@@ -9,11 +9,7 @@ export type AuthProfile = {
     hasSellerProfile: boolean;
     hasActiveParticipation: boolean;
     hasStore: boolean;
-    hasSubmittedDocuments?: boolean;
     hasSellerWorkspace: boolean;
-    identityStatus?: "not_submitted" | "profile_complete" | "pending_review" | "accepted" | "requires_changes" | "rejected" | null;
-    primaryMode?: "trove" | "reuse" | null;
-    canPublishProducts?: boolean;
   };
 };
 

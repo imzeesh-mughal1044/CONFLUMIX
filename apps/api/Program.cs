@@ -1,5 +1,4 @@
 using System.Text;
-using System.Threading.RateLimiting;
 using Conflumix.Api;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
@@ -55,18 +54,6 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         }
     });
 builder.Services.AddAuthorization();
-builder.Services.AddHttpClient<SellerDocumentVerifier>();
-builder.Services.AddHttpClient();
-builder.Services.AddRateLimiter(options =>
-{
-    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
-    options.AddPolicy("seller", context => RateLimitPartition.GetFixedWindowLimiter(
-        context.User.FindFirst("sub")?.Value ?? context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
-        _ => new FixedWindowRateLimiterOptions { PermitLimit = 60, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
-    options.AddPolicy("seller-review", context => RateLimitPartition.GetFixedWindowLimiter(
-        context.User.FindFirst("sub")?.Value ?? context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
-        _ => new FixedWindowRateLimiterOptions { PermitLimit = 30, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
-});
 
 var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];
 builder.Services.AddCors(options =>
@@ -113,7 +100,6 @@ app.UseExceptionHandler();
 app.UseCors(corsPolicy);
 app.UseAuthentication();
 app.UseAuthorization();
-app.UseRateLimiter();
 
 app.MapGet("/", () => Results.Ok(new
 {
@@ -125,9 +111,6 @@ app.MapGet("/", () => Results.Ok(new
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
 app.MapDatabaseHealth();
 app.MapAuthEndpoints();
-app.MapSellerShopEndpoints();
-app.MapSellerOnboardingEndpoints();
-app.MapSellerReviewEndpoints();
 
 app.Run();
 

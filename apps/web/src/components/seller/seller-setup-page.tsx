@@ -39,30 +39,12 @@ export function SellerSetupPage() {
     void readAuthSession().then(async (session) => {
       if (!active) return;
       if (!session) { router.replace("/auth/login?next=%2Fdashboard%2Fseller-center%2Fsetup"); return; }
-      try {
-        const [draft, profile] = await Promise.all([getSellerDraft(), readAuthProfile()]);
-        if (!active) return;
-        if (!draft) { router.replace("/become-a-seller"); return; }
-        const selectedMarketplace = draft.intent === "reuse" ? "reuse" : "new-products";
-        // The API serializes unset draft fields as null; keep the form's typed defaults.
-        const draftData = Object.fromEntries(
-          Object.entries(draft.data ?? {}).filter(([, value]) => value !== null),
-        ) as Partial<SellerSetup>;
-        setMarketplace(selectedMarketplace);
-        setSetup({ ...emptySellerSetup, ...draftData, sellerName: draftData.sellerName || session.fullName, email: draftData.email || session.email, publicContact: draftData.publicContact || draftData.phone || "", identityDocumentsSubmitted: draft.documentsReceived, submittedAt: draft.submittedAt || undefined });
-        setDocumentsReceived(draft.documentsReceived);
-        setFrontPath(draft.frontPath);
-        setBackPath(draft.backPath);
-        setDraftVersion(draft.version);
-        setCompleted(draft.status === "submitted");
-        setNeedsCorrection(profile?.sellerAccess.identityStatus === "requires_changes");
-        setStep(draft.currentStep);
-        setReady(true);
-      } catch (cause) {
-        if (!active) return;
-        setNotice(cause instanceof Error ? cause.message : "The seller draft could not be loaded.");
-        setReady(true);
-      }
+      const stored = readSellerSetup();
+      const selectedMarketplace = new URLSearchParams(window.location.search).get("marketplace") === "reuse" ? "reuse" : "new-products";
+      setMarketplace(selectedMarketplace);
+      setSetup({ ...stored, storeName: selectedMarketplace === "reuse" ? stored.reuseStoreName || "" : stored.newProductStoreName || stored.storeName, sellerName: stored.sellerName || session.fullName, email: stored.email || session.email, publicContact: stored.publicContact || stored.phone });
+      setCompleted(selectedMarketplace === "new-products" && Boolean(stored.identityDocumentsSubmitted && stored.submittedAt));
+      setReady(true);
     });
     return () => { active = false; };
   }, [router]);
@@ -117,33 +99,9 @@ export function SellerSetupPage() {
     return next;
   }
 
-  async function saveDraft() {
-    if (!draftVersion || saving || documentBusy) return;
-    setSaving(true);
-    try {
-      const saved = await saveSellerDraft(setup, step, draftVersion);
-      setDraftVersion(saved.version);
-      setNotice("Draft saved to your account.");
-    } catch (cause) {
-      setNotice(cause instanceof Error ? cause.message : "Your draft could not be saved.");
-    } finally { setSaving(false); }
-  }
-  async function continueToNextStep() {
-    if (!draftVersion || saving || documentBusy) return;
-    setSaving(true);
-    setNotice("");
-    try {
-      const nextStep = Math.min(3, step + 1);
-      const saved = await saveSellerDraft(setup, nextStep, draftVersion);
-      setDraftVersion(saved.version);
-      setStep(nextStep);
-    } catch (cause) {
-      setNotice(cause instanceof Error ? cause.message : "Your progress could not be saved.");
-    } finally { setSaving(false); }
-  }
-  async function review() {
-    if (saving || documentBusy) return;
-    if (completed) { setStep(3); return; }
+  function marketplaceSetup(value: SellerSetup) { return marketplace === "reuse" ? { ...value, reuseStoreName: value.storeName } : { ...value, newProductStoreName: value.storeName }; }
+  function saveDraft() { saveSellerSetup(marketplaceSetup(setup)); setNotice("Draft saved for this session."); }
+  function review() {
     const next = validate();
     if (Object.keys(next).length) { setStep(completion.missing[0]?.step ?? 0); window.setTimeout(() => summaryRef.current?.focus(), 0); return; }
     setSaving(true);
@@ -159,32 +117,13 @@ export function SellerSetupPage() {
     if (saving || documentBusy || !draftVersion) return;
     const nextErrors = validate();
     if (Object.keys(nextErrors).length) { window.setTimeout(() => summaryRef.current?.focus(), 0); return; }
-    setSaving(true);
-    setNotice("");
-    try {
-      const version = (await saveSellerDraft(setup, 3, draftVersion)).version;
-      setDraftVersion(version);
-      await submitSellerDraft(version, sensitive.cnicNumber);
-      await syncAuthProfile();
-      setSensitive({ cnicNumber: "", cnicFront: null, cnicBack: null });
-      setCompleted(true);
-      setNotice("Seller setup submitted. Identity verification is pending manual review.");
-      router.push(marketplace === "reuse" ? "/dashboard/reuse" : "/dashboard/new-products");
-    } catch (cause) {
-      setNotice(cause instanceof Error ? cause.message : "Seller setup could not be submitted.");
-    } finally { setSaving(false); }
-  }
-  async function revise() {
-    setSaving(true);
-    try {
-      const reopened = await reopenSellerDraft();
-      setDraftVersion(reopened.version);
-      setCompleted(false);
-      setNeedsCorrection(false);
-      setStep(0);
-      setNotice("Your correction draft is open. Review the requested changes and resubmit for review.");
-    } catch (cause) { setNotice(cause instanceof Error ? cause.message : "The correction draft could not be opened."); }
-    finally { setSaving(false); }
+    const saved = completeSellerProfile({ ...setup,storeLogo:branding.logo?await fileDataUrl(branding.logo):setup.storeLogo,storeBanner:branding.banner?await fileDataUrl(branding.banner):setup.storeBanner });
+    saveSellerSetup(marketplaceSetup(saved));
+    setSetup(saved);
+    setSensitive({ cnicNumber: "", cnicFront: null, cnicBack: null });
+    setCompleted(true);
+    setNotice("Seller profile saved successfully.");
+    router.push(marketplace === "reuse" ? "/dashboard/seller-center/reuse/categories" : "/dashboard/seller-center/new-products/categories");
   }
 
   if (!ready) return <div className="route-loading">Loading Seller Center…</div>;
@@ -192,8 +131,7 @@ export function SellerSetupPage() {
   return <PublicShell><div className="seller-setup-page"><div className="page-container">
     <nav className="seller-back"><Link href="/dashboard">← Personal dashboard</Link></nav>
     <header className="seller-setup-hero"><div><p className="section-kicker">{marketplace === "reuse" ? "Reuse Seller Center" : "New Product Seller Center"}</p><h1>Set Up Your Seller Profile</h1><p>Add shared owner details and the store information for your {marketplace === "reuse" ? "Reuse" : "New Product"} marketplace.</p></div><div className={`setup-status ${completion.complete ? "is-complete" : ""}`}><span>Profile completion</span><strong>{completion.percentage}% · {completion.complete ? "Complete" : "In progress"}</strong><div className="setup-progress" aria-hidden="true"><i style={{ width: `${completion.percentage}%` }}/></div></div></header>
-    <nav className="setup-stepper" aria-label="Seller profile progress">{steps.map((label, index) => <button key={label} type="button" className={step === index ? "is-current" : ""} aria-current={step === index ? "step" : undefined} onClick={() => index === 3 && !completed ? void review() : setStep(index)}><span>{index + 1}</span>{label}</button>)}</nav>
-    {needsCorrection && <div className="setup-error-summary" role="status"><strong>Identity review requested corrections.</strong><p>Open your draft, update the requested details, and submit it again.</p><button className="button button--primary" type="button" disabled={saving} onClick={() => void revise()}>Revise seller setup</button></div>}
+    <nav className="setup-stepper" aria-label="Seller profile progress">{steps.map((label, index) => <button key={label} type="button" className={step === index ? "is-current" : ""} aria-current={step === index ? "step" : undefined} onClick={() => setStep(index)}><span>{index + 1}</span>{label}</button>)}</nav>
     {Object.keys(errors).length > 0 && <div className="setup-error-summary" ref={summaryRef} tabIndex={-1} role="alert"><strong>Please review the missing or invalid information.</strong><ul>{Array.from(new Set(Object.values(errors))).slice(0, 10).map((message) => <li key={message}>{message}</li>)}</ul></div>}
     <div className="setup-grid"><main>
       {step === 0 && <>
@@ -211,9 +149,9 @@ export function SellerSetupPage() {
         <Panel title="Payment Preferences" description="Choose the payment method you prefer for New Product orders."><Fields><SelectField id="paymentMethod" label="Preferred Payment Method" value={setup.paymentMethod} onChange={(value) => update("paymentMethod", value as PaymentMethod)} error={errors.paymentMethod} options={[["cash-on-delivery","Cash on delivery"],["bank-transfer","Bank transfer"],["cash-on-pickup","Cash on pickup"]]}/></Fields></Panel>
         <Panel title="Terms & Declaration" description="Review and accept both agreements to complete your profile."><div className="agreement-list"><label><input type="checkbox" checked={setup.termsAccepted} onChange={(event) => update("termsAccepted", event.target.checked)}/><span>I accept the <Link href="/terms">CONFLUMIX Terms &amp; Conditions</Link>.</span></label>{errors.termsAccepted && <small>{errors.termsAccepted}</small>}<label><input type="checkbox" checked={setup.declarationAccepted} onChange={(event) => update("declarationAccepted", event.target.checked)}/><span>{sellerDeclaration}</span></label>{errors.declarationAccepted && <small>{errors.declarationAccepted}</small>}</div></Panel>
       </>}
-      {step === 3 && <Panel title="Review Your Information" description="Confirm your seller and store details before saving your profile.">{completed ? <div className="setup-ready"><strong>Your seller profile has been submitted.</strong><p>Identity review is pending. You can open your restricted shop workspace now.</p><Link className="button button--primary" href={marketplace === "reuse" ? "/dashboard/reuse" : "/dashboard/new-products"}>Open Shop Manager</Link></div> : completion.missing.length ? <div className="missing-list"><strong>{completion.missing.length} item{completion.missing.length === 1 ? "" : "s"} still needed</strong><ul>{completion.missing.map((item) => <li key={item.key}><button type="button" onClick={() => setStep(item.step)}>{item.label}</button></li>)}</ul></div> : <div className="setup-ready"><strong>Your information is ready to submit.</strong><p>Identity review is separate from product publication approval.</p></div>}<div className="trust-grid"><Trust label="Seller Type" value={setup.sellerType === "business" ? "Company / Business" : "Individual"}/><Trust label="Owner / Representative" value={setup.sellerName || "Not provided"}/><Trust label="Email Address" value={setup.email || "Not provided"}/><Trust label="Store Name" value={setup.storeName || "Not provided"}/><Trust label="Business / Store Address" value={setup.storeAddress || "Not provided"}/><Trust label="Marketplace" value={marketplace === "reuse" ? "RELAY" : "TROVE"}/><Trust label="Delivery Options" value={setup.deliveryOptions.length ? setup.deliveryOptions.map(titleCase).join(", ") : "Not provided"}/><Trust label="Preferred Payment Method" value={setup.paymentMethod ? titleCase(setup.paymentMethod) : "Not provided"}/><Trust label="CNIC number" value={completed ? "Submitted privately" : cnicPattern.test(sensitive.cnicNumber) ? `•••••-•••••••-${sensitive.cnicNumber.slice(-1)}` : "Re-enter before submission"}/><Trust label="Identity documents" value={documentsReceived ? "Both saved privately" : "Incomplete"}/></div><div className="identity-uploads"><UploadField id="reviewCnicFront" label="CNIC Front Image" file={sensitive.cnicFront} path={frontPath} readOnly/><UploadField id="reviewCnicBack" label="CNIC Back Image" file={sensitive.cnicBack} path={backPath} readOnly/></div>{!completed && <div className="review-actions"><button className="button button--secondary" type="button" onClick={saveDraft}>Save Draft</button><button className="button button--primary" type="button" onClick={submit} disabled={!completion.complete || saving || documentBusy}>{saving ? "Submitting…" : "Submit for review"}</button></div>}</Panel>}
-      <div className="setup-navigation"><button className="button button--secondary" type="button" disabled={step === 0 || saving || documentBusy} onClick={() => setStep((value) => Math.max(0, value - 1))}>Back</button>{!completed && <button className="button button--secondary" type="button" onClick={saveDraft} disabled={saving || documentBusy}>{saving ? "Saving…" : "Save draft"}</button>}{step < 3 ? <button className="button button--primary" type="button" disabled={saving || documentBusy} onClick={() => step === 2 ? void review() : void continueToNextStep()}>{saving ? "Saving…" : "Continue"}</button> : !completed && <button className="button button--primary" type="button" onClick={submit} disabled={!completion.complete || saving || documentBusy}>{saving ? "Submitting…" : "Complete profile & open Shop Manager"}</button>}</div>
-    </main><aside className="setup-summary"><p className="section-kicker">Profile summary</p><h2>{setup.storeName || setup.sellerName || "Your seller profile"}</h2><Trust label="Seller Type" value={setup.sellerType === "business" ? "Company / Business" : "Individual"}/><Trust label="Marketplace" value={marketplace === "reuse" ? "RELAY" : "TROVE"}/><Trust label="Profile" value={completed ? "Submitted for review" : completion.complete ? "Ready to submit" : "In progress"}/><div className="summary-completion"><span>{completion.percentage}% complete</span><div><i style={{ width: `${completion.percentage}%` }}/></div></div><button className="button button--primary" type="button" onClick={review}>Review Profile</button>{completed && <Link href={marketplace === "reuse" ? "/dashboard/reuse" : "/dashboard/new-products"}>Open Shop Manager</Link>}</aside></div>
+      {step === 3 && <Panel title="Review Your Information" description="Confirm your seller and store details before saving your profile.">{completed ? <div className="setup-ready"><strong>Your seller profile is complete.</strong><p>You can now choose the New Product categories and attributes your store will use.</p><Link className="button button--primary" href="/dashboard/seller-center/new-products/categories">Continue to Category Setup</Link></div> : completion.missing.length ? <div className="missing-list"><strong>{completion.missing.length} item{completion.missing.length === 1 ? "" : "s"} still needed</strong><ul>{completion.missing.map((item) => <li key={item.key}><button type="button" onClick={() => setStep(item.step)}>{item.label}</button></li>)}</ul></div> : <div className="setup-ready"><strong>Your information is ready to save.</strong><p>Completing your seller profile is separate from choosing product categories.</p></div>}<div className="trust-grid"><Trust label="Seller Type" value={setup.sellerType === "business" ? "Company / Business" : "Individual"}/><Trust label="Owner / Representative" value={setup.sellerName || "Not provided"}/><Trust label="Email Address" value={setup.email || "Not provided"}/><Trust label="Store Name" value={setup.storeName || "Not provided"}/><Trust label="Business / Store Address" value={setup.storeAddress || "Not provided"}/><Trust label="Delivery Options" value={setup.deliveryOptions.length ? setup.deliveryOptions.map(titleCase).join(", ") : "Not provided"}/><Trust label="Preferred Payment Method" value={setup.paymentMethod ? titleCase(setup.paymentMethod) : "Not provided"}/></div>{!completed && <div className="review-actions"><button className="button button--secondary" type="button" onClick={saveDraft}>Save Draft</button><button className="button button--primary" type="button" onClick={submit} disabled={!completion.complete}>Save Seller Profile</button></div>}</Panel>}
+      <div className="setup-navigation"><button className="button button--secondary" type="button" disabled={step === 0} onClick={() => setStep((value) => Math.max(0, value - 1))}>Back</button>{step < 3 ? <button className="button button--primary" type="button" onClick={() => setStep((value) => Math.min(3, value + 1))}>Continue</button> : <button className="button button--primary" type="button" onClick={submit} disabled={!completion.complete}>Complete Profile &amp; Continue to Categories</button>}</div>
+    </main><aside className="setup-summary"><p className="section-kicker">Profile summary</p><h2>{setup.storeName || setup.sellerName || "Your seller profile"}</h2><Trust label="Seller Type" value={setup.sellerType === "business" ? "Company / Business" : "Individual"}/><Trust label="Marketplace" value="New Products"/><Trust label="Profile" value={completed ? "Complete" : completion.complete ? "Ready to save" : "In progress"}/><div className="summary-completion"><span>{completion.percentage}% complete</span><div><i style={{ width: `${completion.percentage}%` }}/></div></div><button className="button button--primary" type="button" onClick={review}>Review Profile</button>{completed && <Link href="/dashboard/seller-center/new-products/categories">Continue to Category Setup</Link>}</aside></div>
     {notice && <div className="product-toast" role="status">{notice}</div>}
   </div></div></PublicShell>;
 }

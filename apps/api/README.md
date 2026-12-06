@@ -10,8 +10,6 @@ This API now provides the authentication boundary for the first backend slice:
 - `GET /api/auth/me` — validates a Supabase access token and idempotently ensures
   `app.app_user`, `app.user_profile`, and `app.user_setting` records.
 
-BE-NPM-01 endpoints: `/api/seller/onboarding` supports intent, draft save/resume, private document association, submission and correction resubmission. `/api/seller/trove/store` and `/api/seller/reuse/store` provide owner-scoped shop retrieval/update; TROVE additionally supports media association and section CRUD/reorder. `/api/stores/{storeId}` and its `/sections` child return public TROVE data only. `/api/admin/seller-verifications` provides role-checked review queue, evidence streaming and decisions. All hosted migrations for this slice are applied. Authenticated browser acceptance and reviewer provisioning remain pending.
-
 It does not implement marketplace domain endpoints, server-side business rules,
 payments, uploads, or production authorization for all frontend routes.
 
@@ -63,8 +61,6 @@ Required server-side settings:
 - `Supabase:JwtSecret` — required only when `UseJwks` is explicitly `false` for
   a project configured to issue HS256 tokens.
 - `Cors:AllowedOrigins` — browser origins allowed to call the API.
-- `Supabase:PublishableKey` — public project key used with the caller's JWT to verify owner-uploaded Storage objects. Configured locally in .NET User Secrets.
-- `Supabase:SecretKey` — server-only secret/service key required **only** for staff evidence retrieval, after a reviewer has been authorized against `app.user_role`. Not currently provisioned; never put it in the browser or this repository.
 
 Local secrets should go in `appsettings.Development.json` (ignored by Git) or
 user secrets:
@@ -80,8 +76,6 @@ dotnet user-secrets set "Supabase:JwtAudience" "authenticated"
 All connection strings and Supabase signing keys are **server-side only**. Never
 expose them through `NEXT_PUBLIC_*` variables or browser code. Do not commit the
 Supabase service-role key.
-
-Seller review requires a project lead to grant an existing trusted account the existing `moderator` or `platform_admin` role through the approved admin provisioning process. No account currently has either role. Once provisioned, set `Supabase:SecretKey` to the project's server-only legacy `service_role` JWT in .NET User Secrets (`dotnet user-secrets set "Supabase:SecretKey" "<server-only-service-role-JWT>"` from `apps/api`) or an equivalent server-only secret store; never paste it into source, docs, or `NEXT_PUBLIC_*`. This credential is used only after database-backed reviewer authorization to stream private evidence. The review API remains 403 for other users and 503 for evidence retrieval when the secret key is absent. Review decisions use the append-only audit table. Do not manually insert a reviewer role without the project lead's approval.
 
 ## Authentication flow
 

@@ -166,32 +166,6 @@ optional; the team uses hosted Supabase.
 Never commit a real `.env`, `.env.local`, `appsettings.Development.json`,
 service-role key, password, or access token.
 
-## Remember Me sessions
-
-The Sign In form defaults to an unchecked **Remember me** option. Email/password
-and Google sign-in use the same cookie preference. `apps/web/src/lib/supabase/session-persistence.ts`
-defines the policy: selected sessions receive 30-day persistent auth cookies;
-unselected sessions receive browser-session cookies without `Max-Age` or
-`Expires`. Supabase still controls token expiry, refresh, and revocation, so
-30 days is a cookie limit rather than a guaranteed sign-in period.
-
-The browser client, request client (including Proxy and OAuth callback), and
-server client apply the same policy whenever Supabase writes or refreshes auth
-cookies. The separate `conflumix-remember-me` cookie contains only `yes` or
-`no`; it is not an identity or permission source. Google carries this preference
-through the existing OAuth redirect cookie, and the callback exchanges its
-code as before. Sign out clears both the Supabase session and the preference.
-PKCE verifier cookies remain session scoped. Supabase auth cookies remain
-browser readable because the installed SSR client refreshes tokens in the
-browser; they use `SameSite=Lax` and `Secure` on HTTPS.
-
-For a live check, sign in once with the box checked and once unchecked. Inspect
-the auth cookie attributes after sign-in and token refresh, reload and navigate
-between modes, then sign out and confirm protected pages require login. Repeat
-the selected case with Google. Test browser restart with session restoration
-disabled: browsers that restore a previous session may also restore session
-cookies, so closing a window is not a guaranteed logout.
-
 ## Portability rules
 
 - Use relative paths from the repository root; never absolute machine paths.

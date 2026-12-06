@@ -3,20 +3,12 @@ import { ensureAuthProfile, ProfileSyncError, type AuthProfile } from "./auth-ap
 import { DEFAULT_AUTH_REDIRECT, safeReturnPath } from "./routes";
 import { getBrowserClient } from "./supabase/client";
 import { supabaseConfigured } from "./supabase/config";
-import { clearRememberMePreference, getRememberMePreference, setRememberMePreference } from "./supabase/session-persistence";
 
 export type { AuthSession } from "./auth-session";
 export { safeReturnPath };
 
 export const authConfigured = supabaseConfigured;
 export const authSessionEvent = "conflumix-auth-session";
-
-export class AuthSignInError extends Error {
-  constructor(message: string, readonly code: "email_not_confirmed" | "invalid_credentials" | "rate_limited" | "network") {
-    super(message);
-    this.name = "AuthSignInError";
-  }
-}
 
 let activeSession: AuthSession | null = null;
 let activeProfile: AuthProfile | null = null;
@@ -59,26 +51,9 @@ export async function readAuthSession(): Promise<AuthSession | null> {
   return activeSession;
 }
 
-export async function signInAccount(email: string, password: string, remember = false) {
-  const previousPreference = getRememberMePreference();
-  setRememberMePreference(remember);
-  try {
-    const { error } = await getAuthClient().auth.signInWithPassword({ email, password });
-    if (error) throw error;
-  } catch (error) {
-    setRememberMePreference(previousPreference);
-    const code = error && typeof error === "object" && "code" in error ? String(error.code) : "";
-    if (code === "email_not_confirmed") {
-      throw new AuthSignInError("Confirm your email address before signing in. Check your inbox for the verification link.", "email_not_confirmed");
-    }
-    if (code === "over_request_rate_limit" || code === "over_email_send_rate_limit") {
-      throw new AuthSignInError("Too many sign-in attempts. Wait a few minutes and try again.", "rate_limited");
-    }
-    if (error instanceof Error && error.name === "AuthRetryableFetchError") {
-      throw new AuthSignInError("The authentication service could not be reached. Check your connection and try again.", "network");
-    }
-    throw new AuthSignInError("We couldn't sign you in with those details. Check them and try again.", "invalid_credentials");
-  }
+export async function signInAccount(email: string, password: string) {
+  const { error } = await getAuthClient().auth.signInWithPassword({ email, password });
+  if (error) throw new Error("We couldn't sign you in with those details. Check them and try again.");
   await readAuthSession();
   dispatchAuthSessionEvent();
 }
@@ -88,6 +63,8 @@ export async function syncAuthProfile() {
   if (error || !data.session?.access_token) {
     throw new Error("Your session ended before your profile could be synchronized. Sign in again.");
   }
+  return getBrowserClient();
+}
 
   try {
     const profile = await ensureAuthProfile(data.session.access_token);
@@ -133,38 +110,30 @@ export async function readAuthProfile(): Promise<AuthProfile | null> {
   return activeProfile;
 }
 
-export async function signInWithGoogle(next = DEFAULT_AUTH_REDIRECT, remember = false) {
+export async function signInWithGoogle(next = DEFAULT_AUTH_REDIRECT) {
   const client = getAuthClient();
   const { data: existing, error: sessionError } = await client.auth.getSession();
   if (!sessionError && existing.session?.access_token) {
     return "authenticated" as const;
   }
 
-  const previousPreference = getRememberMePreference();
-  setRememberMePreference(remember);
   const redirectTo = `${window.location.origin}/auth/callback?next=${encodeURIComponent(safeReturnPath(next))}`;
-  try {
-    const { error } = await client.auth.signInWithOAuth({
-      provider: "google",
-      options: {
-        redirectTo,
-        queryParams: {
-          prompt: "select_account",
-        },
+  const { error } = await client.auth.signInWithOAuth({
+    provider: "google",
+    options: {
+      redirectTo,
+      queryParams: {
+        prompt: "select_account",
       },
-    });
-    if (error) throw error;
-  } catch {
-    setRememberMePreference(previousPreference);
-    throw new Error("We couldn't open Google sign-in. Try again.");
-  }
+    },
+  });
+  if (error) throw new Error("We couldn't open Google sign-in. Try again.");
   return "redirecting" as const;
 }
 
 export async function signOutAccount() {
   const { error } = await getAuthClient().auth.signOut();
   if (error) throw error;
-  clearRememberMePreference();
   activeSession = null;
   activeProfile = null;
   dispatchAuthSessionEvent();

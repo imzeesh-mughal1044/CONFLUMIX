@@ -38,11 +38,7 @@ public static class AuthEndpoints
                         hasSellerProfile = profile.SellerAccess.HasSellerProfile,
                         hasActiveParticipation = profile.SellerAccess.HasActiveParticipation,
                         hasStore = profile.SellerAccess.HasStore,
-                        hasSubmittedDocuments = profile.SellerAccess.HasSubmittedDocuments,
                         hasSellerWorkspace = profile.SellerAccess.HasSellerWorkspace,
-                        identityStatus = profile.SellerAccess.IdentityStatus,
-                        primaryMode = profile.SellerAccess.PrimaryMode,
-                        canPublishProducts = profile.SellerAccess.CanPublishProducts,
                     },
                 });
             }

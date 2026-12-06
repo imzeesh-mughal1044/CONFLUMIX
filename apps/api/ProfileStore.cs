@@ -16,19 +16,9 @@ public sealed record AuthProfile(
 public sealed record SellerAccess(
     bool HasSellerProfile,
     bool HasActiveParticipation,
-    bool HasStore,
-    bool HasSubmittedDocuments,
-    string? IdentityStatus,
-    string? PrimaryMode)
+    bool HasStore)
 {
-    // A profile or a marketplace selection is not seller authorization.
-    public bool HasSellerWorkspace => HasSellerProfile && HasActiveParticipation && HasStore &&
-        HasSubmittedDocuments &&
-        IdentityStatus is "pending_review" or "accepted";
-
-    // Category and listing requirements are not yet implemented by BE-NPM-01.
-    // Default deny until a publication endpoint can enforce every prerequisite.
-    public bool CanPublishProducts => false;
+    public bool HasSellerWorkspace => HasSellerProfile || HasActiveParticipation || HasStore;
 }
 
 public sealed class ProfileStore(NpgsqlDataSource? dataSource)
@@ -77,8 +67,6 @@ public sealed class ProfileStore(NpgsqlDataSource? dataSource)
             await EnsureProfileRowsAsync(connection, transaction, account.AccountId, fullName, displayName, cancellationToken);
             var profile = await ReadProfileAsync(connection, transaction, account.AccountId, cancellationToken);
             var sellerAccess = await ReadSellerAccessAsync(connection, transaction, account.AccountId, cancellationToken);
-            if (account.Status is "suspended" or "deleted")
-                sellerAccess = sellerAccess with { HasActiveParticipation = false };
             await transaction.CommitAsync(cancellationToken);
 
             return new AuthProfile(
@@ -320,7 +308,6 @@ public sealed class ProfileStore(NpgsqlDataSource? dataSource)
                     JOIN app.seller_participation AS participation
                       ON participation.seller_profile_id = seller.id
                     WHERE seller.user_id = @user_id
-                      AND participation.mode IN ('trove', 'reuse')
                       AND participation.status = 'active'
                 ),
                 EXISTS (
@@ -328,54 +315,19 @@ public sealed class ProfileStore(NpgsqlDataSource? dataSource)
                     FROM app.seller_profile AS seller
                     JOIN app.store AS store
                       ON store.seller_profile_id = seller.id
-                    JOIN app.seller_participation AS participation
-                      ON participation.seller_profile_id = seller.id
-                     AND participation.mode = store.mode
-                     AND participation.status = 'active'
                     WHERE seller.user_id = @user_id
-                      AND store.mode IN ('trove', 'reuse')
-                      AND store.status IN ('draft', 'active')
-                ),
-                EXISTS (
-                    SELECT 1
-                    FROM app.verification_request AS request
-                    JOIN app.verification_document AS document
-                      ON document.verification_request_id = request.id
-                    JOIN app.uploaded_asset AS asset ON asset.id = document.asset_id
-                    WHERE request.subject_user_id = @user_id
-                      AND request.verification_type = 'seller_identity'
-                      AND request.status IN ('pending', 'under_review', 'approved')
-                      AND asset.owner_user_id = @user_id
-                      AND asset.purpose = 'verification_document'
-                      AND asset.visibility = 'private'
-                      AND asset.deleted_at IS NULL
-                    GROUP BY request.id
-                    HAVING count(DISTINCT document.document_type)
-                           FILTER (WHERE document.document_type IN ('cnic_front', 'cnic_back')) = 2
-                ),
-                (SELECT seller.identity_status
-                 FROM app.seller_profile AS seller
-                 WHERE seller.user_id = @user_id
-                 LIMIT 1),
-                (SELECT participation.mode
-                 FROM app.seller_profile AS seller
-                 JOIN app.seller_participation AS participation ON participation.seller_profile_id = seller.id
-                 JOIN app.store AS store ON store.seller_profile_id = seller.id AND store.mode = participation.mode
-                 WHERE seller.user_id = @user_id AND participation.status = 'active'
-                   AND store.status IN ('draft', 'active')
-                 ORDER BY CASE participation.mode WHEN 'trove' THEN 0 ELSE 1 END LIMIT 1);
+                      AND store.status <> 'closed'
+                );
             """;
         command.Parameters.AddWithValue("user_id", accountId);
 
         await using var reader = await command.ExecuteReaderAsync(cancellationToken);
         if (!await reader.ReadAsync(cancellationToken))
         {
-            return new SellerAccess(false, false, false, false, null, null);
+            return new SellerAccess(false, false, false);
         }
 
-        return new SellerAccess(reader.GetBoolean(0), reader.GetBoolean(1), reader.GetBoolean(2),
-            reader.GetBoolean(3), reader.IsDBNull(4) ? null : reader.GetString(4),
-            reader.IsDBNull(5) ? null : reader.GetString(5));
+        return new SellerAccess(reader.GetBoolean(0), reader.GetBoolean(1), reader.GetBoolean(2));
     }
 
     private static async Task<AccountRow?> ReadAccountAsync(NpgsqlCommand command, CancellationToken cancellationToken)

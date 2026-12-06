@@ -50,6 +50,10 @@ export function SellerRouteGuard({
         setAllowed(true);
         return;
       }
+      if (pathname.endsWith("/seller-center/setup") && record?.reuseInterestSavedAt) {
+        setAllowed(true);
+        return;
+      }
       if (!hasNewProductIntent(record)) {
         router.replace("/become-a-seller");
         return;
