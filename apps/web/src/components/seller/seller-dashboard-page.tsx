@@ -1,61 +1,69 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import Image from "next/image";
+import { useEffect, useState } from "react";
 import { PublicShell } from "@/components/public/public-shell";
-import { readAuthSession } from "@/lib/auth";
-import { readManagedListings } from "@/services/listing-management";
-import { readSellerOrders, statusLabel } from "@/services/orders";
-import { readReturnRecords } from "@/services/return-analytics";
-import { promotionConflicts, promotionStatus, readPromotions } from "@/services/promotions";
-import { calculateSellerCompletion, configuredSubcategoryCount, newProductListingEligibility, readSellerSetup } from "@/services/seller-setup";
-import { demoActivity, storeIdForName } from "@/services/storefront";
-import type { ManagedListing } from "@/types/listing-management";
-import type { Promotion } from "@/types/promotions";
-import type { OrderRecord } from "@/types/orders";
-import type { SellerSetup } from "@/types/seller-setup";
+import { readAuthProfile, readAuthSession } from "@/lib/auth";
+import type { AuthProfile } from "@/lib/auth-api";
+import { getOwnSections, getOwnStore, getSellerDraft, updateOwnStore, uploadStoreMedia, type SellerDraft, type SellerStore } from "@/lib/seller-api";
+import type { ShopSection } from "@/types/shop-section";
 
-const money = new Intl.NumberFormat("en-PK", { style: "currency", currency: "PKR", maximumFractionDigits: 0 });
 export function SellerDashboardPage() {
-  const [setup, setSetup] = useState<SellerSetup | null>(null);
-  const [managed, setManaged] = useState<ManagedListing[]>([]);
-  const [promotions, setPromotions] = useState<Promotion[]>([]);
-  const [orders, setOrders] = useState<OrderRecord[]>([]);
-  const [returnCount, setReturnCount] = useState(0);
-  const [authenticated, setAuthenticated] = useState<boolean | null>(null);
-  useEffect(() => { queueMicrotask(() => { const current=readSellerSetup(),seller=current.storeName||"Sound & Form"; setSetup(current); setManaged(readManagedListings(seller));setPromotions(readPromotions(seller));setOrders(readSellerOrders(seller));setReturnCount(readReturnRecords(seller).length); }); void readAuthSession().then((session) => setAuthenticated(Boolean(session))); }, []);
-  const dashboard = useMemo(() => {
-    if (!setup) return null;
-    const seller = setup.storeName || "Sound & Form";
-    const published = managed.filter((item)=>item.status==="active").map((item)=>({id:item.id,title:item.title,stock:item.quantity}));
-    const drafts = managed.filter((item)=>item.status==="draft");
-    return { seller, published, drafts, eligibility: newProductListingEligibility(setup), completion: calculateSellerCompletion(setup), orders, activity: seller === "Sound & Form" ? demoActivity : [] };
-  }, [setup, managed,orders]);
-  if (setup === null || authenticated === null || !dashboard) return <PublicShell><div className="seller-dashboard page-container"><div className="dashboard-loading" role="status">Loading your seller workspace…</div></div></PublicShell>;
-  if (!authenticated) return <PublicShell><div className="store-state page-container"><p className="section-kicker">Seller workspace</p><h1>Sign in to open your dashboard.</h1><p>This private area shows seller setup, products, orders, and store activity.</p><Link className="button button--primary" href="/auth/login?next=/dashboard/new-products">Sign in</Link></div></PublicShell>;
-  const outOfStock = dashboard.published.filter((item) => item.stock === 0);
-  const lowStock = dashboard.published.filter((item) => item.stock > 0 && item.stock <= 5);
-  const pending = dashboard.orders.filter((item) => ["pending","confirmed","processing","return-requested"].includes(item.status)).length;
-  const completed = dashboard.orders.filter((item) => item.status === "completed").length;
-  const storeHref = `/stores/${storeIdForName(setup.storeName || "Sound & Form")}`;
-  const promotionCounts={active:promotions.filter((item)=>promotionStatus(item)==="active").length,scheduled:promotions.filter((item)=>promotionStatus(item)==="scheduled").length,conflicts:promotions.filter((item)=>promotionConflicts(item,promotions,managed).length>0).length};
+  const [store, setStore] = useState<SellerStore | null>(null);
+  const [draft, setDraft] = useState<SellerDraft | null>(null);
+  const [profile, setProfile] = useState<AuthProfile | null>(null);
+  const [sections, setSections] = useState<ShopSection[]>([]);
+  const [state, setState] = useState<"loading" | "guest" | "ready" | "error">("loading");
+  const [error, setError] = useState("");
+  const [saving, setSaving] = useState(false);
+  const [notice, setNotice] = useState("");
+  useEffect(() => {
+    let active = true;
+    void (async () => {
+      try {
+        const session = await readAuthSession();
+        if (!active) return;
+        if (!session) { setState("guest"); return; }
+        const [ownStore, ownDraft, ownSections, ownProfile] = await Promise.all([getOwnStore(), getSellerDraft(), getOwnSections(), readAuthProfile()]);
+        if (!active) return;
+        setStore(ownStore); setDraft(ownDraft); setSections(ownSections); setProfile(ownProfile); setState("ready");
+      } catch (cause) {
+        if (active) { setError(cause instanceof Error ? cause.message : "The seller workspace could not be loaded."); setState("error"); }
+      }
+    })();
+    return () => { active = false; };
+  }, []);
+  if (state === "loading") return <PublicShell><div className="seller-dashboard page-container"><div className="dashboard-loading" role="status">Loading your seller workspace…</div></div></PublicShell>;
+  if (state === "guest") return <PublicShell><div className="store-state page-container"><p className="section-kicker">Seller workspace</p><h1>Sign in to open your dashboard.</h1><Link className="button button--primary" href="/auth/login?next=/dashboard/new-products">Sign in</Link></div></PublicShell>;
+  if (state === "error" || !store) return <PublicShell><div className="store-state page-container" role="alert"><p className="section-kicker">Seller workspace unavailable</p><h1>We couldn’t load your store.</h1><p>{error}</p><Link className="button button--primary" href="/become-a-seller">Seller setup</Link></div></PublicShell>;
+  const submitted = draft?.status === "submitted";
+  const identityStatus = profile?.sellerAccess.identityStatus ?? "unknown";
+  const publicMediaBase = `${process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/+$/, "") ?? ""}/storage/v1/object/public/seller-shop-media/`;
+  async function saveStore() {
+    if (!store || saving) return;
+    setSaving(true); setNotice("");
+    try { setStore(await updateOwnStore(store)); setNotice("Shop details saved."); }
+    catch (cause) { setNotice(cause instanceof Error ? cause.message : "Shop details could not be saved."); }
+    finally { setSaving(false); }
+  }
+  async function saveMedia(file: File | undefined, kind: "logo" | "banner") {
+    if (!file || saving) return;
+    setSaving(true); setNotice("");
+    try {
+      const path = await uploadStoreMedia(file, kind);
+      setStore((current) => current ? { ...current, [kind === "logo" ? "logoPath" : "bannerPath"]: path } : current);
+      setNotice(`${kind === "logo" ? "Logo" : "Banner"} saved.`);
+    } catch (cause) { setNotice(cause instanceof Error ? cause.message : "Shop image could not be saved."); }
+    finally { setSaving(false); }
+  }
   return <PublicShell><div className="seller-dashboard page-container">
-    <header className="seller-dashboard__header"><div><p className="section-kicker">New Product Seller Dashboard</p><h1>{setup.storeName || "Your seller workspace"}</h1><p>Monitor your New Product store and move directly to the work that needs attention.</p></div><div className="dashboard-primary-actions"><Link className="button button--primary" href="/new-products/sell/new">Add product</Link><Link className="button button--secondary" href={storeHref}>View storefront</Link></div></header>
-    {!dashboard.eligibility.profileComplete ? <SetupNotice title="Complete your seller profile" detail={`${dashboard.completion.percentage}% complete · ${dashboard.completion.missing.length} items remaining`} href="/dashboard/seller-center/setup" action="Continue profile setup"/> : !dashboard.eligibility.categoriesComplete ? <SetupNotice title="Configure your New Product categories" detail="Choose at least one parent category and its supported subcategories before publishing." href="/dashboard/seller-center/new-products/categories" action="Manage categories"/> : <section className="setup-success" aria-label="Seller setup complete"><div><strong>Seller setup complete</strong><span>{setup.productCategories.length} parent categories · {configuredSubcategoryCount(setup)} subcategories</span></div><Link href="/dashboard/seller-center/new-products/categories">Manage categories</Link></section>}
-    <section aria-labelledby="summary-title"><div className="dashboard-section-title"><div><p className="section-kicker">Store overview</p><h2 id="summary-title">At a glance</h2></div><p>Counts are calculated from your current catalogue and orders.</p></div><div className="metric-grid"><Metric label="Active products" value={dashboard.published.length}/><Metric label="Draft listings" value={dashboard.drafts.length}/><Metric label="Out of stock" value={outOfStock.length}/><Metric label="Total orders" value={dashboard.orders.length}/><Metric label="Needs attention" value={pending}/><Metric label="Completed orders" value={completed}/></div></section>
-    <div className="dashboard-columns"><div className="dashboard-stack">
-      <Panel kicker="Inventory" title="Stock alerts" action={<Link href="/new-products/sell/new">Add product</Link>}>{lowStock.length || outOfStock.length ? <ul className="dashboard-list">{[...outOfStock, ...lowStock].map((item) => <li key={item.id}><div><strong>{item.title}</strong><span>{item.stock === 0 ? "Out of stock" : `${item.stock} remaining`}</span></div><Link href={`/new-products/sell/${item.id}/edit`}>Update stock</Link></li>)}</ul> : <Empty text="No low-stock or unavailable products need attention."/>}</Panel>
-      <Panel kicker="Orders" title="Recent orders" action={<Link href="/dashboard/new-products/orders">View all</Link>}>{dashboard.orders.length ? <div className="orders-list">{dashboard.orders.slice(0,4).map((order) => <article key={order.id}><div><strong>{order.reference}</strong><span>{order.items[0]?.title??"Product snapshot unavailable"}</span></div><div><span className={`order-status order-status--${order.status}`}>{statusLabel(order.status)}</span><strong>{money.format(order.total)}</strong></div></article>)}</div> : <Empty text="No demo-checkout orders are recorded for this store yet."/>}</Panel>
-      <Panel kicker="Listing quality" title="Issues to resolve">{dashboard.drafts.length ? <ul className="dashboard-list">{dashboard.drafts.slice(0, 4).map((item) => <li key={item.id ?? item.title}><div><strong>{item.title || "Untitled draft"}</strong><span>Draft listings are not visible to buyers.</span></div>{item.id && <Link href={`/new-products/sell/${item.id}/quality`}>Review quality</Link>}</li>)}</ul> : <Empty text="No draft listing warnings are available."/>}</Panel>
-    </div><aside className="dashboard-stack">
-      <Panel kicker="Activity" title="Recent store activity">{dashboard.activity.length ? <ol className="activity-list">{dashboard.activity.map((item) => <li key={item.id}><strong>{item.title}</strong><span>{item.detail}</span><time dateTime={item.at}>{new Intl.DateTimeFormat("en-PK", { day: "numeric", month: "short" }).format(new Date(item.at))}</time></li>)}</ol> : <Empty text="No recent product or order activity is available."/>}</Panel>
-      <Panel kicker="Performance" title="Product performance"><Empty text="Views, favourites, and conversion metrics will appear when recorded analytics data is available."/></Panel>
-      <Panel kicker="Returns" title="Return patterns" action={<Link href="/dashboard/new-products/returns">View insights</Link>}>{returnCount?<p className="dashboard-empty"><strong>{returnCount}</strong> recorded return request{returnCount===1?"":"s"}. Review structured reasons and supported patterns.</p>:<Empty text="There is not enough return data to identify a meaningful pattern."/>}</Panel>
-      <Panel kicker="Promotions" title="Promotion health" action={<Link href="/dashboard/new-products/promotions">Manage</Link>}>{promotions.length?<div className="promotion-health"><span><strong>{promotionCounts.active}</strong> active</span><span><strong>{promotionCounts.scheduled}</strong> scheduled</span><span><strong>{promotionCounts.conflicts}</strong> with conflicts</span></div>:<Empty text="No promotion records are available for this store."/>}</Panel>
-    </aside></div>
+    <header className="seller-dashboard__header"><div><p className="section-kicker">TROVE Seller Dashboard</p><h1>{store.name}</h1><p>Your store configuration and verification status are saved to your account.</p></div><div className="dashboard-primary-actions"><Link className="button button--primary" href="/dashboard/new-products/sections">Manage sections</Link><Link className="button button--secondary" href={`/stores/${store.id}`}>View storefront</Link></div></header>
+    <section className="setup-notice"><div><strong>{identityStatus === "accepted" ? "Identity verified" : identityStatus === "requires_changes" ? "Seller corrections requested" : identityStatus === "pending_review" ? "Identity review pending" : "Continue seller setup"}</strong><span>{identityStatus === "accepted" ? "Your identity review is approved. Product publication still requires later category and listing controls." : identityStatus === "requires_changes" ? "Review and resubmit your seller information. Shop access is paused until then." : submitted ? "Your submitted documents await manual review. Public product publication remains unavailable." : "Complete and submit your seller details before managing the shop."}</span></div><Link className="button button--primary" href="/dashboard/seller-center/setup">{submitted ? "View setup" : "Continue setup"}</Link></section>
+    <section aria-labelledby="summary-title"><div className="dashboard-section-title"><div><p className="section-kicker">Store overview</p><h2 id="summary-title">At a glance</h2></div><p>Live seller and shop information</p></div><div className="metric-grid"><Metric label="Seller" value={profile?.displayName ?? "Unavailable"}/><Metric label="Store status" value={store.status}/><Metric label="Shop sections" value={String(sections.length)}/><Metric label="Identity review" value={identityStatus.replaceAll("_", " ")}/></div></section>
+    <div className="dashboard-columns"><div className="dashboard-stack"><Panel kicker="Store" title="Shop configuration"><div className="setup-fields"><label className="setup-field">Shop name<input value={store.name} maxLength={120} onChange={(event) => setStore({ ...store, name: event.target.value })}/></label><label className="setup-field">Description<textarea value={store.description ?? ""} maxLength={600} onChange={(event) => setStore({ ...store, description: event.target.value })}/></label><label className="setup-field">Public contact<input value={store.publicContact ?? ""} maxLength={80} onChange={(event) => setStore({ ...store, publicContact: event.target.value })}/></label></div><button className="button button--primary" type="button" disabled={saving || !store.name.trim()} onClick={() => void saveStore()}>Save shop details</button></Panel><Panel kicker="Branding" title="Shop images">{store.logoPath && <Image src={`${publicMediaBase}${store.logoPath}`} width={96} height={96} unoptimized alt="Current shop logo"/>}<label className="setup-field">Shop logo<input type="file" accept="image/jpeg,image/png,image/webp" disabled={saving} onChange={(event) => void saveMedia(event.target.files?.[0], "logo")}/></label>{store.bannerPath && <Image src={`${publicMediaBase}${store.bannerPath}`} width={480} height={160} unoptimized alt="Current shop banner"/>}<label className="setup-field">Shop banner<input type="file" accept="image/jpeg,image/png,image/webp" disabled={saving} onChange={(event) => void saveMedia(event.target.files?.[0], "banner")}/></label><p>JPEG, PNG or WebP, up to 5 MB. Shop images are public; never upload identity documents here.</p></Panel><Panel kicker="Organization" title="Shop sections" action={<Link href="/dashboard/new-products/sections">Manage sections</Link>}>{sections.length ? <ul className="dashboard-list">{sections.slice(0, 5).map((section) => <li key={section.id}><strong>{section.name}</strong></li>)}</ul> : <p className="dashboard-empty">No shop sections have been created.</p>}</Panel></div><aside className="dashboard-stack"><Panel kicker="Verification" title="Publication eligibility"><p className="dashboard-empty">Public product publication requires manual identity approval and later product/category controls. This dashboard does not grant publication rights.</p></Panel><Panel kicker="Future workflows" title="Products and orders"><p className="dashboard-empty">Product, order, revenue and performance data are not connected to the backend yet. No totals are available.</p></Panel></aside></div>
+    {notice && <p role="status" className="management-result">{notice}</p>}
   </div></PublicShell>;
 }
-function Metric({ label, value }: { label: string; value: number }) { return <article className="metric-card"><span>{label}</span><strong>{value}</strong></article>; }
-function SetupNotice({ title, detail, href, action }: { title: string; detail: string; href: string; action: string }) { return <section className="setup-notice"><div><strong>{title}</strong><span>{detail}</span></div><Link className="button button--primary" href={href}>{action}</Link></section>; }
+function Metric({ label, value }: { label: string; value: string }) { return <article className="metric-card"><span>{label}</span><strong>{value}</strong></article>; }
 function Panel({ kicker, title, action, children }: { kicker: string; title: string; action?: React.ReactNode; children: React.ReactNode }) { return <section className="dashboard-panel"><div className="panel-heading"><div><p className="section-kicker">{kicker}</p><h2>{title}</h2></div>{action}</div>{children}</section>; }
-function Empty({ text }: { text: string }) { return <p className="dashboard-empty">{text}</p>; }

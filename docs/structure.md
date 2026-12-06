@@ -1,5 +1,7 @@
 # CONFLUMIX - Repository Structure Documentation
 
+> Current-source addendum (2026-12-05): the scaffold tree below is historical. The active ASP.NET Core API lives in `apps/api/`; `SellerOnboardingEndpoints.cs`, `SellerShopEndpoints.cs` and `SellerReviewEndpoints.cs` cover seller draft, shop, section and restricted review operations. Hosted migrations `20261205112533`, `20261205112610` and `20261205115857` add seller drafts, private verification storage, reviewer audit history and public shop media. The frontend seller pages remain under `apps/web/src/components/seller/`. Authenticated browser acceptance and reviewer provisioning are still pending. See current source and `CONTEXT.md` for implementation status.
+
 ## A. Document Purpose
 
 This document describes the initial repository structure for **CONFLUMIX** and defines the intended responsibilities of each directory and root-level file. It serves as a structural reference for developers and AI coding agents to understand where future work belongs.

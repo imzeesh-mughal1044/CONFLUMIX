@@ -4,9 +4,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { PublicShell } from "@/components/public/public-shell";
-import { readAuthSession, type AuthSession } from "@/lib/auth";
-import { hasNewProductIntent, nextNewProductOnboardingRoute, readSellerOnboarding, startSellerOnboarding } from "@/services/seller-onboarding";
-import type { SellerMarketplaceIntent, SellerOnboardingRecord } from "@/types/seller-onboarding";
+import { readAuthProfile, readAuthSession } from "@/lib/auth";
+import { getSellerDraft, saveSellerIntent, type SellerDraft, type SellerIntent } from "@/lib/seller-api";
 
 const choices:{id:SellerMarketplaceIntent;eyebrow:string;title:string;description:string;points:string[]}[]=[
   {id:"new-products",eyebrow:"TROVE · New Product Marketplace",title:"Sell on TROVE",description:"Create a dedicated TROVE store for new products and continue through seller setup.",points:["Build your TROVE seller profile","Choose product categories","Create and manage listings"]},

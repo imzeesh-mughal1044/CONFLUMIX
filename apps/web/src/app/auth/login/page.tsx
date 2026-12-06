@@ -50,6 +50,7 @@ function LoginContent() {
   const params = useSearchParams();
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [failure, setFailure] = useState("");
+  const [verificationEmail, setVerificationEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
   const next = safeReturnPath(params.get("next"), DEFAULT_AUTH_REDIRECT);
@@ -86,6 +87,7 @@ function LoginContent() {
     };
     setErrors(nextErrors);
     setFailure("");
+    setVerificationEmail("");
     if (Object.values(nextErrors).some(Boolean)) return;
 
     setLoading(true);
@@ -96,6 +98,7 @@ function LoginContent() {
       router.refresh();
     } catch (error) {
       setFailure(errorMessage(error));
+      if (error instanceof AuthSignInError && error.code === "email_not_confirmed") setVerificationEmail(email);
     } finally {
       setLoading(false);
     }

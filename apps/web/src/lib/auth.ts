@@ -63,6 +63,8 @@ export async function syncAuthProfile() {
   if (error || !data.session?.access_token) {
     throw new Error("Your session ended before your profile could be synchronized. Sign in again.");
   }
+  return getBrowserClient();
+}
 
   try {
     const profile = await ensureAuthProfile(data.session.access_token);

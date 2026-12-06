@@ -34,6 +34,12 @@ export function SellerRouteGuard({
         setAllowed(true);
         return;
       }
+      // The setup page loads the account's authoritative draft from the API.
+      // The legacy browser-local onboarding record is not created by the new flow.
+      if (pathname.endsWith("/seller-center/setup")) {
+        setAllowed(true);
+        return;
+      }
       const record = readSellerOnboarding(session.email),
         reuseRoute = pathname.includes("/seller-center/reuse/");
       if (reuseRoute) {
