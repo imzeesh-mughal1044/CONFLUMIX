@@ -2,10 +2,23 @@
 
 ## Status
 
-This is a **minimal FastAPI portability scaffold**, not the finished analytics
-service. It exposes `GET /` and `GET /health` only. Descriptive analysis,
-dataset extraction, Pandas/NumPy processing, and Matplotlib/Seaborn reports
-remain planned work.
+This service now includes the first reusable descriptive analytics slice for
+TROVE browse and product-detail evidence. Operational records are selected and
+authorized by the ASP.NET Core API; Python receives only the fields required
+for calculations and does not write marketplace data.
+
+Implemented endpoints:
+
+- `POST /v1/trove/browse-analysis` — validated price statistics, availability,
+  category frequency, quartiles and Matplotlib charts.
+- `POST /v1/trove/product-analysis` — valid rating frequency/percentages,
+  mean/median, listing completeness and supported return-reason frequency.
+- `POST /v1/trove/seller-dashboard-analysis` — seller dashboard KPIs,
+  descriptive statistics, weekly/category/status aggregates, data-quality
+  metadata and four server-rendered analytical charts.
+
+Empty or insufficient datasets return explicit availability states rather than
+`NaN`, infinity or fabricated values.
 
 ## Prerequisites
 

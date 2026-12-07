@@ -406,3 +406,62 @@ RUS-12 is implemented at `/dashboard/reuse/analytics` with the same account-owne
 - Added portable Supabase CLI configuration (`supabase/config.jsonc`), a version-controlled migrations directory with a pending-approval note, a placeholder seed, and CLI setup documentation. CLI authentication/link metadata stays outside Git.
 - Verification (2026-11-28): `npm run lint` passed with the same pre-existing `resource-preview.tsx` warning; `npm run typecheck` passed; `npm run build` passed with the environment's known SWC Win32/WASM fallback warnings. `dotnet restore` and `dotnet build` succeeded for `Conflumix.Api.csproj`; `GET /health` returned `{"status":"ok"}` when started through PowerShell 7. Analytics dependencies installed into a local `.venv`; `python -m pytest -q` passed (one Starlette/httpx deprecation warning) and `GET /health` returned `{"status":"ok"}` when started through PowerShell 7. PowerShell 7 also reported Node v24.19.0 and npm 12.2.0 on the Windows path. Supabase CLI 3.4.0 was available through `npx supabase@latest`; no CLI was installed globally and no link/login was performed.
 - Limitations: API and analytics are scaffolds only; no domain endpoints, database connection, JWT validation, applied migrations, or hosted-Supabase integration was tested. No Linux/PowerShell cross-machine matrix or CI exists. Frontend feature code was not changed; existing uncommitted work was preserved. The new `.gitattributes` normalizes line endings so pre-existing CRLF-only diffs no longer appear as content changes; any future checkout uses LF for source files.
+# 2026-12-07 — BE-NPM-03 product authoring integration
+
+- Reused the existing TROVE product, media, uploaded-asset, seller, store and
+  category entities; deployed hosted migration `20261207042923` for custom-category
+  ownership, normalized typed attribute values and private product media.
+- Replaced NPM-04/05 browser-local save/edit operations with authenticated ASP.NET
+  API persistence and optimistic version checks. NPM-06 now uses deterministic
+  backend validation and real publication rather than simulated completion.
+- Verified hosted constraints, restricted grants and owner-scoped Storage policies.
+  Rollback database smoke left no test records. API build, web type-check/lint/build
+  and seven analytics tests passed. Live authenticated multi-account and browser
+  upload/restart checks remain manual.
+- Corrected the listing image save boundary: new selections are now uploaded and
+  attached before media ordering, while existing and new media preserve the seller's
+  requested sequence. The first ordered image is the cover. Cards support drag ordering,
+  Alt+Arrow keyboard ordering, Set as cover and a compact labelled bin action.
+- Corrected the publish/quality backend read path by replacing a pooled-connection-
+  incompatible multi-statement prepared command with separate parameterized attribute
+  and media reads. Media attachment now uses a collision-free temporary sequence before
+  the final exact ordering transaction.
+## 2026-12-07 — BE-NPM-03 product publishing replacement verification
+
+- Replaced the product write endpoint with owner-scoped draft/read/update/quality,
+  publish and media operations using parameterized Npgsql transactions.
+- Added idempotent create IDs, optimistic update/publish versions, typed configured
+  attributes, exact drag-order persistence and first-image cover semantics.
+- Corrected multi-choice SQL validation, serialized concurrent media attachment and
+  normalized cover/order after deletion.
+- Actual checks: API build passed with zero warnings/errors; frontend TypeScript and
+  production build passed; ESLint had zero errors and one pre-existing donations ref
+  warning; analytics tests passed 7/7 with two environment/deprecation warnings.
+- Browser automation was stopped at project-lead request. Authenticated creation,
+  upload, refresh/readback and publication remain for manual acceptance testing.
+
+## 2026-12-07 — BE-NPM-03 actual publication 500 diagnosis
+
+- Matched the screenshot's request reference to the Windows API event log. ASP.NET
+  JSON binding failed at `$.sectionId`: the listing form sent a browser-local
+  `section-*` ID, while `ProductWriteRequest.SectionId` requires a UUID. Product
+  handler and database writes were never reached for that request.
+- Reconnected the listing picker to the existing authenticated sections API used
+  by Seller Center. Stale local IDs are cleared, malformed IDs are rejected before
+  submission, and malformed JSON is reported as a client error rather than 500.
+- Frontend type-check, targeted lint, full lint (one unrelated donations warning),
+  production build and API build passed. Authenticated browser publication and
+  persisted readback remain pending project-lead manual verification.
+
+## 2026-12-07 — BE-NPM-03 media attachment readback correction
+
+- A user-reported client error occurred after upload: the listing service discarded
+  each successful attachment response, then failed to match the new object path in
+  a separate product GET. Hosted read-only inspection found one draft with five
+  media rows and five active assets; no new API exception was present.
+- The client now uses the media UUID returned by the successful attach call for
+  exact ordering. On an ambiguous attach failure, it checks the owner-scoped
+  listing before removing a Storage object that might already be referenced.
+- Frontend type-check, targeted lint and production build passed. Live authenticated
+  publication and refresh/readback are not verified because browser access was
+  excluded by the project lead.

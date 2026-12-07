@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ChangeEvent, useEffect, useMemo, useRef, useState } from "react";
-import { PublicShell } from "@/components/public/public-shell";
 import { readAuthProfile, readAuthSession, syncAuthProfile } from "@/lib/auth";
 import { attachSellerDocuments, downloadSellerDocument, getSellerDraft, reopenSellerDraft, saveSellerDraft, submitSellerDraft, uploadSellerDocument } from "@/lib/seller-api";
 import { emailPattern } from "@/lib/validation";
@@ -14,6 +13,13 @@ import type { DeliveryOption, PaymentMethod, SellerSetup, SensitiveSellerDraft }
 const steps = ["Personal information", "Store information", "Preferences", "Review"];
 const imageTypes = ["image/jpeg", "image/png", "image/webp"];
 const maxImageBytes = 5 * 1024 * 1024;
+
+function formatCnic(value: string) {
+  const digits = value.replace(/\D/g, "").slice(0, 13);
+  if (digits.length <= 5) return digits;
+  if (digits.length <= 12) return `${digits.slice(0, 5)}-${digits.slice(5)}`;
+  return `${digits.slice(0, 5)}-${digits.slice(5, 12)}-${digits.slice(12)}`;
+}
 
 export function SellerSetupPage() {
   const router = useRouter();
@@ -48,15 +54,17 @@ export function SellerSetupPage() {
         const draftData = Object.fromEntries(
           Object.entries(draft.data ?? {}).filter(([, value]) => value !== null),
         ) as Partial<SellerSetup>;
+        const restoredSetup = { ...emptySellerSetup, ...draftData, sellerName: draftData.sellerName || session.fullName, email: draftData.email || session.email, publicContact: draftData.publicContact || draftData.phone || "", identityDocumentsSubmitted: draft.documentsReceived, submittedAt: draft.submittedAt || undefined };
         setMarketplace(selectedMarketplace);
-        setSetup({ ...emptySellerSetup, ...draftData, sellerName: draftData.sellerName || session.fullName, email: draftData.email || session.email, publicContact: draftData.publicContact || draftData.phone || "", identityDocumentsSubmitted: draft.documentsReceived, submittedAt: draft.submittedAt || undefined });
+        setSetup(restoredSetup);
         setDocumentsReceived(draft.documentsReceived);
         setFrontPath(draft.frontPath);
         setBackPath(draft.backPath);
         setDraftVersion(draft.version);
         setCompleted(draft.status === "submitted");
         setNeedsCorrection(profile?.sellerAccess.identityStatus === "requires_changes");
-        setStep(draft.currentStep);
+        const firstIncompleteStep = calculateSellerCompletion(restoredSetup, draft.documentsReceived).missing[0]?.step;
+        setStep(draft.status === "submitted" ? 3 : firstIncompleteStep !== undefined && draft.currentStep > firstIncompleteStep ? firstIncompleteStep : Math.min(3, Math.max(0, draft.currentStep)));
         setReady(true);
       } catch (cause) {
         if (!active) return;
@@ -141,6 +149,19 @@ export function SellerSetupPage() {
       setNotice(cause instanceof Error ? cause.message : "Your progress could not be saved.");
     } finally { setSaving(false); }
   }
+  async function moveToStep(nextStep: number) {
+    if (completed) { setStep(nextStep); return; }
+    if (!draftVersion || saving || documentBusy) return;
+    setSaving(true);
+    setNotice("");
+    try {
+      const saved = await saveSellerDraft(setup, nextStep, draftVersion);
+      setDraftVersion(saved.version);
+      setStep(nextStep);
+    } catch (cause) {
+      setNotice(cause instanceof Error ? cause.message : "Your progress could not be saved.");
+    } finally { setSaving(false); }
+  }
   async function review() {
     if (saving || documentBusy) return;
     if (completed) { setStep(3); return; }
@@ -168,8 +189,8 @@ export function SellerSetupPage() {
       await syncAuthProfile();
       setSensitive({ cnicNumber: "", cnicFront: null, cnicBack: null });
       setCompleted(true);
-      setNotice("Seller setup submitted. Identity verification is pending manual review.");
-      router.push(marketplace === "reuse" ? "/dashboard/reuse" : "/dashboard/new-products");
+      setNotice("Seller setup complete. Your seller workspace is now active.");
+      router.push(marketplace === "reuse" ? "/dashboard/reuse" : "/dashboard/seller-center/new-products/categories");
     } catch (cause) {
       setNotice(cause instanceof Error ? cause.message : "Seller setup could not be submitted.");
     } finally { setSaving(false); }
@@ -182,24 +203,24 @@ export function SellerSetupPage() {
       setCompleted(false);
       setNeedsCorrection(false);
       setStep(0);
-      setNotice("Your correction draft is open. Review the requested changes and resubmit for review.");
+      setNotice("Your correction draft is open. Update the requested information and complete setup again.");
     } catch (cause) { setNotice(cause instanceof Error ? cause.message : "The correction draft could not be opened."); }
     finally { setSaving(false); }
   }
 
   if (!ready) return <div className="route-loading">Loading Seller Center…</div>;
-  if (!draftVersion) return <PublicShell><div className="store-state page-container" role="alert"><h1>Seller setup is unavailable</h1><p>{notice || "Your seller draft could not be loaded."}</p><button className="button button--primary" type="button" onClick={() => window.location.reload()}>Try again</button></div></PublicShell>;
-  return <PublicShell><div className="seller-setup-page"><div className="page-container">
+  if (!draftVersion) return <div className="store-state page-container" role="alert"><h1>Seller setup is unavailable</h1><p>{notice || "Your seller draft could not be loaded."}</p><button className="button button--primary" type="button" onClick={() => window.location.reload()}>Try again</button></div>;
+  return <div className="seller-setup-page"><div className="page-container">
     <nav className="seller-back"><Link href="/dashboard">← Personal dashboard</Link></nav>
     <header className="seller-setup-hero"><div><p className="section-kicker">{marketplace === "reuse" ? "Reuse Seller Center" : "New Product Seller Center"}</p><h1>Set Up Your Seller Profile</h1><p>Add shared owner details and the store information for your {marketplace === "reuse" ? "Reuse" : "New Product"} marketplace.</p></div><div className={`setup-status ${completion.complete ? "is-complete" : ""}`}><span>Profile completion</span><strong>{completion.percentage}% · {completion.complete ? "Complete" : "In progress"}</strong><div className="setup-progress" aria-hidden="true"><i style={{ width: `${completion.percentage}%` }}/></div></div></header>
-    <nav className="setup-stepper" aria-label="Seller profile progress">{steps.map((label, index) => <button key={label} type="button" className={step === index ? "is-current" : ""} aria-current={step === index ? "step" : undefined} onClick={() => index === 3 && !completed ? void review() : setStep(index)}><span>{index + 1}</span>{label}</button>)}</nav>
-    {needsCorrection && <div className="setup-error-summary" role="status"><strong>Identity review requested corrections.</strong><p>Open your draft, update the requested details, and submit it again.</p><button className="button button--primary" type="button" disabled={saving} onClick={() => void revise()}>Revise seller setup</button></div>}
+    <nav className="setup-stepper" aria-label="Seller profile progress">{steps.map((label, index) => <button key={label} type="button" className={step === index ? "is-current" : ""} aria-current={step === index ? "step" : undefined} disabled={saving || documentBusy} onClick={() => index === 3 && !completed ? void review() : void moveToStep(index)}><span>{index + 1}</span>{label}</button>)}</nav>
+    {needsCorrection && <div className="setup-error-summary" role="status"><strong>Seller information requires corrections.</strong><p>Open your draft, update the requested details, and submit it again.</p><button className="button button--primary" type="button" disabled={saving} onClick={() => void revise()}>Revise seller setup</button></div>}
     {Object.keys(errors).length > 0 && <div className="setup-error-summary" ref={summaryRef} tabIndex={-1} role="alert"><strong>Please review the missing or invalid information.</strong><ul>{Array.from(new Set(Object.values(errors))).slice(0, 10).map((message) => <li key={message}>{message}</li>)}</ul></div>}
     <div className="setup-grid"><main>
       {step === 0 && <>
         <Panel title="Personal Information" description="Tell us who owns or represents this store."><fieldset className="seller-type-options"><legend>Seller Type</legend><label><input type="radio" checked={setup.sellerType === "individual"} onChange={() => update("sellerType", "individual")}/><span><strong>Individual</strong>Sell under your own name.</span></label><label><input type="radio" checked={setup.sellerType === "business"} onChange={() => update("sellerType", "business")}/><span><strong>Company / Business</strong>Sell as an owner or authorized representative.</span></label></fieldset><Fields><TextField id="sellerName" label="Owner / Representative Full Name" value={setup.sellerName} onChange={(value) => update("sellerName", value)} error={errors.sellerName}/></Fields></Panel>
         <Panel title="Contact Information" description="Use contact details where customers and CONFLUMIX can reach you."><Fields><TextField id="email" label="Email Address" type="email" value={setup.email} onChange={(value) => update("email", value)} error={errors.email}/><TextField id="phone" label="Phone Number" type="tel" value={setup.phone} onChange={(value) => update("phone", value)} error={errors.phone} placeholder="03001234567"/></Fields></Panel>
-        <Panel title="Identity Documents" description="Provide your CNIC number and clear images of both sides."><div className="identity-fields"><TextField id="cnicNumber" label="CNIC Number" value={sensitive.cnicNumber} onChange={(value) => { setSensitive((current) => ({ ...current, cnicNumber: value })); setErrors((current) => { const next = { ...current }; delete next.cnicNumber; return next; }); }} error={errors.cnicNumber} placeholder="12345-1234567-1" hint="Re-enter your CNIC number after a refresh; it is not stored in the draft."/><div className="identity-uploads"><UploadField id="cnicFront" label="CNIC Front Image" file={sensitive.cnicFront} path={frontPath} error={errors.cnicFront} busy={documentBusy} disabled={documentBusy || saving || completed} onChange={(file) => changeDocument("front", file)}/><UploadField id="cnicBack" label="CNIC Back Image" file={sensitive.cnicBack} path={backPath} error={errors.cnicBack} busy={documentBusy} disabled={documentBusy || saving || completed} onChange={(file) => changeDocument("back", file)}/></div></div></Panel>
+        <Panel title="Identity Documents" description="Provide your CNIC number and clear images of both sides."><div className="identity-fields"><TextField id="cnicNumber" label="CNIC Number" value={sensitive.cnicNumber} onChange={(value) => { setSensitive((current) => ({ ...current, cnicNumber: formatCnic(value) })); setErrors((current) => { const next = { ...current }; delete next.cnicNumber; return next; }); }} error={errors.cnicNumber} placeholder="12345-1234567-1" hint="Enter the 13 digits shown on your CNIC. Hyphens are added automatically; the number is not stored in the draft." inputMode="numeric" maxLength={15}/><div className="identity-uploads"><UploadField id="cnicFront" label="CNIC Front Image" file={sensitive.cnicFront} path={frontPath} error={errors.cnicFront} busy={documentBusy} disabled={documentBusy || saving || completed} onChange={(file) => changeDocument("front", file)}/><UploadField id="cnicBack" label="CNIC Back Image" file={sensitive.cnicBack} path={backPath} error={errors.cnicBack} busy={documentBusy} disabled={documentBusy || saving || completed} onChange={(file) => changeDocument("back", file)}/></div></div></Panel>
       </>}
       {step === 1 && <>
         <Panel title="Store Information" description="Create a clear, recognizable storefront for your products."><p>Store logo and banner uploads are unavailable until public media storage is configured. Your text details can still be saved.</p><Fields><TextField id="storeName" label="Store Name" value={setup.storeName} onChange={(value) => update("storeName", value)} error={errors.storeName}/><label className="setup-field is-wide" htmlFor="description">Store Description / About <span>Optional</span><textarea id="description" rows={5} maxLength={600} value={setup.description} onChange={(event) => update("description", event.target.value)}/><small>{setup.description.length}/600 characters</small></label></Fields></Panel>
@@ -211,16 +232,16 @@ export function SellerSetupPage() {
         <Panel title="Payment Preferences" description="Choose the payment method you prefer for New Product orders."><Fields><SelectField id="paymentMethod" label="Preferred Payment Method" value={setup.paymentMethod} onChange={(value) => update("paymentMethod", value as PaymentMethod)} error={errors.paymentMethod} options={[["cash-on-delivery","Cash on delivery"],["bank-transfer","Bank transfer"],["cash-on-pickup","Cash on pickup"]]}/></Fields></Panel>
         <Panel title="Terms & Declaration" description="Review and accept both agreements to complete your profile."><div className="agreement-list"><label><input type="checkbox" checked={setup.termsAccepted} onChange={(event) => update("termsAccepted", event.target.checked)}/><span>I accept the <Link href="/terms">CONFLUMIX Terms &amp; Conditions</Link>.</span></label>{errors.termsAccepted && <small>{errors.termsAccepted}</small>}<label><input type="checkbox" checked={setup.declarationAccepted} onChange={(event) => update("declarationAccepted", event.target.checked)}/><span>{sellerDeclaration}</span></label>{errors.declarationAccepted && <small>{errors.declarationAccepted}</small>}</div></Panel>
       </>}
-      {step === 3 && <Panel title="Review Your Information" description="Confirm your seller and store details before saving your profile.">{completed ? <div className="setup-ready"><strong>Your seller profile has been submitted.</strong><p>Identity review is pending. You can open your restricted shop workspace now.</p><Link className="button button--primary" href={marketplace === "reuse" ? "/dashboard/reuse" : "/dashboard/new-products"}>Open Shop Manager</Link></div> : completion.missing.length ? <div className="missing-list"><strong>{completion.missing.length} item{completion.missing.length === 1 ? "" : "s"} still needed</strong><ul>{completion.missing.map((item) => <li key={item.key}><button type="button" onClick={() => setStep(item.step)}>{item.label}</button></li>)}</ul></div> : <div className="setup-ready"><strong>Your information is ready to submit.</strong><p>Identity review is separate from product publication approval.</p></div>}<div className="trust-grid"><Trust label="Seller Type" value={setup.sellerType === "business" ? "Company / Business" : "Individual"}/><Trust label="Owner / Representative" value={setup.sellerName || "Not provided"}/><Trust label="Email Address" value={setup.email || "Not provided"}/><Trust label="Store Name" value={setup.storeName || "Not provided"}/><Trust label="Business / Store Address" value={setup.storeAddress || "Not provided"}/><Trust label="Marketplace" value={marketplace === "reuse" ? "RELAY" : "TROVE"}/><Trust label="Delivery Options" value={setup.deliveryOptions.length ? setup.deliveryOptions.map(titleCase).join(", ") : "Not provided"}/><Trust label="Preferred Payment Method" value={setup.paymentMethod ? titleCase(setup.paymentMethod) : "Not provided"}/><Trust label="CNIC number" value={completed ? "Submitted privately" : cnicPattern.test(sensitive.cnicNumber) ? `•••••-•••••••-${sensitive.cnicNumber.slice(-1)}` : "Re-enter before submission"}/><Trust label="Identity documents" value={documentsReceived ? "Both saved privately" : "Incomplete"}/></div><div className="identity-uploads"><UploadField id="reviewCnicFront" label="CNIC Front Image" file={sensitive.cnicFront} path={frontPath} readOnly/><UploadField id="reviewCnicBack" label="CNIC Back Image" file={sensitive.cnicBack} path={backPath} readOnly/></div>{!completed && <div className="review-actions"><button className="button button--secondary" type="button" onClick={saveDraft}>Save Draft</button><button className="button button--primary" type="button" onClick={submit} disabled={!completion.complete || saving || documentBusy}>{saving ? "Submitting…" : "Submit for review"}</button></div>}</Panel>}
-      <div className="setup-navigation"><button className="button button--secondary" type="button" disabled={step === 0 || saving || documentBusy} onClick={() => setStep((value) => Math.max(0, value - 1))}>Back</button>{!completed && <button className="button button--secondary" type="button" onClick={saveDraft} disabled={saving || documentBusy}>{saving ? "Saving…" : "Save draft"}</button>}{step < 3 ? <button className="button button--primary" type="button" disabled={saving || documentBusy} onClick={() => step === 2 ? void review() : void continueToNextStep()}>{saving ? "Saving…" : "Continue"}</button> : !completed && <button className="button button--primary" type="button" onClick={submit} disabled={!completion.complete || saving || documentBusy}>{saving ? "Submitting…" : "Complete profile & open Shop Manager"}</button>}</div>
+      {step === 3 && <Panel title="Review Your Information" description="Confirm your seller and store details before saving your profile.">{completed ? <div className="setup-ready"><strong>Your seller profile is complete.</strong><p>Your seller workspace is active. Continue with marketplace configuration and listing requirements.</p><Link className="button button--primary" href={marketplace === "reuse" ? "/dashboard/reuse" : "/dashboard/new-products"}>Open Shop Manager</Link></div> : completion.missing.length ? <div className="missing-list"><strong>{completion.missing.length} item{completion.missing.length === 1 ? "" : "s"} still needed</strong><ul>{completion.missing.map((item) => <li key={item.key}><button type="button" onClick={() => setStep(item.step)}>{item.label}</button></li>)}</ul></div> : <div className="setup-ready"><strong>Your information is ready.</strong><p>Submitting the validated profile activates your seller workspace automatically. This does not claim independent identity verification.</p></div>}<div className="trust-grid"><Trust label="Seller Type" value={setup.sellerType === "business" ? "Company / Business" : "Individual"}/><Trust label="Owner / Representative" value={setup.sellerName || "Not provided"}/><Trust label="Email Address" value={setup.email || "Not provided"}/><Trust label="Store Name" value={setup.storeName || "Not provided"}/><Trust label="Business / Store Address" value={setup.storeAddress || "Not provided"}/><Trust label="Marketplace" value={marketplace === "reuse" ? "RELAY" : "TROVE"}/><Trust label="Delivery Options" value={setup.deliveryOptions.length ? setup.deliveryOptions.map(titleCase).join(", ") : "Not provided"}/><Trust label="Preferred Payment Method" value={setup.paymentMethod ? titleCase(setup.paymentMethod) : "Not provided"}/><Trust label="CNIC number" value={completed ? "Submitted privately" : cnicPattern.test(sensitive.cnicNumber) ? `•••••-•••••••-${sensitive.cnicNumber.slice(-1)}` : "Re-enter before submission"}/><Trust label="Identity documents" value={documentsReceived ? "Both saved privately" : "Incomplete"}/></div><div className="identity-uploads"><UploadField id="reviewCnicFront" label="CNIC Front Image" file={sensitive.cnicFront} path={frontPath} readOnly/><UploadField id="reviewCnicBack" label="CNIC Back Image" file={sensitive.cnicBack} path={backPath} readOnly/></div>{!completed && <div className="review-actions"><button className="button button--secondary" type="button" onClick={saveDraft}>Save Draft</button><button className="button button--primary" type="button" onClick={submit} disabled={!completion.complete || saving || documentBusy}>{saving ? "Activating…" : "Complete setup and activate"}</button></div>}</Panel>}
+      <div className="setup-navigation"><button className="button button--secondary" type="button" disabled={step === 0 || saving || documentBusy} onClick={() => void moveToStep(Math.max(0, step - 1))}>Back</button>{!completed && <button className="button button--secondary" type="button" onClick={saveDraft} disabled={saving || documentBusy}>{saving ? "Saving…" : "Save draft"}</button>}{step < 3 ? <button className="button button--primary" type="button" disabled={saving || documentBusy} onClick={() => step === 2 ? void review() : void continueToNextStep()}>{saving ? "Saving…" : "Continue"}</button> : !completed && <button className="button button--primary" type="button" onClick={submit} disabled={!completion.complete || saving || documentBusy}>{saving ? "Submitting…" : "Complete profile & continue"}</button>}</div>
     </main><aside className="setup-summary"><p className="section-kicker">Profile summary</p><h2>{setup.storeName || setup.sellerName || "Your seller profile"}</h2><Trust label="Seller Type" value={setup.sellerType === "business" ? "Company / Business" : "Individual"}/><Trust label="Marketplace" value={marketplace === "reuse" ? "RELAY" : "TROVE"}/><Trust label="Profile" value={completed ? "Submitted for review" : completion.complete ? "Ready to submit" : "In progress"}/><div className="summary-completion"><span>{completion.percentage}% complete</span><div><i style={{ width: `${completion.percentage}%` }}/></div></div><button className="button button--primary" type="button" onClick={review}>Review Profile</button>{completed && <Link href={marketplace === "reuse" ? "/dashboard/reuse" : "/dashboard/new-products"}>Open Shop Manager</Link>}</aside></div>
     {notice && <div className="product-toast" role="status">{notice}</div>}
-  </div></div></PublicShell>;
+  </div></div>;
 }
 
 function Panel({ title, description, children }: { title: string; description: string; children: React.ReactNode }) { return <section className="setup-panel"><div className="setup-panel__heading"><div><h2>{title}</h2></div><p>{description}</p></div>{children}</section>; }
 function Fields({ children }: { children: React.ReactNode }) { return <div className="setup-fields">{children}</div>; }
-function TextField({ id, label, value, onChange, error, hint, type = "text", placeholder }: { id: string; label: string; value: string; onChange: (value: string) => void; error?: string; hint?: string; type?: string; placeholder?: string }) { return <label className="setup-field" htmlFor={id}>{label}<input id={id} type={type} value={value} placeholder={placeholder} onChange={(event) => onChange(event.target.value)} aria-invalid={Boolean(error)} aria-describedby={error || hint ? `${id}-message` : undefined}/>{(error || hint) && <small id={`${id}-message`} className={error ? "field-error" : ""}>{error || hint}</small>}</label>; }
+function TextField({ id, label, value, onChange, error, hint, type = "text", placeholder, inputMode, maxLength }: { id: string; label: string; value: string; onChange: (value: string) => void; error?: string; hint?: string; type?: string; placeholder?: string; inputMode?: "numeric"; maxLength?: number }) { return <label className="setup-field" htmlFor={id}>{label}<input id={id} type={type} value={value} placeholder={placeholder} inputMode={inputMode} maxLength={maxLength} onChange={(event) => onChange(event.target.value)} aria-invalid={Boolean(error)} aria-describedby={error || hint ? `${id}-message` : undefined}/>{(error || hint) && <small id={`${id}-message`} className={error ? "field-error" : ""}>{error || hint}</small>}</label>; }
 function SelectField({ id, label, value, onChange, error, options }: { id: string; label: string; value: string; onChange: (value: string) => void; error?: string; options: string[][] }) { return <label className="setup-field" htmlFor={id}>{label}<select id={id} value={value} onChange={(event) => onChange(event.target.value)} aria-invalid={Boolean(error)}><option value="">Choose an option</option>{options.map(([optionValue,label]) => <option value={optionValue} key={optionValue}>{label}</option>)}</select>{error && <small className="field-error">{error}</small>}</label>; }
 function UploadField({ id, label, file, path, onChange, error, busy = false, disabled = false, readOnly = false }: {
   id: string; label: string; file: File | null; path: string | null;

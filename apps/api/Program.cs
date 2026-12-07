@@ -1,7 +1,9 @@
+using System.Diagnostics;
 using System.Text;
 using System.Threading.RateLimiting;
 using Conflumix.Api;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.IdentityModel.Tokens;
 using Npgsql;
 
@@ -109,7 +111,51 @@ if (allowedOrigins.Length == 0)
     app.Logger.LogWarning("No browser origins are configured; CORS will block browser API calls.");
 }
 
-app.UseExceptionHandler();
+app.Use(async (context, next) =>
+{
+    await next(context);
+    if (context.Request.Path.StartsWithSegments("/api/seller/trove/products"))
+    {
+        app.Logger.LogInformation(
+            "TROVE product request {Reference}: {Method} {Path} returned {StatusCode}.",
+            Activity.Current?.Id ?? context.TraceIdentifier,
+            context.Request.Method,
+            context.Request.Path,
+            context.Response.StatusCode);
+    }
+});
+app.UseExceptionHandler(exceptionApp =>
+{
+    exceptionApp.Run(async context =>
+    {
+        var exception = context.Features.Get<IExceptionHandlerFeature>()?.Error;
+        var reference = Activity.Current?.Id ?? context.TraceIdentifier;
+        var logger = context.RequestServices.GetRequiredService<ILoggerFactory>()
+            .CreateLogger("Conflumix.Api.UnhandledException");
+        if (exception is BadHttpRequestException badRequest)
+        {
+            logger.LogWarning(exception,
+                "Invalid API request {Reference} for {Method} {Path}.",
+                reference, context.Request.Method, context.Request.Path);
+            await Results.Json(new
+            {
+                error = "The request contains invalid or malformed information.",
+                reference,
+            }, statusCode: badRequest.StatusCode).ExecuteAsync(context);
+            return;
+        }
+
+        logger.LogError(exception,
+            "Unhandled API exception {Reference} for {Method} {Path}.",
+            reference, context.Request.Method, context.Request.Path);
+
+        await Results.Json(new
+        {
+            error = "An unexpected server error prevented the request from completing.",
+            reference,
+        }, statusCode: StatusCodes.Status500InternalServerError).ExecuteAsync(context);
+    });
+});
 app.UseCors(corsPolicy);
 app.UseAuthentication();
 app.UseAuthorization();
@@ -127,7 +173,11 @@ app.MapDatabaseHealth();
 app.MapAuthEndpoints();
 app.MapSellerShopEndpoints();
 app.MapSellerOnboardingEndpoints();
+app.MapSellerCategoryEndpoints();
+app.MapTroveProductEndpoints();
+app.MapTrovePublicProductEndpoints();
 app.MapSellerReviewEndpoints();
+app.MapTroveAnalyticsEndpoints();
 
 app.Run();
 

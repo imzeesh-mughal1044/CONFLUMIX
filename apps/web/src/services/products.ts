@@ -5,11 +5,13 @@ import { readStoredListings } from "./product-listings";
 import { promotionalPriceForListing, readPromotions } from "./promotions";
 import { readSellerSetup } from "./seller-setup";
 import type { Product, ProductCategory, ProductQuery, RequirementResult } from "@/types/products";
+import {listPublicTroveProducts,toProduct} from "./public-product-api";
 
 export async function browseProducts(query: ProductQuery): Promise<Product[]> {
   const search = query.q?.trim().toLowerCase();
   const attribute = query.attribute?.toLowerCase();
-  const filtered = readPublicProducts().filter((item) => {
+  const source = process.env.NEXT_PUBLIC_API_BASE_URL ? (await listPublicTroveProducts()).map(toProduct) : readPublicProducts();
+  const filtered = source.filter((item) => {
     const text = [item.title, item.description, item.category, item.seller, ...item.attributes.flatMap((entry) => [entry.label, entry.value])].join(" ").toLowerCase();
     return (!search || text.includes(search)) && (!query.category || item.category === query.category) && (query.min === undefined || item.price >= query.min) && (query.max === undefined || item.price <= query.max) && (!query.availability || (query.availability === "in-stock" ? item.stock > 0 : item.stock === 0)) && (!query.seller || item.seller === query.seller) && (!query.locality || item.locality === query.locality) && (!attribute || item.attributes.some((entry) => entry.value.toLowerCase() === attribute));
   });

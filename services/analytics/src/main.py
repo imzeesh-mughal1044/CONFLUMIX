@@ -6,6 +6,9 @@ analytics, dataset extraction, and visualization remain planned work.
 
 from fastapi import FastAPI
 
+from .trove import BrowseRequest, ProductRequest, browse_analytics, product_analytics
+from .seller_dashboard import SellerDashboardRequest, seller_dashboard_analytics
+
 app = FastAPI(
     title="CONFLUMIX Analytics",
     version="0.1.0",
@@ -17,11 +20,26 @@ app = FastAPI(
 def root() -> dict[str, str]:
     return {
         "service": "Conflumix.Analytics",
-        "status": "portability-scaffold",
-        "message": "Descriptive analytics endpoints are not implemented yet.",
+        "status": "ok",
+        "message": "TROVE Group 1 descriptive analytics endpoints are available.",
     }
 
 
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "ok"}
+
+
+@app.post("/v1/trove/browse-analysis")
+def analyze_trove_browse(payload: BrowseRequest) -> dict:
+    return browse_analytics(payload)
+
+
+@app.post("/v1/trove/product-analysis")
+def analyze_trove_product(payload: ProductRequest) -> dict:
+    return product_analytics(payload)
+
+
+@app.post("/v1/trove/seller-dashboard-analysis")
+def analyze_trove_seller_dashboard(payload: SellerDashboardRequest) -> dict:
+    return seller_dashboard_analytics(payload)

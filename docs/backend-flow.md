@@ -1,0 +1,154 @@
+# CONFLUMIX Backend Flow
+
+Current backend/service map. This describes what exists now (partially implemented) and the intended request boundaries.
+
+## Current runtime shape
+
+```text
+Next.js frontend (`apps/web`)
+  -> ASP.NET Core minimal API (`apps/api`)        [implemented for limited seller/auth/analytics routes]
+  -> Supabase Auth / Postgres                     [configured/modeled; migrations exist, runtime integration partial]
+  -> FastAPI analytics (`services/analytics`)      [implemented service; called by API for TROVE analytics]
+```
+
+## ASP.NET Core API (`apps/api`)
+
+### Entry point
+
+- `Program.cs` configures JWT auth (Supabase issuer/JWKS or shared secret mode), CORS, rate limiting, DB data source (`ConflumixDatabase`), auth/profile store, and maps endpoint groups.
+- Health/root:
+  - `GET /` service status
+  - `GET /health` liveness
+  - `GET /health/db` database connectivity check
+
+### Endpoint groups
+
+| Area | Endpoints (current) | Backing module |
+|---|---|---|
+| Auth/profile | `GET /api/auth/me` | `AuthEndpoints.cs` + `ProfileStore.cs` |
+| Seller onboarding | `GET/POST/PATCH` under `/api/seller/onboarding` (`/`, `/intent`, `/documents`, `/submit`, `/revise`) | `SellerOnboardingEndpoints.cs` |
+| TROVE seller shop/sections | `/api/seller/trove/store` (GET/PATCH), `/store/media` (POST), `/api/seller/trove/sections` (GET/POST/PUT order/PATCH/DELETE) | `SellerShopEndpoints.cs` |
+| Reuse seller shop | `/api/seller/reuse/store` (GET/PATCH), `/store/media` (POST) | `SellerShopEndpoints.cs` |
+| Public store | `GET /api/stores/{storeId}`, `GET /api/stores/{storeId}/sections` | `SellerShopEndpoints.cs` |
+| Seller review/admin | `/api/admin/seller-verifications` (list, docs, history, decision) | `SellerReviewEndpoints.cs` |
+| Seller TROVE categories | `/api/seller/trove/categories` (GET, PUT config, GET effective/{categoryId}) | `SellerCategoryEndpoints.cs` |
+| TROVE analytics proxy/read | `/api/analytics/trove/browse`, `/api/analytics/trove/products/{identifier}`, `/api/seller/trove/dashboard/analytics` | `TroveAnalyticsEndpoints.cs` |
+| TROVE public products | `/api/trove/products`, `/api/trove/products/{id}`, `/api/trove/products/{id}/images/{mediaId}`, `/api/stores/{storeId}/products` | `TrovePublicProductEndpoints.cs`; published and active-store/participation filtered. Detail includes ordered media, listing attributes and policies. Private image delivery requires a server-only Supabase secret key. |
+
+### Backend responsibilities (current/planned)
+
+- Current: request validation, Supabase JWT verification, seller onboarding/shop/category/review flows, some analytics endpoints.
+- Planned/required for production: full domain authorization/ownership checks, complete marketplace domain APIs, transactional state machines, migrations/runtime schema alignment, auditability, secure file/storage handling.
+
+## Analytics service (`services/analytics`)
+
+### Entry point
+
+- `src/main.py` exposes FastAPI app and routes; loads env/config.
+- Modules:
+  - `src/trove.py` — TROVE browse/product analytics.
+  - `src/seller_dashboard.py` — seller dashboard analytics.
+
+### Role
+
+- Descriptive analytics computation service (Python/Pandas/NumPy stack direction).
+- Not a replacement for core backend business rules.
+- Frontend should not call analytics directly as authoritative business API.
+
+## Data/Auth layer (`supabase/`)
+
+- SQL migrations in `supabase/migrations/` define evolving schema (identity, seller, TROVE/reuse/forge/haven/shared, analytics views/materialized views, seller onboarding/review/media fixes).
+- `supabase/config.jsonc`, `seed.sql`, and README provide local/CLI support.
+- `supabase/.temp/` is local CLI state (ignored).
+- Source of truth for applied schema should be confirmed against the actual Supabase project/migration history; do not assume every migration is applied.
+
+## End-to-end flows (current)
+
+### 1) Authenticated API call
+
+```text
+Browser -> Next.js UI -> apps/web/src/lib/auth-api.ts / seller-api.ts
+  -> Authorization: Bearer <Supabase JWT>
+  -> apps/api endpoint
+  -> JWT validation + handler logic + DB/analytics dependency
+  -> JSON response
+```
+
+### 2) Seller onboarding/review flow
+
+```text
+Seller UI -> /api/seller/onboarding/* (draft/intent/docs/submit/revise)
+  -> API validates/authenticates
+  -> profile/seller store logic + DB
+Admin/reviewer UI -> /api/admin/seller-verifications/*
+  -> restricted review endpoints
+  -> decision/history/evidence access
+```
+
+### 3) TROVE analytics flow
+
+```text
+Seller/dashboard or product UI -> /api/analytics/trove/* or /api/seller/trove/dashboard/analytics
+  -> apps/api TroveAnalyticsEndpoints
+  -> services/analytics (FastAPI trove/seller_dashboard)
+  -> computed response returned to frontend
+```
+
+## Known gaps / cautions
+
+- No complete backend coverage for all TROVE/RELAY/FORGE/HAVEN workflows.
+- No evidence of full production-grade authz policy matrix, object storage integration, or end-to-end DB-backed domain operations.
+- Some frontend routes still use browser-local prototype services; they are not represented as backend flows here.
+- Treat `docs/TRD.md` proposed schemas/endpoints as draft unless confirmed in code/migrations/runtime.
+# BE-NPM-03 — Product creation, editing and quality validation
+
+All `/api/seller/trove/products` operations require a valid Supabase JWT and the
+seller rate-limit policy. The API derives the application user, active TROVE seller
+profile and store from trusted database relationships and requires completed
+category configuration.
+
+| Method | Path | Responsibility |
+|---|---|---|
+| POST | `/api/seller/trove/products` | Create an owned draft transactionally |
+| GET | `/api/seller/trove/products/{id}` | Read only the caller's listing, attributes and media |
+| PUT | `/api/seller/trove/products/{id}` | Update with version-based concurrency protection |
+| GET | `/api/seller/trove/products/{id}/quality` | Deterministic blocking completeness assessment |
+| POST | `/api/seller/trove/products/{id}/media` | Verify an owner-path private Storage object and attach metadata |
+| PUT | `/api/seller/trove/products/{id}/media/order` | Persist an exact owner-scoped media order and make its first image primary |
+| POST | `/api/seller/trove/products/{id}/publish` | Publish only after backend quality gates pass |
+
+Category, custom-definition and shop-section ownership are checked server-side.
+Attribute JSON types and select options are checked against active effective
+definitions. Parameterized Npgsql commands and transactions protect related writes.
+Product images remain private and are displayed to their owner through short-lived
+signed URLs. Media attachment assigns a collision-free temporary order before the
+owner-scoped order operation persists the exact seller sequence and cover. Product
+detail hydration uses separate parameterized commands for attributes and media so it
+remains compatible with the prepared Session Pooler connection. Public catalogue
+database integration and buyer checkout remain later work.
+# BE-NPM-03 product write flow (verified 2026-12-07)
+
+`JWT -> ProfileStore -> active TROVE seller/participation/store/completed category
+configuration -> owner-scoped product transaction -> attribute/media validation ->
+draft readback -> server quality assessment -> versioned publication`.
+
+The API owns seller/store resolution, reference validation, typed attribute snapshots,
+media attachment/order/front-image invariants and publication state. The browser never
+supplies an authoritative seller/store identity. The existing hosted BE-NPM-03 schema
+was sufficient; no additional database migration was introduced.
+
+Malformed listing request correction (2026-12-07): the API expects a UUID or null
+for `sectionId` and verifies that a selected section belongs to the active TROVE
+store. Malformed JSON model binding now returns a client-error status, not HTTP 500.
+
+Corrective integration (2026-12-07): the owner-scoped product collection lists
+seller drafts and published products. Only the store-SKU uniqueness violation maps
+to HTTP 409; same-client-ID retries return the owned product. Minimal public reads
+return published products from active stores/participation. The public image route
+checks publication and ownership context before accessing private Storage with a
+server-only credential. No database grant or migration changed. Live DB and
+authenticated acceptance remain unverified. A separate API instance outside the
+workspace sandbox returned `/health/db` with `database:true`; the sandboxed
+instance could not reach port 5432. The current quality-page render defect was
+frontend-only and required no API, schema, or authorization change.
+

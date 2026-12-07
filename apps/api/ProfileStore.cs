@@ -21,14 +21,20 @@ public sealed record SellerAccess(
     string? IdentityStatus,
     string? PrimaryMode)
 {
-    // A profile or a marketplace selection is not seller authorization.
+    // A profile or a marketplace selection is not seller authorization. New
+    // sellers become eligible only after the backend has persisted a complete
+    // profile, active marketplace participation, a store, and both documents.
+    // pending_review remains accepted only as a compatibility state for sellers
+    // created before automatic activation replaced mandatory manual approval.
     public bool HasSellerWorkspace => HasSellerProfile && HasActiveParticipation && HasStore &&
         HasSubmittedDocuments &&
-        IdentityStatus is "pending_review" or "accepted";
+        IdentityStatus is "profile_complete" or "pending_review" or "accepted";
 
-    // Category and listing requirements are not yet implemented by BE-NPM-01.
-    // Default deny until a publication endpoint can enforce every prerequisite.
-    public bool CanPublishProducts => false;
+    public string ActivationStatus => HasSellerWorkspace ? "active" : "incomplete";
+
+    // This removes identity review as an ordinary-seller publication gate.
+    // Listing/category validation remains independently required at publication.
+    public bool CanPublishProducts => HasSellerWorkspace && PrimaryMode == "trove";
 }
 
 public sealed class ProfileStore(NpgsqlDataSource? dataSource)

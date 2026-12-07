@@ -32,6 +32,8 @@ export type Product = {
   locality: Locality;
   featured?: boolean;
   attributes: ProductAttribute[];
+  detail?: ProductDetailData;
+  storeId?: string;
 };
 
 export type ProductSort = "newest" | "price-low" | "price-high";
