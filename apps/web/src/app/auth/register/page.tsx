@@ -6,7 +6,7 @@ import { Suspense, useState, type FormEvent } from "react";
 import { AuthHeader, AuthShell } from "@/components/auth/auth-shell";
 import { AuthDivider, Field, GoogleButton, PasswordField, SubmitButton } from "@/components/auth/form-controls";
 import { StatusPanel } from "@/components/auth/status-panel";
-import { authSessionEvent, errorMessage, getAuthClient, readAuthSession, safeReturnPath, signInWithGoogle, syncAuthProfile } from "@/lib/auth";
+import { errorMessage, getAuthClient, safeReturnPath, signInWithGoogle, signOutAccount, syncAuthProfile } from "@/lib/auth";
 import { DEFAULT_AUTH_REDIRECT } from "@/lib/routes";
 import { validateEmail, validatePassword } from "@/lib/validation";
 import { setRememberMePreference } from "@/lib/supabase/session-persistence";
@@ -61,6 +61,7 @@ function RegisterContent() {
 
     setLoading(true);
     try {
+      setRememberMePreference(false);
       const verifyPath = `/auth/verify-email?email=${encodeURIComponent(email)}`;
       const redirectTo = `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}`;
       const { data: result, error } = await getAuthClient().auth.signUp({
@@ -77,11 +78,10 @@ function RegisterContent() {
       if (error) throw error;
 
       if (result.session) {
-        await syncAuthProfile();
-        await readAuthSession();
-        window.dispatchEvent(new Event(authSessionEvent));
-        router.replace(next);
-        router.refresh();
+        await signOutAccount();
+        const loginParams = new URLSearchParams({ registered: "1", email });
+        if (next !== DEFAULT_AUTH_REDIRECT) loginParams.set("next", next);
+        router.replace(`/auth/login?${loginParams.toString()}`);
       } else {
         router.replace(verifyPath);
       }

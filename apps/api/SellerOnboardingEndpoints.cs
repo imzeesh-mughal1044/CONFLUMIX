@@ -302,7 +302,7 @@ public static class SellerOnboardingEndpoints
                     (user_id, seller_type, legal_name, display_name, business_type,
                      registration_reference, identity_status, contact_email, contact_phone)
                 VALUES (@user_id, @seller_type, @legal_name, @display_name, @business_type,
-                        @registration, 'pending_review', @email, @phone)
+                        @registration, 'profile_complete', @email, @phone)
                 ON CONFLICT (user_id) DO NOTHING RETURNING id;
                 """;
             command.Parameters.AddWithValue("user_id", profile.AccountId);
@@ -398,7 +398,10 @@ public static class SellerOnboardingEndpoints
             await command.ExecuteNonQueryAsync(cancellationToken);
         }
         await transaction.CommitAsync(cancellationToken);
-        return Results.Ok(new { sellerId, storeId, verificationStatus = "pending_review", hasSellerWorkspace = true });
+        return Results.Ok(new {
+            sellerId, storeId, activationStatus = "active",
+            identityVerificationStatus = "unverified", hasSellerWorkspace = true
+        });
     }
 
     private static async Task<IResult> ReopenForCorrection(ClaimsPrincipal user, ProfileStore profiles,
@@ -441,7 +444,7 @@ public static class SellerOnboardingEndpoints
                 SET seller_type = @type, legal_name = @legal_name, display_name = @display_name,
                     business_type = @business_type, registration_reference = @registration,
                     contact_email = @email, contact_phone = @phone,
-                    identity_status = 'pending_review', updated_at = now()
+                    identity_status = 'profile_complete', updated_at = now()
                 WHERE user_id = @user_id AND identity_status = 'requires_changes'
                 RETURNING id;
                 """;
@@ -520,7 +523,10 @@ public static class SellerOnboardingEndpoints
             await command.ExecuteNonQueryAsync(cancellationToken);
         }
         await transaction.CommitAsync(cancellationToken);
-        return Results.Ok(new { sellerId, storeId, verificationStatus = "pending_review", hasSellerWorkspace = true });
+        return Results.Ok(new {
+            sellerId, storeId, activationStatus = "active",
+            identityVerificationStatus = "unverified", hasSellerWorkspace = true
+        });
     }
 
     private static bool ValidCompletedData(SellerDraftData data)

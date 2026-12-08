@@ -1,0 +1,115 @@
+using Npgsql;
+using System.Net.Http.Headers;
+
+namespace Conflumix.Api;
+
+public static class TrovePublicProductEndpoints
+{
+    public static void MapTrovePublicProductEndpoints(this IEndpointRouteBuilder app)
+    {
+        app.MapGet("/api/trove/products", (ConflumixDatabase db, CancellationToken ct) => List(db, null, ct));
+        app.MapGet("/api/stores/{storeId:guid}/products", (Guid storeId, ConflumixDatabase db, CancellationToken ct) => List(db, storeId, ct));
+        app.MapGet("/api/trove/products/{id:guid}", Get);
+        app.MapGet("/api/trove/products/{id:guid}/images/{mediaId:guid}", Image);
+    }
+
+    private static async Task<IResult> List(ConflumixDatabase db, Guid? storeId, CancellationToken ct)
+    {
+        if (db.DataSource is null) return Results.Problem(statusCode: 503);
+        await using var connection = await db.DataSource.OpenConnectionAsync(ct);
+        await using var command = connection.CreateCommand();
+        command.CommandText = """
+            select p.id,p.store_id,p.section_id,p.title,p.description,p.price,p.stock_quantity,p.created_at,
+                   s.name,coalesce(c.name,cc.name,'Uncategorized'),m.id,a.object_path
+            from app.product_listing p join app.store s on s.id=p.store_id and s.status='active'
+            join app.seller_participation sp on sp.seller_profile_id=p.seller_profile_id and sp.mode='trove' and sp.status='active'
+            left join ref.category c on c.id=p.category_id
+            left join app.seller_custom_category cc on cc.id=p.custom_category_id
+                   left join app.product_media m on m.listing_id=p.id and m.is_primary
+                   left join app.uploaded_asset a on a.id=m.asset_id and a.deleted_at is null and a.bucket='product-media'
+            where p.status='published' and (@store is null or p.store_id=@store)
+            order by p.published_at desc,p.id limit 100;
+            """;
+        command.Parameters.Add("store", NpgsqlTypes.NpgsqlDbType.Uuid).Value = (object?)storeId ?? DBNull.Value;
+        var rows = new List<object>();
+        await using var reader = await command.ExecuteReaderAsync(ct);
+        while (await reader.ReadAsync(ct)) {var id=reader.GetGuid(0);rows.Add(new { id,storeId=reader.GetGuid(1),sectionId=reader.IsDBNull(2)?(Guid?)null:reader.GetGuid(2),title=reader.GetString(3),description=reader.GetString(4),price=reader.GetDecimal(5),quantity=reader.GetInt32(6),createdAt=reader.GetDateTime(7),seller=reader.GetString(8),category=reader.GetString(9),imageUrl=reader.IsDBNull(10)?null:$"/api/trove/products/{id}/images/{reader.GetGuid(10)}",mediaPath=reader.IsDBNull(11)?null:reader.GetString(11) });}
+        return Results.Ok(rows);
+    }
+
+    private static async Task<IResult> Get(Guid id, ConflumixDatabase db, CancellationToken ct)
+    {
+        if (db.DataSource is null) return Results.Problem(statusCode: 503);
+        await using var connection = await db.DataSource.OpenConnectionAsync(ct);
+        await using var command = connection.CreateCommand();
+        command.CommandText = """
+            select p.id,p.store_id,p.section_id,p.title,p.description,p.price,p.stock_quantity,p.created_at,
+                   s.name,coalesce(c.name,cc.name,'Uncategorized'),p.delivery_terms,p.cancellation_terms,p.return_terms,m.id
+            from app.product_listing p join app.store s on s.id=p.store_id and s.status='active'
+            join app.seller_participation sp on sp.seller_profile_id=p.seller_profile_id and sp.mode='trove' and sp.status='active'
+            left join ref.category c on c.id=p.category_id
+            left join app.seller_custom_category cc on cc.id=p.custom_category_id
+            left join app.product_media m on m.listing_id=p.id and m.is_primary
+            where p.id=@id and p.status='published';
+            """;
+        command.Parameters.AddWithValue("id",id);
+        object product;
+        await using (var reader = await command.ExecuteReaderAsync(ct))
+        {
+            if (!await reader.ReadAsync(ct)) return Results.NotFound();
+            product = new { id,storeId=reader.GetGuid(1),sectionId=reader.IsDBNull(2)?(Guid?)null:reader.GetGuid(2),title=reader.GetString(3),description=reader.GetString(4),price=reader.GetDecimal(5),quantity=reader.GetInt32(6),createdAt=reader.GetDateTime(7),seller=reader.GetString(8),category=reader.GetString(9),delivery=reader.IsDBNull(10)?null:reader.GetString(10),cancellation=reader.IsDBNull(11)?null:reader.GetString(11),returns=reader.IsDBNull(12)?null:reader.GetString(12),imageUrl=reader.IsDBNull(13)?null:$"/api/trove/products/{id}/images/{reader.GetGuid(13)}" };
+        }
+        await using var details = connection.CreateCommand();
+        details.CommandText = """
+            select 'image' as kind, m.id::text as key, null::text as value, m.sort_order as position
+            from app.product_media m where m.listing_id=@id
+            union all
+            select 'attribute', v.definition_label, v.value #>> '{}', 0
+            from app.product_attribute_value v where v.listing_id=@id
+            order by kind desc, position, key;
+            """;
+        details.Parameters.AddWithValue("id", id);
+        var images = new List<string>();
+        var attributes = new List<object>();
+        await using var detailReader = await details.ExecuteReaderAsync(ct);
+        while (await detailReader.ReadAsync(ct))
+        {
+            if (detailReader.GetString(0) == "image") images.Add($"/api/trove/products/{id}/images/{detailReader.GetString(1)}");
+            else if (!detailReader.IsDBNull(2)) attributes.Add(new { label=detailReader.GetString(1), value=detailReader.GetString(2) });
+        }
+        return Results.Ok(new { product, images, attributes });
+    }
+
+    private static async Task<IResult> Image(Guid id, Guid mediaId, ConflumixDatabase db, IConfiguration config,
+        IHttpClientFactory clients, HttpContext context, CancellationToken ct)
+    {
+        if (db.DataSource is null) return Results.Problem(statusCode:503);
+        await using var connection=await db.DataSource.OpenConnectionAsync(ct);
+        await using var command=connection.CreateCommand();
+        command.CommandText="""
+            select a.object_path,a.mime_type from app.product_media m
+            join app.uploaded_asset a on a.id=m.asset_id and a.deleted_at is null and a.bucket='product-media'
+            join app.product_listing p on p.id=m.listing_id and p.status='published'
+            join app.store s on s.id=p.store_id and s.status='active'
+            join app.seller_participation sp on sp.seller_profile_id=p.seller_profile_id and sp.mode='trove' and sp.status='active'
+            where p.id=@id and m.id=@media;
+            """;
+        command.Parameters.AddWithValue("id",id);command.Parameters.AddWithValue("media",mediaId);
+        await using var reader=await command.ExecuteReaderAsync(ct);
+        if(!await reader.ReadAsync(ct))return Results.NotFound();
+        var path=reader.GetString(0);var mime=reader.GetString(1);
+        if(!SellerDocumentVerifier.ValidObjectPath(path)||mime is not ("image/jpeg" or "image/png" or "image/webp"))return Results.NotFound();
+        var key=config.GetSection(SupabaseOptions.SectionName).Get<SupabaseOptions>()?.SecretKey;
+        var url=config["Supabase:Url"];
+        if(string.IsNullOrWhiteSpace(key)||!Uri.TryCreate(url,UriKind.Absolute,out var project)||project.Scheme!=Uri.UriSchemeHttps)return Results.Problem(statusCode:503);
+        using var request=new HttpRequestMessage(HttpMethod.Get,$"{url!.TrimEnd('/')}/storage/v1/object/product-media/{path}");
+        request.Headers.Add("apikey",key);request.Headers.Authorization=new AuthenticationHeaderValue("Bearer",key);
+        using var response=await clients.CreateClient().SendAsync(request,HttpCompletionOption.ResponseHeadersRead,ct);
+        if(!response.IsSuccessStatusCode)return Results.NotFound();
+        var bytes=await response.Content.ReadAsByteArrayAsync(ct);
+        if(bytes.Length is < 1 or > 5242880)return Results.NotFound();
+        context.Response.Headers.XContentTypeOptions="nosniff";
+        context.Response.Headers.CacheControl="public, max-age=60";
+        return Results.File(bytes,mime);
+    }
+}

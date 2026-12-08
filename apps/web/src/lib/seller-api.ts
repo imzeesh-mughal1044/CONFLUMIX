@@ -128,7 +128,7 @@ export function attachSellerDocuments(frontPath: string | null, backPath: string
 }
 
 export function submitSellerDraft(version: number, cnicNumber: string) {
-  return sellerRequest<{ sellerId: string; storeId: string; verificationStatus: string; hasSellerWorkspace: boolean }>("/submit", {
+  return sellerRequest<{ sellerId: string; storeId: string; activationStatus: "active"; identityVerificationStatus: "unverified"; hasSellerWorkspace: boolean }>("/submit", {
     method: "POST", body: JSON.stringify({ version, cnicNumber }),
   });
 }

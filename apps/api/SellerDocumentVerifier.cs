@@ -10,7 +10,7 @@ public sealed class SellerDocumentVerifier(HttpClient http, IConfiguration confi
 {
     private const long MaximumBytes = 5 * 1024 * 1024;
     private static readonly Regex ObjectPathPattern = new(
-        @"\A(?<owner>[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/(?<object>[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\.(?<extension>jpg|jpeg|png|webp)\z",
+        @"\A(?<owner>[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/(?<object>[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\.(?<extension>jpg|jpeg|png|webp)\z",
         RegexOptions.Compiled | RegexOptions.CultureInvariant);
 
     public static bool ValidObjectPath(string path) => ObjectPathPattern.IsMatch(path);
@@ -27,6 +27,10 @@ public sealed class SellerDocumentVerifier(HttpClient http, IConfiguration confi
     public async Task<VerifiedSellerDocument?> VerifyPublicMediaAsync(
         Guid authUserId, string objectPath, string accessToken, CancellationToken cancellationToken)
         => await VerifyObjectAsync(authUserId, objectPath, accessToken, "seller-shop-media", true, cancellationToken);
+
+    public async Task<VerifiedSellerDocument?> VerifyProductMediaAsync(
+        Guid authUserId, string objectPath, string accessToken, CancellationToken cancellationToken)
+        => await VerifyObjectAsync(authUserId, objectPath, accessToken, "product-media", false, cancellationToken);
 
     private async Task<VerifiedSellerDocument?> VerifyObjectAsync(
         Guid authUserId, string objectPath, string accessToken, string bucket, bool publicObject,

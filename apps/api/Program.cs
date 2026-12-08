@@ -1,6 +1,9 @@
+using System.Diagnostics;
 using System.Text;
+using System.Threading.RateLimiting;
 using Conflumix.Api;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.IdentityModel.Tokens;
 using Npgsql;
 
@@ -54,6 +57,18 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         }
     });
 builder.Services.AddAuthorization();
+builder.Services.AddHttpClient<SellerDocumentVerifier>();
+builder.Services.AddHttpClient();
+builder.Services.AddRateLimiter(options =>
+{
+    options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    options.AddPolicy("seller", context => RateLimitPartition.GetFixedWindowLimiter(
+        context.User.FindFirst("sub")?.Value ?? context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+        _ => new FixedWindowRateLimiterOptions { PermitLimit = 60, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
+    options.AddPolicy("seller-review", context => RateLimitPartition.GetFixedWindowLimiter(
+        context.User.FindFirst("sub")?.Value ?? context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+        _ => new FixedWindowRateLimiterOptions { PermitLimit = 30, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
+});
 
 var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];
 builder.Services.AddCors(options =>
@@ -96,10 +111,55 @@ if (allowedOrigins.Length == 0)
     app.Logger.LogWarning("No browser origins are configured; CORS will block browser API calls.");
 }
 
-app.UseExceptionHandler();
+app.Use(async (context, next) =>
+{
+    await next(context);
+    if (context.Request.Path.StartsWithSegments("/api/seller/trove/products"))
+    {
+        app.Logger.LogInformation(
+            "TROVE product request {Reference}: {Method} {Path} returned {StatusCode}.",
+            Activity.Current?.Id ?? context.TraceIdentifier,
+            context.Request.Method,
+            context.Request.Path,
+            context.Response.StatusCode);
+    }
+});
+app.UseExceptionHandler(exceptionApp =>
+{
+    exceptionApp.Run(async context =>
+    {
+        var exception = context.Features.Get<IExceptionHandlerFeature>()?.Error;
+        var reference = Activity.Current?.Id ?? context.TraceIdentifier;
+        var logger = context.RequestServices.GetRequiredService<ILoggerFactory>()
+            .CreateLogger("Conflumix.Api.UnhandledException");
+        if (exception is BadHttpRequestException badRequest)
+        {
+            logger.LogWarning(exception,
+                "Invalid API request {Reference} for {Method} {Path}.",
+                reference, context.Request.Method, context.Request.Path);
+            await Results.Json(new
+            {
+                error = "The request contains invalid or malformed information.",
+                reference,
+            }, statusCode: badRequest.StatusCode).ExecuteAsync(context);
+            return;
+        }
+
+        logger.LogError(exception,
+            "Unhandled API exception {Reference} for {Method} {Path}.",
+            reference, context.Request.Method, context.Request.Path);
+
+        await Results.Json(new
+        {
+            error = "An unexpected server error prevented the request from completing.",
+            reference,
+        }, statusCode: StatusCodes.Status500InternalServerError).ExecuteAsync(context);
+    });
+});
 app.UseCors(corsPolicy);
 app.UseAuthentication();
 app.UseAuthorization();
+app.UseRateLimiter();
 
 app.MapGet("/", () => Results.Ok(new
 {
@@ -111,6 +171,13 @@ app.MapGet("/", () => Results.Ok(new
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
 app.MapDatabaseHealth();
 app.MapAuthEndpoints();
+app.MapSellerShopEndpoints();
+app.MapSellerOnboardingEndpoints();
+app.MapSellerCategoryEndpoints();
+app.MapTroveProductEndpoints();
+app.MapTrovePublicProductEndpoints();
+app.MapSellerReviewEndpoints();
+app.MapTroveAnalyticsEndpoints();
 
 app.Run();
 

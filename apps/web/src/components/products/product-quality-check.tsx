@@ -2,11 +2,13 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import {useRouter} from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
 import { PublicShell } from "@/components/public/public-shell";
 import { Icon } from "@/components/public/icons";
 import { parentAttributeTemplates } from "@/data/product-attribute-templates";
-import { listingFromProduct, readStoredListings } from "@/services/product-listings";
+import { listingFromProduct } from "@/services/product-listings";
+import { getProduct, getProductQuality, productToListing, publishProduct, type ProductQuality } from "@/services/product-api";
 import { readSellerSetup } from "@/services/seller-setup";
 import type { ListingFormData } from "@/types/product-listing";
 import type { Product } from "@/types/products";
@@ -41,24 +43,23 @@ function Badge({ state }: { state: CheckState }) {
 }
 
 export function ProductQualityCheck({ identifier, product }: { identifier: string; product?: Product }) {
+  const router=useRouter();
   const [listing, setListing] = useState<ListingFormData | null>(null);
   const [sellerComplete, setSellerComplete] = useState(false);
   const [ready, setReady] = useState(false);
   const [publishing, setPublishing] = useState(false);
   const [notice, setNotice] = useState("");
+  const [serverQuality, setServerQuality] = useState<ProductQuality | null>(null);
+  const [loadError, setLoadError] = useState("");
+  const [retry, setRetry] = useState(0);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => {
-      const stored = readStoredListings().find((item) => item.id === identifier);
-      setListing(stored ?? (product ? listingFromProduct(product) : identifier === "demo-quality" ? demoListing : null));
-      const seller = readSellerSetup();
-      setSellerComplete(Boolean(seller?.storeName.trim() && seller?.description.trim()));
-      setReady(true);
-    }, 0);
-    return () => window.clearTimeout(timer);
-  }, [identifier, product]);
+    let cancelled=false;
+    void (async()=>{try{const [saved,quality]=await Promise.all([getProduct(identifier),getProductQuality(identifier)]);if(cancelled)return;setListing(await productToListing(saved));setServerQuality(quality);setSellerComplete(true);setLoadError("");}catch(error){if(cancelled)return;setServerQuality(null);setListing(/^[0-9a-f-]{36}$/i.test(identifier)?null:product ? listingFromProduct(product) : identifier === "demo-quality" ? demoListing : null);setLoadError(error instanceof Error?error.message:"The listing quality check could not be loaded.");const seller=readSellerSetup();setSellerComplete(Boolean(seller?.storeName.trim()&&seller?.description.trim()));}finally{if(!cancelled)setReady(true);}})();
+    return () => {cancelled=true;};
+  }, [identifier, product, retry]);
 
-  const requiredAttributes = useMemo(() => listing?.category ? parentAttributeTemplates[listing.category] ?? [] : [], [listing]);
+  const requiredAttributes = useMemo(() => listing?.category && !serverQuality ? parentAttributeTemplates[listing.category] ?? [] : [], [listing, serverQuality]);
   const optionalAttributes = useMemo(() => {
     if (!listing?.category) return [];
     return Object.keys(listing.attributes).filter((name) => !requiredAttributes.includes(name));
@@ -73,31 +74,28 @@ export function ProductQualityCheck({ identifier, product }: { identifier: strin
     ...requiredAttributes.map((name) => Boolean(listing.attributes[name]?.trim())),
     sellerComplete,
   ] : [], [listing, requiredAttributes, sellerComplete]);
-  const score = checks.length ? Math.round(checks.filter(Boolean).length / checks.length * 100) : 0;
-  const canPublish = checks.length > 0 && checks.every(Boolean);
+  const score = serverQuality?.score ?? (checks.length ? Math.round(checks.filter(Boolean).length / checks.length * 100) : 0);
+  const canPublish = serverQuality?.canPublish ?? (checks.length > 0 && checks.every(Boolean));
   const editHref = (field: string) => `/new-products/sell/${encodeURIComponent(identifier)}/edit#${field}`;
 
-  function simulateFixes() {
-    if (!listing) return;
-    setListing({
-      ...listing,
-      images: listing.images.length ? listing.images : [{ id: "simulated-photo", src: "/CONFLUMIX_nav.png", name: "Simulated product photo", local: false }],
-      attributes: Object.fromEntries(Object.entries(listing.attributes).concat(requiredAttributes.map((name) => [name, listing.attributes[name]?.trim() || `Demo ${name}`]))),
-    });
-    setSellerComplete(true);
-    setNotice("Missing demo requirements completed locally.");
-  }
-
-  function publish() {
+  async function publish() {
     if (!canPublish || publishing) return;
     setPublishing(true);
-    window.setTimeout(() => {
+    try {
+      if (!listing?.version) throw new Error("Refresh the listing before publishing it.");
+      const published = await publishProduct(identifier, listing.version);
+      setListing((current)=>current ? {...current,status:published.status,version:published.version} : current);
       setPublishing(false);
-      setNotice("Listing published successfully! (Simulated)");
-    }, 700);
+      setNotice("Listing published successfully.");
+      // Keep sellers in their Seller Center catalogue after publication. The
+      // public buyer detail page remains available from the catalogue's View
+      // action, but publishing must not unexpectedly switch marketplace role.
+      router.push(`/dashboard/new-products/products?published=${encodeURIComponent(published.id)}`);
+    } catch(error) { setPublishing(false); setNotice(error instanceof Error?error.message:"The listing could not be published."); }
   }
 
   if (!ready) return <div className="route-loading">Loading quality check…</div>;
+  if (loadError && /^[0-9a-f-]{36}$/i.test(identifier)) return <PublicShell><main className="product-not-found" role="alert"><p className="section-kicker">Quality check unavailable</p><h1>Could not load this listing</h1><p>{loadError}</p><button className="button button--primary" type="button" onClick={()=>{setReady(false);setRetry((value)=>value+1);}}>Try Again</button><Link className="button button--secondary" href={`/new-products/sell/${encodeURIComponent(identifier)}/edit`}>Return to Editor</Link></main></PublicShell>;
   if (!listing) return <PublicShell><div className="product-not-found"><p className="section-kicker">Quality check unavailable</p><h1>Listing not found</h1><p>This listing is not available in the fixture catalogue or browser-local drafts.</p><Link className="button button--primary" href="/new-products">Return to New Products</Link></div></PublicShell>;
 
   const titleComplete = Boolean(listing.title.trim() && listing.description.trim());
@@ -120,7 +118,7 @@ export function ProductQualityCheck({ identifier, product }: { identifier: strin
             </QualitySection>
             <QualitySection title="Media requirements" description="Clear media helps buyers assess the item before ordering.">
               <QualityRow label="Product images" detail={imagesComplete ? `${listing.images.length} of 20 photos added.` : "At least one photo is required."} state={imagesComplete ? "complete" : "missing"} edit={!imagesComplete ? editHref("images") : undefined}>
-                {listing.images.length > 0 && <div className="quality-thumbnails">{listing.images.slice(0, 4).map((image) => <Image key={image.id} src={image.src} alt="" width={40} height={40}/>)}</div>}
+                {listing.images.some((image)=>image.src) && <div className="quality-thumbnails">{listing.images.filter((image)=>image.src).slice(0, 4).map((image) => <Image key={image.id} src={image.src} alt="" width={40} height={40} unoptimized/>)}</div>}
               </QualityRow>
               <QualityRow label="Product video" detail={listing.video ? listing.video.name : "No video added."} state={listing.video ? "complete" : "optional"}/>
             </QualitySection>
@@ -138,9 +136,10 @@ export function ProductQualityCheck({ identifier, product }: { identifier: strin
           <aside className="quality-summary" aria-label="Listing readiness summary">
             <p className="section-kicker">Listing readiness</p><div className="quality-score"><strong>{score}%</strong><span>Complete</span></div>
             <div className="quality-progress" role="progressbar" aria-label="Listing completeness" aria-valuemin={0} aria-valuemax={100} aria-valuenow={score}><span style={{ width: `${score}%` }}/></div>
-            <h2>{status}</h2><p>{canPublish ? "All mandatory checks are complete." : `${checks.filter((item) => !item).length} mandatory check${checks.filter((item) => !item).length === 1 ? "" : "s"} still need attention.`}</p>
+            <h2>{status}</h2><p>{canPublish ? "All mandatory checks are complete." : serverQuality ? `${serverQuality.blockingErrors.length} mandatory check${serverQuality.blockingErrors.length === 1 ? "" : "s"} still need attention.` : `${checks.filter((item) => !item).length} mandatory check${checks.filter((item) => !item).length === 1 ? "" : "s"} still need attention.`}</p>
+            {serverQuality && <p>{serverQuality.completedRequiredAttributeCount} of {serverQuality.requiredAttributeCount} required category attributes complete.</p>}
             <button className="button button--primary quality-publish" type="button" disabled={!canPublish || publishing} onClick={publish}>{publishing ? "Publishing…" : "Publish Listing"}</button>
-            <button className="quality-simulate" type="button" onClick={simulateFixes}>Complete missing demo checks</button>
+            {serverQuality?.blockingErrors.length ? <ul className="quality-errors">{serverQuality.blockingErrors.map((error)=><li key={error}>{error}</li>)}</ul> : null}
             <div className="quality-tip"><strong>Before you publish</strong><p>Use specific product details and clear photos. Accurate listings reduce buyer questions and returns.</p></div>
           </aside>
         </div>
