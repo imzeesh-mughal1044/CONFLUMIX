@@ -1,0 +1,241 @@
+using System.Globalization;
+using System.Security.Claims;
+using Microsoft.AspNetCore.Authorization;
+using Npgsql;
+using NpgsqlTypes;
+
+namespace Conflumix.Api;
+
+public static class TaskEndpoints
+{
+    public static IEndpointRouteBuilder MapTaskEndpoints(this IEndpointRouteBuilder app)
+    {
+        var tasks = app.MapGroup("/api/tasks");
+        tasks.MapGet("/categories", GetCategories);
+        tasks.MapGet("/skills", GetSkills);
+        tasks.MapPost("", Create).RequireAuthorization();
+        tasks.MapGet("/{taskId:guid}/edit", GetForEdit).RequireAuthorization();
+        tasks.MapPut("/{taskId:guid}", Update).RequireAuthorization();
+        return app;
+    }
+
+    private static async Task<IResult> GetCategories(ConflumixDatabase database, CancellationToken cancellationToken)
+    {
+        if (database.DataSource is null) return Unavailable();
+        await using var connection = await database.DataSource.OpenConnectionAsync(cancellationToken);
+        await using var command = connection.CreateCommand();
+        command.CommandText = """
+            SELECT id, name, slug, parent_id, sort_order
+            FROM ref.category WHERE mode = 'forge' AND is_active
+            ORDER BY sort_order, name;
+            """;
+        await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+        var categories = new List<object>();
+        while (await reader.ReadAsync(cancellationToken)) categories.Add(new {
+            id = reader.GetGuid(0), name = reader.GetString(1), slug = reader.GetString(2),
+            parentId = reader.IsDBNull(3) ? (Guid?)null : reader.GetGuid(3), sortOrder = reader.GetInt32(4)
+        });
+        return Results.Ok(categories);
+    }
+
+    private static async Task<IResult> GetSkills(ConflumixDatabase database, CancellationToken cancellationToken)
+    {
+        if (database.DataSource is null) return Unavailable();
+        await using var connection = await database.DataSource.OpenConnectionAsync(cancellationToken);
+        await using var command = connection.CreateCommand();
+        command.CommandText = "SELECT id, name, slug, group_name FROM ref.skill WHERE is_active ORDER BY group_name, name;";
+        await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+        var skills = new List<object>();
+        while (await reader.ReadAsync(cancellationToken)) skills.Add(new {
+            id = reader.GetGuid(0), name = reader.GetString(1), slug = reader.GetString(2),
+            groupName = reader.IsDBNull(3) ? null : reader.GetString(3)
+        });
+        return Results.Ok(skills);
+    }
+
+    private static async Task<IResult> Create(TaskWriteInput input, ClaimsPrincipal user, ProfileStore profiles,
+        ConflumixDatabase database, CancellationToken cancellationToken)
+    {
+        var profile = await profiles.EnsureAsync(user, cancellationToken);
+        if (profile is null) return Results.Unauthorized();
+        if (profile.Status is "suspended" or "deleted") return Results.Forbid();
+        if (database.DataSource is null) return Unavailable();
+        var error = Validate(input, false);
+        if (error is not null) return Results.ValidationProblem(error);
+
+        await using var connection = await database.DataSource.OpenConnectionAsync(cancellationToken);
+        await using var transaction = await connection.BeginTransactionAsync(cancellationToken);
+        try
+        {
+            var references = await ResolveReferences(connection, transaction, input, cancellationToken);
+            if (references.Error is not null) return Results.ValidationProblem(references.Error);
+            var slug = await UniqueSlug(connection, transaction, profile.AccountId, input.Title!, cancellationToken);
+            var status = input.PublicationState == "published" ? "published" : "draft";
+            var task = await WriteTask(connection, transaction, null, profile.AccountId, slug, status, input, references, cancellationToken);
+            await WriteActivity(connection, transaction, task.Id, profile.AccountId, status == "published" ? "published" : "draft_created", cancellationToken);
+            await transaction.CommitAsync(cancellationToken);
+            return Results.Created($"/api/tasks/{task.Id}", task);
+        }
+        catch (PostgresException) { await transaction.RollbackAsync(cancellationToken); return DatabaseFailure(); }
+    }
+
+    private static async Task<IResult> GetForEdit(Guid taskId, ClaimsPrincipal user, ProfileStore profiles,
+        ConflumixDatabase database, CancellationToken cancellationToken)
+    {
+        var profile = await profiles.EnsureAsync(user, cancellationToken);
+        if (profile is null) return Results.Unauthorized();
+        if (database.DataSource is null) return Unavailable();
+        await using var connection = await database.DataSource.OpenConnectionAsync(cancellationToken);
+        var task = await ReadTask(connection, null, taskId, profile.AccountId, cancellationToken);
+        return task is null ? Results.NotFound() : Results.Ok(task);
+    }
+
+    private static async Task<IResult> Update(Guid taskId, TaskWriteInput input, ClaimsPrincipal user, ProfileStore profiles,
+        ConflumixDatabase database, CancellationToken cancellationToken)
+    {
+        var profile = await profiles.EnsureAsync(user, cancellationToken);
+        if (profile is null) return Results.Unauthorized();
+        if (profile.Status is "suspended" or "deleted") return Results.Forbid();
+        if (database.DataSource is null) return Unavailable();
+        var error = Validate(input, true);
+        if (error is not null) return Results.ValidationProblem(error);
+        await using var connection = await database.DataSource.OpenConnectionAsync(cancellationToken);
+        await using var transaction = await connection.BeginTransactionAsync(cancellationToken);
+        try
+        {
+            var existing = await ReadTask(connection, transaction, taskId, profile.AccountId, cancellationToken, true);
+            if (existing is null) return Results.NotFound();
+            await using var assignmentCheck = connection.CreateCommand(); assignmentCheck.Transaction = transaction;
+            assignmentCheck.CommandText = "SELECT EXISTS(SELECT 1 FROM app.task_assignment WHERE task_id=@id);";
+            assignmentCheck.Parameters.AddWithValue("id",taskId);
+            var assigned = (bool)(await assignmentCheck.ExecuteScalarAsync(cancellationToken))!;
+            if (!TaskPublisherRules.CanAuthor(existing.Status, assigned))
+                return Results.Conflict(new { error = "This task can no longer be edited in its current lifecycle state." });
+            if (input.Version != existing.Version)
+                return Results.Conflict(new { error = "This task changed. Refresh before saving.", currentVersion = existing.Version });
+            var references = await ResolveReferences(connection, transaction, input, cancellationToken);
+            if (references.Error is not null) return Results.ValidationProblem(references.Error);
+            var requested = input.PublicationState ?? existing.Status;
+            var status = requested == "published" ? "published" : "draft";
+            if (existing.Status != "draft" && status == "draft")
+                return Results.Conflict(new { error = "A published task cannot be returned to draft." });
+            var task = await WriteTask(connection, transaction, existing, profile.AccountId, existing.Slug, status, input, references, cancellationToken);
+            await WriteActivity(connection, transaction, task.Id, profile.AccountId, "updated", cancellationToken);
+            await transaction.CommitAsync(cancellationToken);
+            return Results.Ok(task);
+        }
+        catch (PostgresException) { await transaction.RollbackAsync(cancellationToken); return DatabaseFailure(); }
+    }
+
+    private static Dictionary<string, string[]>? Validate(TaskWriteInput input, bool updating)
+    {
+        var errors = new Dictionary<string, string[]>();
+        void Add(string field, string text) => errors[field] = [text];
+        if (string.IsNullOrWhiteSpace(input.Title) || input.Title.Trim().Length is < 10 or > 160) Add("title", "Title must be 10 to 160 characters.");
+        if (string.IsNullOrWhiteSpace(input.Description) || input.Description.Trim().Length is < 30 or > 8000) Add("description", "Description must be 30 to 8000 characters.");
+        if (string.IsNullOrWhiteSpace(input.ExpectedDeliverable) || input.ExpectedDeliverable.Trim().Length is < 10 or > 4000) Add("expectedDeliverable", "Expected deliverable must be 10 to 4000 characters.");
+        if (string.IsNullOrWhiteSpace(input.CategoryId)) Add("categoryId", "Choose an approved task category.");
+        if (input.SkillIds is null || input.SkillIds.Length is 0 || input.SkillIds.Length > 12 || input.SkillIds.Distinct(StringComparer.OrdinalIgnoreCase).Count() != input.SkillIds.Length) Add("skillIds", "Provide 1 to 12 distinct approved skills.");
+        if (input.BudgetAmount is null || input.BudgetAmount <= 0 || input.BudgetAmount > 999999999999.99m) Add("budgetAmount", "Budget must be a positive supported amount.");
+        if (input.BudgetType is not ("fixed" or "hourly")) Add("budgetType", "Budget type must be fixed or hourly.");
+        if (!string.Equals(input.Currency, "PKR", StringComparison.OrdinalIgnoreCase)) Add("currency", "PKR is the currently supported currency.");
+        if (input.Deadline is null || input.Deadline <= DateTimeOffset.UtcNow) Add("deadline", "Deadline must be in the future.");
+        if (input.ExperienceLevel is not (null or "beginner" or "intermediate" or "expert")) Add("experienceLevel", "Experience level is invalid.");
+        if (input.Arrangement is not (null or "remote" or "local" or "hybrid")) Add("arrangement", "Arrangement is invalid.");
+        if (input.PublicationState is not (null or "draft" or "published")) Add("publicationState", "Publication state is invalid.");
+        if (input.CompensationConditions?.Length > 4000) Add("compensationConditions", "Conditions must be at most 4000 characters.");
+        if (input.CategoryFields is not null && (input.CategoryFields.Count > 30 || input.CategoryFields.Any(x => x.Key.Length > 80 || x.Value is null || x.Value.Length > 4000))) Add("categoryFields", "Category details exceed supported limits.");
+        if ((input.Requirements ?? []).Any(x => string.IsNullOrWhiteSpace(x) || x.Length > 1000) || (input.Requirements?.Length ?? 0) > 20) Add("requirements", "Requirements contain an unsupported value.");
+        return errors.Count == 0 ? null : errors;
+    }
+
+    private static async Task<(Guid CategoryId, Guid[] SkillIds, Dictionary<string,string[]>? Error)> ResolveReferences(NpgsqlConnection connection, NpgsqlTransaction transaction, TaskWriteInput input, CancellationToken ct)
+    {
+        await using var category = connection.CreateCommand(); category.Transaction = transaction;
+        category.CommandText = "SELECT id FROM ref.category WHERE mode = 'forge' AND is_active AND (id::text = @id OR slug = @id) LIMIT 1;";
+        category.Parameters.AddWithValue("id", input.CategoryId!.Trim());
+        var categoryId = await category.ExecuteScalarAsync(ct) as Guid?;
+        if (categoryId is null) return (Guid.Empty, [], new() { ["categoryId"] = ["Category is unavailable."] });
+        await using var skills = connection.CreateCommand(); skills.Transaction = transaction;
+        skills.CommandText = "SELECT id FROM ref.skill WHERE is_active AND (id::text = ANY(@values) OR lower(name) = ANY(@lower_values));";
+        skills.Parameters.AddWithValue("values", NpgsqlDbType.Array | NpgsqlDbType.Text, input.SkillIds!);
+        skills.Parameters.AddWithValue("lower_values", NpgsqlDbType.Array | NpgsqlDbType.Text, input.SkillIds!.Select(x => x.Trim().ToLowerInvariant()).ToArray());
+        var ids = new List<Guid>(); await using var reader = await skills.ExecuteReaderAsync(ct); while (await reader.ReadAsync(ct)) ids.Add(reader.GetGuid(0));
+        return ids.Count != input.SkillIds!.Length ? (Guid.Empty, [], new() { ["skillIds"] = ["One or more skills are unavailable."] }) : (categoryId.Value, ids.ToArray(), null);
+    }
+
+    private static async Task<TaskDto> WriteTask(NpgsqlConnection connection, NpgsqlTransaction transaction, TaskDto? existing, Guid ownerId, string slug, string status, TaskWriteInput input, (Guid CategoryId, Guid[] SkillIds, Dictionary<string,string[]>? Error) refs, CancellationToken ct)
+    {
+        await using var command = connection.CreateCommand(); command.Transaction = transaction;
+        command.CommandText = existing is null ? """
+            INSERT INTO app.task (owner_user_id, category_id, title, slug, description, expected_outcome, expected_deliverable, requirements, submission_expectation, budget_type, budget_amount, currency, deadline, duration, experience_level, arrangement, status, published_at)
+            VALUES (@owner, @category, @title, @slug, @description, @outcome, @deliverable, @requirements, @submission, @budget_type, @budget_amount, 'PKR', @deadline, @duration, @experience, @arrangement, @status, CASE WHEN @status = 'published' THEN now() END)
+            RETURNING id;
+            """ : """
+            UPDATE app.task SET category_id = @category, title = @title, description = @description, expected_outcome = @outcome, expected_deliverable = @deliverable, requirements = @requirements, submission_expectation = @submission, budget_type = @budget_type, budget_amount = @budget_amount, currency = 'PKR', deadline = @deadline, duration = @duration, experience_level = @experience, arrangement = @arrangement, status = @status, published_at = CASE WHEN @status = 'published' THEN COALESCE(published_at, now()) ELSE published_at END, version = version + 1, updated_at = now()
+            WHERE id = @id AND owner_user_id = @owner RETURNING id;
+            """;
+        command.Parameters.AddWithValue("owner", ownerId); command.Parameters.AddWithValue("category", refs.CategoryId); command.Parameters.AddWithValue("title", input.Title!.Trim()); command.Parameters.AddWithValue("slug", slug); command.Parameters.AddWithValue("description", input.Description!.Trim()); command.Parameters.AddWithValue("outcome", input.ExpectedDeliverable!.Trim()); command.Parameters.AddWithValue("deliverable", input.ExpectedDeliverable.Trim()); command.Parameters.AddWithValue("requirements", input.Requirements ?? []); command.Parameters.AddWithValue("submission", (object?)input.SubmissionExpectation?.Trim() ?? DBNull.Value); command.Parameters.AddWithValue("budget_type", input.BudgetType!); command.Parameters.AddWithValue("budget_amount", input.BudgetAmount!.Value); command.Parameters.AddWithValue("deadline", input.Deadline!.Value); command.Parameters.AddWithValue("duration", (object?)input.Duration?.Trim() ?? DBNull.Value); command.Parameters.AddWithValue("experience", (object?)input.ExperienceLevel ?? DBNull.Value); command.Parameters.AddWithValue("arrangement", input.Arrangement ?? "remote"); command.Parameters.AddWithValue("status", status);
+        if (existing is not null) command.Parameters.AddWithValue("id", existing.Id);
+        var id = (Guid)(await command.ExecuteScalarAsync(ct))!;
+        await using var details = connection.CreateCommand(); details.Transaction = transaction;
+        details.CommandText = "UPDATE app.task SET category_fields = COALESCE(@fields, category_fields), compensation_conditions = COALESCE(@conditions, compensation_conditions) WHERE id=@id AND owner_user_id=@owner;";
+        details.Parameters.AddWithValue("fields", NpgsqlDbType.Jsonb, input.CategoryFields is null ? DBNull.Value : System.Text.Json.JsonSerializer.Serialize(input.CategoryFields));
+        details.Parameters.AddWithValue("conditions", NpgsqlDbType.Text, (object?)input.CompensationConditions ?? DBNull.Value);
+        details.Parameters.AddWithValue("id", id); details.Parameters.AddWithValue("owner", ownerId);
+        await details.ExecuteNonQueryAsync(ct);
+        await using var replace = connection.CreateCommand(); replace.Transaction = transaction;
+        replace.CommandText = "DELETE FROM app.task_skill WHERE task_id = @task; INSERT INTO app.task_skill (task_id, skill_id) SELECT @task, unnest(@skills::uuid[]);";
+        replace.Parameters.AddWithValue("task", id); replace.Parameters.AddWithValue("skills", refs.SkillIds); await replace.ExecuteNonQueryAsync(ct);
+        return (await ReadTask(connection, transaction, id, ownerId, ct))!;
+    }
+
+    private static async Task<TaskDto?> ReadTask(NpgsqlConnection connection, NpgsqlTransaction? transaction, Guid taskId, Guid ownerId, CancellationToken ct, bool lockRow = false)
+    {
+        await using var command = connection.CreateCommand(); command.Transaction = transaction;
+        command.CommandText = $"""SELECT t.id, t.slug, t.title, t.description, t.expected_deliverable, t.requirements, t.submission_expectation, t.budget_type, t.budget_amount, t.currency, t.deadline, t.duration, t.experience_level, t.arrangement, t.status, t.version, t.created_at, t.updated_at, c.id, c.name, c.slug FROM app.task t JOIN ref.category c ON c.id=t.category_id WHERE t.id=@id AND t.owner_user_id=@owner {(lockRow ? "FOR UPDATE OF t" : "")};""";
+        command.Parameters.AddWithValue("id", taskId); command.Parameters.AddWithValue("owner", ownerId);
+        await using var reader = await command.ExecuteReaderAsync(ct); if (!await reader.ReadAsync(ct)) return null;
+        var value = new TaskDto(reader.GetGuid(0), reader.GetString(1), reader.GetString(2), reader.GetString(3), reader.IsDBNull(4) ? null : reader.GetString(4), reader.GetFieldValue<string[]>(5), reader.IsDBNull(6) ? null : reader.GetString(6), reader.GetString(7), reader.IsDBNull(8) ? null : reader.GetDecimal(8), reader.GetString(9), reader.IsDBNull(10) ? null : reader.GetFieldValue<DateTimeOffset>(10), reader.IsDBNull(11) ? null : reader.GetString(11), reader.IsDBNull(12) ? null : reader.GetString(12), reader.GetString(13), reader.GetString(14), reader.GetInt32(15), reader.GetFieldValue<DateTimeOffset>(16), reader.GetFieldValue<DateTimeOffset>(17), reader.GetGuid(18), reader.GetString(19), reader.GetString(20), []);
+        await reader.CloseAsync();
+        await using var details = connection.CreateCommand(); details.Transaction = transaction;
+        details.CommandText = "SELECT category_fields::text, compensation_conditions FROM app.task WHERE id=@id AND owner_user_id=@owner;";
+        details.Parameters.AddWithValue("id", taskId); details.Parameters.AddWithValue("owner", ownerId);
+        await using (var detailReader = await details.ExecuteReaderAsync(ct))
+        {
+            if (await detailReader.ReadAsync(ct)) value = value with {
+                CategoryFields = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string,string>>(detailReader.GetString(0)) ?? new(),
+                CompensationConditions = detailReader.GetString(1)
+            };
+        }
+        await using var skills = connection.CreateCommand(); skills.Transaction = transaction; skills.CommandText = "SELECT s.id, s.name, s.slug FROM app.task_skill ts JOIN ref.skill s ON s.id=ts.skill_id WHERE ts.task_id=@id ORDER BY s.name;"; skills.Parameters.AddWithValue("id", taskId);
+        await using var skillReader = await skills.ExecuteReaderAsync(ct); var values = new List<SkillDto>(); while (await skillReader.ReadAsync(ct)) values.Add(new SkillDto(skillReader.GetGuid(0), skillReader.GetString(1), skillReader.GetString(2)));
+        return value with { Skills = values };
+    }
+
+    private static async Task<string> UniqueSlug(NpgsqlConnection connection, NpgsqlTransaction transaction, Guid ownerId, string title, CancellationToken ct)
+    {
+        var words = new string(title.Trim().ToLowerInvariant().Select(c => char.IsLetterOrDigit(c) ? c : ' ').ToArray())
+            .Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        var normalized = string.Join('-', words);
+        normalized = string.IsNullOrWhiteSpace(normalized) ? "task" : normalized[..Math.Min(normalized.Length, 100)];
+        var slug = normalized; var sequence = 2;
+        while (true) { await using var check=connection.CreateCommand(); check.Transaction=transaction; check.CommandText="SELECT EXISTS (SELECT 1 FROM app.task WHERE owner_user_id=@owner AND slug=@slug);"; check.Parameters.AddWithValue("owner", ownerId); check.Parameters.AddWithValue("slug", slug); if (!(bool)(await check.ExecuteScalarAsync(ct))!) return slug; slug=$"{normalized}-{sequence++}"; }
+    }
+
+    private static async Task WriteActivity(NpgsqlConnection connection, NpgsqlTransaction transaction, Guid taskId, Guid actor, string type, CancellationToken ct) { await using var command=connection.CreateCommand(); command.Transaction=transaction; command.CommandText="INSERT INTO app.task_activity (task_id,event_type,actor_user_id) VALUES (@task,@type,@actor);"; command.Parameters.AddWithValue("task",taskId); command.Parameters.AddWithValue("type",type); command.Parameters.AddWithValue("actor",actor); await command.ExecuteNonQueryAsync(ct); }
+    private static IResult Unavailable() => Results.Problem(statusCode: 503, title: "Task service unavailable", detail: "The database is not configured.");
+    private static IResult DatabaseFailure() => Results.Problem(statusCode: 503, title: "Task service unavailable", detail: "The task could not be saved. Try again.");
+}
+
+public sealed record TaskWriteInput(string? Title, string? CategoryId, string[]? SkillIds, string? Description, string? ExpectedDeliverable, string[]? Requirements, string? SubmissionExpectation, string? BudgetType, decimal? BudgetAmount, string? Currency, DateTimeOffset? Deadline, string? Duration, string? ExperienceLevel, string? Arrangement, string? PublicationState, int? Version)
+{
+    public Dictionary<string,string>? CategoryFields { get; init; }
+    public string? CompensationConditions { get; init; }
+}
+public sealed record SkillDto(Guid Id, string Name, string Slug);
+public sealed record TaskDto(Guid Id, string Slug, string Title, string Description, string? ExpectedDeliverable, string[] Requirements, string? SubmissionExpectation, string BudgetType, decimal? BudgetAmount, string Currency, DateTimeOffset? Deadline, string? Duration, string? ExperienceLevel, string Arrangement, string Status, int Version, DateTimeOffset CreatedAt, DateTimeOffset UpdatedAt, Guid CategoryId, string CategoryName, string CategorySlug, IReadOnlyList<SkillDto> Skills)
+{
+    public Dictionary<string,string> CategoryFields { get; init; } = new();
+    public string CompensationConditions { get; init; } = "";
+}

@@ -1,0 +1,20 @@
+.task-browse .task-filters input[type="number"],
+.task-local-section select {
+  width: 100%; min-height: 44px; padding: 8px 10px;
+  border: 1px solid var(--border-strong); border-radius: 8px;
+  background: #fff; color: var(--text); font: inherit;
+}
+.task-local-section label { display: grid; gap: 8px; max-width: 340px; }
+.task-discovery-insights { min-width: 0; margin: 20px 0; }
+.task-discovery-insights h2 { font-size: 1.25rem; }
+.task-discovery-insights > p { color: var(--text-secondary); font-size: .875rem; }
+.task-discovery-insights .task-summary-strip dt { font-size: .8rem; color: var(--text-secondary); text-transform: capitalize; }
+.task-discovery-insights .task-summary-strip dd { margin: 8px 0 0; font-weight: 700; }
+.task-page .task-card__content p,
+.task-browse .task-card__content p {
+  display: -webkit-box; -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3; overflow: hidden;
+}
+.task-detail .task-detail__lead,
+.task-detail .task-detail__main section > p,
+.task-detail .task-detail__main dd { white-space: pre-line; overflow-wrap: anywhere; }

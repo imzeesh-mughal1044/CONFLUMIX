@@ -18,7 +18,7 @@ export type TaskStatus =
   | "cancelled"
   | "closed"
   | "expired";
-export type WorkArrangement = "Remote";
+export type WorkArrangement = "Remote" | "Local" | "Hybrid";
 export type TaskOpportunity = {
   id: string;
   slug: string;
@@ -27,6 +27,8 @@ export type TaskOpportunity = {
   category: TaskCategory;
   skills: string[];
   budget: number;
+  budgetType?: string;
+  currency?: string;
   deadline: string;
   status: TaskStatus;
   owner: string;

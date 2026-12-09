@@ -1,0 +1,159 @@
+/* TSM-07 only: retain the shared FORGE layout and theme. */
+.task-dashboard--posted .task-summary-strip > button {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 100px;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.task-dashboard--posted .task-summary-strip > button > span {
+  color: var(--text-secondary);
+  font-size: .875rem;
+  line-height: 1.4;
+}
+.task-dashboard--posted .task-summary-strip > button > strong {
+  font-size: 1.6rem;
+  line-height: 1;
+}
+.task-dashboard--posted .task-summary-strip > button[aria-pressed="true"] {
+  border-color: var(--brand);
+  background: var(--brand-light);
+}
+.task-dashboard--posted button:focus-visible,
+.task-dashboard--posted a:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 3px;
+}
+.task-dashboard--posted .task-management-list {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: #fff;
+}
+.task-dashboard--posted .task-management-list > table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  text-align: left;
+  font-size: .875rem;
+  line-height: 1.5;
+}
+.task-dashboard--posted .task-management-list th,
+.task-dashboard--posted .task-management-list td {
+  padding: 16px 12px;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.task-dashboard--posted .task-management-list thead {
+  background: var(--surface-subtle, var(--page));
+  color: var(--text-secondary);
+}
+.task-dashboard--posted .task-management-list tbody tr + tr {
+  border-top: 1px solid var(--border);
+}
+.task-dashboard--posted .task-management-list th:first-child { width: 21%; }
+.task-dashboard--posted .task-management-list th:last-child { width: 20%; }
+.task-dashboard--posted .task-management-cards { display: none; }
+.task-dashboard--posted .task-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+}
+.task-dashboard--posted .task-row-actions a,
+.task-dashboard--posted .task-row-actions button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: var(--brand);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.task-dashboard--posted .task-row-actions a:hover { text-decoration: underline; }
+.task-dashboard--posted .task-row-actions button { color: var(--error); }
+.task-dashboard--posted .task-row-actions > span {
+  color: var(--text-muted);
+  font-size: .8rem;
+}
+.task-dashboard--posted .task-management-status {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--brand-light);
+  color: var(--brand);
+  font-size: .8rem;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+.task-dashboard--posted section[aria-label="Publisher descriptive analytics"] {
+  min-width: 0;
+  margin-top: 32px;
+}
+.task-dashboard--posted section[aria-label="Publisher descriptive analytics"] > dl {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0;
+}
+.task-dashboard--posted section[aria-label="Publisher descriptive analytics"] > dl > div,
+.task-dashboard--posted section[aria-label="Publisher descriptive analytics"] > figure {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: 11px;
+  background: #fff;
+}
+.task-dashboard--posted section[aria-label="Publisher descriptive analytics"] dt {
+  color: var(--text-secondary);
+  font-size: .875rem;
+  text-transform: capitalize;
+}
+.task-dashboard--posted section[aria-label="Publisher descriptive analytics"] dd {
+  margin: 8px 0 0;
+  font-weight: 700;
+}
+.task-dashboard--posted section[aria-label="Publisher descriptive analytics"] > figure { margin: 16px 0; }
+.task-dashboard--posted figcaption { margin-bottom: 12px; font-weight: 700; }
+.task-dashboard--posted figure > svg { display: block; height: auto; }
+.task-dashboard--posted figure > ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding-left: 20px;
+  color: var(--text-secondary);
+  font-size: .875rem;
+}
+.task-dashboard--posted button:disabled { cursor: wait; opacity: .6; }
+@media (max-width: 900px) {
+  .task-dashboard--posted .task-management-list { border: 0; background: transparent; }
+  .task-dashboard--posted .task-management-list > table { display: none; }
+  .task-dashboard--posted .task-management-cards { display: grid; gap: 12px; }
+  .task-dashboard--posted .task-management-cards > article {
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
+    background: #fff;
+  }
+  .task-dashboard--posted .task-management-cards h2 { margin: 10px 0; font-size: 1.1rem; overflow-wrap: anywhere; }
+  .task-dashboard--posted .task-management-cards dl {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 8px 12px;
+    font-size: .875rem;
+  }
+  .task-dashboard--posted .task-management-cards dt { color: var(--text-secondary); }
+  .task-dashboard--posted .task-management-cards dd { margin: 0; overflow-wrap: anywhere; }
+  .task-dashboard--posted section[aria-label="Publisher descriptive analytics"] > dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
