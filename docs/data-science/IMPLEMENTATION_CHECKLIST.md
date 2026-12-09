@@ -1,5 +1,18 @@
 # Data Science Enhancement Implementation Checklist
 
+## BE-NPM-07 / NPM-02 and NPM-03 (2026-12-09)
+
+- [x] Browse analytical extraction now matches public published/sold-out and active-store eligibility,
+  typed attribute filters, category descendants and effective promotional prices.
+  The histogram population is the complete filtered set before UI pagination,
+  bounded to 10,000 records by the existing Python gateway.
+- [x] Live API/Python response on 21 hosted published products reported 21 valid
+  prices and generated a price histogram. The existing Python tests passed 13 cases.
+- [x] The UI distinguishes no matching records from service failure and product
+  rating analysis failure from zero published ratings.
+- [ ] A larger real dataset is needed to validate the 10,000-record analytical cap
+  and quartile interpretation at scale. Authenticated browser rendering is unverified.
+
 This checklist supplements the PRD and draft TRD. On 2026-12-06 the complete
 SRS, Blueprint and Data Science Enhancement Report were inspected from the
 private, ignored local reference folder. Those documents are intentionally not

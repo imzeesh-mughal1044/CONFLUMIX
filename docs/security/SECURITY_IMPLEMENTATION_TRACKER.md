@@ -1,5 +1,20 @@
 # CONFLUMIX Security Implementation Tracker
 
+## BE-NPM-07 public catalogue (2026-12-09)
+
+The public API projects published or sold-out products only from active TROVE stores and active
+seller participation. Store/section IDs are both applied in the same parameterized
+query; drafts, deactivated and archived rows are excluded. Search and sort inputs
+are bounded and allowlisted, and public product detail returns 404 for private IDs.
+Hosted privilege inspection found zero SELECT/INSERT/UPDATE/DELETE grants on `app`
+tables to `anon`, `authenticated` or `service_role`. The private `product-media`
+bucket remains private; the ASP.NET media route checks published visibility before
+using a server-only Supabase key. Read-only API tests checked 400 for invalid
+filters and 404 for one draft and one deactivated product. The local media proxy
+currently returns 503 because `Supabase:SecretKey` is not configured in API user
+secrets; its successful image delivery remains unverified. No browser secret or
+Storage policy was changed. Two-account authenticated BOLA checks remain pending.
+
 This tracker records implementation evidence against the numbered requirements in [CONFLUMIX_SECURITY.md](../CONFLUMIX_SECURITY.md). The blueprint is the requirement source; a listed control is **not** proof of implementation. Update entries only after inspecting source and executing the stated verification. Do not record credentials, tokens, CNIC values, or private documents here.
 
 Allowed statuses: Not Started; Planned; In Progress; Implemented — Verification Pending; Verified; Provider-Managed — Verification Pending; Provider-Managed — Verified; Blocked; Deferred; Not Applicable. Every Blocked, Deferred, or Not Applicable entry needs a reason.

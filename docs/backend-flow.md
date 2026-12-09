@@ -1,5 +1,29 @@
 # CONFLUMIX Backend Flow
 
+## BE-NPM-07 public discovery (2026-12-09)
+
+`GET /api/trove/discovery` returns `{items,total,page,pageSize}` using PostgreSQL
+filtering and deterministic ranking before pagination (1–48 items, page 1–10000).
+`GET /api/trove/discovery/categories` returns active TROVE taxonomy nodes with descendant-inclusive
+eligible product counts; `GET /api/trove/discovery/facets` returns bounded names and
+typed attribute values observed on public listings. Exact title > partial title >
+category > storefront > brand > description is the explainable relevance order.
+Within the single selected attribute value there is no multi-value operator;
+different filter groups combine with AND. The category filter includes descendants
+of an active standard category. The optional store/section pair is checked together.
+Public eligibility includes `published` and `sold_out`; the latter is displayed
+unavailable even if a stale stock quantity remains positive. Draft, deactivated
+and archived listings are excluded. Effective price comes from the existing BE-NPM-06 exclusive active-promotion formula,
+using PostgreSQL server time in Asia/Karachi. Price filters, sorting and display use
+that same result. The browse analytics extraction now uses the same published,
+active-store/participation eligibility and effective price. Product detail and media
+remain on `/api/trove/products/{id}` and its guarded image route. The public API
+does not grant browser roles access to `app` tables. Offset pagination was chosen
+for browser page links and total counts; ordering includes publication time and UUID.
+Concurrent publishing can shift pages, so cursor pagination may be justified for
+larger catalogues. Search currently uses bounded indexed title ILIKE plus relational
+predicate checks; no new index or hosted migration was required for 21 published rows.
+
 Current backend/service map. This describes what exists now (partially implemented) and the intended request boundaries.
 
 ## Current runtime shape

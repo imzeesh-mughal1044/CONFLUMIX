@@ -1,5 +1,9 @@
 # CONFLUMIX - Repository Structure
 
+BE-NPM-07 adds `apps/api/TroveDiscoveryEndpoints.cs` for public bounded search,
+taxonomy and facets, and `tests/integration/be_npm_07_public.ps1` for read-only
+hosted-data acceptance. Public route adapters use `src/services/public-product-api.ts`.
+
 > Current-source reference. This document describes the repository layout as it exists now. For product/implementation status, see `CONTEXT.md` and `workflow.md`; for setup, see `docs/DEVELOPMENT.md`.
 
 ## Root

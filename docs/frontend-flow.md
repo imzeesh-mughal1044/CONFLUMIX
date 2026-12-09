@@ -1,5 +1,19 @@
 # CONFLUMIX Frontend Flow
 
+## BE-NPM-07 public discovery (2026-12-09)
+
+`/new-products` loads recent published products and active standard categories from
+the public API. `/new-products/browse` sends search, category, price, availability,
+seller, locality, attribute, sort and page selections to the bounded discovery API.
+The result count and pagination now describe the complete server-filtered set rather
+than the first 100 records. `/stores/[storeId]` uses the same API with a store-scoped
+section filter. `/new-products/[productId]` accepts persisted UUIDs only; fixture
+fallback and simulated cart confirmations have been removed from these public paths.
+Loading, no results, missing product and service errors have distinct messages.
+Buyer cart/checkout remains a BE-NPM-08 dependency. Public product images require
+the server-only Supabase media-proxy secret; an unavailable proxy shows the image
+fallback, never a fabricated product photo.
+
 Current frontend map (Next.js App Router under `apps/web/src/app`). This is a flow/orientation guide, not a PRD/TRD.
 
 ## Runtime shape
@@ -173,4 +187,13 @@ the API recomputes values and records the treatment in operation parameters.
 The nullable-draft migration is hosted. Authenticated API previews and export
 passed read-only checks; import execution, persistence and rollback remain
 unverified. No value is filled silently.
+
+## TROVE product detail gallery and information (2026-12-09)
+
+The public product detail gallery fits each seller image fully inside its initial
+frame regardless of aspect ratio. Previous/next controls and scrollable thumbnails
+switch images; the enlarged viewer remains available. The right column shows a
+bounded specification summary and short description preview, linking to the full
+seller description and complete structured specifications below. These are
+presentation changes to the existing public product data contract.
 

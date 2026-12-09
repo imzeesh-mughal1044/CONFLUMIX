@@ -470,3 +470,30 @@ RUS-12 is implemented at `/dashboard/reuse/analytics` with the same account-owne
 NPM-13 now uses authenticated, store-scoped promotion API endpoints rather than browser-local authority. Server preview/confirmation applies decimal-safe percentage or fixed discounts, disallows overlapping enabled schedules and preserves listing base prices. Hosted migrations `20261208203250` and `20261208203339` add composite scope ownership, event history and a narrow audit grant correction. Public catalogue/detail/storefront reads derive the effective price on Asia/Karachi dates. Python computes current-price and schedule descriptions; React renders five charts. The API and database health returned HTTP 200; anonymous promotion access returned 401. Authenticated demo tests created one active percentage and one subsequently disabled fixed promotion, verified replay/conflict/stale preview/edit/cancel guards, persisted rows, unchanged base prices and public catalogue/detail/storefront pricing. Full frontend typecheck and production build passed; lint had 0 errors and 3 pre-existing warnings; API build passed; Python suite passed 13 tests. Browser visual acceptance and a second-account authorization test remain pending; no browser-control capability or second authorized account was available.
 
 A third tagged demonstration promotion was created by simultaneous confirmation attempts on one demo product: one succeeded, the other received HTTP 409. The winner was deactivated and all three promotion IDs were written to the isolated demo manifest. A category-scope read-only preview covered five published products and correctly exposed the existing overlap.
+# 2026-12-09 — BE-NPM-07 public discovery implementation
+
+The public TROVE landing, browse, detail and storefront paths now consume persisted
+published listings through a bounded discovery API. Search, category descendants,
+effective-promotion price filters/sorts, page counts, facets and store sections are
+server-scoped. Public UUID details no longer fall back to fixtures; browser-only
+cart confirmations were removed from these pages. The browse analytics extraction
+now matches the public publication population and effective price.
+
+Verification: hosted Supabase migration history inspected through BE-NPM-06; 21
+published, 14 draft and 5 deactivated listings were observed without writes. The
+read-only API integration script passed across five pages with no duplicates,
+private detail 404, invalid-filter 400, store/section checks and price sorting.
+Python browse analytics returned 21 valid prices and a histogram; its test suite
+passed 13 tests. API build and frontend typecheck passed. The private product-media
+proxy returned 503 because the local API user-secrets lack the server-only key;
+image delivery and visual browser acceptance remain pending. No migration, test
+record, commit or deployment was made.
+
+## 2026-12-09 — TROVE product detail presentation
+
+The detail gallery now uses contain sizing in its initial frame and thumbnails,
+with previous/next buttons and an image counter. The detail summary now shows up
+to four structured attributes and a short description preview; the complete
+description and specification list remain below the overview. This changed only
+frontend presentation. TypeScript validation passed. Browser visual acceptance
+remains pending.

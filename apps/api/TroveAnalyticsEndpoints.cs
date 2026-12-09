@@ -179,31 +179,64 @@ public static class TroveAnalyticsEndpoints
         IConfiguration configuration, CancellationToken cancellationToken)
     {
         if (database.DataSource is null) return Unavailable("database_unavailable");
-        if (min < 0 || max < 0 || min > max || availability is not (null or "in-stock" or "out-of-stock"))
+        if (min < 0 || max < 0 || min > max || availability is not (null or "in-stock" or "out-of-stock") ||
+            new[] { q, category, seller, locality, attribute }.Any(value => value?.Length > 120))
             return Results.BadRequest(new { status = "invalid_request", error = "Invalid analytical filters." });
 
         const string sql = """
-            SELECT listing.id, listing.price, category.name, listing.stock_quantity > 0
+            WITH RECURSIVE category_tree AS (
+              SELECT id FROM ref.category WHERE mode='trove' AND is_active AND name=@category
+              UNION ALL SELECT child.id FROM ref.category child JOIN category_tree parent ON child.parent_id=parent.id
+              WHERE child.mode='trove' AND child.is_active
+            )
+            SELECT listing.id, COALESCE(offer.price,listing.price), COALESCE(category.name,custom.name),
+                   listing.status='published' AND listing.stock_quantity > 0
             FROM app.product_listing listing
-            JOIN ref.category category ON category.id = listing.category_id AND category.mode = 'trove'
+            LEFT JOIN ref.category category ON category.id = listing.category_id AND category.mode = 'trove' AND category.is_active
+            LEFT JOIN app.seller_custom_category custom ON custom.id=listing.custom_category_id AND custom.is_active
             LEFT JOIN ref.locality locality ON locality.id = listing.locality_id
-            JOIN app.store store ON store.id = listing.store_id AND store.status <> 'suspended'
-            WHERE listing.status IN ('published', 'sold_out')
-              AND (@q IS NULL OR listing.title ILIKE '%' || @q || '%' OR listing.description ILIKE '%' || @q || '%')
-              AND (@category IS NULL OR category.name = @category)
-              AND (@min IS NULL OR listing.price >= @min)
-              AND (@max IS NULL OR listing.price <= @max)
-              AND (@availability IS NULL OR (@availability = 'in-stock' AND listing.stock_quantity > 0) OR (@availability = 'out-of-stock' AND listing.stock_quantity = 0))
+            JOIN app.store store ON store.id = listing.store_id AND store.status='active' AND store.mode='trove'
+            JOIN app.seller_participation sp ON sp.seller_profile_id=listing.seller_profile_id
+              AND sp.mode='trove' AND sp.status='active'
+            LEFT JOIN LATERAL (
+              WITH candidate AS (
+                SELECT DISTINCT promotion.id,round(case when promotion.discount_type='percentage'
+                  then listing.price*(1-promotion.discount_value/100)
+                  else listing.price-promotion.discount_value end,0) AS price
+                FROM app.promotion promotion JOIN app.promotion_scope scope
+                  ON scope.promotion_id=promotion.id AND scope.store_id=listing.store_id
+                WHERE promotion.store_id=listing.store_id AND promotion.enabled
+                  AND (now() at time zone 'Asia/Karachi')::date between promotion.start_date and promotion.end_date
+                  AND (scope.product_listing_id=listing.id OR scope.category_id=listing.category_id)
+                  AND listing.price>0 AND (promotion.discount_type<>'fixed' OR promotion.discount_value<listing.price)
+              ) SELECT price FROM candidate WHERE (SELECT count(*) FROM candidate)=1
+            ) offer ON true
+            WHERE listing.status IN ('published','sold_out') AND listing.price IS NOT NULL AND listing.stock_quantity IS NOT NULL
+              AND (@q IS NULL OR listing.title ILIKE @pattern OR listing.description ILIKE @pattern
+                   OR store.name ILIKE @pattern OR category.name ILIKE @pattern OR custom.name ILIKE @pattern
+                   OR EXISTS (SELECT 1 FROM app.product_attribute_value a WHERE a.listing_id=listing.id
+                       AND (a.definition_label ILIKE @pattern OR a.value::text ILIKE @pattern)))
+              AND (@category IS NULL OR listing.category_id IN (SELECT id FROM category_tree) OR custom.name=@category)
+              AND (@min IS NULL OR COALESCE(offer.price,listing.price) >= @min)
+              AND (@max IS NULL OR COALESCE(offer.price,listing.price) <= @max)
+              AND (@availability IS NULL OR (@availability = 'in-stock' AND listing.status='published' AND listing.stock_quantity > 0)
+                OR (@availability = 'out-of-stock' AND (listing.status='sold_out' OR listing.stock_quantity = 0)))
               AND (@seller IS NULL OR store.name = @seller)
               AND (@locality IS NULL OR locality.name = @locality)
-              AND (@attribute IS NULL OR EXISTS (SELECT 1 FROM jsonb_each_text(listing.attributes) entry WHERE lower(entry.value) = lower(@attribute)))
+              AND (@attribute IS NULL OR EXISTS (SELECT 1 FROM app.product_attribute_value a
+                   WHERE a.listing_id=listing.id AND ((a.value #>> '{}') ILIKE @attribute
+                     OR (jsonb_typeof(a.value)='array' AND EXISTS
+                       (SELECT 1 FROM jsonb_array_elements_text(a.value) v WHERE v.value ILIKE @attribute)))))
             ORDER BY listing.id
             LIMIT 10000;
             """;
         var records = new List<object>();
         await using var connection = await database.DataSource.OpenConnectionAsync(cancellationToken);
         await using var command = new NpgsqlCommand(sql, connection);
-        AddNullable(command, "q", NpgsqlDbType.Text, q?.Trim()); AddNullable(command, "category", NpgsqlDbType.Text, category?.Trim());
+        q = q is null ? null : System.Text.RegularExpressions.Regex.Replace(q.Trim(), @"\s+", " ");
+        AddNullable(command, "q", NpgsqlDbType.Text, q);
+        AddNullable(command, "pattern", NpgsqlDbType.Text, q is null ? null : "%" + q.Replace("\\", "\\\\").Replace("%", "\\%").Replace("_", "\\_") + "%");
+        AddNullable(command, "category", NpgsqlDbType.Text, category?.Trim());
         AddNullable(command, "min", NpgsqlDbType.Numeric, min); AddNullable(command, "max", NpgsqlDbType.Numeric, max);
         AddNullable(command, "availability", NpgsqlDbType.Text, availability); AddNullable(command, "seller", NpgsqlDbType.Text, seller?.Trim());
         AddNullable(command, "locality", NpgsqlDbType.Text, locality?.Trim()); AddNullable(command, "attribute", NpgsqlDbType.Text, attribute?.Trim());
@@ -222,11 +255,15 @@ public static class TroveAnalyticsEndpoints
         if (database.DataSource is null) return Unavailable("database_unavailable");
         const string listingSql = """
             SELECT listing.id, listing.title <> '', listing.description <> '', listing.price >= 0,
-                   listing.attributes <> '{}'::jsonb, EXISTS(SELECT 1 FROM app.product_media media WHERE media.listing_id = listing.id),
+                   EXISTS(SELECT 1 FROM app.product_attribute_value a WHERE a.listing_id=listing.id),
+                   EXISTS(SELECT 1 FROM app.product_media media JOIN app.uploaded_asset asset ON asset.id=media.asset_id
+                     AND asset.deleted_at IS NULL AND asset.bucket='product-media' WHERE media.listing_id = listing.id),
                    listing.delivery_terms IS NOT NULL, listing.return_terms IS NOT NULL
             FROM app.product_listing listing
-            JOIN app.store store ON store.id = listing.store_id AND store.status <> 'suspended'
-            WHERE listing.status IN ('published', 'sold_out')
+            JOIN app.store store ON store.id = listing.store_id AND store.status='active' AND store.mode='trove'
+            JOIN app.seller_participation sp ON sp.seller_profile_id=listing.seller_profile_id
+              AND sp.mode='trove' AND sp.status='active'
+            WHERE listing.status IN ('published','sold_out')
               AND (listing.slug = @identifier OR listing.id = @listing_id)
             LIMIT 1;
             """;

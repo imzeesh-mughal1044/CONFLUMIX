@@ -203,6 +203,12 @@ restricted runtime role, leave smoke-test records, or claim unexecuted testing.
 
 ## 20. Permanent academic implementation checkpoint
 
+BE-NPM-07 applies this checkpoint to public TROVE discovery: PostgreSQL search,
+hierarchy traversal, ranking, filtering and pagination; Python descriptive
+price/availability analysis from eligible persisted records; server-only media
+authorization; and read-only API acceptance. See the dated checklists for evidence
+and unresolved dependencies.
+
 For every backend development group and each marketplace (including work by Faria), identify and implement the applicable Data Structures and Algorithms, Data Science, Database Systems, Software Engineering, Computer Networks, and Security Blueprint requirements. Record concrete evidence and unavailable dependencies in the group documentation and checklists. These are implementation requirements, not optional final polish; do not claim an academic criterion is satisfied by a merely planned feature.
 
 ## 21. Permanent development-server lifecycle checkpoint

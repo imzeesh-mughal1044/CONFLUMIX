@@ -190,6 +190,7 @@ app.MapTroveProductEndpoints();
 app.MapTrovePromotionEndpoints();
 app.MapTroveTransferEndpoints();
 app.MapTrovePublicProductEndpoints();
+app.MapTroveDiscoveryEndpoints();
 app.MapSellerReviewEndpoints();
 app.MapTroveAnalyticsEndpoints();
 
