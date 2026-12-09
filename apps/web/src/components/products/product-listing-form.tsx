@@ -693,7 +693,11 @@ export function ProductListingForm({
                               src={image.src}
                               alt={`${data.title || "Product"} preview ${index + 1}`}
                               fill
-                              unoptimized={image.local}
+                              // Supabase signed URLs are private, expiring URLs. Bypass
+                              // Next's remote image optimizer so they do not require a
+                              // public hostname allow-list and are fetched directly by
+                              // the browser with their signed query token.
+                              unoptimized
                               sizes="140px"
                             />
                             <span className="image-drag-handle" aria-hidden="true">
