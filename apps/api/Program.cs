@@ -145,18 +145,6 @@ app.UseExceptionHandler(exceptionApp =>
             return;
         }
 
-        if (exception is PostgresException { SqlState: "P2006" })
-        {
-            logger.LogWarning("A promotion invariant rejected {Method} {Path}, reference {Reference}.",
-                context.Request.Method, context.Request.Path, reference);
-            await Results.Json(new
-            {
-                error = "This product change conflicts with an enabled promotion. Review or deactivate the promotion, then try again.",
-                reference,
-            }, statusCode: StatusCodes.Status409Conflict).ExecuteAsync(context);
-            return;
-        }
-
         logger.LogError(exception,
             "Unhandled API exception {Reference} for {Method} {Path}.",
             reference, context.Request.Method, context.Request.Path);
@@ -187,8 +175,6 @@ app.MapSellerShopEndpoints();
 app.MapSellerOnboardingEndpoints();
 app.MapSellerCategoryEndpoints();
 app.MapTroveProductEndpoints();
-app.MapTrovePromotionEndpoints();
-app.MapTroveTransferEndpoints();
 app.MapTrovePublicProductEndpoints();
 app.MapSellerReviewEndpoints();
 app.MapTroveAnalyticsEndpoints();

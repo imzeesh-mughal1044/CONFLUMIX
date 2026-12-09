@@ -45,7 +45,7 @@ Product images use the API media proxy (`/api/trove/products/{id}/images/{mediaI
 | Seller workspace | `/dashboard/new-products`, `/products`, `/orders`, `/orders/[orderId]`, `/sections`, `/activity`, `/promotions`, `/returns`, `/bulk-preview`, `/import-export`, `/test-data` | Dashboard and management screens |
 | Storefront | `/stores/[storeId]` | Public store view |
 
-Primary modules: `components/products/*`, `components/seller/*`, `components/store/*`, `services/product-*`, `services/seller-*`, `services/orders.ts`, `services/promotion-api.ts`, `services/shop-sections.ts`, `types/product*|seller*|order*`. The obsolete browser-local promotion store is removed; TROVE promotions read seller-owned API records.
+Primary modules: `components/products/*`, `components/seller/*`, `components/store/*`, `services/product-*`, `services/seller-*`, `services/orders.ts`, `services/promotions.ts`, `services/shop-sections.ts`, `types/product*|seller*|order*|promotion*`.
 
 ## RELAY (Pre-Owned) flow
 
@@ -150,27 +150,4 @@ create hint verified through the owner-scoped API. Manage Products reads real ow
 drafts/published products. Browse, detail and storefront use published-only API
 reads. Public images require the backend publication-checked media proxy and a
 server-only Storage secret. Legacy bulk/promotions remain separate groups.
-
-## BE-NPM-06 promotion flow (2026-12-09)
-
-`/dashboard/new-products/promotions` now reads owner-scoped API promotions and eligible published products. The seller selects explicit products and/or configured categories, requests a server price/conflict preview, then confirms with the returned token. Editing and deactivation use versions; history is persisted. The page separately renders Python-derived descriptive schedule and current-price charts through the authenticated API. Public catalogue, detail, storefront and seller listing prices derive from the API rather than browser-local promotion records. The local page returned HTTP 200; browser visual acceptance remains pending.
-
-The product selector groups actual seller listings by store section and supports individual, section-wide and current-page selection (up to the API's 100-scope limit). Selection is retained across pages. Customer-specific Thank You (7%), FavReward (5%) and First order (3%) offers are **not** represented by generic public promotions: their buyer eligibility and pre-purchase application require authoritative order, favourite and checkout records, which this group does not yet provide. Do not display or apply them based on browser-local state or to anonymous catalogue viewers.
-
-## BE-NPM-05 transfer integration (2026-12-08, hosted migration applied)
-
-`/dashboard/new-products/bulk-preview` reads owner-scoped API listings, previews
-versioned bulk changes and executes them through the seller API. The operation
-history page reads persistent audit rows and offers a guarded rollback preview.
-The import/export page maps CSV or XLSX columns (including optional typed
-category attributes), requires only a product name
-for a private draft, displays server row validation and Python dataset-quality
-analysis, then submits one idempotent import operation. Export downloads an
-owner-scoped server CSV with search/status filters; XLSX is converted from that
-authenticated CSV locally.
-Optional median filling is an explicit checkbox, followed by server preview;
-the API recomputes values and records the treatment in operation parameters.
-The nullable-draft migration is hosted. Authenticated API previews and export
-passed read-only checks; import execution, persistence and rollback remain
-unverified. No value is filled silently.
 

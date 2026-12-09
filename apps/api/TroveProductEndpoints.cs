@@ -26,265 +26,6 @@ public static class TroveProductEndpoints
         group.MapPost("/{id:guid}/media", AttachMedia);
         group.MapPut("/{id:guid}/media/order", ReorderMedia);
         group.MapDelete("/{id:guid}/media/{mediaId:guid}", DeleteMedia);
-        group.MapPost("/bulk/preview", BulkPreview);
-        group.MapPost("/bulk/execute", BulkExecute);
-        group.MapGet("/bulk/history", BulkHistory);
-        group.MapGet("/bulk/{operationId:guid}/history", BulkHistoryDetail);
-        group.MapGet("/bulk/{operationId:guid}/rollback-preview", BulkRollbackPreview);
-        group.MapPost("/bulk/{operationId:guid}/rollback", BulkRollback);
-    }
-
-    private static async Task<IResult> BulkPreview(BulkRequest request, ClaimsPrincipal principal, ProfileStore profiles, ConflumixDatabase database, CancellationToken ct)
-    {
-        var seller = await ResolveSeller(principal, profiles, database, ct); if (seller.Error is not null) return seller.Error;
-        if (request.ProductIds is null || request.ProductIds.Length == 0 || request.ProductIds.Length > 100 || request.ProductIds.Distinct().Count()!=request.ProductIds.Length) return Bad("Select between one and 100 distinct products.");
-        if (request.Operation is not ("set_price" or "set_quantity" or "deactivate" or "archive")) return Bad("Unsupported bulk operation.");
-        if (request.Operation == "set_price" && (!request.Value.HasValue || request.Value < 0 || !ValidAdjustment(request.Adjustment))) return Bad("Invalid price adjustment.");
-        if (request.Operation == "set_quantity" && (!request.Value.HasValue || request.Value < 0 || request.Value > 100000 || request.Value != decimal.Truncate(request.Value.Value))) return Bad("Quantity must be a whole number from 0 to 100,000.");
-        await using var connection = await database.DataSource!.OpenConnectionAsync(ct);
-        await using var command = connection.CreateCommand();
-        command.CommandText = "select id,title,price,stock_quantity,status,version from app.product_listing where id=any(@ids) and seller_profile_id=@seller and store_id=@store order by id";
-        command.Parameters.AddWithValue("ids", request.ProductIds); command.Parameters.AddWithValue("seller", seller.Value!.Value.SellerId); command.Parameters.AddWithValue("store", seller.Value.Value.StoreId);
-        var rows = new List<object>(); await using var reader = await command.ExecuteReaderAsync(ct);
-        while (await reader.ReadAsync(ct)) { var currentStatus=reader.GetString(4);if(reader.IsDBNull(2)||reader.IsDBNull(3))continue;if(request.Operation is "deactivate" or "archive" && currentStatus!="published")continue;var price=reader.GetDecimal(2);decimal proposed=0;if(request.Operation=="set_price" && !TryPriceAfter(price,request.Value!.Value,request.Adjustment,out proposed)) return Bad("A resulting price is outside the supported range."); object before = request.Operation == "set_price" ? price : request.Operation == "set_quantity" ? reader.GetInt32(3) : currentStatus; object after = request.Operation == "set_price" ? proposed : request.Operation == "set_quantity" ? request.Value!.Value : request.Operation == "archive" ? "archived" : "deactivated"; rows.Add(new { productId = reader.GetGuid(0), title = reader.GetString(1), before, after, version = reader.GetInt32(5), status = currentStatus }); }
-        return Results.Ok(new { operation = request.Operation, selected = request.ProductIds.Length, eligible = rows.Count, excluded = request.ProductIds.Length - rows.Count, items = rows, readOnly = true });
-    }
-
-    private static async Task<IResult> BulkExecute(BulkRequest request, ClaimsPrincipal principal, ProfileStore profiles, ConflumixDatabase database, CancellationToken ct)
-    {
-        var seller = await ResolveSeller(principal, profiles, database, ct); if (seller.Error is not null) return seller.Error;
-        if (request.Operation is not ("set_price" or "set_quantity" or "deactivate" or "archive")) return Bad("Unsupported bulk operation.");
-        if (request.ProductIds is null || request.ProductIds.Length == 0 || request.ProductIds.Length > 100 || request.ProductIds.Distinct().Count()!=request.ProductIds.Length) return Bad("Select between one and 100 distinct products.");
-        if (request.Operation == "set_price" && (!request.Value.HasValue || request.Value < 0 || !ValidAdjustment(request.Adjustment))) return Bad("Invalid price adjustment.");
-        if (request.Operation == "set_quantity" && (!request.Value.HasValue || request.Value < 0 || request.Value > 100000 || request.Value != decimal.Truncate(request.Value.Value))) return Bad("Quantity must be a whole number from 0 to 100,000.");
-        if (!request.OperationId.HasValue || request.OperationId==Guid.Empty || request.Versions is null || request.ProductIds.Any(id=>!request.Versions.ContainsKey(id))) return Bad("A preview operation ID and current product versions are required.");
-        await using var connection = await database.DataSource!.OpenConnectionAsync(ct); await using var tx = await connection.BeginTransactionAsync(ct);
-        var operationId = request.OperationId.Value;
-        await LockOperation(connection, tx, operationId, ct);
-        await using (var check=connection.CreateCommand()) { check.Transaction=tx; check.CommandText="select actor_user_id,store_id,status from app.bulk_operation where id=@id for update"; check.Parameters.AddWithValue("id",operationId); await using var existing=await check.ExecuteReaderAsync(ct); if(await existing.ReadAsync(ct)){if(existing.GetGuid(0)!=seller.Value!.Value.UserId || existing.GetGuid(1)!=seller.Value.Value.StoreId)return Results.Forbid();return Results.Ok(new { operationId,changed=0,selected=request.ProductIds.Length,status=existing.GetString(2),alreadyExecuted=true });} }
-        var changes=new List<(Guid Id,decimal? Price,int? Quantity,string? Status,decimal OldPrice,int OldQuantity,string OldStatus,int Version)>();
-        foreach(var id in request.ProductIds){await using var read=connection.CreateCommand();read.Transaction=tx;read.CommandText="select price,stock_quantity,status,version from app.product_listing where id=@id and seller_profile_id=@seller and store_id=@store for update";read.Parameters.AddWithValue("id",id);read.Parameters.AddWithValue("seller",seller.Value!.Value.SellerId);read.Parameters.AddWithValue("store",seller.Value.Value.StoreId);await using var row=await read.ExecuteReaderAsync(ct);if(!await row.ReadAsync(ct))return Bad("A selected product is unavailable.");if(row.IsDBNull(0)||row.IsDBNull(1))return Bad("Complete missing draft price and quantity before this bulk operation.");var oldPrice=row.GetDecimal(0);var oldQuantity=row.GetInt32(1);var oldStatus=row.GetString(2);var version=row.GetInt32(3);if(version!=request.Versions[id])return Results.Conflict(new {error="The preview is stale. Generate it again."});decimal? price=null;if(request.Operation=="set_price"){if(!TryPriceAfter(oldPrice,request.Value!.Value,request.Adjustment,out var computed))return Bad("A resulting price is outside the supported range.");price=computed;}if(request.Operation is "deactivate" or "archive" && oldStatus!="published")return Bad("Only published products can be deactivated or archived.");changes.Add((id,price,request.Operation=="set_quantity"?(int)request.Value!.Value:null,request.Operation is "deactivate" or "archive"?(request.Operation=="archive"?"archived":"deactivated"):null,oldPrice,oldQuantity,oldStatus,version));}
-        await using (var op = connection.CreateCommand()) { op.Transaction = tx; op.CommandText = "insert into app.bulk_operation(id,actor_user_id,store_id,mode,operation_type,status,parameters,executed_at) values(@id,@actor,@store,'trove',@type,'completed',@params,now()) on conflict(id) do nothing"; op.Parameters.AddWithValue("id", operationId); op.Parameters.AddWithValue("actor", seller.Value!.Value.UserId); op.Parameters.AddWithValue("store", seller.Value.Value.StoreId); op.Parameters.AddWithValue("type", request.Operation); op.Parameters.Add("params",NpgsqlDbType.Jsonb).Value=JsonSerializer.Serialize(new { request.Value,request.Adjustment }); if(await op.ExecuteNonQueryAsync(ct)==0)return Results.Conflict(new {error="This operation has already been executed."}); }
-        foreach(var change in changes){await using var cmd=connection.CreateCommand();cmd.Transaction=tx;cmd.CommandText=request.Operation switch{"set_price"=>"update app.product_listing set price=@price,version=version+1,updated_at=now() where id=@id","set_quantity"=>"update app.product_listing set stock_quantity=@quantity,version=version+1,updated_at=now() where id=@id",_=>"update app.product_listing set status=@status,version=version+1,updated_at=now() where id=@id"};cmd.Parameters.AddWithValue("id",change.Id);if(change.Price.HasValue)cmd.Parameters.AddWithValue("price",change.Price.Value);if(change.Quantity.HasValue)cmd.Parameters.AddWithValue("quantity",change.Quantity.Value);if(change.Status is not null)cmd.Parameters.AddWithValue("status",change.Status);await cmd.ExecuteNonQueryAsync(ct);await using var audit=connection.CreateCommand();audit.Transaction=tx;audit.CommandText="insert into app.bulk_operation_item(bulk_operation_id,entity_type,entity_id,before_values,after_values,before_version,outcome) values(@operation,'product_listing',@id,@before,@after,@version,'applied')";audit.Parameters.AddWithValue("operation",operationId);audit.Parameters.AddWithValue("id",change.Id);audit.Parameters.Add("before",NpgsqlDbType.Jsonb).Value=JsonSerializer.Serialize(new{price=change.OldPrice,quantity=change.OldQuantity,status=change.OldStatus});audit.Parameters.Add("after",NpgsqlDbType.Jsonb).Value=JsonSerializer.Serialize(new{price=change.Price??change.OldPrice,quantity=change.Quantity??change.OldQuantity,status=change.Status??change.OldStatus});audit.Parameters.AddWithValue("version",change.Version);await audit.ExecuteNonQueryAsync(ct);}
-        await tx.CommitAsync(ct); return Results.Ok(new { operationId, changed=changes.Count,selected=request.ProductIds.Length,status="completed",alreadyExecuted=false });
-    }
-
-    private static async Task<IResult> BulkHistory(ClaimsPrincipal principal, ProfileStore profiles, ConflumixDatabase database, CancellationToken ct)
-    {
-        var seller = await ResolveSeller(principal, profiles, database, ct); if (seller.Error is not null) return seller.Error;
-        await using var connection = await database.DataSource!.OpenConnectionAsync(ct);
-        await using var command = connection.CreateCommand();
-        command.CommandText = """
-            select operation.id,operation.operation_type,operation.status,operation.parameters,
-                   operation.created_at,operation.executed_at,operation.parent_operation_id,
-                   (select count(*) from app.bulk_operation_item item where item.bulk_operation_id=operation.id and item.outcome='applied') as changed,
-                   exists(select 1 from app.bulk_operation child where child.parent_operation_id=operation.id and child.operation_type='rollback') as rolled_back
-            from app.bulk_operation operation
-            where operation.actor_user_id=@actor and operation.store_id=@store
-            order by operation.created_at desc limit 100;
-            """;
-        command.Parameters.AddWithValue("actor", seller.Value!.Value.UserId); command.Parameters.AddWithValue("store", seller.Value.Value.StoreId);
-        var result = new List<object>(); await using var reader = await command.ExecuteReaderAsync(ct);
-        while (await reader.ReadAsync(ct)) result.Add(new { operationId = reader.GetGuid(0), operationType = reader.GetString(1), status = reader.GetString(2), parameters = reader.GetFieldValue<JsonDocument>(3).RootElement.Clone(), createdAt = reader.GetDateTime(4), executedAt = reader.IsDBNull(5) ? (DateTime?)null : reader.GetDateTime(5), parentOperationId = reader.IsDBNull(6) ? (Guid?)null : reader.GetGuid(6), changed = reader.GetInt64(7), rolledBack = reader.GetBoolean(8) });
-        return Results.Ok(result);
-    }
-
-    private sealed record RollbackRequest(Guid RollbackOperationId);
-
-    private static async Task<IResult> BulkHistoryDetail(Guid operationId, ClaimsPrincipal principal,
-        ProfileStore profiles, ConflumixDatabase database, CancellationToken ct)
-    {
-        var seller = await ResolveSeller(principal, profiles, database, ct);
-        if (seller.Error is not null) return seller.Error;
-        await using var connection = await database.DataSource!.OpenConnectionAsync(ct);
-        var operation = await ReadBulkOperation(connection, null, operationId, seller.Value!.Value, false, ct);
-        if (operation is null) return Results.NotFound();
-        await using var command = connection.CreateCommand();
-        command.CommandText = """
-            select item.entity_id,coalesce(listing.title,'Unavailable listing'),item.outcome,
-                   item.before_values::text,item.after_values::text,item.before_version,item.reason
-            from app.bulk_operation_item item
-            left join app.product_listing listing on listing.id=item.entity_id
-              and listing.seller_profile_id=@seller and listing.store_id=@store
-            where item.bulk_operation_id=@operation and item.entity_type='product_listing'
-            order by item.created_at,item.id;
-            """;
-        command.Parameters.AddWithValue("operation", operationId);
-        command.Parameters.AddWithValue("seller", seller.Value.Value.SellerId);
-        command.Parameters.AddWithValue("store", seller.Value.Value.StoreId);
-        var items = new List<object>();
-        await using var reader = await command.ExecuteReaderAsync(ct);
-        while (await reader.ReadAsync(ct)) {
-            using var before = reader.IsDBNull(3) ? null : JsonDocument.Parse(reader.GetString(3));
-            using var after = reader.IsDBNull(4) ? null : JsonDocument.Parse(reader.GetString(4));
-            items.Add(new { productId = reader.GetGuid(0), title = reader.GetString(1), outcome = reader.GetString(2),
-                before = before?.RootElement.Clone(), after = after?.RootElement.Clone(),
-                beforeVersion = reader.IsDBNull(5) ? (int?)null : reader.GetInt32(5),
-                reason = reader.IsDBNull(6) ? null : reader.GetString(6) });
-        }
-        return Results.Ok(new { operationId, operationType = operation.Value.Type, status = operation.Value.Status, items });
-    }
-    private sealed record RollbackEntry(Guid ProductId, string Title, int Version, int BeforeVersion,
-        decimal? Price, int? Quantity, string Status, JsonElement Before, JsonElement After);
-
-    private static async Task<IResult> BulkRollbackPreview(Guid operationId, ClaimsPrincipal principal,
-        ProfileStore profiles, ConflumixDatabase database, CancellationToken ct)
-    {
-        var seller = await ResolveSeller(principal, profiles, database, ct);
-        if (seller.Error is not null) return seller.Error;
-        await using var connection = await database.DataSource!.OpenConnectionAsync(ct);
-        var operation = await ReadBulkOperation(connection, null, operationId, seller.Value!.Value, false, ct);
-        if (operation is null) return Results.NotFound();
-        if (operation.Value.Type is not ("set_price" or "set_quantity" or "deactivate" or "archive") || operation.Value.Status != "completed")
-            return Bad("This operation cannot be rolled back.");
-        var consumed = await HasRollback(connection, null, operationId, ct);
-        var entries = await ReadRollbackEntries(connection, null, operationId, seller.Value.Value, false, ct);
-        var field = RollbackField(operation.Value.Type);
-        var items = entries.Select(entry => new {
-            productId = entry.ProductId, title = entry.Title, field,
-            before = SnapshotValue(entry.Before, field), after = SnapshotValue(entry.After, field),
-            current = CurrentValue(entry, field), version = entry.Version,
-            eligible = !consumed && RollbackEligible(entry, field),
-            reason = consumed ? "Already rolled back" : RollbackEligible(entry, field) ? null : "Listing changed since the original operation"
-        }).ToArray();
-        return Results.Ok(new { operationId, consumed, selected = entries.Count,
-            eligible = items.Count(item => item.eligible), excluded = items.Count(item => !item.eligible), items });
-    }
-
-    private static async Task<IResult> BulkRollback(Guid operationId, RollbackRequest request,
-        ClaimsPrincipal principal, ProfileStore profiles, ConflumixDatabase database, CancellationToken ct)
-    {
-        if (request.RollbackOperationId == Guid.Empty || request.RollbackOperationId == operationId)
-            return Bad("A unique rollback operation ID is required.");
-        var seller = await ResolveSeller(principal, profiles, database, ct);
-        if (seller.Error is not null) return seller.Error;
-        await using var connection = await database.DataSource!.OpenConnectionAsync(ct);
-        await using var tx = await connection.BeginTransactionAsync(ct);
-        await LockOperation(connection, tx, request.RollbackOperationId, ct);
-        var existing = await ReadBulkOperation(connection, tx, request.RollbackOperationId, seller.Value!.Value, false, ct);
-        if (existing is not null)
-        {
-            if (existing.Value.Type != "rollback" || existing.Value.ParentId != operationId)
-                return Results.Conflict(new { error = "This operation ID is already in use." });
-            await using var count = connection.CreateCommand();
-            count.Transaction = tx;
-            count.CommandText = "select count(*) from app.bulk_operation_item where bulk_operation_id=@id and outcome='restored'";
-            count.Parameters.AddWithValue("id", request.RollbackOperationId);
-            var restored = (long)(await count.ExecuteScalarAsync(ct) ?? 0L);
-            return Results.Ok(new { operationId = request.RollbackOperationId, alreadyExecuted = true, restored, skipped = 0 });
-        }
-        var source = await ReadBulkOperation(connection, tx, operationId, seller.Value.Value, true, ct);
-        if (source is null) return Results.NotFound();
-        if (source.Value.Type is not ("set_price" or "set_quantity" or "deactivate" or "archive") || source.Value.Status != "completed")
-            return Bad("This operation cannot be rolled back.");
-        if (await HasRollback(connection, tx, operationId, ct))
-            return Results.Conflict(new { error = "This operation has already been rolled back." });
-        var entries = await ReadRollbackEntries(connection, tx, operationId, seller.Value.Value, true, ct);
-        var field = RollbackField(source.Value.Type);
-        var eligible = entries.Where(entry => RollbackEligible(entry, field)).ToArray();
-        if (eligible.Length == 0) return Results.Conflict(new { error = "No product values can be safely restored." });
-        await using (var insert = connection.CreateCommand()) {
-            insert.Transaction = tx;
-            insert.CommandText = "insert into app.bulk_operation(id,actor_user_id,store_id,mode,operation_type,status,parent_operation_id,parameters,executed_at) values(@id,@actor,@store,'trove','rollback','completed',@parent,@parameters,now())";
-            insert.Parameters.AddWithValue("id", request.RollbackOperationId);
-            insert.Parameters.AddWithValue("actor", seller.Value.Value.UserId);
-            insert.Parameters.AddWithValue("store", seller.Value.Value.StoreId);
-            insert.Parameters.AddWithValue("parent", operationId);
-            insert.Parameters.Add("parameters", NpgsqlDbType.Jsonb).Value = JsonSerializer.Serialize(new { originalOperationId = operationId });
-            await insert.ExecuteNonQueryAsync(ct);
-        }
-        foreach (var entry in eligible) {
-            var original = SnapshotValue(entry.Before, field);
-            await using var update = connection.CreateCommand(); update.Transaction = tx;
-            update.CommandText = field switch {
-                "price" => "update app.product_listing set price=@value,version=version+1,updated_at=now() where id=@id and version=@version",
-                "quantity" => "update app.product_listing set stock_quantity=@value,version=version+1,updated_at=now() where id=@id and version=@version",
-                _ => "update app.product_listing set status=@value,version=version+1,updated_at=now() where id=@id and version=@version"
-            };
-            update.Parameters.AddWithValue("id", entry.ProductId);
-            update.Parameters.AddWithValue("version", entry.Version);
-            update.Parameters.AddWithValue("value", field == "status" ? original.GetString()! : field == "quantity" ? original.GetInt32() : original.GetDecimal());
-            if (await update.ExecuteNonQueryAsync(ct) != 1) return Results.Conflict(new { error = "A product changed during rollback. Review again." });
-            await using var audit = connection.CreateCommand(); audit.Transaction = tx;
-            audit.CommandText = "insert into app.bulk_operation_item(bulk_operation_id,entity_type,entity_id,before_values,after_values,before_version,outcome) values(@operation,'product_listing',@id,@before,@after,@version,'restored')";
-            audit.Parameters.AddWithValue("operation", request.RollbackOperationId);
-            audit.Parameters.AddWithValue("id", entry.ProductId);
-            audit.Parameters.Add("before", NpgsqlDbType.Jsonb).Value = entry.After.GetRawText();
-            audit.Parameters.Add("after", NpgsqlDbType.Jsonb).Value = entry.Before.GetRawText();
-            audit.Parameters.AddWithValue("version", entry.Version);
-            await audit.ExecuteNonQueryAsync(ct);
-        }
-        await tx.CommitAsync(ct);
-        return Results.Ok(new { operationId = request.RollbackOperationId, alreadyExecuted = false,
-            restored = eligible.Length, skipped = entries.Count - eligible.Length });
-    }
-
-    private static async Task<(string Type, string Status, Guid? ParentId)?> ReadBulkOperation(
-        NpgsqlConnection connection, NpgsqlTransaction? tx, Guid operationId, SellerContext seller, bool lockRow, CancellationToken ct)
-    {
-        await using var command = connection.CreateCommand(); command.Transaction = tx;
-        command.CommandText = $"select operation_type,status,parent_operation_id from app.bulk_operation where id=@id and actor_user_id=@actor and store_id=@store {(lockRow ? "for update" : "")}";
-        command.Parameters.AddWithValue("id", operationId);
-        command.Parameters.AddWithValue("actor", seller.UserId);
-        command.Parameters.AddWithValue("store", seller.StoreId);
-        await using var reader = await command.ExecuteReaderAsync(ct);
-        return await reader.ReadAsync(ct)
-            ? (reader.GetString(0), reader.GetString(1), reader.IsDBNull(2) ? null : reader.GetGuid(2))
-            : null;
-    }
-
-    private static async Task<bool> HasRollback(NpgsqlConnection connection, NpgsqlTransaction? tx, Guid parent, CancellationToken ct)
-    {
-        await using var command = connection.CreateCommand(); command.Transaction = tx;
-        command.CommandText = "select exists(select 1 from app.bulk_operation where parent_operation_id=@parent and operation_type='rollback')";
-        command.Parameters.AddWithValue("parent", parent);
-        return await command.ExecuteScalarAsync(ct) is true;
-    }
-
-    private static async Task<List<RollbackEntry>> ReadRollbackEntries(NpgsqlConnection connection, NpgsqlTransaction? tx,
-        Guid operationId, SellerContext seller, bool lockRows, CancellationToken ct)
-    {
-        await using var command = connection.CreateCommand(); command.Transaction = tx;
-        command.CommandText = $"""
-            select listing.id,listing.title,listing.version,item.before_version,
-                   listing.price,listing.stock_quantity,listing.status,
-                   item.before_values::text,item.after_values::text
-            from app.bulk_operation_item item
-            join app.product_listing listing on listing.id=item.entity_id
-              and listing.seller_profile_id=@seller and listing.store_id=@store
-            where item.bulk_operation_id=@operation and item.entity_type='product_listing'
-              and item.outcome='applied'
-            order by listing.id {(lockRows ? "for update of listing" : "")}
-            """;
-        command.Parameters.AddWithValue("operation", operationId);
-        command.Parameters.AddWithValue("seller", seller.SellerId);
-        command.Parameters.AddWithValue("store", seller.StoreId);
-        var entries = new List<RollbackEntry>();
-        await using var reader = await command.ExecuteReaderAsync(ct);
-        while (await reader.ReadAsync(ct)) {
-            using var before = JsonDocument.Parse(reader.GetString(7));
-            using var after = JsonDocument.Parse(reader.GetString(8));
-            entries.Add(new(reader.GetGuid(0), reader.GetString(1), reader.GetInt32(2), reader.GetInt32(3),
-                reader.IsDBNull(4) ? null : reader.GetDecimal(4), reader.IsDBNull(5) ? null : reader.GetInt32(5),
-                reader.GetString(6), before.RootElement.Clone(), after.RootElement.Clone()));
-        }
-        return entries;
-    }
-
-    private static string RollbackField(string type) => type == "set_price" ? "price" : type == "set_quantity" ? "quantity" : "status";
-    private static JsonElement SnapshotValue(JsonElement snapshot, string field) => snapshot.GetProperty(field);
-    private static object? CurrentValue(RollbackEntry entry, string field) => field switch {
-        "price" => entry.Price, "quantity" => entry.Quantity, _ => entry.Status
-    };
-    private static bool RollbackEligible(RollbackEntry entry, string field)
-    {
-        if (entry.Version != entry.BeforeVersion + 1) return false;
-        var after = SnapshotValue(entry.After, field);
-        return field switch {
-            "price" => after.ValueKind == JsonValueKind.Number && entry.Price == after.GetDecimal(),
-            "quantity" => after.ValueKind == JsonValueKind.Number && entry.Quantity == after.GetInt32(),
-            _ => after.ValueKind == JsonValueKind.String && entry.Status == after.GetString()
-        };
     }
 
     private static async Task<IResult> Create(ProductWriteRequest request, ClaimsPrincipal principal, ProfileStore profiles,
@@ -578,7 +319,7 @@ public static class TroveProductEndpoints
         if (request.Description is null || request.Description.Trim().Length > 5000) return "Product description cannot exceed 5,000 characters.";
         if (request.Price is < 0 or > 999999999999.99m) return "Price must be a valid non-negative amount.";
         if (request.Quantity is < 0 or > 100000) return "Quantity must be from 0 to 100,000.";
-        if (request.StandardCategoryId is not null && request.CustomCategoryId is not null) return "Choose only one configured category.";
+        if ((request.StandardCategoryId is null) == (request.CustomCategoryId is null)) return "Choose exactly one configured category.";
         if (request.Sku?.Trim().Length > 80) return "SKU cannot exceed 80 characters.";
         if (request.Delivery?.Trim().Length > 1000 || request.Cancellation?.Trim().Length > 1000 || request.Returns?.Trim().Length > 1000) return "Delivery and policy text cannot exceed 1,000 characters per field.";
         if (request.Attributes is null || request.Attributes.Length > 100) return "A listing can contain at most 100 attribute values.";
@@ -586,7 +327,7 @@ public static class TroveProductEndpoints
         return null;
     }
 
-    internal static async Task<(SellerContext? Value, IResult? Error)> ResolveSeller(ClaimsPrincipal principal, ProfileStore profiles,
+    private static async Task<(SellerContext? Value, IResult? Error)> ResolveSeller(ClaimsPrincipal principal, ProfileStore profiles,
         ConflumixDatabase database, CancellationToken cancellationToken)
     {
         if (database.DataSource is null) return (null, Results.Problem(statusCode: 503, title: "Product service unavailable"));
@@ -610,8 +351,6 @@ public static class TroveProductEndpoints
     private static async Task<string?> ValidateReferences(NpgsqlConnection connection, NpgsqlTransaction transaction,
         SellerContext seller, ProductWriteRequest request, CancellationToken cancellationToken)
     {
-        if (request.StandardCategoryId is null && request.CustomCategoryId is null)
-            return request.SectionId is null ? null : "Choose a category before assigning a shop section.";
         await using var category = connection.CreateCommand(); category.Transaction = transaction;
         category.CommandText = request.StandardCategoryId is not null
             ? "select exists(select 1 from app.seller_category_configuration c join app.seller_category_selection s on s.configuration_id=c.id join ref.category r on r.id=s.category_id where c.seller_profile_id=@seller and c.store_id=@store and c.completed_at is not null and s.category_id=@category and r.mode='trove' and r.is_active);"
@@ -640,7 +379,7 @@ public static class TroveProductEndpoints
         command.Parameters.AddWithValue("id", id); command.Parameters.AddWithValue("store", seller.StoreId); command.Parameters.AddWithValue("seller", seller.SellerId);
         AddNullable(command, "section", NpgsqlDbType.Uuid, request.SectionId); AddNullable(command, "category", NpgsqlDbType.Uuid, request.StandardCategoryId); AddNullable(command, "custom", NpgsqlDbType.Uuid, request.CustomCategoryId);
         var slug = Slug(request.Title); command.Parameters.AddWithValue("title", request.Title.Trim()); command.Parameters.AddWithValue("slug", $"{(slug.Length == 0 ? "product" : slug)}-{id.ToString("N")[..8]}");
-        command.Parameters.AddWithValue("description", request.Description.Trim()); AddNullable(command, "price", NpgsqlDbType.Numeric, request.Price); AddNullable(command, "sku", NpgsqlDbType.Text, NullIfBlank(request.Sku)); AddNullable(command, "quantity", NpgsqlDbType.Integer, request.Quantity);
+        command.Parameters.AddWithValue("description", request.Description.Trim()); command.Parameters.AddWithValue("price", request.Price); AddNullable(command, "sku", NpgsqlDbType.Text, NullIfBlank(request.Sku)); command.Parameters.AddWithValue("quantity", request.Quantity);
         AddNullable(command, "delivery", NpgsqlDbType.Text, NullIfBlank(request.Delivery)); AddNullable(command, "cancellation", NpgsqlDbType.Text, NullIfBlank(request.Cancellation)); AddNullable(command, "returns", NpgsqlDbType.Text, NullIfBlank(request.Returns));
         if (!insert) command.Parameters.AddWithValue("version", request.Version);
         return await command.ExecuteNonQueryAsync(cancellationToken) == 1;
@@ -670,7 +409,7 @@ public static class TroveProductEndpoints
         return null;
     }
 
-    internal static async Task<ValidatedAttribute?> ValidateAttribute(NpgsqlConnection connection, NpgsqlTransaction? transaction,
+    private static async Task<ValidatedAttribute?> ValidateAttribute(NpgsqlConnection connection, NpgsqlTransaction transaction,
         SellerContext seller, ProductWriteRequest request, ProductAttributeWriteRequest attribute, CancellationToken cancellationToken)
     {
         await using var command = connection.CreateCommand(); command.Transaction = transaction;
@@ -699,7 +438,7 @@ public static class TroveProductEndpoints
             command.Transaction = transaction; command.CommandText = $"select id,title,description,price,stock_quantity,sku,section_id,category_id,custom_category_id,status,version,delivery_terms,cancellation_terms,return_terms,created_at,updated_at from app.product_listing where id=@id and seller_profile_id=@seller and store_id=@store {(lockRow ? "for update" : "")};";
             command.Parameters.AddWithValue("id", id); command.Parameters.AddWithValue("seller", seller.SellerId); command.Parameters.AddWithValue("store", seller.StoreId);
             await using var reader = await command.ExecuteReaderAsync(cancellationToken); if (!await reader.ReadAsync(cancellationToken)) return null;
-            row = new(reader.GetGuid(0), reader.GetString(1), reader.GetString(2), reader.IsDBNull(3) ? null : reader.GetDecimal(3), reader.IsDBNull(4) ? null : reader.GetInt32(4), reader.IsDBNull(5) ? null : reader.GetString(5), reader.IsDBNull(6) ? null : reader.GetGuid(6), reader.IsDBNull(7) ? null : reader.GetGuid(7), reader.IsDBNull(8) ? null : reader.GetGuid(8), reader.GetString(9), reader.GetInt32(10), reader.IsDBNull(11) ? null : reader.GetString(11), reader.IsDBNull(12) ? null : reader.GetString(12), reader.IsDBNull(13) ? null : reader.GetString(13), reader.GetDateTime(14), reader.GetDateTime(15));
+            row = new(reader.GetGuid(0), reader.GetString(1), reader.GetString(2), reader.GetDecimal(3), reader.GetInt32(4), reader.IsDBNull(5) ? null : reader.GetString(5), reader.IsDBNull(6) ? null : reader.GetGuid(6), reader.IsDBNull(7) ? null : reader.GetGuid(7), reader.IsDBNull(8) ? null : reader.GetGuid(8), reader.GetString(9), reader.GetInt32(10), reader.IsDBNull(11) ? null : reader.GetString(11), reader.IsDBNull(12) ? null : reader.GetString(12), reader.IsDBNull(13) ? null : reader.GetString(13), reader.GetDateTime(14), reader.GetDateTime(15));
         }
         var attributes = new List<ProductAttributeResponse>();
         await using (var command = connection.CreateCommand())
@@ -730,8 +469,7 @@ public static class TroveProductEndpoints
             await using var reader = await command.ExecuteReaderAsync(cancellationToken); await reader.ReadAsync(cancellationToken); required = reader.GetInt64(0); complete = reader.GetInt64(1);
         }
         var errors = new List<string>();
-        if (product.StandardCategoryId is null && product.CustomCategoryId is null) errors.Add("Choose a configured category.");
-        if (product.Title.Trim().Length < 3) errors.Add("Use a title of at least 3 characters."); if (product.Description.Trim().Length < 20) errors.Add("Describe the product in at least 20 characters."); if (product.Price is null or <= 0) errors.Add("Enter a price greater than zero."); if (product.Quantity is null or < 1) errors.Add("Stock must be at least one before publishing.");
+        if (product.Title.Trim().Length < 3) errors.Add("Use a title of at least 3 characters."); if (product.Description.Trim().Length < 20) errors.Add("Describe the product in at least 20 characters."); if (product.Price <= 0) errors.Add("Enter a price greater than zero."); if (product.Quantity < 1) errors.Add("Stock must be at least one before publishing.");
         if (product.Media.Length < 1) errors.Add("Add at least one product image."); else if (product.Media.Count(x => x.IsPrimary) != 1 || !product.Media.OrderBy(x => x.SortOrder).First().IsPrimary) errors.Add("Choose one front image for the listing.");
         if (complete < required) errors.Add($"Complete {required - complete} required attribute(s)."); if (string.IsNullOrWhiteSpace(product.Delivery)) errors.Add("Add delivery information."); if (string.IsNullOrWhiteSpace(product.Cancellation)) errors.Add("Add a cancellation policy."); if (string.IsNullOrWhiteSpace(product.Returns)) errors.Add("Add a return policy.");
         var total = 8 + (int)required; var score = (int)Math.Round(100d * Math.Max(0, total - errors.Count) / Math.Max(1, total));
@@ -772,45 +510,19 @@ public static class TroveProductEndpoints
     private static string? NullIfBlank(string? value) => string.IsNullOrWhiteSpace(value) ? null : value.Trim();
     private static void AddNullable(NpgsqlCommand command, string name, NpgsqlDbType type, object? value) { var p = command.Parameters.Add(name, type); p.Value = value ?? DBNull.Value; }
 
-    internal static async Task LockOperation(NpgsqlConnection connection, NpgsqlTransaction transaction, Guid id, CancellationToken ct)
-    {
-        await using var command = connection.CreateCommand();
-        command.Transaction = transaction;
-        command.CommandText = "select pg_advisory_xact_lock(hashtextextended(cast(@id as text), 0))";
-        command.Parameters.AddWithValue("id", id);
-        await command.ExecuteNonQueryAsync(ct);
-    }
-
-    internal readonly record struct SellerContext(Guid UserId, Guid SellerId, Guid StoreId);
-    private sealed record ProductRow(Guid Id,string Title,string Description,decimal? Price,int? Quantity,string? Sku,Guid? SectionId,Guid? StandardCategoryId,Guid? CustomCategoryId,string Status,int Version,string? Delivery,string? Cancellation,string? Returns,DateTime CreatedAt,DateTime UpdatedAt);
-    internal sealed record ValidatedAttribute(Guid? StandardId,Guid? CustomId,string Key,string Label,string Type,string? Unit,JsonElement Value);
-    public sealed record ProductWriteRequest(Guid ClientId,string Title,string Description,decimal? Price,int? Quantity,string? Sku,Guid? SectionId,Guid? StandardCategoryId,Guid? CustomCategoryId,string? Delivery,string? Cancellation,string? Returns,int Version,ProductAttributeWriteRequest[] Attributes);
+    private readonly record struct SellerContext(Guid UserId, Guid SellerId, Guid StoreId);
+    private sealed record ProductRow(Guid Id,string Title,string Description,decimal Price,int Quantity,string? Sku,Guid? SectionId,Guid? StandardCategoryId,Guid? CustomCategoryId,string Status,int Version,string? Delivery,string? Cancellation,string? Returns,DateTime CreatedAt,DateTime UpdatedAt);
+    private sealed record ValidatedAttribute(Guid? StandardId,Guid? CustomId,string Key,string Label,string Type,string? Unit,JsonElement Value);
+    public sealed record ProductWriteRequest(Guid ClientId,string Title,string Description,decimal Price,int Quantity,string? Sku,Guid? SectionId,Guid? StandardCategoryId,Guid? CustomCategoryId,string? Delivery,string? Cancellation,string? Returns,int Version,ProductAttributeWriteRequest[] Attributes);
     public sealed record ProductAttributeWriteRequest(Guid? StandardAttributeId,Guid? CustomAttributeId,JsonElement Value);
     public sealed record PublishRequest(int Version);
     public sealed record PriceUpdate(decimal Price,int Version);
     public sealed record QuantityUpdate(int Quantity,int Version);
     public sealed record SectionUpdate(Guid? SectionId,int Version);
     public sealed record StatusUpdate(string Status,int Version);
-    private static bool ValidAdjustment(string? adjustment) => adjustment is null or "fixed" or "increase_percent" or "decrease_percent" or "increase_amount" or "decrease_amount";
-    private static bool TryPriceAfter(decimal current,decimal value,string? adjustment,out decimal result)
-    {
-        result=0;
-        try {
-            var calculated=adjustment switch {
-                "increase_percent"=>current*(1+value/100),
-                "decrease_percent"=>current*(1-value/100),
-                "increase_amount"=>current+value,
-                "decrease_amount"=>current-value,
-                _=>value
-            };
-            result=decimal.Round(calculated,2,MidpointRounding.AwayFromZero);
-            return result>0 && result<=999999999999.99m && (adjustment is not "increase_percent" and not "decrease_percent" || value<=10000);
-        } catch(OverflowException) { return false; }
-    }
-    public sealed record BulkRequest(string Operation, Guid[] ProductIds, decimal? Value, Dictionary<Guid,int>? Versions,Guid? OperationId=null,string? Adjustment=null);
     public sealed record ProductMediaRequest(string ObjectPath,string? OriginalFilename);
     public sealed record ProductMediaOrderRequest(Guid[] MediaIds);
-    public sealed record ProductResponse(Guid Id,string Title,string Description,decimal? Price,int? Quantity,string? Sku,Guid? SectionId,Guid? StandardCategoryId,Guid? CustomCategoryId,string Status,int Version,string? Delivery,string? Cancellation,string? Returns,DateTime CreatedAt,DateTime UpdatedAt,ProductAttributeResponse[] Attributes,ProductMediaResponse[] Media);
+    public sealed record ProductResponse(Guid Id,string Title,string Description,decimal Price,int Quantity,string? Sku,Guid? SectionId,Guid? StandardCategoryId,Guid? CustomCategoryId,string Status,int Version,string? Delivery,string? Cancellation,string? Returns,DateTime CreatedAt,DateTime UpdatedAt,ProductAttributeResponse[] Attributes,ProductMediaResponse[] Media);
     public sealed record ProductAttributeResponse(Guid? StandardAttributeId,Guid? CustomAttributeId,JsonElement Value,string Key,string Label,string Type,string? Unit);
     public sealed record ProductMediaResponse(Guid Id,string ObjectPath,string? OriginalFilename,string MimeType,int SortOrder,bool IsPrimary);
     public sealed record ProductQualityResponse(int Score,bool CanPublish,string[] BlockingErrors,int ImageCount,long RequiredAttributeCount,long CompletedRequiredAttributeCount);

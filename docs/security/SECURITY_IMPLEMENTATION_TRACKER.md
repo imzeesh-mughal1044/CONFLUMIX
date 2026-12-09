@@ -171,33 +171,3 @@ Next image optimization so the browser can render owner-authorized previews with
 adding a broad remote-image host rule. API ownership and publication checks remain
 unchanged. The inspected product remains a draft; live authenticated publication
 and public-image delivery are pending verification.
-## BE-NPM-05 import-quality gateway (2026-12-08)
-
-The authenticated, seller-rate-limited `/api/seller/trove/import-quality` gateway accepts at most 500 supplied rows and forwards only dataset contents/status labels to the internal analytics service. It does not import records, authorize product writes or alter table grants. The browser obtains its existing Supabase access token for this call. Hosted data persistence and authenticated runtime checks remain pending; the browser-local import/export path is not a security boundary.
-
-## BE-NPM-06 promotion security (2026-12-09)
-
-Hosted migrations `20261208203250` and `20261208203339` added store-scoped promotion constraints, an append-only event table and corrected its inherited default grant. MCP postflight confirmed `conflumix_app` has SELECT/INSERT but no UPDATE/DELETE on `app.promotion_event`; it has no DELETE on `app.promotion`; `anon` and `authenticated` have no SELECT on promotion, scope or event tables. Seller endpoints re-resolve identity/store and validate preview/confirmation, conflict and version. Public reads use a derived price; no private media or browser database grants changed. Live anonymous rejection (401), seller activation/conflict/stale-version checks passed. Two-account authorization remains unverified because a second authorized account was unavailable.
-
-The concurrent same-product confirmation test produced one creation and one HTTP 409; the winner was deactivated. This supports the store lock and recheck behavior but does not replace a wider concurrency or second-account security test.
-
-## BE-NPM-05 transfer security follow-up (2026-12-08)
-
-New transfer endpoints independently resolve the authorized TROVE seller and
-store. Import validates type/range/category/SKU on the server, records an
-idempotent operation ID, and keeps drafts private. Optional numeric imputation
-requires an explicit checkbox and the API recomputes and audits the median.
-Export is owner-scoped and
-escapes spreadsheet formulas in CSV. Bulk rollback compares captured versions
-and after-values before restoring, then writes a child audit operation. The
-nullable-draft migration `20261208182054` passed hosted constraint/grant
-preflight and postflight through Supabase MCP. Anonymous and authenticated
-database roles still have no table privileges; `conflumix_app` retains its
-existing SELECT/INSERT/UPDATE access. The project lead subsequently authorized
-retaining up to three tagged demonstration drafts. Authenticated import created
-exactly three, and replay created none; Supabase MCP verified two import audit
-operations and the owner-scoped draft rows. A two-product relative-price operation
-and rollback each retained two audit items, with original prices restored.
-The local Development API and database health endpoints returned HTTP 200;
-anonymous bulk-history and export requests returned HTTP 401. Two-account BOLA
-remains pending until a second authorized test account is available.

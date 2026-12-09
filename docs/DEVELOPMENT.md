@@ -22,24 +22,6 @@ paths or tooling.
 
 ## Unified development startup
 
-Before using any startup command, inspect listeners and process ownership for
-ports 3000 (web), 5000 (API), and 8000 (analytics):
-
-```powershell
-Get-NetTCPConnection -State Listen -LocalPort 3000,5000,8000 -ErrorAction SilentlyContinue |
-  Select-Object LocalPort, OwningProcess, @{Name='ProcessName';Expression={(Get-Process -Id $_.OwningProcess -ErrorAction SilentlyContinue).ProcessName}}
-```
-
-Check the existing CONFLUMIX services' health before starting anything. Reuse
-healthy services where appropriate; do not start a second instance on an
-occupied port. An occupied port alone does not establish that the listener is
-CONFLUMIX: identify its owner before acting. Never stop unrelated processes or
-services started by another developer. Track any temporary processes you start
-for implementation or testing. When finished, gracefully stop only those
-processes, unless the project lead explicitly asks to keep them running. Report
-final service health/status and occupied ports. This lifecycle rule applies to
-every CONFLUMIX backend development group, including integration tests.
-
 After completing the one-time frontend, API and analytics environment setup
 below, start all three services from the repository root:
 

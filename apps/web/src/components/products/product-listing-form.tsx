@@ -126,7 +126,7 @@ export function ProductListingForm({
   const selectedCategoryIds = useMemo(() => new Set(categoryConfiguration?.configuration.categoryIds ?? []), [categoryConfiguration]);
   const enabledCategories = useMemo(() =>
     (categoryConfiguration?.taxonomy ?? [])
-      .filter((parent) => selectedCategoryIds.has(parent.id) || (parent.children ?? []).some((child) => selectedCategoryIds.has(child.id)))
+      .filter((parent) => selectedCategoryIds.has(parent.id) || parent.children.some((child) => selectedCategoryIds.has(child.id)))
       .map((parent) => parent.name as ListingFormData["category"]),
   [categoryConfiguration, selectedCategoryIds]);
   const productCategories = useMemo(
@@ -145,8 +145,8 @@ export function ProductListingForm({
     () => {
       if (!selectedTaxonomy || !categoryConfiguration) return [];
       const parent = selectedTaxonomy.parentId ? categoryConfiguration.taxonomy.find((item) => item.id === selectedTaxonomy.parentId) : selectedTaxonomy;
-      const standard = [...(parent?.attributes ?? []), ...(selectedTaxonomy.parentId ? (selectedTaxonomy.attributes ?? []) : [])];
-      const custom = (categoryConfiguration.configuration.customAttributes ?? []).filter((item) => item.categoryId === selectedTaxonomy.id);
+      const standard = [...(parent?.attributes ?? []), ...(selectedTaxonomy.parentId ? selectedTaxonomy.attributes : [])];
+      const custom = categoryConfiguration.configuration.customAttributes.filter((item) => item.categoryId === selectedTaxonomy.id);
       return [...standard, ...custom].filter(
         (item, index, items) => items.findIndex((candidate) => candidate.label === item.label) === index,
       );

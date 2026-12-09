@@ -201,14 +201,6 @@ inspect hosted history, constraints, default privileges and Storage policies fir
 Never expose private business tables directly to browser roles, broaden the
 restricted runtime role, leave smoke-test records, or claim unexecuted testing.
 
-## 20. Permanent academic implementation checkpoint
-
-For every backend development group and each marketplace (including work by Faria), identify and implement the applicable Data Structures and Algorithms, Data Science, Database Systems, Software Engineering, Computer Networks, and Security Blueprint requirements. Record concrete evidence and unavailable dependencies in the group documentation and checklists. These are implementation requirements, not optional final polish; do not claim an academic criterion is satisfied by a merely planned feature.
-
-## 21. Permanent development-server lifecycle checkpoint
-
-Apply this to every CONFLUMIX backend development group and any local integration test. Before starting local services, inspect ports 3000 (web), 5000 (API), and 8000 (analytics), identify the owning processes, and check whether existing CONFLUMIX services are healthy. Reuse healthy services where appropriate; do not start duplicate instances. Never terminate an unrelated process or a service started by another developer. Keep track of processes started for the current task. After implementation and testing, gracefully stop only those temporary processes you started, unless the project lead explicitly asks that they remain running. Include the final service health/status and occupied ports in every completion report.
-
 
 ## Reference documents
 
