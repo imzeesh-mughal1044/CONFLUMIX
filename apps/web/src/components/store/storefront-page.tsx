@@ -5,7 +5,6 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { Breadcrumb, PublicShell } from "@/components/public/public-shell";
 import {listPublicTroveProducts,type PublicTroveProduct} from "@/services/public-product-api";
-import {getAuthClient} from "@/lib/auth";
 
 type PublicStore = {
   id: string;
@@ -52,10 +51,7 @@ export function StorefrontPage({ storeId }: { storeId: string }) {
       const sectionResponse = await fetch(`${apiBaseUrl}/api/stores/${encodeURIComponent(storeId)}/sections`, { signal: controller.signal, cache: "no-store" });
       if (!sectionResponse.ok) { setState("error"); return; }
       setSections(await sectionResponse.json() as { id: string; name: string }[]);
-      const catalogue=await listPublicTroveProducts(storeId);
-      const client=getAuthClient();
-      const hydrated=await Promise.all(catalogue.map(async(product)=>{if(!product.mediaPath)return product;const signed=await client.storage.from("product-media").createSignedUrl(product.mediaPath,3600);return signed.data?.signedUrl?{...product,imageUrl:signed.data.signedUrl}:product;}));
-      setProducts(hydrated);
+      setProducts(await listPublicTroveProducts(storeId));
       setState("ready");
     }).catch((error: unknown) => {
       if (error instanceof DOMException && error.name === "AbortError") return;
@@ -77,7 +73,7 @@ export function StorefrontPage({ storeId }: { storeId: string }) {
     </header>
     <div className="store-layout"><main className="store-main"><section className="store-about"><p className="section-kicker">About the store</p><h2>Store information</h2><p>{store.description || "This store has not added a description yet."}</p></section>
       {sections.length > 0 && <section aria-labelledby="store-sections"><div className="store-section-heading"><div><p className="section-kicker">Shop organization</p><h2 id="store-sections">Sections</h2></div></div><ul>{sections.map((section) => <li key={section.id}>{section.name}</li>)}</ul></section>}
-      <section aria-labelledby="store-products"><div className="store-section-heading"><div><p className="section-kicker">Store catalogue</p><h2 id="store-products">Products</h2><p className="store-section-count">{products.length} published {products.length === 1 ? "product" : "products"}</p></div></div>{products.length?<div className="store-product-grid">{products.map((product)=><article className="store-product-card" key={product.id}><Link href={`/new-products/${product.id}`} className="store-product-card__link"><div className="store-product-card__image">{product.imageUrl?<Image src={product.imageUrl.startsWith("http")?product.imageUrl:`${apiBaseUrl}${product.imageUrl}`} alt={product.title} fill sizes="(max-width: 520px) 50vw, (max-width: 800px) 33vw, 240px" unoptimized/>:<span aria-hidden="true">No image</span>}</div><div className="store-product-card__body"><h3>{product.title}</h3><p className="store-product-card__price">Rs {Number(product.price).toLocaleString("en-PK")}</p><p className="store-product-card__meta">{product.quantity} in stock · {sections.find((section)=>section.id===product.sectionId)?.name??"Store catalogue"}</p></div></Link></article>)}</div>:<div className="store-empty"><h3>No published products yet.</h3><p>Products will appear here after publication.</p></div>}</section>
+      <section aria-labelledby="store-products"><div className="store-section-heading"><div><p className="section-kicker">Store catalogue</p><h2 id="store-products">Products</h2><p className="store-section-count">{products.length} published {products.length === 1 ? "product" : "products"}</p></div></div>{products.length?<div className="store-product-grid">{products.map((product)=><article className="store-product-card" key={product.id}><Link href={`/new-products/${product.id}`} className="store-product-card__link"><div className="store-product-card__image">{product.imageUrl?<Image src={product.imageUrl.startsWith("http")?product.imageUrl:`${apiBaseUrl}${product.imageUrl}`} alt={product.title} fill sizes="(max-width: 520px) 50vw, (max-width: 800px) 33vw, 240px" unoptimized/>:<span aria-hidden="true">No image</span>}</div><div className="store-product-card__body"><h3>{product.title}</h3><p className="store-product-card__price">Rs {Number(product.price).toLocaleString("en-PK")}{product.promotionLabel&&product.originalPrice!==undefined&&<del className="store-product-card__original-price">Rs {Number(product.originalPrice).toLocaleString("en-PK")}</del>}</p>{product.promotionLabel&&<p className="store-product-card__promotion">{product.promotionLabel}</p>}<p className="store-product-card__meta">{product.quantity} in stock · {sections.find((section)=>section.id===product.sectionId)?.name??"Store catalogue"}</p></div></Link></article>)}</div>:<div className="store-empty"><h3>No published products yet.</h3><p>Products will appear here after publication.</p></div>}</section>
     </main><aside className="store-info" aria-label="Store information"><h2>Store information</h2><Info title="Delivery" value={store.deliveryOptions.length ? store.deliveryOptions.join(" · ") : "Not provided"}/><Info title="Returns & exchanges" value={store.returnPolicy || "Not provided"}/>{store.paymentMethod && <Info title="Payment" value={store.paymentMethod}/>}<Info title="Member since" value={new Intl.DateTimeFormat("en-PK", { month: "long", year: "numeric" }).format(new Date(store.createdAt))}/>{store.publicContact && <Info title="Public support" value={store.publicContact}/>}</aside></div>
   </div></PublicShell>;
 }

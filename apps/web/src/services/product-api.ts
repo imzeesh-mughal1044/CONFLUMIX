@@ -6,14 +6,36 @@ import type { ListingFormData, ListingImage } from "@/types/product-listing";
 const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/+$/, "") ?? "";
 type ApiAttribute = { standardAttributeId: string | null; customAttributeId: string | null; value: unknown; label: string };
 type ApiMedia = { id: string; objectPath: string; originalFilename: string | null; mimeType: string; sortOrder: number; isPrimary: boolean };
-export type ApiProduct = { id: string; title: string; description: string; price: number; quantity: number; sku: string | null; sectionId: string | null; standardCategoryId: string | null; customCategoryId: string | null; status: "draft" | "published" | "deactivated" | "archived" | "sold_out"; version: number; delivery: string | null; cancellation: string | null; returns: string | null; attributes: ApiAttribute[]; media: ApiMedia[] };
+export type ApiProduct = { id: string; title: string; description: string; price: number | null; quantity: number | null; sku: string | null; sectionId: string | null; standardCategoryId: string | null; customCategoryId: string | null; status: "draft" | "published" | "deactivated" | "archived" | "sold_out"; version: number; delivery: string | null; cancellation: string | null; returns: string | null; attributes: ApiAttribute[]; media: ApiMedia[] };
 export type ProductQuality = { score: number; canPublish: boolean; blockingErrors: string[]; imageCount: number; requiredAttributeCount: number; completedRequiredAttributeCount: number };
+export type BulkPreviewItem = { productId: string; title: string; before: number | string; after: number | string; version: number; status: string };
+export type BulkPreviewResponse = { operation: string; selected: number; eligible: number; excluded: number; items: BulkPreviewItem[]; readOnly: boolean };
+export type BulkExecutionResponse = { operationId: string; changed: number; selected: number; status: string; alreadyExecuted: boolean };
+export type BulkApiOperation = "set_price" | "set_quantity" | "deactivate" | "archive";
+export type PriceAdjustment = "fixed" | "increase_percent" | "decrease_percent" | "increase_amount" | "decrease_amount";
+export type BulkHistoryItem = { operationId: string; operationType: string; status: string; parameters: { value?: number; adjustment?: PriceAdjustment }; createdAt: string; executedAt: string | null; parentOperationId: string | null; changed: number; rolledBack: boolean };
+export type BulkHistoryDetail = { operationId: string; operationType: string; status: string; items: { productId: string; title: string; outcome: string; before: Record<string, number | string | null> | null; after: Record<string, number | string | null> | null; beforeVersion: number | null; reason: string | null }[] };
+export type BulkRollbackPreview = { operationId: string; consumed: boolean; selected: number; eligible: number; excluded: number; items: { productId: string; title: string; field: string; before: number | string | null; after: number | string | null; current: number | string | null; version: number; eligible: boolean; reason: string | null }[] };
+export type BulkRollbackResult = { operationId: string; alreadyExecuted: boolean; restored: number; skipped: number };
+
+export const listBulkHistory = () => request<BulkHistoryItem[]>("/bulk/history");
+export const getBulkHistoryDetail = (id: string) => request<BulkHistoryDetail>(`/bulk/${encodeURIComponent(id)}/history`);
+export const previewBulkRollback = (id: string) => request<BulkRollbackPreview>(`/bulk/${encodeURIComponent(id)}/rollback-preview`);
+export const executeBulkRollback = (id: string, rollbackOperationId: string) => request<BulkRollbackResult>(`/bulk/${encodeURIComponent(id)}/rollback`, { method: "POST", body: JSON.stringify({ rollbackOperationId }) });
 
 export class ProductApiError extends Error {
   constructor(message: string, readonly status: number) {
     super(message);
     this.name = "ProductApiError";
   }
+}
+
+export async function previewBulkProducts(operation: BulkApiOperation, productIds: string[], value?: number, versions?: Record<string, number>, adjustment?: PriceAdjustment) {
+  return request<BulkPreviewResponse>("/bulk/preview", { method: "POST", body: JSON.stringify({ operation, productIds, value, versions, adjustment }) });
+}
+
+export async function executeBulkProducts(operation: BulkApiOperation, productIds: string[], value?: number, versions?: Record<string, number>, operationId?: string, adjustment?: PriceAdjustment) {
+  return request<BulkExecutionResponse>("/bulk/execute", { method: "POST", body: JSON.stringify({ operation, productIds, value, versions, operationId, adjustment }) });
 }
 
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
@@ -47,6 +69,7 @@ async function resolve(data: ListingFormData) {
   const response = await getCategoryConfiguration();
   const all = flatten(response.taxonomy);
   const category = all.find((item) => item.name === (data.subcategory || data.category));
+  if (!category && !data.category && !data.subcategory) return { standardCategoryId: null, customCategoryId: null, attributes: [] };
   if (!category || !response.configuration.categoryIds.includes(category.id)) throw new Error("Choose a category enabled for this TROVE store.");
   let definitions: CategoryAttribute[] = [];
   const { data: session } = await getAuthClient().auth.getSession();
@@ -71,7 +94,7 @@ async function resolve(data: ListingFormData) {
   return { standardCategoryId: category.id, customCategoryId: null, attributes };
 }
 
-function payload(data: ListingFormData, resolved: Awaited<ReturnType<typeof resolve>>, clientId: string) { return { clientId,title:data.title,description:data.description,price:Number(data.price),quantity:Number(data.quantity),sku:data.sku||null,sectionId:data.sectionId||null,...resolved,delivery:data.delivery||null,cancellation:data.cancellation||null,returns:data.returns||null,version:data.version??1 }; }
+function payload(data: ListingFormData, resolved: Awaited<ReturnType<typeof resolve>>, clientId: string) { return { clientId,title:data.title,description:data.description,price:data.price.trim()===""?null:Number(data.price),quantity:data.quantity.trim()===""?null:Number(data.quantity),sku:data.sku||null,sectionId:data.sectionId||null,...resolved,delivery:data.delivery||null,cancellation:data.cancellation||null,returns:data.returns||null,version:data.version??1 }; }
 
 export type SaveProductHooks = { onPersisted?: (product: ApiProduct) => void; onMediaPersisted?: (imageId: string, media: ApiMedia) => void; onImagePath?: (imageId: string, path: string | undefined) => void };
 export async function saveProduct(data: ListingFormData, hooks: SaveProductHooks = {}): Promise<ApiProduct> {
@@ -107,8 +130,17 @@ export async function saveProduct(data: ListingFormData, hooks: SaveProductHooks
   return await getProduct(saved.id);
 }
 export const getProduct=(id:string)=>request<ApiProduct>(`/${encodeURIComponent(id)}`);
-export type ProductListFilters={search?:string;status?:"draft"|"published"|"";availability?:"in_stock"|"out_of_stock"|"low_stock"|"";sort?:string};
-export const listOwnedProducts=(filters:ProductListFilters={})=>{const params=new URLSearchParams();for(const [key,value] of Object.entries(filters))if(value)params.set(key,value);return request<ApiProduct[]>(params.size?`?${params}`:"");};
+export type ProductListFilters={search?:string;status?:"draft"|"published"|"";availability?:"in_stock"|"out_of_stock"|"low_stock"|"";sort?:string;page?:number;pageSize?:number};
+export const listOwnedProducts=(filters:ProductListFilters={})=>{const params=new URLSearchParams();for(const [key,value] of Object.entries(filters))if(value)params.set(key,String(value));return request<ApiProduct[]>(params.size?`?${params}`:"");};
+export async function listAllOwnedProducts(filters: Omit<ProductListFilters,"page"|"pageSize"> = {}) {
+  const products: ApiProduct[] = [];
+  for (let page = 1; page <= 100; page++) {
+    const batch = await listOwnedProducts({ ...filters, page, pageSize: 100 });
+    products.push(...batch);
+    if (batch.length < 100) return products;
+  }
+  throw new Error("This store has more products than this bulk view can safely load. Narrow the selection before continuing.");
+}
 export const updateProductPrice=(id:string,price:number,version:number)=>request<ApiProduct>(`/${id}/price`,{method:"PATCH",body:JSON.stringify({price,version})});
 export const updateProductQuantity=(id:string,quantity:number,version:number)=>request<ApiProduct>(`/${id}/quantity`,{method:"PATCH",body:JSON.stringify({quantity,version})});
 export const updateProductSection=(id:string,sectionId:string|null,version:number)=>request<ApiProduct>(`/${id}/section`,{method:"PATCH",body:JSON.stringify({sectionId,version})});
@@ -144,4 +176,4 @@ async function uploadProductImage(id:string,image:ListingImage,onPath?:(path:str
   }
 }
 
-export async function productToListing(product:ApiProduct, taxonomy?:TaxonomyCategory[]):Promise<ListingFormData>{const categories=taxonomy??flatten((await getCategoryConfiguration()).taxonomy);const selected=categories.find((x)=>x.id===product.standardCategoryId);const parent=selected?.parentId?categories.find((x)=>x.id===selected.parentId):selected;const client=getAuthClient();const images=await Promise.all(product.media.map(async(media)=>{const signed=await client.storage.from("product-media").createSignedUrl(media.objectPath,3600);return{id:media.id,src:signed.data?.signedUrl??"",name:media.originalFilename??"Product image",local:false};}));return{id:product.id,version:product.version,title:product.title,category:(parent?.name??"") as ListingFormData["category"],subcategory:selected?.parentId?selected.name:"",description:product.description,price:String(product.price),quantity:String(product.quantity),sku:product.sku??"",sectionId:product.sectionId??undefined,tags:[],images,attributes:Object.fromEntries(product.attributes.map((a)=>[a.label,Array.isArray(a.value)?a.value.join(", "):String(a.value)])),variants:[],delivery:product.delivery??"",cancellation:product.cancellation??"",returns:product.returns??"",status:product.status};}
+export async function productToListing(product:ApiProduct, taxonomy?:TaxonomyCategory[]):Promise<ListingFormData>{const categories=taxonomy??flatten((await getCategoryConfiguration()).taxonomy);const selected=categories.find((x)=>x.id===product.standardCategoryId);const parent=selected?.parentId?categories.find((x)=>x.id===selected.parentId):selected;const client=getAuthClient();const images=await Promise.all(product.media.map(async(media)=>{const signed=await client.storage.from("product-media").createSignedUrl(media.objectPath,3600);return{id:media.id,src:signed.data?.signedUrl??"",name:media.originalFilename??"Product image",local:false};}));return{id:product.id,version:product.version,title:product.title,category:(parent?.name??"") as ListingFormData["category"],subcategory:selected?.parentId?selected.name:"",description:product.description,price:product.price===null?"":String(product.price),quantity:product.quantity===null?"":String(product.quantity),sku:product.sku??"",sectionId:product.sectionId??undefined,tags:[],images,attributes:Object.fromEntries(product.attributes.map((a)=>[a.label,Array.isArray(a.value)?a.value.join(", "):String(a.value)])),variants:[],delivery:product.delivery??"",cancellation:product.cancellation??"",returns:product.returns??"",status:product.status};}

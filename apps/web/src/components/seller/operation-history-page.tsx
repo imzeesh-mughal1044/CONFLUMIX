@@ -1,45 +1,83 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { useEffect,useMemo,useRef,useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { PublicShell } from "@/components/public/public-shell";
-import { readAuthSession } from "@/lib/auth";
-import { assessRollback,executeRollback,readManagedListings,readOperationHistory } from "@/services/listing-management";
-import { readSellerSetup } from "@/services/seller-setup";
-import type { OperationHistoryRecord,RollbackAssessment,RollbackResult } from "@/types/listing-management";
+import {
+  executeBulkRollback, getBulkHistoryDetail, listBulkHistory, previewBulkRollback,
+  type BulkHistoryDetail, type BulkHistoryItem, type BulkRollbackPreview,
+} from "@/services/product-api";
 
-const labels={"set-price":"Price Update","set-quantity":"Quantity Update",deactivate:"Listing Deactivation",archive:"Archive Operation",export:"Export Selected Records",rollback:"Rollback"} as const;
-export function OperationHistoryPage(){
-  const [history,setHistory]=useState<OperationHistoryRecord[]|null>(null),[authorized,setAuthorized]=useState<boolean|null>(null),[selected,setSelected]=useState<OperationHistoryRecord|null>(null),[assessment,setAssessment]=useState<RollbackAssessment|null>(null),[rollbackResult,setRollbackResult]=useState<RollbackResult|null>(null),[stale,setStale]=useState(false),[rollingBack,setRollingBack]=useState(false);
-  const sellerRef=useRef("Sound & Form"),detailsRef=useRef<HTMLDialogElement>(null),rollbackRef=useRef<HTMLDialogElement>(null),confirmRef=useRef<HTMLDialogElement>(null);
-  const refresh=()=>setHistory(readOperationHistory(sellerRef.current));
-  useEffect(()=>{void readAuthSession().then((session)=>setAuthorized(Boolean(session)));queueMicrotask(()=>{const setup=readSellerSetup();sellerRef.current=setup.storeName||"Sound & Form";refresh()})},[]);
-  const summary=useMemo(()=>{const records=history??[];return{total:records.length,completed:records.filter((i)=>i.status==="completed").length,partial:records.filter((i)=>i.status==="partial").length,rollback:records.filter((i)=>i.rollbackState==="available"||i.rollbackState==="partial-available").length,restored:records.filter((i)=>i.rollbackState==="rolled-back"||i.rollbackState==="partially-rolled-back").length}},[history]);
-  function openDetails(record:OperationHistoryRecord){setSelected(record);detailsRef.current?.showModal()}
-  function openRollback(record:OperationHistoryRecord){const next=assessRollback(record,readManagedListings(record.seller));setSelected(record);setAssessment(next);setStale(false);rollbackRef.current?.showModal()}
-  function requestConfirm(){if(!assessment?.valid)return;confirmRef.current?.showModal()}
-  function confirmRollback(){if(!assessment||rollingBack)return;const current=assessRollback(assessment.operation,readManagedListings(assessment.operation.seller));if(JSON.stringify(current.snapshot)!==JSON.stringify(assessment.snapshot)){setAssessment(current);setStale(true);confirmRef.current?.close();return}setRollingBack(true);const result=executeRollback(current);setRollbackResult(result);setRollingBack(false);confirmRef.current?.close();rollbackRef.current?.close();refresh()}
-  if(history===null||authorized===null)return <PublicShell><div className="history-page page-container"><p className="management-loading" role="status">Loading operation history…</p></div></PublicShell>;
-  if(!authorized)return <PublicShell><State title="Sign in to view operation history." detail="This activity belongs to the private seller workspace."/></PublicShell>;
+const operationLabels: Record<string, string> = {
+  set_price: "Price update", set_quantity: "Quantity update", deactivate: "Deactivation",
+  archive: "Archive", import: "Import", export: "Export", rollback: "Rollback",
+};
+
+export function OperationHistoryPage() {
+  const [history, setHistory] = useState<BulkHistoryItem[] | null>(null);
+  const [selected, setSelected] = useState<BulkHistoryItem | null>(null);
+  const [detail, setDetail] = useState<BulkHistoryDetail | null>(null);
+  const [preview, setPreview] = useState<BulkRollbackPreview | null>(null);
+  const [rollbackId, setRollbackId] = useState<string | null>(null);
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const detailDialog = useRef<HTMLDialogElement>(null);
+  const rollbackDialog = useRef<HTMLDialogElement>(null);
+
+  const refresh = useCallback(async () => {
+    try { setHistory(await listBulkHistory()); setError(""); }
+    catch (cause) { setError(cause instanceof Error ? cause.message : "Operation history could not be loaded."); setHistory([]); }
+  }, []);
+  useEffect(() => { queueMicrotask(() => { void refresh(); }); }, [refresh]);
+
+  async function openDetail(record: BulkHistoryItem) {
+    setBusy(true); setError("");
+    try { setDetail(await getBulkHistoryDetail(record.operationId)); setSelected(record); detailDialog.current?.showModal(); }
+    catch (cause) { setError(cause instanceof Error ? cause.message : "Operation details could not be loaded."); }
+    finally { setBusy(false); }
+  }
+
+  async function openRollback(record: BulkHistoryItem) {
+    setBusy(true); setError("");
+    try {
+      const assessment = await previewBulkRollback(record.operationId);
+      setPreview(assessment); setSelected(record); setRollbackId(crypto.randomUUID());
+      rollbackDialog.current?.showModal();
+    } catch (cause) { setError(cause instanceof Error ? cause.message : "Rollback preview could not be loaded."); }
+    finally { setBusy(false); }
+  }
+
+  async function confirmRollback() {
+    if (!selected || !rollbackId || !preview?.eligible || busy) return;
+    setBusy(true); setError("");
+    try {
+      // Recheck the authoritative snapshot immediately before executing.
+      const fresh = await previewBulkRollback(selected.operationId);
+      setPreview(fresh);
+      if (fresh.consumed || !fresh.eligible || JSON.stringify(fresh.items) !== JSON.stringify(preview.items)) {
+        setError("Product values changed. Review the refreshed rollback preview before confirming again.");
+        return;
+      }
+      const result = await executeBulkRollback(selected.operationId, rollbackId);
+      setMessage(`${result.restored} product values restored; ${result.skipped} skipped. Rollback ID: ${result.operationId}`);
+      rollbackDialog.current?.close(); setPreview(null); setRollbackId(null);
+      await refresh();
+    } catch (cause) { setError(cause instanceof Error ? cause.message : "Rollback could not be completed."); }
+    finally { setBusy(false); }
+  }
+
   return <PublicShell><div className="history-page page-container">
-    <header className="history-header"><div><Link className="management-back" href="/dashboard/new-products/products">← Manage products</Link><p className="section-kicker">New Product operations</p><h1>Operation History</h1><p>Review product-management operations, inspect what changed, and restore eligible values when it is safe.</p></div><button className="button button--secondary" type="button" onClick={refresh}>Refresh history</button></header>
-    {rollbackResult&&<div className="management-result" role="status"><span>Rollback recorded: {rollbackResult.restored} restored, {rollbackResult.skipped} skipped, {rollbackResult.failed} failed.</span><button type="button" aria-label="Dismiss result" onClick={()=>setRollbackResult(null)}>×</button></div>}
-    <section className="history-summary" aria-label="History summary"><Summary label="Total operations" value={summary.total}/><Summary label="Completed" value={summary.completed}/><Summary label="Partial" value={summary.partial}/><Summary label="Rollback available" value={summary.rollback}/><Summary label="Restored operations" value={summary.restored}/></section>
-    {!history.length?<div className="management-empty"><h2>No operation history yet.</h2><p>Completed bulk operations and rollback results will appear here.</p><Link className="button button--primary" href="/dashboard/new-products/products">Manage products</Link></div>:<><div className="history-table-wrap"><table className="history-table"><thead><tr><th>Date</th><th>Operation</th><th>Changed</th><th>Skipped</th><th>Status</th><th>Rollback</th><th>Actor</th><th>Actions</th></tr></thead><tbody>{history.map((record)=><HistoryRow key={record.id} record={record} onDetails={()=>openDetails(record)} onRollback={()=>openRollback(record)}/>)}</tbody></table></div><div className="history-cards">{history.map((record)=><HistoryCard key={record.id} record={record} onDetails={()=>openDetails(record)} onRollback={()=>openRollback(record)}/>)}</div></>}
-    <dialog ref={detailsRef} className="history-dialog" onClose={()=>setSelected(null)}>{selected&&<><DialogHead title="Operation details" close={()=>detailsRef.current?.close()}/><div className="detail-meta"><Info label="Operation ID" value={selected.id}/><Info label="Type" value={labels[selected.type]}/><Info label="Executed" value={formatDate(selected.executedAt)}/><Info label="Actor" value={selected.actor}/><Info label="Status" value={selected.status}/><Info label="Selected" value={String(selected.selectedIds.length)}/></div>{selected.originalOperationId&&<p className="linked-operation">Original operation: {selected.originalOperationId}</p>}<h3>Record results</h3>{selected.changes.length?<div className="history-change-list">{selected.changes.map((change)=><article key={`${change.productId}-${change.field}`}><Image src={change.image} alt="" width={52} height={52}/><div><strong>{change.productTitle}</strong><span>{change.productId} · {change.field}</span></div><p>{formatValue(change.before,change.field)} → {formatValue(change.after,change.field)}</p><span>{change.restored?"Restored":"Applied"}</span></article>)}</div>:<p className="dashboard-empty">This operation did not modify product fields.</p>}{selected.skipped.length>0&&<div className="history-skips"><h3>Skipped records</h3>{selected.skipped.map((item)=><p key={item.productId}><strong>{item.productTitle}:</strong> {item.reason}</p>)}</div>}</>}</dialog>
-    <dialog ref={rollbackRef} className="history-dialog history-dialog--rollback" onClose={()=>{setAssessment(null);setStale(false)}}>{assessment&&<><DialogHead title="Review rollback" close={()=>rollbackRef.current?.close()}/><p>Original operation <strong>{assessment.operation.id}</strong> · {labels[assessment.operation.type]}</p>{stale&&<div className="stale-warning" role="alert"><div><strong>Rollback preview refreshed</strong><p>Affected values changed while this review was open. Review the updated eligibility before confirming again.</p></div></div>}<div className="rollback-counts"><Summary label="Originally changed" value={assessment.operation.changes.length}/><Summary label="Eligible now" value={assessment.eligible.length}/><Summary label="Will be skipped" value={assessment.excluded.length}/></div><h3>Values to restore</h3>{assessment.eligible.length?<div className="rollback-list">{assessment.eligible.map((item)=><article key={item.change.productId}><strong>{item.change.productTitle}</strong><span>{formatValue(item.current,item.change.field)} → {formatValue(item.change.before,item.change.field)}</span></article>)}</div>:<p className="dashboard-empty">No records can be safely restored.</p>}{assessment.excluded.length>0&&<div className="history-skips"><h3>Protected or unavailable records</h3>{assessment.excluded.map((item)=><p key={item.change.productId}><strong>{item.change.productTitle}:</strong> {item.reason}</p>)}</div>}<div className="dialog-actions"><button className="button button--secondary" type="button" onClick={()=>rollbackRef.current?.close()}>Cancel</button><button className="button button--primary" type="button" disabled={!assessment.valid} onClick={requestConfirm}>Confirm Rollback</button></div></>}</dialog>
-    <dialog ref={confirmRef} className="confirmation-dialog"><p className="section-kicker">Final rollback confirmation</p><h2>Confirm and roll back?</h2><p>{assessment?.eligible.length??0} records will have their affected values restored. {assessment?.excluded.length??0} records will be skipped. Newer changes to affected values remain protected.</p><div><button className="button button--secondary" type="button" onClick={()=>confirmRef.current?.close()}>Return to preview</button><button className="button button--primary" type="button" disabled={rollingBack} onClick={confirmRollback}>{rollingBack?"Restoring…":"Confirm and Roll Back"}</button></div></dialog>
+    <header className="history-header"><div><Link className="management-back" href="/dashboard/new-products/bulk-preview">← Bulk Operations</Link><p className="section-kicker">TROVE seller center</p><h1>Operation History</h1><p>Server-recorded changes and guarded rollback for your store.</p></div><button className="button button--secondary" type="button" onClick={() => void refresh()}>Refresh history</button></header>
+    {message && <p className="management-result" role="status">{message}</p>}
+    {error && <p className="preview-blocker" role="alert">{error}</p>}
+    {history === null ? <p className="management-loading" role="status">Loading operation history…</p> : <>
+      <section className="history-summary" aria-label="History summary"><Summary label="Operations" value={history.length}/><Summary label="Completed" value={history.filter(item => item.status === "completed").length}/><Summary label="Rolled back" value={history.filter(item => item.rolledBack).length}/></section>
+      {history.length === 0 ? <div className="management-empty"><h2>No recorded operations yet.</h2><p>Execute a bulk action to see its audit record here.</p><Link className="button button--primary" href="/dashboard/new-products/bulk-preview">Start Bulk Operation</Link></div> : <div className="history-table-wrap"><table className="history-table"><thead><tr><th>Date</th><th>Operation</th><th>Changed</th><th>Status</th><th>Rollback</th><th>Actions</th></tr></thead><tbody>{history.map(record => <tr key={record.operationId}><td>{new Date(record.executedAt ?? record.createdAt).toLocaleString("en-PK")}</td><td><strong>{operationLabels[record.operationType] ?? record.operationType}</strong><small>{record.operationId}</small></td><td>{record.changed}</td><td>{record.status}</td><td>{record.rolledBack ? "Completed" : ["set_price","set_quantity","deactivate","archive"].includes(record.operationType) ? "Available if unchanged" : "Not applicable"}</td><td><div className="history-actions"><button type="button" disabled={busy} onClick={() => void openDetail(record)}>View Details</button>{!record.rolledBack && record.status === "completed" && ["set_price","set_quantity","deactivate","archive"].includes(record.operationType) && <button type="button" disabled={busy} onClick={() => void openRollback(record)}>Review Rollback</button>}</div></td></tr>)}</tbody></table></div>}
+    </>}
+    <dialog ref={detailDialog} className="history-dialog" onClose={() => { setDetail(null); setSelected(null); }}><div className="bulk-dialog__heading"><h2>Operation details</h2><button type="button" aria-label="Close details" onClick={() => detailDialog.current?.close()}>×</button></div>{selected && <p>{operationLabels[selected.operationType] ?? selected.operationType} · {selected.operationId}</p>}{detail?.items.length ? <div className="history-change-list">{detail.items.map(item => <article key={item.productId}><div><strong>{item.title}</strong><span>{item.productId}</span></div><p>{JSON.stringify(item.before)} → {JSON.stringify(item.after)}</p><span>{item.outcome}</span></article>)}</div> : <p>No per-product changes were recorded.</p>}</dialog>
+    <dialog ref={rollbackDialog} className="history-dialog history-dialog--rollback" onClose={() => { setPreview(null); setSelected(null); }}><div className="bulk-dialog__heading"><h2>Review rollback</h2><button type="button" aria-label="Close rollback preview" onClick={() => rollbackDialog.current?.close()}>×</button></div>{preview && <><p>Restore only values that still match the completed operation. Changes made afterward are excluded.</p><div className="rollback-counts"><Summary label="Eligible" value={preview.eligible}/><Summary label="Excluded" value={preview.excluded}/></div><div className="rollback-list">{preview.items.map(item => <article key={item.productId}><strong>{item.title}</strong><span>{String(item.current)} → {String(item.before)}</span><small>{item.eligible ? "Eligible" : item.reason}</small></article>)}</div><div className="dialog-actions"><button className="button button--secondary" type="button" onClick={() => rollbackDialog.current?.close()}>Cancel</button><button className="button button--primary" type="button" disabled={busy || !preview.eligible || preview.consumed} onClick={() => void confirmRollback()}>{busy ? "Checking…" : "Confirm Rollback"}</button></div></>}</dialog>
   </div></PublicShell>;
 }
-function HistoryRow({record,onDetails,onRollback}:{record:OperationHistoryRecord;onDetails:()=>void;onRollback:()=>void}){return <tr><td>{formatDate(record.executedAt)}</td><td><strong>{labels[record.type]}</strong><small>{record.id}</small></td><td>{record.changes.length}</td><td>{record.skipped.length}</td><td><Badge value={record.status}/></td><td><Badge value={rollbackLabel(record)}/></td><td>{record.actor}</td><td><div className="history-actions"><button type="button" onClick={onDetails}>View Details</button>{canRollback(record)&&<button type="button" onClick={onRollback}>Roll Back Eligible Changes</button>}</div></td></tr>}
-function HistoryCard(props:{record:OperationHistoryRecord;onDetails:()=>void;onRollback:()=>void}){const{record,onDetails,onRollback}=props;return <article className="history-card"><time dateTime={record.executedAt}>{formatDate(record.executedAt)}</time><h2>{labels[record.type]}</h2><p>{record.id}</p><dl><div><dt>Changed</dt><dd>{record.changes.length}</dd></div><div><dt>Skipped</dt><dd>{record.skipped.length}</dd></div><div><dt>Status</dt><dd><Badge value={record.status}/></dd></div><div><dt>Rollback</dt><dd><Badge value={rollbackLabel(record)}/></dd></div></dl><div className="history-actions"><button type="button" onClick={onDetails}>View Details</button>{canRollback(record)&&<button type="button" onClick={onRollback}>Roll Back Eligible Changes</button>}</div></article>}
-function Summary({label,value}:{label:string;value:number}){return <article><span>{label}</span><strong>{value}</strong></article>}
-function Badge({value}:{value:string}){return <span className="history-badge">{value.replaceAll("-"," ")}</span>}
-function Info({label,value}:{label:string;value:string}){return <div><span>{label}</span><strong>{value}</strong></div>}
-function DialogHead({title,close}:{title:string;close:()=>void}){return <div className="bulk-dialog__heading"><div><p className="section-kicker">Seller operation record</p><h2>{title}</h2></div><button type="button" onClick={close} aria-label={`Close ${title}`}>×</button></div>}
-function State({title,detail}:{title:string;detail:string}){return <div className="store-state page-container"><p className="section-kicker">Operation history</p><h1>{title}</h1><p>{detail}</p><Link className="button button--primary" href="/dashboard/new-products/products">Return to products</Link></div>}
-function canRollback(record:OperationHistoryRecord){return record.type!=="export"&&record.type!=="rollback"&&(record.rollbackState==="available"||record.rollbackState==="partial-available"||record.rollbackState==="partially-rolled-back")&&record.changes.some((change)=>!change.restored)}
-function rollbackLabel(record:OperationHistoryRecord){return record.type==="rollback"?"not reversible":record.rollbackState}
-function formatDate(value:string){return new Intl.DateTimeFormat("en-PK",{dateStyle:"medium",timeStyle:"short"}).format(new Date(value))}
-function formatValue(value:unknown,field:string){if(value===undefined)return"Unavailable";return field==="price"?`PKR ${Number(value).toLocaleString("en-PK")}`:String(value)}
+
+function Summary({ label, value }: { label: string; value: number }) { return <article><span>{label}</span><strong>{value}</strong></article>; }

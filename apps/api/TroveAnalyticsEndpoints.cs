@@ -15,7 +15,31 @@ public static class TroveAnalyticsEndpoints
         group.MapGet("/products/{identifier}", ProductAsync);
         app.MapGet("/api/seller/trove/dashboard/analytics", SellerDashboardAsync)
             .RequireAuthorization().RequireRateLimiting("seller");
+        app.MapPost("/api/seller/trove/import-quality", ImportQualityAsync)
+            .RequireAuthorization().RequireRateLimiting("seller");
         return app;
+    }
+
+    private sealed record ImportQualityPayload(JsonElement Rows, string? IdentifierColumn, string[] ValidationStatuses, string[]? NumericColumns);
+
+    private static async Task<IResult> ImportQualityAsync(
+        ClaimsPrincipal user, ProfileStore profiles, IHttpClientFactory clients,
+        IConfiguration configuration, ImportQualityPayload payload, CancellationToken cancellationToken)
+    {
+        var profile = await profiles.EnsureAsync(user, cancellationToken);
+        if (profile is null) return Results.Unauthorized();
+        if (profile.Status is "suspended" or "deleted" || !profile.SellerAccess.HasSellerWorkspace)
+            return Results.Forbid();
+        if (payload.Rows.ValueKind != JsonValueKind.Array || payload.Rows.GetArrayLength() > 500 ||
+            payload.ValidationStatuses.Length > 500 || payload.IdentifierColumn?.Length > 120 ||
+            payload.NumericColumns?.Length > 20 || payload.NumericColumns?.Any(column => column.Length > 120) is true)
+            return Results.BadRequest(new { error = "Invalid import dataset." });
+        return await ForwardAsync(clients, configuration, "/v1/trove/import-quality", new {
+            rows = payload.Rows,
+            identifier_column = payload.IdentifierColumn,
+            validation_statuses = payload.ValidationStatuses,
+            numeric_columns = payload.NumericColumns ?? [],
+        }, cancellationToken);
     }
 
     private static async Task<IResult> SellerDashboardAsync(
@@ -111,7 +135,7 @@ public static class TroveAnalyticsEndpoints
             await using var reader = await command.ExecuteReaderAsync(cancellationToken);
             while (await reader.ReadAsync(cancellationToken))
                 products.Add(new { id = reader.GetGuid(0).ToString(), status = reader.GetString(1),
-                    stock_quantity = reader.GetInt32(2), category = reader.GetString(3) });
+                    stock_quantity = reader.IsDBNull(2) ? (int?)null : reader.GetInt32(2), category = reader.GetString(3) });
         }
 
         var returns = new List<object>();
@@ -248,7 +272,7 @@ public static class TroveAnalyticsEndpoints
         }, cancellationToken);
     }
 
-    private static async Task<IResult> ForwardAsync(IHttpClientFactory clients, IConfiguration configuration, string path, object payload, CancellationToken token)
+    internal static async Task<IResult> ForwardAsync(IHttpClientFactory clients, IConfiguration configuration, string path, object payload, CancellationToken token)
     {
         var options = configuration.GetSection(AnalyticsOptions.SectionName).Get<AnalyticsOptions>() ?? new();
         if (!Uri.TryCreate(options.BaseUrl, UriKind.Absolute, out var baseUri)) return Unavailable("analytics_not_configured");

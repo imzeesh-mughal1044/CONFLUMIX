@@ -19,21 +19,35 @@ public static class TrovePublicProductEndpoints
         await using var connection = await db.DataSource.OpenConnectionAsync(ct);
         await using var command = connection.CreateCommand();
         command.CommandText = """
-            select p.id,p.store_id,p.section_id,p.title,p.description,p.price,p.stock_quantity,p.created_at,
-                   s.name,coalesce(c.name,cc.name,'Uncategorized'),m.id,a.object_path
+            select p.id,p.store_id,p.section_id,p.title,p.description,coalesce(offer.price,p.price),p.stock_quantity,p.created_at,
+                   s.name,coalesce(c.name,cc.name,'Uncategorized'),m.id,a.object_path,p.price,offer.name,offer.end_date
             from app.product_listing p join app.store s on s.id=p.store_id and s.status='active'
             join app.seller_participation sp on sp.seller_profile_id=p.seller_profile_id and sp.mode='trove' and sp.status='active'
             left join ref.category c on c.id=p.category_id
             left join app.seller_custom_category cc on cc.id=p.custom_category_id
                    left join app.product_media m on m.listing_id=p.id and m.is_primary
                    left join app.uploaded_asset a on a.id=m.asset_id and a.deleted_at is null and a.bucket='product-media'
+            left join lateral (
+                with candidate as (
+                    select distinct promotion.id,promotion.name,promotion.end_date,
+                        round(case when promotion.discount_type='percentage'
+                            then p.price*(1-promotion.discount_value/100)
+                            else p.price-promotion.discount_value end,0) as price
+                    from app.promotion promotion
+                    join app.promotion_scope scope on scope.promotion_id=promotion.id and scope.store_id=p.store_id
+                    where promotion.store_id=p.store_id and promotion.enabled
+                      and (now() at time zone 'Asia/Karachi')::date between promotion.start_date and promotion.end_date
+                      and (scope.product_listing_id=p.id or scope.category_id=p.category_id)
+                      and p.price>0 and (promotion.discount_type<>'fixed' or promotion.discount_value<p.price)
+                ) select name,end_date,price from candidate where (select count(*) from candidate)=1
+            ) offer on true
             where p.status='published' and (@store is null or p.store_id=@store)
             order by p.published_at desc,p.id limit 100;
             """;
         command.Parameters.Add("store", NpgsqlTypes.NpgsqlDbType.Uuid).Value = (object?)storeId ?? DBNull.Value;
         var rows = new List<object>();
         await using var reader = await command.ExecuteReaderAsync(ct);
-        while (await reader.ReadAsync(ct)) {var id=reader.GetGuid(0);rows.Add(new { id,storeId=reader.GetGuid(1),sectionId=reader.IsDBNull(2)?(Guid?)null:reader.GetGuid(2),title=reader.GetString(3),description=reader.GetString(4),price=reader.GetDecimal(5),quantity=reader.GetInt32(6),createdAt=reader.GetDateTime(7),seller=reader.GetString(8),category=reader.GetString(9),imageUrl=reader.IsDBNull(10)?null:$"/api/trove/products/{id}/images/{reader.GetGuid(10)}",mediaPath=reader.IsDBNull(11)?null:reader.GetString(11) });}
+        while (await reader.ReadAsync(ct)) {var id=reader.GetGuid(0);rows.Add(new { id,storeId=reader.GetGuid(1),sectionId=reader.IsDBNull(2)?(Guid?)null:reader.GetGuid(2),title=reader.GetString(3),description=reader.GetString(4),price=reader.GetDecimal(5),quantity=reader.GetInt32(6),createdAt=reader.GetDateTime(7),seller=reader.GetString(8),category=reader.GetString(9),imageUrl=reader.IsDBNull(10)?null:$"/api/trove/products/{id}/images/{reader.GetGuid(10)}",mediaPath=reader.IsDBNull(11)?null:reader.GetString(11),originalPrice=reader.GetDecimal(12),promotionLabel=reader.IsDBNull(13)?null:reader.GetString(13),promotionEndDate=reader.IsDBNull(14)?(DateOnly?)null:reader.GetFieldValue<DateOnly>(14) });}
         return Results.Ok(rows);
     }
 
@@ -43,13 +57,28 @@ public static class TrovePublicProductEndpoints
         await using var connection = await db.DataSource.OpenConnectionAsync(ct);
         await using var command = connection.CreateCommand();
         command.CommandText = """
-            select p.id,p.store_id,p.section_id,p.title,p.description,p.price,p.stock_quantity,p.created_at,
-                   s.name,coalesce(c.name,cc.name,'Uncategorized'),p.delivery_terms,p.cancellation_terms,p.return_terms,m.id
+            select p.id,p.store_id,p.section_id,p.title,p.description,coalesce(offer.price,p.price),p.stock_quantity,p.created_at,
+                   s.name,coalesce(c.name,cc.name,'Uncategorized'),p.delivery_terms,p.cancellation_terms,p.return_terms,m.id,
+                   p.price,offer.name,offer.end_date
             from app.product_listing p join app.store s on s.id=p.store_id and s.status='active'
             join app.seller_participation sp on sp.seller_profile_id=p.seller_profile_id and sp.mode='trove' and sp.status='active'
             left join ref.category c on c.id=p.category_id
             left join app.seller_custom_category cc on cc.id=p.custom_category_id
             left join app.product_media m on m.listing_id=p.id and m.is_primary
+            left join lateral (
+                with candidate as (
+                    select distinct promotion.id,promotion.name,promotion.end_date,
+                        round(case when promotion.discount_type='percentage'
+                            then p.price*(1-promotion.discount_value/100)
+                            else p.price-promotion.discount_value end,0) as price
+                    from app.promotion promotion
+                    join app.promotion_scope scope on scope.promotion_id=promotion.id and scope.store_id=p.store_id
+                    where promotion.store_id=p.store_id and promotion.enabled
+                      and (now() at time zone 'Asia/Karachi')::date between promotion.start_date and promotion.end_date
+                      and (scope.product_listing_id=p.id or scope.category_id=p.category_id)
+                      and p.price>0 and (promotion.discount_type<>'fixed' or promotion.discount_value<p.price)
+                ) select name,end_date,price from candidate where (select count(*) from candidate)=1
+            ) offer on true
             where p.id=@id and p.status='published';
             """;
         command.Parameters.AddWithValue("id",id);
@@ -57,7 +86,7 @@ public static class TrovePublicProductEndpoints
         await using (var reader = await command.ExecuteReaderAsync(ct))
         {
             if (!await reader.ReadAsync(ct)) return Results.NotFound();
-            product = new { id,storeId=reader.GetGuid(1),sectionId=reader.IsDBNull(2)?(Guid?)null:reader.GetGuid(2),title=reader.GetString(3),description=reader.GetString(4),price=reader.GetDecimal(5),quantity=reader.GetInt32(6),createdAt=reader.GetDateTime(7),seller=reader.GetString(8),category=reader.GetString(9),delivery=reader.IsDBNull(10)?null:reader.GetString(10),cancellation=reader.IsDBNull(11)?null:reader.GetString(11),returns=reader.IsDBNull(12)?null:reader.GetString(12),imageUrl=reader.IsDBNull(13)?null:$"/api/trove/products/{id}/images/{reader.GetGuid(13)}" };
+            product = new { id,storeId=reader.GetGuid(1),sectionId=reader.IsDBNull(2)?(Guid?)null:reader.GetGuid(2),title=reader.GetString(3),description=reader.GetString(4),price=reader.GetDecimal(5),quantity=reader.GetInt32(6),createdAt=reader.GetDateTime(7),seller=reader.GetString(8),category=reader.GetString(9),delivery=reader.IsDBNull(10)?null:reader.GetString(10),cancellation=reader.IsDBNull(11)?null:reader.GetString(11),returns=reader.IsDBNull(12)?null:reader.GetString(12),imageUrl=reader.IsDBNull(13)?null:$"/api/trove/products/{id}/images/{reader.GetGuid(13)}",originalPrice=reader.GetDecimal(14),promotionLabel=reader.IsDBNull(15)?null:reader.GetString(15),promotionEndDate=reader.IsDBNull(16)?(DateOnly?)null:reader.GetFieldValue<DateOnly>(16) };
         }
         await using var details = connection.CreateCommand();
         details.CommandText = """

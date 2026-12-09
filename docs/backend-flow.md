@@ -152,3 +152,27 @@ workspace sandbox returned `/health/db` with `database:true`; the sandboxed
 instance could not reach port 5432. The current quality-page render defect was
 frontend-only and required no API, schema, or authorization change.
 
+## BE-NPM-06 promotion flow (2026-12-09)
+
+Seller JWT and active-store resolution protect promotion list, eligible products, read-only preview, create/edit, deactivate and audit history. The API validates store ownership, configured scope, discount amount, date range, deterministic overlap and a preview fingerprint; confirmation revalidates in a locked transaction. Base product price remains in `app.product_listing`; public reads derive today's single effective price. A database trigger guards product changes against invalid enabled promotions. `/api/seller/trove/promotions/analytics` sends bounded, seller-scoped records to Python for descriptive analysis. Hosted migrations `20261208203250` and `20261208203339` are applied. Local API/database health returned 200, anonymous promotion access 401, and authenticated demo activation/price/history/deactivation passed.
+
+Eligible-product reads now include the store-owned shop section ID/name and paginate 100 rows so the seller can select all or individual listings within each section. The existing 100-scope API bound remains in force. This is not buyer eligibility: there is no authoritative purchase/favourite/checkout backend to apply the requested customer-specific 7%/5%/3% offers safely. Public promotions must not impersonate those conditional offers.
+
+## BE-NPM-05 transfer integration (2026-12-08, hosted migration applied)
+
+Seller JWT/profile/store checks protect bulk history, guarded rollback, import
+preview/execute and export. Import revalidates rows server-side, keeps missing
+draft price/quantity/category as NULL, writes accepted products and audit rows
+in one transaction, validates mapped typed attributes against the category,
+and scopes SKU duplicates to the seller store. Reusing an
+owned operation ID returns the prior result rather than inserting again.
+The export query is store-scoped, supports bounded search/status filters and
+quotes CSV cells against spreadsheet
+formula execution. The Python quality gateway only computes descriptive
+statistics and never mutates product data. Opt-in import filling is recomputed
+by the API and recorded with the import operation. Hosted migration
+`20261208182054` passed schema and privilege postflight. API and database
+health, authenticated import/bulk previews, export, import-quality gateway and
+seller dashboard analytics passed read-only checks. Import execution and
+rollback persistence remain unverified.
+

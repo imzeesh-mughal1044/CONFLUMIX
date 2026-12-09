@@ -141,6 +141,10 @@ supabase/
 | `docs/backend-flow.md` | Backend/API/analytics/data flow (see companion doc) |
 | `apps/api/TroveProductEndpoints.cs` | BE-NPM-03 authenticated TROVE draft, edit, media, quality and publication API |
 | `apps/api/TrovePublicProductEndpoints.cs` | Published-only catalogue/storefront reads and guarded public image delivery |
+| `apps/api/TroveTransferEndpoints.cs` | BE-NPM-05 owner-scoped import validation/execution and export |
+| `services/analytics/src/import_quality.py` | NPM-12 descriptive dataset-quality analysis, without operational imputation |
+| `supabase/migrations/20261208182054_be_npm_05_import_drafts.sql` | Hosted BE-NPM-05 nullable private-draft schema, version `20261208182054` |
+| `tests/integration/be_npm_05_readonly.py` | Authenticated read-only import, bulk-preview, history, and export checks using sibling demo CSV fixtures |
 | `apps/web/src/services/product-api.ts` | Authenticated product persistence, category resolution and private-media integration |
 | `apps/web/src/services/public-product-api.ts`, `apps/web/src/components/seller/seller-products-live.tsx` | Public product adapter and owner-scoped seller listing view |
 | `supabase/migrations/20261207042923_be_npm_03_product_listing_integration.sql` | Product category ownership, typed attribute values and private product-media Storage |
@@ -153,6 +157,8 @@ supabase/
 | `docs/api/`, `docs/architecture/`, `docs/diagrams/`, `docs/project-management/`, `docs/testing/` | Supporting/placeholder documentation areas |
 
 ## Boundaries
+
+BE-NPM-06 additions: `apps/api/TrovePromotionEndpoints.cs` (seller-scoped promotion lifecycle and analytics gateway), `apps/web/src/services/promotion-api.ts`, `apps/web/src/components/seller/promotion-management-page.tsx` and `promotion-analytics-panel.tsx`, `services/analytics/src/promotion_analytics.py`, and [promotion database note](database/BE_NPM_06_PROMOTIONS.md).
 
 - Frontend owns UI and client interaction; backend must own business rules, authz, and persistence when implemented.
 - Analytics is a separate Python service; frontend must not use it as a backend substitute.

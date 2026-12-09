@@ -1,0 +1,4667 @@
+CONFLUMIX 
+Master Frontend Page & UI Components Blueprint 
+Project: CONFLUMIX 
+Tagline: The Multi-Mode Marketplace for Local Exchange 
+Document Type: Master Frontend Planning Blueprint 
+Purpose: Permanent reference for frontend development, UI/UX planning, page implementation 
+prompts, team coordination, and final project verification. 
+ 
+1. PURPOSE AND SCOPE OF THIS 
+BLUEPRINT 
+This document defines the proposed frontend pages, page sections, navigation, cards, forms, 
+buttons, actions, and important UI states for CONFLUMIX. 
+It is intended to be reused throughout development. When a page is implemented, its 
+corresponding section should be used as the reference for the implementation prompt and 
+reviewed against the finished UI. 
+1.1 Core Product Concept 
+CONFLUMIX is a unified multi-mode marketplace built around the principle: 
+One platform, multiple forms of value exchange, one shared data ecosystem. 
+The four marketplace modes are: 
+1. New Product Marketplace 
+2. Reuse / Old Product Marketplace 
+3. Task & Soft Skills Marketplace 
+4. Donation & Social Impact Network 
+Local marketplace discovery is a shared platform capability, not a fifth marketplace mode. 
+1.2 Frontend Technology 
+● Next.js 
+● React 
+● TypeScript 
+● Tailwind CSS 
+● Reusable UI components 
+● Responsive desktop, tablet, and mobile layouts 
+● ASP.NET Core Web API as the main application backend 
+● Supabase PostgreSQL and Supabase Auth for the agreed database and authentication 
+architecture 
+● Python FastAPI analytics service for supported Data Science functionality 
+1.3 Page Classification 
+● Core: Required for the initial functional application. 
+● Conditional: Needed when the corresponding workflow or user role is implemented. 
+● Future-ready: A planned extension or later-phase capability that must not be mistaken 
+for a completed initial requirement. 
+The exact route names in this document are proposed conventions. They can be adjusted 
+during implementation, but the underlying page responsibilities and agreed product behavior 
+should remain consistent. 
+ 
+2. SHARED DESIGN AND NAVIGATION 
+SYSTEM 
+Before developing individual marketplace pages, the team should establish a shared visual and 
+component system. All four modes should use the same platform identity while maintaining 
+clear mode-specific distinctions. 
+2.1 Global Header 
+Component ID: UI-COM-001 
+Classification: Core 
+Elements 
+● CONFLUMIX logo and wordmark. 
+● Home link. 
+● Marketplace mode navigation: 
+○ New Products 
+○ Reuse / Old Products 
+○ Tasks & Skills 
+○ Donations 
+● Global search entry point. 
+● Location selector or current locality indicator. 
+● Notifications icon. 
+● User avatar or account menu. 
+● Primary action button, such as “Post a Listing” or “Create Opportunity,” depending on the 
+current mode. 
+Interactions 
+● Clicking the logo returns the user to the homepage. 
+● Clicking a mode navigates to its landing page. 
+● Clicking the location control opens a locality-selection interface. 
+● Clicking the avatar opens account-related navigation. 
+● The primary action adapts to the selected mode and the user's permissions. 
+● On smaller screens, the header collapses into a mobile menu without losing essential 
+navigation. 
+Important Rule 
+The global header should not become a different, independently designed header for every 
+marketplace. Mode-specific actions may change, but the shared platform navigation remains 
+consistent. 
+2.2 Global Footer 
+Component ID: UI-COM-002 
+Classification: Core 
+Sections 
+● CONFLUMIX logo and short description. 
+● Marketplace links. 
+● User account links. 
+● Help and support. 
+● Safety and responsible-exchange information. 
+● Privacy Policy. 
+● Terms and Conditions. 
+● Contact information or a support contact route. 
+● Copyright notice. 
+Buttons and Links 
+● Explore New Products 
+● Explore Reuse 
+● Browse Tasks 
+● Explore Donations 
+● Sign In 
+● Create Account 
+● Help & Support 
+● Privacy Policy 
+● Terms & Conditions 
+Legal and support pages must contain actual approved content before being presented as 
+finalized policies. 
+2.3 Shared Breadcrumbs 
+Component ID: UI-COM-003 
+Classification: Core for nested pages 
+Examples: 
+● Home → New Products → Electronics → Product Details 
+● Home → Reuse → Furniture → Item Details 
+● Home → Tasks → Design → Task Details 
+● Home → Donations → Education → Resource Details 
+Breadcrumbs help users understand where they are and navigate back to relevant categories. 
+2.4 Shared Search Interface 
+Component ID: UI-COM-004 
+Classification: Core 
+Elements 
+● Search input. 
+● Search icon. 
+● Clear-search button. 
+● Search suggestions, when supported. 
+● Search results count. 
+● Empty-results message. 
+● Recent search history, if implemented. 
+● Optional locality filter. 
+Behavior 
+● Search behavior is appropriate to the current marketplace mode. 
+● Search results use the relevant entity type: products, used items, tasks, or donation 
+resources. 
+● Filters and sorting should be compatible with the selected mode. 
+● The system must not display fabricated search results or pretend that unsupported 
+suggestions are functional. 
+2.5 Shared UI Components 
+The following reusable components should be designed once and reused throughout the 
+application. 
+● Primary button 
+● Secondary button 
+● Text link 
+● Icon button 
+● Search bar 
+● Filter panel 
+● Sort dropdown 
+● Category card 
+● Product card 
+● Used-item card 
+● Task card 
+● Donation-resource card 
+● Seller or organization card 
+● User avatar 
+● Verification badge 
+● Status badge 
+● Price display 
+● Location indicator 
+● Rating and review summary 
+● Image gallery 
+● File and image uploader 
+● Form input 
+● Select dropdown 
+● Checkbox and radio controls 
+● Date and time selector 
+● Quantity selector 
+● Pagination or load-more control 
+● Empty state 
+● Loading skeleton 
+● Error message 
+● Success message 
+● Confirmation dialog 
+● Detail sidebar 
+● Activity timeline 
+● Table 
+● Statistics card 
+● Chart container 
+● Notification item 
+● Tabs 
+● Modal or drawer 
+ 
+3. AUTHENTICATION AND ACCOUNT 
+ACCESS 
+Authentication should be established early because most marketplace workflows depend on a 
+shared user identity. 
+PAGE AUTH-01 — Sign In 
+Suggested route: /auth/login 
+Classification: Core 
+Purpose 
+Allow existing users to access their CONFLUMIX account. 
+Page Layout 
+● CONFLUMIX logo. 
+● Welcome heading. 
+● Short sign-in description. 
+● Sign-in form. 
+● Link to account registration. 
+● Link to password recovery. 
+● Link to relevant platform terms and privacy information. 
+Form Fields 
+● Email address. 
+● Password. 
+● Show/hide password control. 
+● Optional “Remember me” checkbox, if supported. 
+Buttons 
+● Sign In 
+● Forgot Password? 
+● Create an Account 
+● Return to Home 
+Validation and States 
+● Required-field validation. 
+● Invalid email-format message. 
+● Incorrect credentials message. 
+● Account unavailable or unverified message when applicable. 
+● Loading state while authentication is processed. 
+● Clear success or failure feedback. 
+Behavior 
+● Authenticate through the agreed authentication architecture. 
+● Redirect users to an appropriate destination after successful login. 
+● Preserve the requested destination when a user must sign in before accessing a 
+protected page. 
+● Do not expose passwords or authentication secrets in the frontend. 
+ 
+PAGE AUTH-02 — Create Account 
+Suggested route: /auth/register 
+Classification: Core 
+Purpose 
+Create a shared CONFLUMIX account usable across all four marketplace modes. 
+Page Sections 
+● Welcome heading. 
+● Account registration form. 
+● Password guidance. 
+● Terms and privacy acknowledgement. 
+● Link to existing-account login. 
+Form Fields 
+● Full name. 
+● Email address. 
+● Password. 
+● Confirm password. 
+● Optional contact number, if included in the approved account requirements. 
+● Required agreement to the applicable terms and privacy notice. 
+Buttons 
+● Create Account 
+● Sign In Instead 
+● Return to Home 
+Validation 
+● Required fields. 
+● Valid email format. 
+● Password requirements. 
+● Password confirmation match. 
+● Duplicate email or existing account error. 
+● Required agreement acknowledgement. 
+Behavior 
+● Create one shared account, not a separate account for each mode. 
+● Allow the user to access different marketplace modes according to the same identity and 
+permissions. 
+● Do not require a separate profile setup for every role. 
+● Show the next appropriate step after registration. 
+ 
+PAGE AUTH-03 — Email Verification / Account Confirmation 
+Suggested route: /auth/verify-email 
+Classification: Conditional on the configured authentication flow 
+Elements 
+● Confirmation icon or illustration. 
+● “Check your email” heading. 
+● Explanation of the verification step. 
+● Masked email address, if available. 
+● Resend-verification action. 
+● Return-to-login link. 
+Buttons 
+● Resend Verification Email 
+● Back to Sign In 
+● Continue, if verification is already complete 
+States 
+● Verification pending. 
+● Verification successful. 
+● Verification link expired. 
+● Verification failed. 
+● Resend request processing. 
+ 
+PAGE AUTH-04 — Forgot Password 
+Suggested route: /auth/forgot-password 
+Classification: Core 
+Elements 
+● Page heading. 
+● Short instructions. 
+● Email input. 
+● Submission feedback. 
+Buttons 
+● Send Reset Link 
+● Back to Sign In 
+Behavior 
+● Submit a password-recovery request. 
+● Display a safe confirmation message without unnecessarily revealing whether an 
+account exists. 
+● Provide a clear recovery path. 
+ 
+PAGE AUTH-05 — Reset Password 
+Suggested route: /auth/reset-password 
+Classification: Core 
+Fields 
+● New password. 
+● Confirm new password. 
+● Password visibility toggle. 
+Buttons 
+● Reset Password 
+● Back to Sign In 
+States 
+● Valid reset session. 
+● Expired or invalid reset link. 
+● Password updated. 
+● Submission error. 
+ 
+PAGE AUTH-06 — Access Restricted / Sign-In Required 
+Suggested route: /auth/required or handled through protected-route redirection 
+Classification: Core behavior; separate page optional 
+Elements 
+● Explanation that the requested action requires an account or authenticated session. 
+● Return destination, when relevant. 
+● Login and registration links. 
+Buttons 
+● Sign In 
+● Create Account 
+● Return to Previous Page 
+ 
+4. SHARED PUBLIC DISCOVERY PAGES 
+PAGE PUB-01 — Homepage 
+Suggested route: / 
+Classification: Core 
+Purpose 
+Introduce CONFLUMIX as one unified platform and guide users to the four marketplace modes. 
+Section 1: Hero 
+● Main heading explaining the platform's unified exchange concept. 
+● Short supporting description. 
+● Primary button: Explore Marketplace. 
+● Secondary button: Explore All Modes. 
+● Search bar. 
+● Locality selector or locality prompt. 
+Section 2: Four Marketplace Mode Cards 
+Card A — New Product Marketplace 
+● Product-related image or illustration. 
+● Title. 
+● Short description. 
+● Button: Explore New Products. 
+Card B — Reuse / Old Product Marketplace 
+● Used, pre-owned, refurbished, and surplus-item imagery. 
+● Title. 
+● Short description. 
+● Button: Explore Reuse. 
+Card C — Task & Soft Skills Marketplace 
+● Digital tasks and short-term problem-solving imagery. 
+● Title. 
+● Short description. 
+● Button: Explore Tasks. 
+Card D — Donation & Social Impact Network 
+● Resource sharing and community-support imagery. 
+● Title. 
+● Short description. 
+● Button: Explore Donations. 
+Section 3: Local Discovery 
+● Location-based discovery heading. 
+● Selected locality. 
+● Relevant listings from supported modes. 
+● Button: Explore Nearby. 
+● Optional mode filter. 
+Section 4: Featured or Recent Activity 
+● Featured products. 
+● Recently listed used items. 
+● Recently published tasks. 
+● Recent donation resources or urgent needs, where appropriate. 
+Only display sections backed by available data. If no content exists, show a meaningful empty 
+state rather than fabricated listings. 
+Section 5: How CONFLUMIX Works 
+● Discover opportunities or resources. 
+● Select the appropriate marketplace mode. 
+● Communicate or initiate the relevant workflow. 
+● Complete the applicable transaction, task, or handover. 
+● Contribute to a shared local exchange ecosystem. 
+Section 6: Platform Explanation 
+● Explain the four different forms of exchange. 
+● Explain how the platform shares account identity and discovery infrastructure. 
+● Avoid unsupported claims that no other platform offers similar functionality. 
+Section 7: Call to Action 
+● Button: Create Account. 
+● Button: Explore Marketplace. 
+Footer 
+Use the shared global footer. 
+ 
+PAGE PUB-02 — Unified Marketplace Explorer 
+Suggested route: /marketplace 
+Classification: Core 
+Purpose 
+Provide a central discovery page for users who want to explore CONFLUMIX without starting 
+inside a particular mode. 
+Header 
+● Page title. 
+● Short platform description. 
+● Global search. 
+● Locality selector. 
+Mode Tabs or Cards 
+● All Modes. 
+● New Products. 
+● Reuse. 
+● Tasks. 
+● Donations. 
+Filters 
+● Marketplace mode. 
+● Locality. 
+● Category, where applicable. 
+● Listing status or availability, where applicable. 
+Result Cards 
+Each result card should show the relevant information for its entity type rather than forcing all 
+four modes into an identical card layout. 
+Buttons 
+● View Details. 
+● Open Marketplace Mode. 
+● Clear Filters. 
+● Load More or Navigate Pages. 
+Important Behavior 
+● The selected mode should be visible. 
+● A user should not confuse a donation request with a product listing or a task. 
+● Shared discovery must preserve each mode's individual business rules. 
+ 
+PAGE PUB-03 — Global Search Results 
+Suggested route: /search?q=... 
+Classification: Core 
+Elements 
+● Search query. 
+● Search input. 
+● Mode tabs. 
+● Result count. 
+● Relevant filters. 
+● Sorting options. 
+● Search result cards. 
+● Pagination or load-more control. 
+Mode Tabs 
+● All. 
+● New Products. 
+● Reuse. 
+● Tasks. 
+● Donations. 
+Empty State 
+● Message explaining that no matching results were found. 
+● Button to clear filters. 
+● Button to modify the search. 
+● Optional suggestions based on the actual supported categories. 
+Behavior 
+Global search should combine discovery across modes only where the backend supports it. 
+Mode-specific filters and results must remain semantically correct. 
+ 
+PAGE PUB-04 — Local Discovery 
+Suggested route: /discover 
+Classification: Core shared capability 
+Purpose 
+Help users explore relevant products, used items, tasks, and donation resources in a selected 
+locality. 
+Page Sections 
+● Location heading. 
+● Current locality. 
+● Location-selection control. 
+● Mode selector. 
+● Local discovery results. 
+● Available filters. 
+● Empty state for areas without relevant results. 
+Cards 
+● Product cards. 
+● Used-item cards. 
+● Task cards. 
+● Donation-resource cards. 
+Buttons 
+● Change Location. 
+● Explore This Mode. 
+● View Details. 
+● Clear Filters. 
+Important Boundary 
+The initial implementation can use locality or neighborhood information. Real-time GPS tracking, 
+fleet routing, or complex map-based logistics are not required by this blueprint. 
+ 
+5. NEW PRODUCT MARKETPLACE 
+5.1 New Product Navigation 
+The New Product Marketplace should have a consistent local navigation structure. 
+Navigation Items 
+● Overview. 
+● Browse Products. 
+● Categories. 
+● Offers or Promotions, when available. 
+● My Store / Seller Dashboard, for eligible users. 
+● Orders, for relevant users. 
+● List New Product, for eligible sellers. 
+Shared Page Elements 
+● New Product Marketplace title or breadcrumb. 
+● Search products input. 
+● Category navigation. 
+● Locality filter when relevant. 
+● Product listing grid. 
+● Sort control. 
+● Pagination or load-more control. 
+ 
+PAGE NPM-01 — New Product Marketplace Landing Page 
+Suggested route: /new-products 
+Classification: Core 
+Hero Section 
+● Heading: Explore New Products. 
+● Short explanation of the marketplace. 
+● Search products field. 
+● Category shortcut cards. 
+● Button: Browse All Products. 
+● Button: Sell New Products, where appropriate. 
+Category Cards 
+The categories should be configurable and reflect the actual product data. 
+Possible examples: 
+● Electronics. 
+● Home and Furniture. 
+● Fashion. 
+● Appliances. 
+● Accessories. 
+● Other supported categories. 
+These are illustrative category examples, not a fixed mandatory category taxonomy. 
+Featured Products 
+Each product card should display, where available: 
+● Product image. 
+● Product title. 
+● Price. 
+● Category. 
+● Seller or store name. 
+● Seller verification indicator, if applicable. 
+● Stock or availability status. 
+● Relevant variant information. 
+● Button or link: View Product. 
+● Optional Add to Cart action. 
+Additional Sections 
+● Recently added products. 
+● Relevant promotions. 
+● Category-specific discovery. 
+● Local products, where location information is available. 
+Buttons 
+● Search. 
+● Browse All. 
+● View Product. 
+● View Store. 
+● List New Product. 
+ 
+PAGE NPM-02 — Browse All New Products 
+Suggested route: /new-products/browse 
+Classification: Core 
+Page Header 
+● Page title. 
+● Number of matching products. 
+● Search bar. 
+● Active-filter indicators. 
+Filters 
+● Category. 
+● Minimum and maximum price. 
+● Availability or stock status. 
+● Seller or store, where supported. 
+● Product attributes appropriate to the selected category. 
+● Locality, where applicable. 
+Sorting 
+● Newest. 
+● Price: Low to High. 
+● Price: High to Low. 
+● Other deterministic sort options supported by the backend. 
+Product Grid 
+Each card contains: 
+● Image. 
+● Title. 
+● Price. 
+● Category. 
+● Seller name. 
+● Availability indicator. 
+● Relevant product variant information. 
+● View Product button. 
+● Add to Cart button, if applicable. 
+Interactions 
+● Apply filters. 
+● Remove individual filters. 
+● Clear all filters. 
+● Change sorting. 
+● Open product details. 
+● Add an eligible product to the cart. 
+● Move through pages or load additional results. 
+States 
+● Loading. 
+● No matching products. 
+● Network or server error. 
+● Product no longer available. 
+● Filter validation or query error. 
+ 
+PAGE NPM-03 — Product Details 
+Suggested route: /new-products/[productId] 
+Classification: Core 
+Section 1: Product Media 
+● Main product image. 
+● Thumbnail gallery. 
+● Image enlargement, if implemented. 
+● Alternative image text for accessibility. 
+Section 2: Product Information 
+● Product name. 
+● Price. 
+● Product category. 
+● Description. 
+● Structured specifications. 
+● Available variations. 
+● Stock status. 
+● Seller/store information. 
+● Relevant delivery, cancellation, or return terms. 
+Section 3: Purchase Controls 
+● Variant selector. 
+● Quantity selector. 
+● Stock availability. 
+● Add to Cart. 
+● Buy / Continue to Checkout, if implemented. 
+Section 4: Seller Information 
+● Seller name. 
+● Store link. 
+● Verification status. 
+● Relevant seller history or reviews, if available. 
+● Seller policies. 
+Section 5: Purchase Confidence Summary 
+This is one of the New Product Marketplace's differentiating features. 
+Display explainable evidence such as: 
+● Listing completeness. 
+● Seller verification status. 
+● Stock-information freshness. 
+● Availability of delivery and return terms. 
+● Match between the buyer's stated requirements and product specifications. 
+● Relevant return-pattern warnings, only when sufficient reliable data exists. 
+UI Requirements 
+● Clearly distinguish verified facts from warnings and missing information. 
+● Do not display an arbitrary confidence percentage. 
+● Do not imply that a seller or product is guaranteed to be trustworthy. 
+● Do not display a warning based on an insufficient sample. 
+Section 6: Category-Specific Requirement Check 
+Allow the buyer to provide relevant requirements when the category supports structured 
+matching. 
+Examples: 
+● Electronics: supported model, connector, wattage, or compatibility. 
+● Furniture: dimensions or available space. 
+● Clothing: size or fit requirements. 
+● Other categories: their configured structured attributes. 
+Components 
+● Requirement input controls. 
+● Match summary. 
+● Compatible attributes. 
+● Mismatch indicators. 
+● Missing-information indicators. 
+● Explanation of the result. 
+Section 7: Requirement-Aware Alternatives 
+● Alternative product cards. 
+● Requirement-match indicator. 
+● Price. 
+● Availability. 
+● Button: View Alternative. 
+Prioritize products that satisfy the user's stated requirements. If no suitable alternatives exist, 
+provide a clear message or relevant related products. 
+Section 8: Reviews and Return Information 
+● Ratings and reviews, where available. 
+● Structured return reasons, when supported. 
+● Relevant issue summaries, where sufficient data exists. 
+Section 9: Related Products 
+● Relevant product cards. 
+● Button: View Product. 
+ 
+PAGE NPM-04 — Create New Product Listing 
+Suggested route: /new-products/sell/new 
+Classification: Core for seller workflows 
+Purpose 
+Allow an eligible seller to create a new-product listing. 
+Form Sections 
+A. Basic Information 
+● Product title. 
+● Category. 
+● Subcategory, if supported. 
+● Description. 
+● Product images. 
+B. Pricing and Availability 
+● Price. 
+● Available quantity. 
+● Stock status. 
+● SKU or internal product identifier, if supported. 
+● Applicable variations. 
+C. Structured Product Attributes 
+● Category-specific fields. 
+● Product specifications. 
+● Supported compatibility attributes. 
+● Size, dimensions, or other relevant properties. 
+D. Seller and Fulfilment Information 
+● Seller/store reference. 
+● Available delivery or handover information, as supported. 
+● Cancellation and return terms, where applicable. 
+E. Listing Preview 
+● Preview product card. 
+● Preview product details. 
+● Display validation errors. 
+● Highlight missing important information. 
+Buttons 
+● Save Draft. 
+● Preview Listing. 
+● Publish Listing. 
+● Cancel. 
+Validation 
+● Required title. 
+● Valid price. 
+● Valid quantity. 
+● Required category fields. 
+● Supported image formats and size limits. 
+● Required attributes for the selected category. 
+● Clear publication failure feedback. 
+Behavior 
+● A listing must not become active if required validation fails. 
+● Listing status must be controlled by the backend. 
+● The UI should communicate whether the listing is a draft, pending review, active, or 
+otherwise unavailable. 
+Seller Eligibility and Category Selection 
+● Before opening a new listing form, verify that the user has completed New Product seller 
+setup. 
+● If setup is incomplete, explain the missing step and provide a link to Seller Center Setup. 
+● The category selector must display only the parent categories configured by the seller. 
+● The subcategory selector must display only subcategories configured under the chosen 
+parent category. 
+● Do not allow a seller to publish a listing using an unconfigured category or subcategory. 
+● When the parent category changes, update the category-specific fields accordingly. 
+● When a predefined subcategory is selected, display the parent-category fields and the 
+selected subcategory-specific fields. 
+● If the seller selects a configured custom category or subcategory, use its saved attribute 
+template. 
+● Allow product-specific custom attributes and variations without modifying the reusable 
+category template. 
+Product Media 
+● Allow up to 20 product photos. 
+● Require at least one photo before publishing the listing. 
+● Allow up to one optional video. 
+● Identify the primary product photo in the listing preview. 
+● Provide controls to add, remove, reorder, and preview photos. 
+● Provide a control to add or remove the optional video. 
+● Validate supported formats and file-size limits according to the implemented upload 
+rules. 
+● Display validation errors beside the affected media controls. 
+Listing Validation 
+● Validate all mandatory common fields. 
+● Validate required fields from the selected parent category. 
+● Validate required fields from the selected subcategory, if one is selected. 
+● Validate custom category or subcategory fields using their saved definitions. 
+● Prevent publication when required fields or the mandatory product photo are missing. 
+● Do not silently discard entered values when changing a category. Where fields no longer 
+apply, clearly indicate which values will not carry forward and require the appropriate 
+user action before discarding them. 
+Seller Setup Navigation 
+If the seller has no completed setup, show a message such as: 
+Complete your New Product seller setup and select your product categories before 
+creating a listing. 
+Button: Complete Seller Setup. 
+ 
+ 
+PAGE NPM-04A — Seller Onboarding and Unified Store 
+Setup 
+Suggested route: /dashboard/seller-center/setup 
+Classification: Core for New Product and Reuse seller workflows 
+Purpose 
+Provide one shared Seller Center where a user can establish the seller identity and configure 
+access to the New Product Marketplace and Reuse Marketplace before publishing listings. 
+CONFLUMIX must continue to use one shared user account. Enabling multiple marketplace 
+modes must not create disconnected accounts or duplicate seller identities. 
+Section 1: Seller Center Entry 
+The page must be accessible through the user's Personal Dashboard and the 
+seller-management navigation. 
+Display: 
+● Page heading: Seller Center Setup 
+● Short explanation that seller setup is required before publishing New Product or Reuse 
+listings. 
+● Setup status for each supported selling mode. 
+● Completion status for seller identity, store information, and category configuration. 
+● A clear indication of which configuration step is incomplete. 
+● Link to return to the Personal Dashboard. 
+Show setup cards for: 
+New Product Marketplace 
+● Status: Not Started, Incomplete, or Complete. 
+● Action: Set Up New Product Selling. 
+● Link to New Product category configuration. 
+Reuse Marketplace 
+● Status: Not Started, Incomplete, or Complete. 
+● Action: Set Up Reuse Selling. 
+● Link to Reuse category configuration. 
+The status must reflect actual setup data. Do not display a completed status merely because 
+the user opened the page. 
+Section 2: Seller Identity 
+Ask the user to select a supported seller type: 
+● Individual 
+● Business / Organization 
+Collect the necessary seller and store information: 
+● Seller or business name. 
+● Store / shop display name, where applicable. 
+● Store logo or profile image, where applicable. 
+● Short store description. 
+● Contact information required for the selling workflow. 
+● City or locality. 
+● Business details when the selected seller type requires them. 
+● Verification status, when verification is supported. 
+● Store information needed for public seller display. 
+Use conditional form fields so that business-specific inputs appear only when the user selects 
+Business / Organization. 
+Clearly distinguish the shared CONFLUMIX account identity from the public-facing store or 
+seller display information. 
+Section 3: New Product Selling Setup 
+The user must configure the New Product Marketplace before creating a New Product listing. 
+Required configuration 
+● Select at least one parent product category. 
+● For each selected parent category, optionally select one or more of its available 
+predefined subcategories. 
+● Allow the user to review all selected categories and subcategories. 
+● Provide a link to configure custom categories or subcategories, where required. 
+● Display the number of enabled parent categories and subcategories. 
+● Explain that only configured categories and subcategories can be selected while 
+creating a listing. 
+The user must not be allowed to complete New Product seller setup without selecting at least 
+one parent category. 
+Category selection behavior 
+● A subcategory may be selected only under its correct parent category. 
+● Selecting a parent category makes that category's defined attributes available for its 
+listings. 
+● If a subcategory is configured and selected for a listing, the relevant parent-category 
+attributes and subcategory-specific attributes must both be applied. 
+● Sellers may return later to add more categories or subcategories. 
+● Newly added categories must become available to future listings after their configuration 
+is complete. 
+Actions 
+● Select Categories. 
+● Configure Subcategories. 
+● Configure Custom Category. 
+● Review Setup. 
+● Save Setup. 
+● Continue to Category Configuration. 
+● Return to Seller Center. 
+Section 4: Reuse Selling Setup 
+Reuse selling must use the same shared CONFLUMIX user and seller identity rather than 
+creating a second independent seller account. 
+Required configuration 
+● Select at least one Reuse product category. 
+● Display the selected categories. 
+● Allow the seller to add further categories later. 
+● Provide a link to the Reuse category-attribute configuration. 
+● Explain that the Reuse Marketplace has no subcategory selection. 
+● Explain that Reuse listing fields are determined by the selected Reuse category. 
+Important seller-identity rule 
+A seller who sells New Products through a business or store may also list old products in the 
+Reuse Marketplace as an individual, according to the agreed project rule. The user must not 
+create a second independent Reuse business seller account under the same email and shop 
+identity. 
+The interface must communicate this limitation clearly. It must not silently create duplicate seller 
+accounts or duplicate stores. 
+Section 5: Category Configuration Links 
+Provide the following routes or navigation links: 
+● New Product category configuration: 
+/dashboard/seller-center/new-products/categories 
+● Reuse category configuration: /dashboard/seller-center/reuse/categories 
+Each configuration page must return to the same Seller Center and shared seller identity. 
+Category selection must remain mode-specific: New Product categories and Reuse categories 
+are different catalogues. 
+Section 6: Setup Completion Summary 
+Display a summary containing: 
+● Seller type. 
+● Seller or store display name. 
+● Enabled selling modes. 
+● Configured New Product categories. 
+● Configured New Product subcategories. 
+● Configured Reuse categories. 
+● Any missing required setup information. 
+● Current setup status for each selling mode. 
+Completion rule: The seller can create listings only in a selling mode whose required seller 
+setup and category configuration are complete. 
+Section 7: Validation and User Feedback 
+● Require all mandatory seller identity fields. 
+● Require at least one category for each selling mode that the user enables. 
+● Prevent a subcategory from being configured without its parent category. 
+● Prevent New Product listing access when required seller setup is incomplete. 
+● Prevent Reuse listing access when required Reuse setup is incomplete. 
+● Display clear field-level validation messages. 
+● Display a clear explanation when the user cannot proceed. 
+● Preserve previously saved inputs when returning to edit the setup. 
+● Provide loading, success, empty, and error states as applicable. 
+● Do not show a false success message when the operation has not actually succeeded. 
+Section 8: Soft Skills Boundary 
+The Task & Soft Skills Marketplace does not require a seller store, freelancer profile, or seller 
+onboarding flow. 
+Users may use the shared CONFLUMIX account to post tasks through the existing task 
+workflow. They do not have to complete New Product or Reuse seller setup before posting a 
+task. 
+Provide direct dashboard actions for: 
+● Post a Task. 
+● My Posted Tasks. 
+● My Proposals. 
+These actions must remain separate from Seller Center setup. 
+PAGE NPM-04B — New Product Category and Attribute 
+Configuration 
+Suggested route: /dashboard/seller-center/new-products/categories 
+Classification: Core for New Product seller setup 
+Insert after: PAGE NPM-04A and before the existing PAGE NPM-04 
+Purpose 
+Allow sellers to choose the New Product categories they support, configure optional 
+subcategories, and define custom categories or subcategories when the predefined catalogue is 
+insufficient. 
+This page establishes the category configuration used by the New Product listing-creation and 
+editing forms. 
+Section 1: Category Configuration Overview 
+Display: 
+● Page heading: New Product Categories & Attributes 
+● Short explanation that category configuration controls which categories are available 
+during listing creation. 
+● List or grid of configured parent categories. 
+● Number of configured parent categories. 
+● Number of configured subcategories. 
+● Category setup status. 
+● Search categories control, when useful. 
+● Button: Add Category. 
+● Button: Save Changes. 
+● Link: Return to Seller Center. 
+The predefined parent categories below must be represented in the category catalogue. 
+Section 2: Predefined Parent Categories and Attributes 
+The selected parent category determines the parent-category attributes available to its listings. 
+A selected predefined subcategory adds its own subcategory-specific attributes. 
+1. Mobiles & Tablets 
+Optional subcategories: Smartphones, Feature Phones, Tablets, Mobile Accessories. 
+Parent-category attributes: Brand, Model, Screen Size, Storage Capacity, Color, Battery 
+Capacity, Connectivity, Warranty. 
+Smartphones: RAM, Processor, Operating System, Camera Specifications, SIM Type, Network 
+Support. 
+Feature Phones: SIM Type, Network Support, Physical Keyboard Type, Memory Card Support. 
+Tablets: RAM, Processor, Operating System, Wi-Fi / Cellular, Stylus Support. 
+Mobile Accessories: Accessory Type, Compatible Brand, Compatible Model, Material, Wired / 
+Wireless. 
+2. Computers & Laptops 
+Optional subcategories: Laptops, Desktop PCs, Monitors, Computer Components, Computer 
+Accessories. 
+Parent-category attributes: Brand, Model, Color, Connectivity, Warranty. 
+Laptops: Processor, RAM, Storage Capacity, Storage Type, GPU, Screen Size, Display 
+Resolution, Operating System, Battery Capacity. 
+Desktop PCs: Processor, RAM, Storage Capacity, Storage Type, GPU, Operating System, 
+Power Supply. 
+Monitors: Screen Size, Resolution, Refresh Rate, Panel Type, Response Time, Ports. 
+Computer Components: Component Type, Compatibility, Technical Specifications, Power 
+Requirements. 
+Computer Accessories: Accessory Type, Compatibility, Wired / Wireless, Interface Type. 
+3. Electronics & Smart Devices 
+Optional subcategories: Televisions, Audio Devices, Cameras, Smart Watches, Smart Home 
+Devices. 
+Parent-category attributes: Brand, Model, Color, Connectivity, Power Source, Warranty. 
+Televisions: Screen Size, Display Type, Resolution, Refresh Rate, Smart TV Platform, HDMI / 
+USB Ports. 
+Audio Devices: Audio Device Type, Wired / Wireless, Battery Life, Bluetooth Version, 
+Microphone Available. 
+Cameras: Camera Type, Sensor Resolution, Lens Type, Video Resolution, Storage Support. 
+Smart Watches: Display Size, Operating System Compatibility, Battery Life, Health Sensors, 
+Water Resistance. 
+Smart Home Devices: Device Type, Smart Platform Compatibility, Control Method, Power 
+Requirements. 
+4. Gaming 
+Optional subcategories: Gaming Consoles, Video Games, Gaming PCs, Controllers, Gaming 
+Accessories. 
+Parent-category attributes: Brand, Model, Platform, Compatibility, Color, Warranty. 
+Gaming Consoles: Console Type, Storage Capacity, Resolution Support, Included Controllers. 
+Video Games: Game Title, Genre, Platform, Age Rating, Game Format. 
+Gaming PCs: Processor, RAM, Storage, GPU, Operating System. 
+Controllers: Controller Type, Wired / Wireless, Supported Platforms. 
+Gaming Accessories: Accessory Type, Compatible Platform, Connectivity Type. 
+5. Clothing & Fashion 
+Optional subcategories: Men's Clothing, Women's Clothing, Kids' Clothing, Shoes, Bags & 
+Accessories. 
+Parent-category attributes: Brand, Color, Material, Size, Target Audience, Style, Pattern. 
+Men's Clothing: Clothing Type, Fit, Sleeve Type, Neck / Collar Type. 
+Women's Clothing: Clothing Type, Fit, Sleeve Type, Length. 
+Kids' Clothing: Clothing Type, Age Group, Fit. 
+Shoes: Shoe Type, Shoe Size, Sole Material, Closure Type. 
+Bags & Accessories: Product Type, Dimensions, Material, Closure Type. 
+6. Jewelry & Watches 
+Optional subcategories: Men's Watches, Women's Watches, Fashion Jewelry, Fine Jewelry, 
+Jewelry Accessories. 
+Parent-category attributes: Brand, Material, Color, Style, Target Audience, Warranty. 
+Subcategory-specific attributes: Product Type, Dial Type, Strap Material, Movement Type, 
+Gemstone Type, Metal Type, Size, Water Resistance. 
+7. Beauty & Personal Care 
+Optional subcategories: Skincare, Makeup, Hair Care, Fragrances, Grooming, Personal Care. 
+Parent-category attributes: Brand, Product Type, Size / Volume, Target Audience, Ingredients, 
+Expiry Date. 
+Subcategory-specific attributes: Skin Type, Hair Type, Shade, Fragrance Type, Application 
+Type, Formulation, SPF Rating. 
+8. Home & Living 
+Optional subcategories: Furniture, Home Décor, Bedding, Bathroom Products, Storage & 
+Organization. 
+Parent-category attributes: Brand, Material, Color, Dimensions, Style, Room Type. 
+Subcategory-specific attributes: Furniture Type, Assembly Required, Maximum Load, Décor 
+Type, Bedding Size, Storage Capacity, Mounting Type. 
+9. Kitchen & Dining 
+Optional subcategories: Cookware, Dinnerware, Kitchen Tools, Food Storage, Drinkware. 
+Parent-category attributes: Brand, Material, Color, Dimensions, Capacity. 
+Subcategory-specific attributes: Cookware Type, Heat Source Compatibility, Number of Pieces, 
+Microwave Safe, Dishwasher Safe, Storage Type. 
+10. Home Appliances 
+Optional subcategories: Refrigerators, Washing Machines, Air Conditioners, Vacuum Cleaners, 
+Small Appliances. 
+Parent-category attributes: Brand, Model, Power / Wattage, Voltage, Energy Rating, Color, 
+Warranty. 
+Subcategory-specific attributes: Capacity, Appliance Type, Cooling Capacity, Washing Capacity, 
+Installation Type, Number of Functions / Modes. 
+11. Sports & Fitness 
+Optional subcategories: Fitness Equipment, Exercise Accessories, Team Sports, Racket Sports, 
+Sports Accessories. 
+Parent-category attributes: Brand, Sport Type, Material, Size, Target User, Weight. 
+Subcategory-specific attributes: Equipment Type, Maximum User Weight, Skill Level, Racket 
+Size, Resistance Level, Indoor / Outdoor Use. 
+12. Outdoor & Travel 
+Optional subcategories: Camping Equipment, Hiking Equipment, Outdoor Gear, Luggage, 
+Travel Accessories. 
+Parent-category attributes: Brand, Material, Color, Size, Weight, Water Resistance. 
+Subcategory-specific attributes: Capacity, Number of Persons, Luggage Size, Number of 
+Compartments, Weather Resistance, Maximum Load. 
+13. Automotive & Motorbike 
+Optional subcategories: Car Parts, Motorcycle Parts, Car Accessories, Motorcycle Accessories, 
+Car Care, Automotive Electronics. 
+Parent-category attributes: Brand, Product Type, Compatible Vehicle Make / Model / Year, 
+Warranty. 
+Subcategory-specific attributes: Part Number, Part Type, Material, Installation Type, Voltage, 
+Electronic Connectivity, Care Product Type. 
+14. Baby & Kids 
+Optional subcategories: Baby Gear, Feeding Products, Nursery Products, Kids Clothing, Baby 
+Care. 
+Parent-category attributes: Brand, Age Group, Material, Color, Size, Target Age. 
+Subcategory-specific attributes: Product Type, Maximum Weight, Capacity, Safety Features, 
+Clothing Size, Care Product Type. 
+15. Toys & Games 
+Optional subcategories: Educational Toys, Dolls, Action Figures, Building Toys, Board Games, 
+Outdoor Toys. 
+Parent-category attributes: Brand, Age Range, Material, Product Type, Number of Players. 
+Subcategory-specific attributes: Educational Skill, Number of Pieces, Character / Theme, 
+Battery Required, Game Duration, Indoor / Outdoor Use. 
+16. Books & Media 
+Optional subcategories: Books, Educational Books, Magazines, Comics, Physical Media. 
+Parent-category attributes: Title, Author / Creator, Language, Publisher, Publication Date, 
+Format. 
+Subcategory-specific attributes: Genre, Number of Pages, ISBN, Academic Level, Edition, 
+Media Type. 
+17. Stationery & Office Supplies 
+Optional subcategories: Notebooks, Writing Supplies, School Supplies, Office Supplies, Office 
+Equipment. 
+Parent-category attributes: Brand, Product Type, Color, Material, Quantity. 
+Subcategory-specific attributes: Paper Size, Number of Pages, Pen / Pencil Type, Ink Color, 
+Equipment Type, Power Requirements. 
+18. Arts, Crafts & Sewing 
+Optional subcategories: Art Supplies, Craft Materials, Sewing Supplies, Fabric, DIY Supplies. 
+Parent-category attributes: Brand, Material, Color, Product Type, Quantity. 
+Subcategory-specific attributes: Art Medium, Fabric Type, Fabric Length / Width, Tool Type, Skill 
+Level. 
+19. Tools & Home Improvement 
+Optional subcategories: Hand Tools, Power Tools, Electrical Supplies, Plumbing Supplies, 
+Hardware. 
+Parent-category attributes: Brand, Tool / Product Type, Material, Dimensions, Warranty. 
+Subcategory-specific attributes: Power Source, Voltage, Wattage, Tool Size, Compatible 
+Accessories, Installation Type. 
+20. Garden & Outdoor Living 
+Optional subcategories: Gardening Tools, Plants & Seeds, Garden Accessories, Outdoor 
+Furniture, Outdoor Décor. 
+Parent-category attributes: Brand, Product Type, Material, Dimensions, Outdoor Suitability. 
+Subcategory-specific attributes: Plant Type, Planting Season, Tool Type, Furniture Type, 
+Weather Resistance, Assembly Required. 
+21. Pet Supplies 
+Optional subcategories: Dog Supplies, Cat Supplies, Bird Supplies, Fish & Aquarium Supplies, 
+Other Pet Supplies. 
+Parent-category attributes: Brand, Product Type, Pet Type, Size, Material, Quantity / Weight. 
+Subcategory-specific attributes: Suitable Pet Size, Food Type, Flavor, Age Group, Aquarium 
+Capacity, Accessory Type. 
+22. Musical Instruments & Audio Gear 
+Optional subcategories: Guitars, Keyboards & Pianos, Drums & Percussion, Studio Equipment, 
+Musical Accessories. 
+Parent-category attributes: Brand, Product Type, Material, Color, Skill Level, Warranty. 
+Subcategory-specific attributes: Instrument Type, Number of Keys, Number of Strings, Acoustic 
+/ Electric, Connectivity, Studio Equipment Type. 
+23. Business & Industrial 
+Optional subcategories: Industrial Tools, Safety Equipment, Packaging Supplies, Commercial 
+Equipment, Business Supplies. 
+Parent-category attributes: Brand, Product Type, Material, Dimensions, Quantity, Warranty. 
+Subcategory-specific attributes: Industrial Use, Power Requirements, Safety Standard, 
+Packaging Type, Load / Capacity, Equipment Specifications. 
+Section 3: Custom Categories and Subcategories 
+Allow a seller to create a custom category if the predefined parent categories do not adequately 
+cover the product. 
+Custom category setup fields 
+● Category name. 
+● Optional description. 
+● Applicable product attributes. 
+● Attribute name. 
+● Data type. 
+● Required or optional status. 
+● Allowed values, where applicable. 
+● Display order. 
+● Validation rules, where applicable. 
+The seller must define the category's attributes during setup. The configured category and its 
+attributes must then be reusable for future listings, rather than requiring the seller to redefine 
+them for every product. 
+Custom subcategory behavior 
+● A custom subcategory belongs to a selected parent category. 
+● It inherits the parent category's attributes. 
+● The seller defines additional non-common attributes for that custom subcategory once 
+during setup. 
+● Those attributes are reused for future listings under that subcategory. 
+Section 4: Attribute Composition Rules 
+For a predefined subcategory, the listing form uses: 
+● Universal listing fields. 
+● Parent-category attributes. 
+● Subcategory-specific attributes. 
+For a custom subcategory, the listing form uses: 
+● Universal listing fields. 
+● Parent-category attributes. 
+● Seller-defined custom subcategory attributes. 
+A seller may also add product-specific custom attributes or product variations, such as Size or 
+Color, when needed for the individual listing. 
+Custom attributes for an individual product must not silently change the standard category or 
+subcategory template. 
+Section 5: Category Management Actions 
+● Add Parent Category. 
+● Select Parent Category. 
+● Add Subcategory. 
+● Select Subcategories. 
+● Configure Attributes. 
+● Add Custom Attribute. 
+● Preview Attribute Form. 
+● Save Configuration. 
+● Cancel. 
+● Return to Seller Center. 
+Section 6: Validation and Behavior 
+● At least one parent category is required to complete New Product seller setup. 
+● Subcategories may be selected only under their parent category. 
+● A custom subcategory inherits its parent's standard attributes. 
+● A custom category or subcategory must have its attribute configuration saved before it 
+can be used for listing creation. 
+● Only configured categories and subcategories appear in the seller's listing form. 
+● Sellers can add categories or subcategories later. 
+● Category-specific fields must be generated from the configured attribute definition, not 
+hard-coded separately into every listing form. 
+● Required attributes must be validated before publication. 
+● Fields that do not apply to an item should remain optional unless configured as essential 
+for that category. 
+● Explain validation errors clearly. 
+● Do not discard a seller's unsaved attribute configuration without warning. 
+ 
+PAGE NPM-05 — Edit Product Listing 
+Suggested route: /new-products/sell/[productId]/edit 
+Classification: Core for seller workflows 
+Elements 
+● Existing product information. 
+● Editable form fields. 
+● Existing images and image-management controls. 
+● Category attributes. 
+● Pricing and quantity controls. 
+● Listing status. 
+● Preview panel. 
+Buttons 
+● Save Changes. 
+● Preview. 
+● Cancel. 
+● Archive or Deactivate, if supported. 
+Behavior 
+● Validate the changes before saving. 
+● Preserve unchanged fields. 
+● Clearly communicate save failures. 
+● Prevent unauthorized editing. 
+● Keep listing activity history where required by the approved product rules. 
+behavior and validation rules. 
+● The seller must have permission to manage the listing. 
+● Display the listing's current parent category and subcategory. 
+● Populate the form with the saved attributes for the existing category configuration. 
+● Use the configured category template when a seller selects a different permitted 
+category. 
+● When a category changes, clearly identify fields that no longer apply. Do not silently 
+discard existing values. 
+● Enforce the same product-media limits as the Create New Product Listing page: 
+maximum 20 photos, at least one photo for publication, and up to one optional video. 
+● Revalidate required common fields, category fields, custom attributes, and media before 
+saving or publishing. 
+● If seller setup no longer permits a category, explain the problem and provide a route to 
+Seller Center category configuration. 
+● Preserve unchanged fields and communicate save failures clearly. 
+ 
+ 
+PAGE NPM-06 — Product Listing Quality Check 
+Suggested route: /new-products/sell/[productId]/quality 
+Classification: Core differentiating capability; may initially be a panel inside the editor 
+Purpose 
+Identify incomplete or inconsistent listings before publication. 
+Components 
+● Overall listing-completeness summary. 
+● Missing-information list. 
+● Invalid-field warnings. 
+● Category-specific attribute checks. 
+● Image or description warnings. 
+● Suggested corrections. 
+Buttons 
+● Fix Issue. 
+● Return to Editor. 
+● Run Check Again. 
+● Continue to Publish. 
+Behavior 
+● Checks should be deterministic and explainable. 
+● A warning must state what is missing or inconsistent. 
+● Do not describe this as an AI quality engine unless a separately approved 
+implementation actually provides one. 
+ 
+PAGE NPM-07 — Seller Storefront 
+Suggested route: /stores/[storeId] 
+Classification: Core where storefronts are part of seller functionality 
+Header 
+● Store name. 
+● Store logo or image. 
+● Seller identity. 
+● Verification indicator. 
+● Store description. 
+● Relevant store policies. 
+Sections 
+● Active products. 
+● Product categories. 
+● Seller ratings or reviews, if available. 
+● Relevant seller history. 
+● Store availability information. 
+Buttons 
+● View Product. 
+● Contact or inquiry action, if supported. 
+● Browse Store Products. 
+● Return to Marketplace. 
+Important Boundary 
+Do not introduce a complete social network, unrestricted chat system, or advanced customer 
+relationship management feature through this page. 
+ 
+PAGE NPM-08 — Seller Dashboard 
+Suggested route: /dashboard/new-products 
+Classification: Core for seller workflows 
+Dashboard Header 
+● Store name. 
+● Seller status. 
+● Quick action: Add Product. 
+Summary Cards 
+● Total active products. 
+● Draft listings. 
+● Out-of-stock products. 
+● Total orders. 
+● Pending orders. 
+● Completed orders. 
+● Returns or reported issues, where applicable. 
+Metrics must be calculated from actual available records. 
+Dashboard Sections 
+● Recent product activity. 
+● Recent orders. 
+● Listing quality warnings. 
+● Low-stock or unavailable-product alerts. 
+● Promotion warnings. 
+● Return-pattern warnings, where sufficient data exists. 
+● Product performance summaries. 
+Quick Actions 
+● Add Product. 
+● Manage Products. 
+● Import Products. 
+● Export Products. 
+● Manage Promotions. 
+● View Orders. 
+● View Analytics. 
+Seller Setup Status 
+Display: 
+● Seller identity and store name. 
+● Seller setup completion status. 
+● Configured New Product category count. 
+● Configured subcategory count. 
+● Incomplete setup items, where applicable. 
+Actions: 
+● Set Up Seller Profile. 
+● Manage Categories. 
+● Manage Custom Categories and Attributes. 
+● View Storefront. 
+● Add Product. 
+When setup is incomplete, make the required setup action prominent and explain why listings 
+cannot yet be published. 
+ 
+PAGE NPM-09 — Manage New Product Listings 
+Suggested route: /dashboard/new-products/products 
+Classification: Core 
+Elements 
+● Search within seller listings. 
+● Status filters. 
+● Category filters. 
+● Sort control. 
+● Product-management table or card list. 
+Table Columns 
+● Selection checkbox. 
+● Product image. 
+● Product name. 
+● SKU or identifier, if supported. 
+● Category. 
+● Price. 
+● Quantity. 
+● Status. 
+● Last updated. 
+● Actions. 
+Row Actions 
+● View. 
+● Edit. 
+● Duplicate, if supported. 
+● Deactivate or archive. 
+● View activity history. 
+Bulk Actions 
+● Update price. 
+● Update quantity. 
+● Change supported status fields. 
+● Export selected records. 
+● Archive eligible records. 
+● Apply configured batch rules. 
+Bulk actions must not execute immediately without the required preview and confirmation steps. 
+ 
+PAGE NPM-10 — Safe Bulk Operation Preview 
+Suggested route: /dashboard/new-products/bulk-preview 
+Classification: Core differentiating capability 
+Purpose 
+Allow sellers to inspect proposed bulk changes before applying them. 
+Components 
+● Selected-record count. 
+● Proposed operation. 
+● Before-and-after values. 
+● Records that will be changed. 
+● Excluded records. 
+● Reasons for exclusion. 
+● Validation warnings. 
+● Expected impact summary. 
+Buttons 
+● Confirm Operation. 
+● Return to Edit Selection. 
+● Cancel Operation. 
+Behavior 
+● Validate current record states. 
+● Clearly identify invalid changes. 
+● Do not silently modify excluded records. 
+● Show a confirmation step before executing changes. 
+ 
+PAGE NPM-11 — Bulk Operation Result and Rollback 
+Suggested route: /dashboard/new-products/activity 
+Classification: Core differentiating capability 
+Sections 
+● Operation history. 
+● Date and time. 
+● Operation type. 
+● Number of records changed. 
+● Number of records skipped. 
+● Operation status. 
+● Actor or account that performed the action. 
+● Available rollback information. 
+Buttons 
+● View Details. 
+● Roll Back Eligible Changes. 
+● Refresh History. 
+Rollback Behavior 
+● Restore only eligible records. 
+● Skip records that have changed since the original operation when restoration would 
+overwrite newer changes. 
+● Explain why a record cannot be restored. 
+● Record rollback results in the activity history. 
+● Do not promise that every operation can always be reversed. 
+ 
+PAGE NPM-12 — Import and Export Products 
+Suggested route: /dashboard/new-products/import-export 
+Classification: Core for agreed bulk-management functionality 
+Import Section 
+● CSV/Excel file uploader. 
+● File-format guidance. 
+● Template download, if provided. 
+● Column-mapping interface, where needed. 
+● Validation summary. 
+● Valid-record count. 
+● Invalid-record count. 
+● Row-level errors. 
+Buttons 
+● Select File. 
+● Validate File. 
+● Preview Import. 
+● Confirm Import. 
+● Cancel Import. 
+Export Section 
+● Export scope selector. 
+● Filters for the records to export. 
+● Format selector, where supported. 
+● Export button. 
+Behavior 
+● Validate required columns. 
+● Identify malformed values. 
+● Do not silently import invalid data. 
+● Report skipped rows and reasons. 
+● Ensure imported records follow the same business rules as manually created listings. 
+ 
+PAGE NPM-13 — Promotion Management 
+Suggested route: /dashboard/new-products/promotions 
+Classification: Core if promotions are included in the implemented release 
+Elements 
+● Promotion list. 
+● Promotion name. 
+● Promotion type. 
+● Applicable products. 
+● Start and end dates. 
+● Active, scheduled, expired, or disabled status. 
+● Conflict warnings. 
+Buttons 
+● Create Promotion. 
+● Edit Promotion. 
+● Preview Promotion. 
+● Deactivate Promotion. 
+Promotion Form 
+● Promotion name. 
+● Supported discount type. 
+● Discount value. 
+● Applicable products or categories. 
+● Start date. 
+● End date. 
+● Eligibility conditions, if supported. 
+Promotion Conflict Checker 
+● Identify overlapping promotions. 
+● Show the relevant promotions. 
+● Explain the potential combined-discount issue. 
+● Recommend a corrective action. 
+Do not apply conflicting discounts silently. Complex advertising campaigns and advanced 
+promotional automation are outside the initial scope. 
+ 
+PAGE NPM-14 — Orders and Order Details 
+Suggested routes: 
+● /dashboard/new-products/orders 
+● /dashboard/new-products/orders/[orderId] 
+Classification: Core for the agreed demo order workflow 
+Orders List 
+● Order identifier. 
+● Date. 
+● Buyer or seller reference. 
+● Product summary. 
+● Quantity. 
+● Total amount. 
+● Order status. 
+● Available actions. 
+Order Details 
+● Order summary. 
+● Product and quantity. 
+● Buyer and seller information permitted by the workflow. 
+● Order timeline. 
+● Status history. 
+● Cancellation eligibility. 
+● Return eligibility and applicable policy. 
+Buttons 
+● View Details. 
+● Update Supported Status. 
+● Cancel Order, when eligible. 
+● Request Return, when eligible. 
+● Record Return Reason. 
+● Return to Orders. 
+Important Boundary 
+The initial application may demonstrate checkout and order-state workflows. Real payment 
+processing, banking integration, and complex logistics must not be implied unless separately 
+implemented and approved. 
+ 
+PAGE NPM-15 — Return Reasons and Purchase Failure 
+Insights 
+Suggested route: /dashboard/new-products/returns 
+Classification: Core differentiating capability, subject to sufficient data 
+Return-Reason Categories 
+● Wrong size. 
+● Compatibility issue. 
+● Description mismatch. 
+● Wrong product. 
+● Damaged product. 
+● Quality issue. 
+● Missing feature. 
+● Changed mind. 
+● Other. 
+Page Sections 
+● Return or issue records. 
+● Product/category summaries. 
+● Frequency of each reason. 
+● Trend over time, where data allows. 
+● Repeated product or category issues. 
+● Seller alerts. 
+● Relevant buyer warnings. 
+Buttons 
+● View Return. 
+● View Product. 
+● Filter by Reason. 
+● Filter by Date. 
+● Export Report, if supported. 
+Rules 
+● Use structured return reasons. 
+● Calculate rates only with appropriate denominators. 
+● Avoid drawing strong conclusions from small samples. 
+● Explain the evidence behind each warning. 
+● Do not claim that the system guarantees prevention of returns. 
+ 
+6. REUSE / OLD PRODUCT 
+MARKETPLACE 
+6.1 Reuse Navigation 
+Navigation Items 
+● Overview. 
+● Browse Used Items. 
+● Categories. 
+● List an Item. 
+● My Listings. 
+● Offers. 
+● Orders and Handover. 
+● Seller Dashboard. 
+Access to seller-specific navigation depends on the user's permissions and account context. 
+ 
+PAGE RUS-01 — Reuse Marketplace Landing Page 
+Suggested route: /reuse 
+Classification: Core 
+Hero Section 
+● Heading: Discover Pre-Owned, Refurbished and Surplus Items. 
+● Short description. 
+● Search bar. 
+● Category shortcuts. 
+● Button: Browse Used Items. 
+● Button: Sell a Used Item. 
+Category Cards 
+Possible examples: 
+● Electronics. 
+● Furniture. 
+● Fashion. 
+● Vehicles. 
+● Property. 
+● Home Appliances. 
+● Other supported categories. 
+Category-specific data requirements should be defined according to the actual supported 
+implementation. 
+Additional Sections 
+● Recently listed items. 
+● Refurbished items. 
+● Surplus items. 
+● Items with price reductions. 
+● Local discovery. 
+● Relevant category collections. 
+Card Content 
+● Item image. 
+● Item title. 
+● Asking price. 
+● Condition. 
+● Category. 
+● Seller type or seller name. 
+● Locality, where available. 
+● Verification status, where applicable. 
+● Listing status. 
+● Button: View Item. 
+ 
+PAGE RUS-02 — Browse Reuse Listings 
+Suggested route: /reuse/browse 
+Classification: Core 
+Filters 
+● Category. 
+● Asking-price range. 
+● Condition. 
+● Item type: used, refurbished, or surplus. 
+● Seller type. 
+● Locality. 
+● Availability. 
+● Other relevant category attributes. 
+Sorting 
+● Newest listings. 
+● Price: Low to High. 
+● Price: High to Low. 
+● Recent price reductions. 
+● Other supported deterministic options. 
+Listing Cards 
+● Image. 
+● Title. 
+● Asking price. 
+● Condition grade. 
+● Seller information. 
+● Locality. 
+● Price-change indicator, when supported. 
+● View Item button. 
+Interactions 
+● Apply filters. 
+● Clear filters. 
+● Sort results. 
+● Open item details. 
+● Make an offer, if permitted. 
+● View seller profile. 
+ 
+PAGE RUS-03 — Used Item Details 
+Suggested route: /reuse/[itemId] 
+Classification: Core 
+Section 1: Media Gallery 
+● Main image. 
+● Additional images. 
+● Item condition photographs. 
+● Optional supported media. 
+Section 2: Item Information 
+● Item title. 
+● Asking price. 
+● Description. 
+● Category. 
+● Condition grade. 
+● Seller type. 
+● Listing age. 
+● Locality. 
+● Availability status. 
+Section 3: Category-Specific Attributes 
+Examples: 
+Electronics 
+● Model. 
+● Functional condition. 
+● Supported technical attributes. 
+● Relevant identifier or registration information only where appropriate and supported. 
+Furniture 
+● Dimensions. 
+● Materials. 
+● Structural condition. 
+● Upholstery or finish condition. 
+Vehicles 
+● Make/model and relevant specifications. 
+● Mileage or usage information, if provided. 
+● Condition details. 
+● Relevant documentation status, if supported. 
+Property 
+● Relevant property attributes and listing details, if this category is implemented. 
+Section 4: Refurbishment and Repair Disclosure Logger 
+● Repair history timeline. 
+● Repair date. 
+● Component or area repaired. 
+● Repair type: DIY, third-party, or authorized. 
+● Notes. 
+● Parts warranty information, where provided. 
+Buttons 
+● View Repair History. 
+● Expand Details. 
+Section 5: Price History Tracker 
+● Current asking price. 
+● Previous asking prices. 
+● Price-change dates. 
+● Price reductions. 
+● Percentage change, where calculable. 
+● Time since a recorded change. 
+Important Rule 
+The interface must distinguish asking-price history from actual completed transaction prices. 
+Section 6: Offer and Reservation 
+● Current asking price. 
+● Offer amount input. 
+● Make Offer button. 
+● Counteroffer details, where applicable. 
+● Accepted-offer status. 
+● Reservation status and expiry time, when applicable. 
+Section 7: Seller Information 
+● Seller name. 
+● Seller type. 
+● Verification status. 
+● Relevant history and reviews, if available. 
+● Handover and inspection terms. 
+Section 8: Related Items 
+● Similar category items. 
+● Comparable condition items. 
+● Related locality results. 
+ 
+PAGE RUS-04 — Create Reuse Listing 
+Suggested route: /reuse/sell/new 
+Classification: Core 
+Section A: Seller Context 
+● Seller type. 
+● Individual, local business, refurbishment shop, secondary dealer, or other supported 
+type. 
+● Seller profile or store reference. 
+● Contact and locality information, as required by the workflow. 
+Section B: Item Details 
+● Item title. 
+● Category. 
+● Subcategory. 
+● Description. 
+● Images. 
+● Item type: used, refurbished, or surplus. 
+● Condition grade. 
+Section C: Price and Availability 
+● Asking price. 
+● Quantity, where applicable. 
+● Availability. 
+● Listing status. 
+Section D: Category Attributes 
+● Category-specific structured fields. 
+● Dimensions, model, condition, or other relevant properties. 
+● Required attributes based on the selected category. 
+Section E: Repair and Refurbishment History 
+● Add repair record. 
+● Repair date. 
+● Component. 
+● Repair type. 
+● Notes. 
+● Parts warranty information, if available. 
+Section F: Handover and Inspection 
+● Supported handover method. 
+● Handover locality. 
+● Inspection requirements. 
+● Applicable return or handover conditions. 
+Section G: Preview 
+● Listing card preview. 
+● Listing detail preview. 
+● Missing-information warnings. 
+Buttons 
+● Save Draft. 
+● Preview Listing. 
+● Publish Listing. 
+● Cancel. 
+Seller Eligibility and Category Selection 
+● Require completed Reuse seller setup before listing creation. 
+● If setup is incomplete, provide a link to the shared Seller Center Setup page. 
+● Display only the Reuse categories configured by the seller. 
+● Do not display a subcategory selector. Reuse uses the 35 predefined main categories 
+without subcategories. 
+● When a category is selected, display the common Reuse listing fields and the 
+category-specific fields defined for that category. 
+● Provide custom attributes for additional product-specific information. 
+● Allow the seller to add more Reuse categories through Seller Center. 
+● Use the shared seller identity. Do not create a separate independent seller account for 
+Reuse. 
+Shared Seller Identity Rule 
+A seller who also sells New Products must follow the agreed cross-mode account rule: the seller 
+may list old products as an individual, but must not create a second independent Reuse 
+business seller account under the same email and shop identity. 
+Listing Fields and Validation 
+● Preserve the existing Reuse listing fields for item details, price, condition, availability, 
+repair history, handover, inspection, and preview. 
+● Populate category-specific fields after category selection. 
+● Distinguish Product Condition from Listing Status. 
+● Validate required common and category-specific fields before publication. 
+● Validate category and seller setup before allowing the listing to be published. 
+● Show field-level validation errors and clear save or publication feedback. 
+ 
+ 
+PAGE RUS-04A — Reuse Seller Category and Attribute 
+Configuration 
+Suggested route: /dashboard/seller-center/reuse/categories 
+Classification: Core for Reuse seller workflows 
+Insert after: PAGE RUS-03 and before the existing PAGE RUS-04 
+Purpose 
+Allow the seller to configure which Reuse Marketplace categories they can list products in. 
+Reuse uses one category per listing and does not use a subcategory system. 
+The page uses the shared seller identity established through the Seller Center Setup page. It 
+must not create a separate independent seller account. 
+Section 1: Category Setup Overview 
+Display: 
+● Page heading: Reuse Categories & Attributes 
+● Short explanation that selected categories determine which fields appear when creating 
+or editing a Reuse listing. 
+● All configured Reuse categories. 
+● Selected-category count. 
+● Category search, if useful. 
+● Button: Save Categories. 
+● Button: Add Categories. 
+● Link: Return to Seller Center. 
+The seller must select at least one Reuse category before completing Reuse selling setup. More 
+categories may be added later. 
+Section 2: Reuse Product Categories 
+The following 35 predefined categories are supported. There are no subcategories in the Reuse 
+Marketplace. 
+1. Mobile Phones 
+2. Tablets 
+3. Laptops 
+4. Desktop Computers 
+5. Computer Accessories 
+6. Televisions 
+7. Cameras and Photography Equipment 
+8. Audio Equipment and Headphones 
+9. Home Appliances 
+10. Kitchen Appliances 
+11. Furniture 
+12. Home Decor and Lighting 
+13. Clothing 
+14. Shoes and Footwear 
+15. Bags and Accessories 
+16. Watches and Jewelry 
+17. Baby Products 
+18. Kids' Toys and Games 
+19. Books and Study Materials 
+20. Sports and Fitness Equipment 
+21. Musical Instruments 
+22. Gaming Consoles and Accessories 
+23. Bicycles 
+24. Cars 
+25. Motorcycles and Scooters 
+26. Car Accessories and Spare Parts 
+27. Property and Home Fixtures 
+28. Tools and Hardware 
+29. Industrial and Business Equipment 
+30. Collectibles and Antiques 
+31. Garden and Outdoor Equipment 
+32. Health and Personal Care Devices 
+33. Office Equipment and Supplies 
+34. Pet Supplies 
+35. Other Products 
+Section 3: Common Attributes for Reuse Listings 
+These fields form the common listing structure. The selected category adds its relevant 
+category-specific attributes. 
+● Product ID. 
+● Product Title. 
+● Product Description. 
+● Main Category. 
+● Brand, if applicable. 
+● Model Name or Number, if applicable. 
+● Product Condition: New, Like New, Good, Fair, Needs Repair, or Refurbished. 
+● Selling Price. 
+● Currency, such as PKR. 
+● Negotiable status. 
+● Quantity Available. 
+● Product Images. 
+● Optional Product Video. 
+● Location. 
+● Delivery Method, according to platform support. 
+● Original Purchase Date, if known. 
+● Usage Duration. 
+● Reason for Selling, optional. 
+● Warranty Status: none, remaining manufacturer warranty, or seller-provided warranty. 
+● Accessories Included. 
+● Defects or Damage. 
+● Seller ID. 
+● Listing Date. 
+● Listing Expiry Date, where applicable. 
+● Listing Status: Active, Reserved, Sold, Expired, or Removed. 
+● Availability Status. 
+● Custom Attributes. 
+● Seller Notes. 
+● View Count. 
+● Favorite Count. 
+● Product Verification Status, if supported. 
+Important distinction: Product Condition and Listing Status are separate fields. For example, a 
+listing may describe an item as being in Good condition while its listing status is Active. If the 
+item is sold, the listing status changes to Sold; its condition does not change automatically. 
+Section 4: Category-Specific Attributes 
+When a category is selected, display the relevant fields listed below. Fields that do not apply to 
+a particular item should be optional unless they are essential for that category. 
+1. Mobile Phones 
+Brand, Model Name, Operating System, Storage Capacity, RAM, Screen Size, Battery Health or 
+Battery Condition, SIM Type, Network Compatibility, Color, PTA Approval Status where 
+applicable, Box and Original Accessories Available, Screen Condition, Camera Condition, 
+Repair History, Custom Attributes. 
+2. Tablets 
+Brand, Model Name, Operating System, Storage Capacity, RAM, Screen Size, Wi-Fi or Cellular 
+Connectivity, Battery Condition, Stylus Support, SIM Compatibility if applicable, Screen 
+Condition, Accessories Included, Repair History, Custom Attributes. 
+3. Laptops 
+Brand, Model Name, Processor, Processor Generation, RAM, Storage Type (SSD/HDD), 
+Storage Capacity, Graphics Card, Screen Size, Operating System, Battery Condition, Keyboard 
+Layout, Charger Included, Physical Condition, Repair or Upgrade History, Custom Attributes. 
+4. Desktop Computers 
+Brand or Build Type, Processor, Processor Generation, RAM, Storage Type, Storage Capacity, 
+Graphics Card, Motherboard, Power Supply, Operating System, Monitor Included, Keyboard 
+and Mouse Included, Case Condition, Upgrade History, Custom Attributes. 
+5. Computer Accessories 
+Accessory Type, Brand, Model, Compatibility, Connectivity Type, Dimensions where applicable, 
+Color, Working Condition, Included Cables or Accessories, Warranty Status, Custom Attributes. 
+6. Televisions 
+Brand, Model, Screen Size, Display Type, Resolution, Smart TV Status, Operating System if 
+applicable, Refresh Rate, HDMI and USB Ports, Remote Control Included, Wall Mount Included, 
+Screen Condition, Repair History, Custom Attributes. 
+7. Cameras and Photography Equipment 
+Equipment Type, Brand, Model, Camera Type, Sensor Resolution where applicable, Lens Type 
+or Focal Length, Shutter Count where applicable, Battery Condition, Storage Card Compatibility, 
+Accessories Included, Physical Condition, Custom Attributes. 
+8. Audio Equipment and Headphones 
+Product Type, Brand, Model, Connectivity, Audio Channels, Battery Life where applicable, Noise 
+Cancellation, Microphone Availability, Compatibility, Included Cables or Accessories, Working 
+Condition, Custom Attributes. 
+9. Home Appliances 
+Appliance Type, Brand, Model, Capacity, Energy Rating where applicable, Power Requirements, 
+Dimensions, Color, Installation Requirements, Operating Condition, Repair History, Accessories 
+Included, Custom Attributes. 
+10. Kitchen Appliances 
+Appliance Type, Brand, Model, Capacity, Power Rating, Material, Dimensions, Color, Available 
+Functions, Accessories Included, Working Condition, Cleaning or Maintenance History where 
+relevant, Custom Attributes. 
+11. Furniture 
+Furniture Type, Material, Dimensions, Number of Seats or Storage Compartments where 
+applicable, Color, Design or Style, Brand if applicable, Assembly Required, Foldable or 
+Adjustable Status, Signs of Wear, Delivery or Pickup Requirements, Custom Attributes. 
+12. Home Decor and Lighting 
+Product Type, Material, Dimensions, Color, Design Style, Brand if applicable, Power Source 
+where applicable, Bulb Type where applicable, Indoor or Outdoor Use, Installation 
+Requirements, Working Condition, Custom Attributes. 
+13. Clothing 
+Clothing Type, Brand, Gender or Intended Wearer, Size, Color, Material or Fabric, Fit or Style, 
+Sleeve Length where applicable, Season or Occasion, Original Price if known, Signs of Wear, 
+Custom Attributes. 
+14. Shoes and Footwear 
+Footwear Type, Brand, Size, Color, Material, Intended Wearer, Style, Sole Condition, Signs of 
+Wear, Original Box Available, Custom Attributes. 
+15. Bags and Accessories 
+Product Type, Brand, Material, Color, Dimensions, Intended Use, Number of Compartments, 
+Closure Type, Strap Type, Signs of Wear, Original Packaging Available, Custom Attributes. 
+16. Watches and Jewelry 
+Product Type, Brand, Material, Color, Size or Dimensions, Watch Movement Type where 
+applicable, Display Type where applicable, Strap or Band Material where applicable, Gemstone 
+Details where applicable, Original Packaging or Certificate Available, Signs of Wear, Custom 
+Attributes. 
+17. Baby Products 
+Product Type, Brand, Model, Age or Weight Range, Material, Dimensions, Color, Safety 
+Features, Included Accessories, Condition and Signs of Wear, Recall or Safety Notice 
+Information where relevant, Custom Attributes. 
+18. Kids' Toys and Games 
+Product Type, Brand, Recommended Age Range, Material, Dimensions, Number of Pieces, 
+Battery Requirements where applicable, Educational or Entertainment Purpose, Completeness 
+of Set, Missing or Damaged Parts, Packaging Available, Custom Attributes. 
+19. Books and Study Materials 
+Book Type, Title, Author, Publisher, Edition, Language, Subject, ISBN, Publication Year, Page 
+Count, Cover Condition, Missing or Marked Pages, Custom Attributes. 
+20. Sports and Fitness Equipment 
+Equipment Type, Brand, Model, Intended Activity, Material, Dimensions, Weight, Capacity, Size, 
+Adjustable Features, Included Accessories, Signs of Wear, Custom Attributes. 
+21. Musical Instruments 
+Instrument Type, Brand, Model, Size, Material, Number of Strings or Keys where applicable, 
+Acoustic or Electric, Connectivity, Included Accessories, Tuning or Working Condition, Repair 
+History, Custom Attributes. 
+22. Gaming Consoles and Accessories 
+Product Type, Brand, Model, Platform, Generation, Storage Capacity, Color, Disc or Digital 
+Version, Number of Controllers Included, Games Included, Connectivity, Working Condition, 
+Repair History, Custom Attributes. 
+23. Bicycles 
+Bicycle Type, Brand, Model, Frame Material, Frame Size, Wheel Size, Gears, Brake Type, 
+Suspension, Electric Motor or Battery where applicable, Maintenance History, Signs of Wear, 
+Custom Attributes. 
+24. Cars 
+Make, Model, Year, Trim, Registration City, Engine Capacity, Fuel Type, Transmission Type, 
+Mileage, Number of Doors, Number of Seats, Color, Registration Status, Ownership History, 
+Accident History, Repair History, Documentation, Custom Attributes. 
+25. Motorcycles and Scooters 
+Brand, Model, Model Year, Engine Capacity, Fuel Type, Transmission Type, Mileage, 
+Registration City, Registration Status, Ownership History where known, Tire Condition, Battery 
+Condition where applicable, Maintenance History, Custom Attributes. 
+26. Car Accessories and Spare Parts 
+Product Type, Brand, Part Name, Part Number where available, Compatible Vehicle Make, 
+Compatible Vehicle Model, Compatible Model Years, Original or Aftermarket Part, Material, 
+Dimensions where applicable, Working Condition, Wear Level, Custom Attributes. 
+27. Property and Home Fixtures 
+This category is for reusable physical fixtures and fittings, not property rentals or property sales. 
+Fixture Type, Material, Dimensions, Color or Finish, Brand if applicable, Quantity Available, 
+Installation Requirements, Compatibility or Fitting Details, Signs of Wear, Missing Parts, Custom 
+Attributes. 
+28. Tools and Hardware 
+Tool Type, Brand, Model, Manual or Powered, Power Source where applicable, Voltage or 
+Power Rating where applicable, Dimensions, Material, Included Accessories, Working 
+Condition, Maintenance History, Custom Attributes. 
+29. Industrial and Business Equipment 
+Equipment Type, Brand, Model, Serial Number where appropriate, Intended Application, 
+Capacity or Output Rating, Power Requirements, Dimensions, Weight, Operating Hours where 
+applicable, Maintenance History, Included Components, Installation Requirements, Custom 
+Attributes. 
+30. Office Equipment and Supplies 
+Product Type, Brand, Model, Dimensions, Connectivity, Compatibility, Power Requirements 
+where applicable, Printing or Scanning Specifications where applicable, Included Accessories, 
+Working Condition, Maintenance History, Custom Attributes. 
+31. Collectibles and Antiques 
+Item Type, Item Name, Brand / Maker / Artist if known, Estimated Age or Production Year, 
+Material, Dimensions, Country or Place of Origin if known, Historical or Collectible Significance, 
+Authenticity Documentation if available, Provenance or Ownership History if known, Restoration 
+History, Condition, Custom Attributes. 
+32. Garden and Outdoor Equipment 
+Product Type, Brand, Model, Material, Dimensions, Power Source where applicable, Capacity 
+where applicable, Indoor or Outdoor Suitability, Weather Resistance where applicable, Included 
+Accessories, Working Condition, Custom Attributes. 
+33. Health and Personal Care Devices 
+Product Type, Brand, Model, Power Source, Battery Condition where applicable, Available 
+Functions, Dimensions, Included Accessories, Working Condition, Cleaning or Maintenance 
+History where relevant, Custom Attributes. 
+Products requiring special hygiene precautions or subject to legal restrictions must be handled 
+according to the platform's safety and listing policies. 
+34. Pet Supplies 
+Product Type, Brand, Intended Animal Type, Material, Dimensions, Size, Color, Weight Capacity 
+where applicable, Cleaning or Maintenance History, Included Accessories, Condition, Custom 
+Attributes. 
+35. Other Products 
+This category is for reusable products that do not fit into an existing category. 
+Product Type, Product Name, Brand if applicable, Model if applicable, Material, Dimensions, 
+Weight where applicable, Color, Intended Use, Compatibility where applicable, Working 
+Condition where applicable, Accessories Included, Custom Attributes. 
+Section 5: Custom Attributes 
+Every Reuse category must provide an option to add custom attributes when predefined fields 
+do not capture a product's relevant details. 
+Each custom attribute stores: 
+● Attribute name. 
+● Attribute value. 
+Where applicable, the configuration may also record the data type and validation rules. 
+Custom attributes must remain distinct from the standard category attributes. Adding a custom 
+attribute to one listing must not modify the standard fields of other listings. 
+Section 6: Seller Actions and Validation 
+Actions 
+● Select Categories. 
+● Review Category Attributes. 
+● Save Categories. 
+● Return to Seller Center. 
+● Create Reuse Listing. 
+● Cancel. 
+Validation and behavior 
+● Require at least one Reuse category during setup. 
+● Do not display a Reuse subcategory selector. 
+● Only configured categories may be used for the seller's listings. 
+● Category-specific fields must load when a category is selected in the listing form. 
+● Common listing fields must remain available for every Reuse category. 
+● Custom attributes must not replace or overwrite standard category fields. 
+● Show validation errors for missing required fields. 
+● Preserve existing selections when editing setup. 
+● Allow the seller to add more categories later. 
+● Do not allow a seller to bypass the required seller setup by opening the listing route 
+directly. 
+● Do not represent a listing or profile as saved unless the save operation has actually 
+succeeded. 
+ 
+PAGE RUS-05 — Edit Reuse Listing 
+Suggested route: /reuse/sell/[itemId]/edit 
+Classification: Core 
+Elements 
+● Existing item details. 
+● Price editor. 
+● Condition information. 
+● Category attributes. 
+● Image management. 
+● Repair history. 
+● Handover conditions. 
+● Listing status. 
+Buttons 
+● Save Changes. 
+● Preview. 
+● Archive Listing. 
+● Cancel. 
+Behavior 
+● Validate fields before saving. 
+● Preserve repair history where required. 
+● Communicate changes to price and listing status. 
+● Prevent unauthorized editing. 
+Rules 
+● Displa the existing category and its saved category-specific fields. 
+● Provide only configured Reuse categories in the category selector. 
+● Do not provide a subcategory selector. 
+● When the category changes, load the relevant category-specific fields and clearly 
+identify values that no longer apply. 
+● Preserve unchanged values where appropriate; do not silently discard fields. 
+● Apply the same seller eligibility and shared-account rules as Create Reuse Listing. 
+● Validate common fields, category-specific fields, custom attributes, price, condition, and 
+listing state before saving. 
+● Clearly communicate validation and save failures. 
+ 
+ 
+PAGE RUS-06 — Make Offer and Counteroffer 
+Suggested route: /reuse/[itemId]/offer 
+Classification: Core if direct offers are part of the release 
+Elements 
+● Item summary. 
+● Current asking price. 
+● Offer amount. 
+● Optional message, if supported. 
+● Offer expiry information, where applicable. 
+● Previous offer/counteroffer history. 
+Buttons 
+● Submit Offer. 
+● Accept Counteroffer. 
+● Reject Counteroffer. 
+● Cancel Offer, where permitted. 
+Rules 
+● Validate offer amounts. 
+● Clearly display offer status. 
+● Do not treat a submitted offer as an accepted transaction. 
+● Enforce the backend's offer and reservation rules. 
+ 
+PAGE RUS-07 — Reservation and Offer Status 
+Suggested route: /reuse/offers/[offerId] 
+Classification: Core for the reservation-lock workflow 
+Elements 
+● Item summary. 
+● Accepted offer details. 
+● Reservation status. 
+● Expiry date and time. 
+● Remaining reservation information, if supported. 
+● Required next steps. 
+● Relevant order or handover details. 
+Buttons 
+● Continue to Checkout or Handover. 
+● View Item. 
+● View Offer History. 
+● Contact Relevant Party, if supported. 
+Behavior 
+● An accepted offer temporarily reserves the item according to the defined rules. 
+● Competing offers or orders must be handled according to the reservation lock. 
+● When the reservation expires without the required next step, the backend releases the 
+lock and restores the appropriate listing state. 
+● The UI must reflect the actual backend status, not calculate its own authoritative 
+reservation state. 
+ 
+PAGE RUS-08 — In-Person Inspection and Handover 
+Checklist 
+Suggested route: /reuse/handover/[transactionId] 
+Classification: Core differentiating capability 
+Page Header 
+● Item summary. 
+● Buyer/seller handover context. 
+● Inspection status. 
+● Handover instructions. 
+Checklist Categories 
+Electronics 
+● Screen condition. 
+● Ports and connectors. 
+● Wi-Fi or supported connectivity. 
+● Relevant identifiers, where appropriate. 
+● Basic functional checks. 
+Vehicles 
+● Engine or basic operating checks. 
+● Tires. 
+● Visible leaks or damage. 
+● Relevant registration/documentation checks. 
+● Chassis or other relevant physical checks. 
+Furniture 
+● Stability. 
+● Joints. 
+● Upholstery. 
+● Visible damage. 
+● Dimensions or agreed specifications. 
+Components 
+● Checklist item. 
+● Pass / issue / not applicable selection. 
+● Notes. 
+● Optional supporting image. 
+● Completion status. 
+Buttons 
+● Save Inspection Progress. 
+● Mark Inspection Complete. 
+● Report an Issue. 
+● Confirm Handover, when eligible. 
+Important Boundary 
+This is a structured checklist, not a guarantee of safety, professional certification, escrow 
+service, or a substitute for expert inspection. 
+ 
+PAGE RUS-09 — Fair Market Price Benchmark 
+Suggested route: /reuse/[itemId]/price-benchmark 
+Classification: Core differentiating capability 
+Purpose 
+Present an evidence-based price reference for comparable used items. 
+Page Sections 
+● Current asking price. 
+● Category and model. 
+● Condition. 
+● Relevant comparison criteria. 
+● Number of comparable completed transactions. 
+● Reference price range, if supported by sufficient data. 
+● Explanation of the calculation. 
+● Data-quality notice. 
+Components 
+● Price range visualization. 
+● Comparison table. 
+● Median or other supported descriptive statistics. 
+● Sample-size indicator. 
+● Data freshness information. 
+Buttons 
+● Return to Item. 
+● View Comparable Items, where available. 
+● Refresh Benchmark, if supported. 
+Data Science Rules 
+● Use Python, Pandas, NumPy, and basic statistics as appropriate. 
+● The proposed reference range may use the 25th and 75th percentiles when the sample 
+is sufficient. 
+● Do not fabricate comparable sales. 
+● Do not generate a benchmark range when there is insufficient evidence. 
+● Clearly identify the output as a reference rather than a guaranteed selling price. 
+ 
+PAGE RUS-10 — Reuse Seller Dashboard 
+Suggested route: /dashboard/reuse 
+Classification: Core 
+Summary Cards 
+● Active listings. 
+● Draft listings. 
+● Reserved items. 
+● Pending offers. 
+● Completed transactions. 
+● Average days listed. 
+● Relevant listing issues. 
+Sections 
+● Recent activity. 
+● Offer and counteroffer summary. 
+● Reservation expiry alerts. 
+● Listing status overview. 
+● Price-change summary. 
+● Item turnover analytics. 
+● Category demand insights. 
+Buttons 
+● List Item. 
+● Manage Listings. 
+● View Offers. 
+● View Reservations. 
+● View Analytics. 
+● Import/Export. 
+Seller Setup and Category Access 
+Display: 
+● Shared seller identity and seller name. 
+● Reuse setup completion status. 
+● Number of configured Reuse categories. 
+● Incomplete setup items, where applicable. 
+Actions: 
+● Set Up Reuse Selling. 
+● Manage Reuse Categories. 
+● List Item. 
+● Manage Listings. 
+● View Offers. 
+● View Reservations. 
+● View Analytics. 
+If setup is incomplete, link to the shared Seller Center Setup page and clearly explain that 
+Reuse listings cannot be published until required setup is complete. 
+ 
+ 
+PAGE RUS-11 — Manage Reuse Listings 
+Suggested route: /dashboard/reuse/listings 
+Classification: Core 
+Table Columns 
+● Item image. 
+● Item title. 
+● Category. 
+● Condition. 
+● Asking price. 
+● Listing status. 
+● Days listed. 
+● Offer/reservation status. 
+● Last updated. 
+● Actions. 
+Actions 
+● View. 
+● Edit. 
+● Update Price. 
+● Archive. 
+● View History. 
+Bulk Management 
+● Select multiple eligible listings. 
+● Preview proposed changes. 
+● Show before/after values. 
+● Show excluded records and reasons. 
+● Confirm operation. 
+● View operation history. 
+● Roll back eligible changes, where supported. 
+ 
+PAGE RUS-12 — Reuse Seller Analytics 
+Suggested route: /dashboard/reuse/analytics 
+Classification: Core for the agreed analytics scope 
+Statistics Cards 
+● Average days listed. 
+● Offer conversion. 
+● Completed transactions. 
+● Category-level demand. 
+● Price reductions. 
+● Available and unsold items. 
+Charts 
+● Listings by category. 
+● Days listed distribution. 
+● Asking-price trends. 
+● Offer status distribution. 
+● Demand by category. 
+● Completed transactions over time, if sufficient data exists. 
+Filters 
+● Date range. 
+● Category. 
+● Condition. 
+● Listing status. 
+Buttons 
+● Apply Filters. 
+● Reset Filters. 
+● Export Report, if supported. 
+All calculations and chart labels should be traceable to actual records and documented 
+formulas. 
+ 
+7. TASK & SOFT SKILLS MARKETPLACE 
+7.1 Task Marketplace Navigation 
+Navigation Items 
+● Browse Tasks. 
+● Task Categories. 
+● Post a Task. 
+● My Posted Tasks. 
+● My Proposals. 
+● My Active Work. 
+● Completed Work. 
+The Task & Soft Skills Marketplace is a problem-to-opportunity marketplace, not an 
+automatic skill-matching platform or long-term freelancing system. 
+ 
+PAGE TSM-01 — Task Marketplace Landing Page 
+Suggested route: /tasks 
+Classification: Core 
+Hero Section 
+● Heading: Find Help for Small, Specific Problems. 
+● Short description. 
+● Task search bar. 
+● Button: Browse Tasks. 
+● Button: Post a Task. 
+Category Cards 
+Possible categories: 
+● Design. 
+● Writing. 
+● Programming. 
+● Data Analysis. 
+● Research. 
+● Office and Digital Support. 
+● Other supported task categories. 
+Featured Sections 
+● Recently posted tasks. 
+● Tasks by category. 
+● Open opportunities. 
+● Tasks near the selected locality, where relevant. 
+Task Card Contents 
+● Task title. 
+● Short description. 
+● Required skill tags. 
+● Task category. 
+● Budget or compensation details, if supported. 
+● Expected deadline. 
+● Task status. 
+● Owner identity or permitted display name. 
+● Button: View Task. 
+ 
+PAGE TSM-02 — Browse Tasks 
+Suggested route: /tasks/browse 
+Classification: Core 
+Filters 
+● Category. 
+● Required skills. 
+● Task status. 
+● Budget range, if applicable. 
+● Deadline. 
+● Remote or supported work arrangement. 
+● Locality, where relevant. 
+Sorting 
+● Newest. 
+● Deadline. 
+● Budget, where appropriate. 
+● Other supported deterministic options. 
+Result Cards 
+● Task title. 
+● Required skills. 
+● Budget or compensation information. 
+● Deadline. 
+● Owner information. 
+● Proposal status, if available. 
+● View Task button. 
+States 
+● No matching tasks. 
+● Task closed or expired. 
+● Loading. 
+● Server error. 
+● Invalid filters. 
+ 
+PAGE TSM-03 — Task Details 
+Suggested route: /tasks/[taskId] 
+Classification: Core 
+Section 1: Task Overview 
+● Task title. 
+● Full description. 
+● Category. 
+● Required skills. 
+● Task owner. 
+● Publication date. 
+● Current status. 
+Section 2: Scope and Expectations 
+● Expected deliverable. 
+● Deadline. 
+● Budget or compensation arrangement, where supported. 
+● Work arrangement. 
+● Relevant requirements. 
+● Submission expectations. 
+Section 3: Task Owner Information 
+● Display name or approved profile information. 
+● Relevant activity or reviews, if available. 
+● Task history, where appropriate. 
+Section 4: Proposals 
+● Number of proposals, if displayed. 
+● Proposal submission status. 
+● Proposal form for eligible users. 
+Buttons 
+● Submit Proposal. 
+● Save Task, if implemented. 
+● Edit Task, for its owner. 
+● Close Task, for its owner. 
+● Return to Browse Tasks. 
+Important Boundary 
+Do not add automatic skill recommendations, AI matching scores, skill certification, or workload 
+prediction as mandatory functionality. Discovery is based on searchable tasks and supported 
+filters. 
+ 
+PAGE TSM-04 — Post a Task 
+Suggested route: /tasks/new 
+Classification: Core 
+Form Sections 
+A. Basic Details 
+● Task title. 
+● Task category. 
+● Description. 
+B. Skills and Requirements 
+● Required skills. 
+● Expected output. 
+● Necessary experience or capability, described by the task owner. 
+C. Scope 
+● Deliverables. 
+● Deadline. 
+● Expected effort or task duration, if included. 
+● Work arrangement. 
+D. Compensation 
+● Budget or compensation information, if supported by the approved implementation. 
+● Relevant conditions. 
+E. Preview 
+● Task card preview. 
+● Full-detail preview. 
+● Validation feedback. 
+Buttons 
+● Save Draft. 
+● Preview Task. 
+● Publish Task. 
+● Cancel. 
+Validation 
+● Required title and description. 
+● Valid deadline. 
+● Required category. 
+● Clear task requirements. 
+● Valid compensation information, when applicable. 
+Section A: Task Category Selection 
+The user can select a predefined task category or use the permitted custom-category option. 
+Selecting a category determines which category-specific fields appear in the form. 
+Organize the 40 predefined task categories under these groups: 
+Software & Development 
+1. Web Development 
+2. Mobile App Development 
+3. Software Development 
+4. Programming & Coding 
+5. Bug Fixing & Debugging 
+6. UI/UX Design 
+7. Database Management 
+8. API Integration 
+9. Website Testing & Quality Assurance 
+10. Technical Support & Troubleshooting 
+11. Computer Networking Tasks 
+12. Cybersecurity Consultation 
+Design & Multimedia 
+13. Graphic Design 
+14. Logo & Branding Design 
+15. Video Editing 
+16. Photo Editing 
+17. 3D Modeling & Rendering 
+18. Animation & Motion Graphics 
+19. Audio Editing & Sound Design 
+20. Presentation & PowerPoint Design 
+Writing, Language & Documents 
+21. Content Writing 
+22. Copywriting 
+23. Proofreading & Editing 
+24. Translation & Transcription 
+25. Document Formatting 
+26. Research & Information Gathering 
+Data & Analytics 
+27. Data Entry 
+28. Data Analysis 
+29. Data Visualization 
+30. Excel & Spreadsheet Tasks 
+31. Data Cleaning 
+32. Machine Learning & AI Tasks 
+Marketing & Online Business 
+33. Digital Marketing 
+34. Social Media Management 
+35. SEO (Search Engine Optimization) 
+36. E-commerce Support 
+37. WordPress & CMS Management 
+Administrative & Educational Tasks 
+38. Virtual Assistance 
+39. Email & Calendar Management 
+40. Academic & Educational Support 
+Section B: Common Task Attributes 
+The task form should support the common task data fields defined for the workflow: 
+● Task ID. 
+● Task Title. 
+● Task Description. 
+● Main Category. 
+● Subcategory, where applicable. 
+● Required Skills. 
+● Required Experience: Beginner, Intermediate, or Expert. 
+● Budget Type: Fixed price or hourly. 
+● Budget Amount. 
+● Currency. 
+● Deadline. 
+● Estimated Duration. 
+● Attachments. 
+● Deliverables. 
+● Task Status: Open, In Progress, Completed, or Cancelled. 
+● Client ID. 
+● Date Posted. 
+● Application Deadline. 
+● Number of Applicants. 
+● Selected Freelancer ID, when applicable. 
+● Communication Method. 
+● Payment Status: Pending, Paid, or Not Applicable. 
+● Completion Status. 
+● Rating, after task completion where applicable. 
+Fields that represent system-managed states, identifiers, or workflow outcomes do not need to 
+be editable by the task owner in the posting form. 
+Section C: Category-Specific Attributes 
+Display the attributes for the selected category. Do not show every category's specialized fields 
+simultaneously. 
+1. Web Development: Website Type; Frontend / Backend / Full Stack; Programming Language 
+or Framework; Number of Pages or Features; Existing Website URL; Hosting or Deployment 
+Required. 
+2. Mobile App Development: Platform (Android / iOS / Cross-Platform); Development 
+Framework; Feature Required; Existing App or New Feature; Device Compatibility; Testing or 
+Deployment Required. 
+3. Software Development: Software Type; Programming Language; Operating System; Feature 
+or Module Required; Existing Codebase Available; Required Output Format. 
+4. Programming & Coding: Programming Language; Problem Type; Input and Output 
+Requirements; Required Algorithm; Code Constraints; Test Cases Available. 
+5. Bug Fixing & Debugging: Programming Language or Framework; Bug Type; Error Message; 
+Steps to Reproduce; Relevant Code or Logs; Expected vs. Actual Behavior. 
+6. UI/UX Design: Design Type (UI / UX / Both); Platform or Device; Number of Screens; Design 
+Tool Preference; Reference Designs; Prototype Required. 
+7. Database Management: Database Type; Database Platform; Required Operation; Number of 
+Tables or Records; Schema or Sample Data; Backup or Migration Required. 
+8. API Integration: API Type; API Documentation URL or File; Source and Target Systems; 
+Authentication Method; Required Endpoints; Expected Response Format. 
+9. Website Testing & Quality Assurance: Testing Type; Website or Application URL; Browser or 
+Device; Test Cases Required; Expected Test Coverage; Bug Report Format. 
+10. Technical Support & Troubleshooting: Issue Category; Device or Software; Operating 
+System; Error Details; Troubleshooting Already Attempted; Desired Resolution. 
+11. Computer Networking Tasks: Task Type (Configuration / Diagnosis / Documentation); 
+Network Environment; Operating System or Network Tool; Problem Description; Relevant Logs 
+or Configuration; Expected Outcome. 
+12. Cybersecurity Consultation: Security Task Type; System or Application Type; Authorized 
+Scope; Security Standard or Requirements; Assessment Deliverable; Testing Permission 
+Confirmed. 
+13. Graphic Design: Design Type; Dimensions; Preferred Style; Brand Colors; Reference 
+Images; Output Format. 
+14. Logo & Branding Design: Brand Name; Industry or Business Type; Logo Style; Preferred 
+Colors; Tagline; Required File Formats. 
+15. Video Editing: Video Duration; Raw Footage Duration; Editing Style; Aspect Ratio; Captions 
+or Subtitles Required; Output Resolution. 
+16. Photo Editing: Number of Images; Editing Type; Image Format; Required Dimensions; 
+Background Changes Required; Output Format. 
+17. 3D Modeling & Rendering: Model Type; Object Complexity; Reference Images or Drawings; 
+Required Software; Texture Requirements; Output Format. 
+18. Animation & Motion Graphics: Animation Type; Duration; Animation Style; Frame Rate; 
+Script or Storyboard Available; Output Format. 
+19. Audio Editing & Sound Design: Audio Type; Source File Format; Audio Duration; Editing 
+Requirements; Noise Reduction Required; Output Format. 
+20. Presentation & PowerPoint Design: Presentation Topic; Number of Slides; Target Audience; 
+Existing Content Available; Design Theme; Output Format. 
+21. Content Writing: Content Type; Topic; Word Count; Target Audience; Writing Tone; 
+Reference Sources. 
+22. Copywriting: Copy Type; Product or Service; Target Audience; Marketing Goal; Brand Voice; 
+Call to Action. 
+23. Proofreading & Editing: Document Type; Word Count; Editing Level; Language; Style Guide; 
+Track Changes Required. 
+24. Translation & Transcription: Task Type (Translation / Transcription); Source Language; 
+Target Language; Word Count or Audio Duration; Source File Format; Required Output Format. 
+25. Document Formatting: Document Type; Page Count; Required Layout; Formatting 
+Guidelines; Tables or Figures Required; Output Format. 
+26. Research & Information Gathering: Research Topic; Research Questions; Required 
+Sources; Geographic or Time Scope; Number of Sources; Citation Style. 
+27. Data Entry: Data Type; Number of Records; Source Format; Destination Format; Required 
+Fields; Validation Rules. 
+28. Data Analysis: Dataset Format; Dataset Size; Analysis Objective; Variables of Interest; 
+Statistical Methods Required; Expected Findings or Report. 
+29. Data Visualization: Dataset Format; Chart Type; Variables to Visualize; Number of 
+Visualizations; Visualization Tool; Export Format. 
+30. Excel & Spreadsheet Tasks: Software (Excel / Google Sheets); Task Type; Number of 
+Sheets; Formula or Function Required; Pivot Tables or Charts Required; Output Format. 
+31. Data Cleaning: Dataset Format; Number of Rows and Columns; Missing Values; Duplicate 
+Records; Data Quality Issues; Cleaned Output Format. 
+32. Machine Learning & AI Tasks: Task Type; Dataset Availability; Dataset Size; Programming 
+Language or Framework; Model or Method Required; Evaluation Metrics. 
+33. Digital Marketing: Marketing Channel; Campaign Objective; Target Audience; Campaign 
+Duration; Budget for Advertising; Success Metrics. 
+34. Social Media Management: Social Media Platform; Number of Posts; Content Type; Posting 
+Schedule; Brand Guidelines; Engagement or Reporting Requirements. 
+35. SEO (Search Engine Optimization): SEO Type; Website URL; Target Keywords; Target 
+Location or Market; Number of Pages; SEO Report Required. 
+36. E-commerce Support: E-commerce Platform; Task Type; Number of Products; Product Data 
+Availability; Inventory or Catalog Changes; Expected Output. 
+37. WordPress & CMS Management: CMS Platform; Website URL; Required Changes; Theme 
+or Plugin Details; Number of Pages; Backup Required. 
+38. Virtual Assistance: Assistance Type; Number of Tasks; Required Tools; Working Hours or 
+Availability; Deadline or Schedule; Expected Output. 
+39. Email & Calendar Management: Email or Calendar Platform; Task Type; Number of Emails 
+or Events; Scheduling Requirements; Time Zone; Recurrence Rules. 
+40. Academic & Educational Support: Subject; Topic; Support Type (Tutoring / Concept 
+Explanation / Feedback); Academic Level; Session Duration or Word Count; Required Learning 
+Materials. 
+Section D: Custom Task Categories and Attributes 
+Where the agreed custom-category option is available: 
+● Allow the user to specify a custom task category when none of the predefined categories 
+is suitable. 
+● Allow the task owner to provide the attributes needed to describe that task. 
+● Keep these custom details associated with the task. 
+● Do not require the user to create a freelancer profile or seller store. 
+● Do not add automatic skill-matching scores, mandatory skill certification, or automated 
+freelancer recommendations. 
+Section E: Form Behavior and Validation 
+● Display category-specific fields after the user selects a category. 
+● Clearly mark required fields. 
+● Validate required common fields, category-specific fields, budget, deadline, and other 
+applicable inputs. 
+● Keep the existing task lifecycle and application workflow. 
+● Do not expose system-managed fields as ordinary editable inputs. 
+● Display loading, validation, save, and error feedback. 
+● Preserve entered task details when returning to edit the form. 
+● The task owner must be able to preview the task before publishing. 
+● Posting a task must not be blocked by incomplete New Product or Reuse seller setup. 
+ 
+ 
+PAGE TSM-05 — Edit Task 
+Suggested route: /tasks/[taskId]/edit 
+Classification: Core 
+Elements 
+● Existing task fields. 
+● Description editor. 
+● Skill tags. 
+● Deadline. 
+● Compensation information. 
+● Task status. 
+● Preview. 
+Buttons 
+● Save Changes. 
+● Preview. 
+● Cancel. 
+● Close Task, where permitted. 
+Behavior 
+● Restrict editing to the authorized task owner. 
+● Validate changed fields. 
+● Prevent inappropriate status transitions. 
+● Explain when a task can no longer be edited because of its current lifecycle state. 
+ 
+PAGE TSM-06 — Submit Proposal 
+Suggested route: /tasks/[taskId]/propose 
+Classification: Core 
+Elements 
+● Task summary. 
+● Required skills. 
+● Proposal form. 
+● Proposed approach. 
+● Relevant experience or examples, if requested. 
+● Proposed completion time. 
+● Compensation proposal, if applicable. 
+Buttons 
+● Submit Proposal. 
+● Save Draft, if supported. 
+● Cancel. 
+Validation 
+● Required proposal content. 
+● Valid proposed timeline. 
+● Valid compensation value, when applicable. 
+● Prevent duplicate or disallowed submissions according to the backend rules. 
+ 
+PAGE TSM-07 — My Posted Tasks 
+Suggested route: /dashboard/tasks/posted 
+Classification: Core 
+Summary Cards 
+● Draft tasks. 
+● Published tasks. 
+● Tasks receiving proposals. 
+● Tasks under review. 
+● Tasks in progress. 
+● Completed tasks. 
+● Closed or expired tasks. 
+Task Table 
+● Task title. 
+● Publication date. 
+● Deadline. 
+● Status. 
+● Proposal count. 
+● Selected solver, if applicable. 
+● Actions. 
+Buttons 
+● Post New Task. 
+● View Task. 
+● Review Proposals. 
+● Edit Task. 
+● Close Task. 
+● View Work Progress. 
+ 
+PAGE TSM-08 — My Proposals 
+Suggested route: /dashboard/tasks/proposals 
+Classification: Core 
+Elements 
+● Proposal list. 
+● Task title. 
+● Task owner. 
+● Submission date. 
+● Proposed timeline. 
+● Proposed compensation, if applicable. 
+● Proposal status. 
+● Latest update. 
+Filters 
+● Pending. 
+● Accepted. 
+● Rejected. 
+● Withdrawn. 
+● Completed or historical. 
+Buttons 
+● View Proposal. 
+● View Task. 
+● Withdraw Proposal, if permitted. 
+● View Active Work, if selected. 
+ 
+PAGE TSM-09 — Review Proposals 
+Suggested route: /dashboard/tasks/posted/[taskId]/proposals 
+Classification: Core 
+Page Header 
+● Task title. 
+● Task status. 
+● Deadline. 
+● Proposal count. 
+Proposal Cards 
+● Solver display name. 
+● Proposal message. 
+● Proposed approach. 
+● Relevant experience or examples. 
+● Proposed timeline. 
+● Compensation proposal, where applicable. 
+● Submission date. 
+● Proposal status. 
+Buttons 
+● View Proposal. 
+● Select Solver. 
+● Reject Proposal. 
+● Return to Task. 
+Behavior 
+● The task owner makes the selection. 
+● Do not automatically choose a solver through an unexplained matching score. 
+● Selecting a solver must trigger the appropriate backend lifecycle transition. 
+● Prevent conflicting selections where only one solver can be selected. 
+ 
+PAGE TSM-10 — Task Workroom 
+Suggested route: /dashboard/tasks/work/[taskId] 
+Classification: Core for task execution 
+Header 
+● Task title. 
+● Owner and selected solver. 
+● Current status. 
+● Deadline. 
+● Expected deliverables. 
+Sections 
+● Task requirements. 
+● Agreed scope. 
+● Work progress or status. 
+● Submission history. 
+● Revision requests. 
+● Relevant activity timeline. 
+Buttons 
+● Submit Work. 
+● Request Revision. 
+● Accept Submission. 
+● Mark Completed. 
+● Close or Cancel, when allowed. 
+Boundary 
+This is a lightweight task execution page. It is not a complete project-management suite, 
+video-conferencing system, or advanced freelancing platform. 
+ 
+PAGE TSM-11 — Submit Work / Deliverable 
+Suggested route: /dashboard/tasks/work/[taskId]/submit 
+Classification: Core 
+Form Fields 
+● Submission message. 
+● Deliverable description. 
+● File attachments, if supported. 
+● Relevant links, if supported. 
+● Completion notes. 
+Buttons 
+● Submit Deliverable. 
+● Save Draft, if supported. 
+● Cancel. 
+States 
+● Submission pending. 
+● Submission received. 
+● Revision requested. 
+● Accepted. 
+● Rejected or disputed, if the agreed workflow supports it. 
+ 
+PAGE TSM-12 — Task Lifecycle and History 
+Suggested route: /dashboard/tasks/work/[taskId]/history 
+Classification: Core behavior; may be integrated into the workroom 
+Lifecycle States 
+The intended lifecycle includes: 
+● Draft. 
+● Published. 
+● Receiving Proposals. 
+● Under Review. 
+● Solver Selected. 
+● In Progress. 
+● Submitted. 
+● Revision. 
+● Completed. 
+● Closed. 
+Additional states such as Cancelled, Expired, or Disputed should be implemented only where 
+the relevant rules are defined. 
+Components 
+● Timeline. 
+● State-change date. 
+● Actor responsible for the action. 
+● Relevant notes. 
+● Submission and revision history. 
+Buttons 
+● Return to Workroom. 
+● View Submission. 
+● View Task Details. 
+ 
+8. DONATION & SOCIAL IMPACT 
+NETWORK 
+8.1 Donation Navigation 
+Navigation Items 
+● Explore Resources. 
+● Find Needed Resources. 
+● Donate a Resource. 
+● Post a Need. 
+● My Donations. 
+● My Requests. 
+● Handover Activities. 
+● Organization Dashboard, for eligible organizations. 
+The donation mode focuses on resource exchange, allocation, and handover—not monetary 
+donations or banking. 
+ 
+PAGE DON-01 — Donation Network Landing Page 
+Suggested route: /donations 
+Classification: Core 
+Hero Section 
+● Heading: Connect Available Resources with Real Needs. 
+● Short description. 
+● Search field. 
+● Button: Explore Resources. 
+● Button: Donate a Resource. 
+● Button: Post a Need. 
+Category Cards 
+Possible categories: 
+● Education and Books. 
+● Clothing and Bedding. 
+● Food and Essential Supplies. 
+● Furniture and Home Items. 
+● Electronics and Laptops. 
+● Medical or Mobility Equipment, where appropriate. 
+● Other supported resources. 
+Main Sections 
+● Recently listed resources. 
+● Urgent requests. 
+● Community needs. 
+● Surplus resources. 
+● Relevant verified organizations. 
+● Local donation opportunities. 
+Resource Card Contents 
+● Resource image. 
+● Resource title. 
+● Category. 
+● Condition. 
+● Available quantity. 
+● Locality. 
+● Donor or organization display name. 
+● Verification status, if applicable. 
+● Availability status. 
+● Urgency indicator, where supported. 
+● Button: View Details. 
+ 
+PAGE DON-02 — Explore Donation Resources 
+Suggested route: /donations/resources 
+Classification: Core 
+Filters 
+● Category. 
+● Condition. 
+● Quantity or availability. 
+● Locality. 
+● Donor type. 
+● Verification status. 
+● Urgency, where relevant. 
+Sorting 
+● Newest. 
+● Nearby, when distance can be reliably calculated. 
+● Urgent or priority-based, where supported. 
+● Other supported deterministic options. 
+Result Cards 
+● Resource title. 
+● Image. 
+● Condition. 
+● Quantity. 
+● Location. 
+● Availability. 
+● Donor information. 
+● View Details button. 
+Empty State 
+● No resources match the selected criteria. 
+● Clear filters. 
+● Modify the search. 
+● Explore another category. 
+ 
+PAGE DON-03 — Resource Details 
+Suggested route: /donations/resources/[resourceId] 
+Classification: Core 
+Section 1: Resource Information 
+● Resource title. 
+● Description. 
+● Images. 
+● Category. 
+● Condition. 
+● Quantity. 
+● Availability. 
+● Locality. 
+● Donor identity or organization. 
+● Verification status, if applicable. 
+Section 2: Category-Specific Information 
+Examples: 
+Food 
+● Expiry information. 
+● Packaging condition. 
+● Storage requirements, where relevant. 
+Education 
+● Book or material type. 
+● Subject or level, where applicable. 
+● Functional condition of devices. 
+Clothing and Bedding 
+● Size or relevant attributes. 
+● Condition. 
+● Quantity. 
+Medical or Mobility Equipment 
+● Item type. 
+● Functional condition. 
+● Relevant safety information. 
+Section 3: Donor and Handover Information 
+● Donor or organization profile. 
+● Pickup or handover conditions. 
+● Availability window, if configured. 
+● Relevant instructions. 
+Buttons 
+● Request Resource / Claim Resource. 
+● View Donor. 
+● Return to Resources. 
+Important Rule 
+The UI must distinguish an available donation from a request for resources. These are separate 
+record types and must not be represented as interchangeable cards. 
+ 
+PAGE DON-04 — Donate a Resource 
+Suggested route: /donations/new 
+Classification: Core 
+Section A: Donor Context 
+● Individual donor. 
+● Business donor. 
+● NGO or community organization, where applicable. 
+● Existing profile or organization reference. 
+Section B: Resource Details 
+● Title. 
+● Category. 
+● Description. 
+● Images. 
+● Condition. 
+● Available quantity. 
+● Relevant category-specific attributes. 
+Section C: Availability and Handover 
+● Locality. 
+● Pickup or supported handover options. 
+● Available time window, if implemented. 
+● Special handling instructions. 
+Section D: Safety and Category Fields 
+● Food expiry and storage details, where relevant. 
+● Functional-condition information for equipment. 
+● Other mandatory category-specific fields. 
+Section E: Preview 
+● Resource card preview. 
+● Full-detail preview. 
+● Missing-field warnings. 
+Buttons 
+● Save Draft. 
+● Preview Resource. 
+● Submit for Review or Publish, depending on the configured moderation workflow. 
+● Cancel. 
+Validation 
+● Required title and category. 
+● Valid quantity. 
+● Required condition. 
+● Relevant safety fields. 
+● Supported image uploads. 
+● Clear availability information. 
+ 
+PAGE DON-05 — Edit Donation Resource 
+Suggested route: /donations/[resourceId]/edit 
+Classification: Core 
+Elements 
+● Existing resource information. 
+● Description and image controls. 
+● Quantity. 
+● Condition. 
+● Availability. 
+● Handover details. 
+● Moderation and listing status. 
+Buttons 
+● Save Changes. 
+● Preview. 
+● Deactivate or Archive. 
+● Cancel. 
+Behavior 
+● Restrict editing to the authorized donor. 
+● Prevent invalid changes while respecting current reservation or handover states. 
+● Display the actual listing status. 
+ 
+PAGE DON-06 — Post a Resource Need 
+Suggested route: /donations/needs/new 
+Classification: Core 
+Purpose 
+Allow eligible people or organizations to describe resources they need. 
+Form Sections 
+A. Requester Information 
+● Individual or organization context. 
+● Relevant profile information. 
+● Verification status, if applicable. 
+B. Need Details 
+● Request title. 
+● Category. 
+● Description. 
+● Required quantity. 
+● Intended use or need explanation. 
+● Relevant category-specific attributes. 
+C. Urgency 
+● Standard or urgent, according to the approved options. 
+● Requested timeframe. 
+● Additional context, where relevant. 
+D. Locality and Handover 
+● Area or locality. 
+● Pickup or supported handover requirements. 
+● Relevant handling constraints. 
+Buttons 
+● Save Draft. 
+● Preview Request. 
+● Submit Request. 
+● Cancel. 
+Behavior 
+● Validate required information. 
+● Make urgency criteria explicit. 
+● Do not automatically treat every request as verified or urgent. 
+ 
+PAGE DON-07 — Need Details 
+Suggested route: /donations/needs/[needId] 
+Classification: Core 
+Elements 
+● Need title. 
+● Description. 
+● Category. 
+● Required quantity. 
+● Remaining unmet quantity, if tracked. 
+● Urgency status. 
+● Requester type. 
+● Verification status. 
+● Locality. 
+● Status and update history. 
+Buttons 
+● View Matching Resources. 
+● View Requester or Organization. 
+● Return to Needs. 
+Eligible donors may initiate the relevant resource-allocation workflow from this page. 
+ 
+PAGE DON-08 — Claim or Request a Resource 
+Suggested route: /donations/resources/[resourceId]/claim 
+Classification: Core 
+Elements 
+● Resource summary. 
+● Available quantity. 
+● Claim/request form. 
+● Quantity requested. 
+● Intended use or need explanation. 
+● Supporting information, if required by the configured rules. 
+● Handover preferences. 
+Buttons 
+● Submit Claim. 
+● Cancel. 
+Behavior 
+● Validate requested quantity. 
+● Prevent claims against unavailable or fully reserved resources. 
+● Communicate the actual claim status. 
+● Allow donors or authorized allocators to approve or reject claims according to the 
+defined workflow. 
+ 
+PAGE DON-09 — Manage Donation Claims 
+Suggested route: /dashboard/donations/claims 
+Classification: Core 
+Summary Cards 
+● Pending claims. 
+● Approved claims. 
+● Reserved resources. 
+● Rejected claims. 
+● Completed handovers. 
+Claim Cards or Table 
+● Resource. 
+● Requester. 
+● Requested quantity. 
+● Need or intended-use summary. 
+● Claim date. 
+● Status. 
+● Available actions. 
+Buttons 
+● View Claim. 
+● Approve. 
+● Reject. 
+● Reserve Resource. 
+● Schedule Handover, when applicable. 
+Behavior 
+● Prevent over-allocation. 
+● Respect available quantity and reservation state. 
+● Record relevant decisions. 
+● Apply anti-resale and claim-limit rules where configured. 
+ 
+PAGE DON-10 — Donation Handover 
+Suggested route: /dashboard/donations/handover/[handoverId] 
+Classification: Core 
+Elements 
+● Resource and quantity. 
+● Donor and receiver references. 
+● Handover status. 
+● Agreed pickup or handover details. 
+● Schedule window, if supported. 
+● Handover instructions. 
+● Verification or confirmation token, where implemented. 
+● Activity timeline. 
+Buttons 
+● Propose or Confirm Handover Time, where supported. 
+● Mark Ready for Handover. 
+● Confirm Handover. 
+● Report an Issue. 
+● View History. 
+Behavior 
+● Record the handover status. 
+● Support the agreed digital code or QR confirmation workflow, if implemented. 
+● Do not mark a resource as delivered merely because a handover was scheduled. 
+● Preserve an activity record of the completed handover. 
+ 
+PAGE DON-11 — Urgency and Cause Match Checker 
+Suggested route: /dashboard/donations/matching 
+Classification: Core differentiating capability 
+Purpose 
+Help identify available resources that correspond to documented community or organizational 
+needs. 
+Page Sections 
+● Active needs. 
+● Available resources. 
+● Category compatibility. 
+● Quantity compatibility. 
+● Locality or handover compatibility. 
+● Urgency and priority information. 
+● Unmatched needs. 
+● Potential matches. 
+Match Cards 
+Each potential match should show: 
+● Resource. 
+● Need. 
+● Category compatibility. 
+● Available and requested quantity. 
+● Relevant locality. 
+● Reason for the proposed match. 
+● Remaining unmet quantity, if tracked. 
+Buttons 
+● View Match. 
+● Notify Donor, if supported. 
+● Review Need. 
+● Allocate Resource, if authorized. 
+● Dismiss or Mark Reviewed. 
+Rules 
+● Use explainable rule-based matching. 
+● Do not claim to use machine learning. 
+● Do not automatically promise a successful donation. 
+● Preserve human review or approval wherever required by the allocation workflow. 
+ 
+PAGE DON-12 — Donation Dashboard 
+Suggested route: /dashboard/donations 
+Classification: Core 
+Summary Cards 
+● Active donations. 
+● Pending claims. 
+● Reserved resources. 
+● Completed handovers. 
+● Active needs. 
+● Unmatched needs. 
+● Estimated value contributed, where a defensible estimate exists. 
+● Estimated material diverted from waste, where supported. 
+Sections 
+● Recent donations. 
+● Pending requests. 
+● Handover activities. 
+● Urgent needs. 
+● Resource allocation status. 
+● Contribution history. 
+● Community impact insights. 
+Buttons 
+● Donate Resource. 
+● Post a Need. 
+● Manage Donations. 
+● Manage Claims. 
+● View Handovers. 
+● View Analytics. 
+Important Rule 
+Impact metrics must have documented calculation methods. They must not imply independently 
+verified social impact when the underlying data is self-reported or estimated. 
+ 
+PAGE DON-13 — Bulk Donation Management 
+Suggested route: /dashboard/donations/bulk 
+Classification: Core for the agreed bulk-management scope 
+Elements 
+● Resource list. 
+● Multi-select controls. 
+● Available quantities. 
+● Current status. 
+● Proposed action. 
+● Anti-resale restrictions. 
+● Claim-limit rules. 
+● Preview of changes. 
+● Excluded records and reasons. 
+Buttons 
+● Preview Bulk Action. 
+● Confirm Action. 
+● Cancel. 
+● View Activity History. 
+Behavior 
+● Respect reservation and allocation states. 
+● Prevent invalid quantity changes. 
+● Do not silently override claim limits. 
+● Record actions in the activity history. 
+ 
+PAGE DON-14 — Donation Import and Export 
+Suggested route: /dashboard/donations/import-export 
+Classification: Core for the agreed organizational surplus workflow 
+Import Section 
+● CSV/Excel uploader. 
+● File template or column guidance. 
+● Resource type and category validation. 
+● Quantity validation. 
+● Condition and safety-field validation. 
+● Row-level error report. 
+● Preview of valid records. 
+Buttons 
+● Select File. 
+● Validate File. 
+● Preview Import. 
+● Confirm Import. 
+● Cancel. 
+Export Section 
+● Select records or filters. 
+● Select supported export format. 
+● Export records. 
+Behavior 
+● Validate category-specific safety fields. 
+● Identify invalid quantities or incomplete records. 
+● Report skipped rows. 
+● Do not silently publish unvalidated resources. 
+ 
+9. SHARED USER ACCOUNT AND 
+PERSONAL DASHBOARD 
+A user should have one shared CONFLUMIX account. The account may participate in different 
+workflows without requiring separate accounts for every mode. 
+PAGE USER-01 — Personal Dashboard 
+Suggested route: /dashboard 
+Classification: Core 
+Header 
+● Welcome message. 
+● User display name. 
+● Account status. 
+● Profile-completion information, where relevant. 
+Summary Cards 
+● My active listings. 
+● My orders. 
+● My reuse offers. 
+● My posted tasks. 
+● My proposals. 
+● My donations. 
+● My resource requests. 
+● Pending actions. 
+Only display metrics relevant to the user's actual activity and permissions. 
+Sections 
+● Recent activity. 
+● Pending approvals or decisions. 
+● Upcoming deadlines. 
+● Reservation expiry alerts. 
+● Handover reminders. 
+● Recent notifications. 
+● Shortcuts to active marketplace modes. 
+Buttons 
+● Explore Marketplace. 
+● Create Listing. 
+● Post Task. 
+● Donate Resource. 
+● View Orders. 
+● View Activity. 
+The primary action may adapt to the current context, but the dashboard must not create 
+separate, disconnected account systems for each mode. 
+Seller Center 
+Display this section when relevant to the user's permissions or selling activity. 
+● Seller setup status. 
+● New Product selling status. 
+● Reuse selling status. 
+● Categories requiring configuration. 
+● Link to Seller Center Setup. 
+● Link to New Product Category Configuration. 
+● Link to Reuse Category Configuration. 
+Actions: 
+● Seller Center. 
+● Manage New Product Categories. 
+● Manage Reuse Categories. 
+● Add Product, when eligible. 
+● List Reuse Item, when eligible. 
+Keep the existing task-related actions separately available: 
+● Post a Task. 
+● My Posted Tasks. 
+● My Proposals. 
+Do not require Seller Center setup before a user can post a task. 
+ 
+ 
+PAGE USER-02 — My Profile 
+Suggested route: /account/profile 
+Classification: Core 
+Elements 
+● Profile image. 
+● Full name. 
+● Display name, if supported. 
+● Contact details permitted by the profile rules. 
+● Locality. 
+● Short profile description, if supported. 
+● Account creation or activity information, where appropriate. 
+● Verification status. 
+Buttons 
+● Edit Profile. 
+● Save Changes. 
+● Cancel. 
+Behavior 
+● Validate editable fields. 
+● Avoid exposing private contact information publicly without the intended permission. 
+● Keep public profile fields distinct from private account settings. 
+ 
+PAGE USER-03 — Public User Profile 
+Suggested route: /users/[userId] 
+Classification: Conditional 
+Elements 
+● Public display name. 
+● Profile image. 
+● Public description. 
+● Relevant seller or organization status. 
+● Verification badge, if applicable. 
+● Relevant public listings. 
+● Ratings or reviews, where available. 
+● Public activity summaries, where appropriate. 
+Buttons 
+● View Listings. 
+● View Store, if applicable. 
+● Return to Marketplace. 
+Do not expose private account settings, sensitive personal data, or information that is not 
+intended for public display. 
+ 
+PAGE USER-04 — My Activity 
+Suggested route: /account/activity 
+Classification: Core 
+Activity Categories 
+● Product listing activity. 
+● Reuse listing and offer activity. 
+● Task activity. 
+● Donation and claim activity. 
+● Handover activity. 
+● Profile or account activity, where relevant. 
+Components 
+● Activity timeline. 
+● Activity category. 
+● Date and time. 
+● Related record. 
+● Current status. 
+● Relevant actor or action details. 
+Buttons 
+● View Details. 
+● Filter by Mode. 
+● Filter by Date. 
+● Refresh Activity. 
+The page should use real recorded activity, not fabricated timeline entries. 
+ 
+PAGE USER-05 — Notifications 
+Suggested route: /account/notifications 
+Classification: Core 
+Notification Categories 
+● Account and verification updates. 
+● Listing status updates. 
+● Order updates. 
+● Offer and reservation updates. 
+● Task proposal updates. 
+● Submission and revision updates. 
+● Donation claim updates. 
+● Handover updates. 
+● Relevant system alerts. 
+Components 
+● Notification list. 
+● Unread indicator. 
+● Timestamp. 
+● Related item or workflow. 
+● Read/unread status. 
+Buttons 
+● Mark as Read. 
+● Mark All as Read. 
+● Open Related Item. 
+● Notification Preferences, if supported. 
+Only implement notification channels that actually exist. Do not imply that email, SMS, or push 
+notifications are operational unless configured. 
+ 
+PAGE USER-06 — Saved Items 
+Suggested route: /account/saved 
+Classification: Conditional 
+Elements 
+● Saved product cards. 
+● Saved reuse-item cards. 
+● Saved tasks, if supported. 
+● Saved donation resources, if supported. 
+● Mode filter. 
+● Date saved, if available. 
+Buttons 
+● View Item. 
+● Remove from Saved. 
+● Explore More. 
+This page is a convenience feature and should be prioritized after the core listing, search, and 
+transaction workflows. 
+ 
+PAGE USER-07 — Orders and Transactions Overview 
+Suggested route: /account/orders 
+Classification: Core 
+Tabs 
+● New Product Orders. 
+● Reuse Transactions. 
+● Other supported transaction records. 
+Task completion and donation handover records should remain clearly distinguished from 
+commercial orders. 
+Table or Cards 
+● Reference ID. 
+● Related item. 
+● Date. 
+● Other party, where appropriate. 
+● Current status. 
+● Next required action. 
+Buttons 
+● View Details. 
+● Continue Eligible Workflow. 
+● View History. 
+ 
+PAGE USER-08 — Reviews and Feedback 
+Suggested route: /account/reviews 
+Classification: Conditional 
+Sections 
+● Reviews received. 
+● Reviews submitted. 
+● Pending review requests, if supported. 
+Components 
+● Related product, seller, task, or supported interaction. 
+● Rating. 
+● Review text. 
+● Submission date. 
+● Moderation or visibility status, where applicable. 
+Buttons 
+● Submit Review. 
+● Edit Review, if allowed. 
+● View Related Item. 
+Reviews must follow the actual eligibility and moderation rules. Do not enable reviews for 
+arbitrary users or unrelated interactions. 
+ 
+PAGE USER-09 — Verification Status 
+Suggested route: /account/verification 
+Classification: Core where manual/simulated verification is required 
+Elements 
+● Current verification status. 
+● Verification category. 
+● Required next steps. 
+● Submitted information status. 
+● Review status. 
+● Reason for rejection or further information, where applicable. 
+Possible Statuses 
+● Unverified. 
+● Submitted for Review. 
+● Under Review. 
+● Basic Verified Citizen. 
+● Local Business Verified. 
+● Rejected or Additional Information Required, if implemented. 
+Buttons 
+● Submit Verification Information. 
+● View Requirements. 
+● Resubmit Information, where permitted. 
+Important Boundary 
+The initial system may use manual or simulated verification. Do not represent it as a 
+government identity-verification integration unless one is actually implemented. 
+ 
+PAGE USER-10 — Account Settings 
+Suggested route: /account/settings 
+Classification: Core 
+Sections 
+● Account information. 
+● Password/security options, as supported. 
+● Notification preferences, if implemented. 
+● Locality preferences. 
+● Privacy controls. 
+● Sign-out action. 
+● Account deactivation or deletion options, if implemented and properly supported. 
+Buttons 
+● Save Settings. 
+● Change Password. 
+● Sign Out. 
+● Return to Dashboard. 
+ 
+10. CROSS-MODE LIFECYCLE AND 
+SHARED DATA EXPERIENCE 
+These pages and components support the unified CONFLUMIX concept. They should connect 
+existing workflows rather than introduce a fifth marketplace mode. 
+PAGE XMD-01 — My Exchange Activity 
+Suggested route: /account/exchange-activity 
+Classification: Core integration capability 
+Purpose 
+Present relevant activity from multiple marketplace modes in one place. 
+Sections 
+● New Product activity. 
+● Reuse activity. 
+● Task activity. 
+● Donation activity. 
+● Relevant lifecycle transitions. 
+Components 
+● Activity type. 
+● Related item. 
+● Current state. 
+● Date and time. 
+● Next eligible action. 
+● Link to the original mode-specific record. 
+Buttons 
+● View Record. 
+● Continue Workflow. 
+● View Activity History. 
+ 
+PAGE XMD-02 — Product Ownership and Transition Options 
+Suggested route: /account/items/[itemId]/lifecycle 
+Classification: Core cross-mode capability, where ownership data is available 
+Purpose 
+Support the intended transition: 
+New Product → Purchased → Owned → No Longer Needed → Reuse or Donation. 
+Elements 
+● Original product reference. 
+● Purchase or ownership state, where recorded. 
+● Current item status. 
+● Eligible transition options. 
+● Relevant transition history. 
+Buttons 
+● Mark No Longer Needed, where supported. 
+● Create Reuse Listing. 
+● Create Donation Listing. 
+● View Existing Listing. 
+Rules 
+● Offer only transitions allowed by the item's current state and the user's permissions. 
+● Preserve the relationship between the original item and the new reuse/donation record 
+where supported. 
+● Do not assume that every product is owned by the current user merely because it was 
+viewed. 
+● Do not create a listing automatically without the necessary user confirmation and 
+validation. 
+ 
+PAGE XMD-03 — Cross-Mode Transition Confirmation 
+Suggested route: /account/items/[itemId]/transition 
+Classification: Conditional; may be a dialog rather than a standalone page 
+Elements 
+● Original item. 
+● Selected destination mode. 
+● Fields that will carry over. 
+● Fields requiring new input. 
+● Current eligibility. 
+● Confirmation summary. 
+Buttons 
+● Continue to Reuse Listing. 
+● Continue to Donation Listing. 
+● Cancel. 
+Behavior 
+● Reuse compatible information where appropriate. 
+● Require mode-specific information that is missing. 
+● Preserve each destination mode's validation and lifecycle rules. 
+● Do not silently publish the new record. 
+ 
+11. DATA SCIENCE AND ANALYTICS 
+PAGES 
+Data Science is a shared core layer, not a separate fifth marketplace. Analytics should be 
+presented through relevant dashboards and an appropriate shared insights page. 
+PAGE DS-01 — Marketplace Insights 
+Suggested route: /insights 
+Classification: Core shared analytics page 
+Purpose 
+Present supported insights derived from marketplace activity. 
+Mode Filters 
+● All Supported Data. 
+● New Products. 
+● Reuse. 
+● Tasks. 
+● Donations. 
+● Cross-Mode Insights. 
+Summary Cards 
+● Relevant supply counts. 
+● Relevant demand counts. 
+● Activity volume. 
+● Completion statistics. 
+● Unmatched needs or opportunities. 
+● Other validated metrics. 
+Charts 
+● Supply and demand by category. 
+● Activity over time. 
+● Category distribution. 
+● Task demand versus available supply. 
+● Donation needs versus available resources. 
+● Locality-level demand, where reliable location data exists. 
+Filters 
+● Date range. 
+● Marketplace mode. 
+● Category. 
+● Locality, where supported. 
+Buttons 
+● Apply Filters. 
+● Reset Filters. 
+● Refresh Data. 
+● Export Results, if supported. 
+Rules 
+● Explain each metric. 
+● Use appropriate denominators. 
+● Distinguish counts, rates, estimates, and forecasts. 
+● Do not display unsupported predictive claims. 
+ 
+PAGE DS-02 — New Product Insights 
+Suggested route: /insights/new-products 
+Classification: Core 
+Metrics 
+● Products by category. 
+● Product availability. 
+● Seller activity. 
+● Order activity. 
+● Relevant return reasons. 
+● Purchase-failure patterns, when sufficient data exists. 
+Charts 
+● Product-category distribution. 
+● Activity over time. 
+● Return reasons. 
+● Category-level issue frequency. 
+● Other supported summaries. 
+Filters 
+● Date range. 
+● Category. 
+● Seller or listing status, where authorized. 
+ 
+PAGE DS-03 — Reuse Insights 
+Suggested route: /insights/reuse 
+Classification: Core 
+Metrics 
+● Listings by category. 
+● Used-item condition distribution. 
+● Average days listed. 
+● Offer activity. 
+● Completed transactions. 
+● Asking-price trends. 
+● Fair market price reference statistics, where sufficient data exists. 
+Charts 
+● Category distribution. 
+● Condition distribution. 
+● Listing duration. 
+● Offer status. 
+● Price trends. 
+ 
+PAGE DS-04 — Task Marketplace Insights 
+Suggested route: /insights/tasks 
+Classification: Core 
+Metrics 
+● Tasks by category. 
+● Frequently requested skills. 
+● Proposal activity. 
+● Solver-selection rate, if defined. 
+● Task completion rate. 
+● Incomplete or expired tasks. 
+● Time-to-completion, where data supports it. 
+Charts 
+● Requested skills by category. 
+● Task status distribution. 
+● Activity over time. 
+● Completion patterns. 
+Important Boundary 
+The page should analyze actual recorded task activity. It should not introduce an automatic 
+skill-matching engine. 
+ 
+PAGE DS-05 — Donation Insights 
+Suggested route: /insights/donations 
+Classification: Core 
+Metrics 
+● Resources available by category. 
+● Active needs by category. 
+● Completed handovers. 
+● Unmatched needs. 
+● Category-level response times, where calculable. 
+● Estimated value contributed, where defensible. 
+● Estimated material diverted from waste, where supported. 
+Charts 
+● Available resources versus requested resources. 
+● Unmatched needs by category. 
+● Handover activity over time. 
+● Category-level completion patterns. 
+Rules 
+● Label estimates explicitly. 
+● Explain the basis of each estimate. 
+● Do not equate a listed donation with a completed donation. 
+ 
+12. ADMINISTRATION, VERIFICATION, AND 
+MODERATION 
+Administrative pages are required only for the workflows that actually need privileged review or 
+management. They should use protected routes and server-side authorization. 
+PAGE ADM-01 — Admin Dashboard 
+Suggested route: /admin 
+Classification: Conditional but recommended for manual-review workflows 
+Summary Cards 
+● Pending verification requests. 
+● Listings awaiting review. 
+● Reported issues. 
+● Active marketplace records. 
+● Pending moderation actions. 
+● Other operational metrics supported by actual data. 
+Sections 
+● Recent administrative activity. 
+● Items awaiting review. 
+● Verification queue. 
+● Moderation queue. 
+● Relevant system alerts. 
+Buttons 
+● Review Queue. 
+● Review Verifications. 
+● Review Listings. 
+● View Reports. 
+ 
+PAGE ADM-02 — User and Organization Verification 
+Suggested route: /admin/verifications 
+Classification: Core if manual/simulated verification is implemented 
+Table Columns 
+● Applicant. 
+● Applicant type. 
+● Verification category. 
+● Submission date. 
+● Current status. 
+● Reviewer, if recorded. 
+● Available actions. 
+Actions 
+● View Submission. 
+● Approve. 
+● Reject. 
+● Request Additional Information. 
+Details View 
+● Submitted information that the reviewer is authorized to access. 
+● Verification category. 
+● Review notes. 
+● Status history. 
+● Decision controls. 
+Rules 
+● Restrict this page to authorized reviewers. 
+● Record review outcomes. 
+● Do not display private information to ordinary users. 
+● Do not imply external government verification. 
+ 
+PAGE ADM-03 — Listing Moderation 
+Suggested route: /admin/listings 
+Classification: Conditional on the configured moderation workflow 
+Filters 
+● Marketplace mode. 
+● Listing status. 
+● Category. 
+● Submission date. 
+● Review priority, if defined. 
+Table Columns 
+● Listing title. 
+● Mode. 
+● Owner. 
+● Category. 
+● Submission date. 
+● Current status. 
+● Review status. 
+Actions 
+● View Listing. 
+● Approve Listing. 
+● Reject Listing. 
+● Request Changes. 
+● View History. 
+Rules 
+● Moderation actions must follow defined status transitions. 
+● Explain rejection or requested changes. 
+● Keep review history where required. 
+● Do not allow an ordinary user to execute administrative actions. 
+ 
+PAGE ADM-04 — Reported Issues and Moderation Queue 
+Suggested route: /admin/reports 
+Classification: Conditional 
+Elements 
+● Report type. 
+● Related record. 
+● Reporting account. 
+● Report date. 
+● Current status. 
+● Assigned reviewer, if supported. 
+● Review notes. 
+Buttons 
+● View Report. 
+● Mark Under Review. 
+● Resolve. 
+● Reject Report. 
+● View Related Record. 
+Boundary 
+This is a basic moderation workflow, not a complete legal dispute-resolution platform. 
+ 
+PAGE ADM-05 — Administrative Activity History 
+Suggested route: /admin/activity 
+Classification: Recommended for auditability 
+Elements 
+● Administrative action. 
+● Actor. 
+● Date and time. 
+● Related record. 
+● Previous and new status, where relevant. 
+● Reason or notes, where recorded. 
+Buttons 
+● Filter Activity. 
+● View Record. 
+● Export, if supported. 
+Administrative activity records should be protected from unauthorized modification. 
+ 
+13. SYSTEM, ERROR, AND UTILITY PAGES 
+These pages and states are important for a reliable user experience. 
+PAGE SYS-01 — Not Found 
+Suggested route: /not-found or framework 404 page 
+Classification: Core 
+Elements 
+● Clear “Page Not Found” message. 
+● Short explanation. 
+● Button: Go Home. 
+● Button: Explore Marketplace. 
+Do not expose internal errors or stack traces. 
+PAGE SYS-02 — Access Denied 
+Suggested route: /access-denied 
+Classification: Core behavior 
+Elements 
+● Explanation that the user does not have permission. 
+● Button: Return to Dashboard. 
+● Button: Go Home. 
+Protected operations must still be checked by the backend. 
+PAGE SYS-03 — General Error 
+Suggested route: /error or framework error boundary 
+Classification: Core behavior 
+Elements 
+● Clear error message. 
+● Safe explanation. 
+● Retry action, where appropriate. 
+● Return navigation. 
+Do not display raw database errors, internal tokens, secrets, or server stack traces. 
+PAGE SYS-04 — Maintenance / Service Unavailable 
+Suggested route: framework-supported service-unavailable page 
+Classification: Conditional 
+Elements 
+● Explanation that the service is temporarily unavailable. 
+● Retry action. 
+● Return Home link. 
+Only show a maintenance message when it accurately reflects the application state. 
+PAGE SYS-05 — Loading and Empty States 
+Classification: Core shared behavior; not necessarily separate routes 
+Loading States 
+● Skeleton cards. 
+● Table loading rows. 
+● Disabled submission button while processing. 
+● Progress feedback for longer operations. 
+Empty States 
+● No products found. 
+● No used items found. 
+● No tasks found. 
+● No donation resources found. 
+● No orders yet. 
+● No proposals yet. 
+● No claims yet. 
+● No notifications yet. 
+● No analytics data yet. 
+Empty-State Components 
+● Relevant icon or illustration. 
+● Clear explanation. 
+● Context-appropriate next action. 
+Examples: 
+● No products found → Clear Filters. 
+● No tasks posted → Post a Task. 
+● No donations listed → Donate a Resource. 
+● No proposals received → Return to Task Details. 
+Error States 
+● Explain what failed. 
+● Offer retry where appropriate. 
+● Preserve user-entered form data where safe and feasible. 
+● Avoid falsely showing success after a failed operation. 
+ 
+14. GLOBAL RESPONSIVE NAVIGATION 
+14.1 Desktop Navigation 
+The desktop experience should prioritize: 
+● Global header. 
+● Clear four-mode navigation. 
+● Search and locality controls. 
+● Context-sensitive account actions. 
+● Sidebar navigation inside dashboards where appropriate. 
+● Main content with clear page hierarchy. 
+14.2 Mobile Navigation 
+The mobile interface should retain access to: 
+● Home. 
+● Explore. 
+● Current marketplace mode. 
+● Primary action. 
+● Account/dashboard. 
+The exact arrangement may use a compact header, menu drawer, or bottom navigation, 
+depending on the final design. It should not create a second product architecture. 
+14.3 Dashboard Sidebar 
+Where a dashboard contains many related pages, use a consistent sidebar or tab structure. 
+Shared Dashboard Links 
+● Overview. 
+● Profile. 
+● Activity. 
+● Notifications. 
+● Settings. 
+New Product Links 
+● Products. 
+● Orders. 
+● Bulk Operations. 
+● Import/Export. 
+● Promotions. 
+● Returns and Insights. 
+Reuse Links 
+● Listings. 
+● Offers. 
+● Reservations. 
+● Handover. 
+● Import/Export. 
+● Analytics. 
+Task Links 
+● Posted Tasks. 
+● Proposals. 
+● Active Work. 
+● Completed Tasks. 
+Donation Links 
+● Donations. 
+● Needs. 
+● Claims. 
+● Handovers. 
+● Bulk Management. 
+● Analytics. 
+Only display links relevant to the current account context and permissions. 
+ 
+15. SHARED FORMS, MODALS, AND 
+INTERACTION COMPONENTS 
+These are reusable components, not independent full pages. 
+15.1 Confirmation Dialog 
+Use for: 
+● Publishing a listing. 
+● Executing a bulk operation. 
+● Rolling back eligible changes. 
+● Archiving a listing. 
+● Accepting or rejecting an offer or proposal. 
+● Confirming a supported handover action. 
+Elements 
+● Action title. 
+● Consequence summary. 
+● Relevant affected-record count, if applicable. 
+● Primary confirmation button. 
+● Cancel button. 
+15.2 Form Validation Summary 
+Use when a form contains multiple invalid or missing fields. 
+Elements 
+● Error summary. 
+● Field-specific messages. 
+● Links or controls to the affected fields, where practical. 
+● Clear distinction between required fields and optional fields. 
+15.3 Listing Preview 
+Use for: 
+● New Product listings. 
+● Reuse listings. 
+● Task posts. 
+● Donation resources. 
+● Donation needs. 
+Elements 
+● Relevant card preview. 
+● Detailed preview. 
+● Missing-information warnings. 
+● Edit or return-to-form action. 
+● Confirmation or publication action. 
+15.4 Status Timeline 
+Use for: 
+● Orders. 
+● Reuse reservations. 
+● Task lifecycle. 
+● Donation claims. 
+● Handovers. 
+● Verification requests. 
+● Bulk operations. 
+Elements 
+● Status. 
+● Timestamp. 
+● Action or event. 
+● Relevant actor. 
+● Optional explanatory note. 
+15.5 Shared Table Component 
+Use for administrative and management lists. 
+Features 
+● Search. 
+● Filters. 
+● Sorting. 
+● Pagination. 
+● Row actions. 
+● Multi-select where appropriate. 
+● Loading, empty, and error states. 
+15.6 Shared Analytics Card 
+Elements 
+● Metric title. 
+● Calculated value. 
+● Period or scope. 
+● Explanation or tooltip. 
+● Optional trend indicator, only when calculated correctly. 
+15.7 Image and File Upload 
+Elements 
+● File picker. 
+● Supported-format guidance. 
+● Upload progress. 
+● Preview. 
+● Remove or replace action. 
+● File validation. 
+● Error feedback. 
+Uploads must respect backend validation and configured file-size limits. 
+ 
+16. CROSS-PAGE BUSINESS AND UI 
+RULES 
+These rules apply throughout the application. 
+16.1 Shared Identity 
+● One CONFLUMIX account can participate in multiple modes. 
+● Do not create four separate authentication systems. 
+● Mode-specific actions depend on the user's current permissions and record ownership. 
+16.2 Mode Separation 
+● Product listings, used items, tasks, donation resources, and donation needs must remain 
+distinct record types. 
+● Shared cards and navigation are encouraged. 
+● Mode-specific fields, lifecycle rules, and validation must not be lost for the sake of 
+uniformity. 
+16.3 State-Driven Interfaces 
+● Show the actual record status. 
+● Display only actions valid for the current state. 
+● Disable or hide unavailable actions appropriately. 
+● Explain why an action is unavailable when that information helps the user. 
+● Do not allow the frontend alone to determine authoritative transaction status. 
+16.4 Safe Bulk Operations 
+● Preview changes. 
+● Display before-and-after values. 
+● Identify excluded records. 
+● Explain exclusion reasons. 
+● Require confirmation. 
+● Validate current record states. 
+● Record operation history. 
+● Roll back only eligible changes. 
+● Record rollback results. 
+16.5 Explainable Data Science 
+● Show the source and meaning of relevant metrics. 
+● Use real application data. 
+● Identify missing or insufficient data. 
+● Avoid arbitrary scores. 
+● Avoid unsupported predictions. 
+● Clearly distinguish measured values from estimates. 
+16.6 Authentication and Authorization 
+● Protect private dashboard routes. 
+● Verify permissions on the backend. 
+● Do not rely solely on hidden frontend buttons to secure operations. 
+● Do not expose secrets or privileged credentials in client-side code. 
+16.7 Accessibility 
+● Label form controls. 
+● Provide keyboard-accessible navigation. 
+● Maintain readable contrast. 
+● Use appropriate alternative text for meaningful images. 
+● Make error and status messages understandable. 
+● Do not communicate important state exclusively through color. 
+ 
+17. RECOMMENDED IMPLEMENTATION 
+SEQUENCE 
+This sequence is designed to minimize duplicated work and help the team build a working 
+platform incrementally. 
+Phase 1 — Frontend Foundation 
+Implement: 
+1. Global layout. 
+2. Shared header. 
+3. Shared footer. 
+4. Desktop and mobile navigation. 
+5. Shared buttons, inputs, cards, dialogs, and status components. 
+6. Loading, empty, and error states. 
+7. Authentication pages and protected-route behavior. 
+8. Initial dashboard shell. 
+Completion outcome: A consistent application shell that all four modes can reuse. 
+Phase 2 — Shared Discovery 
+Implement: 
+1. Homepage. 
+2. Unified Marketplace Explorer. 
+3. Global Search Results. 
+4. Local Discovery. 
+5. Shared category navigation. 
+6. Shared search, filter, sorting, and pagination components. 
+Completion outcome: Users can navigate CONFLUMIX and discover the different exchange 
+modes. 
+Phase 3 — New Product Marketplace 
+Implement: 
+1. New Product Landing Page. 
+2. Browse Products. 
+3. Product Details. 
+4. Create and Edit Listing. 
+5. Seller Storefront. 
+6. Seller Dashboard. 
+7. Manage Listings. 
+8. Safe Bulk Operation Preview and History. 
+9. Import/Export. 
+10. Promotion Management, where included. 
+11. Orders and Order Details. 
+12. Return Reasons and Purchase Failure Insights. 
+Completion outcome: A coherent new-product listing, discovery, and demo order workflow. 
+Phase 4 — Reuse / Old Product Marketplace 
+Implement: 
+1. Reuse Landing Page. 
+2. Browse Reuse Listings. 
+3. Used Item Details. 
+4. Create and Edit Reuse Listing. 
+5. Offer and Counteroffer. 
+6. Reservation Status. 
+7. Inspection and Handover Checklist. 
+8. Fair Market Price Benchmark. 
+9. Reuse Seller Dashboard. 
+10. Manage Listings. 
+11. Reuse Analytics. 
+Completion outcome: A used-item marketplace with repair disclosure, price history, 
+reservation handling, inspection, and supported price analysis. 
+Phase 5 — Task & Soft Skills Marketplace 
+Implement: 
+1. Task Landing Page. 
+2. Browse Tasks. 
+3. Task Details. 
+4. Post and Edit Task. 
+5. Submit Proposal. 
+6. My Posted Tasks. 
+7. My Proposals. 
+8. Review Proposals. 
+9. Task Workroom. 
+10. Submit Deliverable. 
+11. Task Lifecycle and History. 
+Completion outcome: A problem-to-opportunity workflow from task publication to proposal 
+selection and completion. 
+Phase 6 — Donation & Social Impact Network 
+Implement: 
+1. Donation Landing Page. 
+2. Explore Resources. 
+3. Resource Details. 
+4. Donate Resource. 
+5. Edit Resource. 
+6. Post a Need. 
+7. Need Details. 
+8. Claim a Resource. 
+9. Manage Claims. 
+10. Donation Handover. 
+11. Urgency and Cause Match Checker. 
+12. Donation Dashboard. 
+13. Bulk Donation Management. 
+14. Donation Import/Export. 
+Completion outcome: A resource-to-need workflow with controlled claims, allocation, 
+handover, and impact analysis. 
+Phase 7 — Shared User Experience 
+Implement: 
+1. Personal Dashboard. 
+2. My Profile. 
+3. Public User Profile, where applicable. 
+4. My Activity. 
+5. Notifications. 
+6. Orders and Transactions Overview. 
+7. Verification Status. 
+8. Account Settings. 
+9. Reviews and Feedback, if included. 
+10. Saved Items, if prioritized. 
+Completion outcome: A shared account experience across all modes. 
+Phase 8 — Cross-Mode Integration and Data Science 
+Implement: 
+1. My Exchange Activity. 
+2. Ownership and Transition Options. 
+3. Cross-Mode Transition Confirmation. 
+4. Marketplace Insights. 
+5. New Product Insights. 
+6. Reuse Insights. 
+7. Task Insights. 
+8. Donation Insights. 
+Completion outcome: The four modes share meaningful lifecycle and analytics connections 
+rather than functioning as isolated applications. 
+Phase 9 — Administrative Workflows 
+Implement the required subset of: 
+1. Admin Dashboard. 
+2. Verification Review. 
+3. Listing Moderation. 
+4. Reported Issues. 
+5. Administrative Activity History. 
+Completion outcome: Authorized users can perform required review and moderation tasks. 
+Phase 10 — Final Frontend Verification 
+Check: 
+● All required routes exist. 
+● Navigation links lead to the correct pages. 
+● Every displayed button has a defined action. 
+● Every form has validation and feedback. 
+● Listing and transaction states are displayed accurately. 
+● Unauthorized actions are prevented by the backend. 
+● Loading, empty, success, and error states exist. 
+● Desktop and mobile layouts are usable. 
+● Mode-specific components preserve the correct business rules. 
+● Analytics are based on actual data. 
+● No placeholder action falsely claims success. 
+● No out-of-scope feature is represented as implemented. 
+ 
+18. PAGE IMPLEMENTATION CHECKLIST 
+Use this checklist when reviewing every implemented page. 
+● Correct route and page title. 
+● Correct marketplace mode. 
+● Appropriate global header and navigation. 
+● Correct page hierarchy and section order. 
+● All planned cards and components included. 
+● Every button has a defined purpose and action. 
+● Form fields have labels and validation. 
+● Loading state implemented. 
+● Empty state implemented. 
+● Error state implemented. 
+● Success feedback implemented. 
+● Correct permissions and record ownership rules. 
+● Correct status-dependent actions. 
+● Responsive desktop and mobile layout. 
+● Accessible controls and readable content. 
+● No fabricated data or unsupported metrics. 
+● No unapproved business rules. 
+● Backend integration follows the agreed architecture. 
+● Relevant activity history is recorded where required. 
+● Page matches this master blueprint or an explicitly approved revision. 
+ 
+19. IMPORTANT SCOPE BOUNDARIES 
+This blueprint must not silently expand CONFLUMIX beyond its agreed purpose. 
+The following are not automatically included merely because a page or UI component is 
+mentioned: 
+● Real payment processing or banking integration. 
+● Escrow or financial custody. 
+● Full delivery-fleet management. 
+● Advanced GPS logistics. 
+● Government verification APIs. 
+● Complex AI recommendation systems. 
+● Automatic skill-matching engines. 
+● Machine-learning-based donation allocation. 
+● Full social networking or unrestricted chat. 
+● Enterprise ERP or warehouse management. 
+● Advanced advertising systems. 
+● Complex tax integrations. 
+● Guaranteed price predictions. 
+● Guaranteed purchase confidence. 
+● Unsupported claims about globally unprecedented innovation. 
+Where a feature is conditional, it should be implemented only after its requirements, business 
+rules, data requirements, and dependencies are defined. 
+ 
+20. FINAL BLUEPRINT PRINCIPLES 
+1. One platform: All four modes share the same account identity, visual foundation, 
+navigation system, and appropriate shared infrastructure. 
+2. Four distinct modes: New products, reuse items, short-term tasks, and donations 
+retain their own fields, workflows, and state rules. 
+3. Consistent design: Shared components are reused wherever doing so preserves 
+correct behavior and meaning. 
+4. Functional UI: Every visible button, form, card action, and navigation link has a defined 
+purpose. No decorative controls should pretend to perform an action. 
+5. Backend-authoritative behavior: Permissions, reservations, claims, order status, 
+lifecycle transitions, and other business-critical rules are validated by the backend. 
+6. Explainable Data Science: Analytics must be based on available records, documented 
+calculations, and appropriate limitations. 
+7. Safe operations: Bulk changes, rollbacks, claims, reservations, and handovers must 
+follow their approved validation and state-transition rules. 
+8. Scope discipline: New ideas must be reviewed and approved before becoming part of 
+the implementation. 
+9. Reusable development prompts: Each page section can be used as the source for a 
+focused implementation prompt without requiring the coding agent to rediscover the 
+product requirements. 
+10. Controlled evolution: This is the master baseline. Changes should be intentional, 
+documented, and reflected in future prompts and relevant project documentation. 
+End of Master Frontend Page & UI Components Blueprint 
+ 
+CONFLUMIX 
+Master Frontend Development Groups — Page-by-Page 
+Implementation Plan 
+Project: CONFLUMIX — The Multi-Mode Marketplace for Local Exchange 
+Purpose: Divide the master frontend page blueprint into manageable implementation groups for 
+Codex and OpenCode. 
+Maximum: 7 pages per group. 
+Progress Tracking: Every group should be implemented, reviewed, tested, and committed 
+before being marked complete. 
+ 
+PART 1 — AUTHENTICATION AND 
+SHARED PLATFORM 
+GROUP 01 — Authentication and Account Access 
+● PAGE AUTH-01 — Sign In 
+● PAGE AUTH-02 — Create Account 
+● PAGE AUTH-03 — Email Verification / Account Confirmation 
+● PAGE AUTH-04 — Forgot Password 
+● PAGE AUTH-05 — Reset Password 
+● PAGE AUTH-06 — Access Restricted / Sign-In Required 
+GROUP 02 — Public Homepage and Discovery 
+● PAGE PUB-01 — Homepage 
+● PAGE PUB-02 — Unified Marketplace Explorer 
+● PAGE PUB-03 — Global Search Results 
+● PAGE PUB-04 — Local Discovery 
+ 
+PART 2 — NEW PRODUCT 
+MARKETPLACE 
+GROUP 03 — New Product Landing and Browsing 
+● PAGE NPM-01 — New Product Marketplace Landing Page 
+● PAGE NPM-02 — Browse All New Products 
+GROUP 04 — New Product Details and Purchase 
+Experience 
+● PAGE NPM-03 — Product Details 
+GROUP 05 — New Product Seller Setup, Category 
+Configuration, and Listing Creation / Editing  
+● PAGE NPM-04A — Seller Onboarding and Unified Store Setup 
+● PAGE NPM-04B — New Product Category and Attribute Configuration 
+● PAGE NPM-04 — Create New Product Listing 
+● PAGE NPM-05 — Edit Product Listing  
+GROUP 06 — Product Listing Quality Check 
+● PAGE NPM-06 — Product Listing Quality Check 
+GROUP 07 — Seller Storefront and Dashboard 
+● PAGE NPM-07 — Seller Storefront 
+● PAGE NPM-08 — Seller Dashboard 
+GROUP 08 — New Product Listing Management 
+● PAGE NPM-09 — Manage New Product Listings 
+GROUP 09 — Safe Bulk Operation Preview 
+● PAGE NPM-10 — Safe Bulk Operation Preview 
+GROUP 10 — Bulk Operation History and Rollback 
+● PAGE NPM-11 — Bulk Operation Result and Rollback 
+GROUP 11 — Product Import and Export 
+● PAGE NPM-12 — Import and Export Products 
+GROUP 12 — Promotion Management 
+● PAGE NPM-13 — Promotion Management 
+GROUP 13 — Orders and Order Details 
+● PAGE NPM-14 — Orders and Order Details 
+GROUP 14 — Returns and Purchase Failure Insights 
+● PAGE NPM-15 — Return Reasons and Purchase Failure Insights 
+ 
+PART 3 — REUSE / OLD PRODUCT 
+MARKETPLACE 
+GROUP 15 — Reuse Landing and Browsing 
+● PAGE RUS-01 — Reuse Marketplace Landing Page 
+● PAGE RUS-02 — Browse Reuse Listings 
+GROUP 16 — Used Item Details and Price History 
+● PAGE RUS-03 — Used Item Details 
+GROUP 17 — Reuse Seller Category Configuration, 
+Listing Creation, and Editing  
+● PAGE RUS-04A — Reuse Seller Category and Attribute Configuration 
+● PAGE RUS-04 — Create Reuse Listing 
+● PAGE RUS-05 — Edit Reuse Listing  
+GROUP 18 — Offers and Counteroffers 
+● PAGE RUS-06 — Make Offer and Counteroffer 
+GROUP 19 — Reservation and Offer Status 
+● PAGE RUS-07 — Reservation and Offer Status 
+GROUP 20 — Inspection and Handover Checklist 
+● PAGE RUS-08 — In-Person Inspection and Handover Checklist 
+GROUP 21 — Fair Market Price Benchmark 
+● PAGE RUS-09 — Fair Market Price Benchmark 
+GROUP 22 — Reuse Seller Dashboard and Listing 
+Management 
+● PAGE RUS-10 — Reuse Seller Dashboard 
+● PAGE RUS-11 — Manage Reuse Listings 
+GROUP 23 — Reuse Seller Analytics 
+● PAGE RUS-12 — Reuse Seller Analytics 
+ 
+PART 4 — TASK & SOFT SKILLS 
+MARKETPLACE 
+GROUP 24 — Task Landing and Browsing 
+● PAGE TSM-01 — Task Marketplace Landing Page 
+● PAGE TSM-02 — Browse Tasks 
+GROUP 25 — Task Details 
+● PAGE TSM-03 — Task Details 
+GROUP 26 — Task Creation and Editing 
+● PAGE TSM-04 — Post a Task 
+● PAGE TSM-05 — Edit Task 
+GROUP 27 — Task Proposals and Personal Task Lists 
+● PAGE TSM-06 — Submit Proposal 
+● PAGE TSM-07 — My Posted Tasks 
+● PAGE TSM-08 — My Proposals 
+GROUP 28 — Proposal Review and Solver Selection 
+● PAGE TSM-09 — Review Proposals 
+GROUP 29 — Task Workroom and Execution 
+● PAGE TSM-10 — Task Workroom 
+GROUP 30 — Work Submission and Task History 
+● PAGE TSM-11 — Submit Work / Deliverable 
+● PAGE TSM-12 — Task Lifecycle and History 
+ 
+PART 5 — DONATION & SOCIAL IMPACT 
+NETWORK 
+GROUP 31 — Donation Landing and Resource Discovery 
+● PAGE DON-01 — Donation Network Landing Page 
+● PAGE DON-02 — Explore Donation Resources 
+GROUP 32 — Donation Resource Details 
+● PAGE DON-03 — Resource Details 
+GROUP 33 — Donation Creation and Editing 
+● PAGE DON-04 — Donate a Resource 
+● PAGE DON-05 — Edit Donation Resource 
+GROUP 34 — Resource Needs and Need Details 
+● PAGE DON-06 — Post a Resource Need 
+● PAGE DON-07 — Need Details 
+GROUP 35 — Resource Claims 
+● PAGE DON-08 — Claim or Request a Resource 
+GROUP 36 — Donation Claim Management 
+● PAGE DON-09 — Manage Donation Claims 
+GROUP 37 — Donation Handover 
+● PAGE DON-10 — Donation Handover 
+GROUP 38 — Urgency and Cause Matching 
+● PAGE DON-11 — Urgency and Cause Match Checker 
+GROUP 39 — Donation Dashboard 
+● PAGE DON-12 — Donation Dashboard 
+GROUP 40 — Bulk Donation Management 
+● PAGE DON-13 — Bulk Donation Management 
+GROUP 41 — Donation Import and Export 
+● PAGE DON-14 — Donation Import and Export 
+ 
+PART 6 — SHARED USER / BUYER 
+EXPERIENCE 
+GROUP 42 — Personal Dashboard and Profile 
+● PAGE USER-01 — Personal Dashboard 
+● PAGE USER-02 — My Profile 
+GROUP 43 — Public Profile and Activity 
+● PAGE USER-03 — Public User Profile 
+● PAGE USER-04 — My Activity 
+GROUP 44 — Notifications and Saved Items 
+● PAGE USER-05 — Notifications 
+● PAGE USER-06 — Saved Items 
+GROUP 45 — Orders, Transactions, and Reviews 
+● PAGE USER-07 — Orders and Transactions Overview 
+● PAGE USER-08 — Reviews and Feedback 
+GROUP 46 — Verification and Account Settings 
+● PAGE USER-09 — Verification Status 
+● PAGE USER-10 — Account Settings 
+ 
+PART 7 — CROSS-MODE INTEGRATION 
+GROUP 47 — Unified Exchange Activity 
+● PAGE XMD-01 — My Exchange Activity 
+GROUP 48 — Ownership and Cross-Mode Transitions 
+● PAGE XMD-02 — Product Ownership and Transition Options 
+GROUP 49 — Cross-Mode Transition Confirmation 
+● PAGE XMD-03 — Cross-Mode Transition Confirmation 
+ 
+PART 8 — DATA SCIENCE AND 
+ANALYTICS 
+GROUP 50 — Unified Marketplace Insights 
+● PAGE DS-01 — Marketplace Insights 
+GROUP 51 — New Product and Reuse Insights 
+● PAGE DS-02 — New Product Insights 
+● PAGE DS-03 — Reuse Insights 
+GROUP 52 — Task and Donation Insights 
+● PAGE DS-04 — Task Marketplace Insights 
+● PAGE DS-05 — Donation Insights 
+ 
+PART 9 — ADMINISTRATION AND 
+MODERATION 
+GROUP 53 — Admin Dashboard and Verification Review 
+● PAGE ADM-01 — Admin Dashboard 
+● PAGE ADM-02 — User and Organization Verification 
+GROUP 54 — Listing Moderation 
+● PAGE ADM-03 — Listing Moderation 
+GROUP 55 — Reports and Administrative Activity 
+● PAGE ADM-04 — Reported Issues and Moderation Queue 
+● PAGE ADM-05 — Administrative Activity History 
+ 
+.PART 10 — SYSTEM AND UTILITY 
+STATES 
+GROUP 56 — Navigation and Access Error Pages 
+● PAGE SYS-01 — Not Found 
+● PAGE SYS-02 — Access Denied 
+GROUP 57 — System Error and Availability Pages 
+● PAGE SYS-03 — General Error 
+● PAGE SYS-04 — Maintenance / Service Unavailable 
+GROUP 58 — Shared Loading, Empty, and Error States 
+● PAGE SYS-05 — Loading and Empty States 
+ 
+DEVELOPMENT TRACKING AND COMMIT 
+POLICY 
+Group Completion Status 
+Each group should progress through these stages: 
+● Not Started 
+● Implementation in Progress 
+● Implementation Complete 
+● Reviewed by Codex/OpenCode 
+● Tested 
+● Committed to GitHub 
+Recommended Commit Convention 
+Use meaningful commit messages tied to the group being completed. 
+Examples: 
+● feat(auth): implement shared authentication pages 
+● feat(discovery): implement homepage and marketplace explorer 
+● feat(new-products): implement product browsing 
+● feat(reuse): implement offer and reservation workflows 
+● feat(tasks): implement task proposal workflow 
+● feat(donations): implement resource claim management 
+● feat(account): implement shared user dashboard 
+● feat(analytics): implement marketplace insights 
+● feat(admin): implement verification and moderation pages 
+● fix(frontend): resolve responsive layout and navigation issues 
+Commit messages should describe the actual changes, not the intended changes. 
+Final Rule 
+A group is complete only when its pages have been implemented, reviewed, tested, and 
+committed. A visually complete page with nonfunctional buttons, fake data, or missing required 
+states should not be marked fully complete. 
+This grouping is the master development checklist. Individual implementation prompts should 
+reference the relevant group and the detailed page requirements from the CONFLUMIX Master 
+Frontend Page & UI Components Blueprint. 
+ 
+CONFLUMIX — Buyer & Seller Navigation 
+Workflow Blueprint 
+Purpose: Test all navigation links, buttons, page transitions, and end-to-end user journeys 
+across the four marketplace modes. Workflows follow the existing page IDs so they can be 
+mapped to the 58 implementation groups. 
+1. Buyer / General User Workflow 
+A. New Product Marketplace 
+Main pages: NPM-01 to NPM-03, USER pages, XMD pages 
+1. Homepage → PUB-01 
+2. Open New Product Marketplace → NPM-01 
+3. Browse products → NPM-02 
+4. Search, filter, and sort products → PUB-03 / NPM-02 
+5. Open product details → NPM-03 
+6. Review product attributes, seller details, and Purchase Confidence Summary. 
+7. Compare requirements and alternatives. 
+8. Add product to cart or proceed to demo checkout, where implemented. 
+9. Sign in if required → AUTH-01 
+10. Complete demo purchase → NPM-14 
+11. View orders → USER-07 
+12. Open exchange activity → XMD-01 
+13. Later, mark the product as owned or no longer needed → XMD-02 
+14. Choose a permitted Reuse or Donation transition → XMD-03 
+B. Reuse / Old Product Marketplace 
+Main pages: RUS-01 to RUS-09, USER pages 
+1. Homepage → PUB-01 
+2. Open Reuse Marketplace → RUS-01 
+3. Browse used, pre-owned, refurbished, or surplus items → RUS-02 
+4. Search, filter, and sort listings. 
+5. Open an item → RUS-03 
+6. Review condition, refurbishment disclosures, asking-price history, and seller details. 
+7. Open inspection checklist if applicable → RUS-08 
+8. Make an offer → RUS-06 
+9. Review offer/reservation status → RUS-07 
+10. Accept, reject, or counter an offer where permitted. 
+11. If the offer is accepted, verify the temporary reservation lock. 
+12. Complete the available demo purchase/handover workflow. 
+13. View order or activity records → USER-07 / XMD-01 
+14. If an item remains unsold and is eligible, initiate a Donation transition through the 
+supported workflow. 
+C. Task & Soft Skills Marketplace 
+Main pages: TSM-01 to TSM-12 
+1. Homepage → PUB-01 
+2. Open Task Marketplace → TSM-01 
+3. Browse tasks → TSM-02 
+4. Open task details → TSM-03 
+5. Sign in if required → AUTH-01 
+6. Submit a proposal as a solver → TSM-06 
+7. Track submitted proposals → TSM-08 
+8. Wait for the task owner to review and select a solver. 
+9. If selected, open the task workroom → TSM-10 
+10. Submit work/deliverables → TSM-11 
+11. Respond to a revision request if received. 
+12. Complete the task workflow. 
+13. View task lifecycle/history → TSM-12 
+14. Review activity → USER-04 
+D. Donation & Social Impact Network 
+Main pages: DON-01 to DON-11, DON-12 
+1. Homepage → PUB-01 
+2. Open Donation Network → DON-01 
+3. Explore available resources → DON-02 
+4. Open a resource → DON-03 
+5. Review condition, quantity, locality, availability, and handover conditions. 
+6. Request/claim the resource → DON-08 
+7. Review claim status → DON-09 
+8. Wait for donor approval or selection. 
+9. If approved, follow handover instructions → DON-10 
+10. Complete the handover confirmation. 
+11. View donation activity/dashboard → DON-12 / USER-04 
+Alternative: Request a needed resource 
+1. Open Donation Network → DON-01 
+2. Post a resource need → DON-06 
+3. Open and review the need → DON-07 
+4. Check urgency/cause matching if relevant → DON-11 
+5. Wait for a donor or matching resource. 
+6. Follow the claim/allocation and handover workflow. 
+2. Seller / Provider Workflow 
+A. New Product Seller 
+Main pages: NPM-04 to NPM-15 
+1. Sign in → AUTH-01 or create account → AUTH-02 
+2. Complete profile and any required verification → USER-02 / USER-09 
+3. Open seller storefront/dashboard → NPM-07 / NPM-08 
+4. Create product listing → NPM-04 
+5. Enter category-specific attributes, price, stock, images, and listing details. 
+6. Run listing quality check → NPM-06 
+7. Edit or correct listing → NPM-05 
+8. Publish listing and verify it appears in browsing/search → NPM-02 
+9. Manage listings → NPM-09 
+10. Import/export products when needed → NPM-12 
+11. Preview bulk changes before confirming → NPM-10 
+12. Review results and test eligible rollback → NPM-11 
+13. Create/manage promotions and check conflicts → NPM-13 
+14. Receive and manage orders → NPM-14 
+15. Review return reasons and purchase-failure insights → NPM-15 
+16. Review seller performance → NPM-08 
+17. Where eligible, transition an owned item into Reuse or Donation through the supported 
+cross-mode workflow. 
+B. Reuse / Old Product Seller 
+Main pages: RUS-04 to RUS-12 
+1. Sign in → AUTH-01 
+2. Open Reuse seller dashboard → RUS-10 
+3. Create item listing → RUS-04 
+4. Enter item condition, asking price, photos, category, and disclosures. 
+5. Add refurbishment/repair history where applicable. 
+6. Edit listing if needed → RUS-05 
+7. Publish and confirm visibility → RUS-02 
+8. Manage active listings → RUS-11 
+9. Receive an offer → RUS-06 
+10. Accept, reject, or counter the offer. 
+11. Verify reservation lock and expiry behavior → RUS-07 
+12. Arrange inspection/handover and complete the checklist → RUS-08 
+13. Complete the supported transaction workflow. 
+14. Review price benchmark → RUS-09 
+15. Review seller analytics and item turnover → RUS-12 
+16. If an item remains unsold and qualifies, transition it to Donation. 
+C. Task Owner / Task Publisher 
+Main pages: TSM-04 to TSM-12 
+1. Sign in → AUTH-01 
+2. Open Task Marketplace → TSM-01 
+3. Post a task → TSM-04 
+4. Define the problem, required deliverable, category, and terms. 
+5. Edit task if needed → TSM-05 
+6. Publish and verify visibility → TSM-02 
+7. View posted tasks → TSM-07 
+8. Open task details → TSM-03 
+9. Review received proposals → TSM-09 
+10. Select a solver. 
+11. Open task workroom → TSM-10 
+12. Review submitted deliverables → TSM-11 
+13. Request revision if needed. 
+14. Confirm completion and check task history → TSM-12 
+D. Donor / Resource Provider 
+Main pages: DON-04 to DON-14 
+1. Sign in → AUTH-01 
+2. Open Donation Dashboard → DON-12 
+3. Create donation resource → DON-04 
+4. Enter category, condition, quantity, locality, and handover details. 
+5. Edit resource if needed → DON-05 
+6. Publish and verify visibility → DON-02 
+7. Review claims → DON-09 
+8. Review the claimant's need and intended use. 
+9. Approve/select a recipient through the supported workflow. 
+10. Complete handover → DON-10 
+11. Confirm handover and verify resource status updates. 
+12. Manage multiple donations → DON-13 
+13. Import/export eligible donation records → DON-14 
+14. Review contribution and impact metrics → DON-12 
+3. Shared Navigation & Account Workflow 
+These links should work from all four modes. 
+1. Global header logo → Homepage PUB-01 
+2. Marketplace navigation → correct mode landing page. 
+3. Global search → PUB-03 
+4. Local discovery → PUB-04 
+5. Sign in / Create account → AUTH-01 / AUTH-02 
+6. Profile menu → USER-02 
+7. Personal dashboard → USER-01 
+8. Notifications → USER-05 
+9. Saved items → USER-06 
+10. My activity → USER-04 
+11. Orders and transactions → USER-07 
+12. Reviews and feedback → USER-08 
+13. Verification status → USER-09 
+14. Account settings → USER-10 
+15. Exchange activity → XMD-01 
+16. Ownership/transition options → XMD-02 
+17. Confirm cross-mode transition → XMD-03 
+4. Navigation Testing Checklist 
+Use these checks for every workflow group: 
+● Every link opens the correct page. 
+● Back navigation returns to the expected previous page. 
+● Breadcrumbs point to valid parent pages. 
+● Refreshing a route does not break the page. 
+● Protected pages redirect unauthenticated users appropriately. 
+● Role/ownership restrictions prevent unauthorized actions. 
+● Successful actions update the relevant status and dashboard. 
+● Cancel buttons return safely without unintended changes. 
+● Expired offers, unavailable listings, and completed tasks show the correct state. 
+● Empty, loading, error, and success states render correctly. 
+● No button is decorative if it appears to promise an action. 
+● Cross-mode transitions preserve the correct item/resource context. 
+● Changes are committed to GitHub after the group is implemented, reviewed, and tested. 
+Testing rule: follow the buyer journey first, then the seller/provider journey for each mode. Verify 
+that every action connects to the expected next page and that both sides see consistent status 
+updates. Use demo transactions and seeded/test data; do not imply real payments or real-world 
+verification where those features are outside the project scope. 
+ 
+ 

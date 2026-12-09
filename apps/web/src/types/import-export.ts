@@ -1,6 +1,6 @@
 import type { ListingFormData } from "./product-listing";
 import type { ProductCategory } from "./products";
-export type ImportField="title"|"sku"|"description"|"category"|"subcategory"|"price"|"quantity"|"brand"|"ignore";
+export type ImportField="title"|"sku"|"description"|"category"|"subcategory"|"price"|"quantity"|"brand"|"ignore"|`attribute:${string}`;
 export type ColumnMapping=Record<string,ImportField>;
 export type ParsedSheet={filename:string;format:"csv"|"xlsx";size:number;headers:string[];rows:Record<string,string>[]};
 export type RowIssue={field:string;message:string};
