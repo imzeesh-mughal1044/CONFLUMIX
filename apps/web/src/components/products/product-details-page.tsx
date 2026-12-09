@@ -3,14 +3,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
-import { getProductDetailData } from "@/data/product-details";
 import {
   checkRequirements,
-  relatedProducts,
-  requirementAlternatives,
-  requirementFields,
-  requirementOptions,
 } from "@/services/products";
+import { discoverTroveProducts, toProduct } from "@/services/public-product-api";
 import type {
   Product,
   ProductVariant,
@@ -30,29 +26,23 @@ const money = new Intl.NumberFormat("en-PK", {
 });
 
 export function ProductDetailsPage({ product }: { product: Product }) {
-  const detail = product.detail ?? getProductDetailData(product.id, product.image, product.title);
+  const detail = product.detail ?? {gallery:[]};
   const [imageIndex, setImageIndex] = useState(0);
   const [viewerOpen, setViewerOpen] = useState(false);
   const [variant, setVariant] = useState<ProductVariant | undefined>(
     detail.variants?.find((item) => item.stock > 0),
   );
-  const [quantity, setQuantity] = useState(1);
-  const [cartCount, setCartCount] = useState(0);
-  const [notice, setNotice] = useState("");
   const [requirements, setRequirements] = useState<Record<string, string>>({});
   const [results, setResults] = useState<RequirementResult[] | null>(null);
   const [analytics, setAnalytics] = useState<ProductAnalytics | null>(null);
+  const [analyticsReady,setAnalyticsReady]=useState(false);
+  const [related, setRelated] = useState<Product[]>([]);
   const closeRef = useRef<HTMLButtonElement>(null);
   const stock = variant ? variant.stock : product.stock;
   const price = variant ? variant.price : product.price;
-  const alternatives = useMemo(
-    () => (results ? requirementAlternatives(product, requirements) : []),
-    [product, requirements, results],
-  );
-  const related = relatedProducts(
-    product,
-    alternatives.map((item) => item.product.id),
-  );
+  const alternatives = useMemo(() => results ? related.filter(item=>item.stock>0).map(item=>({product:item,results:checkRequirements(item,requirements)}))
+    .sort((a,b)=>b.results.filter(result=>result.status==="match").length-a.results.filter(result=>result.status==="match").length||a.product.id.localeCompare(b.product.id)) : [], [related,requirements,results]);
+  useEffect(()=>{let active=true;discoverTroveProducts({category:product.category,pageSize:6}).then(result=>{if(active)setRelated(result.items.filter(item=>item.id!==product.id).slice(0,5).map(toProduct));}).catch(()=>{if(active)setRelated([]);});return()=>{active=false;};},[product.category,product.id]);
 
   useEffect(() => {
     if (!viewerOpen) return;
@@ -66,7 +56,7 @@ export function ProductDetailsPage({ product }: { product: Product }) {
     let active = true;
     getProductAnalytics(product.slug).then((result) => {
       if (active) setAnalytics(result);
-    });
+    }).finally(()=>{if(active)setAnalyticsReady(true);});
     return () => {
       active = false;
     };
@@ -74,15 +64,6 @@ export function ProductDetailsPage({ product }: { product: Product }) {
 
   function selectVariant(next: ProductVariant) {
     setVariant(next);
-    setQuantity(1);
-  }
-  function addToCart() {
-    if (!stock || quantity < 1 || quantity > stock) return;
-    setCartCount((count) => count + quantity);
-    setNotice(
-      `${quantity} × ${product.title}${variant ? ` (${variant.label.replace(" · unavailable", "")})` : ""} added to this cart.`,
-    );
-    window.setTimeout(() => setNotice(""), 2800);
   }
   function submitRequirements(event: FormEvent) {
     event.preventDefault();
@@ -91,6 +72,9 @@ export function ProductDetailsPage({ product }: { product: Product }) {
   function resetRequirements() {
     setRequirements({});
     setResults(null);
+  }
+  function moveImage(direction: number) {
+    setImageIndex((current) => (current + direction + detail.gallery.length) % detail.gallery.length);
   }
 
   return (
@@ -110,31 +94,32 @@ export function ProductDetailsPage({ product }: { product: Product }) {
             <Icon name="chevron" size={14} />
             <span aria-current="page">{product.title}</span>
           </nav>
-          <div
-            className="detail-cart"
-            aria-label={`${cartCount} items in cart`}
-          >
-            <strong>{cartCount}</strong>
-            <span>Cart</span>
-          </div>
           <section className="product-overview">
             <div className="product-gallery">
+              <div className="product-gallery__stage">
               <button
                 className="product-gallery__main"
                 type="button"
                 onClick={() => setViewerOpen(true)}
-                aria-label={`Enlarge image: ${detail.gallery[imageIndex].alt}`}
+                aria-label={detail.gallery[imageIndex] ? `Enlarge image: ${detail.gallery[imageIndex].alt}` : "Product image unavailable"}
+                disabled={!detail.gallery[imageIndex]}
               >
-                <Image
+                {detail.gallery[imageIndex] ? <Image
                   src={detail.gallery[imageIndex].src}
                   alt={detail.gallery[imageIndex].alt}
                   fill
                   priority
                   unoptimized
                   sizes="(max-width: 800px) 100vw, 48vw"
-                />
-                <span>View larger</span>
+                /> : <span>Image unavailable</span>}
+                {detail.gallery[imageIndex] && <span>View larger</span>}
               </button>
+              {detail.gallery.length > 1 && <>
+                <button className="product-gallery__arrow product-gallery__arrow--previous" type="button" onClick={() => moveImage(-1)} aria-label="Previous product image">‹</button>
+                <button className="product-gallery__arrow product-gallery__arrow--next" type="button" onClick={() => moveImage(1)} aria-label="Next product image">›</button>
+                <span className="product-gallery__count" aria-live="polite">{imageIndex + 1} / {detail.gallery.length}</span>
+              </>}
+              </div>
               {detail.gallery.length > 1 && (
                 <div className="product-thumbnails" aria-label="Product images">
                   {detail.gallery.map((image, index) => (
@@ -170,10 +155,15 @@ export function ProductDetailsPage({ product }: { product: Product }) {
                     ? `Low stock · ${stock} available`
                     : "Out of stock"}
               </p>
-              <p className="product-purchase__description">
-                {product.description ||
-                  "The seller has not supplied a description for this product."}
-              </p>
+              {product.attributes.length > 0 && <div className="product-purchase__highlights">
+                <h2>At a glance</h2>
+                <dl>{product.attributes.slice(0, 4).map((attribute, index) => <div key={`${attribute.label}-${index}`}><dt>{attribute.label}</dt><dd>{attribute.value}</dd></div>)}</dl>
+              </div>}
+              <div className="product-purchase__summary">
+                <h2>About this product</h2>
+                <p>{product.description || "The seller has not supplied a description for this product."}</p>
+                {product.description && <a href="#product-description">Read full description</a>}
+              </div>
               {detail.variants && (
                 <fieldset className="variant-selector">
                   <legend>Choose an option</legend>
@@ -194,54 +184,12 @@ export function ProductDetailsPage({ product }: { product: Product }) {
                   </div>
                 </fieldset>
               )}
-              <div className="quantity-row">
-                <div>
-                  <span id="quantity-label">Quantity</span>
-                  <div
-                    className="quantity-control"
-                    aria-labelledby="quantity-label"
-                  >
-                    <button
-                      type="button"
-                      aria-label="Decrease quantity"
-                      disabled={quantity <= 1}
-                      onClick={() =>
-                        setQuantity((value) => Math.max(1, value - 1))
-                      }
-                    >
-                      −
-                    </button>
-                    <output aria-live="polite">{quantity}</output>
-                    <button
-                      type="button"
-                      aria-label="Increase quantity"
-                      disabled={!stock || quantity >= stock}
-                      onClick={() =>
-                        setQuantity((value) => Math.min(stock, value + 1))
-                      }
-                    >
-                      +
-                    </button>
-                  </div>
-                </div>
-                <span>{stock ? `Maximum ${stock}` : "Not available"}</span>
-              </div>
-              <button
-                className="button button--primary product-add-main"
-                type="button"
-                disabled={!stock || (detail.variants && !variant)}
-                onClick={addToCart}
-              >
-                {stock ? "Add to cart" : "Currently unavailable"}
-              </button>
-              <p className="purchase-note">
-                Items are not reserved until checkout is completed.
-              </p>
+              <p className="purchase-note">{stock ? "Checkout is not available yet. Current availability is shown above." : "Currently unavailable."}</p>
               <SellerBlock product={product} policies={detail.policies} />
             </div>
           </section>
           <section className="product-detail-section product-information">
-            <div>
+            <div id="product-description">
               <p className="section-kicker">Product information</p>
               <h2>Description</h2>
               <p>
@@ -252,8 +200,8 @@ export function ProductDetailsPage({ product }: { product: Product }) {
               <h2>Specifications</h2>
               {product.attributes.length ? (
                 <dl className="specification-list">
-                  {product.attributes.map((attribute) => (
-                    <div key={attribute.label}>
+                  {product.attributes.map((attribute, index) => (
+                    <div key={`${attribute.label}-${index}`}>
                       <dt>{attribute.label}</dt>
                       <dd>{attribute.value}</dd>
                     </div>
@@ -270,7 +218,7 @@ export function ProductDetailsPage({ product }: { product: Product }) {
             product={product}
             hasPolicies={Boolean(detail.policies)}
             stockUpdatedAt={detail.stockUpdatedAt}
-            analytics={analytics}
+            analytics={analyticsReady?analytics:null}
           />
           <section className="product-detail-section requirement-section">
             <div className="detail-section-heading">
@@ -283,7 +231,7 @@ export function ProductDetailsPage({ product }: { product: Product }) {
             </div>
             <form onSubmit={submitRequirements}>
               <div className="requirement-fields">
-                {(requirementFields[product.category] ?? []).map((label) => (
+                {product.attributes.map((entry)=>entry.label).filter((label,index,array)=>array.indexOf(label)===index).map((label) => (
                   <label key={label}>
                     {label}
                     <select
@@ -297,7 +245,7 @@ export function ProductDetailsPage({ product }: { product: Product }) {
                       }}
                     >
                       <option value="">No preference</option>
-                      {requirementOptions(product.category, label).map(
+                      {Array.from(new Set([product,...related].flatMap(item=>item.attributes.filter(entry=>entry.label===label).map(entry=>entry.value)))).map(
                         (option) => (
                           <option key={option}>{option}</option>
                         ),
@@ -353,7 +301,7 @@ export function ProductDetailsPage({ product }: { product: Product }) {
             <div>
               <p className="section-kicker">Reviews</p>
               <h2>Buyer feedback</h2>
-              <ProductRatingAnalysis data={analytics} />
+              {analyticsReady?<ProductRatingAnalysis data={analytics}/>:<p role="status">Loading buyer feedback…</p>}
             </div>
             <div>
               <p className="section-kicker">Purchase terms</p>
@@ -419,11 +367,6 @@ export function ProductDetailsPage({ product }: { product: Product }) {
           </div>
         </div>
       )}
-      {notice && (
-        <div className="product-toast" role="status">
-          {notice}
-        </div>
-      )}
     </PublicShell>
   );
 }
@@ -486,10 +429,10 @@ function ConfidenceSummary({
     },
     {
       title: "Seller verification",
-      state: product.verifiedSeller ? "Confirmed in fixture" : "Not confirmed",
+      state: product.verifiedSeller ? "Verified" : "Not confirmed",
       text: product.verifiedSeller
-        ? "The local product fixture marks this seller as verified. This is not a transaction guarantee."
-        : product.storeId ? "This seller's identity verification is not confirmed." : "The local fixture does not confirm seller verification.",
+        ? "Seller verification is recorded. This is not a transaction guarantee."
+        : "Seller identity verification is not confirmed.",
     },
     {
       title: "Stock freshness",
@@ -503,7 +446,7 @@ function ConfidenceSummary({
       state: hasPolicies ? "Terms supplied" : "Incomplete",
       text: hasPolicies
         ? "At least one seller policy is available for review below."
-        : product.storeId ? "No seller policy is available for this listing." : "No seller policy is available in the local fixture.",
+        : "No seller policy is available for this listing.",
     },
   ];
   return (

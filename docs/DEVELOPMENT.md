@@ -1,5 +1,14 @@
 # Local Development Setup
 
+## BE-NPM-07 public acceptance
+
+After the API is running with its existing development user-secrets, run
+`tests/integration/be_npm_07_public.ps1` from the repository root. It performs
+read-only pagination, sorting, visibility and invalid-filter checks against the
+configured hosted data. Public product image delivery additionally requires
+`Supabase:SecretKey` in API .NET user-secrets; keep it server-only and never place
+it in `NEXT_PUBLIC_*`. The script does not upload media or create records.
+
 CONFLUMIX is a portable repository. **WSL is not a runtime requirement.** WSL may
 be used by individual developers for OpenCode or Linux-based tooling, but every
 service can be configured and run from Windows PowerShell with no WSL, Linux,
@@ -21,6 +30,24 @@ paths or tooling.
 | Docker / Podman | Optional | Only for `supabase start` local emulation. |
 
 ## Unified development startup
+
+Before using any startup command, inspect listeners and process ownership for
+ports 3000 (web), 5000 (API), and 8000 (analytics):
+
+```powershell
+Get-NetTCPConnection -State Listen -LocalPort 3000,5000,8000 -ErrorAction SilentlyContinue |
+  Select-Object LocalPort, OwningProcess, @{Name='ProcessName';Expression={(Get-Process -Id $_.OwningProcess -ErrorAction SilentlyContinue).ProcessName}}
+```
+
+Check the existing CONFLUMIX services' health before starting anything. Reuse
+healthy services where appropriate; do not start a second instance on an
+occupied port. An occupied port alone does not establish that the listener is
+CONFLUMIX: identify its owner before acting. Never stop unrelated processes or
+services started by another developer. Track any temporary processes you start
+for implementation or testing. When finished, gracefully stop only those
+processes, unless the project lead explicitly asks to keep them running. Report
+final service health/status and occupied ports. This lifecycle rule applies to
+every CONFLUMIX backend development group, including integration tests.
 
 After completing the one-time frontend, API and analytics environment setup
 below, start all three services from the repository root:

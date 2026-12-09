@@ -1,5 +1,17 @@
 # Indexing and Performance
 
+## BE-NPM-07 discovery assessment (2026-12-09)
+
+The hosted database has 21 published listings at inspection. Existing
+`ix_product_listing_public` supports the published/newest slice; a hosted
+`EXPLAIN (ANALYZE, BUFFERS)` of that slice used an index scan and returned 12 rows.
+The end-to-end discovery query has not been benchmarked at scale. Search currently
+uses bounded `ILIKE` against public text and typed attribute existence rather than
+adding an unproven full-text vector. Existing title trigram and category/status
+indexes remain in place. No DDL or hosted migration was needed for BE-NPM-07.
+Revisit GIN/full-text or attribute indexes with a larger legitimate dataset and
+full-query plan evidence; do not infer their value from 21 records.
+
 > **Status: REVIEW DRAFT.** Index rationale for [`schema.sql`](./schema.sql).
 > No query workload has been measured yet; these indexes are designed from the
 > known frontend workflows and must be validated with `EXPLAIN (ANALYZE,

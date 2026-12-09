@@ -1,12 +1,19 @@
 # CONFLUMIX Security Implementation Tracker
 
-## BE-TSM-03 — 2026-12-08
+## BE-NPM-07 public catalogue (2026-12-09)
 
-Implemented public DTO allowlist, parameterized literal search/filtering, bounded pagination, draft/private-state exclusion, owner flags derived from validated JWT and private/no-store owner responses. Live read-only tests verify guest access, no private identity/storage fields, rejected invalid filters and preserved 401 publisher boundary. No auth, grants or storage-policy change. Existing closed task is not an open opportunity. Actual new-draft direct URL, second-account mutation rejection and mobile browser tests remain pending. See database/BE_TSM_03_VERIFICATION.md; do not infer full acceptance from HTTP responses.
-
-## BE-TSM-02 — 2026-12-07
-
-Implemented — Verification Pending: owner-scoped JWT publisher list/analytics; parameterized SQL; closure row lock, version check and assignment/lifecycle restrictions; atomic retained-history closure; no owner ID accepted from client. Verified: anonymous publisher list/analytics return 401, 13-state lifecycle harness passes with and without assignment, and live dashboard logs recognize the authenticated session. User confirmed the three persisted tasks appear. Second-account IDOR, authenticated close/stale-write and PDF regression tests remain pending. Analytics receives only server-scoped rows over a private/loopback service connection. No schema, grants or policies changed for this group. See database/BE_TSM_02_VERIFICATION.md.
+The public API projects published or sold-out products only from active TROVE stores and active
+seller participation. Store/section IDs are both applied in the same parameterized
+query; drafts, deactivated and archived rows are excluded. Search and sort inputs
+are bounded and allowlisted, and public product detail returns 404 for private IDs.
+Hosted privilege inspection found zero SELECT/INSERT/UPDATE/DELETE grants on `app`
+tables to `anon`, `authenticated` or `service_role`. The private `product-media`
+bucket remains private; the ASP.NET media route checks published visibility before
+using a server-only Supabase key. Read-only API tests checked 400 for invalid
+filters and 404 for one draft and one deactivated product. The local media proxy
+currently returns 503 because `Supabase:SecretKey` is not configured in API user
+secrets; its successful image delivery remains unverified. No browser secret or
+Storage policy was changed. Two-account authenticated BOLA checks remain pending.
 
 This tracker records implementation evidence against the numbered requirements in [CONFLUMIX_SECURITY.md](../CONFLUMIX_SECURITY.md). The blueprint is the requirement source; a listed control is **not** proof of implementation. Update entries only after inspecting source and executing the stated verification. Do not record credentials, tokens, CNIC values, or private documents here.
 
@@ -179,3 +186,33 @@ Next image optimization so the browser can render owner-authorized previews with
 adding a broad remote-image host rule. API ownership and publication checks remain
 unchanged. The inspected product remains a draft; live authenticated publication
 and public-image delivery are pending verification.
+## BE-NPM-05 import-quality gateway (2026-12-08)
+
+The authenticated, seller-rate-limited `/api/seller/trove/import-quality` gateway accepts at most 500 supplied rows and forwards only dataset contents/status labels to the internal analytics service. It does not import records, authorize product writes or alter table grants. The browser obtains its existing Supabase access token for this call. Hosted data persistence and authenticated runtime checks remain pending; the browser-local import/export path is not a security boundary.
+
+## BE-NPM-06 promotion security (2026-12-09)
+
+Hosted migrations `20261208203250` and `20261208203339` added store-scoped promotion constraints, an append-only event table and corrected its inherited default grant. MCP postflight confirmed `conflumix_app` has SELECT/INSERT but no UPDATE/DELETE on `app.promotion_event`; it has no DELETE on `app.promotion`; `anon` and `authenticated` have no SELECT on promotion, scope or event tables. Seller endpoints re-resolve identity/store and validate preview/confirmation, conflict and version. Public reads use a derived price; no private media or browser database grants changed. Live anonymous rejection (401), seller activation/conflict/stale-version checks passed. Two-account authorization remains unverified because a second authorized account was unavailable.
+
+The concurrent same-product confirmation test produced one creation and one HTTP 409; the winner was deactivated. This supports the store lock and recheck behavior but does not replace a wider concurrency or second-account security test.
+
+## BE-NPM-05 transfer security follow-up (2026-12-08)
+
+New transfer endpoints independently resolve the authorized TROVE seller and
+store. Import validates type/range/category/SKU on the server, records an
+idempotent operation ID, and keeps drafts private. Optional numeric imputation
+requires an explicit checkbox and the API recomputes and audits the median.
+Export is owner-scoped and
+escapes spreadsheet formulas in CSV. Bulk rollback compares captured versions
+and after-values before restoring, then writes a child audit operation. The
+nullable-draft migration `20261208182054` passed hosted constraint/grant
+preflight and postflight through Supabase MCP. Anonymous and authenticated
+database roles still have no table privileges; `conflumix_app` retains its
+existing SELECT/INSERT/UPDATE access. The project lead subsequently authorized
+retaining up to three tagged demonstration drafts. Authenticated import created
+exactly three, and replay created none; Supabase MCP verified two import audit
+operations and the owner-scoped draft rows. A two-product relative-price operation
+and rollback each retained two audit items, with original prices restored.
+The local Development API and database health endpoints returned HTTP 200;
+anonymous bulk-history and export requests returned HTTP 401. Two-account BOLA
+remains pending until a second authorized test account is available.

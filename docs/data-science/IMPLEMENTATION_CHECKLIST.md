@@ -1,5 +1,18 @@
 # Data Science Enhancement Implementation Checklist
 
+## BE-NPM-07 / NPM-02 and NPM-03 (2026-12-09)
+
+- [x] Browse analytical extraction now matches public published/sold-out and active-store eligibility,
+  typed attribute filters, category descendants and effective promotional prices.
+  The histogram population is the complete filtered set before UI pagination,
+  bounded to 10,000 records by the existing Python gateway.
+- [x] Live API/Python response on 21 hosted published products reported 21 valid
+  prices and generated a price histogram. The existing Python tests passed 13 cases.
+- [x] The UI distinguishes no matching records from service failure and product
+  rating analysis failure from zero published ratings.
+- [ ] A larger real dataset is needed to validate the 10,000-record analytical cap
+  and quartile interpretation at scale. Authenticated browser rendering is unverified.
+
 This checklist supplements the PRD and draft TRD. On 2026-12-06 the complete
 SRS, Blueprint and Data Science Enhancement Report were inspected from the
 private, ignored local reference folder. Those documents are intentionally not
@@ -79,3 +92,23 @@ consume persisted products. This creates no sales, demand or transaction facts.
 Product analytics must still distinguish no records from service failure. Local
 database connectivity currently prevents post-publication count/chart verification.
 
+# BE-NPM-06 / NPM-13 descriptive promotion analysis (2026-12-09)
+
+- [x] Python computes promotion status counts, current effective discount distribution/statistics, current base-vs-promotional price observations, 30-day creation/schedule activity, a 60-day schedule calendar and distinct promoted-product category coverage from bounded seller-scoped persisted inputs.
+- [x] React renders five charts with counts, units, legends, dates and empty-data structures. No browser-local promotion data is used for activation or analytics.
+- [x] Automated Python unit tests include empty input, fixed/percentage pricing and schedule-state cases; full suite passed 13 tests.
+- [x] Authenticated analytics gateway returned persisted counts for two tagged demo promotions after activation and deactivation.
+- [ ] Authenticated browser chart rendering is unverified because no browser-control tool was available; the local page returned HTTP 200.
+- [ ] Realized sales, redemption and return performance remain unavailable until order rows carry promotion attribution. Do not infer sales from scheduled discounts.
+
+# BE-NPM-05 / NPM-12 import-quality increment (2026-12-08)
+
+- [x] The Python analytics service computes uploaded dataset dimensions, per-column missing counts and percentages, duplicate non-empty SKU counts, valid/invalid proportions and a missing-value matrix using Pandas.
+- [x] The import page requests this analysis through the authenticated ASP.NET seller gateway and renders a bounded missing-value pattern plus summary. Analysis does not mutate operational fields or impute values.
+- [x] Empty datasets and duplicate identifiers have direct unit tests.
+- [x] Python additionally reports mapped numeric type errors and a median-imputation preview. Operational filling is a separate explicit seller choice, re-previewed and recomputed server-side with provenance in the import operation; source data is not mutated.
+- [x] Source code calls owner-scoped backend import/export endpoints and persistent bulk history/rollback rather than browser-local execution. Nullable-draft migration `20261208182054` is hosted and postflight-verified.
+- [x] Authenticated read-only NPM-12 quality gateway returned an 8-row, 14-column missing-value matrix and two imputation proposals. Seller dashboard analytics returned `available` with four chart datasets.
+- [x] Authenticated live import created three tagged private drafts, persisted mapped Brand and authorized median-imputed values, rejected duplicate creation on replay, exported those drafts, and retained price-change/rollback audits with both original prices restored. Supabase MCP verified draft and audit rows.
+- [ ] Two-account BOLA and authenticated browser rendering of approved visualizations remain unverified: only one authorized demo account and no browser-control tool were available. Do not describe these as passed.
+- [ ] The available Data Science Word document explicitly identifies NPM-12 import/export quality, but no NPM-10 or NPM-11 labels were found in its extracted text. Do not invent their requirements; reconcile with the project lead's authoritative page-ID mapping when available.

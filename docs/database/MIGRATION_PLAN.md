@@ -1,5 +1,9 @@
 # Migration Plan
 
+BE-NPM-07 (2026-12-09): no new migration was applied. Discovery reuses the hosted
+BE-NPM-03 listing/category/media schema and BE-NPM-06 promotion schema. Hosted
+migration history through `20261208203339` was inspected before this decision.
+
 > **Status: REVIEW DRAFT.** Plan for turning [`schema.sql`](./schema.sql) into
 > versioned migrations. **Nothing here has been executed.** Do not run this
 > against the shared Supabase project until the design is approved and a backup

@@ -93,3 +93,7 @@ For Agents/
 
 # Private local reference documents for coding agents; never commit.
 FOR AGENT/
+
+.tmp/
+
+.tmp/

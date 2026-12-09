@@ -1,7 +1,32 @@
 "use client";
-import { useEffect,useState } from "react";
-import { findPublicProduct } from "@/services/products";
-import {getPublicTroveProduct,toProduct} from "@/services/public-product-api";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import { PublicShell } from "@/components/public/public-shell";
+import { getPublicTroveProduct, toProduct } from "@/services/public-product-api";
 import type { Product } from "@/types/products";
-import { ProductDetailsPage,ProductNotFound } from "./product-details-page";
-export function PublicProductPage({identifier,initial}:{identifier:string;initial?:Product}){const [product,setProduct]=useState<Product|undefined>(initial),[ready,setReady]=useState(Boolean(initial));useEffect(()=>{let active=true;void(async()=>{let found:Product|undefined;if(/^[0-9a-f-]{36}$/i.test(identifier)){try{found=toProduct(await getPublicTroveProduct(identifier));}catch{found=undefined;}}else found=findPublicProduct(identifier);if(active){setProduct(found);setReady(true);}})();return()=>{active=false;};},[identifier]);if(!ready)return <div className="route-loading">Loading product…</div>;return product?<ProductDetailsPage product={product}/>:<ProductNotFound/>}
+import { ProductDetailsPage, ProductNotFound } from "./product-details-page";
+
+const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+export function PublicProductPage({ identifier }: { identifier: string }) {
+  const [product, setProduct] = useState<Product>();
+  const [state, setState] = useState<"loading" | "ready" | "missing" | "error">("loading");
+  useEffect(() => {
+    let active = true;
+    if (!uuid.test(identifier)) {
+      queueMicrotask(() => { if (active) setState("missing"); });
+      return () => { active = false; };
+    }
+    getPublicTroveProduct(identifier).then((value) => {
+      if (active) { setProduct(toProduct(value)); setState("ready"); }
+    }).catch((error: unknown) => {
+      if (active) setState(error instanceof Error && error.message === "Product not found." ? "missing" : "error");
+    });
+    return () => { active = false; };
+  }, [identifier]);
+  if (state === "loading") return <PublicShell><main className="page-container" role="status">Loading product…</main></PublicShell>;
+  if (state === "missing") return <ProductNotFound />;
+  if (state === "error" || !product) return <PublicShell><main className="page-container" role="alert"><h1>Product details unavailable</h1><p>We could not load this product right now.</p><Link href="/new-products/browse">Browse TROVE</Link></main></PublicShell>;
+  return <ProductDetailsPage product={product} />;
+}

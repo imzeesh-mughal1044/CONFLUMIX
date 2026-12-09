@@ -3,8 +3,7 @@
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { localities } from "@/data/marketplace";
-import { productCategories } from "@/data/product-taxonomy";
-import { browseProducts } from "@/services/products";
+import { discoverTroveProducts, getTroveFacets, listTroveCategories, toProduct, type PublicTroveCategory, type PublicTroveFacets } from "@/services/public-product-api";
 import type { Locality } from "@/types/marketplace";
 import type {
   Product,
@@ -19,7 +18,7 @@ import {
   ErrorState,
   SkeletonGrid,
 } from "@/components/system/async-state";
-import { ProductCard, ProductDetail } from "./product-card";
+import { ProductCard } from "./product-card";
 import { BrowseAnalyticsSummary } from "./trove-analytics";
 import { getBrowseAnalytics } from "@/services/trove-analytics";
 import type { BrowseAnalytics } from "@/types/trove-analytics";
@@ -28,11 +27,7 @@ export function ProductBrowser() {
   const router = useRouter();
   const params = useSearchParams();
   const q = params.get("q")?.trim() ?? "";
-  const category = productCategories.includes(
-    params.get("category") as ProductCategory,
-  )
-    ? (params.get("category") as ProductCategory)
-    : undefined;
+  const category = params.get("category")?.trim() as ProductCategory | undefined;
   const availability =
     params.get("availability") === "in-stock" ||
     params.get("availability") === "out-of-stock"
@@ -43,10 +38,10 @@ export function ProductBrowser() {
     ? (params.get("locality") as Locality)
     : undefined;
   const sort = (
-    ["newest", "price-low", "price-high"] as ProductSort[]
+    ["relevance", "newest", "price-low", "price-high", "discount-high"] as ProductSort[]
   ).includes(params.get("sort") as ProductSort)
     ? (params.get("sort") as ProductSort)
-    : "newest";
+    : q ? "relevance" : "newest";
   const min = validPrice(params.get("min"));
   const max = validPrice(params.get("max"));
   const attribute = params.get("attribute") ?? undefined;
@@ -55,13 +50,13 @@ export function ProductBrowser() {
   const [maxDraft, setMaxDraft] = useState(params.get("max") ?? "");
   const [priceError, setPriceError] = useState("");
   const [items, setItems] = useState<Product[]>([]);
+  const [categories, setCategories] = useState<PublicTroveCategory[]>([]);
+  const [facets,setFacets]=useState<PublicTroveFacets>({sellers:[],attributes:[]});
+  const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
   const [reload, setReload] = useState(0);
-  const [visible, setVisible] = useState(10);
-  const [selected, setSelected] = useState<Product | null>(null);
-  const [cart, setCart] = useState<string[]>([]);
-  const [notice, setNotice] = useState("");
+  const page = Math.max(1, Number(params.get("page")) || 1);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [analytics, setAnalytics] = useState<BrowseAnalytics | null>(null);
   const [analyticsLoading, setAnalyticsLoading] = useState(true);
@@ -87,11 +82,11 @@ export function ProductBrowser() {
         setLoadError(false);
       }
     });
-    browseProducts(query)
+    discoverTroveProducts({...query,page,pageSize:12})
       .then((result) => {
         if (active) {
-          setItems(result);
-          setVisible(10);
+          setItems(result.items.map(toProduct));
+          setTotal(result.total);
         }
       })
       .catch(() => {
@@ -103,7 +98,9 @@ export function ProductBrowser() {
     return () => {
       active = false;
     };
-  }, [query, reload]);
+  }, [query, page, reload]);
+  useEffect(() => { let active=true; listTroveCategories().then((value)=>{if(active)setCategories(value);}).catch(()=>{});return()=>{active=false;}; },[]);
+  useEffect(() => { let active=true; getTroveFacets(category).then(value=>{if(active)setFacets(value);}).catch(()=>{if(active)setFacets({sellers:[],attributes:[]});});return()=>{active=false;}; },[category]);
   useEffect(() => {
     let active = true;
     queueMicrotask(() => active && setAnalyticsLoading(true));
@@ -123,6 +120,7 @@ export function ProductBrowser() {
     Object.entries(changes).forEach(([key, value]) =>
       value ? next.set(key, value) : next.delete(key),
     );
+    if (!("page" in changes)) next.delete("page");
     router.push(`/new-products/browse${next.size ? `?${next}` : ""}`);
   };
   const submitSearch = (event: FormEvent) => {
@@ -154,18 +152,8 @@ export function ProductBrowser() {
       sort: undefined,
     });
   };
-  const attributes = category
-    ? Array.from(
-        new Set(
-          items
-            .filter((item) => item.category === category)
-            .flatMap((item) => item.attributes.map((entry) => entry.value)),
-        ),
-      ).sort()
-    : [];
-  const sellers = Array.from(
-    new Set(items.map((item) => item.seller).concat(seller ? [seller] : [])),
-  ).sort();
+  const attributes = Array.from(new Set(facets.attributes.map((entry)=>entry.value))).sort();
+  const sellers = facets.sellers;
   const filterCount = [
     category,
     min !== undefined ? String(min) : "",
@@ -175,12 +163,6 @@ export function ProductBrowser() {
     locality,
     attribute,
   ].filter(Boolean).length;
-  const add = (product: Product) => {
-    if (!product.stock) return;
-    setCart((current) => [...current, product.id]);
-    setNotice(`${product.title} added to your cart.`);
-    window.setTimeout(() => setNotice(""), 2400);
-  };
   return (
     <PublicShell>
       <div className="product-page product-browse">
@@ -191,10 +173,6 @@ export function ProductBrowser() {
               <p className="section-kicker">TROVE · New Product Marketplace</p>
               <h1>Browse New Products</h1>
               <p>Search and compare the complete available catalogue.</p>
-            </div>
-            <div className="cart-summary">
-              <strong>{cart.length}</strong>
-              <span>Cart</span>
             </div>
           </div>
           <form
@@ -236,8 +214,8 @@ export function ProductBrowser() {
               Filters{filterCount ? ` (${filterCount})` : ""}
             </button>
             <p aria-live="polite">
-              <strong>{loading ? "…" : items.length}</strong>{" "}
-              {items.length === 1 ? "product" : "products"}
+              <strong>{loading ? "…" : total}</strong>{" "}
+              {total === 1 ? "product" : "products"}
             </p>
             <label>
               Sort
@@ -245,16 +223,15 @@ export function ProductBrowser() {
                 value={sort}
                 onChange={(event) =>
                   update({
-                    sort:
-                      event.target.value === "newest"
-                        ? undefined
-                        : event.target.value,
+                    sort: event.target.value === (q ? "relevance" : "newest") ? undefined : event.target.value,
                   })
                 }
               >
+                {q && <option value="relevance">Most relevant</option>}
                 <option value="newest">Newest</option>
                 <option value="price-low">Price: Low to High</option>
                 <option value="price-high">Price: High to Low</option>
+                <option value="discount-high">Highest discount</option>
               </select>
             </label>
           </div>
@@ -346,8 +323,8 @@ export function ProductBrowser() {
                   }
                 >
                   <option value="">All categories</option>
-                  {productCategories.map((item) => (
-                    <option key={item}>{item}</option>
+                  {categories.map((item) => (
+                    <option key={item.id} value={item.name}>{item.parentId ? "— " : ""}{item.name}</option>
                   ))}
                 </select>
               </label>
@@ -463,24 +440,14 @@ export function ProductBrowser() {
               ) : items.length ? (
                 <>
                   <div className="product-grid">
-                    {items.slice(0, visible).map((item) => (
+                    {items.map((item) => (
                       <ProductCard
                         key={item.id}
                         product={item}
-                        onView={setSelected}
-                        onAdd={add}
                       />
                     ))}
                   </div>
-                  {visible < items.length && (
-                    <button
-                      className="button button--secondary product-load-more"
-                      type="button"
-                      onClick={() => setVisible((count) => count + 10)}
-                    >
-                      Load more products
-                    </button>
-                  )}
+                  <nav className="product-pagination" aria-label="Product pages"><button type="button" disabled={page<=1} onClick={()=>update({page:String(page-1)})}>Previous</button><span>Page {page} of {Math.max(1,Math.ceil(total/12))}</span><button type="button" disabled={page*12>=total} onClick={()=>update({page:String(page+1)})}>Next</button></nav>
                 </>
               ) : (
                 <EmptyState
@@ -504,16 +471,6 @@ export function ProductBrowser() {
           </div>
         </div>
       </div>
-      {notice && (
-        <div className="product-toast" role="status">
-          {notice}
-        </div>
-      )}
-      <ProductDetail
-        product={selected}
-        onClose={() => setSelected(null)}
-        onAdd={add}
-      />
     </PublicShell>
   );
 }

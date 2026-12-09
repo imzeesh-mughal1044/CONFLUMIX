@@ -36,5 +36,5 @@ export type Product = {
   storeId?: string;
 };
 
-export type ProductSort = "newest" | "price-low" | "price-high";
+export type ProductSort = "relevance" | "newest" | "price-low" | "price-high" | "discount-high";
 export type ProductQuery = { q?: string; category?: ProductCategory; min?: number; max?: number; availability?: "in-stock" | "out-of-stock"; seller?: string; locality?: Locality; attribute?: string; sort?: ProductSort };

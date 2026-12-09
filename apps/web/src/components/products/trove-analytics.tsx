@@ -30,6 +30,7 @@ export function BrowseAnalyticsSummary({
         <p>Product discovery remains available while analytics is offline.</p>
       </section>
     );
+  if (data.status === "no_data") return <section className="trove-analysis is-muted" role="status"><strong>No catalogue activity for these filters</strong><p>The filtered set contains zero public products.</p><div className="trove-empty-chart" role="img" aria-label="Price histogram: no eligible products; no bars"><span>Products</span><strong>No observations</strong><span>Price (PKR)</span></div></section>;
   if (!data.statistics)
     return (
       <section className="trove-analysis is-muted">
@@ -123,11 +124,10 @@ export function ProductRatingAnalysis({
 }: {
   data: ProductAnalytics | null;
 }) {
-  if (!data?.validObservations)
+  if (!data) return <p className="missing-state">Rating analysis is temporarily unavailable.</p>;
+  if (!data.validObservations)
     return (
-      <p className="missing-state">
-        No verified buyer ratings are available for analysis.
-      </p>
+      <div className="missing-state"><p>No published buyer ratings are available for analysis.</p><div className="trove-empty-chart" role="img" aria-label="Rating distribution: no published reviews for ratings one through five"><span>Reviews</span><strong>No observations</strong><span>Rating · 1 2 3 4 5</span></div></div>
     );
   return (
     <div className="product-review-analysis">
