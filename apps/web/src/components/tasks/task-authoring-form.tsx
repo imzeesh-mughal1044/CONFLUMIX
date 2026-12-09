@@ -23,8 +23,9 @@ import {
   saveAuthoredTask,
   slugifyTask,
 } from "@/services/task-authoring";
-import { findTask } from "@/services/tasks";
 import { readAuthSession, type AuthSession } from "@/lib/auth";
+import { listTaskAttachments, uploadTaskAttachment, removeTaskAttachment, downloadTaskAttachment, type TaskAttachment } from "@/services/task-api";
+import { createForgeTask, getForgeSkills, getForgeTaskCategories, getForgeTaskForEdit, TaskApiError, updateForgeTask, type PersistedForgeTask, type ForgeReferenceOption } from "@/services/task-api";
 import type {
   AuthoredTask,
   TaskAuthoringCategory,
@@ -146,6 +147,28 @@ function initialFromTask(task: TaskDetail): FormState {
     budget: String(task.budget),
   };
 }
+function initialFromPersisted(task: PersistedForgeTask): FormState {
+  const category = taskAuthoringCategories.find((item) => item.id === task.categorySlug);
+  return {
+    ...empty, title: task.title, description: task.description, categoryId: category?.id ?? "custom",
+    customCategoryName: category ? "" : task.categoryName, skills: task.skills.map((skill) => skill.name),
+    expectedDeliverable: task.expectedDeliverable, capability: task.requirements.join("\n"),
+    experience: task.experienceLevel === "beginner" ? "Beginner" : task.experienceLevel === "expert" ? "Expert" : "Intermediate",
+    submissionExpectation: task.submissionExpectation, deadline: task.deadline.slice(0, 10), duration: task.duration as TaskDuration,
+    budgetType: task.budgetType === "hourly" ? "Hourly" : "Fixed price", budget: String(task.budgetAmount ?? ""),
+    categoryFields: task.categoryFields ?? {}, compensationConditions: task.compensationConditions ?? "",
+  };
+}
+function taskDetailFromPersisted(task: PersistedForgeTask, owner: string): TaskDetail {
+  return {
+    id: task.id, slug: task.slug, title: task.title, description: task.description,
+    category: task.categoryName, skills: task.skills.map((skill) => skill.name), budget: task.budgetAmount ?? 0,
+    deadline: task.deadline.slice(0, 10), status: ["draft", "published", "receiving_proposals"].includes(task.status) ? "open" : "closed",
+    owner, arrangement: "Remote", locality: "Lahore", createdAt: task.createdAt,
+    expectedDeliverable: task.expectedDeliverable, requirements: task.requirements,
+    submissionExpectation: task.submissionExpectation,
+  };
+}
 export function TaskAuthoringForm({
   mode,
   identifier,
@@ -167,10 +190,14 @@ export function TaskAuthoringForm({
     [task, setTask] = useState<TaskDetail | null | undefined>(
       mode === "edit" ? undefined : null,
     ),
+    [serverTask, setServerTask] = useState<PersistedForgeTask | null>(null),
+    [categoryOptions, setCategoryOptions] = useState<ForgeReferenceOption[]>([]),
+    [skillOptions, setSkillOptions] = useState<ForgeReferenceOption[]>([]),
     [errors, setErrors] = useState<Record<string, string>>({}),
     [skillDraft, setSkillDraft] = useState(""),
     [categorySearch, setCategorySearch] = useState(""),
-    [files, setFiles] = useState<string[]>([]),
+    [files, setFiles] = useState<File[]>([]),
+    [attachments, setAttachments] = useState<TaskAttachment[]>([]),
     [busy, setBusy] = useState(false),
     [notice, setNotice] = useState(""),
     [pendingCategory, setPendingCategory] = useState(""),
@@ -188,14 +215,19 @@ export function TaskAuthoringForm({
         );
         return;
       }
+      void getForgeTaskCategories().then(setCategoryOptions).catch(() => setNotice("Task categories could not be loaded. Try again."));
+      void getForgeSkills().then(setSkillOptions).catch(() => setNotice("Required skills could not be loaded. Try again."));
       if (mode === "edit" && identifier) {
-        const found = findTask(identifier);
-        setTask(found ?? null);
-        if (found) {
-          const initial = initialFromTask(found);
-          setState(initial);
-          setOriginal(JSON.stringify(initial));
-        }
+        void getForgeTaskForEdit(identifier).then((persisted) => {
+          const found = taskDetailFromPersisted(persisted, value.fullName);
+          const initial = initialFromPersisted(persisted);
+          setTask(found); setServerTask(persisted); setState(initial); setOriginal(JSON.stringify(initial));
+          void listTaskAttachments(persisted.id).then(setAttachments).catch(() => setNotice("Supporting files could not be loaded. Retry before changing attachments."));
+          setDraftIdentity({ id: persisted.id, slug: persisted.slug, createdAt: persisted.createdAt });
+        }).catch((error: unknown) => {
+          setTask(null);
+          setNotice(error instanceof TaskApiError ? error.message : "This task could not be loaded.");
+        });
       } else {
         const draft = readAuthoredTasks().find(
           (item) => item.status === "draft" && item.ownerEmail === value.email,
@@ -231,8 +263,8 @@ export function TaskAuthoringForm({
     Boolean(
       task &&
         session &&
-        task.owner.toLowerCase() === session.fullName.trim().toLowerCase() &&
-        task.status === "open",
+        serverTask &&
+        ["draft", "published", "receiving_proposals"].includes(serverTask.status),
     );
   const previewTask = useMemo<TaskDetail>(
     () => ({
@@ -312,7 +344,12 @@ export function TaskAuthoringForm({
     return true;
   }
   function addSkill() {
-    const value = skillDraft.trim();
+    const option = skillOptions.find((skill) => skill.id === skillDraft || skill.name.toLowerCase() === skillDraft.trim().toLowerCase());
+    if (!option) {
+      setErrors((current) => ({ ...current, skills: "Choose an available skill from the suggestions." }));
+      return;
+    }
+    const value = option.name;
     if (
       value &&
       !state.skills.some((skill) => skill.toLowerCase() === value.toLowerCase())
@@ -348,6 +385,24 @@ export function TaskAuthoringForm({
     } satisfies AuthoredTask;
   }
   async function save(kind: "draft" | "publish" | "changes") {
+    if (busy) return;
+    if (!session) return;
+    const invalidFile = files.find((file) => file.size <= 0 || file.size > 5 * 1024 * 1024 || !["application/pdf", "image/png", "image/jpeg", "image/webp"].includes(file.type));
+    if (invalidFile || files.length + attachments.length > 10) {
+      setNotice(invalidFile ? `${invalidFile.name}: choose a PDF, PNG, JPEG or WebP between 1 byte and 5 MB.` : "A task supports up to 10 attachments.");
+      return;
+    }
+    const selectedSkills = state.skills.map((name) => skillOptions.find((skill) => skill.name.toLowerCase() === name.toLowerCase()));
+    if (selectedSkills.some((skill) => !skill)) {
+      setErrors({ skills: "Remove unavailable skills and choose current options." });
+      return;
+    }
+    const skillIds = [...new Set(selectedSkills.map((skill) => skill!.id))];
+    const selectedCategory = categoryOptions.find((item) => item.slug === state.categoryId);
+    if (!selectedCategory) {
+      setErrors({ categoryId: "This task category is not available in the database yet." });
+      return;
+    }
     if (kind !== "draft" && !validate()) return;
     if (kind === "draft" && !state.title.trim()) {
       setErrors({ title: "Add a title before saving a draft." });
@@ -357,23 +412,47 @@ export function TaskAuthoringForm({
     const value = record(kind === "draft" ? "draft" : "open");
     if (!value) return;
     setBusy(true);
-    await new Promise((resolve) => setTimeout(resolve, 180));
-    saveAuthoredTask(value);
-    setDraftIdentity({
-      id: value.id,
-      slug: value.slug,
-      createdAt: value.createdAt,
-    });
-    setOriginal(JSON.stringify(state));
-    setBusy(false);
-    setNotice(
-      kind === "draft"
-        ? "Draft saved in this browser."
-        : kind === "changes"
-          ? "Changes saved in this browser."
-          : "Task published in this browser-local prototype.",
-    );
-    if (kind !== "draft") router.push(`/tasks/${value.slug}`);
+    setNotice("");
+    try {
+      const saved = serverTask;
+      const persisted = await (saved
+        ? updateForgeTask(saved.id, {
+            title: state.title, categoryId: selectedCategory.id, skillIds, categoryFields: state.categoryFields, compensationConditions: state.compensationConditions,
+            description: state.description, expectedDeliverable: state.expectedDeliverable,
+            requirements: state.capability.split("\n").map((item) => item.trim()).filter(Boolean),
+            submissionExpectation: state.submissionExpectation, budgetType: state.budgetType === "Hourly" ? "hourly" : "fixed",
+            budgetAmount: Number(state.budget), currency: "PKR", deadline: `${state.deadline}T23:59:59Z`,
+            duration: state.duration, experienceLevel: state.experience.toLowerCase() as "beginner" | "intermediate" | "expert",
+            arrangement: "remote", publicationState: kind === "draft" ? "draft" : "published", version: saved.version,
+          })
+        : createForgeTask({
+            title: state.title, categoryId: selectedCategory.id, skillIds, categoryFields: state.categoryFields, compensationConditions: state.compensationConditions,
+            description: state.description, expectedDeliverable: state.expectedDeliverable,
+            requirements: state.capability.split("\n").map((item) => item.trim()).filter(Boolean),
+            submissionExpectation: state.submissionExpectation, budgetType: state.budgetType === "Hourly" ? "hourly" : "fixed",
+            budgetAmount: Number(state.budget), currency: "PKR", deadline: `${state.deadline}T23:59:59Z`,
+            duration: state.duration, experienceLevel: state.experience.toLowerCase() as "beginner" | "intermediate" | "expert",
+            arrangement: "remote", publicationState: kind === "draft" ? "draft" : "published",
+          }));
+      const stored = { ...value, id: persisted.id, slug: persisted.slug, createdAt: persisted.createdAt, updatedAt: persisted.updatedAt };
+      saveAuthoredTask(stored);
+      setServerTask(persisted);
+      for (const file of files) {
+        setNotice(`Uploading ${file.name}…`);
+        const uploaded = await uploadTaskAttachment(persisted.id, file);
+        setAttachments((current) => [...current, uploaded]);
+        setFiles((current) => current.filter((item) => item !== file));
+      }
+      setDraftIdentity({ id: persisted.id, slug: persisted.slug, createdAt: persisted.createdAt });
+      setTask(taskDetailFromPersisted(persisted, session.fullName));
+      setOriginal(JSON.stringify(state));
+      setNotice(kind === "draft" ? "Draft saved securely." : "Task saved securely.");
+      if (kind !== "draft") router.push(`/tasks/${persisted.slug}`);
+    } catch (error) {
+      if (error instanceof TaskApiError && error.fields) setErrors(Object.fromEntries(Object.entries(error.fields).map(([field, messages]) => [field, messages[0] ?? "Invalid value."])));
+      setNotice(error instanceof Error ? error.message : "The task could not be saved.");
+      summaryRef.current?.focus();
+    } finally { setBusy(false); }
   }
   function preview() {
     if (validate()) previewRef.current?.showModal();
@@ -503,8 +582,8 @@ export function TaskAuthoringForm({
                         {filtered
                           .filter((item) => item.group === group)
                           .map((item) => (
-                            <option key={item.id} value={item.id}>
-                              {item.label}
+                            <option key={item.id} value={item.id} disabled={!categoryOptions.some((option) => option.slug === item.id)}>
+                              {categoryOptions.find((option) => option.slug === item.id)?.name ?? item.label}
                             </option>
                           ))}
                       </optgroup>
@@ -555,6 +634,7 @@ export function TaskAuthoringForm({
                 <div className="task-skill-entry">
                   <input
                     id="skills"
+                    list="forge-skill-options"
                     value={skillDraft}
                     onChange={(event) => setSkillDraft(event.target.value)}
                     onKeyDown={(event) => {
@@ -564,6 +644,9 @@ export function TaskAuthoringForm({
                       }
                     }}
                   />
+                  <datalist id="forge-skill-options">
+                    {skillOptions.map((skill) => <option key={skill.id} value={skill.name} />)}
+                  </datalist>
                   <button type="button" onClick={addSkill}>
                     Add skill
                   </button>
@@ -737,26 +820,28 @@ export function TaskAuthoringForm({
                 <input
                   id="attachments"
                   type="file"
+                  accept="image/jpeg,image/png,image/webp,application/pdf"
                   multiple
                   onChange={(event) =>
                     setFiles(
-                      Array.from(event.target.files ?? []).map(
-                        (file) => file.name,
-                      ),
+                      Array.from(event.target.files ?? []),
                     )
                   }
                 />
                 <p>
-                  Files are staged only for this page and are not uploaded or
-                  persisted.
+                  PNG, JPEG, WebP or PDF, up to 5 MB each and 10 files per task. Files upload after the task is saved.
                 </p>
                 {files.length > 0 && (
                   <ul>
                     {files.map((file) => (
-                      <li key={file}>{file}</li>
+                      <li key={`${file.name}-${file.lastModified}`}>{file.name}</li>
                     ))}
                   </ul>
                 )}
+                {attachments.map((attachment) => <div key={attachment.id}>
+                  <button type="button" onClick={() => { if (serverTask) void downloadTaskAttachment(serverTask.id, attachment).catch((error: unknown) => setNotice(error instanceof Error ? error.message : "Download failed.")); }}>{attachment.name}</button>
+                  <button type="button" disabled={busy} onClick={() => { if (!serverTask || !window.confirm(`Remove ${attachment.name}?`)) return; setBusy(true); void removeTaskAttachment(serverTask.id, attachment.id).then(() => setAttachments((current) => current.filter((item) => item.id !== attachment.id))).catch(() => setNotice("Attachment could not be removed.")).finally(() => setBusy(false)); }}>Remove</button>
+                </div>)}
               </div>
             </section>
             <section>

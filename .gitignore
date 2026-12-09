@@ -84,6 +84,9 @@ tmp/
 temp/
 *~
 
+# Local agent reference material (never commit)
+For Agents/
+
 
 # TypeScript build cache
 *.tsbuildinfo

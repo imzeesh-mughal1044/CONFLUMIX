@@ -5,6 +5,7 @@ export function safeReturnPath(value: string | null, fallback = "/") {
     !value ||
     !value.startsWith("/") ||
     value.startsWith("//") ||
+    value.includes("\\") ||
     /[\r\n]/.test(value) ||
     value.startsWith("/auth/login") ||
     value.startsWith("/auth/callback")

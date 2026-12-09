@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { Suspense, useState, type FormEvent } from "react";
 import { AuthHeader, AuthShell } from "@/components/auth/auth-shell";
 import { AuthDivider, Field, GoogleButton, PasswordField, SubmitButton } from "@/components/auth/form-controls";
@@ -46,7 +46,9 @@ function callbackErrorMessage(code: string | null): { tone: "error" | "warning";
 }
 
 function LoginContent() {
-  const router = useRouter();
+  async function diagnostic(stage: string) {
+    if (process.env.NODE_ENV === "development") await fetch(`/auth/diagnostics?stage=${encodeURIComponent(stage)}`, { method: "POST" }).catch(() => undefined);
+  }
   const params = useSearchParams();
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [failure, setFailure] = useState("");
@@ -67,8 +69,7 @@ function LoginContent() {
       const result = await signInWithGoogle(next, remember);
       if (result === "authenticated") {
         await syncAuthProfile();
-        router.replace(next);
-        router.refresh();
+        window.location.replace(next);
       }
     } catch (error) {
       setFailure(errorMessage(error));

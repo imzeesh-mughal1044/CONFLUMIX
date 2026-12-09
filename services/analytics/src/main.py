@@ -1,10 +1,9 @@
-"""Minimal FastAPI scaffold for the CONFLUMIX analytics service.
-
-This service currently exposes health/identity endpoints only. Descriptive
-analytics, dataset extraction, and visualization remain planned work.
-"""
+"""CONFLUMIX health and approved FORGE descriptive analytical calculations."""
 
 from fastapi import FastAPI
+from pydantic import BaseModel, Field
+from .publisher import publisher_summary
+from .discovery import discovery_summary
 
 from .trove import BrowseRequest, ProductRequest, browse_analytics, product_analytics
 from .seller_dashboard import SellerDashboardRequest, seller_dashboard_analytics
@@ -12,7 +11,7 @@ from .seller_dashboard import SellerDashboardRequest, seller_dashboard_analytics
 app = FastAPI(
     title="CONFLUMIX Analytics",
     version="0.1.0",
-    description="Portability scaffold for the planned descriptive analytics service.",
+    description="Approved FORGE descriptive calculations on API-scoped records.",
 )
 
 
