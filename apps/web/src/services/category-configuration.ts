@@ -1,0 +1,46 @@
+import { getAuthClient } from "@/lib/auth";
+import { SellerApiError } from "@/lib/seller-api";
+import type {
+  CategoryConfigurationResponse,
+  SaveCategoryConfigurationInput,
+} from "@/types/category-configuration";
+
+const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/+$/, "") ?? "";
+
+async function request<T>(path = "", init: RequestInit = {}): Promise<T> {
+  if (!apiBaseUrl) throw new Error("The category service is not configured.");
+  const { data, error } = await getAuthClient().auth.getSession();
+  if (error || !data.session?.access_token) throw new Error("Sign in to manage TROVE categories.");
+  let response: Response;
+  try {
+    response = await fetch(`${apiBaseUrl}/api/seller/trove/categories${path}`, {
+      ...init,
+      cache: "no-store",
+      headers: {
+        Accept: "application/json",
+        Authorization: `Bearer ${data.session.access_token}`,
+        ...(init.body ? { "Content-Type": "application/json" } : {}),
+        ...init.headers,
+      },
+    });
+  } catch {
+    throw new Error("The category service could not be reached. Your saved configuration was not changed.");
+  }
+  if (!response.ok) {
+    let detail = "";
+    try {
+      const body = await response.json() as { error?: string; detail?: string };
+      detail = body.error || body.detail || "";
+    } catch { /* Keep the status authoritative. */ }
+    throw new SellerApiError(detail || "The category request could not be completed.", response.status);
+  }
+  return await response.json() as T;
+}
+
+export const getCategoryConfiguration = () => request<CategoryConfigurationResponse>();
+
+export const saveCategoryConfiguration = (input: SaveCategoryConfigurationInput) =>
+  request<{ version: number; completedAt: string | null; updatedAt: string }>("/configuration", {
+    method: "PUT",
+    body: JSON.stringify(input),
+  });

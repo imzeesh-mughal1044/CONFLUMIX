@@ -5,6 +5,9 @@ from pydantic import BaseModel, Field
 from .publisher import publisher_summary
 from .discovery import discovery_summary
 
+from .trove import BrowseRequest, ProductRequest, browse_analytics, product_analytics
+from .seller_dashboard import SellerDashboardRequest, seller_dashboard_analytics
+
 app = FastAPI(
     title="CONFLUMIX Analytics",
     version="0.1.0",
@@ -17,7 +20,7 @@ def root() -> dict[str, str]:
     return {
         "service": "Conflumix.Analytics",
         "status": "ok",
-        "message": "FORGE publisher and discovery descriptive calculations are available.",
+        "message": "TROVE Group 1 descriptive analytics endpoints are available.",
     }
 
 
@@ -26,15 +29,16 @@ def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
-class PublisherInput(BaseModel):
-    tasks: list[dict] = Field(max_length=10000)
+@app.post("/v1/trove/browse-analysis")
+def analyze_trove_browse(payload: BrowseRequest) -> dict:
+    return browse_analytics(payload)
 
 
-@app.post("/forge/publisher-summary")
-def forge_publisher_summary(payload: PublisherInput) -> dict:
-    return publisher_summary(payload.tasks)
+@app.post("/v1/trove/product-analysis")
+def analyze_trove_product(payload: ProductRequest) -> dict:
+    return product_analytics(payload)
 
 
-@app.post("/forge/discovery-summary")
-def forge_discovery_summary(payload: PublisherInput) -> dict:
-    return discovery_summary(payload.tasks)
+@app.post("/v1/trove/seller-dashboard-analysis")
+def analyze_trove_seller_dashboard(payload: SellerDashboardRequest) -> dict:
+    return seller_dashboard_analytics(payload)

@@ -21,13 +21,15 @@ export function readManagedListings(seller: string): ManagedListing[] {
 export function prepareBulkOperation(listings: ManagedListing[], operation: BulkOperation): BulkPreview {
   const chosen = listings.filter((item) => operation.selectedIds.includes(item.id));
   const eligible: BulkPreview["eligible"] = [], excluded: BulkPreview["excluded"] = [];
-  const invalidNumber = (operation.type === "set-price" && (!Number.isFinite(operation.value) || (operation.value ?? 0) <= 0)) || (operation.type === "set-quantity" && (!Number.isInteger(operation.value) || (operation.value ?? -1) < 0 || (operation.value ?? 0) > 100000));
+  const priceOperation = operation.type === "set-price" || operation.type.endsWith("price-percent") || operation.type.endsWith("price-fixed");
+  const invalidNumber = (priceOperation && (!Number.isFinite(operation.value) || (operation.type === "set-price" ? (operation.value ?? 0) <= 0 : (operation.value ?? -1) < 0))) || (operation.type === "set-quantity" && (!Number.isInteger(operation.value) || (operation.value ?? -1) < 0 || (operation.value ?? 0) > 100000));
   operation.selectedIds.filter((id) => !listings.some((item) => item.id === id)).forEach((id) => excluded.push({ listing: { id, slug: id, title: "Unavailable product", category: "Uncategorized", price: 0, quantity: 0, status: "draft", image: "/products/home.jpg", seller: "", source: "local" }, reason: "This selected product no longer exists or is not owned by this store." }));
-  if (invalidNumber) return { operation, eligible, excluded: [...excluded, ...chosen.map((listing) => ({ listing, reason: operation.type === "set-price" ? "The requested price is invalid." : "The requested quantity is invalid." }))], valid: false, error: operation.type === "set-price" ? "Enter a price greater than zero." : "Enter a whole quantity from 0 to 100,000." };
+  if (invalidNumber) return { operation, eligible, excluded: [...excluded, ...chosen.map((listing) => ({ listing, reason: priceOperation ? "The requested price adjustment is invalid." : "The requested quantity is invalid." }))], valid: false, error: priceOperation ? "Enter a valid non-negative price adjustment." : "Enter a whole quantity from 0 to 100,000." };
   chosen.forEach((listing) => {
     if ((operation.type === "deactivate" || operation.type === "archive") && listing.status !== "active") { excluded.push({ listing, reason: `Only active listings can be ${operation.type === "archive" ? "archived" : "deactivated"}.` }); return; }
-    const before = operation.type === "set-price" ? `PKR ${listing.price.toLocaleString("en-PK")}` : operation.type === "set-quantity" ? String(listing.quantity) : listing.status;
-    const after = operation.type === "set-price" ? `PKR ${operation.value!.toLocaleString("en-PK")}` : operation.type === "set-quantity" ? String(operation.value) : operation.type === "export" ? "Included in CSV" : operation.type === "archive" ? "archived" : "deactivated";
+    const before = priceOperation ? `PKR ${listing.price.toLocaleString("en-PK")}` : operation.type === "set-quantity" ? String(listing.quantity) : listing.status;
+    const proposedPrice = priceOperation ? operation.type === "set-price" ? operation.value! : operation.type === "increase-price-percent" ? listing.price * (1 + operation.value! / 100) : operation.type === "decrease-price-percent" ? listing.price * (1 - operation.value! / 100) : operation.type === "increase-price-fixed" ? listing.price + operation.value! : listing.price - operation.value! : undefined;
+    const after = priceOperation ? `PKR ${Math.max(0, Math.round((proposedPrice ?? 0) * 100) / 100).toLocaleString("en-PK")}` : operation.type === "set-quantity" ? String(operation.value) : operation.type === "export" ? "Included in CSV" : operation.type === "archive" ? "archived" : "deactivated";
     eligible.push({ listing, before, after });
   });
   return { operation, eligible, excluded, valid: chosen.length > 0 && eligible.length > 0 };
@@ -36,11 +38,11 @@ export function prepareBulkOperation(listings: ManagedListing[], operation: Bulk
 function signature(item: ManagedListing) { return [item.id,item.price,item.quantity,item.status,item.updatedAt ?? ""].join("|"); }
 export function createPendingOperation(seller: string, storeId: string, listings: ManagedListing[], operation: BulkOperation): PendingBulkOperation {
   const selected = listings.filter((item) => operation.selectedIds.includes(item.id));
-  const pending: PendingBulkOperation = { id: `bulk-${Date.now().toString(36)}-${Math.random().toString(36).slice(2,7)}`, seller, storeId, operation, preparedAt: new Date().toISOString(), state: "prepared", snapshot: Object.fromEntries(selected.map((item) => [item.id,signature(item)])) };
+  const pending: PendingBulkOperation = { id: crypto.randomUUID(), seller, storeId, operation, preparedAt: new Date().toISOString(), state: "prepared", snapshot: Object.fromEntries(selected.map((item) => [item.id,signature(item)])), records: listings };
   sessionStorage.setItem(pendingKey,JSON.stringify(pending)); return pending;
 }
 export function readPendingOperation(): PendingBulkOperation | null { try { return JSON.parse(sessionStorage.getItem(pendingKey) ?? "null"); } catch { return null; } }
-export function clearPendingOperation(state: "cancelled"|"completed" = "cancelled") { const pending=readPendingOperation(); if(pending) sessionStorage.setItem(pendingKey,JSON.stringify({ ...pending,state })); if(state==="cancelled") sessionStorage.removeItem(pendingKey); }
+export function clearPendingOperation(_state: "cancelled"|"completed" = "cancelled") { sessionStorage.removeItem(pendingKey); }
 export function pendingIsStale(pending: PendingBulkOperation, listings: ManagedListing[]) { return pending.operation.selectedIds.some((id) => { const current=listings.find((item)=>item.id===id); return !current || pending.snapshot[id] !== signature(current); }); }
 export function refreshPendingSnapshot(pending: PendingBulkOperation, listings: ManagedListing[]) { const next={ ...pending,state:"preview-ready" as const,snapshot:Object.fromEntries(listings.filter((item)=>pending.operation.selectedIds.includes(item.id)).map((item)=>[item.id,signature(item)])) }; sessionStorage.setItem(pendingKey,JSON.stringify(next)); return next; }
 
@@ -51,6 +53,10 @@ export function executeBulkOperation(preview: BulkPreview) {
   preview.eligible.forEach(({ listing }) => {
     const next: Override = { ...overrides[listing.id], updatedAt: new Date().toISOString() };
     if (preview.operation.type === "set-price") next.price = preview.operation.value;
+    if (preview.operation.type === "increase-price-percent") next.price = Math.round(listing.price * (1 + (preview.operation.value ?? 0) / 100) * 100) / 100;
+    if (preview.operation.type === "decrease-price-percent") next.price = Math.max(0, Math.round(listing.price * (1 - (preview.operation.value ?? 0) / 100) * 100) / 100);
+    if (preview.operation.type === "increase-price-fixed") next.price = Math.round((listing.price + (preview.operation.value ?? 0)) * 100) / 100;
+    if (preview.operation.type === "decrease-price-fixed") next.price = Math.max(0, Math.round((listing.price - (preview.operation.value ?? 0)) * 100) / 100);
     if (preview.operation.type === "set-quantity") next.quantity = preview.operation.value;
     if (preview.operation.type === "deactivate") next.status = "deactivated";
     if (preview.operation.type === "archive") next.status = "archived";
@@ -70,7 +76,7 @@ export function executePendingOperation(pending: PendingBulkOperation, preview: 
   appendHistory(record);
   return { operationId:pending.id,operationType:pending.operation.type,executedAt,selected:pending.operation.selectedIds.length,changed:outcome.changed,skipped:outcome.skipped,failed:0,status,localPrototype:true };
 }
-function changeFor(listing:ManagedListing,operation:BulkOperation):OperationChange { if(operation.type==="set-price")return{productId:listing.id,productTitle:listing.title,image:listing.image,field:"price",before:listing.price,after:operation.value!,restored:false};if(operation.type==="set-quantity")return{productId:listing.id,productTitle:listing.title,image:listing.image,field:"quantity",before:listing.quantity,after:operation.value!,restored:false};return{productId:listing.id,productTitle:listing.title,image:listing.image,field:"status",before:listing.status,after:operation.type==="archive"?"archived":"deactivated",restored:false} }
+function changeFor(listing:ManagedListing,operation:BulkOperation):OperationChange { if(operation.type==="set-price"||operation.type.endsWith("price-percent")||operation.type.endsWith("price-fixed")){const after=operation.type==="set-price"?operation.value!:operation.type==="increase-price-percent"?listing.price*(1+operation.value!/100):operation.type==="decrease-price-percent"?Math.max(0,listing.price*(1-operation.value!/100)):operation.type==="increase-price-fixed"?listing.price+operation.value!:Math.max(0,listing.price-operation.value!);return{productId:listing.id,productTitle:listing.title,image:listing.image,field:"price",before:listing.price,after:Math.round(after*100)/100,restored:false};}if(operation.type==="set-quantity")return{productId:listing.id,productTitle:listing.title,image:listing.image,field:"quantity",before:listing.quantity,after:operation.value!,restored:false};return{productId:listing.id,productTitle:listing.title,image:listing.image,field:"status",before:listing.status,after:operation.type==="archive"?"archived":"deactivated",restored:false} }
 export function readOperationHistory(seller:string):OperationHistoryRecord[]{try{const all=JSON.parse(localStorage.getItem(historyKey)??"[]") as OperationHistoryRecord[];return all.filter((item)=>item.seller===seller).sort((a,b)=>b.executedAt.localeCompare(a.executedAt))}catch{return[]}}
 function writeHistory(records:OperationHistoryRecord[]){localStorage.setItem(historyKey,JSON.stringify(records))}
 function appendHistory(record:OperationHistoryRecord){let all:OperationHistoryRecord[]=[];try{all=JSON.parse(localStorage.getItem(historyKey)??"[]")}catch{}if(!all.some((item)=>item.id===record.id)){all.push(record);writeHistory(all)}}

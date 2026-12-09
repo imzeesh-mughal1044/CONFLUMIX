@@ -1,11 +1,12 @@
 import type { ProductCategory, ProductVariant } from "./products";
 
-export type ListingStatus = "draft" | "published";
+export type ListingStatus = "draft" | "published" | "deactivated" | "archived" | "sold_out";
 export type ListingImage = {
   id: string;
   src: string;
   name: string;
   local: boolean;
+  objectPath?: string;
 };
 export type ListingVideo = {
   id: string;
@@ -15,6 +16,7 @@ export type ListingVideo = {
 };
 export type ListingFormData = {
   id?: string;
+  version?: number;
   storeId?: string;
   sectionId?: string;
   title: string;

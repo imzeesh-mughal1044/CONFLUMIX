@@ -1,0 +1,147 @@
+import { getAuthClient } from "@/lib/auth";
+import { getCategoryConfiguration } from "@/services/category-configuration";
+import type { CategoryAttribute, TaxonomyCategory } from "@/types/category-configuration";
+import type { ListingFormData, ListingImage } from "@/types/product-listing";
+
+const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/+$/, "") ?? "";
+type ApiAttribute = { standardAttributeId: string | null; customAttributeId: string | null; value: unknown; label: string };
+type ApiMedia = { id: string; objectPath: string; originalFilename: string | null; mimeType: string; sortOrder: number; isPrimary: boolean };
+export type ApiProduct = { id: string; title: string; description: string; price: number; quantity: number; sku: string | null; sectionId: string | null; standardCategoryId: string | null; customCategoryId: string | null; status: "draft" | "published" | "deactivated" | "archived" | "sold_out"; version: number; delivery: string | null; cancellation: string | null; returns: string | null; attributes: ApiAttribute[]; media: ApiMedia[] };
+export type ProductQuality = { score: number; canPublish: boolean; blockingErrors: string[]; imageCount: number; requiredAttributeCount: number; completedRequiredAttributeCount: number };
+
+export class ProductApiError extends Error {
+  constructor(message: string, readonly status: number) {
+    super(message);
+    this.name = "ProductApiError";
+  }
+}
+
+async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
+  if (!apiBaseUrl) throw new Error("The product service is not configured.");
+  const { data } = await getAuthClient().auth.getSession();
+  if (!data.session?.access_token) throw new Error("Sign in to manage product listings.");
+  let response: Response;
+  try {
+    response = await fetch(`${apiBaseUrl}/api/seller/trove/products${path}`, { ...init, cache: "no-store", headers: { Accept: "application/json", Authorization: `Bearer ${data.session.access_token}`, ...(init.body ? { "Content-Type": "application/json" } : {}), ...init.headers } });
+  } catch {
+    throw new ProductApiError("The product service could not be reached. Check that the API is running and try again.", 0);
+  }
+  if (!response.ok) {
+    let message = response.status === 403
+      ? "Your current account is not authorized to manage this TROVE store."
+      : response.status === 429
+        ? "Too many product requests were made. Wait a moment and try again."
+        : "The product request could not be completed.";
+    try {
+      const body=await response.json() as {error?:string;detail?:string;title?:string;reference?:string};
+      message=body.error||body.detail||body.title||message;
+      if (body.reference) message=`${message} Reference: ${body.reference}`;
+    } catch {}
+    throw new ProductApiError(message, response.status);
+  }
+  return response.status === 204 ? undefined as T : await response.json() as T;
+}
+
+function flatten(categories: TaxonomyCategory[]): TaxonomyCategory[] { return categories.flatMap((item) => [item, ...flatten(item.children)]); }
+async function resolve(data: ListingFormData) {
+  const response = await getCategoryConfiguration();
+  const all = flatten(response.taxonomy);
+  const category = all.find((item) => item.name === (data.subcategory || data.category));
+  if (!category || !response.configuration.categoryIds.includes(category.id)) throw new Error("Choose a category enabled for this TROVE store.");
+  let definitions: CategoryAttribute[] = [];
+  const { data: session } = await getAuthClient().auth.getSession();
+  let result: Response;
+  try {
+    result = await fetch(`${apiBaseUrl}/api/seller/trove/categories/effective/${category.id}`, { headers: { Authorization: `Bearer ${session.session?.access_token ?? ""}` }, cache: "no-store" });
+  } catch {
+    throw new ProductApiError("The category service could not be reached. Try again before saving the listing.", 0);
+  }
+  if (!result.ok) {
+    let message = "The selected category configuration could not be loaded.";
+    try { const body=await result.json() as {error?:string;detail?:string;title?:string}; message=body.error||body.detail||body.title||message; } catch {}
+    throw new ProductApiError(message, result.status);
+  }
+  definitions = await result.json() as CategoryAttribute[];
+  const attributes = definitions.flatMap((definition) => {
+    const raw = data.attributes[definition.label];
+    if (raw === undefined || raw.trim() === "") return [];
+    const value: unknown = definition.dataType === "number" ? Number(raw) : definition.dataType === "boolean" ? raw === "true" : definition.dataType === "multi_choice" ? raw.split(",").map((v) => v.trim()).filter(Boolean) : raw;
+    return [{ standardAttributeId: definition.source === "standard" ? definition.id : null, customAttributeId: definition.source === "seller" ? definition.id : null, value }];
+  });
+  return { standardCategoryId: category.id, customCategoryId: null, attributes };
+}
+
+function payload(data: ListingFormData, resolved: Awaited<ReturnType<typeof resolve>>, clientId: string) { return { clientId,title:data.title,description:data.description,price:Number(data.price),quantity:Number(data.quantity),sku:data.sku||null,sectionId:data.sectionId||null,...resolved,delivery:data.delivery||null,cancellation:data.cancellation||null,returns:data.returns||null,version:data.version??1 }; }
+
+export type SaveProductHooks = { onPersisted?: (product: ApiProduct) => void; onMediaPersisted?: (imageId: string, media: ApiMedia) => void; onImagePath?: (imageId: string, path: string | undefined) => void };
+export async function saveProduct(data: ListingFormData, hooks: SaveProductHooks = {}): Promise<ApiProduct> {
+  if (data.sectionId && !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(data.sectionId))
+    throw new ProductApiError("The selected shop section is from an older local draft. Choose a saved section or No Section, then try again.", 400);
+  const resolved=await resolve(data);
+  const clientId=data.id??crypto.randomUUID();
+  let current:ApiProduct|null=null;
+  if(data.id){try{current=await getProduct(data.id)}catch(error){if(!(error instanceof ProductApiError&&error.status===404))throw error;}}
+  if(current&&data.version&&current.version!==data.version)throw new ProductApiError("This listing changed in another session. Refresh it before saving again.",409);
+  let saved:ApiProduct;
+  if(current){saved=await request<ApiProduct>(`/${current.id}`,{method:"PUT",body:JSON.stringify(payload({...data,version:current.version},resolved,clientId))});}
+  else {try{saved=await request<ApiProduct>("",{method:"POST",body:JSON.stringify(payload(data,resolved,clientId))});}
+    catch(error){try{saved=await getProduct(clientId);}catch{throw error;}}}
+  hooks.onPersisted?.(saved);
+  const uploadedMedia=new Map<string,ApiMedia>();
+  for (const image of data.images) if (image.local) {
+    const attached=image.objectPath? (await getProduct(saved.id)).media.find((media)=>media.objectPath===image.objectPath):undefined;
+    const media=attached??await uploadProductImage(saved.id,image,(path)=>hooks.onImagePath?.(image.id,path));
+    uploadedMedia.set(image.id,media);hooks.onMediaPersisted?.(image.id,media);
+  }
+  const keptIds=new Set(data.images.filter((image)=>!image.local).map((image)=>image.id));
+  for(const media of uploadedMedia.values())keptIds.add(media.id);
+  const latest=await getProduct(saved.id);
+  for(const media of latest.media)if(!keptIds.has(media.id)){const removed=await request<{objectPath:string|null}>(`/${saved.id}/media/${media.id}`,{method:"DELETE"});if(removed.objectPath)await getAuthClient().storage.from("product-media").remove([removed.objectPath]);}
+  const mediaIds=data.images.map((image)=>{
+    if(!image.local)return image.id;
+    const media=uploadedMedia.get(image.id);
+    if(!media)throw new ProductApiError("The image upload did not return a saved media record. Try saving the draft again.",500);
+    return media.id;
+  });
+  if(mediaIds.length)await request<void>(`/${saved.id}/media/order`,{method:"PUT",body:JSON.stringify({mediaIds})});
+  return await getProduct(saved.id);
+}
+export const getProduct=(id:string)=>request<ApiProduct>(`/${encodeURIComponent(id)}`);
+export type ProductListFilters={search?:string;status?:"draft"|"published"|"";availability?:"in_stock"|"out_of_stock"|"low_stock"|"";sort?:string};
+export const listOwnedProducts=(filters:ProductListFilters={})=>{const params=new URLSearchParams();for(const [key,value] of Object.entries(filters))if(value)params.set(key,value);return request<ApiProduct[]>(params.size?`?${params}`:"");};
+export const updateProductPrice=(id:string,price:number,version:number)=>request<ApiProduct>(`/${id}/price`,{method:"PATCH",body:JSON.stringify({price,version})});
+export const updateProductQuantity=(id:string,quantity:number,version:number)=>request<ApiProduct>(`/${id}/quantity`,{method:"PATCH",body:JSON.stringify({quantity,version})});
+export const updateProductSection=(id:string,sectionId:string|null,version:number)=>request<ApiProduct>(`/${id}/section`,{method:"PATCH",body:JSON.stringify({sectionId,version})});
+export const updateProductStatus=(id:string,status:"draft"|"published"|"deactivated"|"archived"|"sold_out",version:number)=>request<ApiProduct>(`/${id}/status`,{method:"PATCH",body:JSON.stringify({status,version})});
+export const getProductQuality=(id:string)=>request<ProductQuality>(`/${encodeURIComponent(id)}/quality`);
+export const publishProduct=(id:string,version:number)=>request<ApiProduct>(`/${encodeURIComponent(id)}/publish`,{method:"POST",body:JSON.stringify({version})});
+
+async function uploadProductImage(id:string,image:ListingImage,onPath?:(path:string|undefined)=>void):Promise<ApiMedia>{
+  const client=getAuthClient();
+  const blob=await fetch(image.src).then((response)=>response.blob());
+  if(!["image/jpeg","image/png","image/webp"].includes(blob.type)||blob.size>5*1024*1024)
+    throw new Error("Choose a JPEG, PNG, or WebP image no larger than 5 MB.");
+  const {data:user}=await client.auth.getUser();
+  if(!user.user)throw new Error("Sign in again before uploading images.");
+  const ext=blob.type==="image/jpeg"?"jpg":blob.type==="image/png"?"png":"webp";
+  const objectPath=image.objectPath??`${user.user.id}/${crypto.randomUUID()}.${ext}`;
+  onPath?.(objectPath);
+  if(!image.objectPath){const upload=await client.storage.from("product-media").upload(objectPath,blob,{contentType:blob.type,upsert:false});
+  if(upload.error)throw new Error(upload.error.message||"The product image upload failed.");}
+  try{
+    return await request<ApiMedia>(`/${id}/media`,{method:"POST",body:JSON.stringify({objectPath,originalFilename:image.name})});
+  }catch(error){
+    // The API may have committed the attachment before its response was lost.
+    // Check the owner-scoped listing before deleting an uploaded object.
+    try{
+      const product=await getProduct(id);
+      const attached=product.media.find((media)=>media.objectPath===objectPath);
+      if(attached)return attached;
+      await client.storage.from("product-media").remove([objectPath]);
+      onPath?.(undefined);
+    }catch{ /* Keep the object if attachment state cannot be established safely. */ }
+    throw error;
+  }
+}
+
+export async function productToListing(product:ApiProduct, taxonomy?:TaxonomyCategory[]):Promise<ListingFormData>{const categories=taxonomy??flatten((await getCategoryConfiguration()).taxonomy);const selected=categories.find((x)=>x.id===product.standardCategoryId);const parent=selected?.parentId?categories.find((x)=>x.id===selected.parentId):selected;const client=getAuthClient();const images=await Promise.all(product.media.map(async(media)=>{const signed=await client.storage.from("product-media").createSignedUrl(media.objectPath,3600);return{id:media.id,src:signed.data?.signedUrl??"",name:media.originalFilename??"Product image",local:false};}));return{id:product.id,version:product.version,title:product.title,category:(parent?.name??"") as ListingFormData["category"],subcategory:selected?.parentId?selected.name:"",description:product.description,price:String(product.price),quantity:String(product.quantity),sku:product.sku??"",sectionId:product.sectionId??undefined,tags:[],images,attributes:Object.fromEntries(product.attributes.map((a)=>[a.label,Array.isArray(a.value)?a.value.join(", "):String(a.value)])),variants:[],delivery:product.delivery??"",cancellation:product.cancellation??"",returns:product.returns??"",status:product.status};}

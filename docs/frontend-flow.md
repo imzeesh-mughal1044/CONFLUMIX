@@ -1,0 +1,153 @@
+# CONFLUMIX Frontend Flow
+
+Current frontend map (Next.js App Router under `apps/web/src/app`). This is a flow/orientation guide, not a PRD/TRD.
+
+## Runtime shape
+
+```text
+Browser
+  -> Next.js route (`src/app/...`)
+  -> page/layout component
+  -> feature component (`src/components/...`)
+  -> typed service (`src/services/...`) / lib helper (`src/lib/...`)
+  -> browser-local state OR Next/API/Supabase/API call (where implemented)
+```
+
+- UI is primarily client-driven for marketplace prototypes.
+- Shared shells: `PublicShell` for public/account areas; seller/admin/dashboard areas use their own workspace layouts/components.
+- Auth is Supabase-based (`src/lib/auth.ts`, `src/lib/supabase/*`, `src/proxy.ts`, auth callback route). Route guards are UX/optimistic checks; real authorization must be enforced by backend.
+
+## Entry and shared flows
+
+| Flow | Routes | Main UI | Data/service boundary |
+|---|---|---|---|
+| Landing / public entry | `/` | `components/home/*` | Public navigation into mode flows |
+| Auth | `/auth/login`, `/auth/register`, `/auth/forgot-password`, `/auth/reset-password`, `/auth/verify-email`, `/auth/required`, `/auth/callback` | `components/auth/*` | `lib/auth.ts`, `lib/supabase/*`, `app/auth/callback/route.ts` |
+| Access denied | `/access-denied` | access-denied component | Guard redirect target |
+| Personal dashboard | `/dashboard` | `components/account/personal-dashboard-page.tsx` | Aggregates account/seller/task/order/reuse state from existing services |
+| Account area | `/account/profile`, `/activity`, `/notifications`, `/orders`, `/reviews`, `/saved`, `/settings`, `/verification`, `/exchange-activity` | `components/account/*` | Account/profile/notification/saved/activity services; browser-local prototype records |
+| Public identity | `/users/[userId]` | `components/account/public-user-profile.tsx` | Public-safe profile/listing projection only |
+| Cross-mode discovery | `/discover`, `/marketplace`, `/search` | discovery/search components | Aggregates mode listings/content; no fifth marketplace |
+| Insights | `/insights`, `/insights/new-products`, `/insights/reuse`, `/insights/tasks`, `/insights/donations` | `components/insights/*` | Local/derived summaries; Python analytics not end-to-end integrated |
+
+## TROVE (New Product) flow
+
+| Step | Routes | Purpose |
+|---|---|---|
+| Buyer discovery | `/new-products`, `/new-products/browse`, `/new-products/[productId]` | Landing, browse/filter/sort, product detail |
+| Seller entry/setup | `/become-a-seller`, `/dashboard/seller-center/setup`, `/dashboard/seller-center/new-products/categories` | Intent selection, seller setup, category/attribute config |
+| Seller listing authoring | `/new-products/sell/new`, `/new-products/sell/[productId]/edit`, `/new-products/sell/[productId]/quality` | Create/edit/listing quality check |
+
+The persisted quality route uses the owner-scoped product and API quality response. Signed private Storage thumbnails bypass Next image optimization; a failed load offers retry and return-to-editor without changing product identity.
+The quality checklist and publication summary are styled by the scoped `.quality-*` rules in `src/app/public.css`, including a single-column mobile layout.
+Published TROVE detail routes load the public API record by UUID; the detail response supplies ordered media, typed listing attributes and seller policies rather than relying on fixture-only product detail data. Public catalogue and storefront lists use the same published API source.
+Product images use the API media proxy (`/api/trove/products/{id}/images/{mediaId}`) because `product-media` is private. Storefront cards use the same URL and retain a styled empty-image state when no media is present; the API must have its server-only `Supabase:SecretKey` configured for public delivery.
+| Seller workspace | `/dashboard/new-products`, `/products`, `/orders`, `/orders/[orderId]`, `/sections`, `/activity`, `/promotions`, `/returns`, `/bulk-preview`, `/import-export`, `/test-data` | Dashboard and management screens |
+| Storefront | `/stores/[storeId]` | Public store view |
+
+Primary modules: `components/products/*`, `components/seller/*`, `components/store/*`, `services/product-*`, `services/seller-*`, `services/orders.ts`, `services/promotions.ts`, `services/shop-sections.ts`, `types/product*|seller*|order*|promotion*`.
+
+## RELAY (Pre-Owned) flow
+
+| Step | Routes | Purpose |
+|---|---|---|
+| Buyer discovery | `/reuse`, `/reuse/browse`, `/reuse/[itemId]` | Landing, browse, item detail |
+| Negotiation | `/reuse/[itemId]/offer`, `/reuse/offers/[offerId]` | Offer/counteroffer and offer status (browser-local prototype) |
+| Handover/benchmark | `/reuse/handover/[transactionId]`, `/reuse/[itemId]/price-benchmark` | Workflow boundaries; limited/unavailable where real records are absent |
+| Seller authoring | `/reuse/sell/new`, `/reuse/sell/[itemId]/edit` | Create/edit reuse listing |
+| Seller workspace | `/dashboard/reuse`, `/dashboard/reuse/listings`, `/dashboard/reuse/analytics`, `/dashboard/seller-center/reuse/categories` | Reuse seller management/config |
+
+Primary modules: `components/reuse/*`, `services/reuse*.ts`, `data/reuse*`, `types/reuse.ts`.
+
+## FORGE (Task & Skill) flow
+
+| Step | Routes | Purpose |
+|---|---|---|
+| Discovery | `/tasks`, `/tasks/browse`, `/tasks/[taskId]` | Task landing/browse/detail |
+| Task authoring | `/tasks/new`, `/tasks/[taskId]/edit` | Post/edit task |
+| Proposal | `/tasks/[taskId]/propose`, `/dashboard/tasks/proposals` | Submit proposal; solver proposal list |
+| Owner review | `/dashboard/tasks/posted`, `/dashboard/tasks/posted/[taskId]/proposals` | Posted tasks and manual proposal selection |
+| Workroom/execution | `/dashboard/tasks/work/[taskId]`, `/submit`, `/history` | Selected solver/owner workroom, submission, history |
+
+Primary modules: `components/tasks/*`, `services/tasks*.ts`, `data/tasks*`, `types/tasks.ts`.
+
+## HAVEN (Donation & Social Impact) flow
+
+| Step | Routes | Purpose |
+|---|---|---|
+| Discovery | `/donations` | Donation landing |
+| Needs | `/donations/needs/new`, `/donations/needs/[needId]` | Need creation/detail |
+| Resources | `/donations/resources`, `/donations/resources/new`, `/donations/resources/[resourceId]`, `/resources/[resourceId]/claim`, `/donations/[resourceId]/edit`, `/donations/new` | Resource listing/claim/edit flows |
+| Dashboard ops | `/dashboard/donations`, `/resources`, `/requests`, `/claims`, `/matching`, `/matches`, `/bulk`, `/import-export`, `/history`, `/handover/[handoverId]` | Donation management screens |
+
+Primary modules: `components/donations/*`, `services/donation*.ts`, `data/donation*`, `types/donations.ts`.
+
+## Admin flow (frontend only)
+
+Routes: `/admin`, `/admin/activity`, `/admin/listings`, `/admin/reports`, `/admin/verifications`.
+Purpose: admin UI surfaces for review/moderation-style screens. No evidence of server-side admin governance/authorization in this frontend map.
+
+## Cross-mode lifecycle flow
+
+Routes: `/account/items/[itemId]/lifecycle`, `/account/items/[itemId]/transition`, `/account/exchange-activity`.
+Purpose: browser-local demonstration of TROVE->RELAY, TROVE->HAVEN, RELAY->HAVEN transitions. Not a backend atomic transaction.
+
+## Frontend boundaries / cautions
+
+- Many "implemented" flows are browser-local prototypes; route presence is not production completeness.
+- Sensitive checks in UI are not security boundaries.
+- `tests/frontend/` contains browser scripts; there is no npm test script in `apps/web/package.json`.
+- Keep new work inside existing route/component/service/type boundaries.
+# BE-NPM-03 — TROVE product authoring
+
+`/new-products/sell/new` uses the existing `ProductListingForm`, but draft saves
+now call the authenticated ASP.NET product API. The service resolves the selected
+configured category to immutable identifiers, submits typed attribute identifiers
+and values, uploads new JPEG/PNG/WebP images to the private `product-media` bucket,
+and asks the API to verify and attach each object. Success is shown only after the
+database response.
+
+Selected images remain marked as unsaved until Storage upload succeeds. Sellers drag
+image cards to reorder them and can set any image as the cover; the first image in the
+submitted order is the customer-facing cover. Focused cards also support Alt+Left and
+Alt+Right as a keyboard alternative. Removal uses a compact, labelled bin action.
+
+`/new-products/sell/[productId]/edit` loads the seller-owned database record and
+uses its optimistic `version` on update. `/quality` loads backend-calculated,
+deterministic completeness results; publication calls the backend and is blocked
+when required information, stock, required attributes or media are missing. The
+old simulated completion/publication action is removed. Existing catalogue and
+bulk-management surfaces remain partly fixture/browser-local and are outside this
+group.
+# BE-NPM-03 listing authoring flow (verified 2026-12-07)
+
+`Create a TROVE Listing -> load effective configured category fields -> enter draft ->
+drag images into display order (first is front image) -> save through product API ->
+quality page -> publish -> persisted listing readback`.
+
+The client retains one generated product UUID across a create retry, uploads new images
+to the private owner folder, attaches them through the API, then submits only the full
+set of server media IDs in the visual drag order. Editing hydrates the stored values and
+uses the returned version for conflict-safe updates and publication.
+
+Shop-section correction (2026-12-07): the listing picker now reads and creates
+sections through the existing authenticated seller API, matching the Seller Center
+sections page. Older browser-local section IDs are cleared from the selection;
+they cannot be sent as database UUIDs. The product service rejects a stale
+non-UUID section before submission with an actionable error.
+
+Media attachment correction (2026-12-07): the authenticated media-attach API
+returns the saved media UUID. The listing service now uses that UUID directly for
+image ordering instead of matching an uploaded object path against a separate
+product readback. If an attach response is lost after commit, it checks the
+owner-scoped listing before considering Storage cleanup. Live browser publication
+remains a manual acceptance check.
+
+Corrective integration (2026-12-07): create retains its UUID across retries and
+captures the authoritative ID/version before media work. The URL moves to the
+persisted edit route; an account-scoped session-storage UUID is only an interrupted
+create hint verified through the owner-scoped API. Manage Products reads real owned
+drafts/published products. Browse, detail and storefront use published-only API
+reads. Public images require the backend publication-checked media proxy and a
+server-only Storage secret. Legacy bulk/promotions remain separate groups.
+

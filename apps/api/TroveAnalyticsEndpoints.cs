@@ -1,0 +1,269 @@
+using System.Net.Http.Json;
+using System.Security.Claims;
+using System.Text.Json;
+using Npgsql;
+using NpgsqlTypes;
+
+namespace Conflumix.Api;
+
+public static class TroveAnalyticsEndpoints
+{
+    public static IEndpointRouteBuilder MapTroveAnalyticsEndpoints(this IEndpointRouteBuilder app)
+    {
+        var group = app.MapGroup("/api/analytics/trove");
+        group.MapGet("/browse", BrowseAsync);
+        group.MapGet("/products/{identifier}", ProductAsync);
+        app.MapGet("/api/seller/trove/dashboard/analytics", SellerDashboardAsync)
+            .RequireAuthorization().RequireRateLimiting("seller");
+        return app;
+    }
+
+    private static async Task<IResult> SellerDashboardAsync(
+        ClaimsPrincipal user, ProfileStore profiles, ConflumixDatabase database,
+        IHttpClientFactory clients, IConfiguration configuration, DateTimeOffset? from,
+        DateTimeOffset? to, string? category, CancellationToken cancellationToken)
+    {
+        var profile = await profiles.EnsureAsync(user, cancellationToken);
+        if (profile is null) return Results.Unauthorized();
+        if (profile.Status is "suspended" or "deleted") return Results.Forbid();
+        if (!profile.SellerAccess.HasSellerWorkspace) return Results.Forbid();
+        if (database.DataSource is null) return Unavailable("database_unavailable");
+        if (from > to || (from is not null && to is not null && to - from > TimeSpan.FromDays(731)) || category?.Length > 120)
+            return Results.BadRequest(new { status = "invalid_request", error = "Invalid dashboard filters." });
+
+        await using var connection = await database.DataSource.OpenConnectionAsync(cancellationToken);
+        Guid storeId;
+        await using (var command = connection.CreateCommand())
+        {
+            command.CommandText = """
+                SELECT store.id
+                FROM app.store AS store
+                JOIN app.seller_profile AS seller ON seller.id = store.seller_profile_id
+                JOIN app.seller_participation AS participation
+                  ON participation.seller_profile_id = seller.id AND participation.mode = 'trove'
+                WHERE seller.user_id = @user_id AND store.mode = 'trove'
+                  AND store.status IN ('draft','active')
+                  AND participation.status IN ('onboarding','active')
+                  AND seller.identity_status IN ('profile_complete','pending_review','accepted')
+                LIMIT 1;
+                """;
+            command.Parameters.AddWithValue("user_id", profile.AccountId);
+            if (await command.ExecuteScalarAsync(cancellationToken) is not Guid ownedStoreId) return Results.Forbid();
+            storeId = ownedStoreId;
+        }
+
+        var orders = new List<object>();
+        await using (var command = connection.CreateCommand())
+        {
+            command.CommandText = """
+                SELECT DISTINCT orders.id, orders.status, orders.total, orders.placed_at
+                FROM app.sales_order AS orders
+                WHERE orders.store_id = @store_id
+                  AND (@from IS NULL OR orders.placed_at >= @from)
+                  AND (@to IS NULL OR orders.placed_at < @to + interval '1 day')
+                  AND (@category IS NULL OR EXISTS (
+                    SELECT 1 FROM app.sales_order_item AS item
+                    WHERE item.order_id = orders.id AND item.category_name_snapshot = @category))
+                ORDER BY orders.placed_at, orders.id;
+                """;
+            AddDashboardParameters(command, storeId, from, to, category);
+            await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+            while (await reader.ReadAsync(cancellationToken))
+                orders.Add(new { id = reader.GetGuid(0).ToString(), status = reader.GetString(1),
+                    total = reader.GetDecimal(2), placed_at = reader.GetFieldValue<DateTime>(3).ToUniversalTime() });
+        }
+
+        var items = new List<object>();
+        await using (var command = connection.CreateCommand())
+        {
+            command.CommandText = """
+                SELECT DISTINCT item.id, item.order_id, item.listing_id,
+                       COALESCE(item.category_name_snapshot, category.name, 'Unknown'), item.quantity
+                FROM app.sales_order_item AS item
+                JOIN app.sales_order AS orders ON orders.id = item.order_id AND orders.store_id = @store_id
+                LEFT JOIN app.product_listing AS listing ON listing.id = item.listing_id
+                LEFT JOIN ref.category AS category ON category.id = listing.category_id
+                WHERE (@from IS NULL OR orders.placed_at >= @from)
+                  AND (@to IS NULL OR orders.placed_at < @to + interval '1 day')
+                  AND (@category IS NULL OR COALESCE(item.category_name_snapshot, category.name) = @category)
+                ORDER BY item.id;
+                """;
+            AddDashboardParameters(command, storeId, from, to, category);
+            await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+            while (await reader.ReadAsync(cancellationToken))
+                items.Add(new { id = reader.GetGuid(0).ToString(), order_id = reader.GetGuid(1).ToString(),
+                    listing_id = reader.IsDBNull(2) ? null : reader.GetGuid(2).ToString(), category = reader.GetString(3),
+                    quantity = reader.GetInt32(4) });
+        }
+
+        var products = new List<object>();
+        await using (var command = connection.CreateCommand())
+        {
+            command.CommandText = """
+                SELECT listing.id, listing.status, listing.stock_quantity, category.name
+                FROM app.product_listing AS listing
+                JOIN ref.category AS category ON category.id = listing.category_id
+                WHERE listing.store_id = @store_id AND (@category IS NULL OR category.name = @category)
+                ORDER BY listing.id;
+                """;
+            command.Parameters.AddWithValue("store_id", storeId);
+            AddNullable(command, "category", NpgsqlDbType.Text, category?.Trim());
+            await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+            while (await reader.ReadAsync(cancellationToken))
+                products.Add(new { id = reader.GetGuid(0).ToString(), status = reader.GetString(1),
+                    stock_quantity = reader.GetInt32(2), category = reader.GetString(3) });
+        }
+
+        var returns = new List<object>();
+        await using (var command = connection.CreateCommand())
+        {
+            command.CommandText = """
+                SELECT DISTINCT request.id, request.order_id, request.status
+                FROM app.return_request AS request
+                JOIN app.sales_order AS orders ON orders.id = request.order_id AND orders.store_id = @store_id
+                WHERE (@from IS NULL OR orders.placed_at >= @from)
+                  AND (@to IS NULL OR orders.placed_at < @to + interval '1 day')
+                  AND (@category IS NULL OR EXISTS (
+                    SELECT 1 FROM app.sales_order_item AS item
+                    WHERE item.id = request.order_item_id AND item.category_name_snapshot = @category))
+                ORDER BY request.id;
+                """;
+            AddDashboardParameters(command, storeId, from, to, category);
+            await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+            while (await reader.ReadAsync(cancellationToken))
+                returns.Add(new { id = reader.GetGuid(0).ToString(), order_id = reader.GetGuid(1).ToString(), status = reader.GetString(2) });
+        }
+
+        return await ForwardAsync(clients, configuration, "/v1/trove/seller-dashboard-analysis", new {
+            orders, items, products, returns,
+            filters = new { from = from?.ToString("O"), to = to?.ToString("O"), category = category?.Trim() }
+        }, cancellationToken);
+    }
+
+    private static void AddDashboardParameters(NpgsqlCommand command, Guid storeId, DateTimeOffset? from,
+        DateTimeOffset? to, string? category)
+    {
+        command.Parameters.AddWithValue("store_id", storeId);
+        AddNullable(command, "from", NpgsqlDbType.TimestampTz, from);
+        AddNullable(command, "to", NpgsqlDbType.TimestampTz, to);
+        AddNullable(command, "category", NpgsqlDbType.Text, category?.Trim());
+    }
+
+    private static async Task<IResult> BrowseAsync(
+        string? q, string? category, decimal? min, decimal? max, string? availability,
+        string? seller, string? locality, string? attribute, ConflumixDatabase database, IHttpClientFactory clients,
+        IConfiguration configuration, CancellationToken cancellationToken)
+    {
+        if (database.DataSource is null) return Unavailable("database_unavailable");
+        if (min < 0 || max < 0 || min > max || availability is not (null or "in-stock" or "out-of-stock"))
+            return Results.BadRequest(new { status = "invalid_request", error = "Invalid analytical filters." });
+
+        const string sql = """
+            SELECT listing.id, listing.price, category.name, listing.stock_quantity > 0
+            FROM app.product_listing listing
+            JOIN ref.category category ON category.id = listing.category_id AND category.mode = 'trove'
+            LEFT JOIN ref.locality locality ON locality.id = listing.locality_id
+            JOIN app.store store ON store.id = listing.store_id AND store.status <> 'suspended'
+            WHERE listing.status IN ('published', 'sold_out')
+              AND (@q IS NULL OR listing.title ILIKE '%' || @q || '%' OR listing.description ILIKE '%' || @q || '%')
+              AND (@category IS NULL OR category.name = @category)
+              AND (@min IS NULL OR listing.price >= @min)
+              AND (@max IS NULL OR listing.price <= @max)
+              AND (@availability IS NULL OR (@availability = 'in-stock' AND listing.stock_quantity > 0) OR (@availability = 'out-of-stock' AND listing.stock_quantity = 0))
+              AND (@seller IS NULL OR store.name = @seller)
+              AND (@locality IS NULL OR locality.name = @locality)
+              AND (@attribute IS NULL OR EXISTS (SELECT 1 FROM jsonb_each_text(listing.attributes) entry WHERE lower(entry.value) = lower(@attribute)))
+            ORDER BY listing.id
+            LIMIT 10000;
+            """;
+        var records = new List<object>();
+        await using var connection = await database.DataSource.OpenConnectionAsync(cancellationToken);
+        await using var command = new NpgsqlCommand(sql, connection);
+        AddNullable(command, "q", NpgsqlDbType.Text, q?.Trim()); AddNullable(command, "category", NpgsqlDbType.Text, category?.Trim());
+        AddNullable(command, "min", NpgsqlDbType.Numeric, min); AddNullable(command, "max", NpgsqlDbType.Numeric, max);
+        AddNullable(command, "availability", NpgsqlDbType.Text, availability); AddNullable(command, "seller", NpgsqlDbType.Text, seller?.Trim());
+        AddNullable(command, "locality", NpgsqlDbType.Text, locality?.Trim()); AddNullable(command, "attribute", NpgsqlDbType.Text, attribute?.Trim());
+        await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+        while (await reader.ReadAsync(cancellationToken))
+            records.Add(new { id = reader.GetGuid(0).ToString(), price = reader.GetDecimal(1), category = reader.GetString(2), available = reader.GetBoolean(3) });
+        return await ForwardAsync(clients, configuration, "/v1/trove/browse-analysis", new {
+            records, filters = new { q, category, min, max, availability, seller, locality, attribute }
+        }, cancellationToken);
+    }
+
+    private static async Task<IResult> ProductAsync(
+        string identifier, ConflumixDatabase database, IHttpClientFactory clients,
+        IConfiguration configuration, CancellationToken cancellationToken)
+    {
+        if (database.DataSource is null) return Unavailable("database_unavailable");
+        const string listingSql = """
+            SELECT listing.id, listing.title <> '', listing.description <> '', listing.price >= 0,
+                   listing.attributes <> '{}'::jsonb, EXISTS(SELECT 1 FROM app.product_media media WHERE media.listing_id = listing.id),
+                   listing.delivery_terms IS NOT NULL, listing.return_terms IS NOT NULL
+            FROM app.product_listing listing
+            JOIN app.store store ON store.id = listing.store_id AND store.status <> 'suspended'
+            WHERE listing.status IN ('published', 'sold_out')
+              AND (listing.slug = @identifier OR listing.id = @listing_id)
+            LIMIT 1;
+            """;
+        await using var connection = await database.DataSource.OpenConnectionAsync(cancellationToken);
+        Guid listingId;
+        Dictionary<string, bool> fields;
+        await using (var command = new NpgsqlCommand(listingSql, connection))
+        {
+            command.Parameters.AddWithValue("identifier", identifier.Trim());
+            AddNullable(command, "listing_id", NpgsqlDbType.Uuid, Guid.TryParse(identifier, out var parsedId) ? parsedId : null);
+            await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+            if (!await reader.ReadAsync(cancellationToken)) return Results.NotFound(new { status = "no_data" });
+            listingId = reader.GetGuid(0);
+            fields = new Dictionary<string, bool> {
+                ["title"] = reader.GetBoolean(1), ["description"] = reader.GetBoolean(2), ["price"] = reader.GetBoolean(3),
+                ["specifications"] = reader.GetBoolean(4), ["media"] = reader.GetBoolean(5),
+                ["deliveryTerms"] = reader.GetBoolean(6), ["returnTerms"] = reader.GetBoolean(7)
+            };
+        }
+        const string evidenceSql = """
+            SELECT review.rating, NULL::text
+            FROM app.review review
+            JOIN app.sales_order_item item ON item.order_id = review.sales_order_id
+            WHERE item.listing_id = @listing AND review.mode = 'trove' AND review.status = 'published'
+            UNION ALL
+            SELECT NULL::smallint, request.reason_code
+            FROM app.return_request request
+            JOIN app.sales_order_item item ON item.id = request.order_item_id
+            WHERE item.listing_id = @listing AND request.status IN ('approved', 'completed');
+            """;
+        var ratings = new List<int>(); var reasons = new List<string>();
+        await using (var command = new NpgsqlCommand(evidenceSql, connection))
+        {
+            command.Parameters.AddWithValue("listing", listingId);
+            await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+            while (await reader.ReadAsync(cancellationToken)) {
+                if (!reader.IsDBNull(0)) ratings.Add(reader.GetInt16(0));
+                if (!reader.IsDBNull(1)) reasons.Add(reader.GetString(1));
+            }
+        }
+        return await ForwardAsync(clients, configuration, "/v1/trove/product-analysis", new {
+            product_id = listingId, applicable_fields = fields, ratings, return_reasons = reasons
+        }, cancellationToken);
+    }
+
+    private static async Task<IResult> ForwardAsync(IHttpClientFactory clients, IConfiguration configuration, string path, object payload, CancellationToken token)
+    {
+        var options = configuration.GetSection(AnalyticsOptions.SectionName).Get<AnalyticsOptions>() ?? new();
+        if (!Uri.TryCreate(options.BaseUrl, UriKind.Absolute, out var baseUri)) return Unavailable("analytics_not_configured");
+        try {
+            using var timeout = CancellationTokenSource.CreateLinkedTokenSource(token);
+            timeout.CancelAfter(TimeSpan.FromSeconds(Math.Clamp(options.TimeoutSeconds, 2, 30)));
+            using var response = await clients.CreateClient().PostAsJsonAsync(new Uri(baseUri, path), payload, timeout.Token);
+            if (!response.IsSuccessStatusCode) return Unavailable("analytics_service_error");
+            var result = await response.Content.ReadFromJsonAsync<JsonElement>(cancellationToken: timeout.Token);
+            return Results.Json(result);
+        } catch (Exception error) when (error is HttpRequestException or TaskCanceledException or JsonException) {
+            return Unavailable("analytics_service_unavailable");
+        }
+    }
+
+    private static IResult Unavailable(string reason) => Results.Json(new { status = "unavailable", reason }, statusCode: StatusCodes.Status503ServiceUnavailable);
+    private static void AddNullable(NpgsqlCommand command, string name, NpgsqlDbType type, object? value) => command.Parameters.AddWithValue(name, type, value ?? DBNull.Value);
+}

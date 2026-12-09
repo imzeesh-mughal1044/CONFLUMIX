@@ -1,289 +1,160 @@
-# CONFLUMIX - Repository Structure Documentation
+# CONFLUMIX - Repository Structure
 
-> Current-source addendum (2026-12-05): the scaffold tree below is historical. The active ASP.NET Core API lives in `apps/api/`; `SellerOnboardingEndpoints.cs`, `SellerShopEndpoints.cs` and `SellerReviewEndpoints.cs` cover seller draft, shop, section and restricted review operations. Hosted migrations `20261205112533`, `20261205112610` and `20261205115857` add seller drafts, private verification storage, reviewer audit history and public shop media. The frontend seller pages remain under `apps/web/src/components/seller/`. Authenticated browser acceptance and reviewer provisioning are still pending. See current source and `CONTEXT.md` for implementation status.
+> Current-source reference. This document describes the repository layout as it exists now. For product/implementation status, see `CONTEXT.md` and `workflow.md`; for setup, see `docs/DEVELOPMENT.md`.
 
-## A. Document Purpose
-
-2026-12-08 BE-TSM-03 adds `apps/api/TaskDiscoveryEndpoints.cs`, `apps/web/src/services/task-discovery.ts`, `components/tasks/task-discovery-insights.tsx` and `task-discovery.css`. Existing landing/browser/detail/card components consume the public API. `services/analytics/src/discovery.py` and `tests/test_discovery.py` implement browse analytics; `tests/backend/task-discovery-smoke.ps1` checks live read-only contracts. See `docs/database/BE_TSM_03_VERIFICATION.md`. No migration is added.
-
-2026-12-07 FORGE publisher-management additions: `apps/api/TaskPublisherEndpoints.cs` provides owner list, guarded closure and analytics integration, reusing `TaskPublisherRules` in task editing. `apps/web/src/components/tasks/posted-tasks-page.tsx` consumes the API through `services/task-api.ts`; `task-detail-route.tsx` resolves publisher UUID links. Analytics calculation lives in `services/analytics/src/publisher.py`, with FastAPI routing in `src/main.py` and tests in `tests/test_publisher.py`. See `docs/database/BE_TSM_02_VERIFICATION.md` for contracts, definitions and verification limitations. No BE-TSM-02 migration is added.
-
-This document describes the initial repository structure for **CONFLUMIX** and defines the intended responsibilities of each directory and root-level file. It serves as a structural reference for developers and AI coding agents to understand where future work belongs.
-
-This document is **strictly limited to repository organization**. It is not a Product Requirements Document (PRD), Technical Requirements Document (TRD), Software Requirements Specification (SRS), or a detailed software architecture specification. Implementation details, API contracts, database schemas, and specific algorithms are outside its scope.
-
-## B. Technology Stack Overview
-
-The agreed technology stack and the high-level responsibility of each component are as follows:
-
-| Technology | Purpose | Responsibility |
-|------------|---------|---------------|
-| **Next.js, React, TypeScript, Tailwind CSS** | Frontend | Delivers the user interface for all four marketplace modes, ensuring a responsive and consistent user experience. |
-| **C#, ASP.NET Core Web API** | Backend | Provides the unified business logic, validation, authorization, and data access layer for the entire platform. |
-| **Supabase PostgreSQL & Supabase Auth** | Database & Authentication | Manages persistent data storage and handles user authentication/authorization across the application. |
-| **Python, FastAPI, Pandas, NumPy, Matplotlib, Seaborn** | Analytics Service | Processes, analyzes, and visualizes marketplace data to support reporting and data science requirements. |
-| **Git & GitHub** | Version Control & Collaboration | Facilitates source control, code review, issue tracking, and team collaboration. |
-| **Vercel** | Frontend Deployment | Hosts the Next.js frontend application. |
-| **TBD (To Be Decided)** | Backend & Analytics Deployment | Deployment targets for the API and analytics service will be determined at a later stage. |
-
-No alternative frameworks or technologies beyond those listed above are assumed or proposed.
-
-## C. Complete Directory Tree
-
-The complete intended repository structure is shown below. Directories and files created as part of this initial structural setup are noted where applicable.
+## Root
 
 ```text
 CONFLUMIX/
-│
 ├── apps/
-│   ├── web/                        # [Created] Next.js frontend application (framework layout pending)
-│   └── api/                        # [Created] ASP.NET Core Web API (framework layout pending)
-│
+│   ├── web/                  # Next.js frontend (App Router, TypeScript, Tailwind)
+│   └── api/                  # ASP.NET Core Web API (.NET 10, minimal API)
 ├── services/
-│   └── analytics/                 # [Created] Python FastAPI analytics service (framework layout pending)
-│
-├── docs/
-│   ├── structure.md               # [Created] This structural documentation file
-│   ├── requirements/              # [Created] Future project requirements documentation
-│   ├── architecture/              # [Created] Future architectural documentation
-│   ├── diagrams/                  # [Created] Future system and process diagrams
-│   ├── api/                       # [Created] Future API documentation and specifications
-│   ├── data-science/              # [Created] Future data science methodology and analysis docs
-│   ├── testing/                   # [Created] Future testing strategies and documentation
-│   └── project-management/        # [Created] Future project planning and tracking docs
-│
+│   └── analytics/            # Python FastAPI analytics service
+├── supabase/
+│   ├── migrations/           # SQL migrations (version-controlled)
+│   ├── config.jsonc          # Portable Supabase CLI config
+│   ├── seed.sql              # Seed script (review before use)
+│   └── README.md
+├── docs/                     # Project documentation
 ├── tests/
-│   ├── frontend/                  # [Created] Future frontend test assets
-│   ├── backend/                   # [Created] Future backend test assets
-│   └── analytics/                 # [Created] Future analytics service test assets
-│
-├── scripts/                       # [Created] Future development and maintenance scripts
-│
-├── .github/
-│   ├── ISSUE_TEMPLATE/            # [Created] Future GitHub issue templates
-│   └── workflows/                 # [Created] Future CI/CD workflow definitions
-│
-├── .gitignore                     # [Created/Updated] Git ignore rules for stack artifacts
-├── README.md                      # [Created/Updated] Project overview and foundation information
-└── .git/                          # [Existing] Git repository metadata
+│   ├── frontend/             # Browser/frontend test scripts
+│   ├── backend/              # Backend test placeholder
+│   └── analytics/            # Analytics test placeholder
+├── scripts/                  # Maintenance/utility scripts
+├── .github/                  # Issue templates and workflow placeholders
+├── AGENTS.md                 # Agent operating instructions
+├── CONTEXT.md                # Project context and implementation inventory
+├── README.md                 # Project overview and local setup summary
+├── workflow.md               # Chronological implementation/status journal
+├── package.json              # Root workspace metadata/scripts
+└── .gitignore
 ```
 
-**Note:** At this stage, only the directory scaffolding and essential root files have been established. No application source code, test implementations, workflows, or detailed specification documents have been created.
+Generated/local-only artifacts may exist (not source of truth): `apps/web/node_modules/`, `apps/web/.next/`, `apps/web/.env.local`, `apps/api/bin/`, `apps/api/obj/`, `services/analytics/.venv/`, `services/analytics/.pytest_cache/`, `supabase/.temp/`.
 
-## D. Root-Level Responsibilities
+The root `global-error.tsx` imports its own global styles because it replaces the root layout when active. The TROVE quality-check component is under `apps/web/src/components/products/`.
 
-| Path | Type | Purpose |
-|------|------|---------|
-| `apps/` | Directory | Contains deployable applications: the web frontend and the backend API. |
-| `services/` | Directory | Contains supporting services. Currently scoped to the Python analytics service. |
-| `docs/` | Directory | Centralized location for all project documentation. |
-| `tests/` | Directory | Organized container for future automated and manual test assets, grouped by component. |
-| `scripts/` | Directory | Placeholder for future utility, setup, build, or maintenance scripts. |
-| `.github/` | Directory | GitHub-specific configuration for collaboration (issue templates and workflows). |
-| `.gitignore` | File | Defines files and directories to exclude from version control (build artifacts, dependencies, secrets, local environment files, IDE/OS artifacts). |
-| `README.md` | File | Provides a concise project overview, technology stack, marketplace modes, and reference to detailed structure documentation. |
-
-## E. Application Boundaries
-
-### Planned Application Responsibilities
-
-- **`apps/web/`** – Hosts the Next.js frontend application. This is the user-facing interface for all four marketplace modes. It is responsible for rendering UI, handling client-side interactions, and consuming the backend API.
-- **`apps/api/`** – Hosts the ASP.NET Core Web API. This is the unified backend for the entire CONFLUMIX platform. It centralizes business logic, validation, authorization, data access, and serves as the single integration point for the frontend.
-- **`services/analytics/`** – Hosts the Python FastAPI analytics service. This is a dedicated service focused on data processing, statistical analysis, and visualization to meet the data science academic requirements.
-
-### Planned Communication Flow
-
-The following illustrates the intended logical communication direction between components:
+## `apps/web/` (Frontend)
 
 ```text
-Next.js Frontend (apps/web)
-       │
-       │ HTTPS / REST API
-       ▼
-ASP.NET Core Web API (apps/api)
-       │
-       ├─── PostgreSQL / Supabase  (Data Persistence & Auth)
-       │
-       └─── Python FastAPI Analytics Service (services/analytics)
+apps/web/
+├── public/                   # Static assets (including brand images)
+├── src/
+│   ├── app/                  # Next.js App Router routes/layouts
+│   ├── components/           # UI components (shared + mode-specific)
+│   ├── data/                 # Fixtures/browser-prototype data
+│   ├── lib/                  # Auth/API/Supabase helpers
+│   ├── services/             # Typed browser-side service boundaries
+│   └── types/                # Domain TypeScript types
+├── .env.example              # Public env template (no secrets)
+├── AGENTS.md                 # Next.js/local frontend agent instructions
+├── next.config.ts
+├── package.json
+└── tsconfig.json
 ```
 
-**Important boundaries:**
+### Frontend route areas (`apps/web/src/app/`)
 
-- This is a **planned logical relationship only**—no integration code, endpoints, or contracts have been implemented in this structural task.
-- The frontend **must not** directly access the database using privileged credentials.
-- The frontend **must not** call the analytics service as a substitute for the backend API. The backend remains the authoritative boundary for business operations.
+| Area | Route prefix | Purpose |
+|---|---|---|
+| Public/auth | `/`, `/auth/*`, `/access-denied`, `/api/development-session` | Landing, auth flows, access handling, local dev session route |
+| Shared account | `/dashboard`, `/account/*`, `/users/[userId]` | Personal dashboard, profile/activity/orders/reviews/saved/settings/verification, public profile |
+| TROVE (New Product) | `/new-products/*`, `/stores/[storeId]`, `/dashboard/new-products/*`, `/dashboard/seller-center/*` | Browse/detail/sell flows, storefront, seller setup/categories, seller workspace |
+| RELAY (Reuse) | `/reuse/*`, `/dashboard/reuse/*`, `/dashboard/seller-center/reuse/*` | Reuse browse/detail/offer/handover flows, seller dashboard/listings/analytics |
+| FORGE (Tasks) | `/tasks/*`, `/dashboard/tasks/*` | Task discovery/posting/proposals/workroom/history |
+| HAVEN (Donations) | `/donations/*`, `/dashboard/donations/*` | Needs/resources/claims/matching/handover management |
+| Shared discovery/insights | `/discover`, `/marketplace`, `/search`, `/insights/*` | Cross-mode discovery/search and insight pages |
+| Admin | `/admin/*` | Admin UI screens (frontend only; not server governance proof) |
+| Legal/system | `/privacy`, `/terms`, `/__system-error-test` | Static/legal and system test routes |
 
-## F. Marketplace Module Organization
+### Frontend support modules
 
-CONFLUMIX consists of **four finalized marketplace modes** operating as distinct business modules within a **single, unified platform**:
+| Path | Responsibility |
+|---|---|
+| `src/components/` | Page/feature components (`account`, `admin`, `products`, `seller`, `store`, `reuse`, `tasks`, `donations`, `insights`, `layout`, `system`, etc.) |
+| `src/services/` | Typed client/service boundary used by UI; currently includes browser-local prototype services and API-backed seller/auth calls where implemented |
+| `src/lib/` | Supabase/auth/API helpers (`auth.ts`, `auth-api.ts`, `seller-api.ts`, `supabase/*`) |
+| `src/data/` | Local fixtures/catalogue data used by prototype flows |
+| `src/types/` | Domain contracts/types shared across UI/services |
 
-1. **TROVE (New Product Marketplace)** – Facilitates transactions for brand-new products within the local exchange ecosystem. *Discover Products Worth Having.*
-2. **RELAY (Pre-Owned Marketplace)** – Supports individual sellers and traders dealing in used and imported goods while promoting extended product life. *Give Products Another Life.*
-3. **FORGE (Task & Skill Marketplace)** – Connects task owners and skilled individuals for short remote tasks through proposals and work completion. *Turn Skills Into Solutions.*
-4. **HAVEN (Donation & Social Impact Marketplace)** – Connects eligible organizations and community needs with resources, donors, sellers, and sponsored contributions. *Connecting Resources With Real Needs.*
+## `apps/api/` (Backend)
 
-These official brand names govern presentation. Existing route names, component names, requirement IDs, and technical module identifiers remain unchanged for compatibility.
+```text
+apps/api/
+├── Program.cs                        # Minimal API host, CORS, endpoint mapping
+├── AuthEndpoints.cs                  # Auth/profile-related endpoints
+├── SellerOnboardingEndpoints.cs      # Seller onboarding draft/submit/status endpoints
+├── SellerShopEndpoints.cs            # Seller shop/section/media endpoints
+├── SellerReviewEndpoints.cs          # Restricted seller review endpoints
+├── SellerCategoryEndpoints.cs        # Seller category configuration endpoints
+├── TroveAnalyticsEndpoints.cs        # TROVE analytics-facing endpoints
+├── ProfileStore.cs                   # Profile persistence/store logic
+├── SellerDocumentVerifier.cs         # Seller document verification helper
+├── SupabaseOptions.cs                # Supabase config options
+├── AnalyticsOptions.cs               # Analytics service config options
+├── appsettings.json                  # Base config (no secrets)
+├── appsettings.Development.example.json
+├── .env.example
+└── Conflumix.Api.csproj
+```
 
-These modules will share common platform capabilities (users, locations, listings, transactions, matching, reviews, and analytics) rather than existing as four separate applications or backend projects. For this initial structure, these modes are represented as **architectural concepts only** in documentation—no source files or implementations have been created.
+Current state: real endpoint files exist for auth/profile, seller onboarding/shop/review/category, and TROVE analytics integration points, but the API is still not a complete domain backend (no full marketplace domain coverage, no complete authz/policy layer, no applied migration pipeline owned here).
 
-### F.1 Implemented frontend routes — Shared account and Groups 03–05
+## `services/analytics/` (Analytics)
 
-| Page ID | Page | Route | Status | Shared dependencies |
-|---|---|---|---|---|
-| USER-01 | Personal Dashboard | `/dashboard` | Authenticated, activity-adaptive browser-local workspace with account status, conditional metrics, recent activity, pending decisions, task deadlines, marketplace shortcuts, and a seller section shown only for relevant selling intent or activity | `PersonalDashboardPage`, existing order/listing/reuse/task/seller services, shared account profile, `PublicShell` |
-| USER-02 | Shared user profile | `/account/profile` | Implemented as an authenticated browser-local shared profile with view/edit modes, validation, private contact boundaries, fallback avatar, completion status, and cancel/save feedback | `ProfilePage`, account profile service, frontend auth session, `PublicShell` |
-| USER-03 | Public User Profile | `/users/[userId]` | Conditional browser-local public identity page exposing only explicitly enabled display name, avatar, description, locality, eligible published listings, and supported seller modes; private fields, reviews, ratings, verification, and private activity are omitted | `PublicUserProfile`, account profile service, existing product/Reuse listing and seller/store services |
-| USER-04 | My Activity | `/account/activity` | Authenticated reverse-chronological activity view derived from attributable order histories, Reuse listings/offers, owned tasks, proposals, task workroom events, and saved profile updates, with mode/date filters and refresh | `ActivityPage`, account activity aggregator, existing marketplace services |
-| USER-05 | Notifications | `/account/notifications` | Authenticated in-app notification center derived from supported recorded account events, with account-scoped read state, filters, related-record navigation, mark-one/mark-all actions, dashboard reuse, and shared-header unread badge; no external delivery channels | `NotificationsPage`, notification service, account activity service, `PublicShell` |
-| USER-06 | Saved Items | `/account/saved` | Authenticated browser-local saved relationships for New Product and Reuse listings, with marketplace filtering, saved-date sorting, availability resolution, view/remove actions, and save controls on shared listing cards | `SavedItemsPage`, saved-items service, `SaveItemButton`, existing product and Reuse services/cards |
-| SELLER-ENTRY | Seller marketplace selection | `/become-a-seller` | Implemented as an authenticated buyer-to-seller entry with independent New Product, Reuse, and Both intent; Reuse records interest only and does not create a seller profile | `BecomeASellerPage`, account-scoped seller onboarding service, seller route guard |
-| NPM-04A | New Product Seller Profile Setup | `/dashboard/seller-center/setup` | Implemented as a four-step browser-local New Product seller profile with personal/contact details, memory-only identity document staging, public store details, conditional business fields, fulfilment preferences, agreements, and a successful prototype completion state | `SellerSetupPage`, seller setup service and types |
-| NPM-04B | New Product Category and Attribute Configuration | `/dashboard/seller-center/new-products/categories` | Implemented with frontend-session protection, the 23-category catalogue, subcategory selection, template preview, and basic custom parent templates | `CategoryConfigurationPage`, seller setup service, product taxonomy and attribute templates |
-| NPM-01 | TROVE Marketplace Landing Page | `/new-products` | Implemented with local fixture data for the New Product Marketplace | `PublicShell`, `ProductCard`, product catalogue |
-| NPM-02 | Browse All New Products | `/new-products/browse` | Implemented with URL-driven frontend search, filters, sorting, and Load More | `PublicShell`, `Breadcrumb`, `ProductCard`, product service |
-| NPM-03 | Product Details and Purchase Experience | `/new-products/[productId]` where `productId` accepts a stable fixture ID or slug | Implemented with local variants, gallery, requirement checking, deterministic alternatives, evidence summary, and page-local prototype cart | `PublicShell`, `ProductCard`, product details fixture, product service |
-| RUS-01 | RELAY Marketplace Landing Page | `/reuse` | Implemented with the shared shell, all 35 flat Pre-Owned Marketplace categories, URL-driven search/category entry, and clearly labelled frontend demo discovery sections | `PublicShell`, `ReuseCard`, typed Reuse fixture and service |
-| RUS-02 | Browse Reuse Listings | `/reuse/browse` | Implemented with URL-driven search, validated category/price/condition/classification/seller/locality/availability filters, supported sorting, active chips, responsive filters, and incremental display | `PublicShell`, `ReuseCard`, typed Reuse fixture and service |
-| RUS-03 | Reuse Item Details | `/reuse/[itemId]` | Implemented with shared fixture resolution, media fallback, distinct condition/status/availability, public seller context, category attributes, defects, repair disclosures, asking-price history, handover context, eligible offer entry, and an honest unavailable benchmark action | `ReuseDetailPage`, `ReuseCard`, typed Reuse fixture and service |
-| RUS-04A | Reuse Seller Category and Attribute Configuration | `/dashboard/seller-center/reuse/categories` | Browser-local configuration for the exact 35 Reuse main categories with repository-defined, read-only attribute templates and shared seller identity | `ReuseCategoryConfiguration`, Reuse configuration service |
-| RUS-04 | Create a Reuse Listing | `/reuse/sell/new` | Shared browser-local create form with drafts, preview, simulated publication, media previews, category attributes, repair disclosure, and validation | `ReuseListingForm`, Reuse listing service |
-| RUS-05 | Edit a Reuse Listing | `/reuse/sell/[itemId]/edit` | Owner-gated prototype editing with existing-value preservation, category-change confirmation, media preservation, status preservation, and version conflict checks | `ReuseListingForm`, Reuse listing service |
-| RUS-06 | Make an Offer or Counteroffer | `/reuse/[itemId]/offer` with optional `offerId` query context for a counteroffer | Authenticated browser-local offer submission with listing/participant/state validation, duplicate-pending protection, counteroffer history, and no invented expiry or reservation | `ReuseOfferForm`, Reuse offer service |
-| RUS-07 | Reservation / Offer Status | `/reuse/offers/[offerId]` | Participant-only browser-local listing context, offer history, valid counteroffer action, and explicitly separate offer/reservation/transaction/handover states | `ReuseOfferStatusPage`, Reuse offer service |
-| RUS-08 | In-Person Inspection / Handover Checklist | `/reuse/handover/[transactionId]` | Auth-gated workflow boundary with nondisclosing unavailable state; no checklist or handover action is fabricated while Reuse transactions and handover services are absent | `ReuseHandoverPage`; future transaction, checklist, upload, and handover services |
-| RUS-09 | Fair Market Price Benchmark | `/reuse/[itemId]/price-benchmark` | Listing-bound benchmark presentation with typed available/insufficient/failure contract; currently reports insufficient completed-transaction evidence without inventing a range | `ReusePriceBenchmarkPage`, Reuse benchmark service boundary |
-| RUS-10 | Reuse Seller Dashboard | `/dashboard/reuse` | Shared-account, Reuse-permission-gated prototype dashboard deriving seller-scoped listing and pending-offer counts while marking transaction and analytics metrics unavailable | `ReuseSellerDashboard`, shared onboarding/setup, Reuse listing and offer services |
-| RUS-11 | Manage Reuse Listings | `/dashboard/reuse/listings` | Seller-scoped browser-local search, lifecycle/category/condition/price filtering, pagination, responsive listing records, and state-aware view/edit actions; bulk operations withheld because no safe contract exists | `ManageReuseListings`, Reuse listing service |
-| RUS-12 | Reuse Seller Analytics | `/dashboard/reuse/analytics` | Seller-scoped prototype evidence for lifecycle counts, listing volume by category, and recorded asking-price reductions; undefined and transaction-dependent metrics remain explicitly unavailable | `ReuseSellerAnalytics`, Reuse analytics service |
-| TSM-01 | Task Marketplace Landing Page | `/tasks` | Implemented with task search, category discovery, recent and open opportunities, honest locality context, and authenticated Post a Task routing toward the future authoring workflow | `PublicShell`, `TaskCard`, typed task fixture catalogue |
-| TSM-02 | Browse Tasks | `/tasks/browse` | Implemented with deterministic URL-driven search, category/skill/status/budget/deadline/arrangement/locality filters, sorting, loading and empty states, and an accessible responsive filter drawer | `PublicShell`, `TaskCard`, task browse service |
-| TSM-03 | Task Details | `/tasks/[taskId]` where `taskId` accepts a stable fixture ID or slug | Implemented as a responsive opportunity brief with scope, deliverables, owner context, status-aware proposal initiation, and honest future owner/proposal boundaries | `PublicShell`, typed task detail selector, frontend auth session |
-| TSM-04 | Post a Task | `/tasks/new` | Implemented as authenticated browser-local task authoring with 40 grouped categories, category-specific fields, drafts, validation, and card/detail preview | `TaskAuthoringForm`, task authoring catalogue, browser-local task service |
-| TSM-05 | Edit Task | `/tasks/[taskId]/edit` | Implemented for exact frontend-session owners of open tasks, with shared authoring fields, lifecycle restrictions, preview, save, cancel, and confirmed closure | `TaskAuthoringForm`, task detail selector, browser-local task service |
-| TSM-06 | Submit Proposal | `/tasks/[taskId]/propose` | Implemented as an authenticated, eligibility-checked proposal form with browser-local drafts, timeline and compensation validation, duplicate prevention, and task context | `ProposalFormPage`, centralized proposal service, task detail selector |
-| TSM-07 | My Posted Tasks | `/dashboard/tasks/posted` | Implemented as an owner-scoped workspace with derived lifecycle summaries, proposal counts, desktop table, mobile cards, and lifecycle-aware task actions | `PostedTasksPage`, task/proposal services, personal dashboard navigation |
-| TSM-08 | My Proposals | `/dashboard/tasks/proposals` with optional `status` filter | Implemented as a solver-scoped proposal list with deterministic status filters, read-only proposal details, related-task navigation, and confirmed pending-proposal withdrawal | `MyProposalsPage`, proposal status component, centralized proposal service |
-| TSM-09 | Review Proposals | `/dashboard/tasks/posted/[taskId]/proposals` | Implemented as an owner-only proposal review surface with direct comparison, manual solver selection, rejection, conflict protection, and selected-solver handoff | `ProposalReviewPage`, shared proposal detail, centralized proposal service |
-| TSM-10 | Task Workroom | `/dashboard/tasks/work/[taskId]` | Implemented as a private owner/selected-solver execution brief with agreed scope, lifecycle progress, submission and revision history, activity, owner revision/acceptance/cancellation actions, and the future TSM-11 submission route boundary | `TaskWorkroomPage`, centralized workroom service and typed execution records |
-| TSM-11 | Submit Work / Deliverable | `/dashboard/tasks/work/[taskId]/submit` | Implemented as a selected-solver-only first-submission and revision-resubmission form with field validation, validated HTTPS references, confirmation, version preservation, and atomic browser-local lifecycle/event updates | `SubmitWorkPage`, centralized workroom service, shared execution types |
-| TSM-12 | Task Lifecycle and History | `/dashboard/tasks/work/[taskId]/history` | Implemented as a private owner/selected-solver chronological execution history with actual activity events, linked submission/revision records, reusable submission details, and read-only completed history | `TaskHistoryPage`, shared execution history components and workroom service |
-| NPM-04 | Create New Product Listing | `/new-products/sell/new` | Implemented as a browser-local seller prototype with shared profile eligibility, drafts, image previews, validation, variants, enabled-category attributes, and listing preview | `PublicShell`, shared `ProductListingForm`, seller eligibility and listing persistence services |
-| NPM-05 | Edit Product Listing | `/new-products/sell/[productId]/edit` | Implemented for fixture IDs/slugs and locally stored listing IDs, preserving stable identifiers and safely identifying disabled existing categories | `PublicShell`, shared `ProductListingForm`, seller eligibility, product and listing services |
-| NPM-06 | Product Listing Quality Check | `/new-products/sell/[productId]/quality` | Implemented as a responsive browser-local pre-publication checklist with completeness scoring, quick-fix editor links, category attributes, and simulated publication | `ProductQualityCheck`, product listing and seller setup services, category attribute templates |
-| NPM-07 | Seller Storefront | `/stores/[storeId]` | Implemented with a safe public-store selector, product filtering, category controls, policies, branding fallbacks, and invalid/empty states | `StorefrontPage`, storefront service and types, shared `ProductCard` |
-| NPM-08 | New Product Seller Dashboard | `/dashboard/new-products` | Implemented as the private frontend-session seller overview with setup status, derived catalogue/order counts, inventory alerts, activity, and honest future-action states | `SellerDashboardPage`, seller setup/listing services, storefront prototype service |
-| NPM-09 | Manage New Product Listings | `/dashboard/new-products/products` | Implemented with seller-scoped listing search, combined filters and sorting, responsive table/cards, page selection, row actions, CSV export, and safe inline bulk previews | `ListingManagementPage`, listing management service and typed bulk-operation models |
-| NPM-10 | Safe Bulk Operation Preview | `/dashboard/new-products/bulk-preview` | Implemented as a seller-bound review checkpoint with current-state validation, stale-preview refresh, eligibility/exclusion details, expected impact, final confirmation, and local execution results | `BulkPreviewPage`, shared listing-management service and typed operation lifecycle models |
-| NPM-11 | Bulk Operation Result and Rollback | `/dashboard/new-products/activity` | Implemented with seller-scoped operation history, record details, field-level rollback assessment, stale confirmation protection, partial restoration, and linked rollback records | `OperationHistoryPage`, shared listing-management history and rollback service/models |
-| NPM-12 | Import and Export Products | `/dashboard/new-products/import-export` | Implemented with local CSV/XLSX parsing, mapping, seller/category validation, duplicate detection, row reports, confirmed draft creation, templates, filtered CSV/XLSX export, and formula-injection protection | `ImportExportPage`, import-export service and typed session/result models, shared listing persistence |
+```text
+services/analytics/
+├── src/
+│   ├── main.py               # FastAPI app entry
+│   ├── trove.py              # TROVE analytics logic
+│   └── seller_dashboard.py   # Seller dashboard analytics logic
+├── tests/ or test files      # Pytest-based tests (where present)
+├── requirements.txt
+├── requirements-dev.txt
+├── .env.example
+└── README.md
+```
 
-The seller workflow is NPM-04A Seller Profile Setup → NPM-04B Category Configuration → NPM-04 Create Listing → NPM-05 Edit Listing. Profile completion and category completion are separate eligibility checks, so listing pages route users to the specific missing step. NPM-04 and NPM-05 reuse one seller form and one listing-eligibility rule. Their saves use development-only browser storage; selected listing images and public store branding are converted to reload-safe data URLs, while CNIC documents remain memory-only. Published active local listings feed the public landing, browse, detail, and storefront routes through one catalogue selector. NPM-04A and NPM-04B require the frontend test session, but server-backed authorization, ownership enforcement, permanent object storage, checkout, payment, and server-backed reviews remain unimplemented.
+Current state: FastAPI service with TROVE/seller-dashboard analytics modules; not a full cross-mode production analytics platform.
 
-The approved 23-category New Product public taxonomy is centralized in `apps/web/src/data/product-taxonomy.ts`; reusable parent and subcategory attribute fields are centralized in `apps/web/src/data/product-attribute-templates.ts`. NPM-04B exclusively owns New Product category and subcategory configuration. Non-sensitive seller profile fields, completion metadata, and category templates use the typed browser-local boundary in `apps/web/src/services/seller-setup.ts`. CNIC numbers, identity image objects, and their previews stay in component memory and are never written to browser storage, query strings, public assets, listings, or public profile fixtures. Email verification will be supplied by backend authentication later; phone verification is not part of the seller-profile workflow. Reuse seller profile setup is outside the current scope.
+## `supabase/`
 
-Seller state is buyer-first and account-scoped. Authentication creates no seller record. `/become-a-seller` stores marketplace intent separately from actual onboarding completion; New Product intent unlocks only the supported onboarding steps, while Reuse intent stores a future-registration interest without creating or reusing a New Product profile. Shared route layouts protect Seller Center, New Product management, and listing-authoring routes from direct URL access and send incomplete users to their next required step.
+```text
+supabase/
+├── migrations/               # Ordered SQL migrations (reference/proposed/applied-by-workflow history)
+├── config.jsonc              # CLI config (no secrets)
+├── roles_and_grants.owner-only.sql
+├── seed.sql
+└── README.md
+```
 
-The New Product Seller Center uses one persistent navigation surface supplied by `PublicShell` and `SellerSidebar` for dashboard, listing management, import/export, orders, returns, promotions, bulk operations, profile settings, and category settings. Desktop uses a sticky left sidebar; smaller viewports use an accessible drawer. Focused listing creation/editing and public storefront pages remain outside the workspace shell.
+`supabase/.temp/` contains local CLI/link metadata and is ignored.
 
-NPM-04B stores category-specific custom attribute definitions alongside selected field names. Text, number, boolean, single-select, and multi-select definitions are supported; selection fields require at least two unique options. Safe removal deletes the field only from future forms, while attributes referenced by existing listings are protected. Saving completes category setup and navigates to NPM-08 rather than listing creation.
+## `docs/`
 
-## G. Documentation Organization
+| Path | Purpose |
+|---|---|
+| `docs/DEVELOPMENT.md` | Windows/PowerShell setup and portability rules |
+| `docs/structure.md` | This structure reference |
+| `docs/frontend-flow.md` | Frontend route/module flow (see companion doc) |
+| `docs/backend-flow.md` | Backend/API/analytics/data flow (see companion doc) |
+| `apps/api/TroveProductEndpoints.cs` | BE-NPM-03 authenticated TROVE draft, edit, media, quality and publication API |
+| `apps/api/TrovePublicProductEndpoints.cs` | Published-only catalogue/storefront reads and guarded public image delivery |
+| `apps/web/src/services/product-api.ts` | Authenticated product persistence, category resolution and private-media integration |
+| `apps/web/src/services/public-product-api.ts`, `apps/web/src/components/seller/seller-products-live.tsx` | Public product adapter and owner-scoped seller listing view |
+| `supabase/migrations/20261207042923_be_npm_03_product_listing_integration.sql` | Product category ownership, typed attribute values and private product-media Storage |
+| `docs/requirements/PRD.md` | Product requirements baseline |
+| `docs/TRD.md` | Technical requirements draft |
+| `docs/UI/UX_brief.md` | UI/UX design brief |
+| `docs/database/` | Database design notes/migration plan |
+| `docs/data-science/` | Data science checklist/materials |
+| `docs/security/` | Security tracker/notes |
+| `docs/api/`, `docs/architecture/`, `docs/diagrams/`, `docs/project-management/`, `docs/testing/` | Supporting/placeholder documentation areas |
 
-The following directories are placeholders for future documentation. **No detailed documentation files have been authored** during this structural task:
+## Boundaries
 
-| Directory | Intended Purpose |
-|-----------|-----------------|
-| `docs/requirements/` | Future capture of functional and non-functional requirements. |
-| `docs/architecture/` | Future high-level and component-level architecture documentation. |
-| `docs/diagrams/` | Future visual artifacts (e.g., system diagrams, flowcharts, entity relationships). |
-| `docs/api/` | Future API reference documentation, contracts, and usage guidelines. |
-| `docs/data-science/` | Future data science methodology, analysis, experiments, and findings. |
-| `docs/testing/` | Future testing strategy, test plans, and testing guidelines. |
-| `docs/project-management/` | Future project planning, timelines, meeting notes, and coordination artifacts. |
-
-## H. Testing Organization
-
-The `tests/` directory is structured to accommodate future test assets by component. **No test cases, frameworks, or configurations have been created** at this stage:
-
-| Directory | Intended Purpose |
-|-----------|-----------------|
-| `tests/frontend/` | Future frontend unit, integration, and end-to-end tests. |
-| `tests/backend/` | Future backend unit, integration, and API tests for the ASP.NET Core Web API. |
-| `tests/analytics/` | Future tests for the Python FastAPI analytics service, including data processing and analysis validation. |
-
-## I. Future Development Boundaries
-
-This structural task establishes **only** the initial repository organization. It does **not** define or implement:
-
-- Detailed requirements, use cases, or user stories
-- Database schemas, tables, migrations, or seed data
-- API endpoints, contracts, or detailed request/response models
-- Security implementation (authentication flows, authorization policies, encryption, or hardening)
-- Data Structures and Algorithms (DSA) implementations
-- Data Science workflows, models, or analytical algorithms
-- Deployment configurations, CI/CD pipelines, or infrastructure-as-code
-- Application source code for any of the planned components
-
-The framework-specific layouts (`apps/web`, `apps/api`, `services/analytics`) will be established when each application is initialized in a later task.
-
-## J. Structural Maintenance Rules
-
-To maintain a clean, scalable, and professional repository, the following rules should be observed:
-
-1. **Maintain clear application boundaries** – Keep frontend, backend API, and analytics service in their designated locations.
-2. **Preserve a unified platform** – The four marketplace modes must remain as modules within the single unified CONFLUMIX platform; avoid splitting them into separate applications.
-3. **Isolate analytics concerns** – Keep the Python analytics service separate from the C# API to respect their distinct technology stacks and responsibilities.
-4. **Centralize documentation** – Place all project documentation under `docs/` with appropriate subdirectories.
-5. **Organize tests by component** – Add test assets to the corresponding `tests/` subdirectory (frontend, backend, or analytics).
-6. **Never commit secrets** – Do not commit passwords, private keys, API tokens, credentials, or populated local environment files (`.env*`, key files, etc.).
-7. **Avoid unnecessary placeholders** – Only create minimal placeholder files (e.g., `.gitkeep`) when strictly necessary to preserve empty directories in Git. Avoid creating dummy source code, fake datasets, or speculative artifacts.
-8. **Minimize duplication** – Avoid redundant directory structures, duplicate placeholder files, or unnecessary nesting.
-9. **Keep structure accurate** – Update this document (`docs/structure.md`) if the actual directory structure changes materially in future work.
-10. **Adhere to the agreed stack** – Do not introduce unapproved technologies, frameworks, or folders outside the agreed scope.
-
-## Group 12 — Promotion Management
-
-- Route: `apps/web/src/app/dashboard/new-products/promotions/page.tsx` (`/dashboard/new-products/promotions`).
-- Interface: `apps/web/src/components/seller/promotion-management-page.tsx` contains the promotion list, create/edit form, scope selector, preview, conflict explanations, activation blocking, and deactivation confirmation.
-- Models and shared logic: `apps/web/src/types/promotions.ts` and `apps/web/src/services/promotions.ts` define lifecycle state, browser-local persistence, seller filtering, pricing, validation, applicability, and conflict detection.
-- Integrations: the NPM-09 listing page, NPM-07 storefront, and NPM-08 seller dashboard consume the shared promotion service. Responsive styles are in `apps/web/src/app/public.css`.
-- Prototype boundary: promotion records use browser local storage. Server authorization, transactional conflict enforcement, concurrency control, and promotion analytics remain backend work.
-
-## Group 13 — Orders and Order Details
-
-- Routes: `apps/web/src/app/dashboard/new-products/orders/page.tsx` and `apps/web/src/app/dashboard/new-products/orders/[orderId]/page.tsx` implement `/dashboard/new-products/orders` and its seller-authorized detail route.
-- Interfaces: `apps/web/src/components/seller/orders-page.tsx` provides search, status filtering, sorting, summary counts, desktop rows, mobile cards, loading, empty, no-result, and unauthorized states. `order-details-page.tsx` provides item snapshots, buyer contact scope, policy/payment boundaries, timeline, supported transitions, cancellation, and seller return decisions.
-- Models and service: `apps/web/src/types/orders.ts` defines order, item snapshot, history, cancellation, and return records. `apps/web/src/services/orders.ts` is the shared browser-local checkout/order boundary, seller-scoped reader, optimistic-state validator, transition service, and history writer.
-- Dashboard integration: `seller-dashboard-page.tsx` now reads the shared order source for counts and recent orders; disconnected dashboard sample orders were removed.
-- Current boundary: no checkout route or buyer order surface exists. `createOrderFromCheckout` is ready for a future demo checkout, but no orders are seeded or fabricated. Inventory is not reserved or restored, and there is no payment, refund, carrier, or remote persistence integration.
-
-## Group 14 — Returns and Purchase Failure Insights
-
-- Route: `apps/web/src/app/dashboard/new-products/returns/page.tsx` implements `/dashboard/new-products/returns`.
-- Interface: `apps/web/src/components/seller/returns-insights-page.tsx` provides shared date/reason filters, distinct-request metrics, reason distribution, cautious trend handling, product/category summaries, evidence-based seller observations, return/order navigation, unavailable-product handling, purchase-failure instrumentation state, and filtered CSV export.
-- Analytics boundary: `apps/web/src/services/return-analytics.ts` reads seller-scoped NPM-14 orders, normalizes structured and legacy reasons, deduplicates return requests, filters by request date, aggregates reasons/products/categories, applies minimum evidence rules, and exports non-sensitive records. Supporting result types are in `apps/web/src/types/return-analytics.ts`.
-- The NPM-14 `ReturnReason` union now uses the nine approved categories. Unknown historical strings are preserved as Unclassified rather than guessed.
-- Dashboard integration: the seller dashboard displays the actual return-request count and links to NPM-15.
-- Boundary: there are no seeded returns, checkout-failure events, public buyer warnings, predictive models, or reliable cohort denominators for return rates.
-
-This concludes the structural specification for the CONFLUMIX repository.
-
-## Group 45 — Shared Orders, Transactions, and Reviews
-
-- `/account/orders` provides an authenticated overview of attributable New Product orders, Reuse offers, and task workrooms while retaining each workflow's real status, role, history, and valid routes.
-- Reuse offers are explicitly distinguished from completed transactions. Donation fixtures are excluded because they are not reliably attributable to the signed-in account.
-- `/account/reviews` provides the conditional shared review-management structure. It intentionally exposes no ratings, aggregates, submission, or edit controls because no persisted review model, eligibility policy, or moderation lifecycle exists.
-- Shared account interfaces are implemented in `apps/web/src/components/account/`; both pages use existing browser-local services and do not add payment, transaction, review, or authorization backends.
-
-## Group 46 — Verification and Account Settings
-
-- `/account/settings` reuses the authenticated session and shared profile service for account information, preferred locality, public-profile visibility, password-recovery navigation, and genuine sign-out behavior.
-- Locality and privacy changes persist through the existing browser-local profile service. Notification delivery preferences, session/device management, two-factor authentication, email changes, and account deletion are omitted because supporting infrastructure does not exist.
-- `/account/verification` summarizes only the existing seller-onboarding review state and links permitted continuation to Seller Center. It does not collect sensitive documents or create a parallel verification submission.
-- Seller review is a browser-local prototype workflow. There is no NADRA, SECP, FBR, banking, government, or secure reviewer/upload integration, and no status is represented as legal identity or regulatory verification.
-# New Product Shop Sections
-
-- `/dashboard/new-products/sections` is the shared Seller Center management route for flat, seller-defined storefront sections.
-- `apps/web/src/services/shop-sections.ts` owns browser-local section validation, the per-store 30-section limit, ordering, rename, and safe deletion behavior.
-- `apps/web/src/types/shop-section.ts` defines the store-owned section record. New Product listing records carry optional `storeId` and `sectionId` relationships.
-- Shop sections are independent from the marketplace category taxonomy and are not shared with Reuse or unrelated stores.
+- Frontend owns UI and client interaction; backend must own business rules, authz, and persistence when implemented.
+- Analytics is a separate Python service; frontend must not use it as a backend substitute.
+- Do not commit secrets or populated `.env` files.
+- Keep the four marketplace modes unified inside one platform.

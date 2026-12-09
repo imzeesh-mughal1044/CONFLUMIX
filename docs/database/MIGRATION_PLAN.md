@@ -190,3 +190,7 @@ Do not attempt a big-bang replacement of all browser services.
 - Writing the C# API or Python analytics service.
 - Data migration from browser-local prototype state.
 - Production deployment, CI pipelines or secret provisioning.
+
+## Hosted BE-NPM-06 continuation (2026-12-09)
+
+The historical cutover plan above predates the live implementation. The approved promotion migrations are applied to `ddjwwkhvtcmuwkjjukbk`: `20261208203250_be_npm_06_promotions.sql` and grant correction `20261208203339_be_npm_06_event_privilege_fix.sql`. Both filenames match hosted history. See [BE-NPM-06 promotion persistence](BE_NPM_06_PROMOTIONS.md) for constraints, pricing and verified grants. No unrelated migration was applied for this group.

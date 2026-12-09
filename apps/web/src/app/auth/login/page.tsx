@@ -55,6 +55,7 @@ function LoginContent() {
   const [verificationEmail, setVerificationEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [googleLoading, setGoogleLoading] = useState(false);
+  const [remember, setRemember] = useState(false);
   const next = safeReturnPath(params.get("next"), DEFAULT_AUTH_REDIRECT);
   const nextQuery = next !== DEFAULT_AUTH_REDIRECT ? `?next=${encodeURIComponent(next)}` : "";
   const callbackError = callbackErrorMessage(params.get("error"));
@@ -65,7 +66,7 @@ function LoginContent() {
     setFailure("");
     setGoogleLoading(true);
     try {
-      const result = await signInWithGoogle(next);
+      const result = await signInWithGoogle(next, remember);
       if (result === "authenticated") {
         await syncAuthProfile();
         window.location.replace(next);
@@ -93,16 +94,10 @@ function LoginContent() {
 
     setLoading(true);
     try {
-      await diagnostic("password-start");
-      try { await signInAccount(email, password); }
-      catch (error) { await diagnostic("password-failed"); throw error; }
-      await diagnostic("password-ok");
-      await diagnostic("profile-start");
-      try { await syncAuthProfile(); }
-      catch (error) { await diagnostic("profile-failed"); throw error; }
-      await diagnostic("profile-ok");
-      await diagnostic("navigate");
-      window.location.replace(next);
+      await signInAccount(email, password, remember);
+      await syncAuthProfile();
+      router.replace(next);
+      router.refresh();
     } catch (error) {
       setFailure(errorMessage(error));
       if (error instanceof AuthSignInError && error.code === "email_not_confirmed") setVerificationEmail(email);
@@ -127,7 +122,7 @@ function LoginContent() {
         </StatusPanel>
       )}
 
-      {failure && <StatusPanel tone="error">{failure}</StatusPanel>}
+      {failure && <StatusPanel tone="error">{failure}{verificationEmail && <><br /><Link href={`/auth/verify-email?email=${encodeURIComponent(verificationEmail)}`}>Open email verification</Link></>}</StatusPanel>}
 
       <div className="action-stack">
         <GoogleButton loading={googleLoading} disabled={loading} onClick={googleSignIn} />
@@ -154,7 +149,8 @@ function LoginContent() {
           error={errors.password}
           disabled={busy}
         />
-        <div className="form-row form-row--end">
+        <div className="form-row">
+          <label className="checkbox"><input type="checkbox" checked={remember} onChange={(event) => setRemember(event.target.checked)} disabled={busy} />Remember me</label>
           <Link href={`/auth/forgot-password${nextQuery}`}>Forgot password?</Link>
         </div>
         <SubmitButton loading={loading} disabled={googleLoading}>Sign in</SubmitButton>

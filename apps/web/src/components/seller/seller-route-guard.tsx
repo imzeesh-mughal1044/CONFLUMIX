@@ -2,12 +2,9 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { readAuthSession } from "@/lib/auth";
-import {
-  hasNewProductIntent,
-  newProductOnboardingStage,
-  readSellerOnboarding,
-} from "@/services/seller-onboarding";
+import { readAuthProfile, readAuthSession } from "@/lib/auth";
+import { getSellerDraft } from "@/lib/seller-api";
+import { getCategoryConfiguration } from "@/services/category-configuration";
 
 export function SellerRouteGuard({
   children,
@@ -21,7 +18,7 @@ export function SellerRouteGuard({
     [allowed, setAllowed] = useState(false);
   useEffect(() => {
     let active = true;
-    void readAuthSession().then((session) => {
+    void readAuthSession().then(async (session) => {
       if (!active) return;
       if (!session) {
         router.replace(`/auth/login?next=${encodeURIComponent(pathname)}`);
@@ -40,39 +37,39 @@ export function SellerRouteGuard({
         setAllowed(true);
         return;
       }
-      const record = readSellerOnboarding(session.email),
-        reuseRoute = pathname.includes("/seller-center/reuse/");
-      if (reuseRoute) {
-        if (!record?.reuseInterestSavedAt) {
-          router.replace("/become-a-seller");
-          return;
-        }
-        setAllowed(true);
-        return;
-      }
-      if (pathname.endsWith("/seller-center/setup") && record?.reuseInterestSavedAt) {
-        setAllowed(true);
-        return;
-      }
-      if (!hasNewProductIntent(record)) {
+      let profile;
+      let draft;
+      try {
+        [profile, draft] = await Promise.all([readAuthProfile(), getSellerDraft()]);
+      } catch {
         router.replace("/become-a-seller");
         return;
       }
-      const stage = newProductOnboardingStage();
-      if (
-        pathname.includes("/new-products/categories") &&
-        stage === "profile"
-      ) {
+      if (!active) return;
+      const access = profile?.sellerAccess;
+      const reuseRoute = pathname.includes("/reuse");
+      const hasIntent = reuseRoute
+        ? draft?.intent === "reuse" || draft?.intent === "both"
+        : draft?.intent === "trove" || draft?.intent === "both";
+      if (!draft || !hasIntent) {
+        router.replace("/become-a-seller");
+        return;
+      }
+      if (draft.status !== "submitted" || !access?.hasSellerWorkspace) {
         router.replace("/dashboard/seller-center/setup");
         return;
       }
-      if (area === "management" && stage !== "complete") {
-        router.replace(
-          stage === "profile"
-            ? "/dashboard/seller-center/setup"
-            : "/dashboard/seller-center/new-products/categories",
-        );
-        return;
+      if (area === "management" && !reuseRoute) {
+        try {
+          const categoryConfiguration = await getCategoryConfiguration();
+          if (!categoryConfiguration.configuration.completedAt) {
+            router.replace("/dashboard/seller-center/new-products/categories");
+            return;
+          }
+        } catch {
+          router.replace("/dashboard/seller-center/new-products/categories");
+          return;
+        }
       }
       setAllowed(true);
     });

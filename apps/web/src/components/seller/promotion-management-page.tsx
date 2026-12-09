@@ -2,45 +2,157 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { PublicShell } from "@/components/public/public-shell";
+import { PromotionAnalyticsPanel } from "@/components/seller/promotion-analytics-panel";
 import { readAuthSession } from "@/lib/auth";
-import { readManagedListings } from "@/services/listing-management";
-import { calculatePromotionPrice, deactivatePromotion, eligibleListings, promotionConflicts, promotionStatus, readPromotions, savePromotion, validatePromotion } from "@/services/promotions";
-import { readSellerSetup } from "@/services/seller-setup";
-import { storeIdForName } from "@/services/storefront";
-import type { ManagedListing } from "@/types/listing-management";
-import type { Promotion, PromotionStatus } from "@/types/promotions";
+import { getCategoryConfiguration } from "@/services/category-configuration";
+import { cancelPromotion, createPromotion, getPromotionHistory, listPromotionProducts, listPromotions,
+  previewPromotion, updatePromotion, type PromotionPreview, type PromotionProduct, type PromotionRecord,
+  type PromotionWrite } from "@/services/promotion-api";
+import type { TaxonomyCategory } from "@/types/category-configuration";
 
-const money=new Intl.NumberFormat("en-PK",{style:"currency",currency:"PKR",maximumFractionDigits:0});
-const dateLabel=(date:string)=>new Intl.DateTimeFormat("en-PK",{day:"numeric",month:"short",year:"numeric"}).format(new Date(`${date}T12:00:00`));
-function blank(seller:string,storeId:string):Promotion{const today=new Date(),end=new Date(today);end.setDate(end.getDate()+7);return{id:`promo-${Date.now().toString(36)}`,seller,storeId,name:"",discountType:"percentage",discountValue:10,productIds:[],categories:[],startDate:today.toISOString().slice(0,10),endDate:end.toISOString().slice(0,10),enabled:true,createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()}}
+const money = new Intl.NumberFormat("en-PK", { style: "currency", currency: "PKR", maximumFractionDigits: 0 });
+const dateLabel = (date: string) => new Intl.DateTimeFormat("en-PK", { day: "numeric", month: "short", year: "numeric" }).format(new Date(`${date}T12:00:00`));
+const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/+$/, "") ?? "";
+function flatten(items: TaxonomyCategory[]): TaxonomyCategory[] { return items.flatMap((item) => [item, ...flatten(item.children)]); }
+function emptyPromotion(): PromotionWrite {
+  const today = new Date(Date.now() + 5 * 60 * 60 * 1000);
+  const end = new Date(today); end.setUTCDate(end.getUTCDate() + 7);
+  return { id: crypto.randomUUID(), version: 1, name: "", discountType: "percentage", discountValue: 10,
+    productIds: [], categoryIds: [], startDate: today.toISOString().slice(0, 10),
+    endDate: end.toISOString().slice(0, 10), enabled: true };
+}
 
-export function PromotionManagementPage(){
- const [authorized,setAuthorized]=useState<boolean|null>(null),[listings,setListings]=useState<ManagedListing[]|null>(null),[promotions,setPromotions]=useState<Promotion[]>([]),[filter,setFilter]=useState<"all"|PromotionStatus>("all"),[editing,setEditing]=useState<Promotion|null>(null),[preview,setPreview]=useState(false),[saving,setSaving]=useState(false),[message,setMessage]=useState<string|null>(null),[submitted,setSubmitted]=useState(false);const dialog=useRef<HTMLDialogElement>(null),seller=useRef("Sound & Form"),store=useRef("sound-and-form");
- const refresh=()=>{setListings(readManagedListings(seller.current));setPromotions(readPromotions(seller.current))};
- useEffect(()=>{queueMicrotask(()=>{const setup=readSellerSetup();seller.current=setup.storeName||"Sound & Form";store.current=storeIdForName(seller.current);refresh()});void readAuthSession().then((session)=>setAuthorized(Boolean(session)))},[]);
- const categories=useMemo(()=>Array.from(new Set((listings??[]).map((item)=>item.category))).sort(),[listings]);
- const visible=promotions.filter((item)=>filter==="all"||promotionStatus(item)===filter),statuses={active:0,scheduled:0,expired:0,disabled:0};promotions.forEach((item)=>statuses[promotionStatus(item)]++);
- const scoped=editing&&listings?eligibleListings(editing,listings):[],errors=editing&&listings?validatePromotion(editing,listings):[],conflicts=editing&&listings?promotionConflicts(editing,promotions,listings):[];
- function open(item?:Promotion){setEditing(item?{...item,productIds:[...item.productIds],categories:[...item.categories]}:blank(seller.current,store.current));setPreview(false);setSubmitted(false);setMessage(null);setTimeout(()=>dialog.current?.showModal(),0)}
- function close(){dialog.current?.close();setEditing(null)}
- function change(patch:Partial<Promotion>){setEditing((current)=>current?{...current,...patch,updatedAt:new Date().toISOString()}:current);setSubmitted(false)}
- function submit(){if(!editing||!listings)return;setSubmitted(true);if(errors.length||conflicts.length)return;setSaving(true);const result=savePromotion(editing,listings);setSaving(false);if(!result.ok){setMessage("The promotion could not be saved. Review the highlighted issues and try again.");return}refresh();close();setMessage(editing.createdAt===editing.updatedAt?"Promotion created.":"Promotion saved.")}
- function deactivate(item:Promotion){if(!window.confirm(`Deactivate “${item.name}”? Eligible products will immediately return to their original prices.`))return;if(deactivatePromotion(item.id,seller.current)){refresh();setMessage("Promotion deactivated. Original product prices are now in effect.")}}
- if(authorized===null||listings===null)return <PublicShell><main className="page-container promotion-page"><div className="management-loading">Loading promotions…</div></main></PublicShell>;
- if(!authorized)return <PublicShell><main className="page-container promotion-page"><div className="management-empty"><h1>Sign in to manage promotions</h1><p>This seller workspace is available only to the current authenticated seller.</p><Link className="button button--primary" href="/auth/login?next=/dashboard/new-products/promotions">Sign in</Link></div></main></PublicShell>;
- return <PublicShell><main className="page-container promotion-page">
-  <header className="promotion-header"><div><p className="section-kicker">TROVE · New Product Marketplace</p><h1>Promotion management</h1><p>Create straightforward discounts, preview every affected price, and resolve overlaps before activation.</p></div><div><Link className="button button--secondary" href="/dashboard/new-products">Seller dashboard</Link><button className="button button--primary" onClick={()=>open()}>Create promotion</button></div></header>
-  {message&&<div className="management-result" role="status">{message}</div>}
-  <section className="promotion-summary" aria-label="Promotion summary">{(["active","scheduled","expired","disabled"] as const).map((status)=><button key={status} className={filter===status?"is-selected":""} onClick={()=>setFilter(filter===status?"all":status)}><span>{status}</span><strong>{statuses[status]}</strong></button>)}</section>
-  <div className="promotion-list-heading"><div><p className="section-kicker">Your promotions</p><h2>{filter==="all"?"All promotions":`${filter} promotions`}</h2></div>{filter!=="all"&&<button onClick={()=>setFilter("all")}>Clear filter</button>}</div>
-  {!visible.length?<section className="management-empty"><h2>{promotions.length?`No ${filter} promotions`:"No promotions yet"}</h2><p>{promotions.length?"Choose another status or clear the filter.":"Create a promotion to configure products, dates, and a safe discounted price."}</p>{!promotions.length&&<button className="button button--primary" onClick={()=>open()}>Create your first promotion</button>}</section>:<section className="promotion-grid">{visible.map((item)=>{const status=promotionStatus(item),affected=eligibleListings(item,listings);return <article className="promotion-card" key={item.id}><div className="promotion-card__top"><div><span className={`promotion-status promotion-status--${status}`}>{status}</span><h2>{item.name}</h2></div><strong>{item.discountType==="percentage"?`${item.discountValue}% off`:`${money.format(item.discountValue)} off`}</strong></div><dl><div><dt>Applies to</dt><dd>{affected.length} product{affected.length===1?"":"s"}</dd></div><div><dt>Dates</dt><dd>{dateLabel(item.startDate)} – {dateLabel(item.endDate)}</dd></div></dl><p>{item.productIds.length?`${item.productIds.length} selected product${item.productIds.length===1?"":"s"}`:""}{item.productIds.length&&item.categories.length?" and ":""}{item.categories.length?`${item.categories.join(", ")} categor${item.categories.length===1?"y":"ies"}`:""}</p><div className="promotion-card__actions"><button onClick={()=>open(item)}>Edit and preview</button>{item.enabled&&status!=="expired"?<button className="danger-link" onClick={()=>deactivate(item)}>Deactivate</button>:null}</div></article>})}</section>}
-  <dialog ref={dialog} className="promotion-dialog" onCancel={close}>{editing&&<><div className="promotion-dialog__heading"><div><p className="section-kicker">{promotions.some((item)=>item.id===editing.id)?"Edit promotion":"Create promotion"}</p><h2>{preview?"Preview and conflict check":"Promotion details"}</h2></div><button aria-label="Close promotion form" onClick={close}>Close</button></div>
-   {!preview?<form onSubmit={(event)=>{event.preventDefault();setSubmitted(true);if(!errors.length)setPreview(true)}}><div className="promotion-fields"><label><span>Promotion name *</span><input value={editing.name} maxLength={80} onChange={(e)=>change({name:e.target.value})}/></label><fieldset><legend>Discount type *</legend><label><input type="radio" checked={editing.discountType==="percentage"} onChange={()=>change({discountType:"percentage"})}/> Percentage</label><label><input type="radio" checked={editing.discountType==="fixed"} onChange={()=>change({discountType:"fixed"})}/> Fixed amount</label></fieldset><label><span>{editing.discountType==="percentage"?"Discount (%)":"Discount (PKR)"} *</span><input type="number" min="1" max={editing.discountType==="percentage"?100:undefined} value={editing.discountValue} onChange={(e)=>change({discountValue:Number(e.target.value)})}/></label><label><span>Start date *</span><input type="date" value={editing.startDate} onChange={(e)=>change({startDate:e.target.value})}/></label><label><span>End date *</span><input type="date" value={editing.endDate} onChange={(e)=>change({endDate:e.target.value})}/></label><label className="promotion-enable"><input type="checkbox" checked={editing.enabled} onChange={(e)=>change({enabled:e.target.checked})}/><span>Enable after saving</span></label></div>
-    <section className="scope-section"><h3>Applicable products</h3><p>Select products, categories, or both. A product matching either selection is eligible.</p>{listings.length?<div className="product-selector">{listings.map((item)=><label key={item.id}><input type="checkbox" checked={editing.productIds.includes(item.id)} onChange={(e)=>change({productIds:e.target.checked?[...editing.productIds,item.id]:editing.productIds.filter((id)=>id!==item.id)})}/><Image src={item.image} alt="" width={44} height={44}/><span><strong>{item.title}</strong><small>{money.format(item.price)} · {item.status}</small></span></label>)}</div>:<p className="promotion-warning">No eligible product data is available. Add products before creating a promotion.</p>}</section>
-    <section className="scope-section"><h3>Applicable categories</h3><div className="category-selector">{categories.map((item)=><label key={item}><input type="checkbox" checked={editing.categories.includes(item)} onChange={(e)=>change({categories:e.target.checked?[...editing.categories,item]:editing.categories.filter((category)=>category!==item)})}/><span>{item}</span></label>)}</div></section>
-    {submitted&&errors.length>0&&<div className="promotion-error" role="alert"><strong>Correct these details:</strong><ul>{errors.map((error)=><li key={error}>{error}</li>)}</ul></div>}<div className="dialog-actions"><button type="button" className="button button--secondary" onClick={close}>Cancel</button><button className="button button--primary" disabled={!listings.length}>Preview promotion</button></div></form>:
-   <div><section className="preview-prices"><h3>Price preview</h3><p>{scoped.length} eligible product{scoped.length===1?"":"s"}. Original listing prices will not change.</p>{scoped.map((item)=>{const price=calculatePromotionPrice(item.price,editing);return <article key={item.id}><div><strong>{item.title}</strong><span>{item.category}</span></div><div><del>{money.format(price.originalPrice)}</del><strong>{money.format(price.promotionalPrice)}</strong></div></article>})}</section>{!conflicts.length?<div className="promotion-safe"><strong>No conflicts detected</strong><p>This promotion does not overlap another enabled promotion on an eligible product.</p></div>:<div className="promotion-conflicts" role="alert"><strong>{conflicts.length} blocking conflict{conflicts.length===1?"":"s"} detected</strong>{conflicts.map((conflict)=><article key={conflict.promotionId}><h4>Overlaps “{conflict.promotionName}”</h4><p>{conflict.explanation}</p><p><strong>Products:</strong> {conflict.productTitles.join(", ")}</p></article>)}<p>Change the dates or scope, deactivate the other promotion, or save this promotion as disabled.</p></div>}{message&&<p className="promotion-error">{message}</p>}<div className="dialog-actions"><button className="button button--secondary" onClick={()=>setPreview(false)}>Back to edit</button><button className="button button--primary" disabled={saving||errors.length>0||conflicts.length>0} onClick={submit}>{saving?"Saving…":editing.enabled?"Save and activate":"Save disabled"}</button></div></div>}</>}</dialog>
- </main></PublicShell>
+export function PromotionManagementPage() {
+  const [authorized, setAuthorized] = useState<boolean | null>(null);
+  const [promotions, setPromotions] = useState<PromotionRecord[]>([]);
+  const [products, setProducts] = useState<PromotionProduct[]>([]);
+  const [categories, setCategories] = useState<{ id: string; name: string }[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [message, setMessage] = useState<string | null>(null);
+  const [analyticsRefresh, setAnalyticsRefresh] = useState(0);
+  const [filter, setFilter] = useState<"all" | PromotionRecord["status"]>("all");
+  const [search, setSearch] = useState(""); const [page, setPage] = useState(1); const [hasMore, setHasMore] = useState(false);
+  const [productSearch, setProductSearch] = useState(""); const [productPage, setProductPage] = useState(1);
+  const [productHasMore, setProductHasMore] = useState(false);
+  const [editing, setEditing] = useState<PromotionWrite | null>(null);
+  const [preview, setPreview] = useState<PromotionPreview | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [history, setHistory] = useState<{ id: string; action: string; createdAt: string }[] | null>(null);
+  const [historyId, setHistoryId] = useState<string | null>(null);
+  const dialog = useRef<HTMLDialogElement>(null); const submitting = useRef(false);
+
+  const refresh = useCallback(async (term = search, nextPage = page) => {
+    try { setLoading(true); setError(null); const result = await listPromotions(term, nextPage);
+      setPromotions(result.items); setHasMore(result.hasMore); }
+    catch (cause) { setError(cause instanceof Error ? cause.message : "Promotions could not be loaded."); }
+    finally { setLoading(false); }
+  }, [search, page]);
+  const loadProducts = useCallback(async (term = productSearch, nextPage = productPage) => {
+    try { const result = await listPromotionProducts(term, nextPage);
+      setProducts(result.items); setProductHasMore(result.hasMore); }
+    catch (cause) { setError(cause instanceof Error ? cause.message : "Products could not be loaded."); }
+  }, [productSearch, productPage]);
+  useEffect(() => { void readAuthSession().then((session) => {
+    setAuthorized(Boolean(session));
+    if (session) { void listPromotions().then((result) => { setPromotions(result.items); setHasMore(result.hasMore); })
+      .catch((cause) => setError(cause instanceof Error ? cause.message : "Promotions could not be loaded."))
+      .finally(() => setLoading(false));
+      void listPromotionProducts().then((result) => { setProducts(result.items); setProductHasMore(result.hasMore); })
+        .catch((cause) => setError(cause instanceof Error ? cause.message : "Products could not be loaded."));
+      void getCategoryConfiguration().then((result) => setCategories(flatten(result.taxonomy)
+        .filter((category) => result.configuration.categoryIds.includes(category.id))
+        .map(({ id, name }) => ({ id, name })))).catch(() => setCategories([])); }
+    else setLoading(false);
+  }); }, []); // Initial authenticated load; later searches use explicit submit.
+
+  const visible = useMemo(() => promotions.filter((item) => filter === "all" || item.status === filter), [promotions, filter]);
+  const productSections = useMemo(() => {
+    const groups = new Map<string, { name: string; items: PromotionProduct[] }>();
+    for (const product of products) {
+      const key = product.sectionId ?? "unassigned";
+      if (!groups.has(key)) groups.set(key, { name: product.sectionName, items: [] });
+      groups.get(key)!.items.push(product);
+    }
+    return [...groups.entries()].map(([id, value]) => ({ id, ...value }));
+  }, [products]);
+  const eligiblePageProducts = products.filter((product) => product.eligible);
+  function selectProducts(ids: string[], checked: boolean) {
+    if (!editing) return;
+    const selected = new Set(editing.productIds);
+    ids.forEach((id) => checked ? selected.add(id) : selected.delete(id));
+    if (selected.size + editing.categoryIds.length > 100) {
+      setError("A promotion supports up to 100 selected products and categories. Narrow your selection.");
+      return;
+    }
+    change({ productIds: [...selected] });
+  }
+  const counts = useMemo(() => ({ active: promotions.filter((item) => item.status === "active").length,
+    scheduled: promotions.filter((item) => item.status === "scheduled").length,
+    expired: promotions.filter((item) => item.status === "expired").length,
+    disabled: promotions.filter((item) => item.status === "disabled").length }), [promotions]);
+  function open(item?: PromotionRecord) {
+    setEditing(item ? { id: item.id, version: item.version, name: item.name,
+      discountType: item.discountType, discountValue: item.discountValue, productIds: [...item.productIds],
+      categoryIds: [...item.categoryIds], startDate: item.startDate, endDate: item.endDate, enabled: item.enabled }
+      : emptyPromotion());
+    setPreview(null); setError(null); setTimeout(() => dialog.current?.showModal(), 0);
+  }
+  function close() { dialog.current?.close(); setEditing(null); setPreview(null); }
+  function change(patch: Partial<PromotionWrite>) { setEditing((current) => current ? { ...current, ...patch, previewToken: undefined } : null); setPreview(null); }
+  async function showPreview() {
+    if (!editing || submitting.current) return;
+    try { submitting.current = true; setBusy(true); setError(null); setPreview(await previewPromotion(editing)); }
+    catch (cause) { setError(cause instanceof Error ? cause.message : "The preview could not be generated."); }
+    finally { submitting.current = false; setBusy(false); }
+  }
+  async function confirm() {
+    if (!editing || !preview || submitting.current || !preview.canConfirm) return;
+    try { submitting.current = true; setBusy(true); setError(null);
+      const value = { ...editing, previewToken: preview.previewToken };
+      if (promotions.some((item) => item.id === editing.id)) await updatePromotion(value);
+      else await createPromotion(value);
+      close(); setMessage("Promotion saved. Prices follow its enabled schedule; base listing prices remain unchanged.");
+      await refresh();
+      setAnalyticsRefresh((value) => value + 1);
+    } catch (cause) { setError(cause instanceof Error ? cause.message : "The promotion could not be saved.");
+      if (cause instanceof Error && cause.message.toLowerCase().includes("stale")) setPreview(null); }
+    finally { submitting.current = false; setBusy(false); }
+  }
+  async function deactivate(item: PromotionRecord) {
+    if (!window.confirm(`Deactivate “${item.name}”? Published products will return to their base prices.`)) return;
+    try { setError(null); const result = await cancelPromotion(item.id, item.version);
+      setMessage(result.alreadyCancelled ? "Promotion was already deactivated." : "Promotion deactivated. Base prices remain unchanged.");
+      await refresh(); setAnalyticsRefresh((value) => value + 1); }
+    
+    catch (cause) { setError(cause instanceof Error ? cause.message : "Deactivation failed."); }
+  }
+  async function showHistory(id: string) {
+    try { setError(null); setHistory(await getPromotionHistory(id)); setHistoryId(id); }
+    catch (cause) { setError(cause instanceof Error ? cause.message : "History could not be loaded."); }
+  }
+  if (authorized === null || loading && authorized === null) return <PublicShell><main className="page-container promotion-page"><div className="management-loading">Loading promotions…</div></main></PublicShell>;
+  if (!authorized) return <PublicShell><main className="page-container promotion-page"><div className="management-empty"><h1>Sign in to manage promotions</h1><p>This seller workspace requires your TROVE seller account.</p><Link className="button button--primary" href="/auth/login?next=/dashboard/new-products/promotions">Sign in</Link></div></main></PublicShell>;
+
+  return <PublicShell><main className="page-container promotion-page">
+    <header className="promotion-header"><div><p className="section-kicker">TROVE · New Product Marketplace</p><h1>Promotion management</h1><p>Plan discounts, preview every affected price, and avoid overlapping offers.</p></div><div><Link className="button button--secondary" href="/dashboard/new-products">Seller dashboard</Link><button type="button" className="button button--primary" onClick={() => open()}>Create promotion</button></div></header>
+    {message && <div className="management-result" role="status">{message}</div>}
+    {error && <div className="promotion-error" role="alert">{error}<button type="button" onClick={() => setError(null)} aria-label="Dismiss error">×</button></div>}
+    <section className="promotion-summary" aria-label="Status counts on this page">{(["active", "scheduled", "expired", "disabled"] as const).map((status) => <button type="button" key={status} className={filter === status ? "is-selected" : ""} onClick={() => setFilter(filter === status ? "all" : status)}><span>{status} · this page</span><strong>{counts[status]}</strong></button>)}</section>
+    <form className="promotion-search" onSubmit={(event) => { event.preventDefault(); setPage(1); void refresh(search, 1); }}><label htmlFor="promotion-search">Search promotions</label><input id="promotion-search" value={search} onChange={(event) => setSearch(event.target.value)} maxLength={80} placeholder="Promotion name"/><button className="button button--secondary">Search</button></form>
+    <div className="promotion-list-heading"><div><p className="section-kicker">Your promotions</p><h2>{filter === "all" ? "All promotions" : `${filter} promotions`}</h2></div>{filter !== "all" && <button type="button" onClick={() => setFilter("all")}>Clear filter</button>}</div>
+    {loading ? <div className="management-loading" role="status">Loading promotions…</div> : !visible.length ? <section className="management-empty"><h2>{promotions.length ? "No matching promotions on this page" : "No promotions yet"}</h2><p>{promotions.length ? "Choose another filter or page." : "Create a promotion to configure products, dates and a safe discounted price."}</p></section> : <section className="promotion-grid">{visible.map((item) => <article className="promotion-card" key={item.id}><div className="promotion-card__top"><div><span className={`promotion-status promotion-status--${item.status}`}>{item.status}</span><h2>{item.name}</h2></div><strong>{item.discountType === "percentage" ? `${item.discountValue}% off` : `${money.format(item.discountValue)} off`}</strong></div><dl><div><dt>Scope</dt><dd>{item.productIds.length} product{item.productIds.length === 1 ? "" : "s"}, {item.categoryIds.length} categor{item.categoryIds.length === 1 ? "y" : "ies"}</dd></div><div><dt>Dates</dt><dd>{dateLabel(item.startDate)} – {dateLabel(item.endDate)}</dd></div></dl><div className="promotion-card__actions">{item.enabled && item.status !== "expired" && <button type="button" onClick={() => open(item)}>Edit and preview</button>}<button type="button" onClick={() => void showHistory(item.id)}>History</button>{item.enabled && item.status !== "expired" && <button type="button" className="danger-link" onClick={() => void deactivate(item)}>Deactivate</button>}</div>{historyId === item.id && <div className="promotion-history"><h3>Audit history</h3>{history?.length ? <ul>{history.map((entry) => <li key={entry.id}>{entry.action} · {new Date(entry.createdAt).toLocaleString("en-PK")}</li>)}</ul> : <p>No audit events recorded.</p>}</div>}</article>)}</section>}
+    <nav className="promotion-pages" aria-label="Promotion pages"><button type="button" disabled={page === 1} onClick={() => { setPage(page - 1); void refresh(search, page - 1); }}>Previous</button><span>Page {page}</span><button type="button" disabled={!hasMore} onClick={() => { setPage(page + 1); void refresh(search, page + 1); }}>Next</button></nav>
+    <PromotionAnalyticsPanel refreshKey={analyticsRefresh} />
+    <dialog ref={dialog} className="promotion-dialog" onCancel={close}>{editing && <><div className="promotion-dialog__heading"><div><p className="section-kicker">{promotions.some((item) => item.id === editing.id) ? "Edit promotion" : "Create promotion"}</p><h2>{preview ? "Server price preview" : "Promotion details"}</h2></div><button type="button" onClick={close}>Close</button></div>
+      {!preview ? <form onSubmit={(event) => { event.preventDefault(); void showPreview(); }}><div className="promotion-fields"><label><span>Promotion name *</span><input required maxLength={80} value={editing.name} onChange={(e) => change({ name: e.target.value })}/></label><fieldset><legend>Discount type *</legend><label><input type="radio" checked={editing.discountType === "percentage"} onChange={() => change({ discountType: "percentage" })}/> Percentage</label><label><input type="radio" checked={editing.discountType === "fixed"} onChange={() => change({ discountType: "fixed" })}/> Fixed amount</label></fieldset><label><span>{editing.discountType === "percentage" ? "Discount (%)" : "Discount (PKR)"} *</span><input required type="number" min="0.01" step="0.01" max={editing.discountType === "percentage" ? 100 : undefined} value={editing.discountValue} onChange={(e) => change({ discountValue: Number(e.target.value) })}/></label><label><span>Start date *</span><input required type="date" value={editing.startDate} onChange={(e) => change({ startDate: e.target.value })}/></label><label><span>End date *</span><input required type="date" min={editing.startDate} value={editing.endDate} onChange={(e) => change({ endDate: e.target.value })}/></label><label className="promotion-enable"><input type="checkbox" checked={editing.enabled} onChange={(e) => change({ enabled: e.target.checked })}/><span>Enable after saving</span></label></div>
+        <section className="scope-section"><h3>Applicable products</h3><p>Select published products by store section. Draft and inactive listings remain visible but cannot receive a promotion. Selection across pages is retained.</p><div className="promotion-product-search"><label htmlFor="promotion-product-search">Search products</label><input id="promotion-product-search" value={productSearch} onChange={(e) => setProductSearch(e.target.value)} maxLength={80} placeholder="Title or SKU"/><button type="button" onClick={() => { setProductPage(1); void loadProducts(productSearch, 1); }}>Search</button></div>
+          <div className="promotion-select-all"><label><input type="checkbox" disabled={!eligiblePageProducts.length} checked={eligiblePageProducts.length > 0 && eligiblePageProducts.every((item) => editing.productIds.includes(item.id))} onChange={(e) => selectProducts(eligiblePageProducts.map((item) => item.id), e.target.checked)}/><span>Select all eligible listings on this page ({eligiblePageProducts.length})</span></label><span>{editing.productIds.length} selected total</span></div>
+          <div className="product-selector">{productSections.map((section) => { const eligible = section.items.filter((item) => item.eligible); return <section className="promotion-product-section" key={section.id}><div className="promotion-product-section__heading"><label><input type="checkbox" disabled={!eligible.length} checked={eligible.length > 0 && eligible.every((item) => editing.productIds.includes(item.id))} onChange={(e) => selectProducts(eligible.map((item) => item.id), e.target.checked)}/><span>{section.name} <small>({section.items.length} listing{section.items.length === 1 ? "" : "s"})</small></span></label><span>Select all in section</span></div><div className="promotion-product-section__items">{section.items.map((product) => <label key={product.id}><input type="checkbox" disabled={!product.eligible} checked={editing.productIds.includes(product.id)} onChange={(e) => selectProducts([product.id], e.target.checked)}/>{product.imageUrl ? <Image src={`${apiBase}${product.imageUrl}`} alt="" width={44} height={44} unoptimized/> : <span className="promotion-thumb-empty" aria-hidden="true"/>}<span><strong>{product.title}</strong><small>{product.sku ?? "No SKU"} · {product.price === null ? "No price" : money.format(product.price)} · {product.quantity ?? 0} in stock · {product.status}{!product.eligible && ` · ${product.reason ?? "Ineligible"}`}</small></span></label>)}</div></section>; })}</div><div className="promotion-pages"><button type="button" disabled={productPage === 1} onClick={() => { setProductPage(productPage - 1); void loadProducts(productSearch, productPage - 1); }}>Previous products</button><span>Page {productPage} · {editing.productIds.length} selected</span><button type="button" disabled={!productHasMore} onClick={() => { setProductPage(productPage + 1); void loadProducts(productSearch, productPage + 1); }}>Next products</button></div></section>
+        <section className="scope-section"><h3>Applicable categories</h3><p>Category scope also covers published products added later; price and overlap checks run again when products change.</p><div className="category-selector">{categories.map((category) => <label key={category.id}><input type="checkbox" checked={editing.categoryIds.includes(category.id)} onChange={(e) => change({ categoryIds: e.target.checked ? [...editing.categoryIds, category.id] : editing.categoryIds.filter((id) => id !== category.id) })}/><span>{category.name}</span></label>)}</div></section><div className="dialog-actions"><button type="button" className="button button--secondary" onClick={close}>Cancel</button><button type="submit" className="button button--primary" disabled={busy}>{busy ? "Checking…" : "Preview promotion"}</button></div></form>
+        : <div><section className="preview-prices"><h3>Price preview</h3><p>{editing.discountType === "percentage" ? `${editing.discountValue}% off` : `${money.format(editing.discountValue)} off`} · {dateLabel(editing.startDate)} – {dateLabel(editing.endDate)} · {editing.enabled ? "Enabled" : "Save disabled"}</p><p>{preview.items.length} eligible published product{preview.items.length === 1 ? "" : "s"}. Base listing prices are unchanged.</p>{preview.items.map((item) => <article key={item.productId}><div><strong>{item.title}</strong><span>{item.category}</span></div><div><del>{money.format(item.originalPrice)}</del><strong>{money.format(item.discountedPrice)}</strong><small>Save {money.format(item.savings)} · {item.effectivePercent}%</small></div></article>)}</section>{preview.conflicts.length ? <div className="promotion-conflicts" role="alert"><strong>{preview.conflicts.length} overlapping promotion{preview.conflicts.length === 1 ? "" : "s"}</strong>{preview.conflicts.map((conflict) => <p key={conflict.id}>“{conflict.name}” overlaps {conflict.productIds.length} selected product{conflict.productIds.length === 1 ? "" : "s"} from {dateLabel(conflict.startDate)} to {dateLabel(conflict.endDate)}.</p>)}<p>Change the dates or scope, deactivate the other promotion, or save this one disabled. Discounts never stack.</p></div> : <div className="promotion-safe"><strong>No conflicts detected</strong><p>The server will check again when you confirm.</p></div>}<div className="dialog-actions"><button type="button" className="button button--secondary" onClick={() => setPreview(null)}>Back to edit</button><button type="button" className="button button--primary" disabled={busy || !preview.canConfirm} onClick={() => void confirm()}>{busy ? "Saving…" : "Confirm promotion"}</button></div></div>}
+    </>}</dialog>
+  </main></PublicShell>;
 }

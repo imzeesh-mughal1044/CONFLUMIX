@@ -102,7 +102,7 @@ public static class SellerShopEndpoints
               ON participation.seller_profile_id = seller.id AND participation.mode = store.mode
              AND participation.status = 'active'
             WHERE store.id = @store_id AND store.mode = 'trove' AND store.status = 'active'
-              AND seller.identity_status IN ('pending_review', 'accepted')
+              AND seller.identity_status IN ('profile_complete', 'pending_review', 'accepted')
             ORDER BY section.sort_order, section.id;
             """;
         command.Parameters.AddWithValue("store_id", storeId);
@@ -182,7 +182,7 @@ public static class SellerShopEndpoints
              AND participation.mode = @mode AND participation.status = 'active'
             WHERE store.seller_profile_id = seller.id AND seller.user_id = @user_id
               AND store.mode = @mode AND store.status IN ('draft', 'active')
-              AND seller.identity_status IN ('pending_review', 'accepted')
+              AND seller.identity_status IN ('profile_complete', 'pending_review', 'accepted')
             RETURNING store.id;
             """;
         command.Parameters.AddWithValue("user_id", profile.AccountId);
@@ -285,7 +285,7 @@ public static class SellerShopEndpoints
             WHERE section.id = @section_id AND section.store_id = store.id
               AND seller.user_id = @user_id AND store.mode = 'trove'
               AND store.status IN ('draft', 'active')
-              AND seller.identity_status IN ('pending_review', 'accepted')
+              AND seller.identity_status IN ('profile_complete', 'pending_review', 'accepted')
             RETURNING section.store_id, section.sort_order, section.created_at, section.updated_at;
             """;
         command.Parameters.AddWithValue("section_id", sectionId);
@@ -382,7 +382,7 @@ public static class SellerShopEndpoints
               ON participation.seller_profile_id = seller.id
              AND participation.mode = 'trove' AND participation.status = 'active'
             WHERE store.id = @store_id AND store.mode = 'trove' AND store.status = 'active'
-              AND seller.identity_status IN ('pending_review', 'accepted');
+              AND seller.identity_status IN ('profile_complete', 'pending_review', 'accepted');
             """;
         command.Parameters.AddWithValue("store_id", storeId);
         await using var reader = await command.ExecuteReaderAsync(cancellationToken);
@@ -449,7 +449,7 @@ public static class SellerShopEndpoints
              AND participation.mode = @mode AND participation.status = 'active'
             WHERE seller.user_id = @user_id AND store.mode = @mode
               AND store.status IN ('draft', 'active')
-              AND seller.identity_status IN ('pending_review', 'accepted')
+              AND seller.identity_status IN ('profile_complete', 'pending_review', 'accepted')
             FOR UPDATE OF store;
             """;
         command.Parameters.AddWithValue("user_id", accountId);

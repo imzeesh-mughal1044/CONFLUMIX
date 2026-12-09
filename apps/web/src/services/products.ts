@@ -2,14 +2,15 @@ import { products } from "@/data/products";
 import { productCategories } from "@/data/product-taxonomy";
 import { readManagedListings } from "./listing-management";
 import { readStoredListings } from "./product-listings";
-import { promotionalPriceForListing, readPromotions } from "./promotions";
 import { readSellerSetup } from "./seller-setup";
 import type { Product, ProductCategory, ProductQuery, RequirementResult } from "@/types/products";
+import {listPublicTroveProducts,toProduct} from "./public-product-api";
 
 export async function browseProducts(query: ProductQuery): Promise<Product[]> {
   const search = query.q?.trim().toLowerCase();
   const attribute = query.attribute?.toLowerCase();
-  const filtered = readPublicProducts().filter((item) => {
+  const source = process.env.NEXT_PUBLIC_API_BASE_URL ? (await listPublicTroveProducts()).map(toProduct) : readPublicProducts();
+  const filtered = source.filter((item) => {
     const text = [item.title, item.description, item.category, item.seller, ...item.attributes.flatMap((entry) => [entry.label, entry.value])].join(" ").toLowerCase();
     return (!search || text.includes(search)) && (!query.category || item.category === query.category) && (query.min === undefined || item.price >= query.min) && (query.max === undefined || item.price <= query.max) && (!query.availability || (query.availability === "in-stock" ? item.stock > 0 : item.stock === 0)) && (!query.seller || item.seller === query.seller) && (!query.locality || item.locality === query.locality) && (!attribute || item.attributes.some((entry) => entry.value.toLowerCase() === attribute));
   });
@@ -24,7 +25,7 @@ export function findProduct(identifier: string): Product | undefined {
 }
 
 export function findPublicProduct(identifier:string):Product|undefined{let safe=identifier;try{safe=decodeURIComponent(identifier)}catch{return undefined}safe=safe.trim().toLowerCase();return readPublicProducts().find((item)=>item.id.toLowerCase()===safe||item.slug.toLowerCase()===safe)}
-export function readPublicProducts():Product[]{if(typeof window==="undefined")return products;const setup=readSellerSetup(),seller=setup.storeName||"Sound & Form",managed=readManagedListings(seller),promotions=readPromotions(seller);const local=readStoredListings().filter((item)=>item.id&&item.status==="published"&&item.category).flatMap((listing)=>{const record=managed.find((item)=>item.id===listing.id);if(!record||record.status!=="active")return[];const offer=promotionalPriceForListing(record,promotions,managed);return[{id:listing.id!,slug:listing.id!,title:listing.title,description:listing.description,price:offer?.promotionalPrice??record.price,originalPrice:offer?.originalPrice,promotionLabel:offer?.promotion.name,promotionEndDate:offer?.promotion.endDate,category:listing.category as ProductCategory,image:listing.images[0]?.src??"/products/home.jpg",seller,stock:record.quantity,createdAt:record.updatedAt??new Date().toISOString(),locality:setup.locality as Product["locality"],attributes:Object.entries(listing.attributes).filter(([,value])=>value.trim()).map(([label,value])=>({label,value}))} satisfies Product]});const localIds=new Set(local.map((item)=>item.id));const fixture=products.filter((item)=>!localIds.has(item.id)).flatMap((item)=>{if(item.seller!==seller)return[item];const record=managed.find((entry)=>entry.id===item.id);if(!record||record.status!=="active")return[];const offer=promotionalPriceForListing(record,promotions,managed);return[{...item,price:offer?.promotionalPrice??record.price,originalPrice:offer?.originalPrice,promotionLabel:offer?.promotion.name,promotionEndDate:offer?.promotion.endDate,stock:record.quantity}]});return[...local,...fixture]}
+export function readPublicProducts():Product[]{if(typeof window==="undefined")return products;const setup=readSellerSetup(),seller=setup.storeName||"Sound & Form",managed=readManagedListings(seller);const local=readStoredListings().filter((item)=>item.id&&item.status==="published"&&item.category).flatMap((listing)=>{const record=managed.find((item)=>item.id===listing.id);if(!record||record.status!=="active")return[];return[{id:listing.id!,slug:listing.id!,title:listing.title,description:listing.description,price:record.price,category:listing.category as ProductCategory,image:listing.images[0]?.src??"/products/home.jpg",seller,stock:record.quantity,createdAt:record.updatedAt??new Date().toISOString(),locality:setup.locality as Product["locality"],attributes:Object.entries(listing.attributes).filter(([,value])=>value.trim()).map(([label,value])=>({label,value}))} satisfies Product]});const localIds=new Set(local.map((item)=>item.id));const fixture=products.filter((item)=>!localIds.has(item.id)).flatMap((item)=>{if(item.seller!==seller)return[item];const record=managed.find((entry)=>entry.id===item.id);if(!record||record.status!=="active")return[];return[{...item,price:record.price,stock:record.quantity}]});return[...local,...fixture]}
 
 export const requirementFields = Object.assign(Object.fromEntries(productCategories.map((category) => [category, []])) as unknown as Record<ProductCategory, string[]>, {
   "Electronics & Smart Devices": ["Brand", "Connectivity", "Colour"],

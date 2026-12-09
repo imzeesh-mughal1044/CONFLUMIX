@@ -348,6 +348,13 @@ The TROVE (New Product Marketplace) specification referenced by the team is trea
 
 The product should support seller profiles and applicable verification status, seller storefronts, product listing ownership, relevant seller and listing information, and seller dashboards and activity visibility. **No real external verification integration is assumed or invented.**
 
+Ordinary TROVE and RELAY seller access is activated automatically only after
+the backend validates and persists the required seller profile, applicable
+private documents, agreements, marketplace participation and store. Manual
+administrator approval is not an ordinary activation or publication gate.
+Independent verification and administrative moderation remain separate states
+and must not be inferred from onboarding completion.
+
 ### 7.2 Product Listings
 
 Support product creation and editing; categories and category-specific attributes; product variations where appropriate; listing status and lifecycle; listing completeness and quality checks; stock and availability information; product detail pages; and structured information necessary for buyer requirements.

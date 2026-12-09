@@ -2,14 +2,23 @@
 
 ## Status
 
-BE-TSM-03 also adds `POST /forge/discovery-summary`. The ASP.NET discovery API supplies only public, filtered task records. Pandas/NumPy calculate budget statistics grouped by currency and budget type plus skill/category frequencies. This endpoint does not extract database records and must remain on private/loopback infrastructure. See `docs/database/BE_TSM_03_VERIFICATION.md` at the repository root for filter semantics and verification.
+This service now includes the first reusable descriptive analytics slice for
+TROVE browse and product-detail evidence. Operational records are selected and
+authorized by the ASP.NET Core API; Python receives only the fields required
+for calculations and does not write marketplace data.
 
-TSM-07 now supports `POST /forge/publisher-summary`. ASP.NET retrieves owner-scoped PostgreSQL records and sends them server-to-server. Run this service on loopback/private infrastructure, configure API `Analytics:BaseUrl`, and expose publisher analytics only through the authenticated ASP.NET endpoint. No database credentials or browser access are required by this calculation endpoint.
+Implemented endpoints:
 
-The service exposes health endpoints and the approved FORGE publisher and
-discovery descriptive calculations. ASP.NET supplies authorized datasets;
-the service does not extract database records directly. Other marketplace
-analytics and academic plotting remain separate work.
+- `POST /v1/trove/browse-analysis` — validated price statistics, availability,
+  category frequency, quartiles and Matplotlib charts.
+- `POST /v1/trove/product-analysis` — valid rating frequency/percentages,
+  mean/median, listing completeness and supported return-reason frequency.
+- `POST /v1/trove/seller-dashboard-analysis` — seller dashboard KPIs,
+  descriptive statistics, weekly/category/status aggregates, data-quality
+  metadata and four server-rendered analytical charts.
+
+Empty or insufficient datasets return explicit availability states rather than
+`NaN`, infinity or fabricated values.
 
 ## Prerequisites
 

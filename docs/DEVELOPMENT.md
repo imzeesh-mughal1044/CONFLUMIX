@@ -20,6 +20,21 @@ paths or tooling.
 | Supabase CLI | Optional | Only needed for migrations; use `npx supabase@latest`. |
 | Docker / Podman | Optional | Only for `supabase start` local emulation. |
 
+## Unified development startup
+
+After completing the one-time frontend, API and analytics environment setup
+below, start all three services from the repository root:
+
+```powershell
+npm run dev
+```
+
+This starts WEB on `http://localhost:3000`, API on
+`http://localhost:5000`, and ANALYTICS on `http://127.0.0.1:8000`.
+Stopping the command stops all three processes. Analytics is an internal
+development service; do not expose it publicly without an approved service
+authentication and network design.
+
 ## 1. Clone the repository
 
 ```powershell
@@ -180,13 +195,39 @@ optional; the team uses hosted Supabase.
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Frontend | Yes | Public anon/publishable key. |
 | `NEXT_PUBLIC_API_BASE_URL` | Frontend | Yes | Public API base URL when connected. |
 | `ConnectionStrings__Conflumix` | API | No | PostgreSQL/Supabase connection string. |
-| `Supabase__*` | API | No | JWT issuer/audience/URL for server-side validation. |
+| `Supabase__*` | API | No | JWT issuer/audience/URL for server-side validation. Set `Supabase__SecretKey` only in secure server-side development configuration when private product media must be proxied; never expose it as `NEXT_PUBLIC_*`. |
 | `ANALYTICS_*`, `CONFLUMIX_API_BASE_URL` | Analytics | No | Service configuration. |
 | `ANALYTICS_DATABASE_URL` | Analytics | No | Read-only analysis connection. |
 | `SUPABASE_ACCESS_TOKEN`, `SUPABASE_DB_PASSWORD` | CLI/CI | No | Migration automation secrets. |
 
 Never commit a real `.env`, `.env.local`, `appsettings.Development.json`,
 service-role key, password, or access token.
+
+## Remember Me sessions
+
+The Sign In form defaults to an unchecked **Remember me** option. Email/password
+and Google sign-in use the same cookie preference. `apps/web/src/lib/supabase/session-persistence.ts`
+defines the policy: selected sessions receive 30-day persistent auth cookies;
+unselected sessions receive browser-session cookies without `Max-Age` or
+`Expires`. Supabase still controls token expiry, refresh, and revocation, so
+30 days is a cookie limit rather than a guaranteed sign-in period.
+
+The browser client, request client (including Proxy and OAuth callback), and
+server client apply the same policy whenever Supabase writes or refreshes auth
+cookies. The separate `conflumix-remember-me` cookie contains only `yes` or
+`no`; it is not an identity or permission source. Google carries this preference
+through the existing OAuth redirect cookie, and the callback exchanges its
+code as before. Sign out clears both the Supabase session and the preference.
+PKCE verifier cookies remain session scoped. Supabase auth cookies remain
+browser readable because the installed SSR client refreshes tokens in the
+browser; they use `SameSite=Lax` and `Secure` on HTTPS.
+
+For a live check, sign in once with the box checked and once unchecked. Inspect
+the auth cookie attributes after sign-in and token refresh, reload and navigate
+between modes, then sign out and confirm protected pages require login. Repeat
+the selected case with Google. Test browser restart with session restoration
+disabled: browsers that restore a previous session may also restore session
+cookies, so closing a window is not a guaranteed logout.
 
 ## Portability rules
 

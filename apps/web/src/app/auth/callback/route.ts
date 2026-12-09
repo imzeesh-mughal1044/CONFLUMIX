@@ -2,7 +2,8 @@ import { NextResponse, type NextRequest } from "next/server";
 import { ensureAuthProfile, ProfileSyncError } from "@/lib/auth-api";
 import { DEFAULT_AUTH_REDIRECT, safeReturnPath } from "@/lib/routes";
 import { supabaseConfigured } from "@/lib/supabase/config";
-import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { createSupabaseRequestClient } from "@/lib/supabase/request";
+import { REMEMBER_ME_COOKIE } from "@/lib/supabase/session-persistence";
 
 const PROFILE_SYNC_RETRY_DELAYS_MS = [250, 750];
 
@@ -21,29 +22,42 @@ export async function GET(request: NextRequest) {
   const error = searchParams.get("error");
   const errorCode = searchParams.get("error_code");
   const next = safeReturnPath(searchParams.get("next"), DEFAULT_AUTH_REDIRECT);
+  let getSupabaseResponse: (() => NextResponse) | null = null;
 
   const redirect = (target: string | URL) => {
     const response = NextResponse.redirect(
       typeof target === "string" ? new URL(target, origin) : target,
     );
+    const supabaseResponse = getSupabaseResponse?.();
+    if (supabaseResponse) {
+      supabaseResponse.cookies.getAll().forEach((cookie) => response.cookies.set(cookie));
+      for (const header of ["cache-control", "expires", "pragma"]) {
+        const value = supabaseResponse.headers.get(header);
+        if (value) response.headers.set(header, value);
+      }
+    }
     response.headers.set("Cache-Control", "private, no-store");
     return response;
   };
 
-  const redirectToLogin = (codeValue: string) => {
+  const redirectToLogin = (codeValue: string, clearPreference = false) => {
     const url = new URL("/auth/login", origin);
     url.searchParams.set("error", codeValue);
     url.searchParams.set("next", next);
-    return redirect(url);
+    const response = redirect(url);
+    if (clearPreference) {
+      response.cookies.set(REMEMBER_ME_COOKIE, "", { path: "/", maxAge: 0 });
+    }
+    return response;
   };
 
   if (error || errorCode) {
     logCallbackError("oauth_provider_error", `${errorCode ?? ""} ${error ?? ""}`.trim());
-    return redirectToLogin("callback");
+    return redirectToLogin("callback", true);
   }
 
   if (!code) {
-    return redirectToLogin("callback");
+    return redirectToLogin("callback", true);
   }
 
   if (!supabaseConfigured) {
@@ -52,13 +66,14 @@ export async function GET(request: NextRequest) {
     return redirect(required);
   }
 
-  const supabase = await createSupabaseServerClient();
+  const { supabase, getResponse } = createSupabaseRequestClient(request);
+  getSupabaseResponse = getResponse;
   const { data: exchangeData, error: exchangeError } =
     await supabase.auth.exchangeCodeForSession(code);
 
   if (exchangeError) {
     logCallbackError("code_exchange", exchangeError);
-    return redirectToLogin("callback");
+    return redirectToLogin("callback", true);
   }
 
   const accessToken = exchangeData.session?.access_token;
@@ -68,7 +83,7 @@ export async function GET(request: NextRequest) {
 
   if (!sessionToken) {
     logCallbackError("session_missing", "No access token after code exchange");
-    return redirectToLogin("profile_sync");
+    return redirectToLogin("profile_sync", true);
   }
 
   for (let attempt = 0; attempt <= PROFILE_SYNC_RETRY_DELAYS_MS.length; attempt += 1) {

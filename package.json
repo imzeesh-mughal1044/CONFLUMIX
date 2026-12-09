@@ -1,4 +1,7 @@
 {
+  "scripts": {
+    "dev": "concurrently -k -n WEB,API,ANALYTICS -c blue,green,magenta \"npm --prefix apps/web run dev\" \"dotnet run --project apps/api --urls http://localhost:5000\" \"services\\analytics\\.venv\\Scripts\\python.exe -m uvicorn src.main:app --app-dir services/analytics --reload --host 127.0.0.1 --port 8000\""
+  },
   "devDependencies": {
     "concurrently": "^10.1.0"
   }

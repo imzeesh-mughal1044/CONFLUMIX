@@ -173,6 +173,34 @@ Next: reconcile stale overview docs; confirm backend/auth/API decisions; build o
 
 This file is the agent entry point, not a duplicate specification. Product rules belong in PRD, technical decisions in TRD/architecture docs, UI rules in UX brief, chronological implementation/test evidence in `workflow.md`. Keep facts and proposed designs separate. When rules change, update PRD and this summary; when implementation changes, date workflow evidence and reconcile stale status in overview docs. Keep links relative and verify targets.
 
+## 17. Development-group Data Science integration
+
+For every CONFLUMIX frontend or backend development group, identify all associated page IDs and cross-reference them against the CONFLUMIX Data Science Enhancement document. Integrate every applicable Data Science requirement into the corresponding development group while respecting frontend and backend responsibilities. Do not postpone applicable Data Science requirements into an unrelated standalone phase. Maintain requirement traceability and explicitly report unavailable dependencies. Apply this rule consistently across TROVE, FORGE, RELAY and HAVEN.
+
+## 18. Seller activation and analytical presentation
+
+Ordinary TROVE and RELAY sellers do not require manual administrator approval.
+The backend grants seller workspace eligibility only after complete validated
+onboarding, required documents, agreements, participation and store creation.
+Onboarding completion is not independent identity verification. HAVEN
+organization verification and separate administrative moderation are unchanged.
+Python performs meaningful analytical computation from authorized persisted
+records; React renders website charts. Loading, zero activity, insufficient
+data and service failure are distinct states. Empty datasets retain real chart
+structure, while service failures must never be presented as zero activity.
+
+## 19. Permanent development-group documentation and security checkpoint
+
+Before each implementation group, read the actual `docs/structure.md`,
+`docs/frontend-flow.md`, `docs/backend-flow.md`, `docs/CONFLUMIX_SECURITY.md`,
+applicable requirements/database documents and nested `AGENTS.md`. After changes,
+keep structure, frontend/backend flow, security tracker, Data Science checklist
+and relevant database documentation synchronized with verified source and tests.
+Use Supabase MCP against project `ddjwwkhvtcmuwkjjukbk` for approved migrations;
+inspect hosted history, constraints, default privileges and Storage policies first.
+Never expose private business tables directly to browser roles, broaden the
+restricted runtime role, leave smoke-test records, or claim unexecuted testing.
+
 
 ## Reference documents
 
@@ -181,8 +209,11 @@ This file is the agent entry point, not a duplicate specification. Product rules
 - [Technical Requirements Document (draft)](docs/TRD.md)
 - [UI/UX design brief](docs/UI/UX_brief.md)
 - [Implementation workflow journal](workflow.md)
+- [Data Science enhancement implementation checklist](docs/data-science/IMPLEMENTATION_CHECKLIST.md)
 - [Repository structure notes (scaffold-era status is stale)](docs/structure.md)
 - [Shared project context (scaffold-era status is stale)](docs/context.md)
+
+Published TROVE product media remains in the private `product-media` bucket. Public catalogue, detail and storefront images must be delivered through the ASP.NET media proxy using a server-only Supabase secret; never make that bucket public or expose the secret in `NEXT_PUBLIC_*`. Drafts and verification documents remain private.
 
 
 

@@ -32,6 +32,16 @@ Approved hosted deployment, 2026-12-05: after the project lead approved the exac
 
 Implementation update, 2026-12-05: the project lead approved and MCP applied `seller_review_and_public_media` as hosted version `20261205115857`. A read-only post-check found the append-only audit table, runtime SELECT/INSERT grant, no anon SELECT, a public `seller-shop-media` bucket, and both owner INSERT/DELETE object policies. The API publishable key was set through local .NET User Secrets (value not recorded). Owner-scoped TROVE/RELAY store retrieval, TROVE sections, public store/section retrieval, verified media association, and staff review endpoints compile. A separately started Development API returned 200 on `/health` and 401 on anonymous onboarding, TROVE store, RELAY store, and reviewer routes. A read-only execution of the seller-access SQL with a synthetic nonexistent UUID succeeded. No authenticated browser upload/submission, staff review, cross-account, or publication test has run. No `platform_admin` or `moderator` assignment exists in the hosted role table; a trusted reviewer and server-only `Supabase:SecretKey` must be provisioned before evidence review. Retention policy remains undecided. The earlier planning rows below are historical and must not be read as current deployment status.
 
+Navigation and persistence correction, 2026-12-06: protected seller routing now derives intent, submission state, and workspace authorization from the authenticated API draft and `/api/auth/me` profile instead of the retired browser-local onboarding record. TROVE profile submission continues to category configuration before Shop Manager, and step/back navigation saves the current API-backed draft before changing panels. Category configuration remains browser-local prototype state and is explicitly not treated as seller authorization or publication permission. No API, database schema, migration, Storage policy, or hosted configuration change was made for this correction. Frontend typecheck and lint passed; production build and live authenticated browser acceptance are recorded separately when executed.
+
+Architecture revision, 2026-12-06: the project lead superseded the earlier
+manual-approval publication decision for ordinary TROVE and RELAY sellers.
+Backend-validated completion now writes `profile_complete` and activates the
+seller workspace automatically. Legacy `pending_review` sellers remain eligible
+without record rewriting; `accepted` remains a possible independent verification
+state and is not inferred from onboarding. Rejected/suspended accounts remain
+restricted. This change requires no schema migration or hosted data update.
+
 | ID | Requirement | Component / relevant file | Status | Verification method and actual result | Limitation / dependency |
 | --- | --- | --- | --- | --- | --- |
 | 1.3 | Server-Side Validation | `apps/api/SellerOnboardingEndpoints.cs`, `SellerShopEndpoints.cs` | Implemented — Verification Pending | DTO allowlists, length/enum checks and section-name limits compile; authenticated invalid-input tests not run. | Draft endpoint requires unapplied migration. |
@@ -65,8 +75,107 @@ Implementation update, 2026-12-05: the project lead approved and MCP applied `se
 
 1. Seller and verification tables, constraints, and restricted grants were directly observed. The restricted login cannot read Supabase migration history, so the count/order of applied migrations remains unverified. `supabase/migrations/README.md` may be stale; do not rewrite it from table presence alone.
 2. Approved private identity-document and public branding-media storage design, including bucket policies, validation, retention, and authorized download. The existing frontend requires CNIC front/back images; no secure durable upload path was identified.
-3. The project lead approved restricted workspace access after complete onboarding/document submission, and manual approval before public product publication. Implement the document and review workflow; never turn a local completion flag into seller privilege.
+3. Superseded on 2026-12-06: ordinary TROVE/RELAY activation no longer depends
+   on manual approval. Only backend-validated, transactionally persisted
+   completion grants seller access; browser completion flags remain non-authoritative.
 4. The project lead approved persistent draft architecture, but not an exact migration. The current `seller_participation` requires a `seller_profile`, while `seller_profile` requires `seller_type` and `display_name`; first marketplace selection needs an approved draft table or a verified suitable deployed structure.
 5. Only after those dependencies are settled: implement and test seller endpoints, frontend integration, and real storefront/dashboard data. Update each row with exact files and executed results.
 
 Untracked blueprint requirements remain open; omission from this group table means **not assessed for BE-NPM-01**, not Not Applicable or Verified.
+
+## BE-NPM-02 — Category and Attribute Configuration
+
+Implementation assessment: 2026-12-07. The authenticated ASP.NET Core category
+surface resolves the seller and TROVE store from the validated JWT/account
+relationship; request bodies contain no trusted seller identifier. The API uses
+parameterized Npgsql commands, optimistic versions, transactions, bounded
+collections, TROVE-only reference checks and owner-scoped configuration rows.
+Standard taxonomy records are read-only. Seller custom definitions are isolated
+by configuration ownership, and referenced listing fields cannot be removed or
+incompatibly changed. The browser now uses this API rather than localStorage for
+NPM-04B completion and Shop Manager eligibility.
+
+Hosted deployment, 2026-12-07: project-scoped Supabase MCP applied
+`be_npm_02_category_configuration` as version `20261206214459`. Verification
+found all five tables and the approved composite ownership foreign keys. A
+post-deployment audit found hosted default privileges had added full CRUD for
+`conflumix_app`; the in-scope correction
+`be_npm_02_narrow_category_privileges` was applied as `20261206214805`.
+Re-verification found only SELECT/INSERT/UPDATE on configuration and custom
+definition tables, only SELECT/INSERT/DELETE on selection tables, and no grants
+for PUBLIC/anon/authenticated. A rollback-only smoke test executed through the
+restricted API login verified permitted persistence operations, forbidden
+updates/deletes and zero retained test rows. Live browser authentication,
+cross-account isolation and concurrency remain manual acceptance items.
+
+| ID | Requirement | Component / relevant file | Status | Verification method and actual result | Limitation / dependency |
+| --- | --- | --- | --- | --- | --- |
+| 1.3, 2.11, 2.12, 5.5 | Server validation, allowlists and bounds | `SellerCategoryEndpoints.cs` | Implemented — Verification Pending | Five allowed custom types, name/option uniqueness, category IDs and collection bounds are checked; API build passed. | Authenticated invalid-input execution needs the approved schema. |
+| 2.1, 6.1 | SQL injection protection | `SellerCategoryEndpoints.cs` | Implemented — Verification Pending | Source inspection found parameterized Npgsql operations only; API build passed. | Live database execution pending. |
+| 4.2, 4.3, 4.8, 4.9, 5.2 | Authentication, ownership and BOLA protection | Protected `/api/seller/trove/categories*` routes and BE-NPM-02 composite foreign keys | Implemented — Verification Pending | Seller/store context is derived from authenticated account state. Hosted SQL requires the store/seller/mode tuple and custom-category references to share one configuration. | Two-account HTTP negative tests pending. |
+| 4.10, 4.11 | Protected global taxonomy / default deny | `ref.category`, API validation, migration grants | Verified | Seller operations never update `ref` records; non-TROVE and inactive IDs are rejected. Hosted grant audit found no PUBLIC/anon/authenticated grants and only endpoint-required `conflumix_app` operations. | Data API remains outside the private app-schema API boundary. |
+| 5.11, 6.13 | Idempotency, concurrency and transaction integrity | Versioned PUT configuration transaction | Implemented — Verification Pending | Optimistic version predicate and one transaction cover selections, definitions and completion; compile passed. | Concurrent authenticated test pending. |
+| 8.7, 8.9 | Browser storage protection / authorization separation | `category-configuration.ts`, route guard | Implemented — Verification Pending | NPM-04B configuration and completion no longer read/write localStorage; frontend typecheck passed. | Existing unrelated marketplace prototypes remain browser-local. |
+| 17.1, 17.4 | Data minimization and private responses | Category DTOs | Implemented — Verification Pending | Responses contain taxonomy and the current store's configuration only; no identity documents or seller IDs are returned. | Network-response inspection pending. |
+# BE-NPM-03 evidence — 2026-12-07
+
+- **2.1, 2.2, 2.8, 2.9:** all product operations require JWT authentication and
+  database-backed TROVE seller/store ownership; caller-supplied seller/store IDs are absent.
+- **5.1–5.5, 5.10:** title, description, price, quantity, category, section, typed
+  attributes and allowed options are validated server-side; Npgsql parameters are used.
+- **6.1–6.7, 8.1–8.4:** private product media is limited to JPEG/PNG/WebP and 5 MiB;
+  owner UUID paths are enforced by Storage RLS and verified by the API before attachment.
+- **7.1–7.4, 7.7:** private `app` tables remain unavailable to PUBLIC/anon/authenticated;
+  `conflumix_app` retains operation-required DML only.
+- **9.1, 9.2:** multi-record creation/update/media operations use transactions and listing
+  updates require the expected version.
+
+Verified by hosted migration `20261207042923`, schema/grant/policy inspection, API build,
+frontend type-check and lint. Cross-account and live browser upload tests remain manual.
+
+Product-media correction verification (2026-12-07): newly selected files remain
+explicitly local until private Storage upload and API attachment complete; the client
+then submits only server-issued media identifiers for owner-scoped ordering. Type-check,
+lint and API compilation passed. Authenticated browser publication and public cover
+rendering remain manual acceptance checks.
+
+Publication correction (2026-12-07): product hydration no longer sends multiple SQL
+statements through one prepared Npgsql command; attributes and owner-scoped media use
+separate parameterized reads. New media receives a server-assigned temporary order,
+preventing unique-order collisions before the final exact ordering transaction.
+
+Final BE-NPM-03 code verification (2026-12-07): create retries are idempotent through
+the caller-generated product UUID; all reads/writes remain scoped to the JWT-derived
+seller and active TROVE store; update/publish require optimistic versions; and media
+attachment locks the listing before assigning order. Allowed-value validation is
+performed in PostgreSQL for both single- and multi-choice attributes. API compilation,
+frontend type-check/build and analytics regression tests passed. Authenticated browser
+publication and two-account BOLA tests remain explicitly pending manual verification.
+
+Listing section-binding correction (2026-12-07): browser-local non-UUID section IDs
+previously caused JSON model binding to fail as HTTP 500 before ownership checks.
+The listing picker now selects only sections returned by the authenticated API;
+the backend retains its store ownership check. Malformed requests are classified
+as client errors without exposing request data. No database privilege or Storage
+policy changed. Authenticated publication remains a manual check.
+
+Media-attach follow-up (2026-12-07): the client now uses the owner-scoped API's
+returned media UUID directly. On an ambiguous attach failure it first checks the
+owner-scoped listing before removing the Storage object, avoiding cleanup of an
+object that may already be referenced. No privilege or policy change was made;
+authenticated browser publication is still pending.
+
+Corrective integration (2026-12-07): a known store-SKU uniqueness conflict is
+classified as HTTP 409; unrelated database errors retain normal handling. Owner
+listing reads require JWT and active seller/store context. Public reads include
+published products only; image delivery verifies publication and active seller
+participation before using a server-only Storage credential. No browser table grant
+or Storage policy changed. The credential is not provisioned locally and DB health
+failed with SocketException 10013 inside the workspace sandbox; a separate API
+instance outside it returned `database:true`. Live BOLA and media tests are pending.
+
+Quality-page correction (2026-12-07): signed private Storage thumbnails now bypass
+Next image optimization so the browser can render owner-authorized previews without
+adding a broad remote-image host rule. API ownership and publication checks remain
+unchanged. The inspected product remains a draft; live authenticated publication
+and public-image delivery are pending verification.
