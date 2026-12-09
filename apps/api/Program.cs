@@ -111,6 +111,10 @@ app.MapGet("/", () => Results.Ok(new
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
 app.MapDatabaseHealth();
 app.MapAuthEndpoints();
+app.MapTaskEndpoints();
+app.MapTaskAttachmentEndpoints();
+app.MapTaskPublisherEndpoints();
+app.MapTaskDiscoveryEndpoints();
 
 app.Run();
 

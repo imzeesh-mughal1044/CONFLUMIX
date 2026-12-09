@@ -1,5 +1,13 @@
 # CONFLUMIX Security Implementation Tracker
 
+## BE-TSM-03 — 2026-12-08
+
+Implemented public DTO allowlist, parameterized literal search/filtering, bounded pagination, draft/private-state exclusion, owner flags derived from validated JWT and private/no-store owner responses. Live read-only tests verify guest access, no private identity/storage fields, rejected invalid filters and preserved 401 publisher boundary. No auth, grants or storage-policy change. Existing closed task is not an open opportunity. Actual new-draft direct URL, second-account mutation rejection and mobile browser tests remain pending. See database/BE_TSM_03_VERIFICATION.md; do not infer full acceptance from HTTP responses.
+
+## BE-TSM-02 — 2026-12-07
+
+Implemented — Verification Pending: owner-scoped JWT publisher list/analytics; parameterized SQL; closure row lock, version check and assignment/lifecycle restrictions; atomic retained-history closure; no owner ID accepted from client. Verified: anonymous publisher list/analytics return 401, 13-state lifecycle harness passes with and without assignment, and live dashboard logs recognize the authenticated session. User confirmed the three persisted tasks appear. Second-account IDOR, authenticated close/stale-write and PDF regression tests remain pending. Analytics receives only server-scoped rows over a private/loopback service connection. No schema, grants or policies changed for this group. See database/BE_TSM_02_VERIFICATION.md.
+
 This tracker records implementation evidence against the numbered requirements in [CONFLUMIX_SECURITY.md](../CONFLUMIX_SECURITY.md). The blueprint is the requirement source; a listed control is **not** proof of implementation. Update entries only after inspecting source and executing the stated verification. Do not record credentials, tokens, CNIC values, or private documents here.
 
 Allowed statuses: Not Started; Planned; In Progress; Implemented — Verification Pending; Verified; Provider-Managed — Verification Pending; Provider-Managed — Verified; Blocked; Deferred; Not Applicable. Every Blocked, Deferred, or Not Applicable entry needs a reason.

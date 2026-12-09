@@ -1,93 +1,44 @@
 "use client";
+import "./task-discovery.css";
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { browseTasks, taskLocalities, taskSkills } from "@/services/tasks";
+import { discoverTasks, discoveryReferences, publicTaskView, type DiscoveryPage, type DiscoveryReferences } from "@/services/task-discovery";
+import { TaskDiscoveryInsights } from "./task-discovery-insights";
 import {
-  taskCategories,
-  type TaskCategory,
   type TaskQuery,
   type TaskSort,
-  type TaskStatus,
 } from "@/types/tasks";
 import { Breadcrumb, PublicShell } from "@/components/public/public-shell";
 import { Icon } from "@/components/public/icons";
 import {EmptyState} from "@/components/system/async-state";
 import { TaskCard } from "./task-card";
 
-const categorySlugs = Object.fromEntries(
-  taskCategories.map((value) => [
-    value.toLowerCase().replaceAll(" ", "-"),
-    value,
-  ]),
-) as Record<string, TaskCategory>;
-const statuses: TaskStatus[] = [
-    "open",
-    "reviewing",
-    "in-progress",
-    "closed",
-    "expired",
-  ],
-  sorts: TaskSort[] = ["newest", "deadline", "budget-high", "budget-low"];
+const sorts: TaskSort[] = ["newest", "deadline", "budget-high", "budget-low"];
 export function TaskBrowser() {
-  const params = useSearchParams(),
-    pathname = usePathname(),
-    router = useRouter(),
-    closeRef = useRef<HTMLButtonElement>(null);
-  const [search, setSearch] = useState(params.get("q") ?? ""),
-    [filtersOpen, setFiltersOpen] = useState(false),
-    [visible, setVisible] = useState(6);
-  const rawCategory = params.get("category") ?? "",
-    category =
-      categorySlugs[rawCategory] ??
-      (taskCategories.includes(rawCategory as TaskCategory)
-        ? (rawCategory as TaskCategory)
-        : undefined),
-    status = statuses.includes(params.get("status") as TaskStatus)
-      ? (params.get("status") as TaskStatus)
-      : undefined,
-    sort = sorts.includes(params.get("sort") as TaskSort)
-      ? (params.get("sort") as TaskSort)
-      : "newest",
-    skills = (params.get("skills") ?? "")
-      .split(",")
-      .filter((value) =>
-        taskSkills.some((skill) => skill.toLowerCase() === value.toLowerCase()),
-      ),
-    budget = ["under-5000", "5000-10000", "over-10000"].includes(
-      params.get("budget") ?? "",
-    )
-      ? (params.get("budget") as TaskQuery["budget"])
-      : undefined,
-    deadline = ["7-days", "30-days", "later"].includes(
-      params.get("deadline") ?? "",
-    )
-      ? (params.get("deadline") as TaskQuery["deadline"])
-      : undefined,
-    arrangement = params.get("arrangement") === "remote" ? "remote" : undefined,
-    locality = taskLocalities.find(
-      (value) => value.toLowerCase() === params.get("locality")?.toLowerCase(),
-    );
-  const query: TaskQuery = {
-    q: params.get("q") ?? undefined,
-    category,
-    status,
-    sort,
-    skills,
-    budget,
-    deadline,
-    arrangement,
-    locality,
-  };
-  const items = browseTasks(query);
-  const activeCount = [
-    category,
-    status,
-    budget,
-    deadline,
-    arrangement,
-    locality,
-    ...skills,
-  ].filter(Boolean).length;
+  const params = useSearchParams(), pathname=usePathname(), router=useRouter(), closeRef=useRef<HTMLButtonElement>(null);
+  const queryString=params.toString();
+  const [search,setSearch]=useState(params.get("q")??"");
+  const [filtersOpen,setFiltersOpen]=useState(false);
+  const [result,setResult]=useState<DiscoveryPage|null>(null);
+  const [references,setReferences]=useState<DiscoveryReferences>({categories:[],skills:[],localities:[]});
+  const [error,setError]=useState("");
+  const [loading,setLoading]=useState(true);
+  const [retry,setRetry]=useState(0);
+  useEffect(()=>{void discoveryReferences().then(setReferences).catch((cause:unknown)=>setError(cause instanceof Error?cause.message:"Filters could not be loaded."));},[]);
+  useEffect(()=>{
+    const controller=new AbortController();
+    queueMicrotask(()=>{setLoading(true);setError("");});
+    void discoverTasks(new URLSearchParams(queryString),controller.signal).then(setResult).catch((cause:unknown)=>{if(!controller.signal.aborted)setError(cause instanceof Error?cause.message:"Tasks could not be loaded.");}).finally(()=>{if(!controller.signal.aborted)setLoading(false);});
+    return()=>controller.abort();
+  },[queryString,retry]);
+  const category=params.get("category")??undefined, status=params.get("status")??undefined,
+    sort=sorts.includes(params.get("sort") as TaskSort)?params.get("sort") as TaskSort:"newest",
+    skills=(params.get("skills")??"").split(",").filter(Boolean),
+    budget=params.get("budget") as TaskQuery["budget"]||undefined,
+    deadline=params.get("deadline") as TaskQuery["deadline"]||undefined,
+    arrangement=params.get("arrangement")??undefined,locality=params.get("locality")??undefined;
+  const items=(result?.items??[]).map(publicTaskView);
+  const activeCount=[category,status,budget,params.get("minBudget"),params.get("maxBudget"),deadline,arrangement,locality,...skills].filter(Boolean).length;
   useEffect(() => {
     if (!filtersOpen) return;
     document.body.style.overflow = "hidden";
@@ -105,7 +56,7 @@ export function TaskBrowser() {
     Object.entries(changes).forEach(([key, value]) =>
       value ? next.set(key, value) : next.delete(key),
     );
-    setVisible(6);
+    if (!Object.prototype.hasOwnProperty.call(changes, "page")) next.delete("page");
     router.push(`${pathname}${next.size ? `?${next}` : ""}`);
   }
   function submit(event: FormEvent) {
@@ -159,8 +110,8 @@ export function TaskBrowser() {
               Filters{activeCount ? ` (${activeCount})` : ""}
             </button>
             <p aria-live="polite">
-              <strong>{items.length}</strong>{" "}
-              {items.length === 1 ? "task" : "tasks"}
+              <strong>{loading||error?"—":result?.total??0}</strong>{" "}
+              {result?.total === 1 ? "task" : "tasks"}
             </p>
             <label>
               Sort by
@@ -182,12 +133,13 @@ export function TaskBrowser() {
               </select>
             </label>
           </div>
+          <TaskDiscoveryInsights query={queryString}/>
           {activeCount > 0 && (
             <div className="task-active-filters">
               <span>Active filters</span>
               {category && (
                 <Chip
-                  label={category}
+                  label={references.categories.find(item=>item.slug===category||item.id===category)?.name??category}
                   remove={() => update({ category: undefined })}
                 />
               )}{" "}
@@ -200,7 +152,7 @@ export function TaskBrowser() {
               {skills.map((skill) => (
                 <Chip
                   key={skill}
-                  label={skill}
+                  label={references.skills.find(item=>item.slug===skill||item.id===skill)?.name??skill}
                   remove={() => toggleSkill(skill)}
                 />
               ))}
@@ -264,12 +216,12 @@ export function TaskBrowser() {
                   }
                 >
                   <option value="">All categories</option>
-                  {taskCategories.map((value) => (
+                  {references.categories.map((value) => (
                     <option
-                      key={value}
-                      value={value.toLowerCase().replaceAll(" ", "-")}
+                      key={value.id}
+                      value={value.slug}
                     >
-                      {value}
+                      {value.parentId ? "— " : ""}{value.name}
                     </option>
                   ))}
                 </select>
@@ -277,14 +229,14 @@ export function TaskBrowser() {
               <fieldset>
                 <legend>Required skills</legend>
                 <div className="task-skill-options">
-                  {taskSkills.map((skill) => (
-                    <label key={skill}>
+                  {references.skills.map((skill) => (
+                    <label key={skill.id}>
                       <input
                         type="checkbox"
-                        checked={skills.includes(skill)}
-                        onChange={() => toggleSkill(skill)}
+                        checked={skills.includes(skill.id)}
+                        onChange={() => toggleSkill(skill.id)}
                       />
-                      <span>{skill}</span>
+                      <span>{skill.name}</span>
                     </label>
                   ))}
                 </div>
@@ -319,8 +271,15 @@ export function TaskBrowser() {
                   <option value="over-10000">Over PKR 10,000</option>
                 </select>
               </label>
+              <label>Minimum budget (PKR)
+                <input key={`min-${queryString}`} type="number" min="0" step="0.01" defaultValue={params.get("minBudget")??""} onBlur={event=>{if(event.target.value!==(params.get("minBudget")??""))update({minBudget:event.target.value||undefined});}}/>
+              </label>
+              <label>Maximum budget (PKR)
+                <input key={`max-${queryString}`} type="number" min="0" step="0.01" defaultValue={params.get("maxBudget")??""} onBlur={event=>{if(event.target.value!==(params.get("maxBudget")??""))update({maxBudget:event.target.value||undefined});}}/>
+              </label>
               <label>
                 Deadline
+                <span className="sr-only">Filter by deadline range</span>
                 <select
                   value={deadline ?? ""}
                   onChange={(event) =>
@@ -342,7 +301,7 @@ export function TaskBrowser() {
                   }
                 >
                   <option value="">All arrangements</option>
-                  <option value="remote">Remote</option>
+                  <option value="remote">Remote</option><option value="local">Local</option><option value="hybrid">Hybrid</option>
                 </select>
               </label>
               <label>
@@ -356,8 +315,8 @@ export function TaskBrowser() {
                   }
                 >
                   <option value="">All localities</option>
-                  {taskLocalities.map((value) => (
-                    <option key={value}>{value}</option>
+                  {references.localities.map((value) => (
+                    <option key={value.id} value={value.slug}>{value.name}</option>
                   ))}
                 </select>
               </label>
@@ -379,22 +338,18 @@ export function TaskBrowser() {
               </div>
             </aside>
             <main className="task-results">
-              {items.length ? (
+              {loading ? <p role="status">Loading tasks…</p> : error ? <div role="alert"><p>{error}</p><button type="button" onClick={()=>setRetry(value=>value+1)}>Retry</button></div> : items.length ? (
                 <>
                   <div className="task-list">
-                    {items.slice(0, visible).map((task) => (
+                    {items.map((task) => (
                       <TaskCard key={task.id} task={task} />
                     ))}
                   </div>
-                  {visible < items.length && (
-                    <button
-                      className="button button--secondary task-load-more"
-                      type="button"
-                      onClick={() => setVisible((count) => count + 6)}
-                    >
-                      Load more tasks
-                    </button>
-                  )}
+                  <nav aria-label="Task result pages">
+                    {(result?.page??1)>1&&<button className="button button--secondary" type="button" onClick={()=>update({page:String((result?.page??1)-1)})}>Previous</button>}
+                    <span> Page {result?.page??1} </span>
+                    {result?.hasMore&&<button className="button button--secondary task-load-more" type="button" onClick={()=>update({page:String((result?.page??1)+1)})}>Next tasks</button>}
+                  </nav>
                 </>
               ) : (
                 <EmptyState title="No Tasks Found" description="No tasks currently match your selected filters. Try changing your search criteria." actions={[{label:"Clear Filters",onClick:clearAll,variant:"primary"},{label:"Explore Other Tasks",href:"/tasks",variant:"secondary"}]} />

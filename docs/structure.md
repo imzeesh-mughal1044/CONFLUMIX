@@ -4,6 +4,10 @@
 
 ## A. Document Purpose
 
+2026-12-08 BE-TSM-03 adds `apps/api/TaskDiscoveryEndpoints.cs`, `apps/web/src/services/task-discovery.ts`, `components/tasks/task-discovery-insights.tsx` and `task-discovery.css`. Existing landing/browser/detail/card components consume the public API. `services/analytics/src/discovery.py` and `tests/test_discovery.py` implement browse analytics; `tests/backend/task-discovery-smoke.ps1` checks live read-only contracts. See `docs/database/BE_TSM_03_VERIFICATION.md`. No migration is added.
+
+2026-12-07 FORGE publisher-management additions: `apps/api/TaskPublisherEndpoints.cs` provides owner list, guarded closure and analytics integration, reusing `TaskPublisherRules` in task editing. `apps/web/src/components/tasks/posted-tasks-page.tsx` consumes the API through `services/task-api.ts`; `task-detail-route.tsx` resolves publisher UUID links. Analytics calculation lives in `services/analytics/src/publisher.py`, with FastAPI routing in `src/main.py` and tests in `tests/test_publisher.py`. See `docs/database/BE_TSM_02_VERIFICATION.md` for contracts, definitions and verification limitations. No BE-TSM-02 migration is added.
+
 This document describes the initial repository structure for **CONFLUMIX** and defines the intended responsibilities of each directory and root-level file. It serves as a structural reference for developers and AI coding agents to understand where future work belongs.
 
 This document is **strictly limited to repository organization**. It is not a Product Requirements Document (PRD), Technical Requirements Document (TRD), Software Requirements Specification (SRS), or a detailed software architecture specification. Implementation details, API contracts, database schemas, and specific algorithms are outside its scope.

@@ -37,13 +37,29 @@ export async function proxy(request: NextRequest) {
   }
 
   const { supabase, getResponse } = createSupabaseRequestClient(request);
-  const { data } = await supabase.auth.getUser();
+  const { data, error } = await supabase.auth.getUser();
+  if (process.env.NODE_ENV === "development" && (requiresSession(pathname) || pathname === "/auth/login")) {
+    console.info("[auth-session]", { path: pathname, host: request.nextUrl.host, hasAuthCookie: request.cookies.getAll().some((cookie) => /^sb-.*-auth-token(?:\.\d+)?$/.test(cookie.name)), authenticated: Boolean(data.user), errorCode: error?.code ?? null, errorName: error?.name ?? null, errorStatus: error?.status ?? null });
+  }
   const response = getResponse();
+
+  // An unreachable identity service does not establish that the user signed out.
+  // Keep protection in place, but avoid sending an existing session into a login loop.
+  if (requiresSession(pathname) && error &&
+      (error.name === "AuthRetryableFetchError" || (error.status ?? 0) >= 500)) {
+    return new NextResponse("We could not verify your session because the sign-in service is temporarily unavailable. Please refresh this page shortly.", {
+      status: 503,
+      headers: { "Cache-Control": "private, no-store", "Retry-After": "5", "Content-Type": "text/plain; charset=utf-8" },
+    });
+  }
 
   if (!data.user && requiresSession(pathname)) {
     const login = new URL("/auth/login", request.url);
     login.searchParams.set("next", next);
-    return NextResponse.redirect(login);
+    const redirect = NextResponse.redirect(login);
+    response.cookies.getAll().forEach((cookie) => redirect.cookies.set(cookie));
+    redirect.headers.set("Cache-Control", "private, no-store");
+    return redirect;
   }
 
   return response;

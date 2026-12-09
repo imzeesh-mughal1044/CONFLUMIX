@@ -1,404 +1,107 @@
 "use client";
 
+import "./posted-tasks.css";
+
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { PublicShell } from "@/components/public/public-shell";
-import {SkeletonGrid} from "@/components/system/async-state";
-import { readAuthSession, type AuthSession } from "@/lib/auth";
-import {
-  closeAuthoredTask,
-  findAuthoredTask,
-  taskAuthoringEvent,
-} from "@/services/task-authoring";
-import {
-  getProposalsForTask,
-  getTasksByOwner,
-  taskProposalEvent,
-} from "@/services/task-proposals";
-import type { AuthoredTask, TaskDetail } from "@/types/tasks";
+import { SkeletonGrid } from "@/components/system/async-state";
+import { getPublisherTasks, closePublisherTask, getPublisherAnalytics, type PublisherTask, type PublisherAnalytics } from "@/services/task-api";
 import { TaskDashboardNav } from "./task-dashboard-nav";
 
-type ManagedTask = TaskDetail | AuthoredTask;
-type SummaryKey =
-  | "all"
-  | "draft"
-  | "published"
-  | "receiving"
-  | "reviewing"
-  | "in-progress"
-  | "completed"
-  | "closed";
-const summaries: Array<[SummaryKey, string]> = [
-  ["draft", "Draft"],
-  ["published", "Published"],
-  ["receiving", "Receiving proposals"],
-  ["reviewing", "Under review"],
-  ["in-progress", "In progress"],
-  ["completed", "Completed"],
-  ["closed", "Closed / expired"],
-];
-const dateFormat = new Intl.DateTimeFormat("en-PK", {
-  day: "numeric",
-  month: "short",
-  year: "numeric",
-});
-
-function taskMatches(task: ManagedTask, filter: SummaryKey) {
-  const proposals = getProposalsForTask(task.id).length;
+const summaries = [
+  ["draft", "Draft"], ["published", "Published"], ["receiving_proposals", "Receiving proposals"],
+  ["under_review", "Under review"], ["in_progress", "In progress"], ["completed", "Completed"], ["closed", "Closed / expired"],
+] as const;
+function matches(task: PublisherTask, filter: string) {
   if (filter === "all") return true;
-  if (filter === "draft") return task.status === "draft";
-  if (filter === "published") return task.status === "open";
-  if (filter === "receiving") return task.status === "open" && proposals > 0;
-  if (filter === "reviewing") return task.status === "reviewing";
-  if (filter === "in-progress")
-    return task.status === "in-progress" || task.status === "solver-selected";
-  if (filter === "completed") return false;
-  return task.status === "closed" || task.status === "expired";
+  if (filter === "in_progress") return ["solver_selected","in_progress","submitted","revision"].includes(task.status);
+  if (filter === "closed") return ["closed","expired"].includes(task.status);
+  return task.status === filter;
 }
+const dates = new Intl.DateTimeFormat("en-PK", {day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
+function date(value: string | null) { return value ? dates.format(new Date(value)) : "Not recorded"; }
+function label(value: string) { return value.replaceAll("_", " "); }
 
 export function PostedTasksPage() {
-  const router = useRouter();
-  const closeDialog = useRef<HTMLDialogElement>(null);
-  const [session, setSession] = useState<AuthSession | null>();
-  const [tasks, setTasks] = useState<ManagedTask[]>([]);
-  const [ready, setReady] = useState(false);
-  const [filter, setFilter] = useState<SummaryKey>("all");
-  const [closing, setClosing] = useState<ManagedTask | null>(null);
-  const [error, setError] = useState("");
-
-  useEffect(() => {
-    let active = true;
-    let refresh: () => void = () => {};
-    void readAuthSession().then((current) => {
-      if (!active) return;
-      if (!current) {
-        router.replace("/auth/login?next=%2Fdashboard%2Ftasks%2Fposted");
-        return;
-      }
-      setSession(current);
-      refresh = () =>
-        setTasks(getTasksByOwner(current.email, current.fullName));
-      refresh();
-      setReady(true);
-      window.addEventListener(taskAuthoringEvent, refresh);
-      window.addEventListener(taskProposalEvent, refresh);
-    });
-    return () => {
-      active = false;
-      window.removeEventListener(taskAuthoringEvent, refresh);
-      window.removeEventListener(taskProposalEvent, refresh);
-    };
-  }, [router]);
-
-  const counts = useMemo(
-    () =>
-      Object.fromEntries(
-        summaries.map(([key]) => [
-          key,
-          tasks.filter((task) => taskMatches(task, key)).length,
-        ]),
-      ),
-    [tasks],
-  );
-  const visible = tasks.filter((task) => taskMatches(task, filter));
-
-  function requestClose(task: ManagedTask) {
-    setError("");
-    setClosing(task);
-    closeDialog.current?.showModal();
+  const [tasks,setTasks] = useState<PublisherTask[]>([]);
+  const [ready,setReady] = useState(false);
+  const [error,setError] = useState("");
+  const [filter,setFilter] = useState("all");
+  const [closing,setClosing] = useState<PublisherTask|null>(null);
+  const [busy,setBusy] = useState(false);
+  const [analytics,setAnalytics] = useState<PublisherAnalytics|null>(null);
+  const [analyticsError,setAnalyticsError] = useState("");
+  const dialog = useRef<HTMLDialogElement>(null);
+  async function refresh() {
+    setError(""); setReady(false);
+    try { setTasks(await getPublisherTasks()); }
+    catch (cause) { setError(cause instanceof Error ? cause.message : "Your tasks could not be loaded."); }
+    finally { setReady(true); }
+    setAnalyticsError("");
+    try { setAnalytics(await getPublisherAnalytics()); }
+    catch (cause) { setAnalytics(null); setAnalyticsError(cause instanceof Error ? cause.message : "Analytics unavailable."); }
   }
-
-  function confirmClose() {
-    if (!closing || !session) return;
-    if (!closeAuthoredTask(closing.id, session.email)) {
-      setError(
-        "This browser can close only an authored task owned by your signed-in account.",
-      );
-      return;
-    }
-    closeDialog.current?.close();
-    setClosing(null);
+  useEffect(() => { queueMicrotask(() => { void refresh(); }); }, []);
+  async function confirmClose() {
+    if (!closing || busy) return;
+    setBusy(true); setError("");
+    try { await closePublisherTask(closing); dialog.current?.close(); setClosing(null); await refresh(); }
+    catch (cause) { setError(cause instanceof Error ? cause.message : "Closure failed."); }
+    finally { setBusy(false); }
   }
-
-  if (!ready)
-    return (
-      <PublicShell>
-        <div className="page-container task-dashboard-loading"><SkeletonGrid kind="task" count={4} label="Loading your posted tasks"/></div>
-      </PublicShell>
-    );
-
-  return (
-    <PublicShell>
-      <div className="task-dashboard">
-        <div className="page-container">
-          <TaskDashboardNav />
-          <header className="task-dashboard__header">
-            <div>
-              <p className="section-kicker">Personal dashboard</p>
-              <h1>My Posted Tasks</h1>
-              <p>
-                Manage tasks you own and see proposal activity from actual
-                records.
-              </p>
-            </div>
-            <Link className="button button--primary" href="/tasks/new">
-              Post New Task
-            </Link>
-          </header>
-          {tasks.length === 0 ? (
-            <div className="task-dashboard-empty">
-              <h2>You haven&apos;t posted any tasks yet.</h2>
-              <p>Post a focused problem and describe the outcome you need.</p>
-              <Link className="button button--primary" href="/tasks/new">
-                Post New Task
-              </Link>
-            </div>
-          ) : (
-            <>
-              <section
-                className="task-summary-strip"
-                aria-label="Filter tasks by lifecycle"
-              >
-                <button
-                  type="button"
-                  className={filter === "all" ? "is-active" : ""}
-                  aria-pressed={filter === "all"}
-                  onClick={() => setFilter("all")}
-                >
-                  <span>All</span>
-                  <strong>{tasks.length}</strong>
-                </button>
-                {summaries.map(([key, label]) => (
-                  <button
-                    key={key}
-                    type="button"
-                    className={filter === key ? "is-active" : ""}
-                    aria-pressed={filter === key}
-                    onClick={() => setFilter(key)}
-                  >
-                    <span>{label}</span>
-                    <strong>{counts[key]}</strong>
-                  </button>
-                ))}
-              </section>
-              {visible.length === 0 ? (
-                <div className="task-dashboard-empty task-dashboard-empty--compact">
-                  <h2>No tasks in this status</h2>
-                  <p>Choose All to return to every task you own.</p>
-                  <button
-                    className="button button--secondary"
-                    type="button"
-                    onClick={() => setFilter("all")}
-                  >
-                    Show all tasks
-                  </button>
-                </div>
-              ) : (
-                <div
-                  className="task-management-list"
-                  role="region"
-                  aria-label="Posted tasks"
-                  tabIndex={0}
-                >
-                  <table>
-                    <thead>
-                      <tr>
-                        <th>Task</th>
-                        <th>Published</th>
-                        <th>Deadline</th>
-                        <th>Status</th>
-                        <th>Proposals</th>
-                        <th>Selected solver</th>
-                        <th>Actions</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {visible.map((task) => (
-                        <TaskRow
-                          key={task.id}
-                          task={task}
-                          onClose={requestClose}
-                        />
-                      ))}
-                    </tbody>
-                  </table>
-                  <div className="task-management-cards">
-                    {visible.map((task) => (
-                      <TaskCard
-                        key={task.id}
-                        task={task}
-                        onClose={requestClose}
-                      />
-                    ))}
-                  </div>
-                </div>
-              )}
-            </>
-          )}
-          <dialog
-            ref={closeDialog}
-            className="task-confirm-dialog"
-            onClose={() => setClosing(null)}
-          >
-            <h2>Close this task?</h2>
-            <p>
-              Closing stops new proposals. Existing proposal records remain
-              available.
-            </p>
-            {error && (
-              <p className="field-error" role="alert">
-                {error}
-              </p>
-            )}
-            <div>
-              <button
-                className="button button--secondary"
-                type="button"
-                onClick={() => closeDialog.current?.close()}
-              >
-                Cancel
-              </button>
-              <button
-                className="button button--danger"
-                type="button"
-                onClick={confirmClose}
-              >
-                Confirm closure
-              </button>
-            </div>
-          </dialog>
-        </div>
-      </div>
-    </PublicShell>
-  );
+  function requestClose(task: PublisherTask) { setClosing(task); dialog.current?.showModal(); }
+  const visible = tasks.filter((task) => matches(task,filter));
+  function actions(task: PublisherTask) {
+    return <div className="task-row-actions">
+      <Link href={task.status === "draft" ? `/tasks/${task.id}/edit` : `/tasks/${task.id}`}>{task.status === "draft" ? "Open draft" : "View Task"}</Link>
+      {task.canEdit && <Link href={`/tasks/${task.id}/edit`}>Edit</Link>}
+      {!task.canEdit && <span title="Editing is unavailable in this lifecycle or after assignment.">Editing unavailable</span>}
+      {task.proposalCount > 0 && <span title="Persistent proposal review is a future backend dependency.">Review proposals: pending integration</span>}
+      {task.canClose && <button type="button" disabled={busy} onClick={() => requestClose(task)}>Close</button>}
+      {task.assignmentId && <span title={`Workroom route: /dashboard/tasks/work/${task.id}. Persistent workroom is a future backend dependency.`}>Work progress: pending integration</span>}
+    </div>;
+  }
+  return <PublicShell><div className="task-dashboard task-dashboard--posted"><div className="page-container">
+    <TaskDashboardNav/>
+    <header className="task-dashboard__header"><div><p className="section-kicker">Personal dashboard</p><h1>My Posted Tasks</h1><p>Your persisted tasks and recorded proposal activity.</p></div><Link className="button button--primary" href="/tasks/new">Post New Task</Link></header>
+    {!ready ? <SkeletonGrid kind="task" count={4} label="Loading your posted tasks"/> : error ? <div role="alert"><p>{error}</p><button type="button" onClick={() => void refresh()}>Retry</button></div> : <>
+      <section className="task-summary-strip" aria-label="Filter tasks by lifecycle">
+        <button type="button" aria-pressed={filter==="all"} onClick={() => setFilter("all")}><span>All</span><strong>{tasks.length}</strong></button>
+        {summaries.map(([key,name]) => <button type="button" key={key} className={filter===key?"is-active":""} aria-pressed={filter===key} onClick={() => setFilter(key)}><span>{name}</span><strong>{tasks.filter((task) => matches(task,key)).length}</strong></button>)}
+      </section>
+      {!visible.length ? <div className="task-dashboard-empty"><h2>{tasks.length ? "No tasks in this status" : "You haven’t posted any tasks yet."}</h2><Link href="/tasks/new">Post New Task</Link></div> :
+      <div className="task-management-list" role="region" aria-label="Posted tasks" tabIndex={0}>
+        <table><thead><tr>{["Task","Published","Deadline","Status","Proposals","Selected solver","Actions"].map((name) => <th key={name}>{name}</th>)}</tr></thead>
+        <tbody>{visible.map((task) => <tr key={task.id}><th scope="row">{task.title}</th><td>{task.publishedAt?date(task.publishedAt):"Not published"}</td><td>{date(task.deadline)}</td><td><span className="task-management-status">{label(task.status)}</span></td><td>{task.proposalCount}</td><td>{task.assignmentId ? task.solverName ?? "Name unavailable" : "Not selected"}</td><td>{actions(task)}</td></tr>)}</tbody></table>
+        <div className="task-management-cards">{visible.map((task) => <article key={task.id}><span className="task-management-status">{label(task.status)}</span><h2>{task.title}</h2><dl><dt>Published</dt><dd>{task.publishedAt?date(task.publishedAt):"Not published"}</dd><dt>Deadline</dt><dd>{date(task.deadline)}</dd><dt>Proposals</dt><dd>{task.proposalCount}</dd><dt>Selected solver</dt><dd>{task.assignmentId?task.solverName??"Name unavailable":"Not selected"}</dd></dl>{actions(task)}</article>)}</div>
+      </div>}
+    </>}
+    <section aria-label="Publisher descriptive analytics"><h2>Recorded task activity</h2>
+      <p>Published cohort: tasks with a recorded publication date, excluding drafts. All recorded dates; UTC weeks. Outcomes may still be in progress.</p>
+      {analyticsError && <div role="alert"><p>{analyticsError} Operational task management remains available.</p><button type="button" onClick={() => void refresh()}>Retry analytics</button></div>}
+      {!analytics && !analyticsError && <p role="status">Loading analytics…</p>}
+      {analytics && <><p>{analytics.cohortSize} published tasks; {analytics.durationSampleSize} valid completed durations.</p><dl>{Object.entries(analytics.metrics).map(([key,value]) => <div key={key}><dt>{key.replace(/([A-Z])/g," $1")}{key.includes("Rate")?" (%)":""}</dt><dd>{value === null ? "No available records" : value.toLocaleString("en-PK",{maximumFractionDigits:2})}</dd></div>)}</dl></>}
+      <Chart title="Task status distribution" x="Lifecycle status" y="Tasks" kind="donut" rows={analytics?.statuses??[]}/>
+      <Chart title="Proposals per published task" x="Proposal-count interval" y="Tasks" rows={analytics?.proposalHistogram??[]}/>
+      <Chart title="Task activity" x="UTC week" y="Tasks" kind="line" rows={(analytics?.activity??[]).map((row)=>({label:row.label,value:row.published,second:row.completed}))}/>
+      <Chart title="Completion duration" x="Publication to completion (days)" y="Completed tasks" rows={analytics?.durationHistogram??[]}/>
+    </section>
+    <dialog ref={dialog} className="task-confirm-dialog" onClose={() => setClosing(null)}><h2>Close this task?</h2><p>New proposals stop. Existing records and attachments are retained. This cannot be reopened here.</p>{error&&<p role="alert">{error}</p>}<button type="button" disabled={busy} onClick={() => dialog.current?.close()}>Keep task open</button><button type="button" disabled={busy} onClick={() => void confirmClose()}>{busy?"Closing…":"Confirm closure"}</button></dialog>
+  </div></div></PublicShell>;
 }
-
-function displayStatus(task: ManagedTask, count: number) {
-  if (task.status === "draft") return "Draft";
-  if (task.status === "open" && count > 0) return "Receiving proposals";
-  if (task.status === "open") return "Published";
-  if (task.status === "reviewing") return "Under review";
-  if (task.status === "solver-selected") return "Solver selected";
-  if (task.status === "in-progress") return "In progress";
-  if (task.status === "submitted") return "Submitted";
-  if (task.status === "revision") return "Revision requested";
-  if (task.status === "completed") return "Completed";
-  if (task.status === "cancelled") return "Cancelled";
-  return task.status === "expired" ? "Expired" : "Closed";
-}
-
-function taskData(task: ManagedTask) {
-  const proposals = getProposalsForTask(task.id);
-  const accepted = proposals.find((proposal) => proposal.status === "accepted");
-  return { proposals, accepted, status: displayStatus(task, proposals.length) };
-}
-
-function TaskActions({
-  task,
-  onClose,
-}: {
-  task: ManagedTask;
-  onClose: (task: ManagedTask) => void;
-}) {
-  const { proposals, accepted } = taskData(task);
-  const isLocal = Boolean(findAuthoredTask(task.id));
-  return (
-    <div className="task-row-actions">
-      {task.status !== "draft" && (
-        <Link href={`/tasks/${task.slug}`}>View Task</Link>
-      )}
-      {task.status === "open" && (
-        <Link href={`/tasks/${task.slug}/edit`}>Edit</Link>
-      )}
-      {proposals.length > 0 && task.status !== "draft" && (
-        <Link href={`/dashboard/tasks/posted/${task.id}/proposals`}>
-          Review Proposals
-        </Link>
-      )}
-      {task.status === "open" && isLocal && (
-        <button type="button" onClick={() => onClose(task)}>
-          Close
-        </button>
-      )}
-      {accepted &&
-        [
-          "solver-selected",
-          "in-progress",
-          "submitted",
-          "revision",
-          "completed",
-          "cancelled",
-          "closed",
-        ].includes(task.status) && (
-          <Link href={`/dashboard/tasks/work/${task.id}`}>
-            View Work Progress
-          </Link>
-        )}
-    </div>
-  );
-}
-
-function TaskRow({
-  task,
-  onClose,
-}: {
-  task: ManagedTask;
-  onClose: (task: ManagedTask) => void;
-}) {
-  const { proposals, accepted, status } = taskData(task);
-  return (
-    <tr>
-      <th scope="row">
-        <span>{task.title}</span>
-      </th>
-      <td>
-        {task.status === "draft"
-          ? "Not published"
-          : dateFormat.format(new Date(task.createdAt))}
-      </td>
-      <td>{dateFormat.format(new Date(`${task.deadline}T00:00:00`))}</td>
-      <td>
-        <span className="task-management-status">{status}</span>
-      </td>
-      <td>{proposals.length}</td>
-      <td>{accepted ? accepted.solverName : "Not selected"}</td>
-      <td>
-        <TaskActions task={task} onClose={onClose} />
-      </td>
-    </tr>
-  );
-}
-
-function TaskCard({
-  task,
-  onClose,
-}: {
-  task: ManagedTask;
-  onClose: (task: ManagedTask) => void;
-}) {
-  const { proposals, accepted, status } = taskData(task);
-  return (
-    <article>
-      <div>
-        <span className="task-management-status">{status}</span>
-        <h2>{task.title}</h2>
-      </div>
-      <dl>
-        <div>
-          <dt>Deadline</dt>
-          <dd>{dateFormat.format(new Date(`${task.deadline}T00:00:00`))}</dd>
-        </div>
-        <div>
-          <dt>Proposals</dt>
-          <dd>{proposals.length}</dd>
-        </div>
-        <div>
-          <dt>Selected solver</dt>
-          <dd>{accepted ? accepted.solverName : "Not selected"}</dd>
-        </div>
-      </dl>
-      <TaskActions task={task} onClose={onClose} />
-    </article>
-  );
+function Chart({title,x,y,rows,kind="bar"}:{title:string;x:string;y:string;rows:{label:string;value:number;second?:number}[];kind?:"bar"|"line"|"donut"}) {
+  const max=Math.max(1,...rows.flatMap((row)=>[row.value,row.second??0]));
+  const total=rows.reduce((sum,row)=>sum+row.value,0);
+  const colors=["#0B5D63","#FF6B2C","#526365","#718083","#08484D","#C87931","#6A8A89","#B0C7C7"];
+  let offset=0;
+  return <figure><figcaption>{title}</figcaption><svg viewBox="0 0 640 260" role="img" aria-label={title} style={{width:"100%",maxWidth:720}}>
+    {[0,1,2,3,4].map((i)=><g key={i}><line x1="55" x2="610" y1={210-i*45} y2={210-i*45} stroke="#DDE4E5"/><text x="5" y={214-i*45} fontSize="10">{(max*i/4).toFixed(1)}</text></g>)}
+    <text x="270" y="255" fontSize="12">{x}</text><text x="4" y="18" fontSize="12">{y}</text>
+    {kind==="donut" && total>0 ? rows.map((row,i)=>{const fraction=row.value/total;const start=offset;offset+=fraction;return <circle key={row.label} cx="320" cy="120" r="70" fill="none" stroke={colors[i%colors.length]} strokeWidth="32" pathLength="100" strokeDasharray={`${fraction*100} ${100-fraction*100}`} strokeDashoffset={-start*100}><title>{row.label}: {row.value}</title></circle>}) :
+    kind==="line" ? <>{[false,true].map((second)=><g key={String(second)}><polyline fill="none" stroke={second?"#FF6B2C":"#0B5D63"} strokeWidth="3" points={rows.map((row,i)=>`${70+i*520/Math.max(1,rows.length-1)},${210-(second?row.second??0:row.value)/max*180}`).join(" ")}/>{rows.map((row,i)=><circle key={row.label} cx={70+i*520/Math.max(1,rows.length-1)} cy={210-(second?row.second??0:row.value)/max*180} r="4" fill={second?"#FF6B2C":"#0B5D63"}/>)}</g>)}</> :
+    rows.map((row,i)=><rect key={row.label} x={60+i*550/Math.max(1,rows.length)} y={210-row.value/max*180} width={Math.max(2,500/Math.max(1,rows.length))} height={row.value/max*180} fill="#0B5D63"><title>{row.label}: {row.value}</title></rect>)}
+    {!rows.length&&<text x="160" y="125" fontSize="14">No chart data available</text>}
+  </svg>{kind==="line"&&<p>Teal: published; orange: completed.</p>}
+  <ul>{rows.map((row)=><li key={row.label}>{row.label}: {row.value}{row.second!==undefined?` published, ${row.second} completed`:""}</li>)}</ul></figure>;
 }

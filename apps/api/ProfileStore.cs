@@ -16,7 +16,8 @@ public sealed record AuthProfile(
 public sealed record SellerAccess(
     bool HasSellerProfile,
     bool HasActiveParticipation,
-    bool HasStore)
+    bool HasStore,
+    string? IdentityStatus)
 {
     public bool HasSellerWorkspace => HasSellerProfile || HasActiveParticipation || HasStore;
 }
@@ -317,6 +318,12 @@ public sealed class ProfileStore(NpgsqlDataSource? dataSource)
                       ON store.seller_profile_id = seller.id
                     WHERE seller.user_id = @user_id
                       AND store.status <> 'closed'
+                ),
+                (
+                    SELECT seller.identity_status
+                    FROM app.seller_profile AS seller
+                    WHERE seller.user_id = @user_id
+                    LIMIT 1
                 );
             """;
         command.Parameters.AddWithValue("user_id", accountId);
@@ -324,10 +331,14 @@ public sealed class ProfileStore(NpgsqlDataSource? dataSource)
         await using var reader = await command.ExecuteReaderAsync(cancellationToken);
         if (!await reader.ReadAsync(cancellationToken))
         {
-            return new SellerAccess(false, false, false);
+            return new SellerAccess(false, false, false, null);
         }
 
-        return new SellerAccess(reader.GetBoolean(0), reader.GetBoolean(1), reader.GetBoolean(2));
+        return new SellerAccess(
+            reader.GetBoolean(0),
+            reader.GetBoolean(1),
+            reader.GetBoolean(2),
+            reader.IsDBNull(3) ? null : reader.GetString(3));
     }
 
     private static async Task<AccountRow?> ReadAccountAsync(NpgsqlCommand command, CancellationToken cancellationToken)

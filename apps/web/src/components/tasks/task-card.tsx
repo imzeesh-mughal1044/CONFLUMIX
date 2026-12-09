@@ -48,17 +48,17 @@ export function TaskCard({
       <dl className="task-facts">
         <div>
           <dt>Compensation</dt>
-          <dd>{money.format(task.budget)}</dd>
+          <dd>{Number.isFinite(task.budget) ? money.format(task.budget) : "Not specified"}{task.budgetType ? ` · ${task.budgetType}` : ""}</dd>
         </div>
         <div>
           <dt>Deadline</dt>
           <dd>
             <time dateTime={task.deadline}>
-              {new Intl.DateTimeFormat("en-PK", {
+              {task.deadline ? new Intl.DateTimeFormat("en-PK", {
                 day: "numeric",
                 month: "short",
                 year: "numeric",
-              }).format(new Date(`${task.deadline}T00:00:00`))}
+              }).format(new Date(`${task.deadline}T00:00:00`)) : "Not recorded"}
             </time>
           </dd>
         </div>

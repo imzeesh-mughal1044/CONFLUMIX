@@ -2,6 +2,10 @@
 
 ## Purpose and current status
 
+2026-12-08 BE-TSM-03 replaces fixtures in FORGE landing/browse/public details with ASP.NET/PostgreSQL discovery, bounded URL pagination, active reference filters and backend availability. Public owner flags reuse JWT identity; draft/privacy restrictions remain server-side. Browse descriptive statistics and charts use FastAPI/Pandas/NumPy over all filtered rows. Public solver attachment access remains undefined and owner-only storage is preserved. See docs/database/BE_TSM_03_VERIFICATION.md for definitions, actual tests and pending live acceptance.
+
+2026-12-07 BE-TSM-02: My Posted Tasks now retrieves owner-scoped PostgreSQL tasks through ASP.NET, calculates seven lifecycle cards from persisted status, displays real proposal/assignment metadata, and closes eligible unassigned tasks with locking/version checks and retained history. Publisher UUID detail links resolve through the owner-scoped task read boundary. FastAPI/Pandas/NumPy implement DS report §B.2 metrics and four visible charts. User confirmed all three saved tasks appear; their reported one-day deadline shift was traced to PKT formatting of 23:59 UTC and corrected with UTC calendar-date rendering. API/lifecycle/Python tests pass; authenticated closure, isolation and full regression acceptance remain pending. See docs/database/BE_TSM_02_VERIFICATION.md for exact contracts, data locations and limitations.
+
 This document records the frontend routes, shared navigation, URL state, and cross-page workflows that are currently implemented. Group 01 authentication and Group 02 public discovery exist in the Next.js frontend. Group 02 uses deterministic local demonstration data; marketplace transactions, live notifications, GPS, and backend persistence remain pending.
 
 ## Official marketplace naming

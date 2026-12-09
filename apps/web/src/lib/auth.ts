@@ -51,9 +51,16 @@ export async function readAuthSession(): Promise<AuthSession | null> {
   return activeSession;
 }
 
+export class AuthSignInError extends Error {
+  constructor(message: string, readonly code?: string) {
+    super(message);
+    this.name = "AuthSignInError";
+  }
+}
+
 export async function signInAccount(email: string, password: string) {
   const { error } = await getAuthClient().auth.signInWithPassword({ email, password });
-  if (error) throw new Error("We couldn't sign you in with those details. Check them and try again.");
+  if (error) throw new AuthSignInError(error.code === "email_not_confirmed" ? "Verify your email address before signing in." : "We couldn't sign you in with those details. Check them and try again.", error.code);
   await readAuthSession();
   dispatchAuthSessionEvent();
 }
@@ -63,8 +70,6 @@ export async function syncAuthProfile() {
   if (error || !data.session?.access_token) {
     throw new Error("Your session ended before your profile could be synchronized. Sign in again.");
   }
-  return getBrowserClient();
-}
 
   try {
     const profile = await ensureAuthProfile(data.session.access_token);

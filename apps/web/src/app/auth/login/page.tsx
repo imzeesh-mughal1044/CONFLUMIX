@@ -1,12 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import { Suspense, useState, type FormEvent } from "react";
 import { AuthHeader, AuthShell } from "@/components/auth/auth-shell";
 import { AuthDivider, Field, GoogleButton, PasswordField, SubmitButton } from "@/components/auth/form-controls";
 import { StatusPanel } from "@/components/auth/status-panel";
-import { errorMessage, safeReturnPath, signInAccount, signInWithGoogle, syncAuthProfile } from "@/lib/auth";
+import { AuthSignInError, errorMessage, safeReturnPath, signInAccount, signInWithGoogle, syncAuthProfile } from "@/lib/auth";
 import { DEFAULT_AUTH_REDIRECT } from "@/lib/routes";
 import { validateEmail } from "@/lib/validation";
 
@@ -46,7 +46,9 @@ function callbackErrorMessage(code: string | null): { tone: "error" | "warning";
 }
 
 function LoginContent() {
-  const router = useRouter();
+  async function diagnostic(stage: string) {
+    if (process.env.NODE_ENV === "development") await fetch(`/auth/diagnostics?stage=${encodeURIComponent(stage)}`, { method: "POST" }).catch(() => undefined);
+  }
   const params = useSearchParams();
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [failure, setFailure] = useState("");
@@ -66,8 +68,7 @@ function LoginContent() {
       const result = await signInWithGoogle(next);
       if (result === "authenticated") {
         await syncAuthProfile();
-        router.replace(next);
-        router.refresh();
+        window.location.replace(next);
       }
     } catch (error) {
       setFailure(errorMessage(error));
@@ -92,10 +93,16 @@ function LoginContent() {
 
     setLoading(true);
     try {
-      await signInAccount(email, password);
-      await syncAuthProfile();
-      router.replace(next);
-      router.refresh();
+      await diagnostic("password-start");
+      try { await signInAccount(email, password); }
+      catch (error) { await diagnostic("password-failed"); throw error; }
+      await diagnostic("password-ok");
+      await diagnostic("profile-start");
+      try { await syncAuthProfile(); }
+      catch (error) { await diagnostic("profile-failed"); throw error; }
+      await diagnostic("profile-ok");
+      await diagnostic("navigate");
+      window.location.replace(next);
     } catch (error) {
       setFailure(errorMessage(error));
       if (error instanceof AuthSignInError && error.code === "email_not_confirmed") setVerificationEmail(email);

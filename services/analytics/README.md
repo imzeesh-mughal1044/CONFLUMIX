@@ -2,10 +2,14 @@
 
 ## Status
 
-This is a **minimal FastAPI portability scaffold**, not the finished analytics
-service. It exposes `GET /` and `GET /health` only. Descriptive analysis,
-dataset extraction, Pandas/NumPy processing, and Matplotlib/Seaborn reports
-remain planned work.
+BE-TSM-03 also adds `POST /forge/discovery-summary`. The ASP.NET discovery API supplies only public, filtered task records. Pandas/NumPy calculate budget statistics grouped by currency and budget type plus skill/category frequencies. This endpoint does not extract database records and must remain on private/loopback infrastructure. See `docs/database/BE_TSM_03_VERIFICATION.md` at the repository root for filter semantics and verification.
+
+TSM-07 now supports `POST /forge/publisher-summary`. ASP.NET retrieves owner-scoped PostgreSQL records and sends them server-to-server. Run this service on loopback/private infrastructure, configure API `Analytics:BaseUrl`, and expose publisher analytics only through the authenticated ASP.NET endpoint. No database credentials or browser access are required by this calculation endpoint.
+
+The service exposes health endpoints and the approved FORGE publisher and
+discovery descriptive calculations. ASP.NET supplies authorized datasets;
+the service does not extract database records directly. Other marketplace
+analytics and academic plotting remain separate work.
 
 ## Prerequisites
 

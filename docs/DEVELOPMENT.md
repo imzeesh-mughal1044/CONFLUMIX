@@ -95,8 +95,30 @@ Supabase server keys are server-side only.
 
 ## 4. Analytics service (`services/analytics`)
 
-The repository contains a minimal FastAPI portability scaffold with `GET /` and
-`GET /health`. Descriptive analytics endpoints are planned work.
+FastAPI supplies the FORGE browse and publisher chart calculations in addition
+to health endpoints. Frontend, ASP.NET API and analytics are three separate
+processes; keep all three running when testing charts.
+
+Configure the API's local analytics URL once from the repository root:
+
+```powershell
+dotnet user-secrets set "Analytics:BaseUrl" "http://127.0.0.1:8000" --project apps/api/Conflumix.Api.csproj
+```
+
+For an already configured environment, start analytics in its own terminal:
+
+```powershell
+cd services/analytics
+.\.venv\Scripts\python.exe -m uvicorn src.main:app --host 127.0.0.1 --port 8000
+```
+
+If charts report 503, verify `/health` on port 8000 and the API's
+`Analytics:BaseUrl` before changing chart CSS or data. After restoring the
+service, refresh the page or select **Retry analytics**. Local API user secrets
+persist this URL across Development-mode API restarts; a temporary PowerShell
+environment variable does not.
+
+First-time dependency setup:
 
 ```powershell
 cd services/analytics

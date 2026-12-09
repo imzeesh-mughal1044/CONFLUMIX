@@ -1,13 +1,13 @@
 "use client";
+import "./task-discovery.css";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { readAuthSession, type AuthSession } from "@/lib/auth";
 import type { TaskDetail } from "@/types/tasks";
 import { PublicShell } from "@/components/public/public-shell";
-import {
-  getProposalsForTask,
-  proposalEligibility,
-} from "@/services/task-proposals";
+import type { PublicTask } from "@/services/task-discovery";
+import { closePublisherTask } from "@/services/task-api";
+import { taskAuthoringCategories } from "@/data/task-authoring";
 
 const money = new Intl.NumberFormat("en-PK", {
   style: "currency",
@@ -26,15 +26,15 @@ const labels = {
   closed: "Closed",
   expired: "Expired",
 } as const;
-export function TaskDetailPage({ task }: { task: TaskDetail }) {
+export function TaskDetailPage({ task, record }: { task: TaskDetail; record?: PublicTask }) {
+  const [closing,setClosing]=useState(false),[closeError,setCloseError]=useState("");
   const [session, setSession] = useState<AuthSession | null>(null);
   useEffect(() => {
     void readAuthSession().then(setSession);
   }, []);
-  const proposalState = proposalEligibility(task, session);
-  const owner = !proposalState.allowed && proposalState.reason === "owner";
-  const eligible = task.status === "open" && !owner;
-  const proposalCount = getProposalsForTask(task.id).length;
+  const owner = record?.isOwner ?? false;
+  const eligible = Boolean(record?.acceptingProposals) && !owner;
+  const proposalCount = record?.proposalCount ?? 0;
   const browseHref = "/tasks/browse";
   return (
     <PublicShell>
@@ -93,6 +93,9 @@ export function TaskDetailPage({ task }: { task: TaskDetail }) {
                 </ul>
                 <h3>Submission expectations</h3>
                 <p>{task.submissionExpectation}</p>
+                {record?.duration&&<><h3>Estimated duration</h3><p>{record.duration}</p></>}
+                {record?.compensationConditions&&<><h3>Compensation conditions</h3><p>{record.compensationConditions}</p></>}
+                {record&&Object.keys(record.categoryFields).length>0&&<><h3>Category-specific details</h3><dl>{Object.entries(record.categoryFields).map(([key,value])=><div key={key}><dt>{taskAuthoringCategories.find(category=>category.id===record.categorySlug)?.fields.find(field=>field.id===key)?.label??key}</dt><dd>{value}</dd></div>)}</dl></>}
                 <p className="task-detail__boundary">
                   This page communicates the brief only. Deliverable submission
                   becomes available in the later task-work workflow.
@@ -110,12 +113,11 @@ export function TaskDetailPage({ task }: { task: TaskDetail }) {
                   </span>
                   <div>
                     <h2>{task.owner}</h2>
-                    <p>Owner locality: {task.locality}</p>
+                    <p>Task locality: {task.locality}</p>
                   </div>
                 </div>
                 <p>
-                  No owner ratings, verification claims, reviews, or activity
-                  metrics are available in the current frontend data.
+                  No recorded reviews or verification information are supplied with this task brief.
                 </p>
               </section>
             </main>
@@ -125,17 +127,17 @@ export function TaskDetailPage({ task }: { task: TaskDetail }) {
                 <dl>
                   <div>
                     <dt>Compensation</dt>
-                    <dd>{money.format(task.budget)}</dd>
+                    <dd>{Number.isFinite(task.budget)?money.format(task.budget):"Not specified"}{record?` · ${record.budgetType}`:""}</dd>
                   </div>
                   <div>
                     <dt>Deadline</dt>
                     <dd>
                       <time dateTime={task.deadline}>
-                        {new Intl.DateTimeFormat("en-PK", {
+                        {task.deadline ? new Intl.DateTimeFormat("en-PK", {
                           day: "numeric",
                           month: "long",
                           year: "numeric",
-                        }).format(new Date(`${task.deadline}T00:00:00`))}
+                        }).format(new Date(`${task.deadline}T00:00:00`)) : "Not recorded"}
                       </time>
                     </dd>
                   </div>
@@ -144,13 +146,12 @@ export function TaskDetailPage({ task }: { task: TaskDetail }) {
                     <dd>{task.arrangement}</dd>
                   </div>
                   <div>
-                    <dt>Owner locality</dt>
+                    <dt>Task locality</dt>
                     <dd>{task.locality}</dd>
                   </div>
                 </dl>
                 <p>
-                  Locality identifies the owner’s context. This task remains
-                  remote.
+                  Locality is recorded task context. No distance is inferred.
                 </p>
               </section>
               <section className="task-proposal">
@@ -168,7 +169,7 @@ export function TaskDetailPage({ task }: { task: TaskDetail }) {
                   {eligible
                     ? "Review the brief, then continue to the protected proposal workflow."
                     : owner
-                      ? "Owner management is reserved for the future edit and proposal-review workflows."
+                      ? "Manage your task using the permitted publisher actions."
                       : task.status === "expired"
                         ? "The deadline has passed, so this task no longer accepts proposals."
                         : task.status === "closed"
@@ -189,12 +190,14 @@ export function TaskDetailPage({ task }: { task: TaskDetail }) {
                 )}
                 {owner && (
                   <>
-                    <Link
+                    {record?.canEdit&&<Link
                       className="button button--primary"
-                      href={`/tasks/${task.slug}/edit`}
+                      href={`/tasks/${task.id}/edit`}
                     >
                       Edit Task
-                    </Link>
+                    </Link>}
+                    {record?.canClose&&<button className="button button--secondary" type="button" disabled={closing} onClick={()=>{if(!window.confirm("Close this task? Existing records will be retained."))return;setClosing(true);void closePublisherTask({id:task.id,version:record.version}).then(()=>window.location.reload()).catch((cause:unknown)=>setCloseError(cause instanceof Error?cause.message:"Closure failed.")).finally(()=>setClosing(false));}}>Close Task</button>}
+                    {closeError&&<p role="alert">{closeError}</p>}
                     <Link
                       className="button button--secondary"
                       href="/dashboard/tasks/posted"
@@ -208,8 +211,8 @@ export function TaskDetailPage({ task }: { task: TaskDetail }) {
                 </Link>
                 <small>
                   {proposalCount === 0
-                    ? "No submitted proposals are recorded in this browser yet."
-                    : `${proposalCount} submitted ${proposalCount === 1 ? "proposal" : "proposals"} recorded in this browser.`}
+                    ? "No submitted proposals are recorded."
+                    : `${proposalCount} submitted ${proposalCount === 1 ? "proposal" : "proposals"} recorded.`}
                 </small>
               </section>
             </aside>
