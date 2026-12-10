@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "./public.css";
+import "./forge.css";
 
 export const metadata: Metadata = {
   title: { default: "CONFLUMIX", template: "%s | CONFLUMIX" },

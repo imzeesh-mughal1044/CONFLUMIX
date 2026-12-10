@@ -193,6 +193,11 @@ app.MapTrovePublicProductEndpoints();
 app.MapTroveDiscoveryEndpoints();
 app.MapSellerReviewEndpoints();
 app.MapTroveAnalyticsEndpoints();
+app.MapTaskEndpoints();
+app.MapTaskAttachmentEndpoints();
+app.MapTaskPublisherEndpoints();
+app.MapTaskDiscoveryEndpoints();
+app.MapTaskProposalEndpoints();
 
 app.Run();
 

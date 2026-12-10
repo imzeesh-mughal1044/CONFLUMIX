@@ -1,5 +1,17 @@
 # CONFLUMIX Frontend Workflow
 
+## 2026-12-10 - FORGE notification migration completion preflight
+
+Reviewed the local two-code migration and approved migration workflow. No authenticated migration tool, linked CLI state or migrator credential is configured on this machine; only API runtime secrets are available. Added a reusable restricted-role read-only reference/recipient/source/duplicate verifier and documented safe history-dependent deployment decisions plus the full event acceptance matrix. No migration, history repair, business-data replay or shared notification API was performed. Deployment remains pending secure migration access or Zeeshan's authorized execution; see [notification verification](docs/database/BE_TSM_04_05_NOTIFICATION_VERIFICATION.md).
+
+## 2026-12-10 - FORGE shared notification dependency investigation
+
+Hosted read-only inspection confirmed proposal receipt/selection notices are saved for the correct recipients but absent from the UI because shared page/bell read browser-local activity. Missing rejection/withdrawal lookup codes were confirmed; restricted migration-history inspection was denied. Fixed missing generation for other pending proposals rejected during selection using transactional UPDATE RETURNING and guarded notification inserts. Isolated API build passed. No shared inbox was created, migration applied, hosted event replayed or API restarted. [Evidence and Zeeshan handoff](docs/database/BE_TSM_04_05_NOTIFICATION_VERIFICATION.md).
+
+## 2026-12-10 - BE-TSM-05 assignment/workroom investigation
+
+Read-only hosted inspection verified one accepted proposal, its active assignment and task status `solver_selected`, matching participant/task references and no duplicate assignment. The View Assignment route uses the correct task UUID. Its destination still reads local authored/accepted-proposal/workroom data and requires local `selectedProposalId`, explaining the reported inactive message. Persistent workroom integration remains BE-TSM-06; no application changes or hosted writes were made. Exact records and test limitations: [assignment verification](docs/database/BE_TSM_05_ASSIGNMENT_VERIFICATION.md).
+
 ## Purpose and current status
 
 2026-12-08 BE-TSM-03 replaces fixtures in FORGE landing/browse/public details with ASP.NET/PostgreSQL discovery, bounded URL pagination, active reference filters and backend availability. Public owner flags reuse JWT identity; draft/privacy restrictions remain server-side. Browse descriptive statistics and charts use FastAPI/Pandas/NumPy over all filtered rows. Public solver attachment access remains undefined and owner-only storage is preserved. See docs/database/BE_TSM_03_VERIFICATION.md for definitions, actual tests and pending live acceptance.
@@ -501,3 +513,20 @@ to four structured attributes and a short description preview; the complete
 description and specification list remain below the overview. This changed only
 frontend presentation. TypeScript validation passed. Browser visual acceptance
 remains pending.
+
+## 2026-12-10 — FORGE integration restoration
+
+PR #16 integration omitted all existing FORGE endpoint registrations from `apps/api/Program.cs`; public discovery consequently returned 404 and FORGE pages displayed their established error states. Restored the five FORGE endpoint mappers, the missing login `useRouter` initialization, and persisted task-slug mapping. Database health, public discovery/references and unauthenticated protected-route boundaries were verified locally; API build and frontend typecheck passed. No FORGE stylesheet was removed: CSS imports remain intact. Authenticated browser acceptance remains pending.
+
+## 2026-12-10 â€” BE-TSM-04/05 persistent proposal reconnection
+
+The existing proposal pages still called the legacy browser-local `task-proposals` service. Persisted task UUIDs therefore could not complete the intended proposal workflow despite proposal endpoint code being present. Submit, tracking, review, withdrawal, rejection, and selection now use the authenticated task API. The form uses persisted slugs for links, UUIDs for writes, the server availability/ownership response, persisted duplicate checks, and a dynamic current-date constraint.
+
+Verification: isolated API build completed with zero warnings/errors; frontend typecheck completed; lint completed with zero errors and four unrelated existing warnings; `/health` and `/health/db` returned HTTP 200; discovery/references returned HTTP 200; anonymous proposal-list and proposal-submit requests returned HTTP 401. Browser automation could not connect in this environment, so visual CSS/layout and authenticated publisher/solver acceptance remain manual. No migration was applied. The notification-type migration must be confirmed deployed before withdrawal/rejection notification writes can be marked verified.
+
+## 2026-12-10 â€” BE-TSM-04/05 functional correction follow-up
+
+- Restored the My Posted Tasks review action: positive persisted proposal counts now link to the task UUID-based owner proposal-review route rather than displaying a stale pending-integration label.
+- Registered `POST /forge/publisher-summary` in FastAPI with the API-scoped `{ tasks }` input contract already used by ASP.NET. This restores the missing service route without giving the browser or analytics service database access.
+- Made proposal notification writes conditional on the matching controlled reference type so an unapplied notification-type reference migration cannot roll back a valid locked withdrawal/rejection transaction. The migration remains unapplied; notification delivery is still pending authorized deployment.
+- Python publisher calculations passed 3/3, analytics source compiled, and targeted FORGE ESLint completed without output. The API build is blocked by local NuGet connectivity; FastAPI HTTP startup is blocked because FastAPI is absent from the active Python environment. Authenticated two-account browser/database acceptance remains pending.

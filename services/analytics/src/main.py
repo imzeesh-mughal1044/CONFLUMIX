@@ -20,6 +20,12 @@ app = FastAPI(
 )
 
 
+class PublisherSummaryRequest(BaseModel):
+    """Publisher-owned task records selected by the ASP.NET Core API."""
+
+    tasks: list[dict] = Field(default_factory=list)
+
+
 @app.get("/")
 def root() -> dict[str, str]:
     return {
@@ -32,6 +38,11 @@ def root() -> dict[str, str]:
 @app.get("/health")
 def health() -> dict[str, str]:
     return {"status": "ok"}
+
+
+@app.post("/forge/publisher-summary")
+def summarize_publisher(payload: PublisherSummaryRequest) -> dict:
+    return publisher_summary(payload.tasks)
 
 
 @app.post("/v1/trove/browse-analysis")

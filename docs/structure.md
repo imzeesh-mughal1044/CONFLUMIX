@@ -1,5 +1,11 @@
 # CONFLUMIX - Repository Structure
 
+`tests/backend/ForgeNotificationChecks` provides read-only FORGE notification reference/recipient/source/duplicate preflight and postflight, using existing local API configuration. Migration completion remains blocked on approved maintainer access; the local two-type seed is unchanged. Deployment decision rules and acceptance matrix are recorded in [notification verification](database/BE_TSM_04_05_NOTIFICATION_VERIFICATION.md).
+
+FORGE notification investigation (2026-12-10): receipt/selection records exist in `app.notification`, but the shared page/bell still use browser-local `services/notifications.ts` and there is no shared retrieval API. `TaskProposalEndpoints.RejectOtherPendingProposals` now generates guarded rejection notices from rows changed during selection. Reference-data deployment and shared API/page integration require Zeeshan's coordination; see [notification evidence and handoff](database/BE_TSM_04_05_NOTIFICATION_VERIFICATION.md).
+
+BE-TSM-05 assignment inspection (2026-12-10): proposal acceptance, solver identity and assignment were verified in hosted records. `/dashboard/tasks/work/[taskId]` still delegates to `TaskWorkroomPage` and browser-local `services/task-workroom.ts`; persisted workroom integration remains BE-TSM-06. See [assignment evidence](database/BE_TSM_05_ASSIGNMENT_VERIFICATION.md).
+
 BE-NPM-07 adds `apps/api/TroveDiscoveryEndpoints.cs` for public bounded search,
 taxonomy and facets, and `tests/integration/be_npm_07_public.ps1` for read-only
 hosted-data acceptance. Public route adapters use `src/services/public-product-api.ts`.
@@ -168,3 +174,16 @@ BE-NPM-06 additions: `apps/api/TrovePromotionEndpoints.cs` (seller-scoped promot
 - Analytics is a separate Python service; frontend must not use it as a backend substitute.
 - Do not commit secrets or populated `.env` files.
 - Keep the four marketplace modes unified inside one platform.
+
+## FORGE integration restoration — 2026-12-10
+
+- PR #16 left the established FORGE endpoint mappers out of `apps/api/Program.cs`. Restored task authoring, attachments, publisher management, discovery, and preserved proposal endpoint registrations.
+- `apps/web/src/app/auth/login/page.tsx` now initializes `useRouter` for successful profile-sync navigation. `services/task-discovery.ts` retains the stored task slug rather than replacing it with the UUID.
+- `task-discovery.css` and `posted-tasks.css` imports remain intact; the apparent FORGE UI regression was the existing error/unavailable presentation caused by API 404 responses, not a removed FORGE stylesheet.
+- Local verification passed database health, public discovery/references, and anonymous protected-route boundaries. Authenticated browser acceptance remains pending.
+
+### BE-TSM-04/05 persistent proposal reconnection
+
+`TaskProposalEndpoints.cs` provides JWT-protected persistent proposal routes. The existing proposal form, My Proposals, and publisher review pages now use the `task-api.ts` client boundary instead of browser-local proposal records. The form resolves a persisted task by slug or UUID, writes with its UUID, checks live availability/ownership and persisted duplicate proposals, and no longer uses the fixed prototype date. FORGE CSS sources/imports remain present; visual browser acceptance was not available in this session and is pending.
+
+The publisher dashboard links a positive persisted proposal count to the UUID-based owner review route. `services/analytics/src/main.py` hosts the private `POST /forge/publisher-summary` route consumed through `TaskPublisherEndpoints`, while `publisher.py` retains the Pandas/NumPy calculation. The local analytics process must be started separately; the browser never calls it directly.
