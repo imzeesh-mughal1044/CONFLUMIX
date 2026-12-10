@@ -20,12 +20,14 @@ public static class TrovePublicProductEndpoints
         await using var command = connection.CreateCommand();
         command.CommandText = """
             select p.id,p.store_id,p.section_id,p.title,p.description,coalesce(offer.price,p.price),
-                   case when p.status='sold_out' then 0 else p.stock_quantity end,p.created_at,
+                   case when p.status='sold_out' then 0 else coalesce(variant_stock.quantity,p.stock_quantity) end,p.created_at,
                    s.name,coalesce(c.name,cc.name,'Uncategorized'),m.id,a.object_path,p.price,offer.name,offer.end_date
             from app.product_listing p join app.store s on s.id=p.store_id and s.status='active'
             join app.seller_participation sp on sp.seller_profile_id=p.seller_profile_id and sp.mode='trove' and sp.status='active'
             left join ref.category c on c.id=p.category_id
             left join app.seller_custom_category cc on cc.id=p.custom_category_id
+            left join lateral (select sum(v.stock_quantity)::integer as quantity from app.listing_variant v
+              where v.listing_id=p.id and v.is_active having count(*)>0) variant_stock on true
                    left join app.product_media m on m.listing_id=p.id and m.is_primary
                    left join app.uploaded_asset a on a.id=m.asset_id and a.deleted_at is null and a.bucket='product-media'
             left join lateral (
@@ -59,7 +61,7 @@ public static class TrovePublicProductEndpoints
         await using var command = connection.CreateCommand();
         command.CommandText = """
             select p.id,p.store_id,p.section_id,p.title,p.description,coalesce(offer.price,p.price),
-                   case when p.status='sold_out' then 0 else p.stock_quantity end,p.created_at,
+                   case when p.status='sold_out' then 0 else coalesce(variant_stock.quantity,p.stock_quantity) end,p.created_at,
                    s.name,coalesce(c.name,cc.name,'Uncategorized'),p.delivery_terms,p.cancellation_terms,p.return_terms,m.id,
                    p.price,offer.name,offer.end_date,
                    (seller.identity_status='accepted' and sp.verification_status in ('basic_verified_citizen','local_business_verified'))
@@ -68,6 +70,8 @@ public static class TrovePublicProductEndpoints
             join app.seller_participation sp on sp.seller_profile_id=p.seller_profile_id and sp.mode='trove' and sp.status='active'
             left join ref.category c on c.id=p.category_id
             left join app.seller_custom_category cc on cc.id=p.custom_category_id
+            left join lateral (select sum(v.stock_quantity)::integer as quantity from app.listing_variant v
+              where v.listing_id=p.id and v.is_active having count(*)>0) variant_stock on true
             left join lateral (select media.id from app.product_media media join app.uploaded_asset asset
               on asset.id=media.asset_id and asset.deleted_at is null and asset.bucket='product-media'
               where media.listing_id=p.id and media.kind='image'

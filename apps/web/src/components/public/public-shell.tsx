@@ -3,13 +3,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { authConfigured, authSessionEvent, getAuthClient, readAuthProfile, readAuthSession, signOutAccount, type AuthSession } from "@/lib/auth";
 import { localities } from "@/data/marketplace";
 import type { Locality } from "@/types/marketplace";
 import { Icon } from "./icons";
 import { SearchBar } from "./search-bar";
-import { notificationEvent, unreadNotificationCount } from "@/services/notifications";
+import { notificationEvent, readNotifications } from "@/services/notifications";
+import { readSavedItems, savedItemsEvent } from "@/services/saved-items";
+import { getPersistedUnreadCount, getTroveCart, listTroveSavedProducts, troveCartEvent } from "@/services/trove-commerce-api";
 
 const nav = [
   ["Marketplace", "/marketplace"], ["TROVE", "/new-products"], ["RELAY", "/reuse"], ["FORGE", "/tasks"], ["HAVEN", "/donations"],
@@ -33,7 +35,10 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
   const [authReady, setAuthReady] = useState(false);
   const [hasSellerJourney, setHasSellerJourney] = useState(false);
   const [sellerHref, setSellerHref] = useState("/dashboard/new-products");
-  const [unread,setUnread]=useState(()=>session?unreadNotificationCount(session):0);
+  const [unread,setUnread]=useState(0);
+  const [cartCount,setCartCount]=useState<number|null>(null);
+  const [savedCount,setSavedCount]=useState<number|null>(null);
+  const accountMenu=useRef<HTMLDetailsElement>(null);
   useEffect(() => {
     let active = true;
     let revision = 0;
@@ -80,7 +85,9 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
       listener?.subscription.unsubscribe();
     };
   }, []);
-  useEffect(()=>{const sync=()=>setUnread(session?unreadNotificationCount(session):0);window.addEventListener(notificationEvent,sync);window.addEventListener("focus",sync);return()=>{window.removeEventListener(notificationEvent,sync);window.removeEventListener("focus",sync)}},[session]);
+  useEffect(()=>{let active=true,pending=false;if(!session){queueMicrotask(()=>setUnread(0));return}const legacy=()=>readNotifications(session).filter(item=>item.mode!=="new-products"&&!item.read).length;const sync=()=>{if(!active||pending||document.hidden)return;pending=true;void getPersistedUnreadCount().then(value=>{if(active)setUnread(value.count+legacy())}).catch(()=>{if(active)setUnread(legacy())}).finally(()=>{pending=false})};sync();const timer=window.setInterval(sync,25000);window.addEventListener(notificationEvent,sync);window.addEventListener("focus",sync);return()=>{active=false;window.clearInterval(timer);window.removeEventListener(notificationEvent,sync);window.removeEventListener("focus",sync)}},[session]);
+  useEffect(()=>{let active=true;if(!session){queueMicrotask(()=>{setCartCount(null);setSavedCount(null)});return}const sync=()=>{if(document.hidden)return;void getTroveCart().then(value=>{if(active)setCartCount(value.items.reduce((sum,item)=>sum+item.quantity,0))}).catch(()=>{if(active)setCartCount(null)});void listTroveSavedProducts().then(value=>{if(active)setSavedCount(value.items.length+readSavedItems(session).filter(item=>item.mode!=="new-products").length)}).catch(()=>{if(active)setSavedCount(null)})};sync();const timer=window.setInterval(sync,30000);window.addEventListener(troveCartEvent,sync);window.addEventListener(savedItemsEvent,sync);window.addEventListener("focus",sync);return()=>{active=false;window.clearInterval(timer);window.removeEventListener(troveCartEvent,sync);window.removeEventListener(savedItemsEvent,sync);window.removeEventListener("focus",sync)}},[session]);
+  useEffect(()=>{const close=(event:PointerEvent)=>{if(accountMenu.current&&!accountMenu.current.contains(event.target as Node))accountMenu.current.open=false};document.addEventListener("pointerdown",close);return()=>document.removeEventListener("pointerdown",close)},[]);
   useEffect(() => { document.body.style.overflow = menuOpen ? "hidden" : ""; return () => { document.body.style.overflow = ""; }; }, [menuOpen]);
 
   function chooseLocality(value: Locality) {
@@ -92,6 +99,7 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
     await signOutAccount();
     setSession(null);
     setMenuOpen(false);
+    if(accountMenu.current)accountMenu.current.open=false;
     router.replace("/auth/login");
     router.refresh();
   }
@@ -109,15 +117,18 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
           <label className="locality-control"><Icon name="pin" size={17}/><span className="sr-only">Current locality</span><select value={locality} onChange={(event) => chooseLocality(event.target.value as Locality)}>{localities.map((item) => <option key={item}>{item}</option>)}</select></label>
           {authReady&&!session&&<Link className="account-link" href="/auth/login"><Icon name="user" size={18}/>Sign in</Link>}
           {session&&<Link className="header-sell" href={hasSellerJourney?sellerHref:"/become-a-seller"}>{hasSellerJourney?"Shop Manager":"Start selling"}</Link>}
-          {session&&<Link className="header-notifications" href="/account/notifications" aria-label={`${unread} unread notifications`}><Icon name="bell" size={19}/>{unread>0&&<span>{unread>99?"99+":unread}</span>}</Link>}
-          {session&&<button className="header-signout" type="button" onClick={()=>void logOut()}><Icon name="logout" size={18}/><span>Log out</span></button>}
+          {session&&<Link className="header-icon-action header-saved" href="/account/saved" aria-label="Saved items" title="Saved items"><Icon name="heart" size={19}/>{savedCount!==null&&savedCount>0&&<span>{savedCount>99?"99+":savedCount}</span>}</Link>}
+          {session&&<Link className="header-icon-action header-cart" href="/new-products/cart" aria-label={cartCount===null?"Shopping cart":`Shopping cart, ${cartCount} items`} title="Shopping cart"><Icon name="cart" size={20}/>{cartCount!==null&&cartCount>0&&<span>{cartCount>99?"99+":cartCount}</span>}</Link>}
+          {session&&<Link className="header-icon-action header-orders" href="/account/orders" aria-label="My orders and transactions" title="My orders and transactions"><Icon name="package" size={20}/></Link>}
+          {session&&<Link className="header-notifications header-icon-action" href="/account/notifications" aria-label={unread>0?`${unread} unread notifications`:"Notifications"} title="Notifications"><Icon name="bell" size={19}/>{unread>0&&<span>{unread>99?"99+":unread}</span>}</Link>}
+          {session&&<details className="header-account" ref={accountMenu}><summary aria-label="User account menu" title="User account"><Icon name="user" size={19}/></summary><div className="header-account__menu"><p>{session.fullName||session.email}</p><Link href="/account/profile" onClick={()=>{if(accountMenu.current)accountMenu.current.open=false}}>My profile</Link><Link href="/account/saved" onClick={()=>{if(accountMenu.current)accountMenu.current.open=false}}>Saved items</Link><Link href="/account/orders" onClick={()=>{if(accountMenu.current)accountMenu.current.open=false}}>My orders and transactions</Link><Link href="/account/settings" onClick={()=>{if(accountMenu.current)accountMenu.current.open=false}}>Account settings</Link><button type="button" onClick={()=>void logOut()}><Icon name="logout" size={18}/>Log out</button></div></details>}
           <button className="icon-action menu-toggle" type="button" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}><Icon name={menuOpen ? "close" : "menu"}/></button>
         </div>
       </div>
       {searchOpen && <div className="header-search"><SearchBar compact locality={locality}/></div>}
     </header>
     {currentMarketplace&&<div className="marketplace-identity" aria-label={`${currentMarketplace.name}, ${currentMarketplace.description}`}><div><strong>{currentMarketplace.name}</strong><span>{currentMarketplace.description}</span><p>{currentMarketplace.tagline}</p></div></div>}
-    {menuOpen && <div className="mobile-drawer" role="dialog" aria-modal="true" aria-label="Navigation menu"><nav>{nav.map(([label, href]) => <Link key={label} href={href} onClick={() => setMenuOpen(false)}>{label}<Icon name="chevron" size={17}/></Link>)}{session&&<><Link href={hasSellerJourney?sellerHref:"/become-a-seller"} onClick={()=>setMenuOpen(false)}>{hasSellerJourney?"Shop Manager":"Start selling"}<Icon name="chevron" size={17}/></Link><Link href="/account/profile" onClick={()=>setMenuOpen(false)}>My profile<Icon name="chevron" size={17}/></Link></>}</nav>{session?<div className="mobile-account-actions"><Link className="button button--primary" href={hasSellerJourney?sellerHref:"/become-a-seller"} onClick={() => setMenuOpen(false)}>{hasSellerJourney?"Shop Manager":"Start selling"}</Link><button className="button button--secondary" type="button" onClick={()=>void logOut()}><Icon name="logout" size={18}/>Log out</button></div>:<Link className="button button--primary" href="/auth/login" onClick={() => setMenuOpen(false)}>Sign in</Link>}</div>}
+    {menuOpen && <div className="mobile-drawer" role="dialog" aria-modal="true" aria-label="Navigation menu"><nav><Link href="/search" onClick={()=>setMenuOpen(false)}>Search<Icon name="chevron" size={17}/></Link>{nav.map(([label, href]) => <Link key={label} href={href} onClick={() => setMenuOpen(false)}>{label}<Icon name="chevron" size={17}/></Link>)}{session&&<><Link href="/account/saved" onClick={()=>setMenuOpen(false)}>Saved items<Icon name="chevron" size={17}/></Link><Link href="/new-products/cart" onClick={()=>setMenuOpen(false)}>Shopping cart<Icon name="chevron" size={17}/></Link><Link href="/account/orders" onClick={()=>setMenuOpen(false)}>My orders and transactions<Icon name="chevron" size={17}/></Link><Link href="/account/notifications" onClick={()=>setMenuOpen(false)}>Notifications<Icon name="chevron" size={17}/></Link><Link href={hasSellerJourney?sellerHref:"/become-a-seller"} onClick={()=>setMenuOpen(false)}>{hasSellerJourney?"Shop Manager":"Start selling"}<Icon name="chevron" size={17}/></Link><Link href="/account/profile" onClick={()=>setMenuOpen(false)}>My profile<Icon name="chevron" size={17}/></Link><Link href="/account/settings" onClick={()=>setMenuOpen(false)}>Account settings<Icon name="chevron" size={17}/></Link></>}</nav><label className="mobile-locality">Locality<select value={locality} onChange={event=>chooseLocality(event.target.value as Locality)}>{localities.map(item=><option key={item}>{item}</option>)}</select></label>{session?<div className="mobile-account-actions"><Link className="button button--primary" href={hasSellerJourney?sellerHref:"/become-a-seller"} onClick={() => setMenuOpen(false)}>{hasSellerJourney?"Shop Manager":"Start selling"}</Link><button className="button button--secondary" type="button" onClick={()=>void logOut()}><Icon name="logout" size={18}/>Log out</button></div>:<Link className="button button--primary" href="/auth/login" onClick={() => setMenuOpen(false)}>Sign in</Link>}</div>}
     <main id="main-content" tabIndex={-1}>{children}</main>
     <footer className="public-footer">
       <div className="public-footer__main">

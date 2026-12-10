@@ -18,15 +18,16 @@ export function PublicProductPage({ identifier }: { identifier: string }) {
       queueMicrotask(() => { if (active) setState("missing"); });
       return () => { active = false; };
     }
-    getPublicTroveProduct(identifier).then((value) => {
+    const refresh=()=>{if(document.hidden)return;void getPublicTroveProduct(identifier).then((value) => {
       if (active) { setProduct(toProduct(value)); setState("ready"); }
     }).catch((error: unknown) => {
       if (active) setState(error instanceof Error && error.message === "Product not found." ? "missing" : "error");
-    });
-    return () => { active = false; };
+    });};
+    refresh();window.addEventListener("focus",refresh);
+    return () => { active = false;window.removeEventListener("focus",refresh); };
   }, [identifier]);
   if (state === "loading") return <PublicShell><main className="page-container" role="status">Loading product…</main></PublicShell>;
   if (state === "missing") return <ProductNotFound />;
   if (state === "error" || !product) return <PublicShell><main className="page-container" role="alert"><h1>Product details unavailable</h1><p>We could not load this product right now.</p><Link href="/new-products/browse">Browse TROVE</Link></main></PublicShell>;
-  return <ProductDetailsPage product={product} />;
+  return <ProductDetailsPage key={`${product.id}:${product.stock}:${product.detail?.variants?.map(item=>`${item.id}:${item.stock}`).join(",")??""}`} product={product} />;
 }

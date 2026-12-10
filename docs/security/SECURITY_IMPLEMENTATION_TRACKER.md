@@ -240,3 +240,21 @@ and rollback each retained two audit items, with original prices restored.
 The local Development API and database health endpoints returned HTTP 200;
 anonymous bulk-history and export requests returned HTTP 401. Two-account BOLA
 remains pending until a second authorized test account is available.
+
+## BE-NPM-08 refinement security (2026-12-10)
+- [x] Hosted private shipping, shipment, notification and address tables deny direct `authenticated` SELECT; API role access was verified.
+- [x] Address/notification/saved-product reads are recipient-scoped; shipment reads are buyer or owning-store scoped; seller mutation uses ownership, state and version guards.
+- [x] Checkout revalidates delivery, policy version, amount and inventory server-side. Notification links are constrained to relative paths and deduplicated per recipient/event.
+- [ ] Two-account BOLA, last-unit concurrency and authenticated visual browser checks need bounded live evidence. Signed synthetic webhook evidence does not establish genuine Safepay delivery.
+See [BE-NPM-08 refinement](../database/BE_NPM_08_REFINEMENT.md).
+
+### 2026-12-10 bounded COD postflight
+- [x] Separate buyer and seller identities verified own-listing purchase rejection and buyer-only tracking scope; old seller order-status route rejected shipment-backed bypass.
+- [x] Same-key replay, repeated cancellation and repeated COD settlement had no duplicate effect; temporary records were guarded and removed.
+- [ ] Two independent buyers racing for the last unit, full cross-seller BOLA and browser visual checks still need evidence.
+
+### 2026-12-10 last-unit and BOLA evidence
+- [x] Two independent temporary buyers competed for one final unit; only one checkout succeeded (201/409).
+- [x] Losing buyer tracking read returned 404; winning buyer could not mutate the seller shipment (403/404).
+- [x] Guarded cleanup deleted both temporary identities and exact test records, with stock restored.
+- [ ] Broader multi-seller BOLA, authenticated browser visual review and genuine provider webhook delivery remain unverified.

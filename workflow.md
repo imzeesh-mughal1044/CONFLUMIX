@@ -14,6 +14,54 @@ Read-only hosted inspection verified one accepted proposal, its active assignmen
 
 ## Purpose and current status
 
+## 2026-12-10 — BE-NPM-08 live payment and cleanup
+
+The project lead completed one genuine Safepay Sandbox test-card checkout.
+Safepay's reporter returned `TRACKER_ENDED` for the exact tracker and PKR
+amount. The API reporter parser was corrected to read the documented response
+shape, then the existing order, payment and attempt reached
+`sandbox_confirmed`. Repeated verification retained one payment, one attempt
+and one reserved stock unit. Buyer and seller reads returned the same scoped
+orders; an unrelated buyer could not read the paid order.
+
+Safepay appended `order_id` to a return URL that already carried a query string,
+and the frontend dev server had exited. The return path now embeds the order UUID;
+the legacy query parser tolerates the malformed old redirect. The result page
+loads authoritative order state from the API and does not process payment from
+redirect parameters. Both result routes returned HTTP 200 after restarting the
+frontend. API and frontend were separate processes; no evidence showed that the
+API restart caused the frontend exit. The current Cloudflare Quick Tunnel and
+route-only proxy accepted one signed synthetic event twice as one ignored DB
+event; invalid signatures returned 401 and unrelated routes 404. Safepay's
+Webhooks Log v2 was empty, so a genuine provider-originated webhook remains
+unverified. Provider reporter reconciliation supplied the paid state.
+
+After Supabase MCP reconnected, database-owner preflight matched exactly one
+temporary buyer, four orders, four payments, two attempts and one synthetic
+event. A guarded transaction restored only the two test units still reserved,
+removed those records, and the exact temporary Auth user was removed by the
+admin API. Readback returned zero test Auth/app users, orders and attempts.
+API build, frontend typecheck/build, 20 Python tests, and lint with zero errors
+passed. See `docs/database/BE_NPM_08_VERIFICATION.md` for the test matrix and
+remaining genuine-webhook limitation.
+
+Final COD audit on 2026-12-10 used a separate temporary buyer and one stocked
+listing. Same-key checkout returned one order, premature cash settlement and
+stale status writes returned 409, the seller advanced three fulfillment states,
+and one offline cash record was accepted only after completion. A repeated
+settlement returned 409. Buyer/seller order reads agreed. Guarded cleanup
+deleted the exact audit order, payment and account, restored one stock unit
+(49 → 50), and removed the Auth user. Supabase readback showed no audit rows.
+The current public route-only tunnel returned 404 for `/health` and 401 for an
+unsigned webhook POST. A genuine provider webhook was still absent from the
+Safepay log and database; its delivery cause cannot be proven from local data.
+The lead subsequently confirmed both saved event subscriptions are version
+`2.0.0`; this excludes a version mismatch but does not establish event creation
+or delivery. A hung owned Next.js dev process was restarted and `/new-products/cart`
+returned HTTP 200 afterward.
+`docs/database/CONFLUMIX_PAYMENTS_HANDOVER.md` records the shared contract for
+Faria without enabling other modes. No second Sandbox payment was initiated.
+
 2026-12-08 BE-TSM-03 replaces fixtures in FORGE landing/browse/public details with ASP.NET/PostgreSQL discovery, bounded URL pagination, active reference filters and backend availability. Public owner flags reuse JWT identity; draft/privacy restrictions remain server-side. Browse descriptive statistics and charts use FastAPI/Pandas/NumPy over all filtered rows. Public solver attachment access remains undefined and owner-only storage is preserved. See docs/database/BE_TSM_03_VERIFICATION.md for definitions, actual tests and pending live acceptance.
 
 2026-12-07 BE-TSM-02: My Posted Tasks now retrieves owner-scoped PostgreSQL tasks through ASP.NET, calculates seven lifecycle cards from persisted status, displays real proposal/assignment metadata, and closes eligible unassigned tasks with locking/version checks and retained history. Publisher UUID detail links resolve through the owner-scoped task read boundary. FastAPI/Pandas/NumPy implement DS report §B.2 metrics and four visible charts. User confirmed all three saved tasks appear; their reported one-day deadline shift was traced to PKT formatting of 23:59 UTC and corrected with UTC calendar-date rendering. API/lifecycle/Python tests pass; authenticated closure, isolation and full regression acceptance remain pending. See docs/database/BE_TSM_02_VERIFICATION.md for exact contracts, data locations and limitations.

@@ -1,5 +1,15 @@
 # CONFLUMIX — Product Requirements Document (PRD)
 
+> **Approved BE-NPM-08 scope update, 2026-12-09:** The project lead's purchase
+> and payments development prompt supersedes the older “demo checkout only”
+> wording in FR-NPM-009 and related draft passages. TROVE now requires a
+> persisted, server-validated single-store cart and checkout, transactional
+> stock reservation/decrement, order snapshots and history, Cash on Delivery
+> with payment uncollected at order creation, and genuine Safepay **Sandbox**
+> hosted test payments with independent server verification and signed
+> webhooks. This update does not authorize production payments, seller payouts,
+> refunds, courier fulfillment, or payment flows in RELAY, FORGE or HAVEN.
+
 **The Multi-Mode Marketplace for Local Exchange.**
 
 | Field | Value |
@@ -1567,3 +1577,6 @@ Only unresolved decisions that materially affect product behavior. If a decision
 ---
 
 *End of CONFLUMIX Product Requirements Document (Version 1.0 — Draft for academic review).*
+
+## BE-NPM-08 approved refinement (2026-12-10)
+TROVE purchase requires verified available stock, a single store per checkout, complete Pakistan delivery contact/address details, and a seller-configured delivery policy. COD reserves at placement; digital payment is accepted only after provider verification. Buyers can view manual shipment milestones and original/revised delivery estimates; sellers can update guarded fulfillment states. Shared private notifications cover order, payment, stock and fulfillment events, with separate actionable-order badges. Product saves and cart interest are not sales. The implemented contract and remaining verification limits are in [BE_NPM_08_REFINEMENT.md](../database/BE_NPM_08_REFINEMENT.md).

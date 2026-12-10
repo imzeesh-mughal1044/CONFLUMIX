@@ -17,10 +17,35 @@ public static class TroveAnalyticsEndpoints
             .RequireAuthorization().RequireRateLimiting("seller");
         app.MapPost("/api/seller/trove/import-quality", ImportQualityAsync)
             .RequireAuthorization().RequireRateLimiting("seller");
+        app.MapGet("/api/seller/trove/orders/analytics", OrderAnalysisAsync)
+            .RequireAuthorization().RequireRateLimiting("seller");
         return app;
     }
 
     private sealed record ImportQualityPayload(JsonElement Rows, string? IdentifierColumn, string[] ValidationStatuses, string[]? NumericColumns);
+
+    private static async Task<IResult> OrderAnalysisAsync(
+        ClaimsPrincipal principal, ProfileStore profiles, ConflumixDatabase database,
+        IHttpClientFactory clients, IConfiguration configuration, CancellationToken ct)
+    {
+        var seller = await TroveProductEndpoints.ResolveSeller(principal, profiles, database, ct);
+        if (seller.Error is not null) return seller.Error;
+        await using var connection = await database.DataSource!.OpenConnectionAsync(ct);
+        await using var command = new NpgsqlCommand("""
+            SELECT o.id,o.placed_at,o.status,o.total,COALESCE(sum(i.quantity),0)
+            FROM app.sales_order o LEFT JOIN app.sales_order_item i ON i.order_id=o.id
+            WHERE o.store_id=@store
+            GROUP BY o.id ORDER BY o.placed_at DESC,o.id DESC LIMIT 20000
+            """, connection);
+        command.Parameters.AddWithValue("store", seller.Value!.Value.StoreId);
+        var orders = new List<object>();
+        await using (var reader = await command.ExecuteReaderAsync(ct))
+            while (await reader.ReadAsync(ct))
+                orders.Add(new { id=reader.GetGuid(0).ToString(),
+                    placed_at=reader.GetDateTime(1).ToUniversalTime().ToString("O"),
+                    status=reader.GetString(2),total=reader.GetDecimal(3),quantity=reader.GetInt64(4) });
+        return await ForwardAsync(clients, configuration, "/v1/trove/order-analysis", new { orders }, ct);
+    }
 
     private static async Task<IResult> ImportQualityAsync(
         ClaimsPrincipal user, ProfileStore profiles, IHttpClientFactory clients,
@@ -124,7 +149,9 @@ public static class TroveAnalyticsEndpoints
         await using (var command = connection.CreateCommand())
         {
             command.CommandText = """
-                SELECT listing.id, listing.status, listing.stock_quantity, category.name
+                SELECT listing.id, listing.status,
+                  coalesce((SELECT sum(v.stock_quantity)::integer FROM app.listing_variant v
+                    WHERE v.listing_id=listing.id AND v.is_active HAVING count(*)>0),listing.stock_quantity), category.name
                 FROM app.product_listing AS listing
                 JOIN ref.category AS category ON category.id = listing.category_id
                 WHERE listing.store_id = @store_id AND (@category IS NULL OR category.name = @category)
@@ -190,11 +217,13 @@ public static class TroveAnalyticsEndpoints
               WHERE child.mode='trove' AND child.is_active
             )
             SELECT listing.id, COALESCE(offer.price,listing.price), COALESCE(category.name,custom.name),
-                   listing.status='published' AND listing.stock_quantity > 0
+                   listing.status='published' AND coalesce(variant_stock.quantity,listing.stock_quantity) > 0
             FROM app.product_listing listing
             LEFT JOIN ref.category category ON category.id = listing.category_id AND category.mode = 'trove' AND category.is_active
             LEFT JOIN app.seller_custom_category custom ON custom.id=listing.custom_category_id AND custom.is_active
             LEFT JOIN ref.locality locality ON locality.id = listing.locality_id
+            LEFT JOIN LATERAL (SELECT sum(v.stock_quantity)::integer AS quantity FROM app.listing_variant v
+              WHERE v.listing_id=listing.id AND v.is_active HAVING count(*)>0) variant_stock ON true
             JOIN app.store store ON store.id = listing.store_id AND store.status='active' AND store.mode='trove'
             JOIN app.seller_participation sp ON sp.seller_profile_id=listing.seller_profile_id
               AND sp.mode='trove' AND sp.status='active'
@@ -219,8 +248,8 @@ public static class TroveAnalyticsEndpoints
               AND (@category IS NULL OR listing.category_id IN (SELECT id FROM category_tree) OR custom.name=@category)
               AND (@min IS NULL OR COALESCE(offer.price,listing.price) >= @min)
               AND (@max IS NULL OR COALESCE(offer.price,listing.price) <= @max)
-              AND (@availability IS NULL OR (@availability = 'in-stock' AND listing.status='published' AND listing.stock_quantity > 0)
-                OR (@availability = 'out-of-stock' AND (listing.status='sold_out' OR listing.stock_quantity = 0)))
+              AND (@availability IS NULL OR (@availability = 'in-stock' AND listing.status='published' AND coalesce(variant_stock.quantity,listing.stock_quantity) > 0)
+                OR (@availability = 'out-of-stock' AND (listing.status='sold_out' OR coalesce(variant_stock.quantity,listing.stock_quantity) = 0)))
               AND (@seller IS NULL OR store.name = @seller)
               AND (@locality IS NULL OR locality.name = @locality)
               AND (@attribute IS NULL OR EXISTS (SELECT 1 FROM app.product_attribute_value a

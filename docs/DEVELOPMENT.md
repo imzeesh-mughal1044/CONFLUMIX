@@ -1,5 +1,9 @@
 # Local Development Setup
 
+## Permanent Git and GitHub restriction
+
+The project lead performs all Git operations that change repository state or communicate with remotes. Development agents may inspect local Git state read-only and edit files on the current branch, but must not stage, commit, push, pull, fetch, merge, rebase, reset, stash, switch branches, create/delete branches, modify history, manage pull requests, or deploy through any CLI, MCP, API, or other tool. Do not request elevated access around this rule. Leave implementation changes uncommitted for the project lead. This rule applies to every development group and does not revoke approved non-destructive Supabase migrations or sandbox tests.
+
 ## BE-NPM-07 public acceptance
 
 After the API is running with its existing development user-secrets, run
@@ -216,6 +220,44 @@ optional; the team uses hosted Supabase.
 
 ## Environment variable ownership
 
+### Safepay Sandbox webhook testing
+
+The API receives Safepay events at `http://127.0.0.1:5000/api/payments/safepay/webhook`.
+It returns HTTP 503 until `Safepay:WebhookSecret` is set in the API's .NET
+user-secrets, then verifies `X-SFPY-SIGNATURE` as HMAC-SHA512 over the raw body.
+Do not put this secret in a frontend environment variable or commit it.
+
+For a temporary public HTTPS URL, use Cloudflare Quick Tunnel. On this
+machine neither `cloudflared` nor `ngrok` was on PATH at the 2026-12-09 check.
+Install `cloudflared` from Cloudflare's Windows download page, or use
+`winget install -e --id Cloudflare.cloudflared` in a normal local terminal.
+The optional proxy below exposes only the webhook POST route; all other paths
+return 404. First inspect ports 3000, 5000, 8000 and confirm the API on 5000
+is the intended healthy CONFLUMIX instance. In separate PowerShell terminals:
+
+```powershell
+python scripts/safepay_webhook_proxy.py
+cloudflared tunnel --url http://127.0.0.1:5001
+```
+
+Copy the printed `https://<random>.trycloudflare.com` hostname. In Safepay
+**Sandbox → Developer → Endpoints → Add an endpoint**, enter
+`https://<random>.trycloudflare.com/api/payments/safepay/webhook`. Select the
+version 2.0.0 `payment.succeeded` and `payment.failed` events. After endpoint
+creation, open its details, reveal the genuine shared webhook secret, and set
+it locally with
+`dotnet user-secrets set "Safepay:WebhookSecret" (Read-Host "Safepay Sandbox webhook secret") --project apps/api`.
+Do not paste it into chat. Restart
+only an API process you own; ask the owner of an existing API process to
+restart theirs. Quick Tunnel hostnames change on each launch, so update the
+Sandbox endpoint if restarted. Stop only proxy/tunnel processes you launched
+when testing ends. Do not enable Cloudflare email access for this URL: Safepay
+cannot complete an interactive email challenge. The HMAC check is mandatory.
+
+The proxy and tunnel are development aids, not production hosting. A webhook
+event is acknowledged after signature verification and database persistence;
+order settlement additionally requires provider-side tracker verification.
+
 | Variable | Scope | Safe in browser? | Purpose |
 | --- | --- | --- | --- |
 | `NEXT_PUBLIC_SUPABASE_URL` | Frontend | Yes | Public Supabase project URL. |
@@ -225,6 +267,7 @@ optional; the team uses hosted Supabase.
 | `Supabase__*` | API | No | JWT issuer/audience/URL for server-side validation. Set `Supabase__SecretKey` only in secure server-side development configuration when private product media must be proxied; never expose it as `NEXT_PUBLIC_*`. |
 | `ANALYTICS_*`, `CONFLUMIX_API_BASE_URL` | Analytics | No | Service configuration. |
 | `ANALYTICS_DATABASE_URL` | Analytics | No | Read-only analysis connection. |
+| `Safepay:ApiKey`, `Safepay:SecretKey`, `Safepay:Environment`, `Safepay:WebhookSecret` | API .NET user-secrets | No | Sandbox hosted checkout and signed webhook verification. `Environment` must select Sandbox (case insensitive); the webhook secret is distinct from the API secret. |
 | `SUPABASE_ACCESS_TOKEN`, `SUPABASE_DB_PASSWORD` | CLI/CI | No | Migration automation secrets. |
 
 Never commit a real `.env`, `.env.local`, `appsettings.Development.json`,
@@ -270,11 +313,18 @@ cookies, so closing a window is not a guaranteed logout.
 
 ## Known limitations
 
-- The API and analytics services are scaffolds only; no domain workflows are
-  implemented yet.
+- The API and analytics services have TROVE domain slices. The local Safepay
+  webhook secret and a temporary HTTPS tunnel are configured. One completed
+  Sandbox test-card payment was confirmed by the provider reporter and persisted
+  on its existing order. Signed synthetic webhook replay passed; a genuine
+  provider-originated webhook has not been observed. Quick Tunnel hostnames
+  expire and must be updated in Safepay Sandbox when regenerated.
 - The frontend still stores many marketplace records in browser-local storage.
 - Frontend browser tests under `tests/frontend` are legacy scripts that currently
   require Playwright and a locally installed Chrome path; they are not part of
   the standard startup path and will be migrated when auth flows move fully to
   Supabase SSR.
 - No CI workflow is configured yet.
+
+## BE-NPM-08 refinement manual pages (2026-12-10)
+Use `http://127.0.0.1:3000/dashboard/new-products/shipping` to set genuine seller delivery terms before checkout, `http://127.0.0.1:3000/new-products/checkout` for buyer delivery review, `http://127.0.0.1:3000/account/notifications` for persisted updates, `http://127.0.0.1:3000/account/orders` for saved orders, and `/account/orders/{orderId}` for a buyer-owned tracking timeline. Test COD with an independent buyer account. Do not start a new Safepay payment without project-lead approval. Reuse healthy ports 3000/5000/8000, identify ownership before any restart, and stop only temporary services started for the current task. See [refinement details](database/BE_NPM_08_REFINEMENT.md).

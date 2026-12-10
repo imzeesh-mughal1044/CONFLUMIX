@@ -184,7 +184,7 @@ public sealed class ProfileStore(NpgsqlDataSource? dataSource)
         command.Transaction = transaction;
         command.CommandText = """
             INSERT INTO app.app_user (auth_user_id, email, status, last_seen_at)
-            VALUES (@auth_user_id, @email, 'pending', now())
+            VALUES (@auth_user_id, @email, 'active', now())
             ON CONFLICT (auth_user_id) WHERE auth_user_id IS NOT NULL DO UPDATE
             SET email = EXCLUDED.email,
                 last_seen_at = now(),
@@ -210,6 +210,7 @@ public sealed class ProfileStore(NpgsqlDataSource? dataSource)
             UPDATE app.app_user
             SET auth_user_id = @auth_user_id,
                 email = @email,
+                status = CASE WHEN status = 'pending' THEN 'active' ELSE status END,
                 last_seen_at = now(),
                 updated_at = now()
             WHERE id = @id
@@ -234,6 +235,7 @@ public sealed class ProfileStore(NpgsqlDataSource? dataSource)
         command.CommandText = """
             UPDATE app.app_user
             SET email = @email,
+                status = CASE WHEN status = 'pending' THEN 'active' ELSE status END,
                 last_seen_at = now(),
                 updated_at = now()
             WHERE id = @id

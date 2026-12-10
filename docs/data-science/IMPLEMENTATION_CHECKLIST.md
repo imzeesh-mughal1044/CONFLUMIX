@@ -1,5 +1,23 @@
 # Data Science Enhancement Implementation Checklist
 
+## BE-NPM-08 / NPM-14 (2026-12-09)
+
+- [x] API selects only authenticated seller-store order rows, aggregated once
+  per order, then forwards bounded records to Python.
+- [x] Python parses dates, validates amount/quantity/status, removes duplicate
+  IDs, computes mean/median/population standard deviation, status counts and
+  ordered units. IQR upper outliers are reported only for at least eight
+  valid orders; outliers are not treated as fraud.
+- [x] Seller orders page shows compact descriptive statistics above the table
+  and retains the order detail timeline. Zero orders and analytics failure
+  have separate states. Two focused Python tests pass.
+- [x] Authenticated seller extraction of four bounded persisted test orders
+  returned available analysis; those records were later removed by guarded
+  cleanup. The analytics UI renders the resulting statistics, but direct
+  visual browser acceptance was not performed.
+- [ ] NPM-15 return/purchase-failure analysis is outside the current proven
+  dataset. No unsupported graph was introduced.
+
 ## BE-NPM-07 / NPM-02 and NPM-03 (2026-12-09)
 
 - [x] Browse analytical extraction now matches public published/sold-out and active-store eligibility,
@@ -112,3 +130,12 @@ database connectivity currently prevents post-publication count/chart verificati
 - [x] Authenticated live import created three tagged private drafts, persisted mapped Brand and authorized median-imputed values, rejected duplicate creation on replay, exported those drafts, and retained price-change/rollback audits with both original prices restored. Supabase MCP verified draft and audit rows.
 - [ ] Two-account BOLA and authenticated browser rendering of approved visualizations remain unverified: only one authorized demo account and no browser-control tool were available. Do not describe these as passed.
 - [ ] The available Data Science Word document explicitly identifies NPM-12 import/export quality, but no NPM-10 or NPM-11 labels were found in its extracted text. Do not invent their requirements; reconcile with the project lead's authoritative page-ID mapping when available.
+
+## BE-NPM-08 refinement Data Science (2026-12-10)
+- [x] Public product and approved price/availability analytics use active variant stock when variants exist, otherwise base listing stock. Order analytics continue to use persisted status and item rows.
+- [x] Cart additions and saved-product counts are labeled distinct interest, not purchases. Verified payment, reserved units and delivered fulfillment remain distinct states.
+- [x] No new graphs or unapproved analytical features were added. Python order analysis remains descriptive and does not label order values verified revenue.
+- [ ] Full bounded COD/fulfillment live data acceptance and authenticated chart rendering need separate evidence. See [refinement contract](../database/BE_NPM_08_REFINEMENT.md).
+
+### 2026-12-10 refinement data evidence
+The bounded COD test produced actual pending, cancelled and completed records with separate `not_collected` and `offline_recorded` payment states; test data were removed after acceptance. No graph or durable analytical claim was derived from temporary rows. The approved order-analysis unit functions passed two direct assertions; the full Python test collection could not run in the current global interpreter because it lacks project `httpx2`/pytest setup.
