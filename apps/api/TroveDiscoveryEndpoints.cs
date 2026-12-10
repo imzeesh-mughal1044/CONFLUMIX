@@ -64,7 +64,7 @@ public static class TroveDiscoveryEndpoints
               where child.mode='trove' and child.is_active
             ), eligible as (
               select p.id,p.store_id,p.section_id,p.title,p.description,p.price as original_price,
-                     case when p.status='sold_out' then 0 else p.stock_quantity end as stock_quantity,
+                     case when p.status='sold_out' then 0 else coalesce(variant_stock.quantity,p.stock_quantity) end as stock_quantity,
                      p.created_at,p.published_at,s.name as seller,
                      coalesce(c.name,cc.name) as category,loc.name as locality,
                      media.id as media_id,offer.price as offer_price,offer.name as promotion_label,
@@ -87,6 +87,8 @@ public static class TroveDiscoveryEndpoints
               left join ref.category c on c.id=p.category_id and c.mode='trove' and c.is_active
               left join app.seller_custom_category cc on cc.id=p.custom_category_id and cc.is_active
               left join ref.locality loc on loc.id=p.locality_id
+              left join lateral (select sum(v.stock_quantity)::integer as quantity from app.listing_variant v
+                where v.listing_id=p.id and v.is_active having count(*)>0) variant_stock on true
               left join lateral (
                 select m.id from app.product_media m join app.uploaded_asset a on a.id=m.asset_id
                   and a.deleted_at is null and a.bucket='product-media'
@@ -112,8 +114,8 @@ public static class TroveDiscoveryEndpoints
                 and (@category is null or p.category_id in (select id from category_tree) or cc.name=@category)
                 and (@seller is null or s.name=@seller)
                 and (@locality is null or loc.name=@locality)
-                and (@availability is null or (@availability='in-stock' and p.status='published' and p.stock_quantity>0)
-                     or (@availability='out-of-stock' and (p.status='sold_out' or p.stock_quantity=0)))
+                and (@availability is null or (@availability='in-stock' and p.status='published' and coalesce(variant_stock.quantity,p.stock_quantity)>0)
+                     or (@availability='out-of-stock' and (p.status='sold_out' or coalesce(variant_stock.quantity,p.stock_quantity)=0)))
                 and (@attribute is null or exists (select 1 from app.product_attribute_value a
                      where a.listing_id=p.id and ((a.value #>> '{}') ilike @attribute
                        or (jsonb_typeof(a.value)='array' and exists

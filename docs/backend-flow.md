@@ -1,5 +1,38 @@
 # CONFLUMIX Backend Flow
 
+## BE-NPM-08 purchase flow (2026-12-09)
+
+The final payment acceptance evidence is in
+[`database/BE_NPM_08_VERIFICATION.md`](database/BE_NPM_08_VERIFICATION.md).
+Faria's shared-contract handover is in
+[`database/CONFLUMIX_PAYMENTS_HANDOVER.md`](database/CONFLUMIX_PAYMENTS_HANDOVER.md).
+
+`/api/trove/cart` and item mutations require a Supabase JWT and immutable
+account ID. Checkout quote reads current listing/variant stock and exclusive
+promotion price. `POST /api/trove/checkout/orders` accepts a checkout UUID,
+expected amount, contact, address and COD/Safepay Sandbox selection; it
+revalidates a single-store cart in a serializable PostgreSQL transaction,
+locks listing stock, snapshots order items, decrements stock, and converts the
+cart. A buyer/key unique index prevents duplicate orders. COD starts
+`not_collected`; a store-scoped seller can record offline cash only after
+manual order completion. Safepay starts with a persisted pending order,
+payment record and attempt. The ASP.NET server creates the sandbox tracker and
+hosted checkout URL, with no payment instrument data stored locally.
+
+`POST /api/payments/safepay/webhook` accepts only correctly signed raw-body
+HMAC-SHA512 events and durably deduplicates their tokens. Missing webhook
+secret returns 503. A worker checks signed events against Safepay's reporter
+API before confirming tracker, PKR amount and currency. An authenticated buyer
+can also request server-side verification after returning from Safepay;
+the browser redirect alone never settles an order. A due reservation is
+released only after Safepay reports a terminal cancelled/expired tracker;
+ambiguous outcomes require reconciliation. The webhook route is not publicly
+reachable until the project lead sets up the HTTPS tunnel and signing secret.
+
+`GET /api/seller/trove/orders/analytics` extracts only the seller's own saved
+order rows and forwards them to Python's NPM-14 analysis. Missing Python
+service returns a service failure, not zero orders.
+
 ## BE-NPM-07 public discovery (2026-12-09)
 
 `GET /api/trove/discovery` returns `{items,total,page,pageSize}` using PostgreSQL
@@ -200,3 +233,6 @@ health, authenticated import/bulk previews, export, import-quality gateway and
 seller dashboard analytics passed read-only checks. Import execution and
 rollback persistence remain unverified.
 
+
+## BE-NPM-08 refinement (2026-12-10)
+Authenticated buyer checkout rechecks stock, seller exclusion, single-store cart, coverage, shipping policy version and total inside a serializable transaction. COD creates a shipment; Safepay creates one only after verified payment. Seller shipment transitions and notifications are version/ownership guarded. Private address, notification, saved-product, shipping and shipment routes are in `apps/api`; endpoint contracts and limits are in [BE_NPM_08_REFINEMENT.md](database/BE_NPM_08_REFINEMENT.md).

@@ -1,6 +1,81 @@
 # CONFLUMIX Frontend Workflow
 
+## 2026-12-09 — BE-NPM-08 purchase implementation checkpoint
+
+The current branch is `feature/trove-purchase-payments`; all changes remain
+uncommitted under the lead's permanent Git/GitHub restriction. The approved
+hosted migration `20261209143919_be_npm_08_checkout_payments` was applied to
+Supabase project `ddjwwkhvtcmuwkjjukbk`. It adds checkout idempotency and
+private mode-aware payment/attempt/event records. Verified grants: browser
+roles cannot SELECT `app.payment`; `conflumix_api_login` can INSERT. No test
+rows were inserted. API source now has authenticated cart, single-store
+transactional COD/Safepay checkout, buyer/seller order reads, seller status and
+COD settlement, signed Safepay webhook storage and independent tracker
+verification. Web purchase/cart/checkout/result and seller orders routes call
+these endpoints. NPM-14 Python order analysis is exposed through the seller
+API; the full analytics suite passed 20 tests.
+
+Checks run: .NET API build passed with zero warnings/errors; web TypeScript
+typecheck and Next production build passed; Python analytics passed 20 tests;
+web lint passed with no errors (remaining warnings are pre-existing). Unsigned webhook returned
+503 while its genuine secret was absent; unauthenticated cart, checkout quote
+and order API returned 401; optional webhook-only proxy returned 404 for an
+unrelated path. End-to-end authorized checkout, payment provider callback,
+webhook replay and browser flow remain unverified. No cloudflared/ngrok command
+was found on PATH. The lead must register the public HTTPS Sandbox endpoint
+and set its genuine webhook secret before signed webhook acceptance can be
+tested. A temporary API and proxy started during checks were gracefully
+stopped; existing analytics listener on 8000 was not touched.
+
 ## Purpose and current status
+
+## 2026-12-10 — BE-NPM-08 live payment and cleanup
+
+The project lead completed one genuine Safepay Sandbox test-card checkout.
+Safepay's reporter returned `TRACKER_ENDED` for the exact tracker and PKR
+amount. The API reporter parser was corrected to read the documented response
+shape, then the existing order, payment and attempt reached
+`sandbox_confirmed`. Repeated verification retained one payment, one attempt
+and one reserved stock unit. Buyer and seller reads returned the same scoped
+orders; an unrelated buyer could not read the paid order.
+
+Safepay appended `order_id` to a return URL that already carried a query string,
+and the frontend dev server had exited. The return path now embeds the order UUID;
+the legacy query parser tolerates the malformed old redirect. The result page
+loads authoritative order state from the API and does not process payment from
+redirect parameters. Both result routes returned HTTP 200 after restarting the
+frontend. API and frontend were separate processes; no evidence showed that the
+API restart caused the frontend exit. The current Cloudflare Quick Tunnel and
+route-only proxy accepted one signed synthetic event twice as one ignored DB
+event; invalid signatures returned 401 and unrelated routes 404. Safepay's
+Webhooks Log v2 was empty, so a genuine provider-originated webhook remains
+unverified. Provider reporter reconciliation supplied the paid state.
+
+After Supabase MCP reconnected, database-owner preflight matched exactly one
+temporary buyer, four orders, four payments, two attempts and one synthetic
+event. A guarded transaction restored only the two test units still reserved,
+removed those records, and the exact temporary Auth user was removed by the
+admin API. Readback returned zero test Auth/app users, orders and attempts.
+API build, frontend typecheck/build, 20 Python tests, and lint with zero errors
+passed. See `docs/database/BE_NPM_08_VERIFICATION.md` for the test matrix and
+remaining genuine-webhook limitation.
+
+Final COD audit on 2026-12-10 used a separate temporary buyer and one stocked
+listing. Same-key checkout returned one order, premature cash settlement and
+stale status writes returned 409, the seller advanced three fulfillment states,
+and one offline cash record was accepted only after completion. A repeated
+settlement returned 409. Buyer/seller order reads agreed. Guarded cleanup
+deleted the exact audit order, payment and account, restored one stock unit
+(49 → 50), and removed the Auth user. Supabase readback showed no audit rows.
+The current public route-only tunnel returned 404 for `/health` and 401 for an
+unsigned webhook POST. A genuine provider webhook was still absent from the
+Safepay log and database; its delivery cause cannot be proven from local data.
+The lead subsequently confirmed both saved event subscriptions are version
+`2.0.0`; this excludes a version mismatch but does not establish event creation
+or delivery. A hung owned Next.js dev process was restarted and `/new-products/cart`
+returned HTTP 200 afterward.
+`docs/database/CONFLUMIX_PAYMENTS_HANDOVER.md` records the shared contract for
+Faria without enabling other modes. No second Sandbox payment was initiated.
 
 2026-12-08 BE-TSM-03 replaces fixtures in FORGE landing/browse/public details with ASP.NET/PostgreSQL discovery, bounded URL pagination, active reference filters and backend availability. Public owner flags reuse JWT identity; draft/privacy restrictions remain server-side. Browse descriptive statistics and charts use FastAPI/Pandas/NumPy over all filtered rows. Public solver attachment access remains undefined and owner-only storage is preserved. See docs/database/BE_TSM_03_VERIFICATION.md for definitions, actual tests and pending live acceptance.
 
@@ -501,3 +576,31 @@ to four structured attributes and a short description preview; the complete
 description and specification list remain below the overview. This changed only
 frontend presentation. TypeScript validation passed. Browser visual acceptance
 remains pending.
+### 2026-12-10 — TROVE order page layout
+
+Styled both `/account/orders` and `/dashboard/new-products/orders` using the existing CONFLUMIX palette and page patterns. The shared account orders component previously had no CSS for its `account-records-*` structure. The added styles give its header, summary, tabs, filters, saved order cards and empty states a responsive layout. The seller orders page now has clearer summary, analysis, filter, table and mobile card spacing. This is presentation only; order and payment behavior is unchanged. The stylesheet parsed successfully with the installed Lightning CSS parser.
+
+### 2026-12-10 — BE-NPM-08 purchase refinement
+Added private shipping policy, delivery snapshots, shipment events, saved addresses, persistent notifications and persisted TROVE saved-product endpoints. Checkout rechecks policy version, coverage, charge and stock; COD shipment is created at placement, digital shipment only after provider confirmation. Seller fulfillment is a guarded state machine with manual events, delay revision and buyer timeline. Hosted migration applied and private role grants verified; API build and frontend typecheck passed, and new authenticated read routes returned 200. No new digital payment was initiated. COD end-to-end, visual and two-buyer concurrency checks remain to be recorded before marking acceptance complete. See `docs/database/BE_NPM_08_REFINEMENT.md`.
+
+### 2026-12-10 — BE-NPM-08 refinement COD acceptance
+A temporary buyer and temporary shipping policy exercised two one-unit COD orders. Reservation, idempotent replay, cancellation restoration, saved address/product, seller milestone and delay history, buyer tracking, offline settlement idempotency and notification read persistence passed. The first seller update exposed an ambiguous SQL `status` reference; the qualified query was rebuilt and the same order completed. Guarded SQL and Auth cleanup removed all test records, restored stock to one and removed the temporary policy. No new digital payment. Two-buyer race and visual browser review remain open.
+
+### 2026-12-10 — two-buyer last-unit race
+Two temporary buyers concurrently placed COD orders for the same final unit. One succeeded (201), one conflicted (409), and stock reached zero once. The losing buyer could not read winner tracking; the buyer could not write seller fulfillment. Cancellation restored one unit. Guarded database/Auth cleanup removed exact test records and temporary policy; hosted postflight showed zero test rows and stock one.
+
+### 2026-12-11 — TROVE seller listings presentation
+
+The seller products page now switches between a compact list and responsive card grid, opening in list view. Both use the existing owner-scoped listing API and retain filters, low-stock alert editing and product actions. TypeScript validation passed; no API, database or analytics contract changed. Authenticated visual browser review is pending.
+
+### 2026-12-11 — checkout delivery-state and list layout correction
+
+The screenshot exposed a broad input CSS selector that enlarged the save-address checkbox and a disabled payment action that still looked active. Checkout now shows a specific seller-delivery setup state, invalidates old quotes when the city changes, and renders disabled actions clearly. The seller list status badge and columns no longer stretch across adjacent fields. Seller delivery coverage and charge remain required before order placement or Safepay; no payment was initiated and no shipping policy was fabricated. Frontend typecheck and CSS parsing passed; authenticated visual review remains pending.
+
+### 2026-12-11 — seller order detail form layout
+
+The seller fulfillment panel now presents courier fields and revised delivery dates in a responsive grid, with readable notes and a separate delivery-delay section. Fulfillment and delay notes use separate state so text from one action is never submitted in the other. No API or database change; authenticated visual review remains pending.
+
+### 2026-12-11 — shared buyer actions in global navbar
+
+Expanded PublicShell without replacing its brand layout. Added saved, cart, orders and account actions. Cart count sums persisted cart quantities; saved count combines persisted TROVE records and account-scoped prototype saves; notification count retains persisted plus prototype unread sources. Counts refresh on mutations, focus and a short polling interval. Seller access still comes from the backend profile. No API, database or analytics change; visual review remains pending.

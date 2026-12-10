@@ -1,5 +1,35 @@
 # Conflumix Security
 
+## BE-NPM-08 purchase and payment checkpoint (2026-12-09)
+
+The TROVE cart, checkout and order endpoints require a validated Supabase JWT,
+resolve immutable account ownership on the server, and use parameterized SQL.
+Checkout rechecks listing eligibility and money in a serializable transaction;
+stock updates are conditional and a buyer/checkout-key unique index prevents
+duplicate orders. Seller order access resolves the owned TROVE store. COD is
+`not_collected` until a seller records offline cash after completion.
+
+Safepay is sandbox-only and the API secret stays in .NET user-secrets. The
+webhook uses HMAC-SHA512 over the raw body with constant-time comparison,
+rejects an absent signing secret with 503 and persists signed event IDs in a
+private table with a unique constraint. No browser role can SELECT the payment
+tables. Payment confirmation additionally checks the provider tracker, PKR
+amount and currency through a server-to-server call. A return URL alone cannot
+confirm payment. The optional tunnel helper returns 404 outside the webhook
+route. A Sandbox webhook secret and route-only HTTPS tunnel are configured;
+the public route rejects unsigned requests with 401 and unrelated routes with
+404. One real Sandbox test-card payment was confirmed through the provider
+reporter and persisted. A genuine provider-originated webhook remains
+unobserved, so provider delivery is not an accepted test result.
+
+Build/typecheck, authenticated concurrent COD checkout, stale fulfillment and
+duplicate settlement rejection, synthetic signed webhook replay, provider
+reporter recovery, unauthenticated endpoint 401, HTTPS tunnel isolation and
+payment-table grant checks have been run. A direct browser visual pass and
+genuine provider-originated webhook delivery remain unverified. The runtime
+role deliberately has no DELETE grant on private payment tables; bounded test
+cleanup used the database-owner management connection and exact row guards.
+
 > Source: `Conflumix_Security.docx`. This is the team's security checklist for the Computer Networks project. Its controls are requirements and review items; their presence here does not establish that they are implemented or verified.
 
 ## 1. SECURE DEVELOPMENT & CODE HYGIENE
@@ -1592,3 +1622,6 @@
 - Resolve critical security issues before considering the application ready.
 - Document remaining issues and their possible mitigations.
 - Confirm that the final security review has been completed.
+
+## BE-NPM-08 refinement (2026-12-10)
+Recipient-scoped notifications and addresses, seller-owned shipping and shipment updates, policy-version quote checks, serializable inventory reservation, and private table grants extend the security boundary. Neither return URL parameters nor client-entered totals settle payments. The webhook-only proxy remains route isolated. See [implementation and limitations](database/BE_NPM_08_REFINEMENT.md) and [security tracker](security/SECURITY_IMPLEMENTATION_TRACKER.md).

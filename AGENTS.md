@@ -215,6 +215,10 @@ For every backend development group and each marketplace (including work by Fari
 
 Apply this to every CONFLUMIX backend development group and any local integration test. Before starting local services, inspect ports 3000 (web), 5000 (API), and 8000 (analytics), identify the owning processes, and check whether existing CONFLUMIX services are healthy. Reuse healthy services where appropriate; do not start duplicate instances. Never terminate an unrelated process or a service started by another developer. Keep track of processes started for the current task. After implementation and testing, gracefully stop only those temporary processes you started, unless the project lead explicitly asks that they remain running. Include the final service health/status and occupied ports in every completion report.
 
+## 22. Permanent Git and GitHub restriction
+
+The project lead exclusively controls repository-state and remote Git operations. Agents may use read-only local inspection (`git status`, `git diff`, `git log`, `git branch --show-current`) and edit working-tree files on the current branch. Never execute `git push`, `pull`, `fetch`, `commit`, `add`, `merge`, `rebase`, `reset`, `stash`, `checkout`, `switch`, branch creation/deletion, history changes, pull-request operations, or deployments through CLI, MCP, API, or another tool. Do not request elevation to bypass this restriction. Leave changes uncommitted for project-lead review. This applies to every future development group; approved non-destructive Supabase migrations and sandbox integration testing remain authorized.
+
 
 ## Reference documents
 
@@ -228,6 +232,20 @@ Apply this to every CONFLUMIX backend development group and any local integratio
 - [Shared project context (scaffold-era status is stale)](docs/context.md)
 
 Published TROVE product media remains in the private `product-media` bucket. Public catalogue, detail and storefront images must be delivered through the ASP.NET media proxy using a server-only Supabase secret; never make that bucket public or expose the secret in `NEXT_PUBLIC_*`. Drafts and verification documents remain private.
+
+## 23. BE-NPM-08 purchase implementation checkpoint
+
+The 2026-12-09 hosted migration adds private mode-aware payment records,
+Safepay Sandbox attempts/events and TROVE checkout idempotency. Cart,
+single-store COD/Safepay checkout, order reads, seller fulfillment/COD
+settlement, signed webhook storage, provider verification and NPM-14 order
+statistics are implemented in source. A genuine Sandbox test-card payment was
+confirmed from Safepay's reporter and persisted on the existing order without
+duplicate stock adjustment. Signed synthetic webhook replay and route isolation
+passed; no genuine provider-originated webhook was observed. Temporary buyer,
+order and payment test records were removed through guarded cleanup. The
+temporary Quick Tunnel hostname is session-specific. Earlier scaffold/prototype status passages above are
+historical; inspect current source and `workflow.md` for actual evidence.
 
 
 

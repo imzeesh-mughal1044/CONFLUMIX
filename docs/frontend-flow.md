@@ -1,5 +1,23 @@
 # CONFLUMIX Frontend Flow
 
+## BE-NPM-08 purchase flow (2026-12-09)
+
+TROVE product detail now calls the authenticated cart API for Buy now and Add
+to cart. `/new-products/cart` manages persisted cart lines;
+`/new-products/checkout` displays a fresh server quote and requires explicit
+COD or Safepay Sandbox selection plus delivery details. A changed quote blocks
+order creation and requires review. `/new-products/checkout/result` reads the
+saved order; for pending sandbox payments it requests independent provider
+verification and polls the saved status. It never treats the browser return as
+payment success. `/account/orders` includes authorized persisted TROVE orders
+and labels earlier browser-only records separately. Seller order list/details
+now use protected API records, with manual fulfillment and COD settlement
+actions. Other marketplace prototype records remain distinct.
+
+Safepay is sandbox-only. No card information is collected in CONFLUMIX. The
+webhook endpoint still needs the genuine sandbox signing secret and a public
+HTTPS tunnel for end-to-end testing; see `DEVELOPMENT.md`.
+
 ## BE-NPM-07 public discovery (2026-12-09)
 
 `/new-products` loads recent published products and active standard categories from
@@ -197,3 +215,18 @@ bounded specification summary and short description preview, linking to the full
 seller description and complete structured specifications below. These are
 presentation changes to the existing public product data contract.
 
+
+## BE-NPM-08 refinement (2026-12-10)
+TROVE buyers use `/new-products/cart` → `/new-products/checkout` with structured address, saved address choice, delivery quote and policy version → `/new-products/checkout/result` → `/account/orders/[orderId]` tracking. Sellers configure `/dashboard/new-products/shipping`, view actionable order and unread notification badges, and record shipment milestones in order detail. Shared `/account/notifications` reads recipient-scoped persisted events; RELAY/FORGE prototype activity remains browser-local. See [refinement contract](database/BE_NPM_08_REFINEMENT.md).
+
+## TROVE seller catalogue views (2026-12-11)
+`/dashboard/new-products/products` offers a compact list and a responsive grid over the same owner-scoped product response. The page opens in list view; search, status, availability, sort, stock-alert editing and existing listing links work in either view. This is a frontend presentation change with no new analytical metric or API contract.
+
+## TROVE checkout blocked state and catalogue alignment (2026-12-11)
+Checkout now renders the save-address checkbox at native control size, marks an unavailable payment button visibly disabled, and explains when the seller has not saved delivery coverage and charges. A city edit invalidates the prior quote until the API confirms new coverage. The seller catalogue list keeps status badges content-sized and aligns row fields consistently. A buyer still cannot pay before the seller saves actual shipping terms; no default charge or coverage is invented.
+
+## TROVE seller order detail form layout (2026-12-11)
+The fulfillment panel on `/dashboard/new-products/orders/[orderId]` now uses scoped, responsive form styles for courier details, the optional fulfillment note and revised delivery dates. The delivery-delay reason is independent from the fulfillment note so each action submits only its own text. API and database contracts are unchanged.
+
+## Shared authenticated navbar (2026-12-11)
+The existing PublicShell header now links account-scoped saved items, persisted TROVE cart, shared order history and notifications. Badges show positive counts from their existing services; unavailable counts are omitted. The account menu contains profile, saved items, orders, settings and sign out. The responsive menu retains marketplace, search, locality and buyer actions alongside the seller entry point; the seller sidebar is independent.

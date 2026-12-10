@@ -17,7 +17,7 @@ export function ProductLanding() {
   const [categories,setCategories]=useState<PublicTroveCategory[]>([]);
   const [catalogueError, setCatalogueError] = useState(false);
   const [loading,setLoading]=useState(true);
-  useEffect(()=>{let active=true;void Promise.all([discoverTroveProducts({pageSize:5}),listTroveCategories()]).then(([result,taxonomy])=>{if(active){setCatalogue(result.items.map(toProduct));setCategories(taxonomy);setCatalogueError(false);}}).catch(()=>{if(active)setCatalogueError(true);}).finally(()=>{if(active)setLoading(false);});return()=>{active=false;};},[]);
+  useEffect(()=>{let active=true;const refresh=()=>{if(document.hidden)return;void Promise.all([discoverTroveProducts({pageSize:5}),listTroveCategories()]).then(([result,taxonomy])=>{if(active){setCatalogue(result.items.map(toProduct));setCategories(taxonomy);setCatalogueError(false);}}).catch(()=>{if(active)setCatalogueError(true);}).finally(()=>{if(active)setLoading(false);});};refresh();window.addEventListener("focus",refresh);return()=>{active=false;window.removeEventListener("focus",refresh)};},[]);
   const recent = catalogue;
   function submit(event: FormEvent) { event.preventDefault(); router.push(`/new-products/browse${query.trim() ? `?q=${encodeURIComponent(query.trim())}` : ""}`); }
   if (catalogueError) return <PublicShell><main className="page-container" role="alert"><h1>Product catalogue unavailable</h1><p>We could not load products right now. Please try again later.</p></main></PublicShell>;

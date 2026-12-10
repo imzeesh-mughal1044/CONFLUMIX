@@ -1,5 +1,23 @@
 # CONFLUMIX - Repository Structure
 
+## BE-NPM-08 additions (2026-12-09)
+
+`docs/database/CONFLUMIX_PAYMENTS_HANDOVER.md` records the private shared
+payment schema and extension boundary for RELAY, FORGE and HAVEN; it adds no
+other-mode payment workflow.
+
+`apps/api/TroveCartEndpoints.cs`, `TroveCheckoutEndpoints.cs` and
+`TroveOrderEndpoints.cs` handle authenticated TROVE purchase records.
+`SafepaySandboxClient.cs`, `SafepayWebhookEndpoints.cs` and
+`SafepayEventWorker.cs` contain the sandbox provider boundary and verified
+webhook processing. `apps/web/src/services/trove-commerce-api.ts` is the
+typed buyer/seller API client; cart, checkout, result and seller order
+components use it. `services/analytics/src/order_analysis.py` computes NPM-14
+statistics. `supabase/migrations/20261209143919_be_npm_08_checkout_payments.sql`
+is applied to the hosted project; it adds private shared payment, sandbox
+attempt/event tables and order checkout fields. `scripts/safepay_webhook_proxy.py`
+is an optional local webhook-only forwarding aid.
+
 BE-NPM-07 adds `apps/api/TroveDiscoveryEndpoints.cs` for public bounded search,
 taxonomy and facets, and `tests/integration/be_npm_07_public.ps1` for read-only
 hosted-data acceptance. Public route adapters use `src/services/public-product-api.ts`.
@@ -168,3 +186,6 @@ BE-NPM-06 additions: `apps/api/TrovePromotionEndpoints.cs` (seller-scoped promot
 - Analytics is a separate Python service; frontend must not use it as a backend substitute.
 - Do not commit secrets or populated `.env` files.
 - Keep the four marketplace modes unified inside one platform.
+
+## BE-NPM-08 refinement (2026-12-10)
+`apps/api` now includes owner-scoped address, notification, TROVE shipping, saved-product, checkout, and shipment endpoints. `app.store_shipping_policy`, `app.shipment`, and `app.shipment_event` are hosted via migration `20261210180000_be_npm_08_fulfillment_notifications.sql`. The implementation and limits are in [BE_NPM_08_REFINEMENT.md](database/BE_NPM_08_REFINEMENT.md).
