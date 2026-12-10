@@ -198,15 +198,11 @@ app.MapTrovePublicProductEndpoints();
 app.MapTroveDiscoveryEndpoints();
 app.MapSellerReviewEndpoints();
 app.MapTroveAnalyticsEndpoints();
-app.MapSafepayWebhookEndpoints();
-app.MapTroveCartEndpoints();
-app.MapTroveCheckoutEndpoints();
-app.MapTroveOrderEndpoints();
-app.MapNotificationEndpoints();
-app.MapAddressEndpoints();
-app.MapTroveSavedEndpoints();
-app.MapTroveShippingEndpoints();
-app.MapTroveShipmentEndpoints();
+app.MapTaskEndpoints();
+app.MapTaskAttachmentEndpoints();
+app.MapTaskPublisherEndpoints();
+app.MapTaskDiscoveryEndpoints();
+app.MapTaskProposalEndpoints();
 
 app.Run();
 

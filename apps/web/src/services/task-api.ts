@@ -77,6 +77,15 @@ export function getPublisherTasks() { return request<PublisherTask[]>("/api/task
 export function closePublisherTask(task: Pick<PublisherTask,"id"|"version">) { return request<{id:string;status:string;version:number}>(`/api/tasks/${task.id}/close`, {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({version:task.version})}); }
 export type PublisherAnalytics = { cohortSize:number; metrics:Record<string,number|null>; statuses:{label:string;value:number}[]; proposalHistogram:{label:string;value:number}[]; durationHistogram:{label:string;value:number}[]; activity:{label:string;published:number;completed:number}[]; durationSampleSize:number };
 export function getPublisherAnalytics() { return request<PublisherAnalytics>("/api/tasks/mine/analytics"); }
+export type PersistedProposal = { id:string; taskId:string; status:"pending"|"accepted"|"rejected"|"withdrawn"|"completed"; approach:string; experience:string|null; completionDate:string|null; proposedCompensation:number|null; currency:string; submittedAt:string|null; withdrawnAt:string|null; createdAt:string; taskTitle:string; taskSlug:string; taskStatus:string; ownerName:string; solverName:string|null; assignmentId:string|null; assignmentStatus:string|null };
+export type ProposalPage = { items:PersistedProposal[]; total:number; page:number; pageSize:number; statusSummary:Record<string,number> };
+export type PersistedProposalInput = { approach:string; experience?:string; completionDate:string; proposedCompensation:number };
+export function submitPersistedProposal(taskId:string,input:PersistedProposalInput){return request<PersistedProposal>(`/api/tasks/${encodeURIComponent(taskId)}/proposals`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(input)});}
+export function getMyPersistedProposals(status?:string){return request<ProposalPage>(`/api/tasks/proposals${status&&status!=="all"?`?status=${encodeURIComponent(status)}`:""}`);}
+export function withdrawPersistedProposal(id:string){return request<{id:string;status:string}>(`/api/tasks/proposals/${encodeURIComponent(id)}/withdraw`,{method:"PATCH"});}
+export function getTaskProposals(taskId:string,status?:string){return request<ProposalPage>(`/api/tasks/${encodeURIComponent(taskId)}/proposals${status&&status!=="all"?`?status=${encodeURIComponent(status)}`:""}`);}
+export function rejectTaskProposal(taskId:string,proposalId:string){return request<{id:string;status:string}>(`/api/tasks/${encodeURIComponent(taskId)}/proposals/${encodeURIComponent(proposalId)}/reject`,{method:"POST"});}
+export function selectTaskProposal(taskId:string,proposalId:string){return request<{id:string;status:string}>(`/api/tasks/${encodeURIComponent(taskId)}/proposals/${encodeURIComponent(proposalId)}/select`,{method:"POST"});}
 export function listTaskAttachments(id: string) { return request<TaskAttachment[]>(`/api/tasks/${encodeURIComponent(id)}/attachments`); }
 export function uploadTaskAttachment(id: string, file: File) {
   const body = new FormData(); body.append("file", file);

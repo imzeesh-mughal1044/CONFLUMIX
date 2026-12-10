@@ -1,5 +1,29 @@
 # CONFLUMIX Security Implementation Tracker
 
+## FORGE notification migration preflight follow-up - 2026-12-10
+
+User authorization to deploy the reference-data fix is recorded, but the available `conflumix_api_login` cannot inspect migration history (`42501`) and no authenticated migration connector/CLI or migrator credential is configured. No migration was applied and no runtime grant was elevated. The new `tests/backend/ForgeNotificationChecks` uses a READ ONLY transaction to inspect reference codes, recipient/source integrity, persisted counts and duplicate groups; this is distinct from authenticated retrieval isolation or event-mutation testing. Hosted migration status and missing-type postflight remain blocked until approved migration access is supplied. See [deployment decisions and evidence](../database/BE_TSM_04_05_NOTIFICATION_VERIFICATION.md).
+
+## BE-TSM-04/05 notification investigation - 2026-12-10
+
+Read-only restricted-role queries verified three receipt/selection notifications with correct publisher/solver recipient relationships, null read timestamps and zero duplicate recipient/type/source groups. Shared notification page/bell use browser-local activity; no persisted list/mark-read API was found, so authenticated retrieval isolation remains unimplemented/unverified. Missing rejection/withdrawal reference codes were confirmed; migration history access returned `42501` and no migration was applied. Selection now creates rejection notices from only newly rejected pending rows inside the existing transaction, guarded by the deployed type lookup. Details, record IDs, deployment limitations and Zeeshan handoff: [verification](../database/BE_TSM_04_05_NOTIFICATION_VERIFICATION.md). Existing owner checks and JWT authentication are preserved; no grants or hosted writes changed.
+
+## BE-TSM-05 assignment inspection - 2026-12-10
+
+Live read-only inspection confirmed an accepted proposal, active assignment and `solver_selected` task, matching task/solver/owner references and exactly one assignment. Source selection verifies JWT-derived publisher ownership and lifecycle, locks rows and commits all selection writes in one transaction. See [record evidence and limits](../database/BE_TSM_05_ASSIGNMENT_VERIFICATION.md). The workroom still uses browser-local records and prototype email/name checks; participant-authorized persisted workroom retrieval is pending BE-TSM-06. No new concurrency, fault-injection or cross-account browser test was performed. No application authorization, credentials, grants or hosted records changed in this investigation.
+
+## FORGE integration restoration — 2026-12-10
+
+`Program.cs` maps the existing FORGE endpoint families again after PR #16 omitted them. Public discovery/references remain anonymous; `/api/tasks/mine` and `/api/auth/me` correctly returned 401 without a bearer token. No authentication, CORS, role, schema, grant, or migration change was made. Authenticated two-account acceptance remains pending.
+
+### BE-TSM-04 / BE-TSM-05 persistent proposal boundary â€” 2026-12-10
+
+`TaskProposalEndpoints.cs` requires validated bearer identity for each proposal operation, resolves internal accounts through `ProfileStore`, derives solver/publisher identity from that account, validates bounded input, and uses parameterized Npgsql commands. Row locks, transactions, `uq_proposal_open_solver_task`, and assignment unique constraints protect duplicate proposals and conflicting selections. Local anonymous list/submit checks returned HTTP 401 and `/health/db` returned HTTP 200. No secret, role, schema, grant, or migration changed.
+
+The repository notification-type migration for `proposal_withdrawn` and `proposal_rejected` was deliberately not applied. An authorized maintainer must confirm its deployed status before withdrawal/rejection notifications are considered verified; the foreign key must not be bypassed. Authenticated two-account authorization, write, conflict, and notification tests remain pending.
+
+Correction follow-up, 2026-12-10: the proposal notification insert now writes only when the controlled `ref.notification_type` record exists. This preserves the foreign-key model and prevents an unavailable optional notification code from rolling back the authorized, locked proposal transition. It does not create a reference row, weaken authorization, or make notification delivery verified; applying the reviewed reference-data migration remains a separate authorized deployment action.
+
 ## BE-NPM-07 public catalogue (2026-12-09)
 
 The public API projects published or sold-out products only from active TROVE stores and active
