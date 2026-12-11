@@ -3,9 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { PublicShell } from "@/components/public/public-shell";
-import { reuseAttributeDefinitions } from "@/data/reuse-attributes";
 import { localities } from "@/data/marketplace";
 import { readAuthSession, type AuthSession } from "@/lib/auth";
 import { getEditableReuseListing, saveReuseListing } from "@/services/reuse";
@@ -37,6 +36,7 @@ type FormState = {
   defects: string;
   sellerNotes: string;
   handoverMethods: string[];
+  paymentMethods: NonNullable<ReuseListing["paymentMethods"]>;
   attributes: Record<string, string>;
   repairs: ReuseRepairDisclosure[];
   media: ReuseListing["media"];
@@ -61,6 +61,7 @@ const blank: FormState = {
   defects: "",
   sellerNotes: "",
   handoverMethods: [],
+  paymentMethods: [],
   attributes: {},
   repairs: [],
   media: [],
@@ -90,6 +91,7 @@ const toForm = (item: ReuseListing): FormState => ({
   defects: (item.defects ?? []).join("\n"),
   sellerNotes: item.sellerNotes ?? "",
   handoverMethods: item.handoverMethods,
+  paymentMethods: item.paymentMethods ?? [],
   attributes: Object.fromEntries(
     item.attributes.map((value) => [value.label, value.value]),
   ),
@@ -106,16 +108,23 @@ export function ReuseListingForm({
 }) {
   const router = useRouter(),
     fileRef = useRef<HTMLInputElement>(null),
+    pendingId = useRef<string | null>(null),
     [session, setSession] = useState<AuthSession | null>(null),
     [data, setData] = useState<FormState>(blank),
     [original, setOriginal] = useState<ReuseListing | null>(null),
     [categories, setCategories] = useState<string[]>([]),
+    [categoryIds, setCategoryIds] = useState<Record<string, string>>({}),
+    [definitions, setDefinitions] = useState<CategoryAttribute[]>([]),
+    [pendingDefinitions, setPendingDefinitions] = useState<CategoryAttribute[]>([]),
+    [storeName, setStoreName] = useState("Seller"),
     [ready, setReady] = useState(false),
     [blocked, setBlocked] = useState(""),
     [errors, setErrors] = useState<Record<string, string>>({}),
     [notice, setNotice] = useState(""),
     [preview, setPreview] = useState(false),
     [saving, setSaving] = useState(false),
+    [draggedMediaId, setDraggedMediaId] = useState<string | null>(null),
+    [dragTargetMediaId, setDragTargetMediaId] = useState<string | null>(null),
     [categoryPending, setCategoryPending] = useState<string | null>(null);
   useEffect(() => {
     let active = true;
@@ -149,28 +158,25 @@ export function ReuseListingForm({
         setReady(true);
         return;
       }
+      if (mode === "create") {
+        const key = `conflumix:reuse:pending:${current.email.toLowerCase()}`;
+        const pending = sessionStorage.getItem(key);
+        if (pending && /^[0-9a-f-]{36}$/i.test(pending)) {
+          try {
+            const saved = await getOwnedReuseListing(pending, current.email, resolvedStoreName);
+            if (saved.lifecycle === "draft") { pendingId.current = saved.id; setOriginal(saved); setData(toForm(saved)); router.replace(`/reuse/sell/${saved.id}/edit`); return; }
+          } catch { sessionStorage.removeItem(key); }
+        }
+      }
       if (mode === "edit") {
         if (!itemId || !/^[a-z0-9-]+$/i.test(itemId)) {
           setBlocked("This listing identifier is invalid.");
           setReady(true);
           return;
         }
-        const item = getEditableReuseListing(itemId);
-        if (!item) {
-          setBlocked("The requested Reuse listing was not found.");
-          setReady(true);
-          return;
-        }
-        if (
-          !item.ownerEmail ||
-          item.ownerEmail.toLowerCase() !== current.email.toLowerCase()
-        ) {
-          setBlocked(
-            "You are not authorized to edit this listing. Fixture listings have no editable owner context.",
-          );
-          setReady(true);
-          return;
-        }
+        let item: ReuseListing;
+        try { item = await getOwnedReuseListing(itemId, current.email, resolvedStoreName); }
+        catch (cause) { setBlocked(cause instanceof Error ? cause.message : "The requested RELAY listing was not found."); setReady(true); return; }
         if (item.lifecycle !== "draft" && item.status !== "Active") {
           setBlocked(
             `This ${item.status.toLowerCase()} listing is read-only because no supported edit transition exists for its current state.`,
@@ -194,6 +200,13 @@ export function ReuseListingForm({
       active = false;
     };
   }, [itemId, mode, router]);
+  useEffect(() => {
+    let active = true;
+    const id = categoryIds[data.category];
+    if (!id) { queueMicrotask(() => { if (active) setDefinitions([]); }); return () => { active = false; }; }
+    void getEffectiveReuseAttributes(id).then((fields) => { if (active) setDefinitions(fields); }).catch(() => { if (active) setErrors((current) => ({ ...current, category: "Category fields could not be loaded." })); });
+    return () => { active = false; };
+  }, [categoryIds, data.category]);
   const dirty =
     ready &&
     !blocked &&
@@ -209,33 +222,43 @@ export function ReuseListingForm({
     window.addEventListener("beforeunload", warn);
     return () => window.removeEventListener("beforeunload", warn);
   }, [dirty]);
-  const definitions = useMemo(
-    () => reuseAttributeDefinitions[data.category] ?? [],
-    [data.category],
-  );
   function update<K extends keyof FormState>(key: K, value: FormState[K]) {
     setData((current) => ({ ...current, [key]: value }));
     setErrors((current) => ({ ...current, [key]: "" }));
     setNotice("");
   }
-  function chooseCategory(value: string) {
+  function reorderMedia(sourceId: string, targetId: string) {
+    if (sourceId === targetId) return;
+    const next = [...data.media];
+    const from = next.findIndex((image) => image.id === sourceId);
+    const to = next.findIndex((image) => image.id === targetId);
+    if (from < 0 || to < 0) return;
+    next.splice(to, 0, ...next.splice(from, 1));
+    update("media", next);
+  }
+  async function chooseCategory(value: string) {
+    let next: CategoryAttribute[] = [];
+    try { if (value) next = await getEffectiveReuseAttributes(categoryIds[value]); }
+    catch { setErrors((current) => ({ ...current, category: "Category fields could not be loaded." })); return; }
     const incompatible = Object.keys(data.attributes).filter(
       (key) =>
         data.attributes[key] &&
-        !(reuseAttributeDefinitions[value] ?? []).some(
+        !next.some(
           (field) => field.label === key,
         ),
     );
     if (incompatible.length) {
+      setPendingDefinitions(next);
       setCategoryPending(value);
       return;
     }
+    setDefinitions(next);
     update("category", value);
   }
   function confirmCategory() {
     if (!categoryPending) return;
     const allowed = new Set(
-      (reuseAttributeDefinitions[categoryPending] ?? []).map(
+      pendingDefinitions.map(
         (field) => field.label,
       ),
     );
@@ -246,6 +269,7 @@ export function ReuseListingForm({
       ),
     );
     update("category", categoryPending);
+    setDefinitions(pendingDefinitions);
     setCategoryPending(null);
   }
   async function chooseMedia(event: React.ChangeEvent<HTMLInputElement>) {
@@ -257,16 +281,10 @@ export function ReuseListingForm({
       }));
       return;
     }
-    if (
-      files.some(
-        (file) =>
-          !["image/jpeg", "image/png", "image/webp"].includes(file.type),
-      )
-    ) {
+    if (files.some((file) => !["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 5 * 1024 * 1024)) {
       setErrors((value) => ({
         ...value,
-        media:
-          "Use JPEG, PNG, or WebP photos. Repository media rules do not define a file-size limit.",
+        media: "Use JPEG, PNG, or WebP photos no larger than 5 MB each.",
       }));
       return;
     }
@@ -293,10 +311,10 @@ export function ReuseListingForm({
   }
   function validate(publish: boolean) {
     const next: Record<string, string> = {};
-    if (!data.title.trim()) next.title = "Enter a product title.";
+    if (publish && !data.title.trim()) next.title = "Enter a product title.";
     if (publish && data.description.trim().length < 20)
       next.description = "Enter at least 20 characters describing the item.";
-    if (!data.category) next.category = "Choose a configured main category.";
+    if (publish && !data.category) next.category = "Choose a configured main category.";
     if (publish && !reuseConditions.includes(data.condition))
       next.condition = "Choose a valid condition.";
     if (
@@ -315,9 +333,11 @@ export function ReuseListingForm({
       next.media = "A listing can contain up to 20 photos.";
     if (publish && !data.handoverMethods.length)
       next.handoverMethods = "Choose at least one handover method.";
+    if (publish && !data.paymentMethods.length)
+      next.paymentMethods = "Choose Cash on Delivery or Safepay.";
     if (publish)
       definitions
-        .filter((field) => field.required)
+        .filter((field) => field.isRequired)
         .forEach((field) => {
           if (!data.attributes[field.label]?.trim())
             next[`attribute-${field.id}`] = `${field.label} is required.`;
@@ -331,7 +351,7 @@ export function ReuseListingForm({
     const now = new Date().toISOString(),
       price = Number(data.price) || 0;
     return {
-      id: original?.id ?? `reuse-${crypto.randomUUID()}`,
+      id: original?.id ?? pendingId.current ?? crypto.randomUUID(),
       title: data.title.trim() || "Untitled draft",
       description: data.description.trim(),
       category: data.category,
@@ -348,12 +368,10 @@ export function ReuseListingForm({
       availability: original?.availability ?? "Available",
       sellerType:
         original?.sellerType ??
-        (readSellerSetup().sellerType === "business"
-          ? "Local Business"
-          : "Individual"),
+        "Individual",
       sellerName:
         original?.sellerName ??
-        (readSellerSetup().storeName || session?.fullName || "Seller"),
+        (storeName || session?.fullName || "Seller"),
       sellerVerification: original?.sellerVerification ?? "Unverified",
       image: data.media[0]?.src,
       media: data.media,
@@ -371,6 +389,7 @@ export function ReuseListingForm({
         .map(([label, value]) => ({ label, value })),
       sellerNotes: data.sellerNotes || undefined,
       handoverMethods: data.handoverMethods,
+      paymentMethods: data.paymentMethods,
       repairHistory: data.repairs,
       priceHistory:
         original && original.askingPrice !== price
@@ -387,24 +406,34 @@ export function ReuseListingForm({
       lifecycle,
       updatedAt: original?.updatedAt,
       version: original?.version,
-      demo: true,
+      demo: false,
     };
   }
-  function save(lifecycle: "draft" | "published") {
+  async function save(lifecycle: "draft" | "published") {
+    if (saving || (mode === "edit" && !dirty && lifecycle === "draft")) return;
+    if (mode === "edit" && !dirty && lifecycle === "published" && original?.lifecycle === "published") {
+      router.push("/dashboard/reuse/listings");
+      return;
+    }
     if (!validate(lifecycle === "published")) return;
     setSaving(true);
+    if (mode === "create" && !pendingId.current) { pendingId.current = crypto.randomUUID(); if (session) sessionStorage.setItem(`conflumix:reuse:pending:${session.email.toLowerCase()}`, pendingId.current); }
     try {
-      const result = saveReuseListing(build(lifecycle), original?.version);
+      const result = await persistReuseListing(build(lifecycle), (persisted) => { setOriginal(persisted); }, (imageId, path) => setData((current) => ({ ...current, media: current.media.map((image) => image.id === imageId ? { ...image, objectPath: path } : image) })));
       setOriginal(result);
       setData(toForm(result));
       setNotice(
         lifecycle === "draft"
-          ? "Draft saved in this browser. It is not publicly visible."
+          ? original?.lifecycle === "published"
+            ? "Changes saved to the published RELAY listing."
+            : "Draft saved to your RELAY account. It is not publicly visible."
           : mode === "edit"
-            ? "Prototype listing changes saved."
-            : "Prototype listing published in this browser.",
+            ? "RELAY listing changes saved."
+            : "RELAY listing published.",
       );
-      if (lifecycle === "published") router.push(`/reuse/${result.id}`);
+      if (lifecycle === "published") router.push("/dashboard/reuse/listings");
+      else if (mode === "create") router.replace(`/reuse/sell/${result.id}/edit`);
+      if (lifecycle === "published" && session) sessionStorage.removeItem(`conflumix:reuse:pending:${session.email.toLowerCase()}`);
     } catch (value) {
       setErrors({
         form:
@@ -421,11 +450,7 @@ export function ReuseListingForm({
       !dirty ||
       window.confirm("Discard your unsaved changes and leave this form?")
     )
-      router.push(
-        original?.lifecycle === "published"
-          ? `/reuse/${original.id}`
-          : "/reuse",
-      );
+      router.push("/dashboard/reuse/listings");
   }
   if (!ready)
     return (
@@ -463,7 +488,7 @@ export function ReuseListingForm({
           <header className="reuse-listing-header">
             <div>
               <p className="section-kicker">
-                Browser-local Reuse seller workflow
+                RELAY Seller Center
               </p>
               <h1>
                 {mode === "create"
@@ -471,16 +496,15 @@ export function ReuseListingForm({
                   : "Edit Reuse Listing"}
               </h1>
               <p>
-                List a pre-owned, refurbished, or surplus item. Draft, preview,
-                and publish remain separate actions.
+                List a pre-owned, refurbished, or surplus item. Save a draft or publish when ready.
               </p>
             </div>
             <button
               type="button"
               className="button button--secondary"
-              onClick={cancel}
+              onClick={() => setPreview(true)}
             >
-              Cancel
+              Preview
             </button>
           </header>
           {original && (
@@ -504,7 +528,7 @@ export function ReuseListingForm({
               className="reuse-listing-form"
               onSubmit={(event) => {
                 event.preventDefault();
-                save("published");
+                void save("published");
               }}
               noValidate
             >
@@ -525,7 +549,7 @@ export function ReuseListingForm({
                   <select
                     id="category"
                     value={data.category}
-                    onChange={(e) => chooseCategory(e.target.value)}
+                    onChange={(e) => void chooseCategory(e.target.value)}
                   >
                     <option value="">Choose a configured category</option>
                     {categories.map((value) => (
@@ -567,19 +591,17 @@ export function ReuseListingForm({
                     <Field
                       key={field.id}
                       id={`attribute-${field.id}`}
-                      label={`${field.label}${field.required ? " *" : ""}`}
+                      label={`${field.label}${field.isRequired ? " *" : ""}`}
                       error={errors[`attribute-${field.id}`]}
                     >
-                      <input
-                        id={`attribute-${field.id}`}
-                        value={data.attributes[field.label] ?? ""}
-                        onChange={(e) =>
-                          update("attributes", {
-                            ...data.attributes,
-                            [field.label]: e.target.value,
-                          })
-                        }
-                      />
+                      {field.dataType === "single_choice" || field.dataType === "boolean" ? (
+                        <select id={`attribute-${field.id}`} value={data.attributes[field.label] ?? ""} onChange={(event) => update("attributes", { ...data.attributes, [field.label]: event.target.value })}>
+                          <option value="">Choose a value</option>
+                          {(field.dataType === "boolean" ? ["true", "false"] : field.allowedValues ?? []).map((value) => <option key={value} value={value}>{value === "true" ? "Yes" : value === "false" ? "No" : value}</option>)}
+                        </select>
+                      ) : (
+                        <input id={`attribute-${field.id}`} type={field.dataType === "number" ? "number" : field.dataType === "date" ? "date" : "text"} step={field.dataType === "number" ? "any" : undefined} value={data.attributes[field.label] ?? ""} onChange={(event) => update("attributes", { ...data.attributes, [field.label]: event.target.value })}/>
+                      )}
                     </Field>
                   ))
                 ) : (
@@ -734,7 +756,7 @@ export function ReuseListingForm({
                     <strong>Select photos</strong>
                     <span>
                       Up to 20 JPEG, PNG, or WebP images. Local previews are
-                      stored only when the prototype listing is saved.
+                      uploaded securely when saved. Drag to reorder; the first photo is the cover.
                     </span>
                   </button>
                   {errors.media && (
@@ -744,43 +766,59 @@ export function ReuseListingForm({
                   )}
                   <div className="reuse-media-grid">
                     {data.media.map((media, index) => (
-                      <figure key={media.id}>
-                        <div>
+                      <figure
+                        key={media.id}
+                        tabIndex={0}
+                        draggable
+                        className={`${draggedMediaId === media.id ? "is-dragging" : ""} ${dragTargetMediaId === media.id ? "is-drag-target" : ""}`.trim()}
+                        aria-label={`${media.alt}, position ${index + 1}${index === 0 ? ", cover photo" : ""}. Drag to reorder or use Alt and arrow keys.`}
+                        onDragStart={(event) => {
+                          setDraggedMediaId(media.id);
+                          event.dataTransfer.effectAllowed = "move";
+                          event.dataTransfer.setData("text/plain", media.id);
+                        }}
+                        onDragOver={(event) => {
+                          event.preventDefault();
+                          event.dataTransfer.dropEffect = "move";
+                          setDragTargetMediaId(media.id);
+                        }}
+                        onDragLeave={() => setDragTargetMediaId((current) => current === media.id ? null : current)}
+                        onDrop={(event) => {
+                          event.preventDefault();
+                          reorderMedia(event.dataTransfer.getData("text/plain") || draggedMediaId || "", media.id);
+                          setDraggedMediaId(null);
+                          setDragTargetMediaId(null);
+                        }}
+                        onDragEnd={() => { setDraggedMediaId(null); setDragTargetMediaId(null); }}
+                        onKeyDown={(event) => {
+                          if (!event.altKey || (event.key !== "ArrowLeft" && event.key !== "ArrowRight")) return;
+                          event.preventDefault();
+                          const target = data.media[index + (event.key === "ArrowLeft" ? -1 : 1)];
+                          if (target) reorderMedia(media.id, target.id);
+                        }}
+                      >
+                        <div className="reuse-media-photo">
                           <Image
                             src={media.src}
                             alt={media.alt}
                             fill
-                            unoptimized={media.local}
+                            unoptimized
                             sizes="160px"
                           />
-                        </div>
-                        <figcaption>
-                          <span>
-                            {media.local ? "Local preview" : "Saved media"}
-                            {index === 0 ? " · Primary" : ""}
-                          </span>
+                          {index === 0 && <span className="reuse-media-cover">Cover</span>}
                           <button
                             type="button"
+                            className="reuse-media-remove"
                             aria-label={`Remove photo ${index + 1}`}
+                            title="Remove photo"
                             onClick={() => {
-                              if (
-                                !media.local &&
-                                !window.confirm(
-                                  "Remove this saved photo when changes are saved?",
-                                )
-                              )
-                                return;
-                              update(
-                                "media",
-                                data.media.filter(
-                                  (item) => item.id !== media.id,
-                                ),
-                              );
+                              if (!media.local && !window.confirm("Remove this saved photo when changes are saved?")) return;
+                              update("media", data.media.filter((item) => item.id !== media.id));
                             }}
                           >
-                            Remove
+                            <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M4 7h16M9 7V4h6v3m3 0-1 13H7L6 7m4 4v5m4-5v5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
                           </button>
-                        </figcaption>
+                        </div>
                       </figure>
                     ))}
                   </div>
@@ -840,33 +878,47 @@ export function ReuseListingForm({
                     </p>
                   )}
                 </fieldset>
+                <fieldset className="reuse-handover">
+                  <legend>Accepted payment methods</legend>
+                  {(["Cash on Delivery", "Safepay"] as const).map((value) => (
+                    <label key={value}>
+                      <input
+                        type="checkbox"
+                        checked={data.paymentMethods.includes(value)}
+                        onChange={(event) => update("paymentMethods", event.target.checked
+                          ? [...data.paymentMethods, value]
+                          : data.paymentMethods.filter((method) => method !== value))}
+                      />
+                      {value}
+                    </label>
+                  ))}
+                  {errors.paymentMethods && <p id="paymentMethods" className="field-error">{errors.paymentMethods}</p>}
+                  <p>These are seller-declared options. Payment and order checkout are not available for RELAY yet.</p>
+                </fieldset>
               </Section>
               <div className="reuse-form-actions">
                 <button
                   className="button button--secondary"
                   type="button"
-                  disabled={saving}
-                  onClick={() => save("draft")}
+                  disabled={saving || !dirty}
+                  onClick={() => void save("draft")}
                 >
-                  Save Draft
+                  Save &amp; Draft
+                </button>
+                <button
+                  className="button button--primary"
+                  type="button"
+                  disabled={saving}
+                  onClick={() => void save("published")}
+                >
+                  {saving ? "Saving…" : dirty ? "Save & Publish" : "Publish"}
                 </button>
                 <button
                   className="button button--secondary"
                   type="button"
-                  onClick={() => setPreview(true)}
+                  onClick={cancel}
                 >
-                  Preview
-                </button>
-                <button
-                  className="button button--primary"
-                  type="submit"
-                  disabled={saving}
-                >
-                  {saving
-                    ? "Saving…"
-                    : mode === "edit"
-                      ? "Save Changes"
-                      : "Publish"}
+                  Back
                 </button>
               </div>
             </form>
@@ -889,7 +941,7 @@ export function ReuseListingForm({
                 </div>
                 <div>
                   <dt>Persistence</dt>
-                  <dd>Browser only</dd>
+                  <dd>Saved to your RELAY account</dd>
                 </div>
               </dl>
             </aside>
@@ -1114,7 +1166,7 @@ function Preview({ data, onClose }: { data: FormState; onClose: () => void }) {
               src={data.media[0].src}
               alt={data.media[0].alt}
               fill
-              unoptimized={data.media[0].local}
+              unoptimized
             />
           </div>
         )}

@@ -64,7 +64,7 @@ public static partial class SellerCategoryEndpoints
                    definition.validation, definition.sort_order, 'standard' AS source
             FROM requested
             JOIN ref.category_attribute_definition AS definition
-              ON definition.category_id IN (requested.id, requested.parent_id)
+              ON NOT requested.custom AND definition.category_id IN (requested.id, requested.parent_id)
              AND definition.is_active
              AND (@mode <> 'reuse' OR EXISTS (
                  SELECT 1 FROM configuration AS selected_configuration
@@ -76,9 +76,12 @@ public static partial class SellerCategoryEndpoints
                    custom.is_required, custom.allowed_values, custom.validation,
                    custom.sort_order, 'seller' AS source
             FROM configuration
+            JOIN requested ON true
             JOIN app.seller_custom_attribute_definition AS custom
               ON custom.configuration_id = configuration.id
-             AND custom.category_id = @category_id AND custom.is_active
+             AND ((NOT requested.custom AND custom.category_id = @category_id)
+                  OR (requested.custom AND custom.custom_category_id = @category_id))
+             AND custom.is_active
             ORDER BY sort_order, label, id;
             """;
         command.Parameters.AddWithValue("category_id", categoryId);

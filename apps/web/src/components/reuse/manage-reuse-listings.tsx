@@ -7,8 +7,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { PublicShell } from "@/components/public/public-shell";
 import {SkeletonTable} from "@/components/system/async-state";
 import { readAuthSession } from "@/lib/auth";
-import { allReuseListings, reuseListingEvent } from "@/services/reuse";
-import { readSellerOnboarding } from "@/services/seller-onboarding";
+import { listOwnedReuseListings, ReuseApiError } from "@/services/reuse-listing-api";
 import type { ReuseListing } from "@/types/reuse";
 import { reuseConditions, reuseStatuses } from "@/types/reuse";
 
@@ -31,27 +30,15 @@ export function ManageReuseListings() {
         router.replace(`/auth/login?next=${encodeURIComponent(`${pathname}${params.size ? `?${params}` : ""}`)}`);
         return;
       }
-      if (!readSellerOnboarding(session.email)?.reuseInterestSavedAt) {
-        setState("permission");
-        return;
-      }
-      const email = session.email.toLowerCase();
-      setRecords(allReuseListings().filter((item) => item.ownerEmail?.toLowerCase() === email));
+      setRecords(await listOwnedReuseListings(session.email, session.fullName || "Seller"));
       setState("ready");
-    } catch {
-      setState("error");
+    } catch (cause) {
+      setState(cause instanceof ReuseApiError && cause.status === 403 ? "permission" : "error");
     }
   }, [params, pathname, router]);
 
   useEffect(() => {
     queueMicrotask(() => void load());
-    const refresh = () => void load();
-    window.addEventListener(reuseListingEvent, refresh);
-    window.addEventListener("storage", refresh);
-    return () => {
-      window.removeEventListener(reuseListingEvent, refresh);
-      window.removeEventListener("storage", refresh);
-    };
   }, [load]);
 
   const query = params.get("q")?.trim() ?? "";
@@ -86,7 +73,7 @@ export function ManageReuseListings() {
 
   if (state === "loading") return <PublicShell><div className="reuse-management page-container"><SkeletonTable columns={6} label="Loading your Reuse listings"/></div></PublicShell>;
   if (state === "permission") return <PublicShell><Boundary title="Reuse seller access required" text="This account has not started Reuse seller setup." href="/become-a-seller" action="Start seller setup" /></PublicShell>;
-  if (state === "error") return <PublicShell><Boundary title="Listings could not be loaded" text="Your browser-local listing records were not changed." onRetry={() => { setState("loading"); void load(); }} /></PublicShell>;
+  if (state === "error") return <PublicShell><Boundary title="Listings could not be loaded" text="Saved RELAY listings remain in your account. Try again when the API is available." onRetry={() => { setState("loading"); void load(); }} /></PublicShell>;
 
   return (
     <PublicShell>
@@ -95,7 +82,7 @@ export function ManageReuseListings() {
           <div><p className="section-kicker">Reuse Seller Center</p><h1>Manage Reuse Listings</h1><p>Search and review only the Reuse listings owned by the current shared seller account.</p></div>
           <Link className="button button--primary" href="/reuse/sell/new">Create Reuse listing</Link>
         </header>
-        <div className="prototype-banner" role="note"><strong>Browser-local management</strong><span>Filters and pages use this seller&apos;s local listing source. No backend authorization, bulk operations, history, or rollback service is connected.</span></div>
+        <div className="prototype-banner" role="note"><strong>Saved RELAY listings</strong><span>These records come from your account through the API. Offers and transactions remain separate later workflows.</span></div>
 
         <section className="reuse-management-filters" aria-labelledby="listing-filters-title">
           <div className="reuse-management-filters__heading"><div><p className="section-kicker">Find listings</p><h2 id="listing-filters-title">Search and filters</h2></div>{params.size > 0 && <button type="button" onClick={() => router.replace(pathname)}>Clear all</button>}</div>
@@ -126,7 +113,7 @@ export function ManageReuseListings() {
 function ListingRow({ item }: { item: ReuseListing }) {
   const image = item.media[0];
   const editable = item.lifecycle === "draft" || item.status === "Active";
-  return <article className="reuse-management-row"><div className="reuse-management-row__image">{image ? <Image src={image.src} alt={image.alt} fill sizes="80px" unoptimized={image.local} /> : <span>No image</span>}</div><div className="reuse-management-row__main"><div><span className="reuse-management-status">{item.lifecycle === "draft" ? "Draft" : item.status}</span><span>{item.availability}</span></div><h3>{item.title || "Untitled listing"}</h3><p>{item.category} · {item.condition}</p></div><dl><div><dt>Asking price</dt><dd>{money.format(item.askingPrice)}</dd></div><div><dt>Listed</dt><dd><time dateTime={item.createdAt}>{date.format(new Date(item.createdAt))}</time></dd></div></dl><div className="reuse-management-row__actions">{item.lifecycle !== "draft" && item.status !== "Removed" && <Link href={`/reuse/${item.id}`}>View listing</Link>}{editable ? <Link href={`/reuse/sell/${item.id}/edit`}>Edit listing</Link> : <span title="No supported edit contract exists for this lifecycle state">Editing unavailable</span>}</div></article>;
+  return <article className="reuse-management-row"><div className="reuse-management-row__image">{image?.src ? <Image src={image.src} alt={image.alt} fill sizes="80px" unoptimized /> : <span>No image</span>}</div><div className="reuse-management-row__main"><div><span className="reuse-management-status">{item.lifecycle === "draft" ? "Draft" : item.status}</span><span>{item.availability}</span></div><h3>{item.title || "Untitled listing"}</h3><p>{item.category} · {item.condition}</p></div><dl><div><dt>Asking price</dt><dd>{money.format(item.askingPrice)}</dd></div><div><dt>Listed</dt><dd><time dateTime={item.createdAt}>{date.format(new Date(item.createdAt))}</time></dd></div></dl><div className="reuse-management-row__actions">{item.lifecycle !== "draft" && item.status !== "Removed" && <Link href={`/reuse/${item.id}`}>View listing</Link>}{editable ? <Link href={`/reuse/sell/${item.id}/edit`}>Edit listing</Link> : <span title="No supported edit contract exists for this lifecycle state">Editing unavailable</span>}</div></article>;
 }
 
 function Boundary({ title, text, href, action, onRetry }: { title: string; text: string; href?: string; action?: string; onRetry?: () => void }) {

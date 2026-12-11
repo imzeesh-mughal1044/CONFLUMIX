@@ -1,6 +1,7 @@
 import { getAuthClient } from "@/lib/auth";
 import { SellerApiError } from "@/lib/seller-api";
 import type {
+  CategoryAttribute,
   CategoryConfigurationResponse,
   SaveCategoryConfigurationInput,
 } from "@/types/category-configuration";

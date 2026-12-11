@@ -100,7 +100,18 @@ export async function browseReuse(query: ReuseQuery): Promise<ReuseListing[]> {
   });
 }
 
-export async function getReuseListing(id: string) {
+export async function getReuseListing(id: string): Promise<ReuseListing | null> {
+  if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(id)) {
+    const base = process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/+$/, "") ?? "";
+    if (!base) throw new Error("The RELAY listing service is unavailable.");
+    const response = await fetch(`${base}/api/reuse/listings/${encodeURIComponent(id)}`, { cache: "no-store" });
+    if (response.status === 404) return null;
+    if (!response.ok) throw new Error("The RELAY listing could not be loaded.");
+    type PublicListing = { id: string; title: string; description: string; askingPrice: number; condition: string; classification: string; status: string; availability: string; brand: string | null; model: string | null; purchaseDate: string | null; usageDuration: string | null; reasonForSelling: string | null; warrantyStatus: string | null; accessories: string[]; defects: string[]; attributes: { label: string; value: string }[]; sellerNotes: string | null; quantity: number; negotiable: boolean; handoverMethods: string[]; paymentMethods: string[]; locality: string; category: string; sellerName: string; sellerType: string; createdAt: string; updatedAt: string; media: { id: string; url: string }[]; repairs: { date: string; component: string; type: string; notes: string | null; partsWarranty: string | null }[] };
+    const item = await response.json() as PublicListing;
+    const media = item.media.map((image) => ({ id: image.id, src: `${base}${image.url}`, alt: item.title, type: "image" as const }));
+    return { id: item.id, title: item.title, description: item.description, category: item.category, locality: item.locality as ReuseListing["locality"], createdAt: item.createdAt, updatedAt: item.updatedAt, askingPrice: item.askingPrice, condition: ({ new: "New", like_new: "Like New", good: "Good", fair: "Fair", needs_repair: "Needs Repair", refurbished: "Refurbished" } as Record<string, ReuseListing["condition"]>)[item.condition] ?? "Good", classification: ({ pre_owned: "Pre-owned", refurbished: "Refurbished", surplus: "Surplus" } as Record<string, ReuseListing["classification"]>)[item.classification] ?? "Pre-owned", status: "Active" as const, availability: "Available" as const, sellerType: item.sellerType === "individual" ? "Individual" as const : "Local Business" as const, sellerName: item.sellerName, sellerVerification: "Unverified" as const, image: media[0]?.src, media, negotiable: item.negotiable, brand: item.brand ?? undefined, model: item.model ?? undefined, purchaseDate: item.purchaseDate ?? undefined, usageDuration: item.usageDuration ?? undefined, reasonForSelling: item.reasonForSelling ?? undefined, warrantyStatus: item.warrantyStatus ?? undefined, accessories: item.accessories, defects: item.defects, attributes: item.attributes, sellerNotes: item.sellerNotes ?? undefined, handoverMethods: item.handoverMethods.map((method) => ({ pickup: "Local pickup", meetup: "Public-place handover", delivery: "Seller-arranged local delivery" } as Record<string, string>)[method] ?? method), paymentMethods: item.paymentMethods.map((method) => method === "cod" ? "Cash on Delivery" as const : "Safepay" as const), repairHistory: item.repairs.map((repair) => ({ id: crypto.randomUUID(), date: repair.date, component: repair.component, type: repair.type === "authorized" ? "Authorized" as const : repair.type === "third_party" ? "Third-party" as const : "DIY" as const, notes: repair.notes ?? "", partsWarranty: repair.partsWarranty ?? undefined })), priceHistory: [], quantity: item.quantity, lifecycle: "published" as const, demo: false } satisfies ReuseListing;
+  }
   return (
     allReuseListings().find(
       (item) =>

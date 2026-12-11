@@ -413,8 +413,8 @@ export function ProductListingForm({
       await rememberCreate(clientId);
       const persisted = await productToListing(await saveProduct(saved, saveHooks));
       setData(persisted); setInitial(JSON.stringify(persisted));
-      setNotice("Listing saved. Review the backend quality check before publishing.");
-      router.push(`/new-products/sell/${persisted.id}/quality`);
+      setNotice(persisted.status === "published" ? "Product changes saved." : "Listing saved. Review the backend quality check before publishing.");
+      router.push(persisted.status === "published" ? `/new-products/${persisted.id}` : `/new-products/sell/${persisted.id}/quality`);
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "The listing could not be saved. Please try again.");
     } finally { savingRef.current = false; setSaving(false); }

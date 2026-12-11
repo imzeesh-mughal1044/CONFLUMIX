@@ -6,8 +6,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { PublicShell } from "@/components/public/public-shell";
 import { readAuthSession } from "@/lib/auth";
 import { analyzeReuseSellerRecords } from "@/services/reuse-analytics";
-import { allReuseListings, reuseListingEvent } from "@/services/reuse";
-import { readSellerOnboarding } from "@/services/seller-onboarding";
+import { listOwnedReuseListings, ReuseApiError } from "@/services/reuse-listing-api";
 import type { ReuseListing } from "@/types/reuse";
 
 type PageState = "loading" | "permission" | "ready" | "error";
@@ -28,27 +27,15 @@ export function ReuseSellerAnalytics() {
         router.replace(`/auth/login?next=${encodeURIComponent(`${pathname}${params.size ? `?${params}` : ""}`)}`);
         return;
       }
-      if (!readSellerOnboarding(session.email)?.reuseInterestSavedAt) {
-        setState("permission");
-        return;
-      }
-      const email = session.email.toLowerCase();
-      setRecords(allReuseListings().filter((item) => item.ownerEmail?.toLowerCase() === email));
+      setRecords(await listOwnedReuseListings(session.email, session.fullName || "Seller"));
       setState("ready");
-    } catch {
-      setState("error");
+    } catch (cause) {
+      setState(cause instanceof ReuseApiError && cause.status === 403 ? "permission" : "error");
     }
   }, [params, pathname, router]);
 
   useEffect(() => {
     queueMicrotask(() => void load());
-    const refresh = () => void load();
-    window.addEventListener(reuseListingEvent, refresh);
-    window.addEventListener("storage", refresh);
-    return () => {
-      window.removeEventListener(reuseListingEvent, refresh);
-      window.removeEventListener("storage", refresh);
-    };
   }, [load]);
 
   const categories = useMemo(() => [...new Set(records.map((item) => item.category))].sort(), [records]);

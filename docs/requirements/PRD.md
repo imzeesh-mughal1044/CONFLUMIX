@@ -453,6 +453,8 @@ Verification must be **manual or simulated** for the initial release, with under
 
 Support used, pre-owned, refurbished, and surplus goods; category-specific attributes for electronics, furniture, fashion, vehicles, property, and other agreed categories; condition grades; listing lifecycle; seller dashboards and storefronts; search, filters, and sorting; listing management; CSV/Excel import and export; safe reversible bulk operations; and appropriate deterministic batch rules. **Not every category requires identical attributes.**
 
+RELAY sellers may declare Cash on Delivery and Safepay as accepted payment choices on a listing. Payment choices are separate from pickup, meeting, or delivery arrangements. A declaration does not represent an available checkout, captured payment, or completed order; those require the RELAY transaction workflow.
+
 ### 8.3 Offers and Reservations
 
 Support direct offers and counteroffers. After an offer is accepted, implement an **Auto-Expiring Offer & Reservation Lock**:
