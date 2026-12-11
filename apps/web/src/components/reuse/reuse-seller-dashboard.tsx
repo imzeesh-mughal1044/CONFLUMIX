@@ -5,11 +5,11 @@ import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { PublicShell } from "@/components/public/public-shell";
-import { readAuthSession, type AuthSession } from "@/lib/auth";
+import { readAuthProfile, readAuthSession, type AuthSession } from "@/lib/auth";
 import { getOwnReuseStore, SellerApiError, updateOwnStore, uploadStoreMedia, type SellerStore } from "@/lib/seller-api";
 import { readReuseOffers, reuseOfferEvent } from "@/services/reuse-offers";
 import { allReuseListings, reuseListingEvent } from "@/services/reuse";
-import { readSellerSetup } from "@/services/seller-setup";
+import { getCategoryConfiguration } from "@/services/category-configuration";
 import type { ReuseListing, ReuseOffer } from "@/types/reuse";
 
 type DashboardState =
@@ -18,6 +18,8 @@ type DashboardState =
   | {
       kind: "ready";
       session: AuthSession;
+      sellerName: string;
+      eligible: boolean;
       store: SellerStore;
       configured: boolean;
       categories: string[];
@@ -50,13 +52,17 @@ export function ReuseSellerDashboard() {
         return;
       }
       const normalized = session.email.toLowerCase();
-      const setup = readSellerSetup();
+      const [configuration, profile] = await Promise.all([getCategoryConfiguration("reuse"), readAuthProfile()]);
+      const selectedCategories = configuration.taxonomy.flatMap((parent) =>
+        configuration.configuration.categoryIds.includes(parent.id) ? [parent.name] : []);
       setState({
         kind: "ready",
         session,
+        sellerName: profile?.displayName || session.fullName || session.email,
+        eligible: Boolean(profile?.sellerAccess.hasSellerWorkspace),
         store,
-        configured: setup.reuseEnabled && setup.reuseCategories.length > 0,
-        categories: setup.reuseCategories,
+        configured: Boolean(configuration.configuration.completedAt),
+        categories: selectedCategories,
         listings: allReuseListings().filter(
           (item) => item.ownerEmail?.toLowerCase() === normalized,
         ),
@@ -128,13 +134,6 @@ function DashboardContent({ state }: { state: Extract<DashboardState, { kind: "r
   return (
     <PublicShell>
       <main className="seller-dashboard reuse-dashboard page-container">
-        <nav className="reuse-dashboard-nav" aria-label="Reuse Seller Center">
-          <Link className="is-active" href="/dashboard/reuse" aria-current="page">Overview</Link>
-          <Link href="/dashboard/reuse/listings">Listings</Link>
-          <Link href="/dashboard/reuse/analytics">Analytics</Link>
-          <Link href="/reuse/sell/new">Create listing</Link>
-          <Link href="/dashboard/seller-center/reuse/categories">Categories</Link>
-        </nav>
         <header className="seller-dashboard__header">
           <div>
             <p className="section-kicker">Shared Seller Center · Reuse</p>
@@ -143,11 +142,11 @@ function DashboardContent({ state }: { state: Extract<DashboardState, { kind: "r
           </div>
           <div className="dashboard-primary-actions">
             {state.configured ? <Link className="button button--primary" href="/reuse/sell/new">Create Reuse listing</Link> : <Link className="button button--primary" href="/dashboard/seller-center/reuse/categories">Configure Reuse</Link>}
-            <Link className="button button--secondary" href="/reuse">View RELAY · Pre-Owned Marketplace</Link>
+            <Link className="button button--secondary" href="/reuse">Browse RELAY</Link>
           </div>
         </header>
 
-        <ReuseShopConfig initial={state.store}/>
+        <section id="reuse-shop-configuration"><ReuseShopConfig initial={state.store}/></section>
 
         {!state.configured ? (
           <section className="setup-notice" aria-label="Reuse setup incomplete">
@@ -166,6 +165,9 @@ function DashboardContent({ state }: { state: Extract<DashboardState, { kind: "r
         <section aria-labelledby="reuse-summary-title">
           <div className="dashboard-section-title"><div><p className="section-kicker">Seller scope</p><h2 id="reuse-summary-title">At a glance</h2></div><p>Current records for {state.session.email}</p></div>
           <div className="metric-grid reuse-metric-grid">
+            <Metric label="Seller" value={state.sellerName} detail="Account profile" />
+            <Metric label="Store status" value={state.store.status} detail="Persisted shop record" />
+            <Metric label="Seller eligibility" value={state.eligible ? "Active" : "Incomplete"} detail="Shared seller access" />
             <Metric label="Active listings" value={summary.active} detail="Published records in Active state" href="/dashboard/reuse/listings?status=Active" />
             <Metric label="Draft listings" value={summary.drafts} detail="Private browser-local drafts" href="/dashboard/reuse/listings?status=draft" />
             <Metric label="Reserved listings" value={summary.reserved} detail="Reserved is not sold" href="/dashboard/reuse/listings?status=Reserved" />

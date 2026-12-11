@@ -212,3 +212,7 @@ BE-NPM-06 additions: `apps/api/TrovePromotionEndpoints.cs` (seller-scoped promot
 `TaskProposalEndpoints.cs` provides JWT-protected persistent proposal routes. The existing proposal form, My Proposals, and publisher review pages now use the `task-api.ts` client boundary instead of browser-local proposal records. The form resolves a persisted task by slug or UUID, writes with its UUID, checks live availability/ownership and persisted duplicate proposals, and no longer uses the fixed prototype date. FORGE CSS sources/imports remain present; visual browser acceptance was not available in this session and is pending.
 
 The publisher dashboard links a positive persisted proposal count to the UUID-based owner review route. `services/analytics/src/main.py` hosts the private `POST /forge/publisher-summary` route consumed through `TaskPublisherEndpoints`, while `publisher.py` retains the Pandas/NumPy calculation. The local analytics process must be started separately; the browser never calls it directly.
+
+### RELAY Seller Center workspace (2026-12-11)
+
+`apps/web/src/components/seller/seller-workspace.tsx` and `seller-sidebar.tsx` provide the shared TROVE/RELAY shell and typed mode navigation. `apps/web/src/app/dashboard/reuse/layout.tsx` mounts it around RELAY management routes under the seller guard. The RELAY category page uses the same shell through the Seller Center layout. Pages retain one shared `PublicShell` navbar. Responsive drawer and desktop scrolling use existing workspace CSS.

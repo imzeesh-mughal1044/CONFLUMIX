@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect,useState } from "react";
+import { useEffect, useState } from "react";
 import { Icon } from "@/components/public/icons";
 import { readSellerSetup } from "@/services/seller-setup";
 import { storeIdForName } from "@/services/storefront";

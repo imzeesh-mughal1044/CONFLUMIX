@@ -9,7 +9,7 @@ import { reuseAttributeDefinitions } from "@/data/reuse-attributes";
 import { localities } from "@/data/marketplace";
 import { readAuthSession, type AuthSession } from "@/lib/auth";
 import { getEditableReuseListing, saveReuseListing } from "@/services/reuse";
-import { readReuseConfiguration } from "@/services/reuse-seller";
+import { getCategoryConfiguration } from "@/services/category-configuration";
 import { readSellerSetup } from "@/services/seller-setup";
 import {
   reuseConditions,
@@ -119,7 +119,7 @@ export function ReuseListingForm({
     [categoryPending, setCategoryPending] = useState<string | null>(null);
   useEffect(() => {
     let active = true;
-    void readAuthSession().then((current) => {
+    void readAuthSession().then(async (current) => {
       if (!active) return;
       if (!current) {
         router.replace(
@@ -127,11 +127,22 @@ export function ReuseListingForm({
         );
         return;
       }
-      const config = readReuseConfiguration(),
-        setup = readSellerSetup();
+      let configuredCategories: string[];
+      let completed = false;
+      try {
+        const config = await getCategoryConfiguration("reuse");
+        configuredCategories = config.taxonomy
+          .filter((category) => config.configuration.categoryIds.includes(category.id))
+          .map((category) => category.name);
+        completed = Boolean(config.configuration.completedAt);
+      } catch {
+        if (active) { setBlocked("RELAY category configuration could not be loaded. Try again when the service is available."); setReady(true); }
+        return;
+      }
+      if (!active) return;
       setSession(current);
-      setCategories(config.categories);
-      if (!setup.reuseEnabled || !config.categories.length) {
+      setCategories(configuredCategories);
+      if (!completed || !configuredCategories.length) {
         setBlocked(
           "Complete Reuse category configuration before creating or editing listings.",
         );
@@ -167,7 +178,7 @@ export function ReuseListingForm({
           setReady(true);
           return;
         }
-        if (!config.categories.includes(item.category)) {
+        if (!configuredCategories.includes(item.category)) {
           setBlocked(
             "This listing’s category is no longer configured. Re-enable it before editing.",
           );

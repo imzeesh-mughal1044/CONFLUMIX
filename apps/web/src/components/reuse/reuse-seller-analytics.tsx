@@ -64,13 +64,6 @@ export function ReuseSellerAnalytics() {
   return (
     <PublicShell>
       <main className="reuse-analytics page-container">
-        <nav className="reuse-dashboard-nav" aria-label="Reuse Seller Center">
-          <Link href="/dashboard/reuse">Overview</Link>
-          <Link href="/dashboard/reuse/listings">Listings</Link>
-          <Link className="is-active" href="/dashboard/reuse/analytics" aria-current="page">Analytics</Link>
-          <Link href="/reuse/sell/new">Create listing</Link>
-          <Link href="/dashboard/seller-center/reuse/categories">Categories</Link>
-        </nav>
         <header className="reuse-analytics__header"><div><p className="section-kicker">Seller-scoped evidence</p><h1>Reuse Seller Analytics</h1><p>Traceable browser-local listing evidence is shown separately from metrics that require missing transaction data or unresolved definitions.</p></div><Link className="button button--secondary" href="/dashboard/reuse">Back to dashboard</Link></header>
         <div className="prototype-banner" role="note"><strong>Analytics service unavailable</strong><span>The ASP.NET API and Python analytics service are not implemented. Nothing on this page is a live backend metric or market forecast.</span></div>
 
