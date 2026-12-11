@@ -1,5 +1,9 @@
 # CONFLUMIX Backend Flow
 
+## BE-NPM-10 seller insights (2026-12-11)
+
+`GET /api/seller/trove/insights` requires a validated seller identity, resolves its store, checks selected product ownership and reads bounded PostgreSQL records in a repeatable-read, read-only transaction. The API forwards rows to internal FastAPI `POST /v1/trove/seller-insights`; Python calculates approved descriptive measures with Pandas, NumPy and Decimal money. The frontend receives only aggregate results. No database migration or browser privilege was added. Definitions, coverage and verification limits are in [BE-NPM-10 verification](database/BE_NPM_10_VERIFICATION.md).
+
 ## BE-NPM-08 purchase flow (2026-12-09)
 
 The final payment acceptance evidence is in

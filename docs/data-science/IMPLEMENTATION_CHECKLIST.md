@@ -1,5 +1,15 @@
 # Data Science Enhancement Implementation Checklist
 
+## BE-NPM-10 / DS-02 (2026-12-11)
+
+- [x] Seller-authorized PostgreSQL extraction covers catalogue, effective stock, orders/items, settled payments, refund resolutions, published reviews and return requests in a bounded read-only snapshot.
+- [x] FastAPI/Pandas/NumPy calculate approved category, stock, order, feedback, return and descriptive statistics. Decimal arithmetic preserves exact PKR financial totals.
+- [x] The existing TROVE insights page reads the API and renders current data with category bars, weekly order line, status ring, reason Pareto and category/reason heatmap. Empty observations remain visibly structured; errors are separate.
+- [x] Product ownership and date/category/product/status filtering are enforced at the API; Python reports source quality and minimum-sample conditions.
+- [ ] Authenticated live extraction and responsive browser acceptance remain pending. Public marketplace-wide commercial metrics and historical engagement/conversion need an approved safe aggregate contract and genuine event history.
+
+See [BE-NPM-10 verification](../database/BE_NPM_10_VERIFICATION.md) for definitions and executed checks.
+
 ## BE-NPM-08 / NPM-14 (2026-12-09)
 
 - [x] API selects only authenticated seller-store order rows, aggregated once

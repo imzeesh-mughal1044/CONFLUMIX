@@ -1,5 +1,9 @@
 # CONFLUMIX Frontend Flow
 
+## BE-NPM-10 seller insights (2026-12-11)
+
+`/insights/new-products` shows the existing public browse analysis from discoverable persisted listings and a separate authenticated TROVE seller section over seller-owned records. Filters for Pakistan local order dates, category, product and listing status drive private backend extraction. The page retains empty chart structures and separates loading, no-data, authorization/service failure and available results. Product insight is private to the owning seller; public marketplace-wide commercial analysis is not exposed. See [verification](database/BE_NPM_10_VERIFICATION.md).
+
 ## BE-NPM-08 purchase flow (2026-12-09)
 
 TROVE product detail now calls the authenticated cart API for Buy now and Add
