@@ -15,8 +15,33 @@
   returned available analysis; those records were later removed by guarded
   cleanup. The analytics UI renders the resulting statistics, but direct
   visual browser acceptance was not performed.
-- [ ] NPM-15 return/purchase-failure analysis is outside the current proven
-  dataset. No unsupported graph was introduced.
+- [x] NPM-15 descriptive return analysis is implemented in BE-NPM-09 using
+  seller-scoped persisted requests and completed-order cohorts. See the
+  BE-NPM-09 section below; live nonempty analysis is pending eligible records.
+
+## BE-NPM-09 / NPM-15 and USER-08 (2026-12-11)
+
+- [x] Published-only product rating count, average and five-bin frequency come
+  from PostgreSQL `app.review`, filtered by product; no unrated product receives
+  a fabricated score. Hidden/removed reviews are excluded.
+- [x] The seller-authorized `/api/seller/trove/returns/analytics` endpoint sends
+  at most 20,000 persisted return rows and completed-order category rows to
+  Python. Pandas validates dates/reasons/statuses, removes duplicate IDs and
+  groups reason frequency, category/reason frequency and monthly activity;
+  NumPy computes cumulative shares and completed-return rates.
+- [x] React renders approved NPM-15 reason Pareto, category/reason heatmap,
+  monthly trend and category return-rate data. Empty observations, invalid rows
+  and service failure remain distinguishable. Requested/approved cases are not
+  counted as physically returned; a completed-return numerator is restricted
+  to the selected completed-order cohort.
+- [x] Three focused Python tests cover frequency versus completed return,
+  empty data and out-of-cohort returns. Full analytics suite result is in the
+  [verification record](../database/BE_NPM_09_VERIFICATION.md).
+- [x] A bounded authenticated COD test produced one persisted request and the
+  seller analytics returned that request with zero physically completed returns.
+  Guarded cleanup removed every test record and restored stock. The hosted
+  database had zero completed orders and returns before the test.
+- [ ] Authenticated responsive chart visual acceptance remains outstanding.
 
 ## BE-NPM-07 / NPM-02 and NPM-03 (2026-12-09)
 
@@ -139,3 +164,4 @@ database connectivity currently prevents post-publication count/chart verificati
 
 ### 2026-12-10 refinement data evidence
 The bounded COD test produced actual pending, cancelled and completed records with separate `not_collected` and `offline_recorded` payment states; test data were removed after acceptance. No graph or durable analytical claim was derived from temporary rows. The approved order-analysis unit functions passed two direct assertions; the full Python test collection could not run in the current global interpreter because it lacks project `httpx2`/pytest setup.
+2026-12-11 TROVE refinement: persisted archives leave order analytics intact. Future BE-NPM-10 extraction must keep order fulfillment state, payment state, return quantity/disposition, refund-obligation state and seller listing section separate; a cancelled paid order is not a completed refund, and a received damaged item is not stock. Public 1–5 rating distribution is customer feedback, not an additional analytics dashboard. No new Data Science graph was added.

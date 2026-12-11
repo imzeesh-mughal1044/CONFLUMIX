@@ -1,5 +1,9 @@
 # Conflumix Security
 
+## BE-NPM-09 verified feedback checkpoint (2026-12-11)
+
+TROVE reviews and return requests use validated account identity, order-item ownership, completed/delivered/payment-state eligibility, seller-store authorization, parameterized SQL, bounded text and reason inputs, row locks, unique constraints and transactional notifications. Public review responses mask non-public reviewer identity and omit private order/payment data. A return request or seller decision never asserts a refund or physical return. Actual checks and remaining verification are in the [security implementation tracker](security/SECURITY_IMPLEMENTATION_TRACKER.md) and [verification record](database/BE_NPM_09_VERIFICATION.md).
+
 ## BE-NPM-08 purchase and payment checkpoint (2026-12-09)
 
 The TROVE cart, checkout and order endpoints require a validated Supabase JWT,
@@ -1625,3 +1629,4 @@ cleanup used the database-owner management connection and exact row guards.
 
 ## BE-NPM-08 refinement (2026-12-10)
 Recipient-scoped notifications and addresses, seller-owned shipping and shipment updates, policy-version quote checks, serializable inventory reservation, and private table grants extend the security boundary. Neither return URL parameters nor client-entered totals settle payments. The webhook-only proxy remains route isolated. See [implementation and limitations](database/BE_NPM_08_REFINEMENT.md) and [security tracker](security/SECURITY_IMPLEMENTATION_TRACKER.md).
+2026-12-11 TROVE operational controls: the API owns cancellation, return receipt/disposition, seller archive and offline COD refund evidence. Payment and refund are separate records; a paid cancelled order creates a pending obligation and cannot be archived until resolved. Buyer/seller object ownership, exact state transitions, database transaction boundaries, version checks on draft deletion, server-only private table grants and account-scoped notifications remain required. Authenticated regression and genuine provider refund/webhook verification are outstanding; see [operational verification](database/TROVE_OPERATIONAL_REFINEMENT.md).

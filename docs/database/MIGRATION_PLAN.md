@@ -214,3 +214,6 @@ history. The legacy plan's out-of-scope section predates this approved work.
 
 ## 2026-12-10 BE-NPM-08 refinement migration
 `20261210180000_be_npm_08_fulfillment_notifications.sql` was applied to hosted project `ddjwwkhvtcmuwkjjukbk`. It is additive: existing notifications and addresses gain fields, orders gain delivery snapshots, and private store shipping and shipment tables are created. Hosted postflight confirmed table existence and API-role access while `authenticated` browser role has no SELECT on these tables. See [implementation contract](BE_NPM_08_REFINEMENT.md).
+
+## Hosted BE-NPM-09 post-purchase migrations (2026-12-11)
+Four additive migrations extend the existing shared review, return and notification schema. The local filenames are `20261210204228_be_npm_09_post_purchase.sql`, `20261210204258_be_npm_09_notification_type.sql`, `20261210205503_be_npm_09_review_lifecycle_fix.sql`, and `20261210205731_be_npm_09_order_item_integrity.sql`. They match the four hosted versions assigned by Supabase MCP. Do not reapply these changes. Constraints, grants and postflight evidence: [BE_NPM_09_VERIFICATION.md](BE_NPM_09_VERIFICATION.md).

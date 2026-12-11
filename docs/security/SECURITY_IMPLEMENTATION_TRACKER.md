@@ -1,5 +1,18 @@
 # CONFLUMIX Security Implementation Tracker
 
+## BE-NPM-09 review/return controls (2026-12-11)
+
+| Control | Source and evidence | Status / remaining verification |
+| --- | --- | --- |
+| Authentication and object-level authorization | `TroveReviewEndpoints` and `TroveReturnEndpoints` derive buyer ID from validated Supabase JWT/profile, join order and item, and resolve the owned seller store server-side. Anonymous review returned 401; temporary seller self-review returned 409; buyer/seller readback was scoped. | Verified for one buyer/seller pair; unrelated-buyer BOLA test pending. |
+| Input validation and safe rendering | Rating 1–5, comment/explanation length bounds, controlled return reason/quantity and seller decision allowlist; parameterized Npgsql commands; React text nodes escape buyer content. | Implemented; malicious-content runtime check pending. |
+| Duplicate/race prevention | Partial unique review order-item index, unique return order-item index, order row lock and conditional requested-to-decision update; notification in same transaction with dedupe key. | Verified: two concurrent review submissions created one record and one 409; repeated review, return request and seller decision returned 409. |
+| Database least privilege | MCP hosted check: API role has review INSERT, `authenticated` lacks review SELECT, analytics role has return SELECT. No browser business-table grant. | Verified for these inspected privileges; full grant matrix not rerun. |
+| Reviewer privacy | Public projection excludes email, phone, address, order and payment IDs; public name only if existing public-profile setting permits it. | Implemented — response inspection pending. |
+| Financial safety | Return request/approval does not change stock, order payment or create a refund; existing Safepay verification remains separate. | Verified in one COD test: payment stayed `not_collected`, stock unchanged after the request/approval. |
+
+See [BE-NPM-09 verification](../database/BE_NPM_09_VERIFICATION.md). Existing provider-managed Supabase session/JWT behavior and BE-NPM-08 webhook limitation are unchanged.
+
 ## BE-NPM-07 public catalogue (2026-12-09)
 
 The public API projects published or sold-out products only from active TROVE stores and active
@@ -234,3 +247,4 @@ See [BE-NPM-08 refinement](../database/BE_NPM_08_REFINEMENT.md).
 - [x] Losing buyer tracking read returned 404; winning buyer could not mutate the seller shipment (403/404).
 - [x] Guarded cleanup deleted both temporary identities and exact test records, with stock restored.
 - [ ] Broader multi-seller BOLA, authenticated browser visual review and genuine provider webhook delivery remain unverified.
+2026-12-11 TROVE operations: seller and buyer routes enforce authenticated ownership via the API; seller routes resolve active TROVE participation/store. Conditional SQL guards and row locks protect pre-dispatch cancellation, once-only stock restoration, return receipt and offline refund recording. Archive is seller-scoped and blocked by open returns/refunds; buyer records remain visible. Private new tables revoke browser-role access. Anonymous route probes returned 401; authenticated write-path regression is outstanding because the test harness could not reach Supabase Auth from this sandbox. See [operational verification](../database/TROVE_OPERATIONAL_REFINEMENT.md).

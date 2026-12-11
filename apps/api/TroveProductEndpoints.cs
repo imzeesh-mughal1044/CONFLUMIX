@@ -15,7 +15,9 @@ public static class TroveProductEndpoints
         var group = app.MapGroup("/api/seller/trove/products").RequireAuthorization().RequireRateLimiting("seller");
         group.MapPost("", Create);
         group.MapGet("", ListOwned);
+        group.MapGet("/section-counts", SectionCounts);
         group.MapGet("/{id:guid}", Get);
+        group.MapDelete("/{id:guid}",DeleteDraft);
         group.MapPut("/{id:guid}", Update);
         group.MapPatch("/{id:guid}/price", UpdatePrice);
         group.MapPatch("/{id:guid}/quantity", UpdateQuantity);
@@ -322,13 +324,23 @@ public static class TroveProductEndpoints
         await using var command = connection.CreateCommand();
         var search = request.Query["search"].ToString().Trim();
         var status = request.Query["status"].ToString().Trim().ToLowerInvariant();
+        var section = request.Query["section"].ToString().Trim().ToLowerInvariant();
         var availability = request.Query["availability"].ToString().Trim().ToLowerInvariant();
         var sort = request.Query["sort"].ToString().Trim().ToLowerInvariant();
         var page = int.TryParse(request.Query["page"], out var parsedPage) ? Math.Max(1, parsedPage) : 1;
         var pageSize = int.TryParse(request.Query["pageSize"], out var parsedSize) ? Math.Clamp(parsedSize, 1, 100) : 50;
         var clauses = new List<string> { "seller_profile_id=@seller", "store_id=@store" };
         if (!string.IsNullOrWhiteSpace(search)) clauses.Add("(title ilike @search or coalesce(sku,'') ilike @search)");
-        if (status is "draft" or "published") { clauses.Add("status=@status"); }
+        if(section is not ("" or "all" or "published" or "drafts" or "sold_out" or "deactivated" or "archived"))
+            return Bad("Unsupported product section.");
+        if(status is not ("" or "draft" or "published" or "deactivated" or "archived" or "sold_out"))
+            return Bad("Unsupported listing status.");
+        if(section is "published")clauses.Add("status='published' and stock_quantity>0");
+        else if(section is "drafts")clauses.Add("status='draft'");
+        else if(section is "sold_out")clauses.Add("status in ('published','sold_out') and stock_quantity=0");
+        else if(section is "deactivated")clauses.Add("status='deactivated'");
+        else if(section is "archived")clauses.Add("status='archived'");
+        if (status.Length>0) { clauses.Add("status=@status"); }
         if (availability == "out_of_stock") clauses.Add("stock_quantity=0");
         else if (availability == "in_stock") clauses.Add("stock_quantity>0");
         else if (availability == "low_stock") clauses.Add("stock_quantity between 1 and 5");
@@ -346,7 +358,7 @@ public static class TroveProductEndpoints
         command.Parameters.AddWithValue("seller", seller.Value!.Value.SellerId);
         command.Parameters.AddWithValue("store", seller.Value.Value.StoreId);
         if (!string.IsNullOrWhiteSpace(search)) command.Parameters.AddWithValue("search", $"%{search}%");
-        if (status is "draft" or "published") command.Parameters.AddWithValue("status", status);
+        if (status.Length>0) command.Parameters.AddWithValue("status", status);
         command.Parameters.AddWithValue("limit", pageSize); command.Parameters.AddWithValue("offset", (page - 1) * pageSize);
         var ids = new List<Guid>();
         await using (var reader = await command.ExecuteReaderAsync(cancellationToken))
@@ -357,6 +369,27 @@ public static class TroveProductEndpoints
         return Results.Ok(products);
     }
 
+    private static async Task<IResult> SectionCounts(ClaimsPrincipal principal,ProfileStore profiles,
+        ConflumixDatabase database,CancellationToken ct)
+    {
+        var seller=await ResolveSeller(principal,profiles,database,ct);
+        if(seller.Error is not null)return seller.Error;
+        await using var connection=await database.DataSource!.OpenConnectionAsync(ct);
+        await using var command=new NpgsqlCommand("""
+            SELECT count(*),count(*) FILTER(WHERE status='published' AND stock_quantity>0),
+              count(*) FILTER(WHERE status='draft'),
+              count(*) FILTER(WHERE status IN ('published','sold_out') AND stock_quantity=0),
+              count(*) FILTER(WHERE status='deactivated'),
+              count(*) FILTER(WHERE status='archived')
+            FROM app.product_listing WHERE seller_profile_id=@seller AND store_id=@store
+            """,connection);
+        command.Parameters.AddWithValue("seller",seller.Value!.Value.SellerId);
+        command.Parameters.AddWithValue("store",seller.Value.Value.StoreId);
+        await using var row=await command.ExecuteReaderAsync(ct);await row.ReadAsync(ct);
+        return Results.Ok(new{all=row.GetInt64(0),published=row.GetInt64(1),drafts=row.GetInt64(2),
+            soldOut=row.GetInt64(3),deactivated=row.GetInt64(4),archived=row.GetInt64(5)});
+    }
+
     private static async Task<IResult> Get(Guid id, ClaimsPrincipal principal, ProfileStore profiles,
         ConflumixDatabase database, CancellationToken cancellationToken)
     {
@@ -365,6 +398,43 @@ public static class TroveProductEndpoints
         await using var connection = await database.DataSource!.OpenConnectionAsync(cancellationToken);
         var product = await Read(connection, null, seller.Value!.Value, id, cancellationToken);
         return product is null ? Results.NotFound() : Results.Ok(product);
+    }
+
+    private static async Task<IResult> DeleteDraft(Guid id,int version,ClaimsPrincipal principal,
+        ProfileStore profiles,ConflumixDatabase database,CancellationToken ct)
+    {
+        if(version<1)return Bad("A valid listing version is required.");
+        var seller=await ResolveSeller(principal,profiles,database,ct);
+        if(seller.Error is not null)return seller.Error;
+        await using var connection=await database.DataSource!.OpenConnectionAsync(ct);
+        await using var tx=await connection.BeginTransactionAsync(ct);
+        await using var guard=new NpgsqlCommand("""
+            SELECT 1 FROM app.product_listing p WHERE p.id=@id AND p.store_id=@store
+              AND p.seller_profile_id=@seller AND p.status='draft' AND p.published_at IS NULL
+              AND p.version=@version
+              AND NOT EXISTS(SELECT 1 FROM app.sales_order_item i WHERE i.listing_id=p.id)
+              AND NOT EXISTS(SELECT 1 FROM app.review r WHERE r.product_listing_id=p.id)
+            FOR UPDATE OF p
+            """,connection,tx);
+        guard.Parameters.AddWithValue("id",id);guard.Parameters.AddWithValue("store",seller.Value!.Value.StoreId);
+        guard.Parameters.AddWithValue("seller",seller.Value.Value.SellerId);guard.Parameters.AddWithValue("version",version);
+        if(await guard.ExecuteScalarAsync(ct) is null)
+            return Results.Conflict(new{error="Only an unchanged, never-published draft without purchase or review history can be deleted."});
+        await using(var assets=new NpgsqlCommand("""
+            UPDATE app.uploaded_asset a SET deleted_at=now(),updated_at=now()
+            FROM app.product_media m WHERE m.asset_id=a.id AND m.listing_id=@id
+              AND a.owner_user_id=@actor AND a.deleted_at IS NULL
+            """,connection,tx))
+        {
+            assets.Parameters.AddWithValue("id",id);assets.Parameters.AddWithValue("actor",seller.Value.Value.UserId);
+            await assets.ExecuteNonQueryAsync(ct);
+        }
+        await using var delete=new NpgsqlCommand("""
+            DELETE FROM app.product_listing WHERE id=@id AND status='draft' AND version=@version
+            """,connection,tx);
+        delete.Parameters.AddWithValue("id",id);delete.Parameters.AddWithValue("version",version);
+        if(await delete.ExecuteNonQueryAsync(ct)!=1)return Results.Conflict(new{error="The draft changed before deletion."});
+        await tx.CommitAsync(ct);return Results.NoContent();
     }
 
     private static async Task<IResult> Update(Guid id, ProductWriteRequest request, ClaimsPrincipal principal,
@@ -428,7 +498,8 @@ public static class TroveProductEndpoints
         if (!valid || version < 1) return Bad("The supplied value or version is invalid.");
         var seller = await ResolveSeller(principal, profiles, database, ct); if (seller.Error is not null) return seller.Error;
         await using var connection = await database.DataSource!.OpenConnectionAsync(ct); await using var command=connection.CreateCommand();
-        command.CommandText=$"update app.product_listing set {column}=@value,version=version+1,updated_at=now() where id=@id and seller_profile_id=@seller and store_id=@store and version=@version returning version;";
+        var reactivateLegacySoldOut=column=="stock_quantity"?"status=case when status='sold_out' and @value>0 then 'published' else status end,":"";
+        command.CommandText=$"update app.product_listing set {column}=@value,{reactivateLegacySoldOut}version=version+1,updated_at=now() where id=@id and seller_profile_id=@seller and store_id=@store and version=@version returning version;";
         command.Parameters.AddWithValue("value",value); command.Parameters.AddWithValue("id",id); command.Parameters.AddWithValue("seller",seller.Value!.Value.SellerId); command.Parameters.AddWithValue("store",seller.Value.Value.StoreId); command.Parameters.AddWithValue("version",version);
         if (await command.ExecuteScalarAsync(ct) is null) return Results.Conflict(new { error="The listing changed. Refresh before updating it." });
         return Results.Ok(await Read(connection,null,seller.Value.Value,id,ct));

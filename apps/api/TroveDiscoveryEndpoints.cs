@@ -140,8 +140,12 @@ public static class TroveDiscoveryEndpoints
             select f.id,f.store_id,f.section_id,f.title,f.description,
                    coalesce(f.offer_price,f.original_price) as price,f.stock_quantity,f.created_at,
                    f.seller,f.category,f.media_id,f.original_price,f.promotion_label,
-                   f.promotion_end_date,f.locality,total.count,f.verified_seller
+                   f.promotion_end_date,f.locality,total.count,f.verified_seller,
+                   rating.rating_count,rating.rating_average
             from total left join ranked f on f.row_number > @offset and f.row_number <= @offset+@size
+            left join lateral (select count(*)::bigint rating_count,round(avg(r.rating)::numeric,1) rating_average
+                from app.review r where r.mode='trove' and r.status='published'
+                  and r.product_listing_id=f.id) rating on true
             order by f.row_number nulls last;
             """;
         await using var connection = await database.DataSource.OpenConnectionAsync(ct);
@@ -175,7 +179,8 @@ public static class TroveDiscoveryEndpoints
                 category=reader.GetString(9), imageUrl=reader.IsDBNull(10)?null:$"/api/trove/products/{id}/images/{reader.GetGuid(10)}",
                 originalPrice=reader.GetDecimal(11), promotionLabel=reader.IsDBNull(12)?null:reader.GetString(12),
                 promotionEndDate=reader.IsDBNull(13)?(DateOnly?)null:reader.GetFieldValue<DateOnly>(13),
-                locality=reader.IsDBNull(14)?null:reader.GetString(14), verifiedSeller=reader.GetBoolean(16) });
+                locality=reader.IsDBNull(14)?null:reader.GetString(14), verifiedSeller=reader.GetBoolean(16),
+                ratingCount=reader.GetInt64(17),ratingAverage=reader.IsDBNull(18)?(decimal?)null:reader.GetDecimal(18) });
         }
         return Results.Ok(new { items, total, page, pageSize=size });
     }

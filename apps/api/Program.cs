@@ -202,11 +202,14 @@ app.MapSafepayWebhookEndpoints();
 app.MapTroveCartEndpoints();
 app.MapTroveCheckoutEndpoints();
 app.MapTroveOrderEndpoints();
+app.MapTroveOrderOperationsEndpoints();
 app.MapNotificationEndpoints();
 app.MapAddressEndpoints();
 app.MapTroveSavedEndpoints();
 app.MapTroveShippingEndpoints();
 app.MapTroveShipmentEndpoints();
+app.MapTroveReviewEndpoints();
+app.MapTroveReturnEndpoints();
 
 app.Run();
 
