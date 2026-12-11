@@ -1,5 +1,9 @@
 # Local Development Setup
 
+## BE-NPM-10 seller insights verification
+
+With the API and analytics service healthy under the permanent port/ownership checkpoint below, a signed-in TROVE seller may open `/insights/new-products` and apply date, category, product and listing-status filters. The API route is `GET /api/seller/trove/insights`; the internal FastAPI route is `POST /v1/trove/seller-insights`. Anonymous calls to the API must return 401. Compare results with authorized persisted records and the definitions in [BE-NPM-10 verification](database/BE_NPM_10_VERIFICATION.md). Never expose private records by opening FastAPI publicly.
+
 ## Permanent Git and GitHub restriction
 
 The project lead performs all Git operations that change repository state or communicate with remotes. Development agents may inspect local Git state read-only and edit files on the current branch, but must not stage, commit, push, pull, fetch, merge, rebase, reset, stash, switch branches, create/delete branches, modify history, manage pull requests, or deploy through any CLI, MCP, API, or other tool. Do not request elevated access around this rule. Leave implementation changes uncommitted for the project lead. This rule applies to every development group and does not revoke approved non-destructive Supabase migrations or sandbox tests.

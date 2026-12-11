@@ -1,5 +1,9 @@
 # CONFLUMIX Security Implementation Tracker
 
+## BE-NPM-10 analytics boundary (2026-12-11)
+
+The new TROVE insights API requires a bearer identity and resolves the owned store server-side; product selection is checked against that store. SQL parameters, date and row limits, a repeatable-read read-only snapshot, and internal-only API-to-FastAPI forwarding limit data exposure and resource use. No browser business-table grant or analytics service database credential was added. Anonymous access returned 401; authenticated live extraction and unknown-product 404 passed against the updated API on port 5000. A two-seller denial test remains unavailable because the hosted project has one store with listings. See [verification](../database/BE_NPM_10_VERIFICATION.md).
+
 ## BE-NPM-09 review/return controls (2026-12-11)
 
 | Control | Source and evidence | Status / remaining verification |

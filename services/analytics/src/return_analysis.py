@@ -46,14 +46,14 @@ def analyze_returns(payload: ReturnAnalysisRequest) -> dict[str, Any]:
              "categoryReason": [], "monthlyTrend": [], "categoryRates": [],
              "mostFrequentReason": None, "quality": {"input": len(source), "duplicatesRemoved": 0, "invalidRows": 0}}
     if source.empty:
-        return empty
+        return {**empty, "returnRate": 0.0 if empty["completedOrderCount"] else None}
     source = source.drop_duplicates(subset=["id"], keep="last").copy()
     duplicates = len(payload.returns) - len(source)
     source["date"] = pd.to_datetime(source["requested_at"], errors="coerce", utc=True)
     source["reason"] = source["reason"].astype(str).str.strip().str.lower()
     source["category"] = source["category"].astype(str).str.strip().replace("", "Uncategorized")
     valid = (source["date"].notna() & source["reason"].isin(REASONS)
-             & source["status"].isin(["requested", "approved", "rejected", "completed", "cancelled"]))
+             & source["status"].isin(["requested", "approved", "rejected", "received", "completed", "cancelled"]))
     invalid = int((~valid).sum())
     source = source.loc[valid].copy()
     if source.empty:

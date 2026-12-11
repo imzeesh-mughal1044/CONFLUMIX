@@ -1,5 +1,9 @@
 # Conflumix Security
 
+## BE-NPM-10 seller analytics checkpoint (2026-12-11)
+
+Private TROVE analytics are extracted only after seller-store authorization and optional product ownership validation. Source reads are bounded, parameterized and snapshot-consistent; the browser receives aggregates through the API, not direct access to private tables or FastAPI. Anonymous access is rejected. Authenticated ownership acceptance remains outstanding; see [verification](database/BE_NPM_10_VERIFICATION.md).
+
 ## BE-NPM-09 verified feedback checkpoint (2026-12-11)
 
 TROVE reviews and return requests use validated account identity, order-item ownership, completed/delivered/payment-state eligibility, seller-store authorization, parameterized SQL, bounded text and reason inputs, row locks, unique constraints and transactional notifications. Public review responses mask non-public reviewer identity and omit private order/payment data. A return request or seller decision never asserts a refund or physical return. Actual checks and remaining verification are in the [security implementation tracker](security/SECURITY_IMPLEMENTATION_TRACKER.md) and [verification record](database/BE_NPM_09_VERIFICATION.md).

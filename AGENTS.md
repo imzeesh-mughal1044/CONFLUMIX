@@ -247,5 +247,9 @@ order and payment test records were removed through guarded cleanup. The
 temporary Quick Tunnel hostname is session-specific. Earlier scaffold/prototype status passages above are
 historical; inspect current source and `workflow.md` for actual evidence.
 
+## 24. Standing development and acceptance authorization
+
+The project lead authorizes routine implementation and authenticated integration testing for approved CONFLUMIX development groups. Agents may use the existing approved local test-account configuration and demo scripts, read test credentials programmatically without displaying them, query Supabase Auth/JWKS and approved read-only project data, run HTTPS/DNS/TCP/database diagnostics, and start or restart identified CONFLUMIX development services as needed. Browser testing, builds, numerical checks, and temporary API/analytics instances are included. Identify process ownership first, preserve unrelated services, and leave the latest healthy frontend, API and analytics services available when the lead requests manual acceptance. Platform permission dialogs still apply. This authorization does not permit credential disclosure, destructive database changes, new payments or refunds without their own approval, or any Git/GitHub operation prohibited in section 22.
+
 
 
