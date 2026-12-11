@@ -33,7 +33,7 @@ def test_empty_returns_are_not_inferred_as_failed_analytics():
     result = analyze_returns(ReturnAnalysisRequest(completed_orders=[
         CompletedOrder(order_id="a", category="Phones")]))
     assert result["status"] == "no_data"
-    assert result["returnRate"] == 0.0
+    assert result["returnRate"] is None
 
 
 def test_return_outside_completed_order_cohort_does_not_inflate_rate():

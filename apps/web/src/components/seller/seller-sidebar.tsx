@@ -3,66 +3,15 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Icon } from "@/components/public/icons";
-import { getOwnReuseStore, getOwnStore } from "@/lib/seller-api";
-import { getActionableTroveOrderCount, getPersistedUnreadCount, refreshTroveSellerEngagement } from "@/services/trove-commerce-api";
-
-type Mode = "trove" | "reuse";
-type Entry = { label: string; href: string; icon: React.ComponentProps<typeof Icon>["name"]; badge?: boolean };
-type Group = { label: string; items: Entry[] };
-const nav: Record<Mode, Group[]> = {
-  trove: [
-    { label: "Workspace", items: [{ label: "Dashboard", href: "/dashboard", icon: "user" }, { label: "TROVE Seller Overview", href: "/dashboard/new-products", icon: "shop" }] },
-    { label: "Listings", items: [{ label: "Create a TROVE Listing", href: "/new-products/sell/new", icon: "plus" }, { label: "Manage TROVE Listings", href: "/dashboard/new-products/products", icon: "package" }, { label: "Import & Export", href: "/dashboard/new-products/import-export", icon: "arrow" }] },
-    { label: "Orders & Customers", items: [{ label: "TROVE Orders", href: "/dashboard/new-products/orders", icon: "package", badge: true }, { label: "Customer Feedback", href: "/dashboard/new-products/reviews", icon: "heart" }, { label: "Returns & Insights", href: "/dashboard/new-products/returns", icon: "heart" }] },
-    { label: "Marketing", items: [{ label: "Promotions", href: "/dashboard/new-products/promotions", icon: "spark" }] },
-    { label: "Operations", items: [{ label: "Bulk Operations", href: "/dashboard/new-products/bulk-preview", icon: "arrow" }, { label: "Operation History", href: "/dashboard/new-products/activity", icon: "arrow" }] },
-    { label: "Store", items: [{ label: "TROVE Shop Sections", href: "/dashboard/new-products/sections", icon: "package" }, { label: "Shipping & Fulfillment", href: "/dashboard/new-products/shipping", icon: "arrow" }, { label: "Store / Profile Settings", href: "/dashboard/seller-center/setup", icon: "user" }, { label: "Category & Attribute Settings", href: "/dashboard/seller-center/new-products/categories", icon: "package" }] },
-  ],
-  reuse: [
-    { label: "Workspace", items: [{ label: "Dashboard", href: "/dashboard", icon: "user" }, { label: "RELAY Seller Overview", href: "/dashboard/reuse", icon: "shop" }] },
-    { label: "Listings", items: [{ label: "Create a RELAY Listing", href: "/reuse/sell/new", icon: "plus" }, { label: "Manage RELAY Listings", href: "/dashboard/reuse/listings", icon: "package" }] },
-    { label: "Analytics & Insights", items: [{ label: "Seller Analytics", href: "/dashboard/reuse/analytics", icon: "spark" }, { label: "Reuse Insights", href: "/insights/reuse", icon: "arrow" }] },
-    { label: "Store Configuration", items: [{ label: "Categories & Attributes", href: "/dashboard/seller-center/reuse/categories", icon: "package" }, { label: "Store Settings", href: "/dashboard/reuse#reuse-shop-configuration", icon: "user" }] },
-  ],
-};
-
-export function SellerSidebar({ marketplace }: { marketplace: Mode }) {
-  const pathname = usePathname();
-  const [open, setOpen] = useState(false);
-  const [store, setStore] = useState("Your store");
-  const [storeId, setStoreId] = useState("");
-  const [ordersCount, setOrdersCount] = useState(0);
-  const [unreadCount, setUnreadCount] = useState(0);
-  useEffect(() => {
-    let active = true;
-    void (marketplace === "reuse" ? getOwnReuseStore() : getOwnStore()).then((value) => { if (active) { setStore(value.name); setStoreId(value.id); } }).catch(() => {});
-    return () => { active = false; };
-  }, [marketplace]);
-  useEffect(() => {
-    let active = true, pending = false;
-    const refresh = () => {
-      if (!active || pending || document.hidden) return;
-      pending = true;
-      const orders = marketplace === "trove" ? refreshTroveSellerEngagement().then(() => getActionableTroveOrderCount()).then((result) => result.count).catch(() => 0) : Promise.resolve(0);
-      void Promise.all([orders, getPersistedUnreadCount().then((result) => result.count).catch(() => 0)]).then(([count, unread]) => { if (active) { setOrdersCount(count); setUnreadCount(unread); } }).finally(() => { pending = false; });
-    };
-    refresh();
-    const timer = window.setInterval(refresh, 25000);
-    window.addEventListener("focus", refresh);
-    return () => { active = false; window.clearInterval(timer); window.removeEventListener("focus", refresh); };
-  }, [marketplace]);
-  const active = (href: string) => {
-    const path = href.split("#")[0];
-    return pathname === path || (path !== "/dashboard" && path !== "/dashboard/reuse" && path !== "/dashboard/new-products" && pathname.startsWith(`${path}/`));
-  };
-  const title = marketplace === "trove" ? "TROVE" : "RELAY";
-  return <>
-    <button className="seller-nav-toggle" type="button" aria-expanded={open} aria-controls="seller-navigation" onClick={() => setOpen(!open)}><Icon name={open ? "close" : "menu"}/><span>{open ? "Close seller menu" : "Seller Center menu"}</span></button>
-    {open && <button className="seller-nav-backdrop" type="button" aria-label="Close seller menu" onClick={() => setOpen(false)}/>}
-    <aside id="seller-navigation" className={`seller-sidebar ${open ? "is-open" : ""}`} aria-label={`${title} Seller Center`}>
-      <div className="seller-sidebar__identity"><span>{title} Seller Center</span><strong>{store}</strong></div>
-      <nav>{nav[marketplace].map((group) => <section key={group.label}><h2>{group.label}</h2>{group.items.map((item) => <Link key={item.href} href={item.href} className={active(item.href) ? "is-active" : ""} aria-current={pathname === item.href.split("#")[0] ? "page" : undefined} onClick={() => setOpen(false)}><Icon name={item.icon}/><span>{item.label}</span>{item.badge && ordersCount > 0 && <b className="seller-sidebar__badge" aria-label={`${ordersCount} actionable orders`}>{ordersCount > 99 ? "99+" : ordersCount}</b>}</Link>)}</section>)}<section><h2>Account</h2><Link href="/account/notifications" onClick={() => setOpen(false)}><Icon name="bell"/><span>Notifications</span>{unreadCount > 0 && <b className="seller-sidebar__badge" aria-label={`${unreadCount} unread notifications`}>{unreadCount > 99 ? "99+" : unreadCount}</b>}</Link></section>{marketplace === "trove" && storeId && <section><h2>Store</h2><Link href={`/stores/${storeId}`} onClick={() => setOpen(false)}><Icon name="shop"/><span>View TROVE Storefront</span></Link></section>}<section><h2>Marketplace Expansion</h2><Link href="/become-a-seller" onClick={() => setOpen(false)}><Icon name="plus"/><span>Add Another Marketplace</span></Link></section></nav>
-      <Link className="seller-sidebar__marketplace" href="/marketplace"><Icon name="arrow"/><span>Return to Marketplace</span></Link>
-    </aside>
-  </>;
+import { readSellerSetup } from "@/services/seller-setup";
+import { storeIdForName } from "@/services/storefront";
+import { getActionableTroveOrderCount,getPersistedUnreadCount,refreshTroveSellerEngagement } from "@/services/trove-commerce-api";
+const groups=[{label:"Workspace",items:[["Dashboard","/dashboard","user"],["TROVE Seller Overview","/dashboard/new-products","shop"]]},{label:"Listings",items:[["Create a TROVE Listing","/new-products/sell/new","plus"],["Manage TROVE Listings","/dashboard/new-products/products","package"],["Import & Export","/dashboard/new-products/import-export","arrow"]]},{label:"Orders & Customers",items:[["TROVE Orders","/dashboard/new-products/orders","package"],["Customer Feedback","/dashboard/new-products/reviews","heart"],["Returns & Insights","/dashboard/new-products/returns","heart"]]},{label:"Marketing",items:[["Promotions","/dashboard/new-products/promotions","spark"]]},{label:"Operations",items:[["Bulk Operations","/dashboard/new-products/bulk-preview","arrow"],["Operation History","/dashboard/new-products/activity","arrow"]]},{label:"Store",items:[["TROVE Shop Sections","/dashboard/new-products/sections","package"],["Shipping & Fulfillment","/dashboard/new-products/shipping","arrow"],["Store / Profile Settings","/dashboard/seller-center/setup","user"],["Category & Attribute Settings","/dashboard/seller-center/new-products/categories","package"]]}] as const;
+export function SellerSidebar(){
+  const pathname=usePathname(),[open,setOpen]=useState(false),[store,setStore]=useState("Your store"),[ordersCount,setOrdersCount]=useState(0),[unreadCount,setUnreadCount]=useState(0);
+  useEffect(()=>{queueMicrotask(()=>setStore(readSellerSetup().storeName||"Your store"))},[]);
+  useEffect(()=>{let active=true,pending=false;const refresh=()=>{if(!active||pending||document.hidden)return;pending=true;void refreshTroveSellerEngagement().catch(()=>{}).then(()=>Promise.allSettled([getActionableTroveOrderCount(),getPersistedUnreadCount()])).then(([orders,unread])=>{if(!active)return;setOrdersCount(orders.status==="fulfilled"?orders.value.count:0);setUnreadCount(unread.status==="fulfilled"?unread.value.count:0)}).finally(()=>{pending=false})};refresh();const timer=window.setInterval(refresh,25000);window.addEventListener("focus",refresh);return()=>{active=false;window.clearInterval(timer);window.removeEventListener("focus",refresh)}},[pathname]);
+  const storeHref=`/stores/${storeIdForName(store)}`;
+  const active=(href:string)=>pathname===href||(href!=="/dashboard"&&href!=="/dashboard/new-products"&&pathname.startsWith(`${href}/`));
+  return <><button className="seller-nav-toggle" type="button" aria-expanded={open} aria-controls="seller-navigation" onClick={()=>setOpen((value)=>!value)}><Icon name={open?"close":"menu"}/><span>{open?"Close seller menu":"Seller Center menu"}</span></button>{open&&<button className="seller-nav-backdrop" type="button" aria-label="Close seller menu" onClick={()=>setOpen(false)}/>}<aside id="seller-navigation" className={`seller-sidebar ${open?"is-open":""}`} aria-label="TROVE Seller Center"><div className="seller-sidebar__identity"><span>TROVE Seller Center</span><strong>{store}</strong></div><nav>{groups.map((group)=><section key={group.label}><h2>{group.label}</h2>{group.items.map(([label,href,icon])=><Link key={href} href={href} className={active(href)?"is-active":""} aria-current={pathname===href?"page":undefined} onClick={()=>setOpen(false)}><Icon name={icon}/><span>{label}</span>{href==="/dashboard/new-products/orders"&&ordersCount>0&&<b className="seller-sidebar__badge" aria-label={`${ordersCount} actionable orders`}>{ordersCount>99?"99+":ordersCount}</b>}</Link>)}</section>)}<section><h2>Account</h2><Link href="/account/notifications" onClick={()=>setOpen(false)}><Icon name="bell"/><span>Notifications</span>{unreadCount>0&&<b className="seller-sidebar__badge" aria-label={`${unreadCount} unread notifications`}>{unreadCount>99?"99+":unreadCount}</b>}</Link></section><section><h2>Store</h2><Link href={storeHref} onClick={()=>setOpen(false)}><Icon name="shop"/><span>View TROVE Storefront</span></Link></section><section><h2>Marketplace Expansion</h2><Link href="/become-a-seller" onClick={()=>setOpen(false)}><Icon name="plus"/><span>Add Another Marketplace</span></Link></section></nav><Link className="seller-sidebar__marketplace" href="/marketplace"><Icon name="arrow"/><span>Return to Marketplace</span></Link></aside></>;
 }
