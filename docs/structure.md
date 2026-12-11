@@ -1,5 +1,9 @@
 # CONFLUMIX - Repository Structure
 
+## BE-RUS-01 additions (2026-12-11)
+
+`apps/api/SellerCategoryEndpoints.cs` serves both TROVE and RELAY category configuration through one mode-aware implementation; `SellerShopEndpoints.cs` adds account-scoped marketplace participation reads and second-mode activation. `apps/web/src/components/seller/category-configuration-page.tsx` is the shared typed editor, used by the existing RELAY category route. `supabase/migrations/20261211123446_be_rus_01_category_configuration.sql` enables the shared private configuration table for RELAY. [Verification and limits](database/BE_RUS_01_VERIFICATION.md).
+
 ## BE-NPM-10 additions (2026-12-11)
 
 `apps/api/TroveSellerInsightsEndpoints.cs` is the private, seller-scoped analytical source boundary. `services/analytics/src/seller_insights.py` calculates descriptive TROVE measures and `tests/test_seller_insights.py` checks representative cases. `apps/web/src/services/trove-seller-insights.ts` is the typed authenticated browser client; the existing New Product Insights page now renders its response. [Verification and limits](database/BE_NPM_10_VERIFICATION.md).
@@ -216,3 +220,7 @@ BE-NPM-06 additions: `apps/api/TrovePromotionEndpoints.cs` (seller-scoped promot
 `TaskProposalEndpoints.cs` provides JWT-protected persistent proposal routes. The existing proposal form, My Proposals, and publisher review pages now use the `task-api.ts` client boundary instead of browser-local proposal records. The form resolves a persisted task by slug or UUID, writes with its UUID, checks live availability/ownership and persisted duplicate proposals, and no longer uses the fixed prototype date. FORGE CSS sources/imports remain present; visual browser acceptance was not available in this session and is pending.
 
 The publisher dashboard links a positive persisted proposal count to the UUID-based owner review route. `services/analytics/src/main.py` hosts the private `POST /forge/publisher-summary` route consumed through `TaskPublisherEndpoints`, while `publisher.py` retains the Pandas/NumPy calculation. The local analytics process must be started separately; the browser never calls it directly.
+
+### RELAY Seller Center workspace (2026-12-11)
+
+`apps/web/src/components/seller/seller-workspace.tsx` and `seller-sidebar.tsx` provide the shared TROVE/RELAY shell and typed mode navigation. `apps/web/src/app/dashboard/reuse/layout.tsx` mounts it around RELAY management routes under the seller guard. The RELAY category page uses the same shell through the Seller Center layout. Pages retain one shared `PublicShell` navbar. Responsive drawer and desktop scrolling use existing workspace CSS.

@@ -17,23 +17,36 @@ public static partial class SellerCategoryEndpoints
         group.MapGet("", Get);
         group.MapPut("/configuration", Save);
         group.MapGet("/effective/{categoryId:guid}", GetEffective);
+        var reuse = app.MapGroup("/api/seller/reuse/categories")
+            .RequireAuthorization().RequireRateLimiting("seller");
+        reuse.MapGet("", (ClaimsPrincipal user, ProfileStore profiles, ConflumixDatabase database, CancellationToken token) => GetForMode("reuse", user, profiles, database, token));
+        reuse.MapPut("/configuration", (CategoryConfigurationInput input, ClaimsPrincipal user, ProfileStore profiles, ConflumixDatabase database, CancellationToken token) => SaveForMode("reuse", input, user, profiles, database, token));
+        reuse.MapGet("/effective/{categoryId:guid}", (Guid categoryId, ClaimsPrincipal user, ProfileStore profiles, ConflumixDatabase database, CancellationToken token) => GetEffectiveForMode("reuse", categoryId, user, profiles, database, token));
     }
 
     private static async Task<IResult> Get(ClaimsPrincipal user, ProfileStore profiles,
         ConflumixDatabase database, CancellationToken cancellationToken)
+        => await GetForMode("trove", user, profiles, database, cancellationToken);
+
+    private static async Task<IResult> GetForMode(string mode, ClaimsPrincipal user, ProfileStore profiles,
+        ConflumixDatabase database, CancellationToken cancellationToken)
     {
-        var context = await ResolveSeller(user, profiles, database, cancellationToken);
+        var context = await ResolveSeller(mode, user, profiles, database, cancellationToken);
         if (context.Result is not null) return context.Result;
         await using var connection = await database.DataSource!.OpenConnectionAsync(cancellationToken);
-        var taxonomy = await ReadTaxonomy(connection, cancellationToken);
-        var configuration = await ReadConfiguration(connection, context.Seller!.Value, cancellationToken);
+        var taxonomy = await ReadTaxonomy(connection, mode, cancellationToken);
+        var configuration = await ReadConfiguration(connection, context.Seller!.Value, mode, cancellationToken);
         return Results.Ok(new CategoryConfigurationResponse(taxonomy, configuration));
     }
 
     private static async Task<IResult> GetEffective(Guid categoryId, ClaimsPrincipal user,
         ProfileStore profiles, ConflumixDatabase database, CancellationToken cancellationToken)
+        => await GetEffectiveForMode("trove", categoryId, user, profiles, database, cancellationToken);
+
+    private static async Task<IResult> GetEffectiveForMode(string mode, Guid categoryId, ClaimsPrincipal user,
+        ProfileStore profiles, ConflumixDatabase database, CancellationToken cancellationToken)
     {
-        var context = await ResolveSeller(user, profiles, database, cancellationToken);
+        var context = await ResolveSeller(mode, user, profiles, database, cancellationToken);
         if (context.Result is not null) return context.Result;
         var seller = context.Seller!.Value;
         await using var connection = await database.DataSource!.OpenConnectionAsync(cancellationToken);
@@ -41,10 +54,10 @@ public static partial class SellerCategoryEndpoints
         command.CommandText = """
             WITH requested AS (
                 SELECT id, parent_id FROM ref.category
-                WHERE id = @category_id AND mode = 'trove' AND is_active
+                WHERE id = @category_id AND mode = @mode AND is_active
             ), configuration AS (
                 SELECT id FROM app.seller_category_configuration
-                WHERE seller_profile_id = @seller_id AND store_id = @store_id AND mode = 'trove'
+                WHERE seller_profile_id = @seller_id AND store_id = @store_id AND mode = @mode
             )
             SELECT definition.id, definition.key, definition.label, definition.data_type,
                    definition.unit, definition.is_required, definition.allowed_values,
@@ -53,6 +66,11 @@ public static partial class SellerCategoryEndpoints
             JOIN ref.category_attribute_definition AS definition
               ON definition.category_id IN (requested.id, requested.parent_id)
              AND definition.is_active
+             AND (@mode <> 'reuse' OR EXISTS (
+                 SELECT 1 FROM configuration AS selected_configuration
+                 JOIN app.seller_attribute_selection AS selected_attribute
+                   ON selected_attribute.configuration_id = selected_configuration.id
+                 WHERE selected_attribute.attribute_id = definition.id))
             UNION ALL
             SELECT custom.id, custom.key, custom.label, custom.data_type, custom.unit,
                    custom.is_required, custom.allowed_values, custom.validation,
@@ -64,15 +82,20 @@ public static partial class SellerCategoryEndpoints
             ORDER BY sort_order, label, id;
             """;
         command.Parameters.AddWithValue("category_id", categoryId);
+        command.Parameters.AddWithValue("mode", mode);
         command.Parameters.AddWithValue("seller_id", seller.SellerId);
         command.Parameters.AddWithValue("store_id", seller.StoreId);
         var attributes = new List<CategoryAttributeDto>();
         await using var reader = await command.ExecuteReaderAsync(cancellationToken);
         while (await reader.ReadAsync(cancellationToken)) attributes.Add(ReadAttribute(reader));
-        return attributes.Count == 0 ? Results.NotFound() : Results.Ok(attributes);
+        return attributes.Count == 0 && mode != "reuse" ? Results.NotFound() : Results.Ok(attributes);
     }
 
     private static async Task<IResult> Save(CategoryConfigurationInput input, ClaimsPrincipal user,
+        ProfileStore profiles, ConflumixDatabase database, CancellationToken cancellationToken)
+        => await SaveForMode("trove", input, user, profiles, database, cancellationToken);
+
+    private static async Task<IResult> SaveForMode(string mode, CategoryConfigurationInput input, ClaimsPrincipal user,
         ProfileStore profiles, ConflumixDatabase database, CancellationToken cancellationToken)
     {
         if (input.Version < 0 || input.CategoryIds.Length > 160 || input.AttributeIds.Length > 600 ||
@@ -80,13 +103,15 @@ public static partial class SellerCategoryEndpoints
             return Results.BadRequest(new { error = "The category configuration is too large or invalid." });
         var validationError = ValidateCustom(input);
         if (validationError is not null) return Results.BadRequest(new { error = validationError });
-        var context = await ResolveSeller(user, profiles, database, cancellationToken);
+        if (mode == "reuse" && input.CustomCategories.Any(x => x.ParentCategoryId.HasValue || x.ParentCustomCategoryId.HasValue))
+            return Results.BadRequest(new { error = "RELAY uses one category per listing and has no subcategories." });
+        var context = await ResolveSeller(mode, user, profiles, database, cancellationToken);
         if (context.Result is not null) return context.Result;
 
         await using var connection = await database.DataSource!.OpenConnectionAsync(cancellationToken);
         await using var transaction = await connection.BeginTransactionAsync(cancellationToken);
         var seller = context.Seller!.Value;
-        var configurationId = await LockConfiguration(connection, transaction, seller, input.Version, cancellationToken);
+        var configurationId = await LockConfiguration(connection, transaction, seller, mode, input.Version, cancellationToken);
         if (configurationId is null)
             return Results.Conflict(new { error = "Category settings changed in another session. Refresh and try again." });
 
@@ -94,13 +119,15 @@ public static partial class SellerCategoryEndpoints
             .Concat(input.CustomCategories.Where(x => x.ParentCategoryId.HasValue).Select(x => x.ParentCategoryId!.Value))
             .Concat(input.CustomAttributes.Where(x => x.CategoryId.HasValue).Select(x => x.CategoryId!.Value))
             .Distinct().ToArray();
-        if (!await ValidTaxonomyIds(connection, transaction, referencedCategoryIds, input.AttributeIds, cancellationToken))
-            return Results.BadRequest(new { error = "One or more category or attribute identifiers are invalid for TROVE." });
-        if (input.Complete && !await HasSelectedSubcategory(connection, transaction, input.CategoryIds, cancellationToken))
-            return Results.BadRequest(new { error = "Select at least one TROVE subcategory before completing setup." });
+        if (!await ValidTaxonomyIds(connection, transaction, mode, referencedCategoryIds, input.AttributeIds, cancellationToken))
+            return Results.BadRequest(new { error = "One or more category or attribute identifiers are invalid for this marketplace." });
+        if (input.Complete && (mode == "trove" ? !await HasSelectedSubcategory(connection, transaction, mode, input.CategoryIds, cancellationToken) : input.CategoryIds.Length == 0))
+            return Results.BadRequest(new { error = "Select at least one category before completing setup." });
+        if (mode == "reuse" && !await ReuseListingCategoriesRetained(connection, transaction, seller.SellerId, input.CategoryIds, cancellationToken))
+            return Results.Conflict(new { error = "A RELAY listing still references a category you removed." });
 
         await ReplaceSelections(connection, transaction, configurationId.Value, input, cancellationToken);
-        var customResult = await ReplaceCustomDefinitions(connection, transaction, configurationId.Value, input, cancellationToken);
+        var customResult = await ReplaceCustomDefinitions(connection, transaction, configurationId.Value, mode, input, cancellationToken);
         if (customResult is not null) return Results.Conflict(new { error = customResult });
 
         await using (var command = connection.CreateCommand())
@@ -125,12 +152,12 @@ public static partial class SellerCategoryEndpoints
     }
 
     private static async Task<(SellerContext? Seller, IResult? Result)> ResolveSeller(
-        ClaimsPrincipal user, ProfileStore profiles, ConflumixDatabase database, CancellationToken cancellationToken)
+        string mode, ClaimsPrincipal user, ProfileStore profiles, ConflumixDatabase database, CancellationToken cancellationToken)
     {
         var profile = await profiles.EnsureAsync(user, cancellationToken);
         if (profile is null) return (null, Results.Unauthorized());
-        if (profile.Status is "suspended" or "deleted" || !profile.SellerAccess.HasSellerWorkspace ||
-            profile.SellerAccess.PrimaryMode != "trove") return (null, Results.Forbid());
+        if (profile.Status is "suspended" or "deleted" || !profile.SellerAccess.HasSellerWorkspace)
+            return (null, Results.Forbid());
         if (database.DataSource is null) return (null, Unavailable());
         await using var connection = await database.DataSource.OpenConnectionAsync(cancellationToken);
         await using var command = connection.CreateCommand();
@@ -139,18 +166,19 @@ public static partial class SellerCategoryEndpoints
             FROM app.seller_profile AS seller
             JOIN app.seller_participation AS participation ON participation.seller_profile_id = seller.id
             JOIN app.store AS store ON store.seller_profile_id = seller.id AND store.mode = participation.mode
-            WHERE seller.user_id = @user_id AND participation.mode = 'trove'
+            WHERE seller.user_id = @user_id AND participation.mode = @mode
               AND participation.status = 'active' AND store.status IN ('draft','active')
             LIMIT 1;
             """;
         command.Parameters.AddWithValue("user_id", profile.AccountId);
+        command.Parameters.AddWithValue("mode", mode);
         await using var reader = await command.ExecuteReaderAsync(cancellationToken);
         return await reader.ReadAsync(cancellationToken)
             ? (new SellerContext(reader.GetGuid(0), reader.GetGuid(1)), null)
             : (null, Results.Forbid());
     }
 
-    private static async Task<CategoryDto[]> ReadTaxonomy(NpgsqlConnection connection, CancellationToken token)
+    private static async Task<CategoryDto[]> ReadTaxonomy(NpgsqlConnection connection, string mode, CancellationToken token)
     {
         const string sql = """
             SELECT category.id, category.parent_id, category.name, category.slug,
@@ -160,11 +188,12 @@ public static partial class SellerCategoryEndpoints
             FROM ref.category AS category
             LEFT JOIN ref.category_attribute_definition AS definition
               ON definition.category_id = category.id AND definition.is_active
-            WHERE category.mode = 'trove' AND category.is_active
+            WHERE category.mode = @mode AND category.is_active
             ORDER BY category.parent_id NULLS FIRST, category.sort_order, category.name,
                      definition.sort_order, definition.label;
             """;
         await using var command = new NpgsqlCommand(sql, connection);
+        command.Parameters.AddWithValue("mode", mode);
         await using var reader = await command.ExecuteReaderAsync(token);
         var map = new Dictionary<Guid, MutableCategory>();
         while (await reader.ReadAsync(token))
@@ -184,7 +213,7 @@ public static partial class SellerCategoryEndpoints
     }
 
     private static async Task<SellerCategoryConfigurationDto> ReadConfiguration(NpgsqlConnection connection,
-        SellerContext seller, CancellationToken token)
+        SellerContext seller, string mode, CancellationToken token)
     {
         await using var command = connection.CreateCommand();
         command.CommandText = """
@@ -194,10 +223,11 @@ public static partial class SellerCategoryEndpoints
             LEFT JOIN app.seller_category_selection AS selection ON selection.configuration_id = configuration.id
             LEFT JOIN app.seller_attribute_selection AS attribute ON attribute.configuration_id = configuration.id
             WHERE configuration.seller_profile_id = @seller_id AND configuration.store_id = @store_id
-              AND configuration.mode = 'trove';
+              AND configuration.mode = @mode;
             """;
         command.Parameters.AddWithValue("seller_id", seller.SellerId);
         command.Parameters.AddWithValue("store_id", seller.StoreId);
+        command.Parameters.AddWithValue("mode", mode);
         Guid? id = null; var version = 0; DateTime? completed = null;
         var categories = new HashSet<Guid>(); var attributes = new HashSet<Guid>();
         await using (var reader = await command.ExecuteReaderAsync(token))
@@ -233,33 +263,34 @@ public static partial class SellerCategoryEndpoints
     }
 
     private static async Task<Guid?> LockConfiguration(NpgsqlConnection connection, NpgsqlTransaction transaction,
-        SellerContext seller, int version, CancellationToken token)
+        SellerContext seller, string mode, int version, CancellationToken token)
     {
         await using var command = connection.CreateCommand(); command.Transaction = transaction;
         command.CommandText = """
             INSERT INTO app.seller_category_configuration (seller_profile_id, store_id, mode)
-            VALUES (@seller_id, @store_id, 'trove') ON CONFLICT (seller_profile_id, store_id, mode) DO NOTHING;
+            VALUES (@seller_id, @store_id, @mode) ON CONFLICT (seller_profile_id, store_id, mode) DO NOTHING;
             SELECT id FROM app.seller_category_configuration
-            WHERE seller_profile_id = @seller_id AND store_id = @store_id AND mode = 'trove'
+            WHERE seller_profile_id = @seller_id AND store_id = @store_id AND mode = @mode
               AND version = CASE WHEN @version = 0 THEN 1 ELSE @version END FOR UPDATE;
             """;
         command.Parameters.AddWithValue("seller_id", seller.SellerId);
         command.Parameters.AddWithValue("store_id", seller.StoreId);
+        command.Parameters.AddWithValue("mode", mode);
         command.Parameters.AddWithValue("version", version);
         return await command.ExecuteScalarAsync(token) is Guid id ? id : null;
     }
 
     private static async Task<bool> ValidTaxonomyIds(NpgsqlConnection c, NpgsqlTransaction t,
-        Guid[] categories, Guid[] attributes, CancellationToken token)
+        string mode, Guid[] categories, Guid[] attributes, CancellationToken token)
     {
         await using var command = c.CreateCommand(); command.Transaction = t;
         command.CommandText = """
-            SELECT (SELECT count(*) FROM ref.category WHERE id = ANY(@categories) AND mode = 'trove' AND is_active),
+            SELECT (SELECT count(*) FROM ref.category WHERE id = ANY(@categories) AND mode = @mode AND is_active),
                    (SELECT count(*) FROM ref.category_attribute_definition AS attribute
                     JOIN ref.category AS category ON category.id = attribute.category_id
                     WHERE attribute.id = ANY(@attributes) AND attribute.is_active
                       AND category.id = ANY(@categories)
-                      AND category.mode = 'trove' AND category.is_active),
+                      AND category.mode = @mode AND category.is_active),
                    NOT EXISTS (
                        SELECT 1 FROM ref.category child
                        WHERE child.id = ANY(@categories) AND child.parent_id IS NOT NULL
@@ -267,6 +298,7 @@ public static partial class SellerCategoryEndpoints
                    );
             """;
         command.Parameters.AddWithValue("categories", categories.Distinct().ToArray());
+        command.Parameters.AddWithValue("mode", mode);
         command.Parameters.AddWithValue("attributes", attributes.Distinct().ToArray());
         await using var reader = await command.ExecuteReaderAsync(token); await reader.ReadAsync(token);
         return reader.GetInt64(0) == categories.Distinct().Count() &&
@@ -274,11 +306,12 @@ public static partial class SellerCategoryEndpoints
     }
 
     private static async Task<bool> HasSelectedSubcategory(NpgsqlConnection c, NpgsqlTransaction t,
-        Guid[] categories, CancellationToken token)
+        string mode, Guid[] categories, CancellationToken token)
     {
         await using var command = c.CreateCommand(); command.Transaction = t;
-        command.CommandText = "SELECT EXISTS (SELECT 1 FROM ref.category WHERE id = ANY(@ids) AND mode='trove' AND parent_id IS NOT NULL AND is_active);";
+        command.CommandText = "SELECT EXISTS (SELECT 1 FROM ref.category WHERE id = ANY(@ids) AND mode=@mode AND parent_id IS NOT NULL AND is_active);";
         command.Parameters.AddWithValue("ids", categories);
+        command.Parameters.AddWithValue("mode", mode);
         return (bool)(await command.ExecuteScalarAsync(token))!;
     }
 
@@ -300,14 +333,35 @@ public static partial class SellerCategoryEndpoints
         await command.ExecuteNonQueryAsync(token);
     }
 
+    private static async Task<bool> ReuseListingCategoriesRetained(NpgsqlConnection c, NpgsqlTransaction t,
+        Guid sellerId, Guid[] categories, CancellationToken token)
+    {
+        await using var command = c.CreateCommand(); command.Transaction = t;
+        command.CommandText = """
+            SELECT NOT EXISTS (SELECT 1 FROM app.reuse_listing listing
+                WHERE listing.seller_profile_id = @seller_id
+                  AND NOT (listing.category_id = ANY(@categories)));
+            """;
+        command.Parameters.AddWithValue("seller_id", sellerId);
+        command.Parameters.AddWithValue("categories", categories);
+        return (bool)(await command.ExecuteScalarAsync(token))!;
+    }
+
     private static async Task<string?> ReplaceCustomDefinitions(NpgsqlConnection c, NpgsqlTransaction t, Guid id,
-        CategoryConfigurationInput input, CancellationToken token)
+        string mode, CategoryConfigurationInput input, CancellationToken token)
     {
         var suppliedAttributeIds = input.CustomAttributes.Where(x => x.Id.HasValue).Select(x => x.Id!.Value).ToArray();
         await using (var guard = c.CreateCommand())
         {
             guard.Transaction = t;
-            guard.CommandText = """
+            guard.CommandText = mode == "reuse" ? """
+                SELECT custom.label FROM app.seller_custom_attribute_definition custom
+                JOIN app.seller_category_configuration config ON config.id = custom.configuration_id
+                JOIN app.reuse_listing listing ON listing.category_id = custom.category_id
+                  AND listing.seller_profile_id = config.seller_profile_id
+                WHERE custom.configuration_id = @id AND custom.is_active
+                  AND NOT (custom.id = ANY(@kept)) AND listing.attributes ? custom.key LIMIT 1;
+                """ : """
                 SELECT custom.label FROM app.seller_custom_attribute_definition custom
                 JOIN app.product_listing listing ON listing.category_id = custom.category_id
                 WHERE custom.configuration_id = @id AND custom.is_active
@@ -357,7 +411,19 @@ public static partial class SellerCategoryEndpoints
             if (attribute.Id.HasValue)
             {
                 await using var compatibility = c.CreateCommand(); compatibility.Transaction = t;
-                compatibility.CommandText = """
+                compatibility.CommandText = mode == "reuse" ? """
+                    SELECT EXISTS (
+                        SELECT 1 FROM app.reuse_listing listing
+                        JOIN app.seller_category_configuration config ON config.id = @configuration_id
+                        WHERE listing.category_id = custom.category_id
+                          AND listing.seller_profile_id = config.seller_profile_id
+                          AND listing.attributes ? custom.key
+                    ) AND (custom.key <> @key OR custom.data_type <> @data_type
+                        OR custom.unit IS DISTINCT FROM @unit
+                        OR custom.allowed_values IS DISTINCT FROM @values)
+                    FROM app.seller_custom_attribute_definition custom
+                    WHERE custom.id = @id AND custom.configuration_id = @configuration_id;
+                    """ : """
                     SELECT EXISTS (
                         SELECT 1 FROM app.product_listing listing
                         WHERE listing.category_id = custom.category_id AND listing.attributes ? custom.key

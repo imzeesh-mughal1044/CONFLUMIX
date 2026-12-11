@@ -1,5 +1,13 @@
 # DSA implementation checklist
 
+## BE-RUS-01 / seller category configuration (2026-12-11)
+
+- [x] Reused `SellerCategoryEndpoints.ReadTaxonomy`: a `Dictionary<Guid, MutableCategory>` builds a two-level category tree from `n` ordered reference rows; expected O(n) lookup/build time and O(n) space, followed by sibling sorting O(n log n) worst case. The dictionary is library-provided and SQL supplies deterministic category/attribute order.
+- [x] Reused `HashSet<Guid>` in configuration read for selected categories and attributes, avoiding duplicates from SQL joins; expected O(n) time/space over joined rows, with hash-collision caveats. `ValidTaxonomyIds` uses SQL set membership and parent relationship checks; indexed/database cost depends on its plan.
+- [x] RELAY category removal checks existing seller-owned listings before save. The SQL anti-membership check is database-managed; cost depends on listing count and indexes, with O(1) application memory. The category save retains the existing optimistic version check and row lock, so concurrent stale edits return 409.
+
+Source: `apps/api/SellerCategoryEndpoints.cs`; [verification limits](../database/BE_RUS_01_VERIFICATION.md). No artificial RELAY-only algorithm was added.
+
 ## BE-NPM-09 / verified feedback and returns (2026-12-11)
 
 - [x] `TroveReviewEndpoints.PublicReviews` consumes SQL `GROUP BY rating` into a fixed five-element frequency array and calculates a decimal weighted mean. With five possible ratings, application aggregation is O(1) time/space after the database result; SQL scan/index cost depends on the query plan and eligible row count `n`.

@@ -1,5 +1,9 @@
 # Conflumix Security
 
+## BE-RUS-01 marketplace isolation (2026-12-11)
+
+Second-mode activation requires a validated bearer identity, an existing eligible seller workspace and an active different mode; it locks the owned seller row and rejects suspended/withdrawn target participation. Category reads/writes resolve the owned active participation and matching store, use mode-filtered reference IDs and a version-locked transaction. Hosted private-schema privileges were not broadened. Authenticated cross-seller and cross-mode runtime tests remain pending; see [verification](database/BE_RUS_01_VERIFICATION.md).
+
 ## BE-NPM-10 seller analytics checkpoint (2026-12-11)
 
 Private TROVE analytics are extracted only after seller-store authorization and optional product ownership validation. Source reads are bounded, parameterized and snapshot-consistent; the browser receives aggregates through the API, not direct access to private tables or FastAPI. Anonymous access is rejected. Authenticated ownership acceptance remains outstanding; see [verification](database/BE_NPM_10_VERIFICATION.md).

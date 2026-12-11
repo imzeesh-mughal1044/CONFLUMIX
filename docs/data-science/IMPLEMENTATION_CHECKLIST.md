@@ -1,5 +1,12 @@
 # Data Science Enhancement Implementation Checklist
 
+## BE-RUS-01 (2026-12-11)
+
+- [x] Persisted, mode-scoped RELAY category selections and typed custom attributes now provide structured future analytical dimensions through the shared API and private PostgreSQL tables.
+- [ ] No approved BE-RUS-01 descriptive chart or metric was identified for onboarding/category setup. RELAY price, turnover, demand, offer and seller outcome analyses require later persisted listing/transaction records and metric contracts; this group does not present fixture counts as operational data.
+
+See [BE-RUS-01 verification](../database/BE_RUS_01_VERIFICATION.md).
+
 ## BE-NPM-10 / DS-02 (2026-12-11)
 
 - [x] Seller-authorized PostgreSQL extraction covers catalogue, effective stock, orders/items, settled payments, refund resolutions, published reviews and return requests in a bounded read-only snapshot.
