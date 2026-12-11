@@ -16,7 +16,8 @@ import type {
 import { PublicShell } from "@/components/public/public-shell";
 import { Icon } from "@/components/public/icons";
 import { ProductCard } from "./product-card";
-import { ProductCompleteness, ProductRatingAnalysis } from "./trove-analytics";
+import { ProductCompleteness } from "./trove-analytics";
+import { TroveProductReviews } from "./trove-product-reviews";
 import { getProductAnalytics } from "@/services/trove-analytics";
 import type { ProductAnalytics } from "@/types/trove-analytics";
 import { addTroveCartItem } from "@/services/trove-commerce-api";
@@ -321,9 +322,7 @@ export function ProductDetailsPage({ product }: { product: Product }) {
           )}
           <section className="product-detail-section review-policy-section">
             <div>
-              <p className="section-kicker">Reviews</p>
-              <h2>Buyer feedback</h2>
-              {analyticsReady?<ProductRatingAnalysis data={analytics}/>:<p role="status">Loading buyer feedback…</p>}
+              <TroveProductReviews productId={product.id}/>
             </div>
             <div>
               <p className="section-kicker">Purchase terms</p>

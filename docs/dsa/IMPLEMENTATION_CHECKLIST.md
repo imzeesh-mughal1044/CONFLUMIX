@@ -1,5 +1,19 @@
 # DSA implementation checklist
 
+## BE-NPM-09 / verified feedback and returns (2026-12-11)
+
+- [x] `TroveReviewEndpoints.PublicReviews` consumes SQL `GROUP BY rating` into a fixed five-element frequency array and calculates a decimal weighted mean. With five possible ratings, application aggregation is O(1) time/space after the database result; SQL scan/index cost depends on the query plan and eligible row count `n`.
+- [x] Public/seller review pages use stable `(created_at,id)` sorting and SQL `LIMIT/OFFSET`. Application response storage is O(k), where `k` is returned page size (max 30 public, 25 seller); high offsets may still scan more rows. The published-product partial index supports the main public path; no guaranteed logarithmic SQL cost is claimed.
+- [x] Review and return insertion use order row locks plus PostgreSQL unique order-item indexes. One duplicate submission wins; a retry returns conflict without another notification. Locking cost is database-plan dependent, with O(1) application state per operation. A composite foreign key prevents linking an item to another order.
+- [x] Seller decisions are a fixed transition from `requested` to `approved` or `rejected`, enforced by conditional SQL update. No order, stock or payment transition is implied.
+- [x] `TroveAnalyticsEndpoints.ReturnAnalysisAsync` uses a fixed `HashSet<string>` reason allowlist (expected O(1) membership, O(r) worst-case for `r` keys), bounded seller-scoped SQL extraction; Python Pandas `drop_duplicates`, `value_counts`, `crosstab`, `resample` and `groupby` work over up to `n=20,000` return rows and `c=20,000` completed-order category rows. Expected tabular processing is approximately linear plus grouping/sort cost, using O(n+c) auxiliary memory. The exact Pandas/database engine algorithms and SQL plan are not asserted.
+
+See [BE-NPM-09 verification](../database/BE_NPM_09_VERIFICATION.md) for status and limitations.
+Bounded runtime evidence: two concurrent submissions for one delivered COD
+order item produced exactly one review and one HTTP 409; repeat review,
+return request and seller decision also returned 409. Public rating bins summed
+to the eligible review count. Exact test records were removed after verification.
+
 ## BE-NPM-08 / TROVE checkout and orders (2026-12-09)
 
 - [x] `TroveCheckoutEndpoints.LoadLines` orders cart rows by listing and item ID before checkout locks and stock updates. This gives a deterministic traversal for concurrent carts; the database still manages row locks. Sorting cost follows the PostgreSQL plan, with O(n) application storage for n cart lines. Empty, unavailable, mixed-store and insufficient-stock carts are rejected.
@@ -44,3 +58,4 @@ A one-unit listing was reserved once, restored once after cancellation, then res
 
 ### 2026-12-10 last-unit concurrency evidence
 Two independent buyers raced one final unit through concurrent COD checkout. One conditional transaction inserted an order (201); the other returned conflict (409). Stock changed from one to zero, then to one after a single eligible cancellation. This is bounded live evidence for atomic reservation and restoration, not a throughput benchmark.
+2026-12-11 TROVE operational DSA: `TroveOrderOperationsEndpoints.Cancel` uses a row-locked state transition, ordered item traversal and a single-use `inventory_restored_at` guard; for i order items, application work is O(i) time/O(i) auxiliary space plus indexed database operations. `TroveReturnEndpoints.Receive` uses an approved-to-received conditional update for one-time inventory restoration, O(1) application space. `TroveProductEndpoints.SectionCounts` and order section counts use SQL filtered aggregation over owner-scoped indexed records; cost depends on the selected database plan and matching row count, not a guaranteed constant. Public ratings use indexed lookups into published reviews with count/mean aggregation; for r reviews of a product, aggregation is O(r) work after lookup, plan-dependent. No named sort/search algorithm is claimed from SQL engine internals.

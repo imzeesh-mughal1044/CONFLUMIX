@@ -1,5 +1,23 @@
 # CONFLUMIX - Repository Structure
 
+## BE-NPM-08 additions (2026-12-09)
+
+`docs/database/CONFLUMIX_PAYMENTS_HANDOVER.md` records the private shared
+payment schema and extension boundary for RELAY, FORGE and HAVEN; it adds no
+other-mode payment workflow.
+
+`apps/api/TroveCartEndpoints.cs`, `TroveCheckoutEndpoints.cs` and
+`TroveOrderEndpoints.cs` handle authenticated TROVE purchase records.
+`SafepaySandboxClient.cs`, `SafepayWebhookEndpoints.cs` and
+`SafepayEventWorker.cs` contain the sandbox provider boundary and verified
+webhook processing. `apps/web/src/services/trove-commerce-api.ts` is the
+typed buyer/seller API client; cart, checkout, result and seller order
+components use it. `services/analytics/src/order_analysis.py` computes NPM-14
+statistics. `supabase/migrations/20261209143919_be_npm_08_checkout_payments.sql`
+is applied to the hosted project; it adds private shared payment, sandbox
+attempt/event tables and order checkout fields. `scripts/safepay_webhook_proxy.py`
+is an optional local webhook-only forwarding aid.
+
 `tests/backend/ForgeNotificationChecks` provides read-only FORGE notification reference/recipient/source/duplicate preflight and postflight, using existing local API configuration. Migration completion remains blocked on approved maintainer access; the local two-type seed is unchanged. Deployment decision rules and acceptance matrix are recorded in [notification verification](database/BE_TSM_04_05_NOTIFICATION_VERIFICATION.md).
 
 FORGE notification investigation (2026-12-10): receipt/selection records exist in `app.notification`, but the shared page/bell still use browser-local `services/notifications.ts` and there is no shared retrieval API. `TaskProposalEndpoints.RejectOtherPendingProposals` now generates guarded rejection notices from rows changed during selection. Reference-data deployment and shared API/page integration require Zeeshan's coordination; see [notification evidence and handoff](database/BE_TSM_04_05_NOTIFICATION_VERIFICATION.md).
@@ -174,6 +192,13 @@ BE-NPM-06 additions: `apps/api/TrovePromotionEndpoints.cs` (seller-scoped promot
 - Analytics is a separate Python service; frontend must not use it as a backend substitute.
 - Do not commit secrets or populated `.env` files.
 - Keep the four marketplace modes unified inside one platform.
+
+## BE-NPM-08 refinement (2026-12-10)
+`apps/api` now includes owner-scoped address, notification, TROVE shipping, saved-product, checkout, and shipment endpoints. `app.store_shipping_policy`, `app.shipment`, and `app.shipment_event` are hosted via migration `20261210180000_be_npm_08_fulfillment_notifications.sql`. The implementation and limits are in [BE_NPM_08_REFINEMENT.md](database/BE_NPM_08_REFINEMENT.md).
+
+## BE-NPM-09 post-purchase slice (2026-12-11)
+`apps/api/TroveReviewEndpoints.cs` and `TroveReturnEndpoints.cs` use existing order, item, shipment, shared review, return and notification records; `TroveAnalyticsEndpoints.cs` forwards bounded seller-scoped return observations. `services/analytics/src/return_analysis.py` calculates descriptive NPM-15 measures. Web integrations live in `components/account/trove-reviews-page.tsx`, `components/products/trove-product-reviews.tsx`, and seller `trove-feedback-page.tsx`/`trove-returns-insights-page.tsx`; routes are `/account/reviews`, `/dashboard/new-products/reviews` and `/dashboard/new-products/returns`. See [BE-NPM-09 verification](database/BE_NPM_09_VERIFICATION.md).
+2026-12-11: `apps/api/TroveOrderOperationsEndpoints.cs` owns TROVE cancellation, seller archive/restore and offline COD refund recording; `TroveReturnPolicy.cs` centralizes the seven-day request window. `supabase/migrations/20261211062513_trove_operational_refinement.sql` adds private archival, return receipt/disposition and refund obligation records. Seller products/orders and buyer tracking/reviews use the existing shared layouts and API services. Details and limits: [TROVE operational refinement](database/TROVE_OPERATIONAL_REFINEMENT.md).
 
 ## FORGE integration restoration — 2026-12-10
 

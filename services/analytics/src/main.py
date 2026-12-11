@@ -13,6 +13,7 @@ from .seller_dashboard import SellerDashboardRequest, seller_dashboard_analytics
 from .import_quality import ImportQualityRequest, import_quality
 from .promotion_analytics import PromotionAnalysisRequest, promotion_analytics
 from .order_analysis import OrderAnalysisRequest, analyze_orders
+from .return_analysis import ReturnAnalysisRequest, analyze_returns
 
 app = FastAPI(
     title="CONFLUMIX Analytics",
@@ -74,3 +75,8 @@ def analyze_trove_promotions(payload: PromotionAnalysisRequest) -> dict:
 @app.post("/v1/trove/order-analysis")
 def analyze_trove_orders(payload: OrderAnalysisRequest) -> dict:
     return analyze_orders(payload)
+
+
+@app.post("/v1/trove/return-analysis")
+def analyze_trove_returns(payload: ReturnAnalysisRequest) -> dict:
+    return analyze_returns(payload)

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { PublicShell } from "@/components/public/public-shell";
-import { getBuyerTroveTracking, type ShipmentTracking } from "@/services/trove-commerce-api";
+import { cancelBuyerTroveOrder,getBuyerTroveOrder,getBuyerTroveTracking,type OrderDetail,type ShipmentTracking } from "@/services/trove-commerce-api";
 
 const steps = ["placed", "confirmed", "processing", "dispatched", "out_for_delivery", "delivered"];
 const label = (value: string) => value.replaceAll("_", " ");
@@ -12,24 +12,35 @@ const formatTime = (value: string) => new Intl.DateTimeFormat("en-PK", { dateSty
 
 export function TroveTrackingPage({ orderId }: { orderId: string }) {
   const [data, setData] = useState<ShipmentTracking | null>(null);
+  const [order,setOrder]=useState<OrderDetail|null>(null);
+  const [cancelReason,setCancelReason]=useState(""),[busy,setBusy]=useState(false),[notice,setNotice]=useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
   useEffect(() => {
     let live = true;
-    const load = () => { if (!live || document.hidden) return; void getBuyerTroveTracking(orderId)
-      .then(value => { if (live) { setData(value); setError(""); } })
+    const load = () => { if (!live || document.hidden) return; void Promise.all([getBuyerTroveTracking(orderId),getBuyerTroveOrder(orderId)])
+      .then(([value,detail]) => { if (live) { setData(value);setOrder(detail); setError(""); } })
       .catch(cause => { if (live) setError(cause instanceof Error ? cause.message : "Tracking is unavailable."); })
       .finally(() => { if (live) setLoading(false); }); };
     load(); window.addEventListener("focus", load);
     return () => { live = false; window.removeEventListener("focus", load); };
   }, [orderId]);
   const shipment = data?.shipment;
+  const detail=order?.order;
+  const canCancel=detail&&["pending","confirmed","processing"].includes(detail.status)&&
+    ["placed","confirmed","processing"].includes(detail.shipmentStatus??"")&&
+    (detail.paymentMethod==="cod"?detail.paymentState==="not_collected":detail.paymentState==="sandbox_confirmed");
+  async function cancel(){if(!canCancel||cancelReason.trim().length<5||busy)return;
+    if(!window.confirm(`Cancel before dispatch and restore reserved stock? ${detail?.paymentState==="sandbox_confirmed"?"The payment remains paid until a separate refund is verified.":"No COD collection will be due."}`))return;
+    setBusy(true);setError("");try{await cancelBuyerTroveOrder(orderId,cancelReason.trim());const [tracking,record]=await Promise.all([getBuyerTroveTracking(orderId),getBuyerTroveOrder(orderId)]);setData(tracking);setOrder(record);setNotice("Order cancellation saved.")}
+    catch(cause){setError(cause instanceof Error?cause.message:"Cancellation failed.")}finally{setBusy(false)}}
   return <PublicShell><main className="page-container trove-tracking">
     <nav className="product-breadcrumb" aria-label="Breadcrumb"><Link href="/account/orders">Orders</Link><span>›</span><span aria-current="page">Tracking</span></nav>
     <header><p className="section-kicker">TROVE fulfillment</p><h1>Track your order</h1>
       {shipment && <p>{shipment.reference} · {shipment.trackingReference ?? "Awaiting payment confirmation"}</p>}</header>
     {loading && <p role="status">Loading current order tracking…</p>}
     {error && <p className="trove-commerce__error" role="alert">{error}</p>}
+    {notice&&<p role="status" className="management-result">{notice}</p>}
     {shipment && <div className="trove-tracking__layout"><section className="order-panel">
       <p className="section-kicker">Recorded milestones</p><h2>{shipment.status ? label(shipment.status) : "Tracking pending"}</h2>
       {!shipment.shipmentId ? <p>Tracking begins after payment is verified or a Cash on Delivery order is placed.</p> :
@@ -47,6 +58,10 @@ export function TroveTrackingPage({ orderId }: { orderId: string }) {
         {shipment.courierReference && <div><dt>Courier reference</dt><dd>{shipment.courierReference}</dd></div>}</dl>
       <p className="trove-commerce__fineprint">Updates are recorded manually by the seller. No live courier or GPS tracking is connected.</p>
       <Link className="button button--secondary" href={`/new-products/checkout/result?orderId=${encodeURIComponent(orderId)}`}>View order</Link>
+      <Link className="button button--secondary" href="/account/reviews?tab=pending">Reviews and return requests</Link>
+      {detail?.returnDeadlineUtc&&<p>Return request deadline: <strong>{formatTime(detail.returnDeadlineUtc)} PKT</strong>. {detail.returnRequestWindowOpen?"Eligible items can be requested until this time.":"The window has closed; existing requests remain valid."}</p>}
+      {order?.refunds.map(refund=><p key={refund.id}>Refund: <strong>{refund.state.replaceAll("_"," ")}</strong> · Rs {(refund.amountMinor/100).toLocaleString("en-PK")}{refund.offlineReference&&` · Reference ${refund.offlineReference}`}</p>)}
+      {canCancel&&<details className="trove-commerce__cancel"><summary>Cancel before dispatch</summary><label htmlFor="buyer-order-cancel-reason">Reason</label><textarea id="buyer-order-cancel-reason" rows={3} maxLength={500} value={cancelReason} onChange={event=>setCancelReason(event.target.value)}/><button className="button button--secondary" disabled={busy||cancelReason.trim().length<5} onClick={()=>void cancel()}>Confirm cancellation</button></details>}
     </aside></div>}
   </main></PublicShell>;
 }

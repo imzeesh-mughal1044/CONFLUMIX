@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { PublicShell } from "@/components/public/public-shell";
-import { getSellerTroveOrderAnalysis, listSellerTroveOrders, type OrderAnalysis, type OrderSummary } from "@/services/trove-commerce-api";
+import { getSellerTroveOrderAnalysis, getSellerTroveOrderSectionCounts, listSellerTroveOrders, type OrderAnalysis, type OrderSectionCounts, type OrderSummary } from "@/services/trove-commerce-api";
 
 const money = new Intl.NumberFormat("en-PK", { style: "currency", currency: "PKR" });
 const date = new Intl.DateTimeFormat("en-PK", { dateStyle: "medium" });
@@ -20,10 +20,11 @@ export function PersistedOrdersPage() {
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(false);
   const [total, setTotal] = useState(0);
+  const [sectionCounts,setSectionCounts]=useState<OrderSectionCounts|null>(null);
   useEffect(() => {
     let live = true;
     const timer = window.setTimeout(() => {
-      listSellerTroveOrders({ q: query, status, sort }).then(result => {
+      listSellerTroveOrders({ q: query, status:status==="archived"?"all":status, archived:status==="archived", sort }).then(result => {
         if (!live) return;
         setOrders(result.items); setPage(1); setHasMore(result.hasMore); setTotal(result.total); setError("");
       }).catch(cause => { if (live) setError(cause instanceof Error ? cause.message : "Orders unavailable."); })
@@ -37,9 +38,10 @@ export function PersistedOrdersPage() {
       .catch(cause => { if (live) setAnalysisError(cause instanceof Error ? cause.message : "Order analysis unavailable."); });
     return () => { live = false; };
   }, []);
+  useEffect(()=>{let live=true;void getSellerTroveOrderSectionCounts().then(result=>{if(live)setSectionCounts(result)}).catch(()=>{});return()=>{live=false}},[status]);
   async function loadMore() {
     try {
-      const result = await listSellerTroveOrders({ q: query, status, sort, page: page + 1 });
+      const result = await listSellerTroveOrders({ q: query, status:status==="archived"?"all":status, archived:status==="archived", sort, page: page + 1 });
       setOrders(current => [...current, ...result.items]); setPage(result.page); setHasMore(result.hasMore);
     } catch (cause) { setError(cause instanceof Error ? cause.message : "More orders could not be loaded."); }
   }
@@ -69,10 +71,11 @@ export function PersistedOrdersPage() {
               `IQR outlier analysis needs at least ${analysis.outliers.minimum} valid orders.`}</p>
           </> : <p>Order data is insufficient for value statistics.</p>}
       </section>
+      <nav className="management-sections" aria-label="Order sections">{(["all","pending","confirmed","processing","completed","cancelled","archived"] as const).map(value=><button key={value} type="button" className={status===value?"is-active":""} aria-current={status===value?"page":undefined} onClick={()=>setStatus(value)}>{value==="all"?"All Orders":value==="archived"?"Archived":value.replaceAll("_"," ")} <span>{sectionCounts?.[value]??"—"}</span></button>)}<Link href="/dashboard/new-products/reviews">Returns <span>{sectionCounts?.returns??"—"}</span></Link></nav>
       <section className="orders-controls" aria-label="Search and filter orders"><label><span>Search orders</span>
         <input value={query} onChange={event => setQuery(event.target.value)} placeholder="Order reference or product" /></label>
         <label><span>Status</span><select value={status} onChange={event => setStatus(event.target.value)}>
-          <option value="all">All statuses</option>{["pending", "confirmed", "processing", "completed", "cancelled"].map(value => <option value={value} key={value}>{value}</option>)}</select></label>
+          <option value="all">All statuses</option>{["pending", "confirmed", "processing", "completed", "cancelled", "archived"].map(value => <option value={value} key={value}>{value}</option>)}</select></label>
         <label><span>Sort</span><select value={sort} onChange={event => setSort(event.target.value)}><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label></section>
       {total === 0 && !query && status === "all" ? <section className="management-empty"><h2>No customer orders yet</h2><p>Orders placed through the saved TROVE checkout will appear here.</p></section> :
         orders.length === 0 ? <section className="management-empty"><h2>No matching orders</h2><p>Try another reference or status.</p></section> :

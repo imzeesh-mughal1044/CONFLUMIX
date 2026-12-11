@@ -45,6 +45,7 @@ export function TroveOrderResultPage({ orderId }: { orderId: string | null }) {
   }
   async function cancel() {
     if (!orderId || cancelReason.trim().length < 5 || cancelling) return;
+    if(!window.confirm(`Cancel this order before dispatch and restore reserved stock? ${order?.paymentState==="sandbox_confirmed"?"Your Safepay Sandbox payment will remain paid until a separate refund is verified.":"No cash collection will be due."}`))return;
     setCancelling(true); setError("");
     try { await cancelBuyerTroveOrder(orderId, cancelReason.trim()); setRecord(await getBuyerTroveOrder(orderId)); }
     catch (cause) { setError(cause instanceof Error ? cause.message : "Order could not be cancelled."); }
@@ -64,11 +65,16 @@ export function TroveOrderResultPage({ orderId }: { orderId: string | null }) {
           {order.paymentMethod === "safepay_sandbox" && order.paymentState === "pending_sandbox" &&
             <button className="button button--secondary" disabled={resuming} type="button" onClick={() => void resume()}>{resuming ? "Opening Safepay…" : "Continue Safepay test checkout"}</button>}
           {order.paymentMethod === "cod" && order.paymentState === "not_collected" && <p>Cash on Delivery was selected. Payment has not been collected.</p>}
-          {order.paymentMethod === "cod" && order.paymentState === "not_collected" && order.status === "pending" &&
-            <details className="trove-commerce__cancel"><summary>Cancel this COD order</summary><p>Cancellation restores reserved stock and keeps the order in your history.</p>
+          {["pending","confirmed","processing"].includes(order.status)&&
+            ["placed","confirmed","processing"].includes(order.shipmentStatus??"")&&
+            (order.paymentMethod==="cod"?order.paymentState==="not_collected":order.paymentState==="sandbox_confirmed")&&
+            <details className="trove-commerce__cancel"><summary>Cancel this order before dispatch</summary><p>Cancellation restores reserved stock and keeps the order in your history. A paid digital order will require separate refund resolution.</p>
               <label htmlFor="trove-cancel-reason">Reason</label><textarea id="trove-cancel-reason" value={cancelReason} minLength={5} maxLength={500} rows={3} onChange={event => setCancelReason(event.target.value)} />
               <button className="button button--secondary" type="button" disabled={cancelling || cancelReason.trim().length < 5} onClick={() => void cancel()}>{cancelling ? "Cancelling…" : "Confirm cancellation"}</button></details>}
           {order.paymentState === "sandbox_confirmed" && <p>Safepay Sandbox verified this test payment. No live funds were collected.</p>}
+          {order.returnDeadlineUtc&&<p>Return request deadline: <strong>{new Intl.DateTimeFormat("en-PK",{dateStyle:"medium",timeStyle:"short",timeZone:"Asia/Karachi"}).format(new Date(order.returnDeadlineUtc))} PKT</strong>. {order.returnRequestWindowOpen?"Eligible delivered items can be requested until this deadline.":"The request window has closed; existing requests remain valid."}</p>}
+          {record?.refunds.map(refund=><p key={refund.id}>Refund {money.format(refund.amountMinor/100)}: <strong>{refund.state.replaceAll("_"," ")}</strong>{refund.offlineReference&&` · Offline reference ${refund.offlineReference}`}</p>)}
+          {order.returnDeadlineUtc&&<Link className="button button--secondary" href="/account/reviews?tab=pending">Reviews and returns</Link>}
           <h2>Items</h2><ul>{record?.items.map(item => <li key={item.id}>{item.title} × {item.quantity} · {money.format(item.lineTotal)}</li>)}</ul>
           <Link className="button button--primary" href="/account/orders">View order history</Link>
         </>}

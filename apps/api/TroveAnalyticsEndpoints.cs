@@ -19,7 +19,71 @@ public static class TroveAnalyticsEndpoints
             .RequireAuthorization().RequireRateLimiting("seller");
         app.MapGet("/api/seller/trove/orders/analytics", OrderAnalysisAsync)
             .RequireAuthorization().RequireRateLimiting("seller");
+        app.MapGet("/api/seller/trove/returns/analytics", ReturnAnalysisAsync)
+            .RequireAuthorization().RequireRateLimiting("seller");
         return app;
+    }
+
+    private static async Task<IResult> ReturnAnalysisAsync(HttpRequest request,ClaimsPrincipal principal,
+        ProfileStore profiles,ConflumixDatabase database,IHttpClientFactory clients,
+        IConfiguration configuration,CancellationToken ct)
+    {
+        var seller=await TroveProductEndpoints.ResolveSeller(principal,profiles,database,ct);
+        if(seller.Error is not null)return seller.Error;
+        var reason=request.Query["reason"].ToString().Trim();
+        var fromText=request.Query["from"].ToString();var toText=request.Query["to"].ToString();
+        var validReasons=new HashSet<string>{"","wrong_size","compatibility_problem","description_mismatch",
+            "wrong_product","damaged_product","quality_issue","missing_feature","changed_mind","other"};
+        if(!validReasons.Contains(reason)||fromText.Length>0&&!DateOnly.TryParse(fromText,out _)||
+            toText.Length>0&&!DateOnly.TryParse(toText,out _))
+            return Results.BadRequest(new{error="Invalid return-analysis filters."});
+        var from=fromText.Length>0?DateOnly.Parse(fromText):(DateOnly?)null;
+        var to=toText.Length>0?DateOnly.Parse(toText):(DateOnly?)null;
+        if(from>to)return Results.BadRequest(new{error="End date must not precede start date."});
+        await using var connection=await database.DataSource!.OpenConnectionAsync(ct);
+        var completed=new List<object>();
+        await using(var command=new NpgsqlCommand("""
+            SELECT DISTINCT o.id,i.category_name_snapshot
+            FROM app.sales_order o JOIN app.sales_order_item i ON i.order_id=o.id
+            WHERE o.store_id=@store AND o.completed_at IS NOT NULL
+              AND o.status IN ('completed','return_requested','return_approved','return_rejected','returned')
+              AND (@from IS NULL OR o.completed_at>=@from)
+              AND (@to IS NULL OR o.completed_at<@to + interval '1 day')
+            ORDER BY o.id,i.category_name_snapshot LIMIT 20000
+            """,connection))
+        {
+            command.Parameters.AddWithValue("store",seller.Value!.Value.StoreId);
+            command.Parameters.Add("from",NpgsqlDbType.Date).Value=(object?)from??DBNull.Value;
+            command.Parameters.Add("to",NpgsqlDbType.Date).Value=(object?)to??DBNull.Value;
+            await using var reader=await command.ExecuteReaderAsync(ct);
+            while(await reader.ReadAsync(ct))completed.Add(new{order_id=reader.GetGuid(0).ToString(),
+                category=reader.IsDBNull(1)?"Uncategorized":reader.GetString(1)});
+        }
+        var returns=new List<object>();
+        await using(var command=new NpgsqlCommand("""
+            SELECT rr.id,rr.order_id,rr.order_item_id,rr.reason_code,rr.status,rr.requested_at,
+                   COALESCE(i.category_name_snapshot,'Uncategorized'),i.listing_id
+            FROM app.return_request rr JOIN app.sales_order o ON o.id=rr.order_id
+            JOIN app.sales_order_item i ON i.id=rr.order_item_id
+            WHERE o.store_id=@store AND (@reason='' OR rr.reason_code=@reason)
+              AND (@from IS NULL OR rr.requested_at>=@from)
+              AND (@to IS NULL OR rr.requested_at<@to + interval '1 day')
+            ORDER BY rr.requested_at DESC,rr.id DESC LIMIT 20000
+            """,connection))
+        {
+            command.Parameters.AddWithValue("store",seller.Value!.Value.StoreId);
+            command.Parameters.AddWithValue("reason",reason);
+            command.Parameters.Add("from",NpgsqlDbType.Date).Value=(object?)from??DBNull.Value;
+            command.Parameters.Add("to",NpgsqlDbType.Date).Value=(object?)to??DBNull.Value;
+            await using var reader=await command.ExecuteReaderAsync(ct);
+            while(await reader.ReadAsync(ct))returns.Add(new{id=reader.GetGuid(0).ToString(),
+                order_id=reader.GetGuid(1).ToString(),item_id=reader.GetGuid(2).ToString(),
+                reason=reader.GetString(3),status=reader.GetString(4),
+                requested_at=reader.GetDateTime(5).ToUniversalTime().ToString("O"),
+                category=reader.GetString(6),product_id=reader.IsDBNull(7)?null:reader.GetGuid(7).ToString()});
+        }
+        return await ForwardAsync(clients,configuration,"/v1/trove/return-analysis",
+            new{completed_orders=completed,returns},ct);
     }
 
     private sealed record ImportQualityPayload(JsonElement Rows, string? IdentifierColumn, string[] ValidationStatuses, string[]? NumericColumns);
@@ -315,8 +379,7 @@ public static class TroveAnalyticsEndpoints
         const string evidenceSql = """
             SELECT review.rating, NULL::text
             FROM app.review review
-            JOIN app.sales_order_item item ON item.order_id = review.sales_order_id
-            WHERE item.listing_id = @listing AND review.mode = 'trove' AND review.status = 'published'
+            WHERE review.product_listing_id = @listing AND review.mode = 'trove' AND review.status = 'published'
             UNION ALL
             SELECT NULL::smallint, request.reason_code
             FROM app.return_request request

@@ -9,8 +9,25 @@ public static class TrovePublicProductEndpoints
     {
         app.MapGet("/api/trove/products", (ConflumixDatabase db, CancellationToken ct) => List(db, null, ct));
         app.MapGet("/api/stores/{storeId:guid}/products", (Guid storeId, ConflumixDatabase db, CancellationToken ct) => List(db, storeId, ct));
+        app.MapGet("/api/stores/{storeId:guid}/trove-rating", StoreRating);
         app.MapGet("/api/trove/products/{id:guid}", Get);
         app.MapGet("/api/trove/products/{id:guid}/images/{mediaId:guid}", Image);
+    }
+
+    private static async Task<IResult> StoreRating(Guid storeId,ConflumixDatabase db,CancellationToken ct)
+    {
+        if(db.DataSource is null)return Results.StatusCode(503);
+        await using var connection=await db.DataSource.OpenConnectionAsync(ct);
+        await using var command=new NpgsqlCommand("""
+            SELECT count(r.id)::bigint,round(avg(r.rating)::numeric,1)
+            FROM app.store s LEFT JOIN app.product_listing p ON p.store_id=s.id
+            LEFT JOIN app.review r ON r.product_listing_id=p.id AND r.mode='trove' AND r.status='published'
+            WHERE s.id=@store AND s.mode='trove' AND s.status='active'
+            """,connection);
+        command.Parameters.AddWithValue("store",storeId);
+        await using var row=await command.ExecuteReaderAsync(ct);await row.ReadAsync(ct);
+        return Results.Ok(new{count=row.GetInt64(0),average=row.IsDBNull(1)?(decimal?)null:row.GetDecimal(1),
+            label="Product feedback from verified purchases"});
     }
 
     private static async Task<IResult> List(ConflumixDatabase db, Guid? storeId, CancellationToken ct)
@@ -21,7 +38,8 @@ public static class TrovePublicProductEndpoints
         command.CommandText = """
             select p.id,p.store_id,p.section_id,p.title,p.description,coalesce(offer.price,p.price),
                    case when p.status='sold_out' then 0 else coalesce(variant_stock.quantity,p.stock_quantity) end,p.created_at,
-                   s.name,coalesce(c.name,cc.name,'Uncategorized'),m.id,a.object_path,p.price,offer.name,offer.end_date
+                   s.name,coalesce(c.name,cc.name,'Uncategorized'),m.id,a.object_path,p.price,offer.name,offer.end_date,
+                   rating.rating_count,rating.rating_average
             from app.product_listing p join app.store s on s.id=p.store_id and s.status='active'
             join app.seller_participation sp on sp.seller_profile_id=p.seller_profile_id and sp.mode='trove' and sp.status='active'
             left join ref.category c on c.id=p.category_id
@@ -44,13 +62,16 @@ public static class TrovePublicProductEndpoints
                       and p.price>0 and (promotion.discount_type<>'fixed' or promotion.discount_value<p.price)
                 ) select name,end_date,price from candidate where (select count(*) from candidate)=1
             ) offer on true
+            left join lateral (select count(*)::bigint rating_count,round(avg(r.rating)::numeric,1) rating_average
+                from app.review r where r.mode='trove' and r.status='published'
+                  and r.product_listing_id=p.id) rating on true
             where p.status in ('published','sold_out') and (@store is null or p.store_id=@store)
             order by p.published_at desc,p.id limit 100;
             """;
         command.Parameters.Add("store", NpgsqlTypes.NpgsqlDbType.Uuid).Value = (object?)storeId ?? DBNull.Value;
         var rows = new List<object>();
         await using var reader = await command.ExecuteReaderAsync(ct);
-        while (await reader.ReadAsync(ct)) {var id=reader.GetGuid(0);rows.Add(new { id,storeId=reader.GetGuid(1),sectionId=reader.IsDBNull(2)?(Guid?)null:reader.GetGuid(2),title=reader.GetString(3),description=reader.GetString(4),price=reader.GetDecimal(5),quantity=reader.GetInt32(6),createdAt=reader.GetDateTime(7),seller=reader.GetString(8),category=reader.GetString(9),imageUrl=reader.IsDBNull(10)?null:$"/api/trove/products/{id}/images/{reader.GetGuid(10)}",mediaPath=reader.IsDBNull(11)?null:reader.GetString(11),originalPrice=reader.GetDecimal(12),promotionLabel=reader.IsDBNull(13)?null:reader.GetString(13),promotionEndDate=reader.IsDBNull(14)?(DateOnly?)null:reader.GetFieldValue<DateOnly>(14) });}
+        while (await reader.ReadAsync(ct)) {var id=reader.GetGuid(0);rows.Add(new { id,storeId=reader.GetGuid(1),sectionId=reader.IsDBNull(2)?(Guid?)null:reader.GetGuid(2),title=reader.GetString(3),description=reader.GetString(4),price=reader.GetDecimal(5),quantity=reader.GetInt32(6),createdAt=reader.GetDateTime(7),seller=reader.GetString(8),category=reader.GetString(9),imageUrl=reader.IsDBNull(10)?null:$"/api/trove/products/{id}/images/{reader.GetGuid(10)}",mediaPath=reader.IsDBNull(11)?null:reader.GetString(11),originalPrice=reader.GetDecimal(12),promotionLabel=reader.IsDBNull(13)?null:reader.GetString(13),promotionEndDate=reader.IsDBNull(14)?(DateOnly?)null:reader.GetFieldValue<DateOnly>(14),ratingCount=reader.GetInt64(15),ratingAverage=reader.IsDBNull(16)?(decimal?)null:reader.GetDecimal(16) });}
         return Results.Ok(rows);
     }
 
@@ -64,7 +85,8 @@ public static class TrovePublicProductEndpoints
                    case when p.status='sold_out' then 0 else coalesce(variant_stock.quantity,p.stock_quantity) end,p.created_at,
                    s.name,coalesce(c.name,cc.name,'Uncategorized'),p.delivery_terms,p.cancellation_terms,p.return_terms,m.id,
                    p.price,offer.name,offer.end_date,
-                   (seller.identity_status='accepted' and sp.verification_status in ('basic_verified_citizen','local_business_verified'))
+                   (seller.identity_status='accepted' and sp.verification_status in ('basic_verified_citizen','local_business_verified')),
+                   rating.rating_count,rating.rating_average
             from app.product_listing p join app.store s on s.id=p.store_id and s.status='active' and s.mode='trove'
             join app.seller_profile seller on seller.id=p.seller_profile_id
             join app.seller_participation sp on sp.seller_profile_id=p.seller_profile_id and sp.mode='trove' and sp.status='active'
@@ -90,6 +112,9 @@ public static class TrovePublicProductEndpoints
                       and p.price>0 and (promotion.discount_type<>'fixed' or promotion.discount_value<p.price)
                 ) select name,end_date,price from candidate where (select count(*) from candidate)=1
             ) offer on true
+            left join lateral (select count(*)::bigint rating_count,round(avg(r.rating)::numeric,1) rating_average
+                from app.review r where r.mode='trove' and r.status='published'
+                  and r.product_listing_id=p.id) rating on true
             where p.id=@id and p.status in ('published','sold_out');
             """;
         command.Parameters.AddWithValue("id",id);
@@ -97,7 +122,7 @@ public static class TrovePublicProductEndpoints
         await using (var reader = await command.ExecuteReaderAsync(ct))
         {
             if (!await reader.ReadAsync(ct)) return Results.NotFound();
-            product = new { id,storeId=reader.GetGuid(1),sectionId=reader.IsDBNull(2)?(Guid?)null:reader.GetGuid(2),title=reader.GetString(3),description=reader.GetString(4),price=reader.GetDecimal(5),quantity=reader.GetInt32(6),createdAt=reader.GetDateTime(7),seller=reader.GetString(8),category=reader.GetString(9),delivery=reader.IsDBNull(10)?null:reader.GetString(10),cancellation=reader.IsDBNull(11)?null:reader.GetString(11),returns=reader.IsDBNull(12)?null:reader.GetString(12),imageUrl=reader.IsDBNull(13)?null:$"/api/trove/products/{id}/images/{reader.GetGuid(13)}",originalPrice=reader.GetDecimal(14),promotionLabel=reader.IsDBNull(15)?null:reader.GetString(15),promotionEndDate=reader.IsDBNull(16)?(DateOnly?)null:reader.GetFieldValue<DateOnly>(16),verifiedSeller=reader.GetBoolean(17) };
+            product = new { id,storeId=reader.GetGuid(1),sectionId=reader.IsDBNull(2)?(Guid?)null:reader.GetGuid(2),title=reader.GetString(3),description=reader.GetString(4),price=reader.GetDecimal(5),quantity=reader.GetInt32(6),createdAt=reader.GetDateTime(7),seller=reader.GetString(8),category=reader.GetString(9),delivery=reader.IsDBNull(10)?null:reader.GetString(10),cancellation=reader.IsDBNull(11)?null:reader.GetString(11),returns=reader.IsDBNull(12)?null:reader.GetString(12),imageUrl=reader.IsDBNull(13)?null:$"/api/trove/products/{id}/images/{reader.GetGuid(13)}",originalPrice=reader.GetDecimal(14),promotionLabel=reader.IsDBNull(15)?null:reader.GetString(15),promotionEndDate=reader.IsDBNull(16)?(DateOnly?)null:reader.GetFieldValue<DateOnly>(16),verifiedSeller=reader.GetBoolean(17),ratingCount=reader.GetInt64(18),ratingAverage=reader.IsDBNull(19)?(decimal?)null:reader.GetDecimal(19) };
         }
         await using var details = connection.CreateCommand();
         details.CommandText = """

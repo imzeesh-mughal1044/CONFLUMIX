@@ -49,6 +49,7 @@ export type OrderDetail = {
     buyerContact: string | null; deliveryAddress: string | null;
     returnPolicy: string | null; completedAt: string | null;
     offlineSettledAt: string | null;
+    deliveredAt: string | null; returnDeadlineUtc: string | null; returnRequestWindowOpen:boolean; archived: boolean; shipmentStatus:string|null;
   };
   items: { id: string; listingId: string | null; variantId: string | null;
     title: string; sku: string | null; category: string | null; quantity: number;
@@ -56,6 +57,8 @@ export type OrderDetail = {
     lineTotal: number }[];
   history: { from: string | null; to: string; actorRole: string;
     note: string | null; at: string }[];
+  refunds: {id:string;returnRequestId:string|null;amountMinor:number;state:string;method:string;
+    recordedAt:string|null;offlineMethod:string|null;offlineReference:string|null}[];
 };
 
 export class CommerceApiError extends Error {
@@ -123,15 +126,18 @@ export const listBuyerTroveOrders = (filters: { q?: string; status?: string; sor
   if (filters.sort) params.set("sort", filters.sort);
   return request<OrderPage>(`/api/trove/orders?${params}`);
 };
-export const listSellerTroveOrders = (filters: { q?: string; status?: string; sort?: string; page?: number } = {}) => {
+export const listSellerTroveOrders = (filters: { q?: string; status?: string; sort?: string; page?: number; archived?:boolean } = {}) => {
   const params = new URLSearchParams({ page: String(filters.page ?? 1), pageSize: "25" });
   if (filters.q) params.set("q", filters.q);
   if (filters.status && filters.status !== "all") params.set("status", filters.status);
   if (filters.sort) params.set("sort", filters.sort);
+  if (filters.archived) params.set("archived", "true");
   return request<OrderPage>(`/api/seller/trove/orders?${params}`);
 };
 export const getSellerTroveOrderAnalysis = () => request<OrderAnalysis>("/api/seller/trove/orders/analytics");
 export const getActionableTroveOrderCount = () => request<{count:number}>("/api/seller/trove/orders/actionable-count");
+export type OrderSectionCounts={all:number;pending:number;confirmed:number;processing:number;completed:number;cancelled:number;archived:number;returns:number};
+export const getSellerTroveOrderSectionCounts=()=>request<OrderSectionCounts>("/api/seller/trove/orders/section-counts");
 export const getBuyerTroveOrder = (id: string) => request<OrderDetail>(`/api/trove/orders/${encodeURIComponent(id)}`);
 export const verifyTroveSafepayOrder = (id: string) => request<{ paymentState: string; providerState?: string }>(
   `/api/trove/orders/${encodeURIComponent(id)}/verify-safepay`, { method: "POST" },
@@ -144,6 +150,15 @@ export const cancelBuyerTroveOrder = (id: string, reason: string) => request<{ s
     method: "POST", body: JSON.stringify({ reason }),
   },
 );
+export const cancelSellerTroveOrder=(id:string,reason:string)=>request<{status:string;refundState:string|null}>(
+  `/api/seller/trove/orders/${encodeURIComponent(id)}/cancel`,{method:"POST",body:JSON.stringify({reason})});
+export const archiveSellerTroveOrder=(id:string)=>request<{archived:boolean}>(
+  `/api/seller/trove/orders/${encodeURIComponent(id)}/archive`,{method:"POST"});
+export const restoreSellerTroveOrder=(id:string)=>request<{archived:boolean}>(
+  `/api/seller/trove/orders/${encodeURIComponent(id)}/restore`,{method:"POST"});
+export const recordOfflineTroveRefund=(orderId:string,refundId:string,method:string,reference:string)=>request<{state:string}>(
+  `/api/seller/trove/orders/${encodeURIComponent(orderId)}/refunds/${encodeURIComponent(refundId)}/record-offline`,
+  {method:"POST",body:JSON.stringify({method,reference})});
 export const getSellerTroveOrder = (id: string) => request<OrderDetail>(`/api/seller/trove/orders/${encodeURIComponent(id)}`);
 export const changeSellerTroveOrderStatus = (id: string, input: {
   expectedStatus: string; nextStatus: string; version: number; note?: string;
@@ -204,3 +219,37 @@ export const refreshTroveSellerEngagement=()=>request<{products:number;day:strin
 export const listTroveStockAlerts=()=>request<{items:{id:string;threshold:number|null}[]}>("/api/seller/trove/stock-alerts");
 export const setTroveStockAlert=(id:string,threshold:number|null)=>request<void>(
   `/api/seller/trove/products/${encodeURIComponent(id)}/stock-alert`,{method:"PUT",body:JSON.stringify({threshold})});
+
+export type ReviewOpportunity={itemId:string;orderId:string;orderReference:string;title:string;productId:string|null;eligibility:"eligible"|"reviewed"|"awaiting_delivery"|"payment_unverified"|"listing_unavailable";rating:number|null;reviewStatus:string|null;quantity:number;returnDeadlineUtc:string|null;returnRequestWindowOpen:boolean};
+export type SubmittedReview={id:string;orderId:string;itemId:string;productId:string|null;title:string;rating:number;comment:string|null;status:string;createdAt:string};
+export const listReviewOpportunities=()=>request<{items:ReviewOpportunity[]}>("/api/trove/reviews/opportunities");
+export const listMyTroveReviews=()=>request<{items:SubmittedReview[]}>("/api/trove/reviews/mine");
+export const submitTroveReview=(orderId:string,itemId:string,rating:number,comment:string)=>request<{id:string;status:string}>(
+  `/api/trove/orders/${encodeURIComponent(orderId)}/items/${encodeURIComponent(itemId)}/review`,
+  {method:"POST",body:JSON.stringify({rating,comment})});
+export type SellerTroveReview={id:string;productId:string|null;title:string;rating:number;comment:string|null;status:string;createdAt:string;displayName:string};
+export const listSellerTroveReviews=(filters:{page?:number;rating?:number;productId?:string}={})=>{const p=new URLSearchParams({page:String(filters.page??1)});if(filters.rating)p.set("rating",String(filters.rating));if(filters.productId)p.set("productId",filters.productId);return request<{items:SellerTroveReview[];page:number;pageSize:number;total:number;hasMore:boolean}>(`/api/seller/trove/reviews?${p}`)};
+export type TroveReturn={id:string;orderId:string;itemId:string;title:string;quantity:number;reasonCode:string;explanation:string|null;status:string;decisionReason:string|null;requestedAt:string;decidedAt:string|null;
+  instructions:string|null;courierName:string|null;trackingReference:string|null;receivedAt:string|null;restockQuantity:number|null;disposition:string|null;refundState:string;refundId:string|null;
+  history:{fromStatus:string|null;toStatus:string;note:string|null;occurredAt:string}[]};
+export const listMyTroveReturns=()=>request<{items:TroveReturn[]}>("/api/trove/returns/mine");
+export const listSellerTroveReturns=()=>request<{items:TroveReturn[]}>("/api/seller/trove/returns");
+export const requestTroveReturn=(orderId:string,itemId:string,reasonCode:string,explanation:string,quantity:number)=>request<{id:string;status:string}>(
+  `/api/trove/returns/orders/${encodeURIComponent(orderId)}/items/${encodeURIComponent(itemId)}`,
+  {method:"POST",body:JSON.stringify({reasonCode,explanation,quantity})});
+export const decideTroveReturn=(id:string,decision:"approved"|"rejected",reason:string,instructions?:string)=>request<{status:string}>(
+  `/api/seller/trove/returns/${encodeURIComponent(id)}/decision`,{method:"POST",body:JSON.stringify({decision,reason,instructions})});
+export const trackTroveReturn=(id:string,courierName:string,trackingReference:string)=>request<{status:string}>(
+  `/api/trove/returns/${encodeURIComponent(id)}/tracking`,{method:"POST",body:JSON.stringify({courierName,trackingReference})});
+export const receiveTroveReturn=(id:string,disposition:"restockable"|"damaged",note:string)=>request<{status:string;restocked:number;refundState:string|null}>(
+  `/api/seller/trove/returns/${encodeURIComponent(id)}/receive`,{method:"POST",body:JSON.stringify({disposition,note})});
+export const completeTroveReturn=(id:string)=>request<{status:string}>(
+  `/api/seller/trove/returns/${encodeURIComponent(id)}/complete`,{method:"POST"});
+export type ReturnAnalysis={status:"no_data"|"insufficient_data"|"available";requestCount:number;returnedOrderCount:number;completedOrderCount:number;returnRate:number|null;
+  reasonFrequency:{reason:string;count:number}[];pareto:{reason:string;count:number;percentage:number;cumulativePercentage:number}[];
+  categoryReason:{category:string;reason:string;count:number}[];monthlyTrend:{period:string;count:number}[];
+  categoryRates:{category:string;completedOrders:number;returnedOrders:number;returnRate:number|null}[];
+  mostFrequentReason:string|null;quality:{input:number;duplicatesRemoved:number;invalidRows:number}};
+export const getTroveReturnAnalysis=(filters:{reason?:string;from?:string;to?:string}={})=>{const p=new URLSearchParams();
+  Object.entries(filters).forEach(([key,value])=>{if(value)p.set(key,value)});
+  return request<ReturnAnalysis>(`/api/seller/trove/returns/analytics?${p}`)};
