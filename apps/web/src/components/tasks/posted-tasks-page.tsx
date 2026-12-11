@@ -57,7 +57,7 @@ export function PostedTasksPage() {
       <Link href={task.status === "draft" ? `/tasks/${task.id}/edit` : `/tasks/${task.id}`}>{task.status === "draft" ? "Open draft" : "View Task"}</Link>
       {task.canEdit && <Link href={`/tasks/${task.id}/edit`}>Edit</Link>}
       {!task.canEdit && <span title="Editing is unavailable in this lifecycle or after assignment.">Editing unavailable</span>}
-      {task.proposalCount > 0 && <span title="Persistent proposal review is a future backend dependency.">Review proposals: pending integration</span>}
+      {task.proposalCount > 0 && <Link href={`/dashboard/tasks/posted/${task.id}/proposals`}>Review proposals ({task.proposalCount})</Link>}
       {task.canClose && <button type="button" disabled={busy} onClick={() => requestClose(task)}>Close</button>}
       {task.assignmentId && <span title={`Workroom route: /dashboard/tasks/work/${task.id}. Persistent workroom is a future backend dependency.`}>Work progress: pending integration</span>}
     </div>;

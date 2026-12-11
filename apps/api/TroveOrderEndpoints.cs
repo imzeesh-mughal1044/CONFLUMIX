@@ -6,7 +6,6 @@ namespace Conflumix.Api;
 public static class TroveOrderEndpoints
 {
     private sealed record StatusChange(string ExpectedStatus,string NextStatus,int Version,string? Note);
-    private sealed record CancelOrder(string Reason);
 
     public static IEndpointRouteBuilder MapTroveOrderEndpoints(this IEndpointRouteBuilder app)
     {
@@ -307,108 +306,6 @@ public static class TroveOrderEndpoints
             $"order:{orderId}:cod-settled",ct);
         await tx.CommitAsync(ct);
         return Results.Ok(new { paymentState="offline_recorded",source="seller_recorded_cash" });
-    }
-
-    private static async Task<IResult> CancelBuyer(Guid orderId,CancelOrder request,
-        ClaimsPrincipal principal,ProfileStore profiles,ConflumixDatabase db,CancellationToken ct)
-    {
-        var buyer=await Buyer(principal,profiles,db,ct);
-        if (buyer.Error is not null) return buyer.Error;
-        if (string.IsNullOrWhiteSpace(request.Reason) || request.Reason.Length>500)
-            return Results.BadRequest(new { error="Provide a cancellation reason." });
-        await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
-        await using var tx=await connection.BeginTransactionAsync(ct);
-        await using var order=new NpgsqlCommand("""
-            UPDATE app.sales_order SET status='cancelled',inventory_restored_at=now(),
-              version=version+1,updated_at=now()
-            WHERE id=@order AND buyer_user_id=@buyer AND status='pending'
-              AND payment_method='cod' AND payment_state='not_collected'
-              AND inventory_restored_at IS NULL
-            RETURNING id
-            """,connection,tx);
-        order.Parameters.AddWithValue("order",orderId);
-        order.Parameters.AddWithValue("buyer",buyer.Id!.Value);
-        if (await order.ExecuteScalarAsync(ct) is null)
-            return Results.Conflict(new { error="This order can no longer be cancelled here." });
-        await using (var items=new NpgsqlCommand("""
-            SELECT listing_id,variant_id,quantity FROM app.sales_order_item WHERE order_id=@order
-            ORDER BY listing_id,variant_id
-            """,connection,tx))
-        {
-            items.Parameters.AddWithValue("order",orderId);
-            var rows=new List<(Guid?,Guid?,int)>();
-            await using (var reader=await items.ExecuteReaderAsync(ct))
-                while (await reader.ReadAsync(ct))
-                    rows.Add((reader.IsDBNull(0)?null:reader.GetGuid(0),
-                        reader.IsDBNull(1)?null:reader.GetGuid(1),reader.GetInt32(2)));
-            foreach (var row in rows)
-            {
-                if (row.Item1 is null) continue;
-                var table=row.Item2 is null ? "app.product_listing" : "app.listing_variant";
-                await using var restore=new NpgsqlCommand($"""
-                    UPDATE {table} SET stock_quantity=stock_quantity+@qty,updated_at=now()
-                    WHERE id=@id
-                    """,connection,tx);
-                restore.Parameters.AddWithValue("id",(object?)row.Item2??row.Item1.Value);
-                restore.Parameters.AddWithValue("qty",row.Item3);
-                await restore.ExecuteNonQueryAsync(ct);
-            }
-        }
-        await using (var cancel=new NpgsqlCommand("""
-            INSERT INTO app.order_cancellation
-                (order_id,actor_user_id,actor_role,reason,inventory_restored)
-            VALUES (@order,@buyer,'buyer',@reason,true)
-            """,connection,tx))
-        {
-            cancel.Parameters.AddWithValue("order",orderId);
-            cancel.Parameters.AddWithValue("buyer",buyer.Id.Value);
-            cancel.Parameters.AddWithValue("reason",request.Reason.Trim());
-            await cancel.ExecuteNonQueryAsync(ct);
-        }
-        await using (var history=new NpgsqlCommand("""
-            INSERT INTO app.sales_order_status_history
-              (order_id,from_status,to_status,actor_user_id,actor_role,note)
-            VALUES (@order,'pending','cancelled',@buyer,'buyer',@reason)
-            """,connection,tx))
-        {
-            history.Parameters.AddWithValue("order",orderId);
-            history.Parameters.AddWithValue("buyer",buyer.Id.Value);
-            history.Parameters.AddWithValue("reason",request.Reason.Trim());
-            await history.ExecuteNonQueryAsync(ct);
-        }
-        await using(var shipment=new NpgsqlCommand("""
-            WITH changed AS (
-              UPDATE app.shipment SET status='cancelled',version=version+1,updated_at=now()
-              WHERE order_id=@order AND status='placed' RETURNING id
-            )
-            INSERT INTO app.shipment_event(shipment_id,event_type,actor_user_id,note)
-            SELECT id,'cancelled',@buyer,@reason FROM changed
-            """,connection,tx))
-        {
-            shipment.Parameters.AddWithValue("order",orderId);
-            shipment.Parameters.AddWithValue("buyer",buyer.Id.Value);
-            shipment.Parameters.AddWithValue("reason",request.Reason.Trim());
-            await shipment.ExecuteNonQueryAsync(ct);
-        }
-        await using(var storeOwner=new NpgsqlCommand("""
-            SELECT sp.user_id FROM app.sales_order o JOIN app.store st ON st.id=o.store_id
-            JOIN app.seller_profile sp ON sp.id=st.seller_profile_id
-            WHERE o.id=@order
-            """,connection,tx))
-        {
-            storeOwner.Parameters.AddWithValue("order",orderId);
-            if(await storeOwner.ExecuteScalarAsync(ct) is Guid sellerId)
-                await NotificationEndpoints.Add(connection,tx,sellerId,"trove","trove_order_cancelled",
-                    "TROVE order cancelled","A buyer cancelled an unfulfilled Cash on Delivery order.",
-                    "trove_order",orderId,$"/dashboard/new-products/orders/{orderId}",
-                    $"order:{orderId}:cancelled:seller",ct);
-        }
-        await NotificationEndpoints.Add(connection,tx,buyer.Id.Value,"trove","trove_order_cancelled",
-            "TROVE order cancelled","Your Cash on Delivery order was cancelled and its reserved stock was restored.",
-            "trove_order",orderId,$"/new-products/checkout/result?orderId={orderId}",
-            $"order:{orderId}:cancelled:buyer",ct);
-        await tx.CommitAsync(ct);
-        return Results.Ok(new { status="cancelled",inventoryRestored=true });
     }
 
     private static async Task<IResult> VerifySafepay(Guid orderId,ClaimsPrincipal principal,

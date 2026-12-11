@@ -6,13 +6,12 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { PublicShell } from "@/components/public/public-shell";
 import { readAuthSession, type AuthSession } from "@/lib/auth";
 import {
-  proposalEligibility,
-  saveProposalDraft,
-  submitProposal,
-  type ProposalInput,
-} from "@/services/task-proposals";
-import { findTask } from "@/services/tasks";
-import type { ProposalEligibility, TaskDetail } from "@/types/tasks";
+  getMyPersistedProposals,
+  submitPersistedProposal,
+  TaskApiError,
+} from "@/services/task-api";
+import { publicTask, publicTaskView } from "@/services/task-discovery";
+import type { TaskDetail } from "@/types/tasks";
 
 const money = new Intl.NumberFormat("en-PK", {
   style: "currency",
@@ -24,13 +23,20 @@ const dateFormat = new Intl.DateTimeFormat("en-PK", {
   month: "long",
   year: "numeric",
 });
+const today = new Date().toISOString().slice(0, 10);
+
+type ProposalAccess = {
+  isOwner: boolean;
+  acceptsProposals: boolean;
+  duplicate: boolean;
+};
 
 export function ProposalFormPage({ identifier }: { identifier: string }) {
   const router = useRouter();
   const summaryRef = useRef<HTMLDivElement>(null);
   const [task, setTask] = useState<TaskDetail | null | undefined>();
   const [session, setSession] = useState<AuthSession | null | undefined>();
-  const [eligibility, setEligibility] = useState<ProposalEligibility>();
+  const [access, setAccess] = useState<ProposalAccess>();
   const [approach, setApproach] = useState("");
   const [experience, setExperience] = useState("");
   const [completionDate, setCompletionDate] = useState("");
@@ -40,30 +46,43 @@ export function ProposalFormPage({ identifier }: { identifier: string }) {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    const found = findTask(identifier) ?? null;
-    void readAuthSession().then((current) => {
-      setTask(found);
-      setSession(current);
-      if (!current) {
-        router.replace(
-          `/auth/required?next=${encodeURIComponent(`/tasks/${identifier}/propose`)}`,
-        );
-        return;
+    let active = true;
+    void (async () => {
+      try {
+        const current = await readAuthSession();
+        if (!current) {
+          if (active) setSession(null);
+          router.replace(
+            `/auth/required?next=${encodeURIComponent(`/tasks/${identifier}/propose`)}`,
+          );
+          return;
+        }
+        const [found, proposals] = await Promise.all([
+          publicTask(identifier),
+          getMyPersistedProposals(),
+        ]);
+        if (!active) return;
+        setSession(current);
+        setTask(publicTaskView(found));
+        setAccess({
+          isOwner: found.isOwner,
+          acceptsProposals: found.acceptingProposals,
+          duplicate: proposals.items.some(
+            (proposal) =>
+              proposal.taskId === found.id &&
+              ["pending", "accepted"].includes(proposal.status),
+          ),
+        });
+      } catch {
+        if (active) {
+          setTask(null);
+          setSession(null);
+        }
       }
-      const result = proposalEligibility(found ?? undefined, current);
-      setEligibility(result);
-      if (result.allowed && result.draft) {
-        setApproach(result.draft.approach);
-        setExperience(result.draft.experience);
-        setCompletionDate(result.draft.completionDate);
-        setCompensation(
-          result.draft.proposedCompensation
-            ? String(result.draft.proposedCompensation)
-            : "",
-        );
-        setNotice("Your browser-local proposal draft has been restored.");
-      }
-    });
+    })();
+    return () => {
+      active = false;
+    };
   }, [identifier, router]);
 
   function validate() {
@@ -76,7 +95,7 @@ export function ProposalFormPage({ identifier }: { identifier: string }) {
         "Add a little more context, or leave this optional field empty.";
     if (!completionDate)
       next.completionDate = "Choose your proposed completion date.";
-    else if (completionDate <= "2026-11-04")
+    else if (completionDate <= today)
       next.completionDate = "Choose a future completion date.";
     else if (task && completionDate > task.deadline)
       next.completionDate = `Choose a date on or before the task deadline, ${dateFormat.format(new Date(`${task.deadline}T00:00:00`))}.`;
@@ -90,7 +109,7 @@ export function ProposalFormPage({ identifier }: { identifier: string }) {
     return true;
   }
 
-  function input(): ProposalInput {
+  function input() {
     return {
       approach: approach.trim(),
       experience: experience.trim(),
@@ -100,38 +119,23 @@ export function ProposalFormPage({ identifier }: { identifier: string }) {
   }
 
   async function saveDraft() {
-    if (!task || !session) return;
-    if (!approach.trim()) {
-      setErrors({ approach: "Start your proposed approach before saving." });
-      summaryRef.current?.focus();
-      return;
-    }
-    setBusy(true);
-    await new Promise((resolve) => setTimeout(resolve, 150));
-    const result = saveProposalDraft(task, session, input());
-    setBusy(false);
-    if ("allowed" in result) {
-      setEligibility(result);
-      return;
-    }
-    setNotice("Proposal draft saved in this browser.");
+    setNotice("Proposal drafts are not stored. Submit when your terms are ready.");
   }
 
   async function submit(event: FormEvent) {
     event.preventDefault();
     if (!task || !session || !validate()) return;
-    setBusy(true);
-    await new Promise((resolve) => setTimeout(resolve, 180));
-    const result = submitProposal(task, session, input());
-    setBusy(false);
-    if ("allowed" in result) {
-      setEligibility(result);
-      return;
-    }
-    router.push("/dashboard/tasks/proposals?submitted=1");
+    setBusy(true); setErrors({});
+    try {
+      await submitPersistedProposal(task.id, { ...input(), proposedCompensation: Number(compensation) });
+      router.push("/dashboard/tasks/proposals?submitted=1");
+    } catch (error) {
+      setErrors({ form: error instanceof TaskApiError ? error.message : "Proposal submission failed. Please try again." });
+      queueMicrotask(() => summaryRef.current?.focus());
+    } finally { setBusy(false); }
   }
 
-  if (task === undefined || session === undefined || eligibility === undefined)
+  if (task === undefined || session === undefined || access === undefined)
     return (
       <PublicShell>
         <div className="page-container proposal-loading" role="status">
@@ -152,19 +156,21 @@ export function ProposalFormPage({ identifier }: { identifier: string }) {
       />
     );
 
-  if (!eligibility.allowed) {
-    const href =
-      eligibility.reason === "duplicate"
-        ? "/dashboard/tasks/proposals"
-        : `/tasks/${task.slug}`;
+  if (access.isOwner || !access.acceptsProposals || access.duplicate) {
+    const duplicate = access.duplicate;
+    const href = duplicate ? "/dashboard/tasks/proposals" : `/tasks/${task.slug}`;
     return (
       <ProposalState
-        title="Proposal unavailable"
-        body={eligibility.message}
-        href={href}
-        label={
-          eligibility.reason === "duplicate" ? "My Proposals" : "View Task"
+        title={duplicate ? "Proposal already submitted" : "Proposal unavailable"}
+        body={
+          duplicate
+            ? "You already have an active proposal for this task."
+            : access.isOwner
+              ? "You cannot submit a proposal to a task you own."
+              : "This task is not currently accepting proposals."
         }
+        href={href}
+        label={duplicate ? "My Proposals" : "View Task"}
         secondaryHref="/tasks/browse"
       />
     );
@@ -308,7 +314,7 @@ export function ProposalFormPage({ identifier }: { identifier: string }) {
                     <input
                       id="completionDate"
                       type="date"
-                      min="2026-11-05"
+                      min={today}
                       max={task.deadline}
                       value={completionDate}
                       aria-invalid={Boolean(errors.completionDate)}

@@ -210,6 +210,11 @@ app.MapTroveShippingEndpoints();
 app.MapTroveShipmentEndpoints();
 app.MapTroveReviewEndpoints();
 app.MapTroveReturnEndpoints();
+app.MapTaskEndpoints();
+app.MapTaskAttachmentEndpoints();
+app.MapTaskPublisherEndpoints();
+app.MapTaskDiscoveryEndpoints();
+app.MapTaskProposalEndpoints();
 
 app.Run();
 
