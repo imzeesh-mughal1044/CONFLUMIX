@@ -8,7 +8,7 @@ import { PublicShell } from "@/components/public/public-shell";
 import { readAuthProfile, readAuthSession, type AuthSession } from "@/lib/auth";
 import { getOwnReuseStore, SellerApiError, updateOwnStore, uploadStoreMedia, type SellerStore } from "@/lib/seller-api";
 import { readReuseOffers, reuseOfferEvent } from "@/services/reuse-offers";
-import { allReuseListings, reuseListingEvent } from "@/services/reuse";
+import { listOwnedReuseListings } from "@/services/reuse-listing-api";
 import { getCategoryConfiguration } from "@/services/category-configuration";
 import type { ReuseListing, ReuseOffer } from "@/types/reuse";
 
@@ -52,7 +52,7 @@ export function ReuseSellerDashboard() {
         return;
       }
       const normalized = session.email.toLowerCase();
-      const [configuration, profile] = await Promise.all([getCategoryConfiguration("reuse"), readAuthProfile()]);
+      const [configuration, profile, listings] = await Promise.all([getCategoryConfiguration("reuse"), readAuthProfile(), listOwnedReuseListings(session.email, session.fullName || "Seller")]);
       const selectedCategories = configuration.taxonomy.flatMap((parent) =>
         configuration.configuration.categoryIds.includes(parent.id) ? [parent.name] : []);
       setState({
@@ -63,9 +63,7 @@ export function ReuseSellerDashboard() {
         store,
         configured: Boolean(configuration.configuration.completedAt),
         categories: selectedCategories,
-        listings: allReuseListings().filter(
-          (item) => item.ownerEmail?.toLowerCase() === normalized,
-        ),
+        listings,
         offers: readReuseOffers().filter(
           (offer) => offer.sellerEmail?.toLowerCase() === normalized,
         ),
@@ -78,11 +76,9 @@ export function ReuseSellerDashboard() {
   useEffect(() => {
     queueMicrotask(() => void load());
     const refresh = () => void load();
-    window.addEventListener(reuseListingEvent, refresh);
     window.addEventListener(reuseOfferEvent, refresh);
     window.addEventListener("storage", refresh);
     return () => {
-      window.removeEventListener(reuseListingEvent, refresh);
       window.removeEventListener(reuseOfferEvent, refresh);
       window.removeEventListener("storage", refresh);
     };
@@ -138,7 +134,7 @@ function DashboardContent({ state }: { state: Extract<DashboardState, { kind: "r
           <div>
             <p className="section-kicker">Shared Seller Center · Reuse</p>
             <h1>{state.store.name}</h1>
-            <p>Review seller-scoped prototype listings and offers without mixing New Product orders or performance data.</p>
+            <p>Manage your saved RELAY listings and review the available seller activity.</p>
           </div>
           <div className="dashboard-primary-actions">
             {state.configured ? <Link className="button button--primary" href="/reuse/sell/new">Create Reuse listing</Link> : <Link className="button button--primary" href="/dashboard/seller-center/reuse/categories">Configure Reuse</Link>}
@@ -146,7 +142,7 @@ function DashboardContent({ state }: { state: Extract<DashboardState, { kind: "r
           </div>
         </header>
 
-        <section id="reuse-shop-configuration"><ReuseShopConfig initial={state.store}/></section>
+        <section id="reuse-shop-configuration"><ReuseShopConfig initial={state.store} configured={state.configured}/></section>
 
         {!state.configured ? (
           <section className="setup-notice" aria-label="Reuse setup incomplete">
@@ -160,7 +156,7 @@ function DashboardContent({ state }: { state: Extract<DashboardState, { kind: "r
           </section>
         )}
 
-        <div className="prototype-banner" role="note"><strong>Browser-local prototype</strong><span>Counts are derived from this account&apos;s local Reuse listing and offer records, not live backend metrics.</span></div>
+        <div className="prototype-banner" role="note"><strong>Evidence scope</strong><span>Listing counts use saved RELAY records. Pending offers still come from this browser&apos;s prototype records.</span></div>
 
         <section aria-labelledby="reuse-summary-title">
           <div className="dashboard-section-title"><div><p className="section-kicker">Seller scope</p><h2 id="reuse-summary-title">At a glance</h2></div><p>Current records for {state.session.email}</p></div>
@@ -169,7 +165,7 @@ function DashboardContent({ state }: { state: Extract<DashboardState, { kind: "r
             <Metric label="Store status" value={state.store.status} detail="Persisted shop record" />
             <Metric label="Seller eligibility" value={state.eligible ? "Active" : "Incomplete"} detail="Shared seller access" />
             <Metric label="Active listings" value={summary.active} detail="Published records in Active state" href="/dashboard/reuse/listings?status=Active" />
-            <Metric label="Draft listings" value={summary.drafts} detail="Private browser-local drafts" href="/dashboard/reuse/listings?status=draft" />
+            <Metric label="Draft listings" value={summary.drafts} detail="Private saved drafts" href="/dashboard/reuse/listings?status=draft" />
             <Metric label="Reserved listings" value={summary.reserved} detail="Reserved is not sold" href="/dashboard/reuse/listings?status=Reserved" />
             <Metric label="Pending offers" value={summary.pendingOffers} detail="Pending is not completed" />
             <Metric label="Completed transactions" value="Unavailable" detail="No Reuse transaction service" />
@@ -211,26 +207,55 @@ function Empty({ text }: { text: string }) {
   return <p className="dashboard-empty">{text}</p>;
 }
 
-function ReuseShopConfig({ initial }: { initial: SellerStore }) {
+function ReuseShopConfig({ initial, configured }: { initial: SellerStore; configured: boolean }) {
+  const router = useRouter();
   const [store, setStore] = useState(initial);
   const [saving, setSaving] = useState(false);
-  const [message, setMessage] = useState("");
+  const [feedback, setFeedback] = useState<{ kind: "success" | "error"; text: string } | null>(null);
   const mediaBase = `${process.env.NEXT_PUBLIC_SUPABASE_URL?.replace(/\/+$/, "") ?? ""}/storage/v1/object/public/seller-shop-media/`;
   async function save() {
-    setSaving(true); setMessage("");
-    try { setStore(await updateOwnStore(store, "reuse")); setMessage("RELAY shop details saved."); }
-    catch (cause) { setMessage(cause instanceof Error ? cause.message : "Shop details could not be saved."); }
+    if (saving || !store.name.trim()) return;
+    setSaving(true); setFeedback(null);
+    try {
+      await updateOwnStore(store, "reuse");
+      const persisted = await getOwnReuseStore();
+      if (persisted.name !== store.name.trim() || (persisted.description ?? "") !== (store.description ?? "").trim() || (persisted.publicContact ?? "") !== (store.publicContact ?? "").trim())
+        throw new Error("The shop update could not be verified. Please try again.");
+      setStore(persisted);
+      setFeedback({ kind: "success", text: "RELAY shop details saved. Opening the next step…" });
+      router.push(configured ? "/dashboard/reuse/listings" : "/dashboard/seller-center/reuse/categories");
+    }
+    catch (cause) { setFeedback({ kind: "error", text: cause instanceof Error ? cause.message : "Shop details could not be saved." }); }
     finally { setSaving(false); }
   }
   async function image(file: File | undefined, kind: "logo" | "banner") {
     if (!file) return;
-    setSaving(true); setMessage("");
+    setSaving(true); setFeedback(null);
     try {
       const path = await uploadStoreMedia(file, kind, "reuse");
       setStore((current) => ({ ...current, [kind === "logo" ? "logoPath" : "bannerPath"]: path }));
-      setMessage(`${kind === "logo" ? "Logo" : "Banner"} saved.`);
-    } catch (cause) { setMessage(cause instanceof Error ? cause.message : "Shop image could not be saved."); }
+      setFeedback({ kind: "success", text: `${kind === "logo" ? "Logo" : "Banner"} saved.` });
+    } catch (cause) { setFeedback({ kind: "error", text: cause instanceof Error ? cause.message : "Shop image could not be saved." }); }
     finally { setSaving(false); }
   }
-  return <Panel kicker="Store" title="RELAY shop configuration"><div className="setup-fields"><label className="setup-field">Shop name<input value={store.name} maxLength={120} onChange={(event) => setStore({ ...store, name: event.target.value })}/></label><label className="setup-field">Description<textarea value={store.description ?? ""} maxLength={600} onChange={(event) => setStore({ ...store, description: event.target.value })}/></label><label className="setup-field">Public contact<input value={store.publicContact ?? ""} maxLength={80} onChange={(event) => setStore({ ...store, publicContact: event.target.value })}/></label></div><button className="button button--primary" type="button" disabled={saving || !store.name.trim()} onClick={() => void save()}>Save shop details</button><div className="setup-fields">{store.logoPath && <Image src={`${mediaBase}${store.logoPath}`} width={96} height={96} unoptimized alt="Current RELAY shop logo"/>}<label className="setup-field">Shop logo<input type="file" accept="image/jpeg,image/png,image/webp" disabled={saving} onChange={(event) => void image(event.target.files?.[0], "logo")}/></label>{store.bannerPath && <Image src={`${mediaBase}${store.bannerPath}`} width={480} height={160} unoptimized alt="Current RELAY shop banner"/>}<label className="setup-field">Shop banner<input type="file" accept="image/jpeg,image/png,image/webp" disabled={saving} onChange={(event) => void image(event.target.files?.[0], "banner")}/></label></div><p>Shop media is public. Never upload identity documents here.</p>{message && <p role="status">{message}</p>}</Panel>;
+  return <Panel kicker="Store" title="RELAY shop configuration">
+    <form className="reuse-shop-form" onSubmit={(event) => { event.preventDefault(); void save(); }}>
+      <p className="reuse-shop-form__intro">Keep your public shop details current. Save to continue to {configured ? "your listings" : "category setup"}.</p>
+      <div className="setup-fields reuse-shop-form__fields">
+        <label className="setup-field">Shop name<input required disabled={saving} value={store.name} maxLength={120} onChange={(event) => setStore({ ...store, name: event.target.value })}/></label>
+        <label className="setup-field">Description<textarea disabled={saving} value={store.description ?? ""} maxLength={600} rows={4} onChange={(event) => setStore({ ...store, description: event.target.value })}/></label>
+        <label className="setup-field">Public contact<input disabled={saving} value={store.publicContact ?? ""} maxLength={80} onChange={(event) => setStore({ ...store, publicContact: event.target.value })}/></label>
+      </div>
+      <div className="reuse-shop-form__media">
+        <h3>Shop images <span>Optional</span></h3>
+        <div className="setup-fields">
+          <label className="setup-field">Shop logo{store.logoPath && <Image src={`${mediaBase}${store.logoPath}`} width={96} height={96} unoptimized alt="Current RELAY shop logo"/>}<input type="file" accept="image/jpeg,image/png,image/webp" disabled={saving} onChange={(event) => void image(event.target.files?.[0], "logo")}/></label>
+          <label className="setup-field">Shop banner{store.bannerPath && <Image src={`${mediaBase}${store.bannerPath}`} width={240} height={80} unoptimized alt="Current RELAY shop banner"/>}<input type="file" accept="image/jpeg,image/png,image/webp" disabled={saving} onChange={(event) => void image(event.target.files?.[0], "banner")}/></label>
+        </div>
+        <p>Shop images are public. Use JPEG, PNG or WebP files up to 5 MB. Do not upload identity documents.</p>
+      </div>
+      {feedback && <p className={`reuse-shop-form__feedback is-${feedback.kind}`} role={feedback.kind === "error" ? "alert" : "status"}>{feedback.text}</p>}
+      <div className="reuse-shop-form__actions"><button className="button button--primary" type="submit" disabled={saving || !store.name.trim()}>{saving ? "Saving…" : `Save and continue to ${configured ? "listings" : "categories"}`}</button></div>
+    </form>
+  </Panel>;
 }

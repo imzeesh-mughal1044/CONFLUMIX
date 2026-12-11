@@ -58,7 +58,7 @@ export function ReuseDetailPage({ itemId }: { itemId: string }) {
       <PublicShell>
         <DetailState
           title="Loading Reuse listing…"
-          text="Retrieving the selected demo record."
+          text="Retrieving the selected RELAY listing."
           loading
         />
       </PublicShell>
@@ -89,7 +89,7 @@ export function ReuseDetailPage({ itemId }: { itemId: string }) {
   const canOffer =
     item.status === "Active" &&
     item.availability === "Available" &&
-    item.negotiable;
+    item.negotiable && item.demo;
   return (
     <PublicShell>
       <div className="reuse-page reuse-detail-page">
@@ -116,6 +116,7 @@ export function ReuseDetailPage({ itemId }: { itemId: string }) {
                     src={activeMedia.src}
                     alt={activeMedia.alt}
                     fill
+                    unoptimized={!item.demo}
                     priority
                     sizes="(max-width: 820px) calc(100vw - 36px), 52vw"
                     onError={() =>
@@ -129,7 +130,7 @@ export function ReuseDetailPage({ itemId }: { itemId: string }) {
                     <span>The listing remains readable without media.</span>
                   </div>
                 )}
-                <b>Demo listing</b>
+                {item.demo && <b>Demo listing</b>}
               </div>
               {media.length > 1 && (
                 <div className="reuse-gallery__controls">
@@ -246,7 +247,7 @@ export function ReuseDetailPage({ itemId }: { itemId: string }) {
                 </ul>
               ) : (
                 <p className="reuse-detail-empty">
-                  The seller disclosed no known defects in this demo record.
+                  The seller disclosed no known defects in this listing.
                   This is not an independent inspection.
                 </p>
               )}
@@ -259,7 +260,7 @@ export function ReuseDetailPage({ itemId }: { itemId: string }) {
                 <h2>Repair and refurbishment history</h2>
               </div>
               <p>
-                Entries are supplied by the demo seller and are not
+                Entries are supplied by the seller and are not
                 independently verified.
               </p>
             </div>
@@ -356,6 +357,13 @@ export function ReuseDetailPage({ itemId }: { itemId: string }) {
                 <p className="reuse-detail-empty">
                   No handover or delivery method was provided.
                 </p>
+              )}
+              {Boolean(item.paymentMethods?.length) && (
+                <div className="reuse-seller-note">
+                  <strong>Seller-declared payment options</strong>
+                  <p>{item.paymentMethods?.join(" · ")}</p>
+                  <p>RELAY checkout is not available yet. Do not send payment through this page.</p>
+                </div>
               )}
               {item.sellerNotes && (
                 <div className="reuse-seller-note">

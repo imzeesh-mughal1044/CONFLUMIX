@@ -257,3 +257,10 @@ The existing private seller attribute selection table stores each RELAY store's 
 ## 2026-12-11 RELAY Seller Center presentation
 
 The shared frontend workspace consumes the existing account-scoped store API for sidebar identity and dashboard shop status. The RELAY dashboard reads the current profile for seller name and eligibility. Listing and offer summaries remain explicitly browser-local. This layout change adds no endpoint, migration or backend authorization. Later RELAY groups should replace local summaries through approved service boundaries before activating transaction navigation.
+
+### BE-RUS-02 authoring boundary (2026-12-11)
+
+The earlier browser-local listing status above is superseded for RELAY seller listing authoring. Authenticated `/api/seller/reuse/listings` routes enforce seller eligibility, RELAY participation/store/configuration, ownership, typed category attributes, draft versus publish validation, version checks and transactional media ordering. `/api/reuse/listings/{id}` and its image proxy read active listings only. Two hosted migrations extend the existing private RELAY tables; browser roles have no direct grant. The API does not implement RELAY offers, reservations, transactions, browse/search or analytics in this group. Details and verification limits are in [BE-RUS-02 verification](database/BE_RUS_02_VERIFICATION.md).
+# RELAY listing payment declarations (2026-12-11)
+
+`app.reuse_listing.payment_methods` stores only `cod` and `safepay` seller declarations. The private listing API validates the submitted set, returns it to the owner, and requires a selection before publishing. No RELAY order, COD settlement, or Safepay transaction is created by this field.

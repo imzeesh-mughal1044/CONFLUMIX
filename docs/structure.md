@@ -224,3 +224,8 @@ The publisher dashboard links a positive persisted proposal count to the UUID-ba
 ### RELAY Seller Center workspace (2026-12-11)
 
 `apps/web/src/components/seller/seller-workspace.tsx` and `seller-sidebar.tsx` provide the shared TROVE/RELAY shell and typed mode navigation. `apps/web/src/app/dashboard/reuse/layout.tsx` mounts it around RELAY management routes under the seller guard. The RELAY category page uses the same shell through the Seller Center layout. Pages retain one shared `PublicShell` navbar. Responsive drawer and desktop scrolling use existing workspace CSS.
+
+### BE-RUS-02 (2026-12-11)
+
+`apps/api/ReuseListingEndpoints.cs` owns private RELAY authoring and `ReusePublicListingEndpoints.cs` owns active public detail/media. `apps/web/src/services/reuse-listing-api.ts` adapts the existing RELAY form and management pages to the API. `apps/web/src/app/reuse/sell/layout.tsx` mounts the shared Seller Center for create/edit. See [verification](database/BE_RUS_02_VERIFICATION.md).
+The 2026-12-11 RELAY listing refinement adds `payment_methods` to the private listing record and create/edit API. The form adapts this field as seller-declared COD/Safepay options and uses the existing media order endpoint for photo cover/order changes. RELAY checkout remains a separate unimplemented workflow.

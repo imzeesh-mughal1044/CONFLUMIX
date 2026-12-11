@@ -446,12 +446,20 @@ public static class TroveProductEndpoints
         if (request.Version < 1) return Bad("A valid listing version is required.");
         await using var connection = await database.DataSource!.OpenConnectionAsync(cancellationToken);
         await using var transaction = await connection.BeginTransactionAsync(cancellationToken);
+        var before = await Read(connection, transaction, seller.Value!.Value, id, cancellationToken, lockRow: true);
+        if (before is null) return Results.NotFound();
         if (await ValidateReferences(connection, transaction, seller.Value!.Value, request, cancellationToken) is { } referenceError) return Bad(referenceError);
         if (!await Write(connection, transaction, seller.Value.Value, id, request, insert: false, cancellationToken))
             return await Exists(connection, transaction, seller.Value.Value, id, cancellationToken)
                 ? Results.Conflict(new { error = "This listing changed in another session. Refresh it before saving again." })
                 : Results.NotFound();
         if (await ReplaceAttributes(connection, transaction, seller.Value.Value, id, request, cancellationToken) is { } attributeError) return Bad(attributeError);
+        if (before.Status == "published")
+        {
+            var changed = await Read(connection, transaction, seller.Value.Value, id, cancellationToken);
+            var quality = await Assess(connection, transaction, changed!, cancellationToken);
+            if (!quality.CanPublish) return Results.BadRequest(new { error = "Resolve the blocking listing issues before saving a published product.", quality });
+        }
         await transaction.CommitAsync(cancellationToken);
         return Results.Ok(await Read(connection, null, seller.Value.Value, id, cancellationToken));
     }
@@ -705,7 +713,7 @@ public static class TroveProductEndpoints
             insert into app.product_listing(id,store_id,seller_profile_id,section_id,category_id,custom_category_id,title,slug,description,price,sku,stock_quantity,attributes,delivery_terms,cancellation_terms,return_terms)
             values(@id,@store,@seller,@section,@category,@custom,@title,@slug,@description,@price,@sku,@quantity,'{}',@delivery,@cancellation,@returns);
             """ : """
-            update app.product_listing set section_id=@section,category_id=@category,custom_category_id=@custom,title=@title,slug=@slug,description=@description,price=@price,sku=@sku,stock_quantity=@quantity,delivery_terms=@delivery,cancellation_terms=@cancellation,return_terms=@returns,status='draft',published_at=null,version=version+1,updated_at=now()
+            update app.product_listing set section_id=@section,category_id=@category,custom_category_id=@custom,title=@title,slug=@slug,description=@description,price=@price,sku=@sku,stock_quantity=@quantity,delivery_terms=@delivery,cancellation_terms=@cancellation,return_terms=@returns,version=version+1,updated_at=now()
             where id=@id and seller_profile_id=@seller and store_id=@store and version=@version;
             """;
         command.Parameters.AddWithValue("id", id); command.Parameters.AddWithValue("store", seller.StoreId); command.Parameters.AddWithValue("seller", seller.SellerId);

@@ -1,0 +1,390 @@
+using System.Security.Claims;
+using System.Text.Json;
+using Npgsql;
+using NpgsqlTypes;
+
+namespace Conflumix.Api;
+
+public static class ReuseListingEndpoints
+{
+    private const int MaxImages = 20;
+    private static readonly HashSet<string> Conditions = ["new", "like_new", "good", "fair", "needs_repair", "refurbished"];
+    private static readonly HashSet<string> Classifications = ["pre_owned", "refurbished", "surplus"];
+    private static readonly HashSet<string> HandoverOptions = ["pickup", "meetup", "delivery"];
+    private static readonly HashSet<string> PaymentOptions = ["cod", "safepay"];
+
+    public static void MapReuseListingEndpoints(this IEndpointRouteBuilder app)
+    {
+        var group = app.MapGroup("/api/seller/reuse/listings").RequireAuthorization().RequireRateLimiting("seller");
+        group.MapGet("", List);
+        group.MapGet("/{id:guid}", Get);
+        group.MapPost("", Create);
+        group.MapPut("/{id:guid}", Update);
+        group.MapPost("/{id:guid}/publish", Publish);
+        group.MapPost("/{id:guid}/media", AddMedia);
+        group.MapPut("/{id:guid}/media/order", OrderMedia);
+        group.MapDelete("/{id:guid}/media/{mediaId:guid}", RemoveMedia);
+    }
+
+    private static async Task<(Context? Value, IResult? Error)> Authorize(ClaimsPrincipal principal, ProfileStore profiles, ConflumixDatabase database, CancellationToken ct)
+    {
+        if (database.DataSource is null) return (null, Results.Problem(statusCode: 503, title: "RELAY listing service unavailable"));
+        var profile = await profiles.EnsureAsync(principal, ct);
+        if (profile is null) return (null, Results.Unauthorized());
+        if (profile.Status is "suspended" or "deleted" || !profile.SellerAccess.HasSellerWorkspace) return (null, Results.Forbid());
+        await using var db = await database.DataSource.OpenConnectionAsync(ct);
+        await using var cmd = new NpgsqlCommand("""
+            select s.id,s.user_id,s.seller_type,st.id from app.seller_profile s
+            join app.seller_participation p on p.seller_profile_id=s.id and p.mode='reuse' and p.status='active'
+            join app.store st on st.seller_profile_id=s.id and st.mode='reuse' and st.status='active'
+            join app.seller_category_configuration c on c.seller_profile_id=s.id and c.store_id=st.id and c.mode='reuse' and c.completed_at is not null
+            where s.user_id=@user limit 1
+            """, db);
+        cmd.Parameters.AddWithValue("user", profile.AccountId);
+        await using var row = await cmd.ExecuteReaderAsync(ct);
+        return await row.ReadAsync(ct)
+            ? (new Context(row.GetGuid(0), row.GetGuid(1), row.GetString(2), row.GetGuid(3)), null)
+            : (null, Results.Forbid());
+    }
+
+    private static async Task<IResult> List(ClaimsPrincipal principal, ProfileStore profiles, ConflumixDatabase database, CancellationToken ct)
+    {
+        var auth = await Authorize(principal, profiles, database, ct); if (auth.Error is not null) return auth.Error;
+        await using var db = await database.DataSource!.OpenConnectionAsync(ct);
+        await using var cmd = new NpgsqlCommand("select id from app.reuse_listing where seller_profile_id=@seller order by updated_at desc,id desc limit 200", db);
+        cmd.Parameters.AddWithValue("seller", auth.Value!.Value.SellerId);
+        var ids = new List<Guid>(); await using (var row = await cmd.ExecuteReaderAsync(ct)) while (await row.ReadAsync(ct)) ids.Add(row.GetGuid(0));
+        var items = new List<ListingResponse>();
+        foreach (var id in ids) if (await Read(db, null, auth.Value.Value, id, false, ct) is { } item) items.Add(item);
+        return Results.Ok(items);
+    }
+
+    private static async Task<IResult> Get(Guid id, ClaimsPrincipal principal, ProfileStore profiles, ConflumixDatabase database, CancellationToken ct)
+    {
+        var auth = await Authorize(principal, profiles, database, ct); if (auth.Error is not null) return auth.Error;
+        await using var db = await database.DataSource!.OpenConnectionAsync(ct);
+        return await Read(db, null, auth.Value!.Value, id, false, ct) is { } item ? Results.Ok(item) : Results.NotFound();
+    }
+
+    private static async Task<IResult> Create(ListingWrite request, ClaimsPrincipal principal, ProfileStore profiles, ConflumixDatabase database, CancellationToken ct)
+    {
+        var auth = await Authorize(principal, profiles, database, ct); if (auth.Error is not null) return auth.Error;
+        if (request.ClientId == Guid.Empty) return Bad("A valid listing identifier is required.");
+        if (ValidateDraft(request) is { } error) return Bad(error);
+        await using var db = await database.DataSource!.OpenConnectionAsync(ct);
+        await using var tx = await db.BeginTransactionAsync(ct);
+        if (await Read(db, tx, auth.Value!.Value, request.ClientId, false, ct) is { } previous) { await tx.CommitAsync(ct); return Results.Ok(previous); }
+        if (await ValidateReferences(db, tx, auth.Value.Value, request, ct) is { } reference) return Bad(reference);
+        await using var cmd = new NpgsqlCommand("""
+            insert into app.reuse_listing(id,seller_profile_id,category_id,custom_category_id,title,slug,description,asking_price,condition,classification,seller_type,brand,model,purchase_date,usage_duration,reason_for_selling,warranty_status,accessories,defects,attributes,seller_notes,quantity,negotiable,handover_methods,payment_methods,locality_id)
+            values(@id,@seller,@category,@custom,@title,@slug,@description,@price,@condition,@classification,@seller_type,@brand,@model,@purchase,@usage,@reason,@warranty,@accessories,@defects,@attributes,@notes,@quantity,@negotiable,@handover,@payment,(select id from ref.locality where name=@locality limit 1))
+            """, db, tx);
+        BindWrite(cmd, request, auth.Value.Value);
+        try { await cmd.ExecuteNonQueryAsync(ct); }
+        catch (PostgresException conflict) when (conflict.SqlState == PostgresErrorCodes.UniqueViolation)
+        { return Results.Conflict(new { error = "This listing identifier was already used. Open the existing draft before retrying." }); }
+        await ReplaceRepairs(db, tx, request.ClientId, request.Repairs, auth.Value.Value, ct);
+        await tx.CommitAsync(ct);
+        return Results.Created($"/api/seller/reuse/listings/{request.ClientId}", await Read(db, null, auth.Value.Value, request.ClientId, false, ct));
+    }
+
+    private static async Task<IResult> Update(Guid id, ListingWrite request, ClaimsPrincipal principal, ProfileStore profiles, ConflumixDatabase database, CancellationToken ct)
+    {
+        var auth = await Authorize(principal, profiles, database, ct); if (auth.Error is not null) return auth.Error;
+        if (request.Version < 1) return Bad("A valid version is required.");
+        if (ValidateDraft(request) is { } error) return Bad(error);
+        await using var db = await database.DataSource!.OpenConnectionAsync(ct);
+        await using var tx = await db.BeginTransactionAsync(ct);
+        var before = await Read(db, tx, auth.Value!.Value, id, true, ct);
+        if (before is null) return Results.NotFound();
+        if (before.Status is not ("draft" or "active")) return Results.Conflict(new { error = "This listing state cannot be edited." });
+        if (before.Version != request.Version) return Results.Conflict(new { error = "This listing changed. Refresh before saving." });
+        if (await ValidateReferences(db, tx, auth.Value.Value, request, ct) is { } reference) return Bad(reference);
+        await using var cmd = new NpgsqlCommand("""
+            update app.reuse_listing set category_id=@category,custom_category_id=@custom,title=@title,slug=@slug,description=@description,asking_price=@price,condition=@condition,classification=@classification,brand=@brand,model=@model,purchase_date=@purchase,usage_duration=@usage,reason_for_selling=@reason,warranty_status=@warranty,accessories=@accessories,defects=@defects,attributes=@attributes,seller_notes=@notes,quantity=@quantity,negotiable=@negotiable,handover_methods=@handover,payment_methods=@payment,locality_id=(select id from ref.locality where name=@locality limit 1),version=version+1,updated_at=now()
+            where id=@id and seller_profile_id=@seller and version=@version
+            """, db, tx);
+        BindWrite(cmd, request, auth.Value.Value, id);
+        if (await cmd.ExecuteNonQueryAsync(ct) != 1) return Results.Conflict(new { error = "This listing changed. Refresh before saving." });
+        await ReplaceRepairs(db, tx, id, request.Repairs, auth.Value.Value, ct);
+        if (before.AskingPrice != request.AskingPrice && request.AskingPrice > 0)
+        {
+            await using var history = new NpgsqlCommand("insert into app.reuse_price_history(listing_id,asking_price,source,changed_by) values(@id,@price,'manual',@user)", db, tx);
+            history.Parameters.AddWithValue("id", id); history.Parameters.AddWithValue("price", request.AskingPrice); history.Parameters.AddWithValue("user", auth.Value.Value.UserId); await history.ExecuteNonQueryAsync(ct);
+        }
+        if (before.Status == "active" && await PublicationError(db, tx, auth.Value.Value, id, ct) is { } invalid) return Bad(invalid);
+        await tx.CommitAsync(ct);
+        return Results.Ok(await Read(db, null, auth.Value.Value, id, false, ct));
+    }
+
+    private static async Task<IResult> Publish(Guid id, VersionRequest request, ClaimsPrincipal principal, ProfileStore profiles, ConflumixDatabase database, CancellationToken ct)
+    {
+        var auth = await Authorize(principal, profiles, database, ct); if (auth.Error is not null) return auth.Error;
+        await using var db = await database.DataSource!.OpenConnectionAsync(ct); await using var tx = await db.BeginTransactionAsync(ct);
+        var item = await Read(db, tx, auth.Value!.Value, id, true, ct);
+        if (item is null) return Results.NotFound();
+        if (item.Status == "active") { await tx.CommitAsync(ct); return Results.Ok(item); }
+        if (item.Status != "draft") return Results.Conflict(new { error = "This listing cannot be published from its current state." });
+        if (item.Version != request.Version) return Results.Conflict(new { error = "This listing changed. Refresh before publishing." });
+        if (await PublicationError(db, tx, auth.Value.Value, id, ct) is { } error) return Bad(error);
+        await using var cmd = new NpgsqlCommand("update app.reuse_listing set status='active',published_at=coalesce(published_at,now()),version=version+1,updated_at=now() where id=@id and seller_profile_id=@seller and version=@version", db, tx);
+        cmd.Parameters.AddWithValue("id", id); cmd.Parameters.AddWithValue("seller", auth.Value.Value.SellerId); cmd.Parameters.AddWithValue("version", request.Version);
+        if (await cmd.ExecuteNonQueryAsync(ct) != 1) return Results.Conflict(new { error = "The listing changed before publication." });
+        await using var history = new NpgsqlCommand("insert into app.reuse_price_history(listing_id,asking_price,source,changed_by) select id,asking_price,'initial',@user from app.reuse_listing where id=@id and not exists(select 1 from app.reuse_price_history where listing_id=@id)", db, tx);
+        history.Parameters.AddWithValue("id", id); history.Parameters.AddWithValue("user", auth.Value.Value.UserId); await history.ExecuteNonQueryAsync(ct);
+        await tx.CommitAsync(ct);
+        return Results.Ok(await Read(db, null, auth.Value.Value, id, false, ct));
+    }
+
+    private static async Task<IResult> AddMedia(Guid id, MediaInput input, ClaimsPrincipal principal, ProfileStore profiles, ConflumixDatabase database, SellerDocumentVerifier verifier, HttpContext http, CancellationToken ct)
+    {
+        var auth = await Authorize(principal, profiles, database, ct); if (auth.Error is not null) return auth.Error;
+        if (string.IsNullOrWhiteSpace(input.ObjectPath) || input.ObjectPath.Length > 300 || input.OriginalFilename?.Length > 255) return Bad("A valid image path and filename are required.");
+        var token = http.Request.Headers.Authorization.ToString().Replace("Bearer ", "", StringComparison.OrdinalIgnoreCase);
+        var verified = await verifier.VerifyProductMediaAsync(Guid.TryParse(principal.FindFirstValue("sub"), out var sub) ? sub : Guid.Empty, input.ObjectPath, token, ct);
+        if (verified is null) return Bad("The uploaded image could not be verified for this account.");
+        await using var db = await database.DataSource!.OpenConnectionAsync(ct); await using var tx = await db.BeginTransactionAsync(ct);
+        var item = await Read(db, tx, auth.Value!.Value, id, true, ct); if (item is null) return Results.NotFound();
+        if (item.Status is not ("draft" or "active")) return Results.Conflict(new { error = "This listing cannot accept images." });
+        await using var count = new NpgsqlCommand("select count(*) from app.reuse_media where listing_id=@id", db, tx); count.Parameters.AddWithValue("id", id);
+        if (Convert.ToInt32(await count.ExecuteScalarAsync(ct)) >= MaxImages) return Bad("A listing can contain at most 20 images.");
+        await using var asset = new NpgsqlCommand("""
+            insert into app.uploaded_asset(owner_user_id,purpose,bucket,object_path,original_filename,mime_type,byte_size,visibility)
+            values(@user,'reuse_image','product-media',@path,@filename,@mime,@size,'private')
+            on conflict(bucket,object_path) do update set updated_at=now()
+            where app.uploaded_asset.owner_user_id=excluded.owner_user_id and app.uploaded_asset.deleted_at is null and app.uploaded_asset.purpose='reuse_image'
+            returning id
+            """, db, tx);
+        asset.Parameters.AddWithValue("user", auth.Value.Value.UserId); asset.Parameters.AddWithValue("path", verified.ObjectPath);
+        Nullable(asset, "filename", NpgsqlDbType.Text, input.OriginalFilename); asset.Parameters.AddWithValue("mime", verified.MimeType); asset.Parameters.AddWithValue("size", verified.ByteSize);
+        if (await asset.ExecuteScalarAsync(ct) is not Guid assetId) return Bad("This image is unavailable to the seller.");
+        await using (var reuse = new NpgsqlCommand("select exists(select 1 from app.reuse_media where asset_id=@asset and listing_id<>@id)", db, tx))
+        {
+            reuse.Parameters.AddWithValue("asset", assetId); reuse.Parameters.AddWithValue("id", id);
+            if (await reuse.ExecuteScalarAsync(ct) is true) return Bad("An image already belongs to another RELAY listing.");
+        }
+        await using var media = new NpgsqlCommand("""
+            insert into app.reuse_media(listing_id,asset_id,sort_order,is_primary)
+            select @id,@asset,coalesce(max(sort_order),-1)+1,count(*)=0 from app.reuse_media where listing_id=@id
+            on conflict(listing_id,asset_id) do update set asset_id=excluded.asset_id returning id
+            """, db, tx);
+        media.Parameters.AddWithValue("id", id); media.Parameters.AddWithValue("asset", assetId);
+        var mediaId = (Guid)(await media.ExecuteScalarAsync(ct))!;
+        await tx.CommitAsync(ct);
+        return Results.Ok(new { id = mediaId, objectPath = verified.ObjectPath });
+    }
+
+    private static async Task<IResult> OrderMedia(Guid id, MediaOrder input, ClaimsPrincipal principal, ProfileStore profiles, ConflumixDatabase database, CancellationToken ct)
+    {
+        var auth = await Authorize(principal, profiles, database, ct); if (auth.Error is not null) return auth.Error;
+        if (input.MediaIds is null || input.MediaIds.Length > MaxImages || input.MediaIds.Distinct().Count() != input.MediaIds.Length) return Bad("Provide each image once in display order.");
+        await using var db = await database.DataSource!.OpenConnectionAsync(ct); await using var tx = await db.BeginTransactionAsync(ct);
+        var item = await Read(db, tx, auth.Value!.Value, id, true, ct); if (item is null) return Results.NotFound();
+        if (item.Status is not ("draft" or "active")) return Results.Conflict(new { error = "This listing cannot change images." });
+        if (item.Media.Select(x => x.Id).ToHashSet().SetEquals(input.MediaIds) is false) return Bad("The image set changed. Refresh before reordering.");
+        await using (var offset = new NpgsqlCommand("update app.reuse_media set sort_order=sort_order+1000,is_primary=false where listing_id=@id", db, tx)) { offset.Parameters.AddWithValue("id", id); await offset.ExecuteNonQueryAsync(ct); }
+        for (var i = 0; i < input.MediaIds.Length; i++)
+        {
+            await using var cmd = new NpgsqlCommand("update app.reuse_media set sort_order=@position,is_primary=@primary where listing_id=@id and id=@media", db, tx);
+            cmd.Parameters.AddWithValue("position", i); cmd.Parameters.AddWithValue("primary", i == 0); cmd.Parameters.AddWithValue("id", id); cmd.Parameters.AddWithValue("media", input.MediaIds[i]); await cmd.ExecuteNonQueryAsync(ct);
+        }
+        if (item.Status == "active" && input.MediaIds.Length == 0) return Bad("Published listings require an image.");
+        await tx.CommitAsync(ct); return Results.Ok(await Read(db, null, auth.Value.Value, id, false, ct));
+    }
+
+    private static async Task<IResult> RemoveMedia(Guid id, Guid mediaId, ClaimsPrincipal principal, ProfileStore profiles, ConflumixDatabase database, CancellationToken ct)
+    {
+        var auth = await Authorize(principal, profiles, database, ct); if (auth.Error is not null) return auth.Error;
+        await using var db = await database.DataSource!.OpenConnectionAsync(ct); await using var tx = await db.BeginTransactionAsync(ct);
+        var item = await Read(db, tx, auth.Value!.Value, id, true, ct); if (item is null) return Results.NotFound();
+        if (item.Status is not ("draft" or "active")) return Results.Conflict(new { error = "This listing cannot change images." });
+        if (item.Status == "active" && item.Media.Length <= 1) return Bad("Published listings require an image.");
+        await using var cmd = new NpgsqlCommand("delete from app.reuse_media where listing_id=@id and id=@media returning asset_id", db, tx);
+        cmd.Parameters.AddWithValue("id", id); cmd.Parameters.AddWithValue("media", mediaId);
+        if (await cmd.ExecuteScalarAsync(ct) is not Guid assetId) return Results.NotFound();
+        await using var mark = new NpgsqlCommand("update app.uploaded_asset set deleted_at=now(),updated_at=now() where id=@asset and owner_user_id=@user and purpose='reuse_image' and not exists(select 1 from app.reuse_media where asset_id=@asset) returning object_path", db, tx);
+        mark.Parameters.AddWithValue("asset", assetId); mark.Parameters.AddWithValue("user", auth.Value.Value.UserId);
+        var path = await mark.ExecuteScalarAsync(ct) as string;
+        await using (var offset = new NpgsqlCommand("update app.reuse_media set sort_order=sort_order+1000,is_primary=false where listing_id=@id", db, tx)) { offset.Parameters.AddWithValue("id", id); await offset.ExecuteNonQueryAsync(ct); }
+        await using (var normalize = new NpgsqlCommand("with ordered as (select id,row_number() over(order by sort_order,id)-1 position from app.reuse_media where listing_id=@id) update app.reuse_media m set sort_order=o.position,is_primary=o.position=0 from ordered o where m.id=o.id", db, tx)) { normalize.Parameters.AddWithValue("id", id); await normalize.ExecuteNonQueryAsync(ct); }
+        await tx.CommitAsync(ct); return Results.Ok(new { objectPath = path });
+    }
+
+    private static string? ValidateDraft(ListingWrite x)
+    {
+        if (x.Title is null || x.Title.Trim().Length > 120 || x.Description is null || x.Description.Trim().Length > 5000) return "Title or description is too long.";
+        if (x.AskingPrice is < 0 or > 999999999999.99m || x.Quantity is < 1 or > 100000) return "Price or quantity is invalid.";
+        if (!Conditions.Contains(x.Condition) || !Classifications.Contains(x.Classification)) return "Choose a valid condition and item type.";
+        if (x.HandoverMethods is null || x.HandoverMethods.Length > 3 || x.HandoverMethods.Any(v => !HandoverOptions.Contains(v)) || x.HandoverMethods.Distinct().Count() != x.HandoverMethods.Length) return "Choose valid handover methods.";
+        if (x.PaymentMethods is null || x.PaymentMethods.Length > 2 || x.PaymentMethods.Any(v => !PaymentOptions.Contains(v)) || x.PaymentMethods.Distinct().Count() != x.PaymentMethods.Length) return "Choose Cash on Delivery or Safepay.";
+        if (x.Attributes is null || x.Attributes.Count > 100 || x.Repairs is null || x.Repairs.Length > 30 || x.Accessories is null || x.Accessories.Length > 30 || x.Defects is null || x.Defects.Length > 30) return "Too many attributes or disclosures were supplied.";
+        if (x.Attributes.Any(v => !Guid.TryParse(v.Key, out _) || v.Value.ValueKind is JsonValueKind.Object or JsonValueKind.Array or JsonValueKind.Null or JsonValueKind.Undefined)) return "An attribute value is invalid.";
+        if (new[] { x.Brand, x.Model, x.UsageDuration, x.ReasonForSelling, x.WarrantyStatus, x.SellerNotes }.Any(v => v?.Length > 1000) || x.Accessories.Concat(x.Defects).Any(v => v.Length > 200)) return "A disclosure field is too long.";
+        if (x.Repairs.Any(v => v.Component?.Length > 120 || v.Notes?.Length > 1000 || v.PartsWarranty?.Length > 200 || v.Type is not ("diy" or "third_party" or "authorized") || !DateOnly.TryParse(v.Date, out _))) return "A repair record is invalid.";
+        return null;
+    }
+
+    private static async Task<string?> ValidateReferences(NpgsqlConnection db, NpgsqlTransaction tx, Context seller, ListingWrite x, CancellationToken ct)
+    {
+        if (x.CategoryId.HasValue && x.CustomCategoryId.HasValue) return "Choose one category.";
+        if (x.CategoryId.HasValue || x.CustomCategoryId.HasValue)
+        {
+            await using var cmd = new NpgsqlCommand("""
+                select exists(select 1 from app.seller_category_configuration c join app.seller_category_selection s on s.configuration_id=c.id join ref.category r on r.id=s.category_id where c.seller_profile_id=@seller and c.store_id=@store and c.mode='reuse' and c.completed_at is not null and s.category_id=@category and r.mode='reuse' and r.is_active)
+                  or exists(select 1 from app.seller_custom_category r join app.seller_category_configuration c on c.id=r.configuration_id where c.seller_profile_id=@seller and c.store_id=@store and c.mode='reuse' and c.completed_at is not null and r.id=@custom and r.is_active and r.parent_category_id is null and r.parent_custom_category_id is null)
+                """, db, tx);
+            cmd.Parameters.AddWithValue("seller", seller.SellerId); cmd.Parameters.AddWithValue("store", seller.StoreId);
+            Nullable(cmd, "category", NpgsqlDbType.Uuid, x.CategoryId); Nullable(cmd, "custom", NpgsqlDbType.Uuid, x.CustomCategoryId);
+            if (await cmd.ExecuteScalarAsync(ct) is not true) return "The category is not enabled for this RELAY store.";
+        }
+        foreach (var (key, value) in x.Attributes)
+        {
+            await using var cmd = new NpgsqlCommand("""
+                select d.data_type,d.allowed_values from ref.category_attribute_definition d
+                join app.seller_category_configuration c on c.mode='reuse' and c.seller_profile_id=@seller and c.store_id=@store
+                join app.seller_attribute_selection s on s.configuration_id=c.id and s.attribute_id=d.id
+                where d.id=@id and d.category_id=@category and d.is_active
+                union all
+                select d.data_type,d.allowed_values from app.seller_custom_attribute_definition d
+                join app.seller_category_configuration c on c.id=d.configuration_id and c.mode='reuse' and c.seller_profile_id=@seller and c.store_id=@store
+                where d.id=@id and d.is_active and ((d.category_id=@category and @custom is null) or (d.custom_category_id=@custom and @category is null))
+                """, db, tx);
+            cmd.Parameters.AddWithValue("seller", seller.SellerId); cmd.Parameters.AddWithValue("store", seller.StoreId); cmd.Parameters.AddWithValue("id", Guid.Parse(key));
+            Nullable(cmd, "category", NpgsqlDbType.Uuid, x.CategoryId); Nullable(cmd, "custom", NpgsqlDbType.Uuid, x.CustomCategoryId);
+            await using var row = await cmd.ExecuteReaderAsync(ct);
+            if (!await row.ReadAsync(ct)) return "An attribute is not configured for this category.";
+            var type = row.GetString(0);
+            if (type == "number" && value.ValueKind != JsonValueKind.Number || type == "boolean" && value.ValueKind is not (JsonValueKind.True or JsonValueKind.False) || type is "text" or "single_choice" or "multi_choice" or "date" or "dimension" && value.ValueKind != JsonValueKind.String) return "An attribute value has the wrong type.";
+            if (type == "single_choice" && !row.IsDBNull(1))
+            {
+                var allowed = JsonSerializer.Deserialize<string[]>(row.GetString(1)) ?? [];
+                if (!allowed.Contains(value.GetString())) return "Choose an allowed attribute value.";
+            }
+        }
+        return null;
+    }
+
+    private static async Task<string?> PublicationError(NpgsqlConnection db, NpgsqlTransaction tx, Context seller, Guid id, CancellationToken ct)
+    {
+        var item = await Read(db, tx, seller, id, false, ct);
+        if (item is null) return "Listing not found.";
+        if (item.CategoryId is null && item.CustomCategoryId is null || item.Title.Trim().Length < 3 || item.Description.Trim().Length < 20 || item.AskingPrice <= 0 || item.Media.Length == 0 || item.HandoverMethods.Length == 0 || item.PaymentMethods.Length == 0) return "Add a category, title, description (20 characters), positive price, photo, handover method and payment option before publishing.";
+        if (item.Media.Count(m => m.IsPrimary) != 1) return "Choose one primary image.";
+        await using (var category = new NpgsqlCommand("""
+            select exists(select 1 from app.seller_category_configuration c join app.seller_category_selection s on s.configuration_id=c.id join ref.category r on r.id=s.category_id and r.mode='reuse' and r.is_active where c.seller_profile_id=@seller and c.store_id=@store and c.mode='reuse' and c.completed_at is not null and s.category_id=@category)
+                or exists(select 1 from app.seller_custom_category r join app.seller_category_configuration c on c.id=r.configuration_id where c.seller_profile_id=@seller and c.store_id=@store and c.mode='reuse' and c.completed_at is not null and r.id=@custom and r.is_active)
+            """,db,tx))
+        {
+            category.Parameters.AddWithValue("seller",seller.SellerId);category.Parameters.AddWithValue("store",seller.StoreId);
+            Nullable(category,"category",NpgsqlDbType.Uuid,item.CategoryId);Nullable(category,"custom",NpgsqlDbType.Uuid,item.CustomCategoryId);
+            if(await category.ExecuteScalarAsync(ct) is not true)return "This category is no longer enabled for the RELAY store.";
+        }
+        await using var cmd = new NpgsqlCommand("""
+            select count(*) from (
+              select d.id from ref.category_attribute_definition d join app.seller_category_configuration c on c.seller_profile_id=@seller and c.store_id=@store and c.mode='reuse' join app.seller_attribute_selection s on s.configuration_id=c.id and s.attribute_id=d.id where d.category_id=@category and d.is_active and d.is_required
+              union all
+              select d.id from app.seller_custom_attribute_definition d join app.seller_category_configuration c on c.id=d.configuration_id where c.seller_profile_id=@seller and c.store_id=@store and c.mode='reuse' and d.is_active and d.is_required and ((d.category_id=@category and @custom is null) or (d.custom_category_id=@custom and @category is null))
+            ) required where not jsonb_exists(@attributes, required.id::text)
+            """, db, tx);
+        cmd.Parameters.AddWithValue("seller", seller.SellerId); cmd.Parameters.AddWithValue("store", seller.StoreId);
+        Nullable(cmd, "category", NpgsqlDbType.Uuid, item.CategoryId); Nullable(cmd, "custom", NpgsqlDbType.Uuid, item.CustomCategoryId);
+        cmd.Parameters.AddWithValue("attributes", NpgsqlDbType.Jsonb, item.Attributes.GetRawText());
+        return Convert.ToInt32(await cmd.ExecuteScalarAsync(ct)) > 0 ? "Complete the required category attributes before publishing." : null;
+    }
+
+    private static void BindWrite(NpgsqlCommand cmd, ListingWrite x, Context seller, Guid? id = null)
+    {
+        cmd.Parameters.AddWithValue("id", id ?? x.ClientId); cmd.Parameters.AddWithValue("seller", seller.SellerId);
+        Nullable(cmd, "category", NpgsqlDbType.Uuid, x.CategoryId); Nullable(cmd, "custom", NpgsqlDbType.Uuid, x.CustomCategoryId);
+        cmd.Parameters.AddWithValue("title", x.Title.Trim()); cmd.Parameters.AddWithValue("slug", $"{Slug(x.Title)}-{(id ?? x.ClientId).ToString("N")[..8]}");
+        cmd.Parameters.AddWithValue("description", x.Description.Trim()); cmd.Parameters.AddWithValue("price", x.AskingPrice);
+        cmd.Parameters.AddWithValue("condition", x.Condition); cmd.Parameters.AddWithValue("classification", x.Classification);
+        cmd.Parameters.AddWithValue("seller_type", seller.SellerType == "business" ? "local_business" : "individual");
+        Nullable(cmd, "brand", NpgsqlDbType.Text, x.Brand); Nullable(cmd, "model", NpgsqlDbType.Text, x.Model);
+        Nullable(cmd, "purchase", NpgsqlDbType.Date, DateOnly.TryParse(x.PurchaseDate, out var date) ? date : null);
+        Nullable(cmd, "usage", NpgsqlDbType.Text, x.UsageDuration); Nullable(cmd, "reason", NpgsqlDbType.Text, x.ReasonForSelling);
+        Nullable(cmd, "warranty", NpgsqlDbType.Text, x.WarrantyStatus); cmd.Parameters.AddWithValue("accessories", x.Accessories);
+        cmd.Parameters.AddWithValue("defects", x.Defects); cmd.Parameters.AddWithValue("attributes", NpgsqlDbType.Jsonb, JsonSerializer.Serialize(x.Attributes));
+        Nullable(cmd, "notes", NpgsqlDbType.Text, x.SellerNotes); cmd.Parameters.AddWithValue("quantity", x.Quantity);
+        cmd.Parameters.AddWithValue("negotiable", x.Negotiable); cmd.Parameters.AddWithValue("handover", x.HandoverMethods);
+        cmd.Parameters.AddWithValue("payment", x.PaymentMethods);
+        cmd.Parameters.AddWithValue("locality", x.Locality ?? ""); if (id.HasValue) cmd.Parameters.AddWithValue("version", x.Version);
+    }
+
+    private static async Task ReplaceRepairs(NpgsqlConnection db, NpgsqlTransaction tx, Guid id, RepairInput[] repairs, Context seller, CancellationToken ct)
+    {
+        var retained = repairs.Where(x => x.Id.HasValue).Select(x => x.Id!.Value).ToArray();
+        await using (var delete = new NpgsqlCommand("delete from app.reuse_repair_disclosure where listing_id=@id and not (id=any(@retained))", db, tx)) { delete.Parameters.AddWithValue("id", id); delete.Parameters.AddWithValue("retained", retained); await delete.ExecuteNonQueryAsync(ct); }
+        foreach (var repair in repairs)
+        {
+            await using var cmd = new NpgsqlCommand("""
+                insert into app.reuse_repair_disclosure(listing_id,event_date,component,repair_type,classification,notes,parts_warranty,created_by)
+                values(@id,@date,@component,@type,@type,@notes,@warranty,@user)
+                on conflict do nothing
+                """, db, tx);
+            if (repair.Id.HasValue)
+            {
+                await using var update = new NpgsqlCommand("update app.reuse_repair_disclosure set event_date=@date,component=@component,repair_type=@type,classification=@type,notes=@notes,parts_warranty=@warranty where id=@repair and listing_id=@id", db, tx);
+                update.Parameters.AddWithValue("repair", repair.Id.Value); update.Parameters.AddWithValue("id", id); update.Parameters.AddWithValue("date", DateOnly.Parse(repair.Date)); update.Parameters.AddWithValue("component", repair.Component); update.Parameters.AddWithValue("type", repair.Type);
+                Nullable(update, "notes", NpgsqlDbType.Text, repair.Notes); Nullable(update, "warranty", NpgsqlDbType.Text, repair.PartsWarranty);
+                if (await update.ExecuteNonQueryAsync(ct) == 1) continue;
+            }
+            cmd.Parameters.AddWithValue("id", id); cmd.Parameters.AddWithValue("date", DateOnly.Parse(repair.Date)); cmd.Parameters.AddWithValue("component", repair.Component);
+            cmd.Parameters.AddWithValue("type", repair.Type); Nullable(cmd, "notes", NpgsqlDbType.Text, repair.Notes); Nullable(cmd, "warranty", NpgsqlDbType.Text, repair.PartsWarranty);
+            cmd.Parameters.AddWithValue("user", seller.UserId); await cmd.ExecuteNonQueryAsync(ct);
+        }
+    }
+
+    private static async Task<ListingResponse?> Read(NpgsqlConnection db, NpgsqlTransaction? tx, Context seller, Guid id, bool lockRow, CancellationToken ct)
+    {
+        ListingResponse item;
+        await using (var cmd = new NpgsqlCommand($"""
+            select l.id,l.category_id,l.custom_category_id,l.title,l.description,l.asking_price,l.condition,l.classification,l.status,l.availability,l.brand,l.model,l.purchase_date,l.usage_duration,l.reason_for_selling,l.warranty_status,l.accessories,l.defects,l.attributes::text,l.seller_notes,l.quantity,l.negotiable,l.handover_methods,loc.name,l.version,l.created_at,l.updated_at,l.payment_methods
+            from app.reuse_listing l left join ref.locality loc on loc.id=l.locality_id
+            where l.id=@id and l.seller_profile_id=@seller {(lockRow ? "for update of l" : "")}
+            """, db, tx))
+        {
+            cmd.Parameters.AddWithValue("id", id); cmd.Parameters.AddWithValue("seller", seller.SellerId);
+            await using var row = await cmd.ExecuteReaderAsync(ct); if (!await row.ReadAsync(ct)) return null;
+            item = new ListingResponse(row.GetGuid(0), row.IsDBNull(1) ? null : row.GetGuid(1), row.IsDBNull(2) ? null : row.GetGuid(2), row.GetString(3), row.GetString(4), row.GetDecimal(5), row.GetString(6), row.GetString(7), row.GetString(8), row.GetString(9), row.IsDBNull(10) ? null : row.GetString(10), row.IsDBNull(11) ? null : row.GetString(11), row.IsDBNull(12) ? null : row.GetDateTime(12).ToString("yyyy-MM-dd"), row.IsDBNull(13) ? null : row.GetString(13), row.IsDBNull(14) ? null : row.GetString(14), row.IsDBNull(15) ? null : row.GetString(15), row.GetFieldValue<string[]>(16), row.GetFieldValue<string[]>(17), JsonDocument.Parse(row.GetString(18)).RootElement.Clone(), row.IsDBNull(19) ? null : row.GetString(19), row.GetInt32(20), row.GetBoolean(21), row.GetFieldValue<string[]>(22), row.IsDBNull(23) ? null : row.GetString(23), row.GetInt32(24), row.GetDateTime(25), row.GetDateTime(26), [], []) { PaymentMethods = row.GetFieldValue<string[]>(27) };
+        }
+        var media = new List<MediaResponse>();
+        await using (var cmd = new NpgsqlCommand("select m.id,a.object_path,a.original_filename,m.sort_order,m.is_primary from app.reuse_media m join app.uploaded_asset a on a.id=m.asset_id and a.deleted_at is null where m.listing_id=@id order by m.sort_order,m.id", db, tx))
+        {
+            cmd.Parameters.AddWithValue("id", id); await using var row = await cmd.ExecuteReaderAsync(ct);
+            while (await row.ReadAsync(ct)) media.Add(new(row.GetGuid(0), row.GetString(1), row.IsDBNull(2) ? null : row.GetString(2), row.GetInt32(3), row.GetBoolean(4)));
+        }
+        var repairs = new List<RepairResponse>();
+        await using (var cmd = new NpgsqlCommand("select id,event_date,component,classification,notes,parts_warranty from app.reuse_repair_disclosure where listing_id=@id order by event_date,id", db, tx))
+        {
+            cmd.Parameters.AddWithValue("id", id); await using var row = await cmd.ExecuteReaderAsync(ct);
+            while (await row.ReadAsync(ct)) repairs.Add(new(row.GetGuid(0), row.GetDateTime(1).ToString("yyyy-MM-dd"), row.GetString(2), row.GetString(3), row.IsDBNull(4) ? null : row.GetString(4), row.IsDBNull(5) ? null : row.GetString(5)));
+        }
+        var prices = new List<PriceResponse>();
+        await using (var cmd = new NpgsqlCommand("select id,changed_at,asking_price from app.reuse_price_history where listing_id=@id order by changed_at,id", db, tx))
+        {
+            cmd.Parameters.AddWithValue("id", id); await using var row = await cmd.ExecuteReaderAsync(ct);
+            while (await row.ReadAsync(ct)) prices.Add(new(row.GetGuid(0), row.GetDateTime(1), row.GetDecimal(2)));
+        }
+        return item with { Media = [.. media], Repairs = [.. repairs], PriceHistory = [.. prices], SellerType = seller.SellerType };
+    }
+
+    private static string Slug(string title) { var s = System.Text.RegularExpressions.Regex.Replace(title.Trim().ToLowerInvariant(), "[^a-z0-9]+", "-").Trim('-'); return s.Length == 0 ? "reuse" : s[..Math.Min(s.Length, 70)]; }
+    private static void Nullable(NpgsqlCommand cmd, string name, NpgsqlDbType type, object? value) { var p = cmd.Parameters.Add(name, type); p.Value = value ?? DBNull.Value; }
+    private static IResult Bad(string message) => Results.BadRequest(new { error = message });
+    private readonly record struct Context(Guid SellerId, Guid UserId, string SellerType, Guid StoreId);
+    public sealed record ListingWrite(Guid ClientId, int Version, Guid? CategoryId, Guid? CustomCategoryId, string Title, string Description, decimal AskingPrice, string Condition, string Classification, string? Brand, string? Model, string? PurchaseDate, string? UsageDuration, string? ReasonForSelling, string? WarrantyStatus, string[] Accessories, string[] Defects, Dictionary<string, JsonElement> Attributes, string? SellerNotes, int Quantity, bool Negotiable, string[] HandoverMethods, string[] PaymentMethods, string? Locality, RepairInput[] Repairs);
+    public sealed record RepairInput(Guid? Id, string Date, string Component, string Type, string? Notes, string? PartsWarranty);
+    public sealed record VersionRequest(int Version);
+    public sealed record MediaInput(string ObjectPath, string? OriginalFilename);
+    public sealed record MediaOrder(Guid[] MediaIds);
+    public sealed record MediaResponse(Guid Id, string ObjectPath, string? OriginalFilename, int SortOrder, bool IsPrimary);
+    public sealed record RepairResponse(Guid Id, string Date, string Component, string Type, string? Notes, string? PartsWarranty);
+    public sealed record PriceResponse(Guid Id, DateTime ChangedAt, decimal AskingPrice);
+    public sealed record ListingResponse(Guid Id, Guid? CategoryId, Guid? CustomCategoryId, string Title, string Description, decimal AskingPrice, string Condition, string Classification, string Status, string Availability, string? Brand, string? Model, string? PurchaseDate, string? UsageDuration, string? ReasonForSelling, string? WarrantyStatus, string[] Accessories, string[] Defects, JsonElement Attributes, string? SellerNotes, int Quantity, bool Negotiable, string[] HandoverMethods, string? Locality, int Version, DateTime CreatedAt, DateTime UpdatedAt, MediaResponse[] Media, RepairResponse[] Repairs)
+    {
+        public string[] PaymentMethods { get; init; } = [];
+        public string SellerType { get; init; } = "individual";
+        public PriceResponse[] PriceHistory { get; init; } = [];
+    }
+}

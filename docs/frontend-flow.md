@@ -260,3 +260,16 @@ RELAY standard attributes are now selectable per store and category. Enabling a 
 ### RELAY Seller Center workspace (2026-12-11)
 
 RELAY overview, listings and analytics share a persistent nested Seller Center sidebar. The category page uses the same sidebar through the Seller Center layout. Navigation exposes existing routes for listings, listing evidence, reuse insights, categories and the in-page store settings anchor. Offers, reservations, transactions, tracking, returns, feedback, sections and fair-price benchmark remain future integration points, not live destinations. RELAY uses the existing orange accent for active navigation; TROVE keeps its own configuration and styling.
+
+### BE-RUS-02 (2026-12-11)
+
+`/reuse/sell/new` and `/reuse/sell/{id}/edit` now use the shared Seller Center and persisted RELAY authoring API. The form loads the seller's enabled parent categories and effective typed attributes, saves incomplete drafts, restores owned values/media, orders photos, previews and publishes. Management, overview and seller analytics read owner-scoped persisted listings; offer records remain browser-local. `/reuse/{id}` reads active persisted UUID listings via the public API. Browse/search still use fixtures pending BE-RUS-03. Published TROVE product edits now return to the public product page.
+
+The RELAY overview shop form saves via the existing store API, reads the saved profile back, then continues to category setup when configuration is incomplete or to listings when configured. Shop image uploads remain optional and save separately. The form groups its fields, images and final action with visible feedback.
+# RELAY listing authoring refinement (2026-12-11)
+
+The RELAY create/edit form orders photos by drag and Alt+arrow keyboard movement. The first saved photo remains the cover through the existing media-order API. End actions are Save & Draft (when changed), Save & Publish or Publish, and Back. Preview remains in the header. Sellers declare Cash on Delivery and/or Safepay separately from physical handover choices. These declarations do not activate RELAY checkout or payment capture.
+
+2026-12-12: The photo grid now shows only a cover badge on the first image and a delete icon on hover, keyboard focus, or touch. Drag and Alt+arrow keyboard ordering remain; the move and Set as cover buttons were removed from the tile layout.
+
+2026-12-12: Publishing a RELAY listing, choosing Publish on an unchanged published edit, and using Back now return to Manage RELAY Listings inside Shop Manager. The public buyer detail remains accessible through the manager's View listing action.

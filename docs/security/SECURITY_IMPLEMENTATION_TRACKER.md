@@ -287,3 +287,13 @@ See [BE-NPM-08 refinement](../database/BE_NPM_08_REFINEMENT.md).
 - [x] Guarded cleanup deleted both temporary identities and exact test records, with stock restored.
 - [ ] Broader multi-seller BOLA, authenticated browser visual review and genuine provider webhook delivery remain unverified.
 2026-12-11 TROVE operations: seller and buyer routes enforce authenticated ownership via the API; seller routes resolve active TROVE participation/store. Conditional SQL guards and row locks protect pre-dispatch cancellation, once-only stock restoration, return receipt and offline refund recording. Archive is seller-scoped and blocked by open returns/refunds; buyer records remain visible. Private new tables revoke browser-role access. Anonymous route probes returned 401; authenticated write-path regression is outstanding because the test harness could not reach Supabase Auth from this sandbox. See [operational verification](../database/TROVE_OPERATIONAL_REFINEMENT.md).
+
+### BE-RUS-02 (2026-12-11)
+
+- [x] API requires bearer authentication, active RELAY seller participation/store/configuration and listing ownership; anonymous seller GET returned 401.
+- [x] Private hosted table grants, media uniqueness/indexes and active-only public SQL were inspected. Public missing ID returned 404.
+- [x] Parameterized SQL, server validation, transaction/row lock/version controls and private media verification are implemented in source.
+- [ ] Authenticated owner, cross-seller, media and publish acceptance pending an approved test seller login.
+- [ ] Public browse/search integration belongs to BE-RUS-03; current active detail endpoint is the public read surface.
+
+See [BE-RUS-02 verification](../database/BE_RUS_02_VERIFICATION.md).

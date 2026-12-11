@@ -51,6 +51,7 @@ export type ReuseMedia = {
   alt: string;
   type: "image";
   local?: boolean;
+  objectPath?: string;
 };
 export type ReuseRepairDisclosure = {
   id: string;
@@ -97,6 +98,7 @@ export type ReuseListing = {
   attributes: ReuseAttribute[];
   sellerNotes?: string;
   handoverMethods: string[];
+  paymentMethods?: ("Cash on Delivery" | "Safepay")[];
   repairHistory: ReuseRepairDisclosure[];
   priceHistory: ReusePriceHistory[];
   ownerEmail?: string;

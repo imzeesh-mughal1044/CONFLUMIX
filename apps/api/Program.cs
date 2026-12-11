@@ -191,6 +191,8 @@ app.MapAuthEndpoints();
 app.MapSellerShopEndpoints();
 app.MapSellerOnboardingEndpoints();
 app.MapSellerCategoryEndpoints();
+app.MapReuseListingEndpoints();
+app.MapReusePublicListingEndpoints();
 app.MapTroveProductEndpoints();
 app.MapTrovePromotionEndpoints();
 app.MapTroveTransferEndpoints();
