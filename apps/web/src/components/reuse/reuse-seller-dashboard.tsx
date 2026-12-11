@@ -8,7 +8,7 @@ import { PublicShell } from "@/components/public/public-shell";
 import { readAuthProfile, readAuthSession, type AuthSession } from "@/lib/auth";
 import { getOwnReuseStore, SellerApiError, updateOwnStore, uploadStoreMedia, type SellerStore } from "@/lib/seller-api";
 import { readReuseOffers, reuseOfferEvent } from "@/services/reuse-offers";
-import { listOwnedReuseListings } from "@/services/reuse-listing-api";
+import { allReuseListings, reuseListingEvent } from "@/services/reuse";
 import { getCategoryConfiguration } from "@/services/category-configuration";
 import type { ReuseListing, ReuseOffer } from "@/types/reuse";
 
@@ -52,7 +52,7 @@ export function ReuseSellerDashboard() {
         return;
       }
       const normalized = session.email.toLowerCase();
-      const [configuration, profile, listings] = await Promise.all([getCategoryConfiguration("reuse"), readAuthProfile(), listOwnedReuseListings(session.email, session.fullName || "Seller")]);
+      const [configuration, profile] = await Promise.all([getCategoryConfiguration("reuse"), readAuthProfile()]);
       const selectedCategories = configuration.taxonomy.flatMap((parent) =>
         configuration.configuration.categoryIds.includes(parent.id) ? [parent.name] : []);
       setState({
@@ -63,7 +63,9 @@ export function ReuseSellerDashboard() {
         store,
         configured: Boolean(configuration.configuration.completedAt),
         categories: selectedCategories,
-        listings,
+        listings: allReuseListings().filter(
+          (item) => item.ownerEmail?.toLowerCase() === normalized,
+        ),
         offers: readReuseOffers().filter(
           (offer) => offer.sellerEmail?.toLowerCase() === normalized,
         ),
@@ -142,7 +144,7 @@ function DashboardContent({ state }: { state: Extract<DashboardState, { kind: "r
           </div>
         </header>
 
-        <section id="reuse-shop-configuration"><ReuseShopConfig initial={state.store} configured={state.configured}/></section>
+        <section id="reuse-shop-configuration"><ReuseShopConfig initial={state.store}/></section>
 
         {!state.configured ? (
           <section className="setup-notice" aria-label="Reuse setup incomplete">

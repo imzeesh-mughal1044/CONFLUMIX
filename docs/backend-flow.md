@@ -1,9 +1,5 @@
 # CONFLUMIX Backend Flow
 
-## BE-RUS-01 seller and category flow (2026-12-11)
-
-The existing seller draft, identity documents, profile and per-mode store remain the onboarding source. `GET /api/seller/marketplaces` reads account-owned active modes; `POST /api/seller/marketplaces/{mode}/activate` locks the existing eligible seller, validates new store fields and creates only missing participation/store records. TROVE and RELAY category routes share the same ownership, taxonomy, custom-definition and versioned transactional save implementation, scoped by mode. Hosted migration `20261211123446_be_rus_01_category_configuration.sql` widens the private configuration mode constraint. Authenticated runtime acceptance remains pending; see [verification](database/BE_RUS_01_VERIFICATION.md).
-
 ## BE-NPM-10 seller insights (2026-12-11)
 
 `GET /api/seller/trove/insights` requires a validated seller identity, resolves its store, checks selected product ownership and reads bounded PostgreSQL records in a repeatable-read, read-only transaction. The API forwards rows to internal FastAPI `POST /v1/trove/seller-insights`; Python calculates approved descriptive measures with Pandas, NumPy and Decimal money. The frontend receives only aggregate results. No database migration or browser privilege was added. Definitions, coverage and verification limits are in [BE-NPM-10 verification](database/BE_NPM_10_VERIFICATION.md).
@@ -250,17 +246,3 @@ Authenticated buyer checkout rechecks stock, seller exclusion, single-store cart
 ### 2026-12-11 TROVE operational refinement
 
 Owner-scoped order cancellation locks the order and shipment before the dispatch guard, restores reserved stock once, records actor/reason/history and creates a separate pending refund obligation for paid Sandbox cancellations. Seller archive/restore affects only the active seller list. Return request eligibility uses the configurable seven-day interval from confirmed `shipment.delivered_at`; seller decision, buyer manual courier reference, seller physical receipt/disposition, offline COD refund evidence and completion remain distinct transitions. Public product/store ratings use published verified-purchase reviews and indexed aggregate lookups. See [operational verification](database/TROVE_OPERATIONAL_REFINEMENT.md).
-## 2026-12-11 RELAY optional category fields
-
-The existing private seller attribute selection table stores each RELAY store's retained standard category fields. The effective RELAY category endpoint filters standard definitions by those saved selections, while preserving TROVE's inherited parent-field behavior. Category configuration saves still validate taxonomy IDs and serialize versions. Common listing and lifecycle fields are independent of this template. Authenticated end-to-end acceptance remains pending.
-
-## 2026-12-11 RELAY Seller Center presentation
-
-The shared frontend workspace consumes the existing account-scoped store API for sidebar identity and dashboard shop status. The RELAY dashboard reads the current profile for seller name and eligibility. Listing and offer summaries remain explicitly browser-local. This layout change adds no endpoint, migration or backend authorization. Later RELAY groups should replace local summaries through approved service boundaries before activating transaction navigation.
-
-### BE-RUS-02 authoring boundary (2026-12-11)
-
-The earlier browser-local listing status above is superseded for RELAY seller listing authoring. Authenticated `/api/seller/reuse/listings` routes enforce seller eligibility, RELAY participation/store/configuration, ownership, typed category attributes, draft versus publish validation, version checks and transactional media ordering. `/api/reuse/listings/{id}` and its image proxy read active listings only. Two hosted migrations extend the existing private RELAY tables; browser roles have no direct grant. The API does not implement RELAY offers, reservations, transactions, browse/search or analytics in this group. Details and verification limits are in [BE-RUS-02 verification](database/BE_RUS_02_VERIFICATION.md).
-# RELAY listing payment declarations (2026-12-11)
-
-`app.reuse_listing.payment_methods` stores only `cod` and `safepay` seller declarations. The private listing API validates the submitted set, returns it to the owner, and requires a selection before publishing. No RELAY order, COD settlement, or Safepay transaction is created by this field.

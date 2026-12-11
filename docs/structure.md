@@ -1,13 +1,5 @@
 # CONFLUMIX - Repository Structure
 
-## BE-RUS-01 additions (2026-12-11)
-
-`apps/api/SellerCategoryEndpoints.cs` serves both TROVE and RELAY category configuration through one mode-aware implementation; `SellerShopEndpoints.cs` adds account-scoped marketplace participation reads and second-mode activation. `apps/web/src/components/seller/category-configuration-page.tsx` is the shared typed editor, used by the existing RELAY category route. `supabase/migrations/20261211123446_be_rus_01_category_configuration.sql` enables the shared private configuration table for RELAY. [Verification and limits](database/BE_RUS_01_VERIFICATION.md).
-
-## BE-NPM-10 additions (2026-12-11)
-
-`apps/api/TroveSellerInsightsEndpoints.cs` is the private, seller-scoped analytical source boundary. `services/analytics/src/seller_insights.py` calculates descriptive TROVE measures and `tests/test_seller_insights.py` checks representative cases. `apps/web/src/services/trove-seller-insights.ts` is the typed authenticated browser client; the existing New Product Insights page now renders its response. [Verification and limits](database/BE_NPM_10_VERIFICATION.md).
-
 ## BE-NPM-08 additions (2026-12-09)
 
 `docs/database/CONFLUMIX_PAYMENTS_HANDOVER.md` records the private shared
@@ -224,8 +216,3 @@ The publisher dashboard links a positive persisted proposal count to the UUID-ba
 ### RELAY Seller Center workspace (2026-12-11)
 
 `apps/web/src/components/seller/seller-workspace.tsx` and `seller-sidebar.tsx` provide the shared TROVE/RELAY shell and typed mode navigation. `apps/web/src/app/dashboard/reuse/layout.tsx` mounts it around RELAY management routes under the seller guard. The RELAY category page uses the same shell through the Seller Center layout. Pages retain one shared `PublicShell` navbar. Responsive drawer and desktop scrolling use existing workspace CSS.
-
-### BE-RUS-02 (2026-12-11)
-
-`apps/api/ReuseListingEndpoints.cs` owns private RELAY authoring and `ReusePublicListingEndpoints.cs` owns active public detail/media. `apps/web/src/services/reuse-listing-api.ts` adapts the existing RELAY form and management pages to the API. `apps/web/src/app/reuse/sell/layout.tsx` mounts the shared Seller Center for create/edit. See [verification](database/BE_RUS_02_VERIFICATION.md).
-The 2026-12-11 RELAY listing refinement adds `payment_methods` to the private listing record and create/edit API. The form adapts this field as seller-declared COD/Safepay options and uses the existing media order endpoint for photo cover/order changes. RELAY checkout remains a separate unimplemented workflow.

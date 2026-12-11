@@ -52,16 +52,12 @@ public static partial class SellerCategoryEndpoints
         await using var connection = await database.DataSource!.OpenConnectionAsync(cancellationToken);
         await using var command = connection.CreateCommand();
         command.CommandText = """
-            WITH configuration AS (
+            WITH requested AS (
+                SELECT id, parent_id FROM ref.category
+                WHERE id = @category_id AND mode = @mode AND is_active
+            ), configuration AS (
                 SELECT id FROM app.seller_category_configuration
                 WHERE seller_profile_id = @seller_id AND store_id = @store_id AND mode = @mode
-            ), requested AS (
-                SELECT id, parent_id, false AS custom FROM ref.category
-                WHERE id = @category_id AND mode = @mode AND is_active
-                UNION ALL
-                SELECT custom.id, NULL::uuid, true FROM app.seller_custom_category custom
-                JOIN configuration ON configuration.id=custom.configuration_id
-                WHERE custom.id=@category_id AND custom.is_active
             )
             SELECT definition.id, definition.key, definition.label, definition.data_type,
                    definition.unit, definition.is_required, definition.allowed_values,
@@ -132,8 +128,6 @@ public static partial class SellerCategoryEndpoints
             return Results.BadRequest(new { error = "Select at least one category before completing setup." });
         if (mode == "reuse" && !await ReuseListingCategoriesRetained(connection, transaction, seller.SellerId, input.CategoryIds, cancellationToken))
             return Results.Conflict(new { error = "A RELAY listing still references a category you removed." });
-        if (mode == "reuse" && !await ReuseCustomListingCategoriesRetained(connection, transaction, seller.SellerId, input.CustomCategories.Where(x => x.Id.HasValue).Select(x => x.Id!.Value).ToArray(), cancellationToken))
-            return Results.Conflict(new { error = "A RELAY listing still references a custom category you removed." });
 
         await ReplaceSelections(connection, transaction, configurationId.Value, input, cancellationToken);
         var customResult = await ReplaceCustomDefinitions(connection, transaction, configurationId.Value, mode, input, cancellationToken);
@@ -354,16 +348,6 @@ public static partial class SellerCategoryEndpoints
         command.Parameters.AddWithValue("seller_id", sellerId);
         command.Parameters.AddWithValue("categories", categories);
         return (bool)(await command.ExecuteScalarAsync(token))!;
-    }
-
-    private static async Task<bool> ReuseCustomListingCategoriesRetained(NpgsqlConnection c, NpgsqlTransaction t,
-        Guid sellerId, Guid[] categories, CancellationToken token)
-    {
-        await using var command = c.CreateCommand(); command.Transaction = t;
-        command.CommandText = "select not exists(select 1 from app.reuse_listing where seller_profile_id=@seller and custom_category_id is not null and not (custom_category_id=any(@categories)))";
-        command.Parameters.AddWithValue("seller", sellerId);
-        command.Parameters.AddWithValue("categories", categories);
-        return await command.ExecuteScalarAsync(token) is true;
     }
 
     private static async Task<string?> ReplaceCustomDefinitions(NpgsqlConnection c, NpgsqlTransaction t, Guid id,

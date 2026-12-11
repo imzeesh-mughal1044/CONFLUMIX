@@ -1,9 +1,5 @@
 # CONFLUMIX Frontend Flow
 
-## BE-RUS-01 seller and category flow (2026-12-11)
-
-`/become-a-seller` retains the shared persisted draft for first-mode onboarding and now offers an additional marketplace store form to a completed seller whose other mode is inactive. The form reuses the existing identity and sends only new store details to the authenticated API. `/dashboard/seller-center/reuse/categories` uses the shared category editor and server-persisted RELAY taxonomy/configuration. After completion it opens `/dashboard/reuse`; the dashboard and RELAY listing form read the persisted category setup. Listing records remain browser-local pending BE-RUS-02. See [verification](database/BE_RUS_01_VERIFICATION.md).
-
 ## BE-NPM-10 seller insights (2026-12-11)
 
 `/insights/new-products` shows the existing public browse analysis from discoverable persisted listings and a separate authenticated TROVE seller section over seller-owned records. Filters for Pakistan local order dates, category, product and listing status drive private backend extraction. The page retains empty chart structures and separates loading, no-data, authorization/service failure and available results. Product insight is private to the owning seller; public marketplace-wide commercial analysis is not exposed. See [verification](database/BE_NPM_10_VERIFICATION.md).
@@ -244,32 +240,3 @@ Published product detail requests the paginated public review endpoint and rende
 ### 2026-12-11 TROVE operational refinement
 
 The shared seller product workspace now has backend-counted All, Published, Drafts, Sold Out, Deactivated and Archived sections. Seller orders have active/archived sections and order-detail cancellation, archive/restore and offline COD refund controls. Buyer `/account/orders/[orderId]` shows the API-provided seven-day return deadline in Pakistan time and applicable pre-dispatch cancellation. `/account/reviews?tab=returns` exposes return instructions, manual courier reference and refund state; seller `/dashboard/new-products/reviews` records decision, receipt/disposition and completion. Product cards and storefront show persisted review aggregates. See [operational verification](database/TROVE_OPERATIONAL_REFINEMENT.md).
-
-## 2026-12-11 Seller setup layout correction
-
-The shared Seller Center setup screen now uses the available content width for its form grid and step navigation. This keeps RELAY setup readable beside the Seller Center sidebar on intermediate desktop widths and shows step labels on narrow layouts. RELAY payment preference help text identifies RELAY transactions. The authenticated form still requires manual visual acceptance with a seller account.
-
-Follow-up validation correction: the review error summary filters messages against current form validity, so corrected or no-longer-applicable business fields disappear. Each remaining error opens its form step. The API's required fields and validation rules are unchanged.
-
-RELAY category correction: the shared category page now suppresses subcategory counts, search hints, optional field prompts and previews in RELAY mode. It presents only the selected parent category's standard attributes and store-specific attributes attached to that parent. TROVE retains its subcategory workflow.
-
-The project-lead RELAY catalogue is now hosted as 413 parent-category reference attributes across 35 categories. Selecting a RELAY category immediately previews its standard fields before enabling it; enabling still controls seller participation in that category. Common listing fields and entered values remain part of the later RELAY listing workflow, not this configuration preview.
-
-RELAY standard attributes are now selectable per store and category. Enabling a category starts with all its standard fields selected; the seller may uncheck or restore individual fields and save the choice. The selected count reflects the current template. TROVE parent-field inheritance is unchanged.
-
-### RELAY Seller Center workspace (2026-12-11)
-
-RELAY overview, listings and analytics share a persistent nested Seller Center sidebar. The category page uses the same sidebar through the Seller Center layout. Navigation exposes existing routes for listings, listing evidence, reuse insights, categories and the in-page store settings anchor. Offers, reservations, transactions, tracking, returns, feedback, sections and fair-price benchmark remain future integration points, not live destinations. RELAY uses the existing orange accent for active navigation; TROVE keeps its own configuration and styling.
-
-### BE-RUS-02 (2026-12-11)
-
-`/reuse/sell/new` and `/reuse/sell/{id}/edit` now use the shared Seller Center and persisted RELAY authoring API. The form loads the seller's enabled parent categories and effective typed attributes, saves incomplete drafts, restores owned values/media, orders photos, previews and publishes. Management, overview and seller analytics read owner-scoped persisted listings; offer records remain browser-local. `/reuse/{id}` reads active persisted UUID listings via the public API. Browse/search still use fixtures pending BE-RUS-03. Published TROVE product edits now return to the public product page.
-
-The RELAY overview shop form saves via the existing store API, reads the saved profile back, then continues to category setup when configuration is incomplete or to listings when configured. Shop image uploads remain optional and save separately. The form groups its fields, images and final action with visible feedback.
-# RELAY listing authoring refinement (2026-12-11)
-
-The RELAY create/edit form orders photos by drag and Alt+arrow keyboard movement. The first saved photo remains the cover through the existing media-order API. End actions are Save & Draft (when changed), Save & Publish or Publish, and Back. Preview remains in the header. Sellers declare Cash on Delivery and/or Safepay separately from physical handover choices. These declarations do not activate RELAY checkout or payment capture.
-
-2026-12-12: The photo grid now shows only a cover badge on the first image and a delete icon on hover, keyboard focus, or touch. Drag and Alt+arrow keyboard ordering remain; the move and Set as cover buttons were removed from the tile layout.
-
-2026-12-12: Publishing a RELAY listing, choosing Publish on an unchanged published edit, and using Back now return to Manage RELAY Listings inside Shop Manager. The public buyer detail remains accessible through the manager's View listing action.

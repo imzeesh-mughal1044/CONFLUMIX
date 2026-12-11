@@ -7,10 +7,9 @@ import { useEffect, useRef, useState } from "react";
 import { PublicShell } from "@/components/public/public-shell";
 import { localities } from "@/data/marketplace";
 import { readAuthSession, type AuthSession } from "@/lib/auth";
-import { getOwnReuseStore } from "@/lib/seller-api";
-import { getCategoryConfiguration, getEffectiveReuseAttributes } from "@/services/category-configuration";
-import { categoryOptions, getOwnedReuseListing, persistReuseListing } from "@/services/reuse-listing-api";
-import type { CategoryAttribute } from "@/types/category-configuration";
+import { getEditableReuseListing, saveReuseListing } from "@/services/reuse";
+import { getCategoryConfiguration } from "@/services/category-configuration";
+import { readSellerSetup } from "@/services/seller-setup";
 import {
   reuseConditions,
   type ReuseListing,
@@ -138,15 +137,12 @@ export function ReuseListingForm({
         return;
       }
       let configuredCategories: string[];
-      let resolvedStoreName = "Seller";
       let completed = false;
       try {
-        const [config, store] = await Promise.all([getCategoryConfiguration("reuse"), getOwnReuseStore()]);
-        const options = categoryOptions(config);
-        configuredCategories = options.map((category) => category.name);
-        setCategoryIds(Object.fromEntries(options.map((category) => [category.name, category.id])));
-        setStoreName(store.name);
-        resolvedStoreName = store.name;
+        const config = await getCategoryConfiguration("reuse");
+        configuredCategories = config.taxonomy
+          .filter((category) => config.configuration.categoryIds.includes(category.id))
+          .map((category) => category.name);
         completed = Boolean(config.configuration.completedAt);
       } catch {
         if (active) { setBlocked("RELAY category configuration could not be loaded. Try again when the service is available."); setReady(true); }
@@ -188,7 +184,7 @@ export function ReuseListingForm({
           setReady(true);
           return;
         }
-        if (item.category && !configuredCategories.includes(item.category)) {
+        if (!configuredCategories.includes(item.category)) {
           setBlocked(
             "This listing’s category is no longer configured. Re-enable it before editing.",
           );

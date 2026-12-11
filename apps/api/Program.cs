@@ -200,7 +200,6 @@ app.MapTrovePublicProductEndpoints();
 app.MapTroveDiscoveryEndpoints();
 app.MapSellerReviewEndpoints();
 app.MapTroveAnalyticsEndpoints();
-app.MapTroveSellerInsightsEndpoints();
 app.MapSafepayWebhookEndpoints();
 app.MapTroveCartEndpoints();
 app.MapTroveCheckoutEndpoints();
