@@ -1,9 +1,5 @@
 # CONFLUMIX - Repository Structure
 
-## BE-NPM-10 additions (2026-12-11)
-
-`apps/api/TroveSellerInsightsEndpoints.cs` is the private, seller-scoped analytical source boundary. `services/analytics/src/seller_insights.py` calculates descriptive TROVE measures and `tests/test_seller_insights.py` checks representative cases. `apps/web/src/services/trove-seller-insights.ts` is the typed authenticated browser client; the existing New Product Insights page now renders its response. [Verification and limits](database/BE_NPM_10_VERIFICATION.md).
-
 ## BE-NPM-08 additions (2026-12-09)
 
 `docs/database/CONFLUMIX_PAYMENTS_HANDOVER.md` records the private shared
