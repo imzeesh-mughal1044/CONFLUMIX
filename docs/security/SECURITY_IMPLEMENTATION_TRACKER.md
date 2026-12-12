@@ -1,5 +1,9 @@
 # CONFLUMIX Security Implementation Tracker
 
+## Shared notification integration (2026-12-12)
+
+The single private `app.notification` table remains behind bearer-authenticated API routes with server-resolved recipient predicates and parameterized SQL. Historical FORGE mode is derived without altering records. Internal-link validation blocks unsafe destinations. Demo API list/count and idempotent already-read update passed; anonymous reads returned 401 and unknown ID returned 404. Second-account isolation and authenticated FORGE recipient tests remain pending. [Handover](../database/SHARED_NOTIFICATION_HANDOVER.md).
+
 ## RELAY seller analytics (2026-12-12)
 
 | Control | Source and evidence | Status |

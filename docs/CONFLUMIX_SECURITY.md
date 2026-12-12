@@ -1,5 +1,9 @@
 # Conflumix Security
 
+## Shared notification boundary (2026-12-12)
+
+All notification API reads and updates require a verified bearer identity and active account, then constrain SQL by the server-resolved recipient ID. Read operations are idempotent, inputs are bounded, and unsafe stored deep links are omitted. The private notification table remains unavailable to browser roles. Anonymous list/count returned 401; an unknown notification ID returned 404. Cross-account runtime isolation remains to be verified with a second approved account. [Evidence and limits](database/SHARED_NOTIFICATION_HANDOVER.md).
+
 ## RELAY seller analytics boundary (2026-12-12)
 
 The new seller analytics GET requires the existing JWT, active RELAY seller participation, store and category setup. The API determines seller identity; SQL limits observations to that seller and rejects unknown/date-invalid filters. Private listing records move only from ASP.NET Core to internal FastAPI; the browser receives aggregates. The bounded source is read only and uses existing restricted database privileges. No seller ID, private business-table grant or credential is exposed to the browser. [Evidence](database/BE_RUS_03_VERIFICATION.md).

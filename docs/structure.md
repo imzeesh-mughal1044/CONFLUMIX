@@ -1,5 +1,9 @@
 # CONFLUMIX - Repository Structure
 
+## Shared notifications (2026-12-12)
+
+`apps/api/NotificationEndpoints.cs` serves recipient-scoped private notifications across modes. `apps/web/src/services/notifications.ts` supplies a shared unread polling snapshot to the header and Seller Center; `components/account/notification-bell.tsx` and `notifications-page.tsx` render persisted records. Historical FORGE null-mode records are classified on read. [Contract and verification](database/SHARED_NOTIFICATION_HANDOVER.md).
+
 ## RELAY seller dashboard analytics (2026-12-12)
 
 `apps/api/ReuseListingEndpoints.cs` now forwards bounded, owner-scoped RELAY listing observations to `services/analytics/src/reuse_seller.py` through the existing internal analytics gateway. `apps/web/src/components/reuse/reuse-analytics-panel.tsx` and `services/reuse-seller-analytics.ts` are shared by the RELAY dashboard and its dedicated analytics route. No schema migration or chart dependency was added. [Evidence](database/BE_RUS_03_VERIFICATION.md).

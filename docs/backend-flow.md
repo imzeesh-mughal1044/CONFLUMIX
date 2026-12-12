@@ -1,5 +1,9 @@
 # CONFLUMIX Backend Flow
 
+## Shared notification flow (2026-12-12)
+
+`NotificationEndpoints` already exposed authenticated list/count/read/read-all operations. The list now recognizes historical FORGE rows with null mode from their task entity type and filters them as `forge`; new producers should set mode explicitly. Recipient identity is resolved from the validated account, not client input. Stored links are restricted to internal paths on response. No schema change or privilege grant was needed. [Contract and verification](database/SHARED_NOTIFICATION_HANDOVER.md).
+
 ## RELAY seller dashboard analytics (2026-12-12)
 
 `GET /api/seller/reuse/listings/analytics` resolves the authorized RELAY seller and reads a bounded private listing set with a parameterized owner predicate. It validates Pakistan-local date inputs and forwards observations only to internal FastAPI `/v1/reuse/seller-dashboard-analysis`. Python returns current listing snapshot aggregates and period-based creation activity; no transaction or payment values are inferred. No migration or browser table grant was added. [Evidence](database/BE_RUS_03_VERIFICATION.md).

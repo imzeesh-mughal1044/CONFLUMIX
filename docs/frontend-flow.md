@@ -1,5 +1,9 @@
 # CONFLUMIX Frontend Flow
 
+## Shared notification flow (2026-12-12)
+
+The shared header bell opens recent persisted notifications and displays the API unread count. `/account/notifications` filters and paginates the same recipient-scoped records, marks one or all read, and shows loading, empty and error states. One account-scoped 25-second polling source pauses while hidden and refreshes on focus. The personal dashboard and Seller Center badge use persisted records; browser activity is no longer counted as notifications. [Handover](database/SHARED_NOTIFICATION_HANDOVER.md).
+
 ## RELAY seller dashboard analytics (2026-12-12)
 
 `/dashboard/reuse` keeps the shared Seller Center shell, presents persisted store identity and six actionable listing counts, then renders the reusable RELAY analytics panel before recent records and the collapsed shop editor. `/dashboard/reuse/analytics` renders the same panel in the dedicated route. Date controls affect creation activity only; the charts retain axes and messages for empty and failed analytical responses. Count and price labels never imply sales or payments. [Evidence](database/BE_RUS_03_VERIFICATION.md).

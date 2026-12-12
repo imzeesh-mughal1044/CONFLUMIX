@@ -1,5 +1,9 @@
 # CONFLUMIX Frontend Workflow
 
+## 2026-12-12 — Shared persistent notifications
+
+Existing `app.notification` and API routes were reused. The shared header, account page, personal dashboard and Seller Center now read persisted notifications; browser-local activity no longer supplies unread counts. Historical FORGE null-mode rows are classified as FORGE on read. API isolated build and authenticated demo list/count/validation/anonymous/idempotent-read probes passed. The old port 5000 API was replaced with the new build after process verification; port 5001 test instance was stopped. Desktop/mobile browser checks found 7 persisted rows, unread badge 3, 5 recent dropdown records and no horizontal overflow. Full two-account and FORGE recipient acceptance remain outstanding. [Detailed handover](docs/database/SHARED_NOTIFICATION_HANDOVER.md).
+
 ## 2026-12-11 — TROVE operational refinement acceptance
 
 Hosted migration `20261211062513_trove_operational_refinement` was applied and its private objects/grants inspected. The current branch remains uncommitted. The new API adds pre-dispatch buyer/seller cancellation, seller archive/restore, a centrally configured seven-day delivered return window, approval/instructions, manual return tracking, physical receipt/disposition, single-use restocking, offline COD refund evidence and pending provider-refund obligations. Seller product/order sections and genuine published review summaries are wired into the web UI. The retained paid Safepay orders were not altered, and no new payment or refund was initiated.

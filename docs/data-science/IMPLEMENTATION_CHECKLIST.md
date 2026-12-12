@@ -1,5 +1,9 @@
 # Data Science Enhancement Implementation Checklist
 
+## Shared notification integration (2026-12-12)
+
+The shared notification consumer reads persisted recipient events and unread state only. It adds no analytics, synthetic demand metric or Python computation. Existing mode-specific Data Science work is unchanged; delivery/event counts must not be interpreted as purchases, completed tasks or handovers. [Source and limits](../database/SHARED_NOTIFICATION_HANDOVER.md).
+
 ## RELAY seller dashboard listing evidence (2026-12-12)
 
 - [x] `reuse_seller.py` calculates reproducible seller-owned current listing state, active category/condition distributions and Decimal mean/median asking price over valid active observations. Pandas buckets actual created timestamps by Pakistan-local Monday week. The API passes only bounded, authorized private RELAY listing records.

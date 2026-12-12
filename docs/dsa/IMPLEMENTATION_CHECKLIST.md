@@ -1,5 +1,9 @@
 # DSA implementation checklist
 
+## Shared notification integration (2026-12-12)
+
+The API uses a bounded `(created_at DESC,id DESC)` database sort with offset pagination (`pageSize` at most 50), recipient/mode predicates and indexed unread counting. Client polling uses one subscriber set and a generation counter to reject stale account results; update notification cost is O(s) for `s` mounted subscribers. No custom ranking or fabricated event stream was introduced. [Evidence](../database/SHARED_NOTIFICATION_HANDOVER.md).
+
 ## RELAY seller listing analytics (2026-12-12)
 
 - [x] `ReuseListingEndpoints.Analytics` uses parameterized PostgreSQL owner retrieval with an existing owner B-tree index and a 10,001-row limit; index lookup/order cost is database-managed and plan-dependent. Application transfer is O(n) time/space for at most 10,000 authorized rows.

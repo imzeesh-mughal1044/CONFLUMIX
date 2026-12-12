@@ -4,7 +4,8 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Icon } from "@/components/public/icons";
 import { getOwnReuseStore, getOwnStore } from "@/lib/seller-api";
-import { getActionableTroveOrderCount, getPersistedUnreadCount, refreshTroveSellerEngagement } from "@/services/trove-commerce-api";
+import { getActionableTroveOrderCount, refreshTroveSellerEngagement } from "@/services/trove-commerce-api";
+import { useNotificationSnapshot } from "@/services/notifications";
 
 type Mode = "trove" | "reuse";
 type Entry = { label: string; href: string; icon: React.ComponentProps<typeof Icon>["name"]; badge?: boolean };
@@ -32,7 +33,7 @@ export function SellerSidebar({ marketplace }: { marketplace: Mode }) {
   const [store, setStore] = useState("Your store");
   const [storeId, setStoreId] = useState("");
   const [ordersCount, setOrdersCount] = useState(0);
-  const [unreadCount, setUnreadCount] = useState(0);
+  const { count: unreadCount } = useNotificationSnapshot();
   const [fragment, setFragment] = useState("");
   useEffect(() => { const sync = () => setFragment(window.location.hash); sync(); window.addEventListener("hashchange", sync); return () => window.removeEventListener("hashchange", sync); }, [pathname]);
   useEffect(() => {
@@ -46,7 +47,7 @@ export function SellerSidebar({ marketplace }: { marketplace: Mode }) {
       if (!active || pending || document.hidden) return;
       pending = true;
       const orders = marketplace === "trove" ? refreshTroveSellerEngagement().then(() => getActionableTroveOrderCount()).then((result) => result.count).catch(() => 0) : Promise.resolve(0);
-      void Promise.all([orders, getPersistedUnreadCount().then((result) => result.count).catch(() => 0)]).then(([count, unread]) => { if (active) { setOrdersCount(count); setUnreadCount(unread); } }).finally(() => { pending = false; });
+      void orders.then((count) => { if (active) setOrdersCount(count); }).finally(() => { pending = false; });
     };
     refresh();
     const timer = window.setInterval(refresh, 25000);
@@ -68,7 +69,7 @@ export function SellerSidebar({ marketplace }: { marketplace: Mode }) {
     {open && <button className="seller-nav-backdrop" type="button" aria-label="Close seller menu" onClick={() => setOpen(false)}/>}
     <aside id="seller-navigation" className={`seller-sidebar ${open ? "is-open" : ""}`} aria-label={`${title} Seller Center`}>
       <div className="seller-sidebar__identity"><span>{title} Seller Center</span><strong>{store}</strong></div>
-      <nav>{nav[marketplace].map((group) => <section key={group.label}><h2>{group.label}</h2>{group.items.map((item) => <Link key={item.href} href={item.href} className={active(item.href) ? "is-active" : ""} aria-current={active(item.href) ? "page" : undefined} onClick={() => setOpen(false)}><Icon name={item.icon}/><span>{item.label}</span>{item.badge && ordersCount > 0 && <b className="seller-sidebar__badge" aria-label={`${ordersCount} actionable orders`}>{ordersCount > 99 ? "99+" : ordersCount}</b>}</Link>)}</section>)}<section><h2>Account</h2><Link href="/account/notifications" onClick={() => setOpen(false)}><Icon name="bell"/><span>Notifications</span>{unreadCount > 0 && <b className="seller-sidebar__badge" aria-label={`${unreadCount} unread notifications`}>{unreadCount > 99 ? "99+" : unreadCount}</b>}</Link></section>{marketplace === "trove" && storeId && <section><h2>Store</h2><Link href={`/stores/${storeId}`} onClick={() => setOpen(false)}><Icon name="shop"/><span>View TROVE Storefront</span></Link></section>}<section><h2>Marketplace Expansion</h2><Link href="/become-a-seller" onClick={() => setOpen(false)}><Icon name="plus"/><span>Add Another Marketplace</span></Link></section></nav>
+      <nav>{nav[marketplace].map((group) => <section key={group.label}><h2>{group.label}</h2>{group.items.map((item) => <Link key={item.href} href={item.href} className={active(item.href) ? "is-active" : ""} aria-current={active(item.href) ? "page" : undefined} onClick={() => setOpen(false)}><Icon name={item.icon}/><span>{item.label}</span>{item.badge && ordersCount > 0 && <b className="seller-sidebar__badge" aria-label={`${ordersCount} actionable orders`}>{ordersCount > 99 ? "99+" : ordersCount}</b>}</Link>)}</section>)}<section><h2>Account</h2><Link href="/account/notifications" onClick={() => setOpen(false)}><Icon name="bell"/><span>Notifications</span>{unreadCount !== null && unreadCount > 0 && <b className="seller-sidebar__badge" aria-label={`${unreadCount} unread notifications`}>{unreadCount !== null && unreadCount > 99 ? "99+" : unreadCount}</b>}</Link></section>{marketplace === "trove" && storeId && <section><h2>Store</h2><Link href={`/stores/${storeId}`} onClick={() => setOpen(false)}><Icon name="shop"/><span>View TROVE Storefront</span></Link></section>}<section><h2>Marketplace Expansion</h2><Link href="/become-a-seller" onClick={() => setOpen(false)}><Icon name="plus"/><span>Add Another Marketplace</span></Link></section></nav>
       <Link className="seller-sidebar__marketplace" href="/marketplace"><Icon name="arrow"/><span>Return to Marketplace</span></Link>
     </aside>
   </>;
