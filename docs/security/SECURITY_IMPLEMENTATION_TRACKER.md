@@ -1,5 +1,120 @@
 # CONFLUMIX Security Implementation Tracker
 
+## 2026-12-12 finalized FORGE role navigation
+
+Marketplace actions and role management now use separate presentation policies over the unchanged persisted backend completion state. Landing order is always solver/browse then publisher/post. My Dashboard is hidden for guests, no completed role, loading or error; otherwise it includes only completed Publisher Studio then Solver Studio. No Browse/Post/Posted Tasks/My Proposals entries appear in the dropdown. Existing Studio sidebars, routes and business functionality are untouched. [Final testing criteria](../testing/FORGE_FINAL_COMPREHENSIVE_TESTING_CRITERIA.md) and [correction evidence](../testing/FORGE_FINAL_ROLE_NAVIGATION_20261212.md).
+
+## 2026-12-12 final FORGE Studio presentation cleanup
+
+Removed the redundant horizontal personal-dashboard row from all four production Studio render sites. Publisher task management is labelled Publisher Studio / Manage Tasks; Solver Studio / My Proposals is retained. Existing sidebar, routes, filters, API calls and charts remain. Corrected submission checkbox/file styling by excluding those input types from full-width text-field rules. A reproduced cached 256px logo optimizer response was entirely zero-filled despite HTTP 200; the existing shared logo now uses its valid original PNG directly on FORGE routes only. No business/backend/database changes. [Exact files and verification](../testing/FORGE_STUDIO_UI_CLEANUP_20261212.md).
+
+## 2026-12-12 role-aware FORGE navigation correction
+
+The landing hero and authenticated desktop/mobile navbar now derive their two destinations from existing persisted publisher/solver completion. New `forge-navigation-policy.ts` and `forge-navigation-state.tsx` share the backend profile projection through PublicShell; `forge-landing-actions.tsx` renders the hero/contextual CTA. Successful profile saves invalidate navigation; loading/error/session-change guards prevent incorrect role links. The navbar omits My Posted Tasks/My Proposals while existing Studio sidebars/routes retain them. No backend/database/auth implementation or analytical formula changed. See [navigation verification](../testing/FORGE_ROLE_NAVIGATION_20261212.md).
+
+## 2026-12-12 FORGE approved enhancement checkpoint
+
+- Independent UUID-keyed role extensions do not grant seller access. API publication/submission gates validate required shared/profile fields. Email cannot be changed through FORGE.
+- New tables: RLS on, browser/PUBLIC access revoked, restricted API SELECT/INSERT/UPDATE only; no DELETE grant. Existing runtime membership/credentials unchanged. Default privileges and existing Storage policies inspected before deployment.
+- Private profile-media bucket validates image signatures/5 MiB size and uses immutable owner-prefixed object paths. Owner upload JWT and scoped server proxy remain separate; server secret never enters browser configuration. Existing workroom/product buckets remain private.
+- Final confirmation checks solver ownership, current offer UUID, task lifecycle, decimal range and existing assignment under transaction locks. Unique indexes and immutable snapshot trigger prevent duplicates/price mutation. Repeated decisions conflict. Competitors are rejected only on final agreement.
+- FORGE completion/review gates enforce participation, mandatory publisher rating, optional nonempty solver feedback and uniqueness. Other marketplace rating/moderation behavior unchanged. Eligible historical review publication is audited; hidden/removed/ineligible reviews preserved.
+- Verified: restricted-role SQL/transaction scopes, unauthenticated API 401, guest page redirects, four existing private-object GETs. Authenticated browser/photo upload/concurrent HTTP acceptance remains open; see [report](../database/FORGE_APPROVED_ENHANCEMENT_20261212.md). No Git commands or unapproved person-to-person messages.
+
+Final FORGE navigation-only checkpoint (2026-12-11): navbar entry consumes the
+existing PublicShell session; no additional auth listener, role/account type,
+registration or seller requirement. Strict route boundaries and guest/marketplace
+render tests protect contextual visibility. Visibility is only navigation; existing
+API ownership/participant/lifecycle authorization is unchanged. No API, database,
+Storage policy, migration, secret configuration or review-publication operation.
+Earlier pending review records remain unchanged; shared moderation belongs to the
+lead. Unapproved Account Overview work was selectively reverted, preserving the
+prior working feedback implementation and pre-existing Git index.
+
+Latest secure configuration checkpoint (2026-12-11): user configured the existing
+server key through hidden-input/stdin User Secrets setup; effective .NET presence
+is True. Live production-helper Storage GET checks passed for four existing
+assignment-linked private objects, preserving filename/MIME/size/signature. No
+secret value or file content emitted; DB READ ONLY, no policies/grants/data changes.
+Requested unified service restart succeeded on retry after a dependency warning;
+actual API5000 health/db and all33 HTTP regressions passed. Both-account/browser
+acceptance remains pending, not inferred from this server delivery result.
+
+USER-08/TSM-10 feedback security follow-up (2026-12-11): no review was published,
+changed or deleted. Actual review a465bd10-08c6-487e-9cd1-9a1ebd462f30 remains
+pending. Author can see own pending content; recipient sees only pending existence
+and published content. SQL requires the real owner/solver author-subject pair,
+completed account review scope and immutable current actor. Unrelated workroom
+and account query scopes are empty. Auth/profile/suspension/rate-limit boundaries
+remain server-side; supplied query/tab/page never sets an account identity.
+No browser receives SecretKey. Effective .NET presence check still reports false
+for the current project's User Secrets; secure stdin setup was supplied again.
+Browser tool remains blocked before navigation, so no JWT/visual acceptance claim.
+
+FORGE manual acceptance security follow-up (2026-12-11): extensionless object
+paths now use a dedicated UUID/UUID validator; seller-media validation is unchanged.
+Private file delivery still requires immutable owner/selected-solver assignment
+gate, correct task/assignment linkage, private bucket/asset and nondeleted metadata.
+Uploader reads use existing owner Storage RLS; other participant reads require
+server-only key after authorization. No public bucket, signed public URL, grants,
+role/policy change or schema deployment. Modern secret API keys are never treated
+as user JWTs. Bounded 5 MiB buffering and no-store/nosniff are enforced.
+14 simulated request/response checks passed; they do not prove authenticated
+publisher/solver/BOLA acceptance. Presence-only local configuration inspection
+confirmed SecretKey absent in User Secrets and environment, project URL correct.
+Cross-participant delivery remains blocked until the approved key is configured
+securely. No key value was printed or placed in a command argument/source file.
+
+Manual acceptance corrections (2026-12-11): analytics SQL token joins caused
+42601 and the generic 500 response. Fixed syntax without changing JWT/profile
+resolution, owner checks, solver identity or SQL parameterization. READ ONLY
+production-query tests verify solver/owner sets and empty foreign scopes, then
+the real FastAPI contract. This is not an authenticated HTTP BOLA certification.
+Frontend collaboration permissions now include the persisted active assignment;
+server Gate/CanNote, task lock/version and participant checks remain authoritative.
+Progress text is React-escaped; markup tests include author/time and script-like
+content. Stale analytics reads are aborted and malformed/non-finite responses
+become visible errors with retry, never fabricated zeros. No migration, role,
+Storage policy, shared auth or notification infrastructure was modified.
+
+Hosted deployment checkpoint (2026-12-11): repaired OAuth exposed project-scoped
+MCP, enabling full history/schema/default-privilege/Storage preflight. Applied
+`20261211084837` and `20261211084847` once; no runtime grant, owner credential,
+bucket visibility or Storage policy changed. Preflight found attachment UPDATE
+already present, so removed the draft grant before apply. API login remains
+non-superuser/non-BYPASSRLS. Ten rollback-only integrity checks passed through
+that actual connection; no smoke fixture committed. Full anonymous 200/401 smoke
+and health/db 200 passed. Shared notice references and stored isolation checks
+pass; actual authenticated write/BOLA/file delivery and browser acceptance remain
+pending. This supersedes earlier MCP/migration-access blockers below.
+
+Before/after project issue checks were unchanged: existing [password protection](https://supabase.com/docs/guides/auth/password-security#password-strength-and-leaked-password-protection),
+[promotion duplicate index](https://supabase.com/docs/guides/database/database-linter?lint=0009_duplicate_index),
+[extension schema](https://supabase.com/docs/guides/database/database-linter?lint=0014_extension_in_public)
+and [promotion function search path](https://supabase.com/docs/guides/database/database-linter?lint=0011_function_search_path_mutable)
+warnings were left outside FORGE scope; no new warning was introduced by these migrations.
+
+Latest preflight (2026-12-11): validated hosted shared review constraint limits
+all modes to 2000 characters. FORGE API/form now match that constraint with
+rating/comment boundary tests; no schema/security rule was weakened. Existing
+participants are Auth-linked with profiles but app status pending. Preserve
+upstream ProfileStore activation and suspended/deleted protections when the lead
+integrates main `d0819f3`. Its shared notification API still requires mapper
+registration and historical null-mode compatibility; no cross-account retrieval
+or mark-read test is claimed. Missing Supabase MCP tools block history/default
+privilege/Storage preflight and deployment. Full evidence and pending three-user
+acceptance: [consolidated report](../database/BE_TSM_06_08_DELIVERY_REPORT.md).
+
+## BE-TSM-06–08 candidate - 2026-12-11
+
+Status: Implemented — Verification Pending (hosted migration and authenticated acceptance). New workroom/file routes require Supabase JWT, active shared account and a joined task/assignment/proposal participant check with immutable IDs. Task-owner/solver decisions are server-derived. Version checks and task/assignment locks guard execution transitions; SQL is parameterized. Activity is keyset-paged and competing solvers' private proposal actors are excluded from the selected solver's view. Submission IDs/attachment IDs must match the authorized task and assignment; revised submissions gain an explicit revision relationship. Unique task/version, revision, completion and shared-review constraints prevent repeated domain transitions. Rate limiting is 60 authenticated FORGE requests/minute.
+
+Private files use the existing bucket, bounded multipart/file sizes, extension/MIME/signature checks and opaque UUID object paths. Only owners can logically remove their unsubmitted execution files; submitted evidence remains. Cross-participant delivery requires the existing server-only Supabase key behind the API gate, with no browser secret/public URL. Failed-before-commit uploads attempt cleanup; ambiguous commits retain private objects pending reconciliation. Antivirus scanning, real upload/download isolation and failure injection are unverified.
+
+Feedback uses shared app.review, derives subject from the other participant and retains pending moderation. Own pending/published-only visibility prevents disclosure of another participant's unpublished feedback. Analytics is bounded, scoped by authenticated identity/public publication rules and sends no credentials to Python. No solver ranking or separate auth/notification center is added. Shared notification retrieval remains pending.
+
+Actual read-only hosted checks: runtime `conflumix_api_login` can read/insert/update existing execution tables; assignment/task/participant, submission/assignment and revision/submission mismatch counts are zero. anon/authenticated have no app schema usage or private submission/activity SELECT. Required new execution columns are absent; history/Storage catalog returned `42501`. No migration, grant, policy or hosted marketplace write was performed. Named reference types for submission/revision/completion exist; proposal rejection/withdrawal types remain absent. Compilation, policy matrix, Python tests and anonymous 401 smoke checks passed; these do not certify authenticated BOLA, concurrency, transaction fault injection, browser rendering or post-merge behavior. Details in [06](../database/BE_TSM_06_VERIFICATION.md), [07](../database/BE_TSM_07_VERIFICATION.md), [08](../database/BE_TSM_08_VERIFICATION.md).
+
 ## FORGE notification migration preflight follow-up - 2026-12-10
 
 User authorization to deploy the reference-data fix is recorded, but the available `conflumix_api_login` cannot inspect migration history (`42501`) and no authenticated migration connector/CLI or migrator credential is configured. No migration was applied and no runtime grant was elevated. The new `tests/backend/ForgeNotificationChecks` uses a READ ONLY transaction to inspect reference codes, recipient/source integrity, persisted counts and duplicate groups; this is distinct from authenticated retrieval isolation or event-mutation testing. Hosted migration status and missing-type postflight remain blocked until approved migration access is supplied. See [deployment decisions and evidence](../database/BE_TSM_04_05_NOTIFICATION_VERIFICATION.md).
@@ -240,3 +355,22 @@ and rollback each retained two audit items, with original prices restored.
 The local Development API and database health endpoints returned HTTP 200;
 anonymous bulk-history and export requests returned HTTP 401. Two-account BOLA
 remains pending until a second authorized test account is available.
+
+## FORGE final independent audit ? 12?13 December 2026
+
+- VERIFIED: 33 private FORGE route templates reject no-token/invalid-token proper-contract requests; 100 read-only HTTP assertions passed. Parameterized SQL, UUID ownership/participant scope, decimal/range checks, task-first locks and immutable agreement snapshots inspected.
+- VERIFIED: 23 enhancement and 10 constraint checks fully rolled back; 30 profile SQL scopes, 9 workroom feedback scopes, 12 account-tab queries and 6 actual private workroom file deliveries passed. Browser app/ref schema/table/column grants absent; restricted API role has no superuser/BYPASSRLS; private buckets/policies unchanged.
+- CORRECTED: frontend early monetary validation and cents display only; API safeguards unchanged. 45 pricing regression assertions and post-fix typecheck/lint/build passed.
+- OPEN: authenticated browser, valid-session two-account HTTP, valid-signed expiry and simultaneous request races. Exact browser tool failure and affected acceptance tests in the final delivery report.
+- HARDENING REVIEW: rate-limit attachment is not uniform; profile/task request-size limits rely on defaults beyond file validation; production private analytics service boundary unverified. No shared security architecture was changed during this audit.
+- DEFERRED: lead-owned shared notification retrieval/bell integration; generation preserved. No new migration, credential update, Git operation or permanent smoke records.
+
+Authoritative audit matrix/results/remaining limitations: `docs/database/FORGE_APPROVED_ENHANCEMENT_20261212.md`, final independent audit section.
+
+## FORGE pending DS completion - 13 December 2026
+
+- VERIFIED: profile declaration SQL selects eligible solver profiles and exposes only aggregate key/label/count, with no participant IDs or contacts.
+- VERIFIED: publisher ownership check precedes task comparison retrieval/forwarding; SQL foreign-owner probe returns no rows; unauthenticated updated API requests return 401.
+- VERIFIED: read-only inline SQL fixtures and live SQL/FastAPI checks, no persistent hosted records, migrations or permission changes.
+- OPEN: valid-session two-account HTTP and authenticated browser acceptance; initialization still fails with missing sandboxPolicy. No false browser acceptance claim.
+- PRESERVED: existing shared auth, navigation, role onboarding, negotiation/workroom/feedback and deferred shared notifications. Earlier unrelated hardening observations remain unchanged.

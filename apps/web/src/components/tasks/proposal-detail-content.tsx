@@ -1,3 +1,4 @@
+import { forgeMoney as money } from "@/lib/forge-pricing";
 import type { TaskProposal } from "@/types/tasks";
 import { ProposalStatusBadge } from "./proposal-status-badge";
 
@@ -6,11 +7,7 @@ const dateFormat = new Intl.DateTimeFormat("en-PK", {
   month: "short",
   year: "numeric",
 });
-const money = new Intl.NumberFormat("en-PK", {
-  style: "currency",
-  currency: "PKR",
-  maximumFractionDigits: 0,
-});
+
 
 export function ProposalDetailContent({
   proposal,

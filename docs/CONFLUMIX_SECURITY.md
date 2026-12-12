@@ -1,5 +1,9 @@
 # Conflumix Security
 
+## 2026-12-12 approved FORGE extensions
+
+FORGE role onboarding is independent of seller authorization and shares immutable account identity. New role/confirmation tables are server-only with RLS and narrow runtime grants. New profile media is private; professional proposal views omit private contacts. Selection requires explicit solver confirmation for negotiated/changed/legacy prices, transactional lifecycle validation and immutable assignment snapshots. Valid completed-participant FORGE feedback now publishes directly under lead approval; other marketplace moderation remains intact. Existing pending eligible FORGE review publication is audited. See [security tracker](security/SECURITY_IMPLEMENTATION_TRACKER.md) and [actual test/limitation report](database/FORGE_APPROVED_ENHANCEMENT_20261212.md).
+
 > Source: `Conflumix_Security.docx`. This is the team's security checklist for the Computer Networks project. Its controls are requirements and review items; their presence here does not establish that they are implemented or verified.
 
 ## 1. SECURE DEVELOPMENT & CODE HYGIENE
@@ -1592,3 +1596,15 @@
 - Resolve critical security issues before considering the application ready.
 - Document remaining issues and their possible mitigations.
 - Confirm that the final security review has been completed.
+
+## FORGE final audit checkpoint ? 12?13 December 2026
+
+Scope: current FORGE implementation and narrow monetary UI corrections; no authentication/database/Storage policy change. Fresh restricted-role and MCP checks verified app/ref browser ACL denial (schema/table/column), private FORGE/product buckets, no checked reachable browser SECURITY DEFINER function, non-superuser/non-BYPASSRLS runtime role and retained immutable agreement trigger. Only two app tables have RLS enabled; explicit denied browser grants and authoritative API checks protect the remainder. Do not state that all private tables have RLS or broaden runtime grants for audit convenience.
+
+100 live read-only HTTP assertions passed, including proper multipart auth gates and CORS; six actual workroom objects passed production-helper delivery checks. Valid signed expired-token, cross-account authenticated HTTP and browser acceptance remain unverified. Browser initialization error: `Mcp error -32602: js: codex/sandbox-state-meta: missing field sandboxPolicy`. No restriction bypass or token extraction attempted.
+
+Open hardening observations: inconsistent attachment of named rate limits across FORGE route groups; profile/task upload request-size defaults wider than validated 5 MiB file size; private production networking/service authentication for loopback FastAPI unverified. These are documented for lead disposition, not unapproved features implemented in the audit. Full classification and evidence are in the final delivery report. No secret values are stored in that report.
+
+## FORGE pending DS completion - 13 December 2026
+
+Skill analytics returns only aggregate skill key/label/distinct-profile counts. Existing solver eligibility and blocked-account checks apply; no private profile/contact/avatar data forwarded. Individual compensation analytics is enabled only after existing task publisher ownership validation; solver-wide My Proposals does not receive the new comparison series. Internal FastAPI remains part of the existing private analytical boundary, not a new public retrieval API. No authentication, DB ACL/RLS, Storage policy, credential or onboarding changes. Read-only actual-role SQL privacy/foreign-owner checks pass; updated isolated API returns 401 without credentials. Valid-session cross-account HTTP/browser tests remain unverified due the recorded sandboxPolicy tool blocker.

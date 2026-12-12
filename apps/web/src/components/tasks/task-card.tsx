@@ -1,11 +1,8 @@
+import { forgeMoney as money } from "@/lib/forge-pricing";
 import Link from "next/link";
 import type { TaskOpportunity } from "@/types/tasks";
 
-const money = new Intl.NumberFormat("en-PK", {
-  style: "currency",
-  currency: "PKR",
-  maximumFractionDigits: 0,
-});
+
 const statusLabels = {
   open: "Open",
   reviewing: "Under review",

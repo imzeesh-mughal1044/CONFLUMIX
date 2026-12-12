@@ -633,3 +633,27 @@
 .specification-list>div:last-child{border-bottom:0}.specification-list dt{font-size:13px;font-weight:650}.specification-list dd{line-height:1.5;overflow-wrap:anywhere}
 @media(max-width:800px){.product-information{grid-template-columns:1fr}.product-gallery__arrow{width:44px;height:44px}.product-purchase__highlights dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:480px){.product-purchase__highlights dl{grid-template-columns:1fr}.product-gallery__arrow--previous{left:8px}.product-gallery__arrow--next{right:8px}.specification-list>div{grid-template-columns:1fr;gap:3px}}
+
+/* Persisted FORGE feedback inside the existing account review surface. */
+.account-reviews-page .forge-feedback-list{display:grid;gap:16px;margin:20px 0;min-width:0}.account-reviews-page .forge-feedback-list article{padding:20px;border:1px solid var(--border);border-radius:12px;background:var(--surface,#fff);overflow-wrap:anywhere}.account-reviews-page .forge-feedback-list article p{white-space:pre-wrap;margin:10px 0}.account-reviews-page .forge-feedback-list h2{font-size:1.15rem}.account-reviews-page .forge-feedback-list .button{max-width:100%;white-space:normal}
+
+
+/* FORGE dashboard navigation inside the existing authenticated public navbar. */
+.header-forge-dashboard{position:relative;flex-shrink:0}.header-forge-dashboard summary{display:flex;align-items:center;gap:8px;min-height:44px;padding:9px 12px;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--brand);font:inherit;font-size:14px;font-weight:700;white-space:nowrap;cursor:pointer;list-style:none}.header-forge-dashboard summary::-webkit-details-marker{display:none}.header-forge-dashboard summary svg{transform:rotate(90deg)}.header-forge-dashboard[open] summary svg{transform:rotate(-90deg)}.header-forge-dashboard summary:hover,.header-forge-dashboard summary.is-active,.header-forge-dashboard[open] summary{background:var(--brand-subtle);border-color:var(--brand)}.header-forge-dashboard nav{position:absolute;top:calc(100% + 8px);right:0;z-index:60;display:grid;gap:4px;width:230px;max-width:calc(100vw - 36px);padding:8px;border:1px solid var(--border);border-radius:10px;background:#fff;box-shadow:var(--shadow-md,0 8px 24px #14201f14)}.header-forge-dashboard nav a{display:flex;align-items:center;min-height:44px;padding:10px 12px;border-radius:7px;color:var(--brand);text-decoration:none;font-size:14px;font-weight:650}.header-forge-dashboard nav a:hover{background:var(--brand-subtle)}.header-forge-dashboard nav a.is-active{background:var(--brand);color:#fff}.header-forge-dashboard :focus-visible,.mobile-forge-dashboard a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}.mobile-forge-dashboard{padding:10px 12px;margin-bottom:12px;border:1px solid var(--border);border-radius:10px;background:var(--brand-subtle)}.mobile-forge-dashboard strong{display:block;padding:8px 0;color:var(--brand);font-size:14px}.mobile-forge-dashboard a.is-active{color:var(--brand);font-weight:750;background:#fff}.mobile-forge-dashboard a{overflow-wrap:anywhere}
+@media(max-width:1280px){.public-app[data-forge-nav="true"] .desktop-nav{display:none}.public-app[data-forge-nav="true"] .menu-toggle{display:grid}}
+@media(max-width:1100px){.header-forge-dashboard{display:none}}
+
+/* FORGE studios reuse the shared management frame; no seller eligibility is inferred. */
+.forge-workspace .seller-sidebar__identity strong{color:var(--brand)}
+.forge-studio,.forge-profile{padding:36px 24px;max-width:1240px;margin:auto}
+.forge-studio .task-hero__actions{margin:24px 0;flex-wrap:wrap;align-items:center}
+.forge-studio-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0}
+.forge-studio-metrics article{padding:22px;border:1px solid var(--border);border-radius:12px;background:white}
+.forge-studio-metrics span{display:block;color:var(--text-secondary);font-size:.85rem}.forge-studio-metrics strong{display:block;margin-top:12px;font-size:1.5rem;color:var(--brand);overflow-wrap:anywhere}
+.forge-profile form{max-width:850px;margin-top:24px}.forge-profile fieldset{display:grid;gap:16px;padding:24px;margin-bottom:24px;border:1px solid var(--border);border-radius:12px;background:white}
+.forge-profile label{display:grid;gap:8px;font-weight:600}.forge-profile input,.forge-profile textarea{padding:12px;border:1px solid var(--border);border-radius:8px;max-width:100%;font:inherit}.forge-profile textarea{min-height:100px;resize:vertical}
+.forge-profile-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-height:240px;overflow:auto}.forge-profile-choices label{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:400}.forge-profile-photo{width:88px;height:88px;object-fit:cover;border-radius:50%}
+.proposal-status--pending_confirmation{background:#fff3df;color:#855400}
+.forge-price-actions{padding:16px;border:1px solid var(--border);border-radius:10px;background:var(--brand-subtle);margin-top:16px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}.forge-price-actions p{flex-basis:100%}
+@media(max-width:700px){.forge-studio-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.forge-profile-choices{grid-template-columns:1fr}.forge-profile fieldset{padding:16px}.forge-studio,.forge-profile{padding:24px 16px}}
+@media(prefers-reduced-motion:reduce){.forge-workspace *{scroll-behavior:auto}}

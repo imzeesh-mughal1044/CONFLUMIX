@@ -1,0 +1,14 @@
+import {taskRequest,type PublisherAnalytics} from "./task-api";
+import {readProposalAnalytics} from "./proposal-analytics-contract";
+export type Frequency={label:string;value:number;percentage?:number|null};
+export type Statistics=Record<string,number|null>;
+export type Box={available:boolean;statistics:Statistics;reason?:string;lowerWhisker?:number;upperWhisker?:number;outliers:number[]};
+export type Matrix={rows:string[];columns:string[];values:(number|null)[][]};
+export type CompensationComparison={label:string;proposalId:string;currency:string|null;budgetType:string|null;status:string;pricingMode:string;confirmationStatus:string|null;offered:number|null;requested:number|null;minimum:number|null;preferred:number|null;maximum:number|null;negotiated:number|null;agreed:number|null};
+export type ProposalAnalytics={compensationComparison?:CompensationComparison[];negotiation?:{pricingModes:Frequency[];confirmationOutcomes:Frequency[];pendingConfirmations:number;agreedDifference:Statistics;definition:string};totalSubmitted:number;decidedCount:number;acceptanceRate:number|null;rejectionRate:number|null;pendingPercentage:number|null;statuses:Frequency[];activity:Frequency[];compensationGroups:{label:string;statistics:Statistics;box:Box}[]};
+export type MarketplaceAnalytics={cohortSize:number;publisherSummary:PublisherAnalytics;budgets:{label:string;statistics:Statistics;histogram:Frequency[];box:Box;kde:{x:number;y:number}[];categories:{label:string;box:Box}[];scatter:{x:number;y:number;category:string}[]}[];
+  proposalStatistics:Statistics;completionStatistics:Statistics;completionHistogram:Frequency[];completionBox:Box;categoryDurations:{label:string;box:Box}[];categories:Frequency[];
+  skills:(Frequency&{key?:string;profiles:number|null;demandToProfileRatio:number|null})[];skillAvailabilityState:string;skillHeatmap:Matrix;categoryOutcomes:Matrix;proposalActivity:Frequency[];
+  correlations:{label:string;variables:string[];matrix:(number|null)[][];pairCounts:number[][]}[];multivariate:{title:string;matrix:Matrix}[];dataQuality:{missingBudgets:number;validDurationCount:number};definitions:Record<string,string>};
+export const getProposalAnalytics=async(taskId?:string,signal?:AbortSignal)=>readProposalAnalytics(await taskRequest<unknown>(`/api/tasks/analytics/proposals${taskId?`?taskId=${encodeURIComponent(taskId)}`:""}`,{signal}));
+export const getMarketplaceAnalytics=(query:URLSearchParams)=>taskRequest<MarketplaceAnalytics>(`/api/tasks/analytics/marketplace?${query}`);

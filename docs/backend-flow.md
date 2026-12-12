@@ -1,5 +1,79 @@
 # CONFLUMIX Backend Flow
 
+## 2026-12-12 FORGE role, agreement and direct-feedback extension
+
+Authenticated `/api/tasks/profiles/me`, `/{role}`, `/photo`, `/{accountId}/photo`, `/solver/{proposalId}` and `/studio/{role}` use permanent account IDs and the restricted runtime connection. Shared email is read-only; professional responses omit contact fields. Complete publisher/solver role data is enforced at new publication/submission boundaries. Existing assignments remain valid.
+
+Task -> proposal -> confirmation locks serialize selection. Negotiated/changed/legacy offers remain `pending_confirmation` until relevant solver accepts the current confirmation UUID. Assignment creation, immutable price snapshots, competitor rejection, activity and notifications commit together. Decline withdraws only that proposal. New tasks use fixed decimal PKR prices; historical values stay legacy. Completion and mandatory publisher rating are atomic; optional solver text-only feedback is FORGE-specific. Valid reviews are directly published, with one guarded historical publication audit. No new moderation or notification retrieval endpoint.
+
+Hosted tests: 20 rolled-back selection/constraint checks; 30 profile SQL scopes; real SQL/FastAPI consistency; 6 feedback scopes/12 account tabs. See [full report](database/FORGE_APPROVED_ENHANCEMENT_20261212.md).
+
+Latest secure configuration checkpoint (2026-12-11): user configured the existing
+server key through hidden-input/stdin User Secrets setup; effective .NET presence
+is True. Live production-helper Storage GET checks passed for four existing
+assignment-linked private objects, preserving filename/MIME/size/signature. No
+secret value or file content emitted; DB READ ONLY, no policies/grants/data changes.
+Requested unified service restart succeeded on retry after a dependency warning;
+actual API5000 health/db and all33 HTTP regressions passed. Both-account/browser
+acceptance remains pending, not inferred from this server delivery result.
+
+Received-feedback acceptance follow-up (2026-12-11): shared app.review keeps
+pending/published/hidden/removed semantics. Workroom reads return own records and
+published received records, author display name/time and a separate pending
+received count with no unpublished rating/comment. TaskFeedbackSql constrains both
+author/subject to the actual assignment participant pair. Authenticated GET
+/api/tasks/feedback?tab=received|submitted|pending&page=1 reuses the existing
+execution registration and restricted runtime connection, profiles/suspension
+checks and FORGE limiter. Repeatable-read counts/list are consistent; SQL scopes
+completed task/assignment/accepted proposal relationships, immutable actor and
+20-row pages. Pending tab means eligible tasks awaiting the actor's feedback,
+not fabricated moderation requests. No auto-publication or moderation override.
+
+Private attachment correction (2026-12-11): DownloadAttachment formerly applied
+SellerDocumentVerifier's extension-bearing image path regex to extensionless
+FORGE UUID/UUID paths. All five actual objects failed that check before Storage.
+ForgePrivateStorage now validates the actual upload format. After the unchanged
+JWT/profile/task-assignment participant gate and private asset lookup, uploader
+reads use their validated JWT and existing owner SELECT policy; other participant
+reads use server-only Supabase:SecretKey. Missing server configuration and upstream
+authorization/transport failures return meaningful 503, absent objects return
+404. Modern sb_secret keys are apikey-only; legacy service-role JWT compatibility
+is retained. File bytes are bounded to 5 MiB and returned with metadata filename,
+MIME, private/no-store and nosniff. Never substitute owner database credentials.
+Progress/collaboration retains the locked/versioned note transaction and existing
+activity author/time projection; SRS 8.11 does not mandate a separate chat system.
+
+Manual acceptance fix (2026-12-11): raw-string SQL concatenation produced ANDp
+and WHEREt in protected analytics queries, reproducing PostgreSQL 42601. Complete
+interpolated literals now preserve predicate boundaries while every user value
+remains parameterized. Solver/owner gates are unchanged. --analytics integration
+checks run actual production SQL builders through the restricted connection in a
+READ ONLY transaction, including foreign scopes and real FastAPI calculation.
+The existing participant-gated progress_note transaction is retained; no migration,
+shared authentication or notification change was required.
+
+Hosted checkpoint (2026-12-11): authorized MCP preflight/apply/postflight succeeded
+for 20261211084837 proposal types and 20261211084847 execution links. Runtime
+credentials/grants are unchanged; the draft redundant grant was removed. Existing
+domain counts and participant references remain intact. The actual restricted
+connection passed ten rollback-only integrity checks and stored notice reference/
+recipient/duplicate checks. Temporary API health/db and public/anonymous smoke
+passed. Authenticated write/file retrieval/shared UI acceptance remain pending.
+
+2026-12-11 follow-up: execution feedback validation now matches the verified
+shared app.review 2000-character constraint. Expanded preflight checks existing
+account/profile links, validated constraints and shared notification columns in
+READ ONLY transactions. History/Storage remain denied to the runtime role and
+Supabase MCP tools are not exposed. Newer main's shared notification mapper is
+not called; preserve ProfileStore activation and reconcile historical null-mode
+notice retrieval during lead integration. [Consolidated evidence](database/BE_TSM_06_08_DELIVERY_REPORT.md).
+
+## FORGE execution/analytics candidate - 2026-12-11
+
+Program.cs retains all existing middleware/mappers and adds `MapTaskExecutionEndpoints`, `MapTaskAnalyticsEndpoints`, a named FORGE per-user rate policy and safe 503 classification for transient Npgsql transport failures (no automatic mutation retry). Workroom reads authorize the existing task/assignment/proposal relationship. Versioned mutations lock task/assignment, enforce participant/lifecycle rules, write execution/history/shared notices and commit atomically. Shared feedback retains pending moderation; private file download uses a server-only key after participant authorization. Candidate attachment/revision schema is not deployed.
+
+Analytics flow: JWT -> ProfileStore -> public-published or owned-proposal SQL extraction (≤10000 rows) -> private FastAPI `/forge/insights` or `/forge/proposal-summary` -> Pandas/NumPy JSON -> React charts. Existing `/forge/publisher-summary`, restored `/forge/discovery-summary` and all TROVE routes coexist. `app.user_skill` is absent, so availability/profile ratios are explicitly unavailable. Current runtime can read existing execution tables, but migration-history/Storage metadata access is denied; no schema, grants, bucket or policy was changed on the host. See [06](database/BE_TSM_06_VERIFICATION.md), [07](database/BE_TSM_07_VERIFICATION.md), [08](database/BE_TSM_08_VERIFICATION.md).
+
 ## BE-NPM-07 public discovery (2026-12-09)
 
 `GET /api/trove/discovery` returns `{items,total,page,pageSize}` using PostgreSQL
@@ -200,3 +274,13 @@ health, authenticated import/bulk previews, export, import-quality gateway and
 seller dashboard analytics passed read-only checks. Import execution and
 rollback persistence remain unverified.
 
+
+## FORGE final audit ? 12?13 December 2026
+
+No backend production implementation changed. Fresh restricted-runtime-role checks covered 30 profile SELECT scopes, 23 rollback-safe enhancement checks, 10 constraint checks, actual SQL/FastAPI aggregates, 9 feedback actor scopes plus 12 account tabs, and delivery of 6 existing private workroom files. Task-first selection/confirmation locking, immutable agreement snapshots, participant authorization and atomic completion/review were inspected. Proper-contract no-token/invalid-token requests to all 33 private route templates returned 401. These do not replace valid-session two-account HTTP or concurrent request acceptance.
+
+Hosted history remains 50 migrations; both latest FORGE migrations already exist once and were not reapplied. Shared notification generation persists; shared retrieval/bell dependency stays lead-owned and deferred. `TaskAnalyticsEndpoints` still forwards null availability to insights: profile-skill availability remains partial, despite persisted declared skills now existing. Source and SQL evidence must not be described as complete authored-locality, partial-draft or browser coverage. See the consolidated final audit.
+
+## FORGE pending DS completion - 13 December 2026
+
+This supersedes the previous null-availability checkpoint: marketplace SQL now supplies distinct eligible solver counts per reference UUID/custom normalized key to the existing FastAPI insights route. Eligibility reuses existing completion fields plus blocked-account exclusion; no onboarding change. Only aggregate key/label/count leaves the API. Existing task cohort filters remain; profile counts are a current global snapshot. Owner task authorization still precedes proposal SQL; only that path enables internal `includeComparison`. Solver summary calls do not request individual comparison rows. New read-only SQL fixture/live checks and actual SQL/FastAPI precision comparisons pass. No new routes, migrations, role grants or workflow mutations.

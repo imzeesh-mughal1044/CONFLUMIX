@@ -1,5 +1,57 @@
 # Data Science Enhancement Implementation Checklist
 
+## 2026-12-12 FORGE approved workflow enhancement
+
+- Existing approved discovery, publisher, TSM-08 proposal and TSM-10-12 execution/insights calculations and charts preserved. New Studios/profile/reputation are lead-approved extensions, not invented Blueprint page IDs.
+- PostgreSQL selects authorized persisted proposals/snapshots; FastAPI/Pandas/NumPy compute pricing-mode frequencies, latest confirmation outcomes and agreed-minus-offered descriptive distributions. React reuses existing charts with axes/loading/error/empty states.
+- Pending confirmation is pending activity, not acceptance or a completed decision. Declined offers withdraw; they are not silently counted as publisher rejections. Legacy offered snapshots remain unknown. No paid earnings/revenue/settlement labels or synthetic values.
+- Published rating count/average/distribution exclude null ratings from numeric denominators. Written feedback remains visible. Declared skill coverage deduplicates normalized reference IDs; it is not verified competence or AI matching.
+- Free-text availability is not maintained workforce capacity; availability ratios remain unavailable. Existing discovery input-validation fix preserved. Complete suite: 63 passed; actual nine-route HTTP and SQL/FastAPI consistency passed.
+- Authenticated chart/browser/mobile acceptance remains open due browser initialization failure. [Exact evidence and manual steps](../database/FORGE_APPROVED_ENHANCEMENT_20261212.md). Approved private specification documents unchanged.
+
+2026-12-11 received-feedback follow-up: cross-referenced Blueprints USER-08 and
+TSM-10/11/12 with the private Data Science Enhancement document. USER-08 has no
+page-specific analytical heading in that document; this fix adds operational
+record counts/list eligibility only. Existing TSM-08 proposal analytics and
+DS-04/Python calculations remain unchanged. Pending feedback is never used as
+published ratings or fabricated analytical evidence. No predictive/AI feature.
+
+Manual acceptance fix (2026-12-11): protected TSM-08/09 and DS-04 query syntax
+now avoids raw-string ANDp/WHEREt concatenation. Actual restricted-role query
+results pass solver/owner/foreign-scope checks and FastAPI contract (three solver
+proposals/four public tasks at checkpoint). No rate denominator or Python formula
+changed. TSM-08 retains its approved status bar, compensation box/insufficient
+state and weekly activity plus statistics in loading/error/empty/populated states;
+explicit responsive chart framing and retry prevent service failure appearing
+as zero activity. Four-state React markup tests pass; actual browser responsiveness
+and authenticated rendered acceptance still need confirmation.
+
+## BE-TSM-06–08 / FORGE (2026-12-11)
+
+Post-migration calculation check uses actual SQL-scoped records through running
+FastAPI: 4 published tasks, mean proposals 0.5, 2 solver proposals, 1 accepted
+decision, 100% acceptance and 0% task completion matched independent SQL. Shared
+profile-skill availability remains unavailable, as required for missing data.
+Migrations are now deployed, but authenticated analytical gateway scoping and
+rendered chart acceptance still require browser testing; no fake data was committed.
+
+Final traceability and acceptance matrix: [consolidated report](../database/BE_TSM_06_08_DELIVERY_REPORT.md).
+All 26 analytical tests pass on the candidate; authorized page/SQL comparison
+and rendered charts remain pending. Normalized profile-skill availability is
+still unavailable. Upstream `d0819f3` adds TROVE order analysis; preserve that
+router alongside all four FORGE analytical routes during lead integration and
+repeat the combined suite after the actual merge. No merged-main test is claimed.
+
+- [x] Inspected private approved SRS/Blueprint and Enhancement report B.1–B.5. Operational TSM-10/11/12 records feed recorded lifecycle analysis; no unsupported standalone history chart was invented.
+- [x] Retained TSM-07 publisher/Pandas contract and charts; restored missing TSM-02 discovery FastAPI router; retained all TROVE analytical routes.
+- [x] Added solver/authorized publisher proposal rates/activity/comparable compensation, status chart and supported box summaries for TSM-08/09, with completed acceptance preserved and pending/withdrawn excluded from decision denominators.
+- [x] DS-04 source implements public-published cohort category/skill/status frequencies, budget groups/histograms/KDE, category box plots, budget-proposal scatter, actual-time activity, completed durations, correlation/pair counts, IQR outliers retained, and bounded multivariate crosstabs. Loading/service failure/empty/zero/insufficient states are distinct.
+- [x] Tests cover empty/deduplicated/cohort/comparability/invalid-duration/acceptance/outlier cases; full Python suite passed 24 tests at the recorded checkpoint. Existing discovery returned real sampleSize=4; no fake dataset was inserted.
+- [ ] Recorded profile-skill availability is blocked: app.user_skill is absent and no normalized maintained source is established. API explicitly returns unavailable/null, not a proxy based on proposals.
+- [ ] Hosted execution migration, authenticated statistical comparison/ownership tests, rendered mobile/desktop chart acceptance and actual post-merge regression remain pending. No predictive model or solver ranking was added.
+
+Definitions, thresholds, cohort semantics, charts and test limitations: [BE-TSM-08](../database/BE_TSM_08_VERIFICATION.md).
+
 ## BE-NPM-07 / NPM-02 and NPM-03 (2026-12-09)
 
 - [x] Browse analytical extraction now matches public published/sold-out and active-store eligibility,
@@ -112,3 +164,26 @@ database connectivity currently prevents post-publication count/chart verificati
 - [x] Authenticated live import created three tagged private drafts, persisted mapped Brand and authorized median-imputed values, rejected duplicate creation on replay, exported those drafts, and retained price-change/rollback audits with both original prices restored. Supabase MCP verified draft and audit rows.
 - [ ] Two-account BOLA and authenticated browser rendering of approved visualizations remain unverified: only one authorized demo account and no browser-control tool were available. Do not describe these as passed.
 - [ ] The available Data Science Word document explicitly identifies NPM-12 import/export quality, but no NPM-10 or NPM-11 labels were found in its extracted text. Do not invent their requirements; reconcile with the project lead's authoritative page-ID mapping when available.
+
+## FORGE fresh final audit ? 12?13 December 2026
+
+- [x] Complete current Python suite: 63 passed, two dependency deprecation warnings; pip check clean, existing versions unchanged.
+- [x] All nine registered analytical POST routes returned 200 with valid contracts; malformed discovery returned 422. Legitimate missing/null/empty skills remain distinct from malformed task identity/type.
+- [x] Actual restricted-role SQL/FastAPI solver/owner/foreign and marketplace/filter comparisons passed; four proposal and five marketplace rows in this snapshot. No fabricated metrics or inferred legacy price snapshots.
+- [x] Controlled chart loading/error/empty/populated render contracts and status/activity/pricing/confirmation charts retained; frontend typecheck/lint/build passed.
+- [ ] DS-04 profile-declaration availability/demand ratio is not wired: persisted `forge_role_profile.skill_ids` exist, but marketplace API supplies `availability=null`. This is partial integration, not justification for inventing workforce availability.
+- [ ] Approved per-proposal compensation comparison bar visualization remains absent; grouped statistics/box plots do not substitute for that view.
+- [ ] Actual authenticated desktop/mobile chart acceptance remains blocked by browser runtime initialization. User-reported prior manual acceptance is separate evidence.
+
+Lead review must disposition these coverage gaps before marking all approved page-specific DS requirements complete. See the final independent audit in `docs/database/FORGE_APPROVED_ENHANCEMENT_20261212.md`.
+
+## FORGE pending requirements completion - 13 December 2026
+
+This supersedes the preceding two unchecked implementation gaps, not the open browser acceptance item.
+
+- [x] DS-04 distinct eligible solver-profile counts from persisted reference/custom declarations forwarded by existing API, matched by stable namespaced keys; no individual profile data exposed.
+- [x] Recorded demand/profile key union handles demand-only, declared-only, zero/unavailable, positive denominator and empty cohorts; grouped comparison and existing ratio table retained.
+- [x] TSM-09 Review Proposals individual compensation bars show actual offered/requested/range/latest negotiated/assignment-agreed fields without implying a pending offer is agreed. TSM-08 My Proposals retains its approved existing analytics.
+- [x] Six new Python tests (complete suite 69 passed), nine-profile/six-key read-only SQL fixtures, two live skill groups, one owner proposal with seven SQL monetary comparisons and 41 new frontend assertions passed.
+- [x] Existing frontend regressions, typecheck/lint (five existing warnings), production build and all nine analytical HTTP endpoints passed.
+- [ ] Authenticated browser desktop/mobile, valid-session two-account HTTP acceptance remain unverified due missing sandboxPolicy. Exact manual URLs in the consolidated delivery report.

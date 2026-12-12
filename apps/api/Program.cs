@@ -62,6 +62,9 @@ builder.Services.AddHttpClient();
 builder.Services.AddRateLimiter(options =>
 {
     options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    options.AddPolicy("forge", context => RateLimitPartition.GetFixedWindowLimiter(
+        context.User.FindFirst("sub")?.Value ?? context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+        _ => new FixedWindowRateLimiterOptions { PermitLimit = 60, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
     options.AddPolicy("seller", context => RateLimitPartition.GetFixedWindowLimiter(
         context.User.FindFirst("sub")?.Value ?? context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
         _ => new FixedWindowRateLimiterOptions { PermitLimit = 60, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
@@ -157,6 +160,18 @@ app.UseExceptionHandler(exceptionApp =>
             return;
         }
 
+        if (exception is NpgsqlException { IsTransient: true })
+        {
+            logger.LogWarning("Transient database transport failure for {Method} {Path}, reference {Reference}.",
+                context.Request.Method, context.Request.Path, reference);
+            await Results.Json(new
+            {
+                error = "The database connection is temporarily unavailable. Please retry shortly.",
+                reference,
+            }, statusCode: StatusCodes.Status503ServiceUnavailable).ExecuteAsync(context);
+            return;
+        }
+
         logger.LogError(exception,
             "Unhandled API exception {Reference} for {Method} {Path}.",
             reference, context.Request.Method, context.Request.Path);
@@ -194,10 +209,13 @@ app.MapTroveDiscoveryEndpoints();
 app.MapSellerReviewEndpoints();
 app.MapTroveAnalyticsEndpoints();
 app.MapTaskEndpoints();
+app.MapForgeProfileEndpoints();
 app.MapTaskAttachmentEndpoints();
 app.MapTaskPublisherEndpoints();
 app.MapTaskDiscoveryEndpoints();
 app.MapTaskProposalEndpoints();
+app.MapTaskExecutionEndpoints();
+app.MapTaskAnalyticsEndpoints();
 
 app.Run();
 

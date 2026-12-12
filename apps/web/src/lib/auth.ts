@@ -77,7 +77,7 @@ export async function signInAccount(email: string, password: string, remember = 
     if (error instanceof Error && error.name === "AuthRetryableFetchError") {
       throw new AuthSignInError("The authentication service could not be reached. Check your connection and try again.", "network");
     }
-    throw new AuthSignInError("We couldn't sign you in with those details. Check them and try again.", "invalid_credentials");
+    throw new AuthSignInError("Email or password is incorrect. Check your details and try again.", "invalid_credentials");
   }
   await readAuthSession();
   dispatchAuthSessionEvent();

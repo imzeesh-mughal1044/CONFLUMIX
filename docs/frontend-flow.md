@@ -1,5 +1,80 @@
 # CONFLUMIX Frontend Flow
 
+## 2026-12-12 finalized FORGE role navigation
+
+Marketplace actions and role management now use separate presentation policies over the unchanged persisted backend completion state. Landing order is always solver/browse then publisher/post. My Dashboard is hidden for guests, no completed role, loading or error; otherwise it includes only completed Publisher Studio then Solver Studio. No Browse/Post/Posted Tasks/My Proposals entries appear in the dropdown. Existing Studio sidebars, routes and business functionality are untouched. [Final testing criteria](testing/FORGE_FINAL_COMPREHENSIVE_TESTING_CRITERIA.md) and [correction evidence](testing/FORGE_FINAL_ROLE_NAVIGATION_20261212.md).
+
+## 2026-12-12 final FORGE Studio presentation cleanup
+
+Removed the redundant horizontal personal-dashboard row from all four production Studio render sites. Publisher task management is labelled Publisher Studio / Manage Tasks; Solver Studio / My Proposals is retained. Existing sidebar, routes, filters, API calls and charts remain. Corrected submission checkbox/file styling by excluding those input types from full-width text-field rules. A reproduced cached 256px logo optimizer response was entirely zero-filled despite HTTP 200; the existing shared logo now uses its valid original PNG directly on FORGE routes only. No business/backend/database changes. [Exact files and verification](testing/FORGE_STUDIO_UI_CLEANUP_20261212.md).
+
+## 2026-12-12 role-aware FORGE navigation correction
+
+The landing hero and authenticated desktop/mobile navbar now derive their two destinations from existing persisted publisher/solver completion. New `forge-navigation-policy.ts` and `forge-navigation-state.tsx` share the backend profile projection through PublicShell; `forge-landing-actions.tsx` renders the hero/contextual CTA. Successful profile saves invalidate navigation; loading/error/session-change guards prevent incorrect role links. The navbar omits My Posted Tasks/My Proposals while existing Studio sidebars/routes retain them. No backend/database/auth implementation or analytical formula changed. See [navigation verification](testing/FORGE_ROLE_NAVIGATION_20261212.md).
+
+## 2026-12-12 FORGE Studio and confirmation flow
+
+FORGE landing -> Publisher Studio (`/dashboard/tasks/publisher`) or Solver Studio (`/dashboard/tasks/solver`). Both are accessible to the same account, independently of seller eligibility. Profile routes prefill shared identity and return to the intended authoring/proposal route. Existing posted/proposal/workroom routes sit in the persistent Studio layout with a Suspense boundary for query navigation. Offered-price agreement or negotiated range -> publisher final offer -> solver confirmation -> assignment. No workroom before final agreement. Completion collects mandatory publisher rating; solver feedback is optional; valid FORGE feedback publishes directly. Existing shared ReviewsPage is reused under both studio review routes. Account Overview displays persisted FORGE feedback counts. No second global navbar or notification center.
+
+Production build/typecheck and markup/HTTP regressions passed. Actual signed-in desktop/mobile acceptance remains open because browser initialization failed; see [verification steps](database/FORGE_APPROVED_ENHANCEMENT_20261212.md).
+
+Final navigation scope (2026-12-11): authenticated /tasks and /dashboard/tasks
+pages expose My Dashboard inside the existing PublicShell header/drawer, linking
+to both Posted Tasks and Proposals regardless of seller status or prior activity.
+Path boundaries isolate TROVE/RELAY/HAVEN and guests. Existing TaskDashboardNav
+provides link data and nested active-state logic. Contextual Manage/Assignment
+shortcuts and earlier feedback/workroom/chart behaviour remain. Unapproved
+interrupted Account Overview feedback additions are removed and backed up locally;
+review moderation/publication remains outside this lead-approved navigation fix.
+
+USER-08/TSM-10 received-feedback follow-up (2026-12-11): existing account review
+tabs now fetch real FORGE received/submitted/eligible task records with scoped
+counts, pagination, loading/error/retry/focus states and stale-response protection.
+The old hardcoded zero-count placeholder is removed for FORGE only; unsupported
+marketplace review integrations are explicitly described as unavailable. Completed
+workrooms show received and own feedback near the top, author/time and moderation
+status; submitted feedback cannot be resubmitted. A received pending review shows
+an awaiting-moderation explanation but never unpublished body/rating. Submission
+success explicitly explains publication. No new notification center or auth flow.
+
+Workroom acceptance follow-up (2026-12-11): the first main-column panel is
+Progress updates and collaboration. Owner and selected solver can coordinate
+through the same participant-authorized persisted note operation; recent notes
+and full Work History are chronological, with escaped content, author and time.
+Download controls explicitly name the file and retain their list after failure.
+The authenticated API Blob is saved with metadata filename/MIME and a DOM-attached
+anchor, followed by delayed object-URL revocation. Retryable storage failures,
+missing objects, sign-in expiry and forbidden reads remain errors, not empty lists.
+No direct private Storage URL or privileged credential is sent to the browser.
+Actual authenticated download and rendered desktop/mobile acceptance is pending.
+
+Manual acceptance fix (2026-12-11): Progress updates/files are prominent at the
+top of the workroom, with status-card anchors and recent persisted author/time/
+content previews. Solver and publisher collaboration eligibility derives from
+the active assignment. My Proposals analytics waits for its existing session
+check; retry/focus refresh, abort protection, response validation and always-
+mounted responsive chart frames distinguish loading/error/empty/populated states.
+The publisher Chart re-export remains compatible. No authentication code changed.
+
+Hosted checkpoint (2026-12-11): FORGE execution/reference migrations are now
+deployed and aligned to local versions 20261211084837/20261211084847. Existing
+assignment routes can use the candidate API without browser-local reconstruction.
+Actual rendered/authenticated tests are still blocked by browser tool startup;
+HTTP and database checks do not certify visual layout or private participant UI.
+
+2026-12-11 follow-up: TSM-10 feedback input matches the hosted shared review
+limit (2000 characters). Candidate workroom pages retain existing styling;
+rendered browser acceptance remains blocked by browser tool initialization.
+Main `d0819f3` has shared persisted notification page/header code that is not yet
+integrated here. Preserve it during lead integration and test existing null-mode
+FORGE notices as well as new notices. See [delivery checklist](database/BE_TSM_06_08_DELIVERY_REPORT.md).
+
+## FORGE persistent execution/analytics candidate - 2026-12-11
+
+TSM-10 `/dashboard/tasks/work/[taskId]`, TSM-11 `/dashboard/tasks/work/[taskId]/submit` and TSM-12 `/dashboard/tasks/work/[taskId]/history` retain their page shells and now call `task-execution-api.ts` -> authenticated ASP.NET workroom routes. Author/selected-solver identity and permissions come from the backend assignment, not email/name/localStorage. Existing historical assignments require no recreation; schema deployment is a prerequisite. Progress, private files, review and lifecycle decisions remain within the task workspace. Earlier browser-local service functions remain only for legacy prototype consumers, not these three route targets.
+
+TSM-08/09 use `ProposalAnalyticsPanel` for authorized persisted proposal summaries. DS-04 `/insights/tasks` now renders `TaskMarketplaceAnalytics` -> typed `task-analytics-api.ts` -> C# extraction -> private FastAPI. Shared chart/typography/layout conventions are retained, with scoped statistical/file styles in forge.css. Publisher charts and discovery remain. Shared notification list/bell still require Zeeshan's persisted retrieval integration; no separate FORGE inbox was added. See [group verification](database/BE_TSM_06_VERIFICATION.md).
+
 ## BE-NPM-07 public discovery (2026-12-09)
 
 `/new-products` loads recent published products and active standard categories from
@@ -197,3 +272,13 @@ bounded specification summary and short description preview, linking to the full
 seller description and complete structured specifications below. These are
 presentation changes to the existing public product data contract.
 
+
+## FORGE final audit ? 12?13 December 2026
+
+Landing uses persisted role completion: guest/new = Browse Tasks then Post a Task; publisher = Browse Tasks then Publisher Studio; solver = Solver Studio then Post a Task; both = Solver Studio then Publisher Studio. My Dashboard is hidden without a completed role and contains completed Publisher Studio then Solver Studio only. Existing Studio sidebars retain operational routes; no exclusive account-role switch or seller activation is introduced. Controlled role/save/focus/session tests passed; authenticated browser acceptance is blocked, not inferred.
+
+Proposal form and manual final-price selection now call `lib/forge-pricing.ts` before requests because HTML attributes alone do not protect `noValidate`/manual-action flows. Offered mode ignores unused stale range input; range validates positive two-decimal amounts and L <= W <= U; final P must lie inside submitted bounds. Existing error rendering is reused. Seven currency renderers preserve stored cents. API validation/transactions remain authoritative. Four frontend regression scripts, typecheck, lint (five existing warnings) and matching-source isolated production build passed. See the final delivery report for full evidence and open visual/browser acceptance.
+
+## FORGE pending DS completion - 13 December 2026
+
+DS-04 retains its original skill/ratio table and adds grouped demand versus declared-profile bars with legends, focusable tooltips and exact values. Copy distinguishes filtered task demand from current platform-wide eligible profile declarations; no claims of live workforce availability. Task-scoped TSM-09 Review Proposals renders original offered/requested/minimum/preferred/maximum/latest negotiated/assignment-agreed series by currency/basis. My Proposals remains unchanged. Missing amounts remain absent, not zero or inferred. Shared SVG/table chart scrolls inside its container. All controlled states, 41 targeted assertions, existing frontend regression scripts, typecheck/lint/build passed. Real authenticated visual/mobile acceptance remains blocked by browser initialization.

@@ -1,5 +1,61 @@
 # BE-TSM-04/05 notification investigation - 2026-12-10
 
+## Hosted deployment and postflight - 2026-12-11
+
+This latest checkpoint supersedes earlier missing-access/type findings below.
+Successful OAuth plus server restart exposed Supabase MCP for the confirmed
+project. Full history showed no version/name/effect for the proposal type seed;
+applied exactly once as `20261211084837_forge_proposal_notification_types`.
+Renamed the original unexecuted local `20261209120000` SQL to match this hosted
+version. Both proposal_rejected and proposal_withdrawn now exist; do not replay
+the old migration. Execution links were independently applied as `20261211084847`.
+
+The actual restricted-role verifier now passes reference completeness, stored
+recipient/source integrity and duplicate checks. Saved notices remain exactly
+two receipts and one selection, all unread; no old missed withdrawal/rejection
+notice was fabricated. Shared retrieval still requires coordinated upstream
+mapper registration, null-mode compatibility and profile activation handling.
+No authenticated notification event/retrieval/mark-read test is claimed. The API
+role still cannot read migration history; management MCP supplied that proof
+without granting it new privileges. See the [current handoff](BE_TSM_06_08_DELIVERY_REPORT.md).
+
+## Latest upstream and hosted preflight - 2026-12-11
+
+This section supersedes older statements about shared infrastructure being absent
+everywhere and the reference migration being untracked. Candidate baseline is
+`6dfc4e2`; newer approved main `d0819f3` contains `NotificationEndpoints.cs`,
+persisted notification frontend functions, page and header integration. It has
+not been merged into this candidate. The new mapper is declared but never
+called by upstream Program; shared routes need coordinated registration.
+The shared list filters `mode=@mode`, while historical and current FORGE writers
+omit the now-hosted nullable `mode`. All-mode results label these as account and
+the forge filter excludes them. Reconcile effective mode in the shared read and
+filter, or an explicitly reviewed compatibility migration; do not create fake
+historical notices or another FORGE notification center.
+
+The shared reader requires an active account. Hosted existing owner/solver
+accounts both remain pending with valid Auth links/profiles. Preserve upstream
+ProfileStore's pending-to-active profile synchronization during lead integration;
+do not manually activate accounts or weaken suspended/deleted handling.
+
+Fresh READ ONLY checks again find 2 saved proposal_received notices and 1
+proposal_selected notice, all unread; duplicate groups and invalid recipient/
+source rows are zero. Missing proposal_rejected/proposal_withdrawn codes and
+history/storage `42501` remain. The local two-code migration is tracked in the
+baseline. No MCP migration tools are exposed in this session despite the user's
+configured server. A later targeted server query identified startup failure:
+`OAuth token refresh failed: Failed to parse server response`. Host configuration
+is enabled, correctly project-scoped and not filtering database tools; OAuth
+sign-in was initiated for secure browser reauthorization. Exact provider cause,
+successful refreshed connectivity, hosted history and deployment remain
+unverified. See the [consolidated handoff](BE_TSM_06_08_DELIVERY_REPORT.md).
+
+## BE-TSM-06–08 carry-forward - 2026-12-11
+
+Latest read-only preflight still finds proposal_received/proposal_selected and existing submission_received/revision_requested/task_completed codes, but not proposal_rejected/proposal_withdrawn. Hosted history and Storage catalog access still return `42501`; neither the original two-code migration nor the new execution relationship candidate was applied/replayed. No historical notice was fabricated. New submission/resubmission/revision/completion code writes shared app.notification within the domain transaction, with source task_submission/task_completion identities and participant-specific deep links; stale/terminal requests cannot re-record the same transition. Missing controlled types are logged/skipped by the new execution writer, retaining the FK and operational transaction. Informal progress notes remain task_activity; no unapproved chat subsystem is introduced.
+
+Shared page/bell retrieval, unread and mark-read remain Zeeshan's integration dependency. No separate FORGE retrieval API or notification center was built. Historical stored notices are retained for the eventual shared query. No authenticated new notification write/isolation acceptance was run; see [BE-TSM-07](BE_TSM_07_VERIFICATION.md) for the required post-deployment event matrix. The handoff is recorded here; no external message/PR comment was sent.
+
 ## Migration completion follow-up
 
 The user authorized completing the two reference codes through the approved migration workflow. Inspection of `supabase/README.md` and `docs/database/MIGRATION_PLAN.md` requires reviewed migrations, hosted-history preflight and migration-capable access; the API role is not the migration role. This machine has no authenticated Supabase migration connector, installed/authenticated CLI, linked CLI metadata, migration credential, or configured Supabase access-token environment variable. The existing local User Secrets contain API runtime configuration only. Existing optional WSL tooling is unavailable here. Do not change the API login or grant it migration access.
