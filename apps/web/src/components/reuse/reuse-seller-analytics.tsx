@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import { PublicShell } from "@/components/public/public-shell";
 import { readAuthSession } from "@/lib/auth";
 import { analyzeReuseSellerRecords } from "@/services/reuse-analytics";
@@ -70,7 +70,3 @@ export function ReuseSellerAnalytics() {
     </PublicShell>
   );
 }
-
-function UnavailableMetric({ title, reason }: { title: string; reason: string }) { return <article><span>{title}</span><strong>Unavailable</strong><p>{reason}</p></article>; }
-function Empty({ text }: { text: string }) { return <p className="dashboard-empty">{text}</p>; }
-function Boundary({ title, text, href, action, onRetry }: { title: string; text: string; href?: string; action?: string; onRetry?: () => void }) { return <main className="reuse-dashboard-state page-container"><p className="section-kicker">Reuse Seller Center</p><h1>{title}</h1><p>{text}</p>{href && action ? <Link className="button button--primary" href={href}>{action}</Link> : <button className="button button--primary" type="button" onClick={onRetry}>Try again</button>}</main>; }

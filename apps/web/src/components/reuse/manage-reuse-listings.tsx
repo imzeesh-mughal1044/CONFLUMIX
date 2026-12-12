@@ -3,13 +3,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { PublicShell } from "@/components/public/public-shell";
 import {SkeletonTable} from "@/components/system/async-state";
 import { readAuthSession } from "@/lib/auth";
 import { listOwnedReuseListings, ReuseApiError } from "@/services/reuse-listing-api";
 import type { ReuseListing } from "@/types/reuse";
-import { reuseConditions, reuseStatuses } from "@/types/reuse";
+import { reuseConditions } from "@/types/reuse";
 
 const pageSize = 6;
 const money = new Intl.NumberFormat("en-PK", { style: "currency", currency: "PKR", maximumFractionDigits: 0 });
@@ -22,6 +22,15 @@ export function ManageReuseListings() {
   const params = useSearchParams();
   const [state, setState] = useState<PageState>("loading");
   const [records, setRecords] = useState<ReuseListing[]>([]);
+  const [categories, setCategories] = useState<{ id: string; name: string }[]>([]);
+  const [total, setTotal] = useState(0);
+  const [counts, setCounts] = useState<ReuseManagementCounts | null>(null);
+  const [view, setView] = useState<"list" | "grid">("list");
+  const [busy, setBusy] = useState("");
+  const [notice, setNotice] = useState("");
+  const [page, setPage] = useState(1);
+  const [sort, setSort] = useState("updated");
+  const requestNumber = useRef(0);
 
   const load = useCallback(async () => {
     try {
@@ -35,40 +44,38 @@ export function ManageReuseListings() {
     } catch (cause) {
       setState(cause instanceof ReuseApiError && cause.status === 403 ? "permission" : "error");
     }
-  }, [params, pathname, router]);
+  }, [params, pathname, router, page, sort]);
 
   useEffect(() => {
     queueMicrotask(() => void load());
   }, [load]);
+  useEffect(() => { getCategoryConfiguration("reuse").then((config) => setCategories(categoryOptions(config))).catch(() => {}); }, []);
 
   const query = params.get("q")?.trim() ?? "";
-  const rawStatus = params.get("status") ?? "all";
-  const status = rawStatus === "draft" || reuseStatuses.includes(rawStatus as (typeof reuseStatuses)[number]) ? rawStatus : "all";
+  const status = params.get("section") ?? "all";
   const rawCondition = params.get("condition") ?? "all";
   const condition = reuseConditions.includes(rawCondition as (typeof reuseConditions)[number]) ? rawCondition : "all";
   const category = params.get("category") ?? "all";
   const min = parseMoney(params.get("min"));
   const max = parseMoney(params.get("max"));
-  const categories = useMemo(() => [...new Set(records.map((item) => item.category))].sort(), [records]);
-  const filtered = useMemo(() => records.filter((item) => {
-    if (query && !`${item.title} ${item.category} ${item.brand ?? ""} ${item.model ?? ""}`.toLowerCase().includes(query.toLowerCase())) return false;
-    if (status === "draft" ? item.lifecycle !== "draft" : status !== "all" && (item.lifecycle === "draft" || item.status !== status)) return false;
-    if (condition !== "all" && item.condition !== condition) return false;
-    if (category !== "all" && item.category !== category) return false;
-    if (min !== undefined && item.askingPrice < min) return false;
-    if (max !== undefined && item.askingPrice > max) return false;
-    return true;
-  }), [category, condition, max, min, query, records, status]);
-  const requestedPage = Math.max(1, Number.parseInt(params.get("page") ?? "1", 10) || 1);
-  const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
-  const page = Math.min(requestedPage, pageCount);
-  const visible = filtered.slice((page - 1) * pageSize, page * pageSize);
+  const filtered = records;
+  const pageCount = Math.max(1, Math.ceil(total / pageSize));
+  const visible = filtered;
 
   function update(values: Record<string, string | undefined>) {
     const next = new URLSearchParams(params.toString());
     Object.entries(values).forEach(([key, value]) => value && value !== "all" ? next.set(key, value) : next.delete(key));
+    setPage(1);
     if (!("page" in values)) next.delete("page");
     router.replace(`${pathname}${next.size ? `?${next}` : ""}`);
+  }
+
+  async function act(item: ReuseListing, action: "publish" | "deactivate" | "reactivate" | "remove") {
+    if (busy || !window.confirm(action === "remove" ? `Remove the unused draft ${item.title}? This withdraws it from your workspace while preserving its audit record.` : `${action} ${item.title}?`)) return;
+    setBusy(item.id); setNotice("");
+    try { if (action === "remove") await removeReuseDraft(item.id, item.version ?? 1); else await changeReuseListingStatus(item.id, item.version ?? 1, action); await load(); setNotice("Listing updated."); }
+    catch (cause) { setNotice(cause instanceof Error ? cause.message : "Listing could not be updated."); }
+    finally { setBusy(""); }
   }
 
   if (state === "loading") return <PublicShell><div className="reuse-management page-container"><SkeletonTable columns={6} label="Loading your Reuse listings"/></div></PublicShell>;
@@ -88,29 +95,30 @@ export function ManageReuseListings() {
           <div className="reuse-management-filters__heading"><div><p className="section-kicker">Find listings</p><h2 id="listing-filters-title">Search and filters</h2></div>{params.size > 0 && <button type="button" onClick={() => router.replace(pathname)}>Clear all</button>}</div>
           <form onSubmit={(event) => { event.preventDefault(); const form = new FormData(event.currentTarget); update({ q: String(form.get("q") ?? "").trim() || undefined, min: String(form.get("min") ?? "").trim() || undefined, max: String(form.get("max") ?? "").trim() || undefined }); }}>
             <label className="is-wide">Search title, category, brand, or model<input name="q" type="search" defaultValue={query} placeholder="Search your Reuse listings" /></label>
-            <label>Status<select value={status} onChange={(event) => update({ status: event.target.value })}><option value="all">All statuses</option><option value="draft">Draft</option>{reuseStatuses.map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
-            <label>Category<select value={categories.includes(category) ? category : "all"} onChange={(event) => update({ category: event.target.value })}><option value="all">All categories</option>{categories.map((item) => <option key={item}>{item}</option>)}</select></label>
+            <label>Sort<select value={sort} onChange={(event) => setSort(event.target.value)}><option value="updated">Recently updated</option><option value="newest">Newest created</option><option value="oldest">Oldest created</option><option value="price_asc">Price low to high</option><option value="price_desc">Price high to low</option><option value="title">Title</option></select></label>
+            <label>Category<select value={category} onChange={(event) => update({ category: event.target.value })}><option value="all">All categories</option>{categories.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
             <label>Condition<select value={condition} onChange={(event) => update({ condition: event.target.value })}><option value="all">All conditions</option>{reuseConditions.map((item) => <option key={item}>{item}</option>)}</select></label>
+            <label>Negotiability<select value={params.get("negotiable") ?? "all"} onChange={(event) => update({ negotiable: event.target.value })}><option value="all">Any</option><option value="true">Negotiable</option><option value="false">Fixed price</option></select></label>
             <label>Minimum asking price<input name="min" type="number" min="0" step="1" defaultValue={min ?? ""} /></label>
             <label>Maximum asking price<input name="max" type="number" min="0" step="1" defaultValue={max ?? ""} /></label>
             <button className="button button--secondary" type="submit">Apply search and price</button>
           </form>
-          <p className="reuse-management-count" role="status">Showing {visible.length} of {filtered.length} matching seller listing{filtered.length === 1 ? "" : "s"}</p>
         </section>
+
+        <div className="seller-products-toolbar reuse-management-toolbar"><p className="reuse-management-count" role="status">Showing {visible.length} of {total} matching seller listing{total === 1 ? "" : "s"}</p><div className="seller-products-view" role="group" aria-label="Listing view"><button type="button" aria-pressed={view === "list"} className={view === "list" ? "is-active" : ""} onClick={() => setView("list")}><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7"><path d="M3 5h14M3 10h14M3 15h14" /></svg> List</button><button type="button" aria-pressed={view === "grid"} className={view === "grid" ? "is-active" : ""} onClick={() => setView("grid")}><svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7"><rect x="3" y="3" width="6" height="6" rx="1" /><rect x="11" y="3" width="6" height="6" rx="1" /><rect x="3" y="11" width="6" height="6" rx="1" /><rect x="11" y="11" width="6" height="6" rx="1" /></svg> Grid</button></div></div>
 
         <section className="reuse-management-results" aria-labelledby="listing-results-title">
           <div className="dashboard-section-title"><div><p className="section-kicker">Current records</p><h2 id="listing-results-title">Your Reuse listings</h2></div><p>Condition, listing status, and availability are separate fields.</p></div>
-          {visible.length ? <div className="reuse-management-list">{visible.map((item) => <ListingRow key={item.id} item={item} />)}</div> : <div className="reuse-management-empty"><h3>{records.length ? "No listings match these filters" : "No Reuse listings yet"}</h3><p>{records.length ? "Clear or change the active filters to see other seller records." : "Create a draft or published listing to begin managing it here."}</p>{!records.length && <Link className="button button--primary" href="/reuse/sell/new">Create listing</Link>}</div>}
-          {filtered.length > pageSize && <nav className="reuse-pagination" aria-label="Listing pages"><button type="button" disabled={page === 1} onClick={() => update({ page: String(page - 1) })}>Previous</button><span>Page {page} of {pageCount}</span><button type="button" disabled={page === pageCount} onClick={() => update({ page: String(page + 1) })}>Next</button></nav>}
+          {visible.length ? <div className={view === "grid" ? "reuse-management-list reuse-management-list--grid" : "reuse-management-list"}>{visible.map((item) => <ListingRow key={item.id} item={item} onAction={act} busy={busy === item.id} />)}</div> : <div className="reuse-management-empty"><h3>{counts?.all ? "No listings match these filters" : "No Reuse listings yet"}</h3><p>{counts?.all ? "Clear or change the active filters to see other seller records." : "Create a draft or published listing to begin managing it here."}</p>{!counts?.all && <Link className="button button--primary" href="/reuse/sell/new">Create listing</Link>}</div>}
+          {total > pageSize && <nav className="reuse-pagination" aria-label="Listing pages"><button type="button" disabled={page === 1} onClick={() => setPage(page - 1)}>Previous</button><span>Page {page} of {pageCount}</span><button type="button" disabled={page === pageCount} onClick={() => setPage(page + 1)}>Next</button></nav>}
         </section>
 
-        <section className="reuse-bulk-boundary" aria-labelledby="bulk-boundary-title"><p className="section-kicker">Bulk operations</p><h2 id="bulk-boundary-title">No supported bulk action</h2><p>The repository has no Reuse bulk-operation preview, confirmation, per-record result, operation history, or state-checked rollback service. Selection controls are withheld so the interface does not imply an unsafe operation is available.</p></section>
       </main>
     </PublicShell>
   );
 }
 
-function ListingRow({ item }: { item: ReuseListing }) {
+function ListingRow({ item, onAction, busy }: { item: ReuseListing; onAction: (item: ReuseListing, action: "publish" | "deactivate" | "reactivate" | "remove") => void; busy: boolean }) {
   const image = item.media[0];
   const editable = item.lifecycle === "draft" || item.status === "Active";
   return <article className="reuse-management-row"><div className="reuse-management-row__image">{image?.src ? <Image src={image.src} alt={image.alt} fill sizes="80px" unoptimized /> : <span>No image</span>}</div><div className="reuse-management-row__main"><div><span className="reuse-management-status">{item.lifecycle === "draft" ? "Draft" : item.status}</span><span>{item.availability}</span></div><h3>{item.title || "Untitled listing"}</h3><p>{item.category} · {item.condition}</p></div><dl><div><dt>Asking price</dt><dd>{money.format(item.askingPrice)}</dd></div><div><dt>Listed</dt><dd><time dateTime={item.createdAt}>{date.format(new Date(item.createdAt))}</time></dd></div></dl><div className="reuse-management-row__actions">{item.lifecycle !== "draft" && item.status !== "Removed" && <Link href={`/reuse/${item.id}`}>View listing</Link>}{editable ? <Link href={`/reuse/sell/${item.id}/edit`}>Edit listing</Link> : <span title="No supported edit contract exists for this lifecycle state">Editing unavailable</span>}</div></article>;

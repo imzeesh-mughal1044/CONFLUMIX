@@ -11,6 +11,7 @@ import { readReuseOffers, reuseOfferEvent } from "@/services/reuse-offers";
 import { allReuseListings, reuseListingEvent } from "@/services/reuse";
 import { getCategoryConfiguration } from "@/services/category-configuration";
 import type { ReuseListing, ReuseOffer } from "@/types/reuse";
+import { ReuseAnalyticsPanel } from "./reuse-analytics-panel";
 
 type DashboardState =
   | { kind: "loading" }
@@ -24,6 +25,7 @@ type DashboardState =
       configured: boolean;
       categories: string[];
       listings: ReuseListing[];
+      listingCounts: ReuseManagementCounts;
       offers: ReuseOffer[];
     }
   | { kind: "error" };
@@ -119,11 +121,11 @@ export function ReuseSellerDashboard() {
 
 function DashboardContent({ state }: { state: Extract<DashboardState, { kind: "ready" }> }) {
   const summary = useMemo(() => ({
-    active: state.listings.filter((item) => (item.lifecycle ?? "published") === "published" && item.status === "Active").length,
-    drafts: state.listings.filter((item) => item.lifecycle === "draft").length,
-    reserved: state.listings.filter((item) => (item.lifecycle ?? "published") === "published" && item.status === "Reserved").length,
+    active: state.listingCounts.published,
+    drafts: state.listingCounts.drafts,
+    reserved: state.listingCounts.reserved,
     pendingOffers: state.offers.filter((offer) => offer.status === "pending").length,
-  }), [state.listings, state.offers]);
+  }), [state.listingCounts, state.offers]);
   const recent = useMemo(
     () => [...state.listings].sort((a, b) => (b.updatedAt ?? b.createdAt).localeCompare(a.updatedAt ?? a.createdAt)).slice(0, 5),
     [state.listings],
@@ -134,7 +136,7 @@ function DashboardContent({ state }: { state: Extract<DashboardState, { kind: "r
       <main className="seller-dashboard reuse-dashboard page-container">
         <header className="seller-dashboard__header">
           <div>
-            <p className="section-kicker">Shared Seller Center · Reuse</p>
+            <p className="section-kicker">RELAY Seller Center</p>
             <h1>{state.store.name}</h1>
             <p>Manage your saved RELAY listings and review the available seller activity.</p>
           </div>
@@ -161,7 +163,7 @@ function DashboardContent({ state }: { state: Extract<DashboardState, { kind: "r
         <div className="prototype-banner" role="note"><strong>Evidence scope</strong><span>Listing counts use saved RELAY records. Pending offers still come from this browser&apos;s prototype records.</span></div>
 
         <section aria-labelledby="reuse-summary-title">
-          <div className="dashboard-section-title"><div><p className="section-kicker">Seller scope</p><h2 id="reuse-summary-title">At a glance</h2></div><p>Current records for {state.session.email}</p></div>
+          <div className="dashboard-section-title"><div><p className="section-kicker">Listing management</p><h2 id="reuse-summary-title">At a glance</h2></div><Link href="/dashboard/reuse/listings">Manage listings</Link></div>
           <div className="metric-grid reuse-metric-grid">
             <Metric label="Seller" value={state.sellerName} detail="Account profile" />
             <Metric label="Store status" value={state.store.status} detail="Persisted shop record" />
@@ -175,24 +177,20 @@ function DashboardContent({ state }: { state: Extract<DashboardState, { kind: "r
           </div>
         </section>
 
+        <ReuseAnalyticsPanel />
+
         <div className="dashboard-columns">
           <div className="dashboard-stack">
             <Panel kicker="Listings" title="Recent seller records" action={state.configured ? <Link href="/reuse/sell/new">Create listing</Link> : undefined}>
               {recent.length ? <ul className="dashboard-list">{recent.map((item) => <li key={item.id}><div><strong>{item.title || "Untitled listing"}</strong><span>{item.lifecycle === "draft" ? "Draft" : item.status} · {item.category}</span><time dateTime={item.updatedAt ?? item.createdAt}>{date.format(new Date(item.updatedAt ?? item.createdAt))}</time></div><Link href={item.lifecycle === "draft" ? `/reuse/sell/${item.id}/edit` : `/reuse/${item.id}`}>{item.lifecycle === "draft" ? "Continue editing" : "View listing"}</Link></li>)}</ul> : <Empty text="No seller-owned Reuse listings are stored for this account." />}
             </Panel>
-            <Panel kicker="Attention" title="Listing issues and expiry alerts">
-              <Empty text="No validation, moderation, or expiry service exists for Reuse listings. No issue or expiry alert is inferred from listing age or draft state." />
-            </Panel>
           </div>
           <aside className="dashboard-stack">
-            <Panel kicker="Offers" title="Offer activity">
-              {summary.pendingOffers ? <p className="dashboard-empty"><strong>{summary.pendingOffers}</strong> pending offer{summary.pendingOffers === 1 ? "" : "s"} recorded for this seller. A seller-wide offer-management route is not implemented; open an offer from its existing private status link.</p> : <Empty text="No pending seller offers are recorded in this browser." />}
-            </Panel>
-            <Panel kicker="Transactions" title="Reservations and handovers"><Empty text="No authoritative Reuse reservation, completed transaction, schedule, or handover activity is available." /></Panel>
-            <Panel kicker="Analytics" title="Reuse performance" action={<Link href="/dashboard/reuse/analytics">View evidence</Link>}><Empty text="Transaction-dependent and undefined metrics remain unavailable. The analytics page shows traceable listing and asking-price evidence only." /></Panel>
-            <Panel kicker="Activity" title="Event history"><Empty text="There is no Reuse activity-event service. Listing records above use their stored timestamps; no sale or handover events are fabricated." /></Panel>
+            <Panel kicker="Offers" title="Offer activity"><p className="dashboard-empty">{summary.pendingOffers ? `${summary.pendingOffers} pending offer${summary.pendingOffers === 1 ? "" : "s"} in this browser's prototype records.` : "No pending offers are recorded in this browser."} Offer counts are separate from persisted listing analytics.</p></Panel>
+            <Panel kicker="Next steps" title="Manage your store" action={<Link href="/dashboard/seller-center/reuse/categories">Categories</Link>}><p className="dashboard-empty">Update your store details and configured RELAY categories as your inventory changes.</p></Panel>
           </aside>
         </div>
+        <details className="reuse-dashboard__settings" id="reuse-shop-configuration"><summary>RELAY shop configuration</summary><ReuseShopConfig initial={state.store} configured={state.configured}/></details>
       </main>
     </PublicShell>
   );

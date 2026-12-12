@@ -22,6 +22,11 @@ app = FastAPI(
 )
 
 
+@app.post("/v1/reuse/seller-dashboard-analysis")
+def analyze_reuse_seller_dashboard(payload: ReuseSellerRequest) -> dict:
+    return analyze_reuse_seller(payload)
+
+
 class PublisherSummaryRequest(BaseModel):
     """Publisher-owned task records selected by the ASP.NET Core API."""
 
