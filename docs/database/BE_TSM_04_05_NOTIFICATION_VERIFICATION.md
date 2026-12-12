@@ -1,5 +1,7 @@
 # BE-TSM-04/05 notification investigation - 2026-12-10
 
+> **2026-12-12 integration update:** The historical missing shared-consumer finding below is superseded by the [shared notification handover](SHARED_NOTIFICATION_HANDOVER.md). Existing FORGE null-mode rows are now classified as `forge` on read, and the shared header/page use the persistent API. The hosted reference-code limitation and the need for authenticated FORGE recipient acceptance remain.
+
 ## Migration completion follow-up
 
 The user authorized completing the two reference codes through the approved migration workflow. Inspection of `supabase/README.md` and `docs/database/MIGRATION_PLAN.md` requires reviewed migrations, hosted-history preflight and migration-capable access; the API role is not the migration role. This machine has no authenticated Supabase migration connector, installed/authenticated CLI, linked CLI metadata, migration credential, or configured Supabase access-token environment variable. The existing local User Secrets contain API runtime configuration only. Existing optional WSL tooling is unavailable here. Do not change the API login or grant it migration access.

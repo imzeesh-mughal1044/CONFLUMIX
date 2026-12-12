@@ -56,9 +56,10 @@ public static class NotificationEndpoints
             return Results.BadRequest(new{error="Invalid notification filter."});
         await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
         await using var command=new NpgsqlCommand("""
-            SELECT id,mode,type_code,title,body,entity_type,entity_id,deep_link,read_at,created_at,
+            SELECT id,CASE WHEN mode IS NULL AND entity_type IN ('task','task_proposal','task_assignment') THEN 'forge' ELSE coalesce(mode,'account') END AS source_mode,type_code,title,body,entity_type,entity_id,deep_link,read_at,created_at,
               count(*) OVER() FROM app.notification
-            WHERE recipient_user_id=@recipient AND (@mode='' OR mode=@mode)
+            WHERE recipient_user_id=@recipient AND (@mode='' OR
+              CASE WHEN mode IS NULL AND entity_type IN ('task','task_proposal','task_assignment') THEN 'forge' ELSE coalesce(mode,'account') END=@mode)
             ORDER BY created_at DESC,id DESC LIMIT @size OFFSET @offset
             """,connection);
         command.Parameters.AddWithValue("recipient",resolved.User!.Value);
@@ -70,15 +71,22 @@ public static class NotificationEndpoints
         while(await reader.ReadAsync(ct))
         {
             total=reader.GetInt64(10);
-            items.Add(new{id=reader.GetGuid(0),mode=reader.IsDBNull(1)?"account":reader.GetString(1),
+            items.Add(new{id=reader.GetGuid(0),mode=reader.GetString(1),
                 type=reader.GetString(2),title=reader.GetString(3),body=reader.IsDBNull(4)?null:reader.GetString(4),
                 entityType=reader.IsDBNull(5)?null:reader.GetString(5),
                 entityId=reader.IsDBNull(6)?(Guid?)null:reader.GetGuid(6),
-                href=reader.IsDBNull(7)?null:reader.GetString(7),
+                href=reader.IsDBNull(7)?null:SafeInternalLink(reader.GetString(7)),
                 readAt=reader.IsDBNull(8)?(DateTime?)null:reader.GetDateTime(8),
                 createdAt=reader.GetDateTime(9)});
         }
         return Results.Ok(new{items,total,page,pageSize=size});
+    }
+    private static string? SafeInternalLink(string value)
+    {
+        if (!value.StartsWith('/') || value.StartsWith("//") || value.Contains('\\') ||
+            value.Any(char.IsControl) || value.Contains("%2f",StringComparison.OrdinalIgnoreCase) ||
+            value.Contains("%5c",StringComparison.OrdinalIgnoreCase)) return null;
+        return value;
     }
     private static async Task<IResult> Count(ClaimsPrincipal principal,ProfileStore profiles,
         ConflumixDatabase db,CancellationToken ct)
