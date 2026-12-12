@@ -1,5 +1,13 @@
 # CONFLUMIX Frontend Flow
 
+## RELAY seller dashboard analytics (2026-12-12)
+
+`/dashboard/reuse` keeps the shared Seller Center shell, presents persisted store identity and six actionable listing counts, then renders the reusable RELAY analytics panel before recent records and the collapsed shop editor. `/dashboard/reuse/analytics` renders the same panel in the dedicated route. Date controls affect creation activity only; the charts retain axes and messages for empty and failed analytical responses. Count and price labels never imply sales or payments. [Evidence](database/BE_RUS_03_VERIFICATION.md).
+
+## BE-RUS-03 seller management (2026-12-12)
+
+`/dashboard/reuse/listings` uses TROVE-style section pills and list/grid controls over a single seller-scoped backend page. URL search/filter sections, sort, counts, paging and publish/deactivate/reactivate/unused-draft removal actions are wired to the RELAY API; `/dashboard/reuse` reads genuine section counts. Reserved/sold remain empty until transaction workflows produce records. [Verification and acceptance limits](database/BE_RUS_03_VERIFICATION.md).
+
 ## BE-RUS-01 seller and category flow (2026-12-11)
 
 `/become-a-seller` retains the shared persisted draft for first-mode onboarding and now offers an additional marketplace store form to a completed seller whose other mode is inactive. The form reuses the existing identity and sends only new store details to the authenticated API. `/dashboard/seller-center/reuse/categories` uses the shared category editor and server-persisted RELAY taxonomy/configuration. After completion it opens `/dashboard/reuse`; the dashboard and RELAY listing form read the persisted category setup. Listing records remain browser-local pending BE-RUS-02. See [verification](database/BE_RUS_01_VERIFICATION.md).
@@ -273,3 +281,7 @@ The RELAY create/edit form orders photos by drag and Alt+arrow keyboard movement
 2026-12-12: The photo grid now shows only a cover badge on the first image and a delete icon on hover, keyboard focus, or touch. Drag and Alt+arrow keyboard ordering remain; the move and Set as cover buttons were removed from the tile layout.
 
 2026-12-12: Publishing a RELAY listing, choosing Publish on an unchanged published edit, and using Back now return to Manage RELAY Listings inside Shop Manager. The public buyer detail remains accessible through the manager's View listing action.
+
+### RELAY dashboard graph correction (2026-12-12)
+
+The existing seller analytics API feeds Recharts area, donut, category-column and condition-radial views on both RELAY seller routes. Date selection still filters listing creation activity only. Empty data retains chart framing and is distinct from service errors. Store Settings uses the URL fragment for its sidebar active state. See [verification](database/BE_RUS_03_VERIFICATION.md).

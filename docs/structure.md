@@ -1,5 +1,13 @@
 # CONFLUMIX - Repository Structure
 
+## RELAY seller dashboard analytics (2026-12-12)
+
+`apps/api/ReuseListingEndpoints.cs` now forwards bounded, owner-scoped RELAY listing observations to `services/analytics/src/reuse_seller.py` through the existing internal analytics gateway. `apps/web/src/components/reuse/reuse-analytics-panel.tsx` and `services/reuse-seller-analytics.ts` are shared by the RELAY dashboard and its dedicated analytics route. No schema migration or chart dependency was added. [Evidence](database/BE_RUS_03_VERIFICATION.md).
+
+## BE-RUS-03 seller listing management (2026-12-12)
+
+`apps/api/ReuseListingEndpoints.cs` now provides seller-scoped management retrieval and status actions over existing private RELAY tables. `apps/web/src/services/reuse-listing-api.ts` maps the typed response; `components/reuse/manage-reuse-listings.tsx` and `reuse-seller-dashboard.tsx` render the seller workspace. No migration was required. [Verification](database/BE_RUS_03_VERIFICATION.md).
+
 ## BE-RUS-01 additions (2026-12-11)
 
 `apps/api/SellerCategoryEndpoints.cs` serves both TROVE and RELAY category configuration through one mode-aware implementation; `SellerShopEndpoints.cs` adds account-scoped marketplace participation reads and second-mode activation. `apps/web/src/components/seller/category-configuration-page.tsx` is the shared typed editor, used by the existing RELAY category route. `supabase/migrations/20261211123446_be_rus_01_category_configuration.sql` enables the shared private configuration table for RELAY. [Verification and limits](database/BE_RUS_01_VERIFICATION.md).
@@ -229,3 +237,5 @@ The publisher dashboard links a positive persisted proposal count to the UUID-ba
 
 `apps/api/ReuseListingEndpoints.cs` owns private RELAY authoring and `ReusePublicListingEndpoints.cs` owns active public detail/media. `apps/web/src/services/reuse-listing-api.ts` adapts the existing RELAY form and management pages to the API. `apps/web/src/app/reuse/sell/layout.tsx` mounts the shared Seller Center for create/edit. See [verification](database/BE_RUS_02_VERIFICATION.md).
 The 2026-12-11 RELAY listing refinement adds `payment_methods` to the private listing record and create/edit API. The form adapts this field as seller-declared COD/Safepay options and uses the existing media order endpoint for photo cover/order changes. RELAY checkout remains a separate unimplemented workflow.
+
+2026-12-12 RELAY chart presentation: apps/web now depends on Recharts for the shared RELAY seller analytics panel; four persisted listing datasets and their API/Python ownership boundaries are unchanged. See [BE-RUS-03 verification](database/BE_RUS_03_VERIFICATION.md).

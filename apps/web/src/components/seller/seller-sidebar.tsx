@@ -33,6 +33,8 @@ export function SellerSidebar({ marketplace }: { marketplace: Mode }) {
   const [storeId, setStoreId] = useState("");
   const [ordersCount, setOrdersCount] = useState(0);
   const [unreadCount, setUnreadCount] = useState(0);
+  const [fragment, setFragment] = useState("");
+  useEffect(() => { const sync = () => setFragment(window.location.hash); sync(); window.addEventListener("hashchange", sync); return () => window.removeEventListener("hashchange", sync); }, [pathname]);
   useEffect(() => {
     let active = true;
     void (marketplace === "reuse" ? getOwnReuseStore() : getOwnStore()).then((value) => { if (active) { setStore(value.name); setStoreId(value.id); } }).catch(() => {});
@@ -53,6 +55,10 @@ export function SellerSidebar({ marketplace }: { marketplace: Mode }) {
   }, [marketplace]);
   const active = (href: string) => {
     const path = href.split("#")[0];
+    if (marketplace === "reuse" && path === "/dashboard/reuse") {
+      if (href.includes("#")) return pathname === path && fragment === "#reuse-shop-configuration";
+      return pathname === path && fragment !== "#reuse-shop-configuration";
+    }
     if (marketplace === "reuse" && path === "/dashboard/reuse/listings" && /^\/reuse\/sell\/[^/]+\/edit$/.test(pathname)) return true;
     return pathname === path || (path !== "/dashboard" && path !== "/dashboard/reuse" && path !== "/dashboard/new-products" && pathname.startsWith(`${path}/`));
   };

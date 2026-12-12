@@ -25,6 +25,7 @@ export const reuseStatuses = [
   "Sold",
   "Expired",
   "Removed",
+  "Transitioned",
 ] as const;
 export const reuseAvailabilityStates = [
   "Available",
@@ -40,7 +41,7 @@ export const reuseVerificationStates = [
 export type ReuseCondition = (typeof reuseConditions)[number];
 export type ReuseClassification = (typeof reuseClassifications)[number];
 export type ReuseSellerType = (typeof reuseSellerTypes)[number];
-export type ReuseStatus = (typeof reuseStatuses)[number];
+export type ReuseStatus = (typeof reuseStatuses)[number] | "Draft";
 export type ReuseAvailability = (typeof reuseAvailabilityStates)[number];
 export type ReuseVerification = (typeof reuseVerificationStates)[number];
 export type ReuseSort = "newest" | "price-low" | "price-high" | "price-reduced";

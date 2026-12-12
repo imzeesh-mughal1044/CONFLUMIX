@@ -1,5 +1,20 @@
 # DSA implementation checklist
 
+## RELAY seller listing analytics (2026-12-12)
+
+- [x] `ReuseListingEndpoints.Analytics` uses parameterized PostgreSQL owner retrieval with an existing owner B-tree index and a 10,001-row limit; index lookup/order cost is database-managed and plan-dependent. Application transfer is O(n) time/space for at most 10,000 authorized rows.
+- [x] `reuse_seller.py` uses a set to deduplicate IDs and Counters for status/category/condition, expected O(n) time and O(n) space. Decimal price sort costs O(p log p) time and O(p) space for `p` active valid prices; mean/median use exact decimal values. Pandas date grouping is library-provided over `n` timestamps, not a custom forecasting algorithm.
+- [x] React chart point/bar rendering is O(k) for bounded returned series, with the activity view displaying at most the latest 12 weekly points. No custom ranking or transaction inference was introduced.
+
+[Evidence](../database/BE_RUS_03_VERIFICATION.md).
+
+## BE-RUS-03 / seller management (2026-12-12)
+
+- [x] Fixed lifecycle section and sort allowlists in `ReuseListingEndpoints.Management` reject arbitrary SQL selectors. For constant-size sets, application selection is O(1) time/space; PostgreSQL performs database-managed indexed owner lookup, filtering, ordering and pagination over `n` seller listings. The existing owner/updated-time B-tree index was observed in hosted `EXPLAIN`; sort/filter plan cost varies with selectivity and offset.
+- [x] The API accumulates at most `k=50` page IDs/responses, O(k) application space and O(k) read calls; the database computes section counts over the seller's `n` rows. Status changes use one locked row plus optimistic version check, O(1) application space. These are database/library operations, not custom sorting algorithms.
+
+See [BE-RUS-03 verification](../database/BE_RUS_03_VERIFICATION.md).
+
 ## BE-RUS-01 / seller category configuration (2026-12-11)
 
 - [x] Reused `SellerCategoryEndpoints.ReadTaxonomy`: a `Dictionary<Guid, MutableCategory>` builds a two-level category tree from `n` ordered reference rows; expected O(n) lookup/build time and O(n) space, followed by sibling sorting O(n log n) worst case. The dictionary is library-provided and SQL supplies deterministic category/attribute order.

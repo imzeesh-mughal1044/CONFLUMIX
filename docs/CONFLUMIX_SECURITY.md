@@ -1,5 +1,13 @@
 # Conflumix Security
 
+## RELAY seller analytics boundary (2026-12-12)
+
+The new seller analytics GET requires the existing JWT, active RELAY seller participation, store and category setup. The API determines seller identity; SQL limits observations to that seller and rejects unknown/date-invalid filters. Private listing records move only from ASP.NET Core to internal FastAPI; the browser receives aggregates. The bounded source is read only and uses existing restricted database privileges. No seller ID, private business-table grant or credential is exposed to the browser. [Evidence](database/BE_RUS_03_VERIFICATION.md).
+
+## BE-RUS-03 seller listing controls (2026-12-12)
+
+Management retrieval and mutations reuse validated bearer authentication, active RELAY seller participation/store/category authorization, owner predicates, parameterized SQL, bounded inputs, fixed sort allowlist and version checks. Deactivation/reactivation lock the owned row; unused draft removal is a guarded soft withdrawal. Hosted query shape was inspected. Authenticated owner actions and a different seller's 404 read/mutation rejection passed; the temporary test listings and media were cleaned up. [Evidence](database/BE_RUS_03_VERIFICATION.md).
+
 ## BE-RUS-01 marketplace isolation (2026-12-11)
 
 Second-mode activation requires a validated bearer identity, an existing eligible seller workspace and an active different mode; it locks the owned seller row and rejects suspended/withdrawn target participation. Category reads/writes resolve the owned active participation and matching store, use mode-filtered reference IDs and a version-locked transaction. Hosted private-schema privileges were not broadened. Authenticated cross-seller and cross-mode runtime tests remain pending; see [verification](database/BE_RUS_01_VERIFICATION.md).

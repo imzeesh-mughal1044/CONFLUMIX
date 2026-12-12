@@ -1,5 +1,20 @@
 # Data Science Enhancement Implementation Checklist
 
+## RELAY seller dashboard listing evidence (2026-12-12)
+
+- [x] `reuse_seller.py` calculates reproducible seller-owned current listing state, active category/condition distributions and Decimal mean/median asking price over valid active observations. Pandas buckets actual created timestamps by Pakistan-local Monday week. The API passes only bounded, authorized private RELAY listing records.
+- [x] Dashboard and dedicated seller analytics route render four interactive charts from the same structured FastAPI result. Date range applies only to listing creation activity; current snapshot metrics are explicitly independent. Empty and failed data retain chart structure without invented points or values.
+- [ ] The assigned Data Science Enhancement Word document covers TROVE/FORGE, not a RELAY seller dashboard. PRD FR-DS-005 and Blueprint RUS-10/RUS-12/DS-03 support the implemented listing evidence. Offer, reservation, turnover, completed transaction, benchmark and price-history trend measures await authoritative later groups and definitions.
+
+See [RELAY dashboard evidence](../database/BE_RUS_03_VERIFICATION.md).
+
+## BE-RUS-03 (2026-12-12)
+
+- [x] Seller-owned persisted status counts and structured category/condition/price/negotiability fields are available from the private RELAY listing API for management and later authorized analysis.
+- [ ] Listing counts are operational database aggregation, not Python Data Science. Approved RELAY benchmark, offer, sales and impact analysis require later transaction/metric contracts and remain outside this group.
+
+See [BE-RUS-03 verification](../database/BE_RUS_03_VERIFICATION.md).
+
 ## BE-RUS-01 (2026-12-11)
 
 - [x] Persisted, mode-scoped RELAY category selections and typed custom attributes now provide structured future analytical dimensions through the shared API and private PostgreSQL tables.

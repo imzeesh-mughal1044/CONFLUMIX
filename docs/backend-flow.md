@@ -1,5 +1,13 @@
 # CONFLUMIX Backend Flow
 
+## RELAY seller dashboard analytics (2026-12-12)
+
+`GET /api/seller/reuse/listings/analytics` resolves the authorized RELAY seller and reads a bounded private listing set with a parameterized owner predicate. It validates Pakistan-local date inputs and forwards observations only to internal FastAPI `/v1/reuse/seller-dashboard-analysis`. Python returns current listing snapshot aggregates and period-based creation activity; no transaction or payment values are inferred. No migration or browser table grant was added. [Evidence](database/BE_RUS_03_VERIFICATION.md).
+
+## BE-RUS-03 seller management (2026-12-12)
+
+`GET /api/seller/reuse/listings/management` resolves the authenticated RELAY store, validates bounded filters/sort/page, then returns seller-owned listing rows and section counts. Version-checked POST deactivate/reactivate and DELETE unused draft actions preserve separate availability and historical records. The existing publication endpoint remains authoritative. No migration or direct browser table access was added. [Verification](database/BE_RUS_03_VERIFICATION.md).
+
 ## BE-RUS-01 seller and category flow (2026-12-11)
 
 The existing seller draft, identity documents, profile and per-mode store remain the onboarding source. `GET /api/seller/marketplaces` reads account-owned active modes; `POST /api/seller/marketplaces/{mode}/activate` locks the existing eligible seller, validates new store fields and creates only missing participation/store records. TROVE and RELAY category routes share the same ownership, taxonomy, custom-definition and versioned transactional save implementation, scoped by mode. Hosted migration `20261211123446_be_rus_01_category_configuration.sql` widens the private configuration mode constraint. Authenticated runtime acceptance remains pending; see [verification](database/BE_RUS_01_VERIFICATION.md).

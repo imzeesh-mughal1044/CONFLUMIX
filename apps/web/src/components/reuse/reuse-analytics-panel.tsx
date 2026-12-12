@@ -1,0 +1,81 @@
+"use client";
+
+import Link from "next/link";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, Pie, PieChart, PolarAngleAxis, RadialBar, RadialBarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { getReuseDashboardAnalytics, type ReuseDashboardAnalytics } from "@/services/reuse-seller-analytics";
+
+const money = (value: string | null) => value === null ? "No observations" : `Rs ${Number(value).toLocaleString("en-PK", { maximumFractionDigits: 2 })}`;
+const categoryColors = ["#0b5d63", "#ff6b2c", "#5375a9", "#409485", "#ac714b", "#6c8e9c", "#8d74a6", "#79a765"];
+const statusColors: Record<string, string> = { Published: "#0b7a75", Draft: "#8794a6", Reserved: "#566ac8", Sold: "#168362", Deactivated: "#a8b0b5", Expired: "#bd8647", Transitioned: "#78699b" };
+const conditionColors: Record<string, string> = { New: "#087d72", "Like New": "#159683", Good: "#4c9c77", Fair: "#d69a3b", "Needs Repair": "#e8753b", Refurbished: "#5576ad" };
+type CountRow = { label: string; count: number };
+
+export function ReuseAnalyticsPanel({ full = false }: { full?: boolean }) {
+  const [data, setData] = useState<ReuseDashboardAnalytics | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [from, setFrom] = useState("");
+  const [to, setTo] = useState("");
+  const [applied, setApplied] = useState<{ from?: string; to?: string }>({});
+  const requestId = useRef(0);
+  const load = useCallback(async (filters: { from?: string; to?: string }) => {
+    const current = ++requestId.current;
+    setLoading(true); setError("");
+    try { const result = await getReuseDashboardAnalytics(filters); if (current === requestId.current) setData(result); }
+    catch (cause) { if (current === requestId.current) { setData(null); setError(cause instanceof Error ? cause.message : "Analytics unavailable."); } }
+    finally { if (current === requestId.current) setLoading(false); }
+  }, []);
+  useEffect(() => { const activeRequest = requestId; let active = true; queueMicrotask(() => { if (active) void load({}); }); return () => { active = false; activeRequest.current++; }; }, [load]);
+  const snapshot = data?.snapshot;
+  return <section className="reuse-insights" aria-labelledby="reuse-insights-title" aria-busy={loading}>
+    <div className="dashboard-section-title"><div><p className="section-kicker">Recorded listing activity</p><h2 id="reuse-insights-title">RELAY seller analytics</h2></div>{!full && <Link href="/dashboard/reuse/analytics">View analytics</Link>}</div>
+    <p className="reuse-insights__description">Current listing states and asking prices are seller scoped. Date filters apply to listing creation activity only; asking prices are not sale value.</p>
+    <form className="reuse-insights__filters" onSubmit={(event) => { event.preventDefault(); if (from && to && from > to) { setError("From date must be on or before To date."); return; } const filters = { from: from || undefined, to: to || undefined }; setApplied(filters); void load(filters); }}>
+      <label>From date<input type="date" value={from} max={to || undefined} onChange={(event) => setFrom(event.target.value)} /></label>
+      <label>To date<input type="date" value={to} min={from || undefined} onChange={(event) => setTo(event.target.value)} /></label>
+      <button className="button button--secondary" type="submit" disabled={loading}>Apply date range</button>
+      {(applied.from || applied.to) && <button className="button button--secondary" type="button" onClick={() => { setFrom(""); setTo(""); setApplied({}); void load({}); }}>Clear</button>}
+    </form>
+    {loading && <p className="reuse-insights__state" role="status">Loading recorded RELAY analytics…</p>}
+    {error && <div className="reuse-insights__state is-error" role="alert"><span>{error}</span><button type="button" onClick={() => void load(applied)}>Retry</button></div>}
+    {!loading && !error && data?.status === "no_data" && <p className="reuse-insights__state" role="status">No seller listings have been recorded yet. Chart structure remains available.</p>}
+    <div className="reuse-insights__kpis" aria-label="Listing analysis indicators">
+      <Kpi label="Available listings" value={snapshot ? snapshot.available.toLocaleString("en-PK") : "—"} detail="Active and available now" />
+      <Kpi label="Average asking price" value={snapshot ? money(snapshot.averageAskingPrice) : "—"} detail={snapshot ? `${snapshot.askingPriceSample} active price observations` : "Active listings only"} />
+      <Kpi label="Median asking price" value={snapshot ? money(snapshot.medianAskingPrice) : "—"} detail="Active listings only" />
+    </div>
+    <div className="reuse-insights__charts">
+      <ActivityChart points={data?.charts.weeklyListingActivity ?? []} message={error ? "Analytics unavailable" : loading ? "Loading observations…" : "No listings recorded for this period"} />
+      <StatusChart rows={data?.charts.statusDistribution ?? []} message={error ? "Analytics unavailable" : "No listing states recorded"} />
+      <CategoryChart rows={data?.charts.categoryDistribution ?? []} message={error ? "Analytics unavailable" : "No active listings recorded"} />
+      <ConditionChart rows={data?.charts.conditionDistribution ?? []} message={error ? "Analytics unavailable" : "No active conditions recorded"} />
+    </div>
+    {full && <p className="reuse-insights__footnote">{data?.definitions.activity ?? "Listing activity is grouped by Pakistan-local week."} {data?.definitions.askingPrice ?? "Asking prices are not completed transaction values."} Completed resale, negotiation, reservation, and time-to-sale analysis await authoritative RELAY transaction workflows.</p>}
+  </section>;
+}
+
+function Kpi({ label, value, detail }: { label: string; value: string; detail: string }) { return <article><span>{label}</span><strong>{value}</strong><small>{detail}</small></article>; }
+
+function ActivityChart({ points, message }: { points: { week: string; count: number }[]; message: string }) {
+  const visible = points.slice(-16);
+  return <figure className="reuse-insights__chart"><h3>Listing activity over time</h3><p className="reuse-insights__chart-subtitle">Listings created per Pakistan-local week</p><div className="reuse-insights__plot" role="img" aria-label={`Listing activity: ${visible.map((point) => `${point.week}, ${point.count}`).join("; ") || message}`}><ResponsiveContainer width="100%" height={195}><AreaChart data={visible} margin={{ top: 12, right: 14, left: -14, bottom: 2 }}><defs><linearGradient id="reuseActivityFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#0b7a75" stopOpacity={0.24}/><stop offset="100%" stopColor="#0b7a75" stopOpacity={0.02}/></linearGradient></defs><CartesianGrid stroke="#e4eaeb" strokeDasharray="3 5" vertical={false}/><XAxis dataKey="week" tickFormatter={(value: string) => new Date(`${value}T00:00:00`).toLocaleDateString("en-PK", { day: "numeric", month: "short" })} tick={{ fontSize: 11, fill: "#607173" }} tickLine={false} axisLine={false} minTickGap={24}/><YAxis allowDecimals={false} domain={[0, Math.max(1, ...visible.map((point) => point.count))]} allowDataOverflow ticks={visible.length === 1 && visible[0].count === 1 ? [0, 1] : undefined} tick={{ fontSize: 11, fill: "#607173" }} tickLine={false} axisLine={false} width={35}/><Tooltip labelFormatter={(label) => `Week of ${label}`} formatter={(value) => [`${value} listings`, "Created"]} contentStyle={{ borderRadius: 10, border: "1px solid #dde4e5" }}/><Area isAnimationActive={false} type="linear" dataKey="count" stroke="#0b5d63" strokeWidth={3} fill="url(#reuseActivityFill)" dot={{ r: 4, fill: "#0b5d63", stroke: "#fff", strokeWidth: 2 }} activeDot={{ r: 6 }}/></AreaChart></ResponsiveContainer>{!visible.length && <EmptyOverlay message={message}/>}</div><figcaption>{visible.length === 1 ? `One observed week: ${visible[0].week} · ${visible[0].count} listing${visible[0].count === 1 ? "" : "s"}` : "Counts, not asking prices or sales"}</figcaption></figure>;
+}
+
+function StatusChart({ rows, message }: { rows: CountRow[]; message: string }) {
+  const used = rows.filter((row) => row.count > 0);
+  const total = used.reduce((sum, row) => sum + row.count, 0);
+  return <figure className="reuse-insights__chart"><h3>Listing status distribution</h3><p className="reuse-insights__chart-subtitle">Current seller listing states</p><div className="reuse-insights__donut-layout"><div className="reuse-insights__donut" role="img" aria-label={`Listing statuses: ${used.map((row) => `${row.label} ${row.count}`).join(", ") || message}`}><ResponsiveContainer width="100%" height={188}><PieChart><Pie isAnimationActive={false} data={used} dataKey="count" nameKey="label" startAngle={90} endAngle={-270} innerRadius={58} outerRadius={82} paddingAngle={used.length > 1 ? 2 : 0} stroke={used.length > 1 ? "#fff" : "none"} strokeWidth={used.length > 1 ? 2 : 0}>{used.map((row) => <Cell key={row.label} fill={statusColors[row.label] ?? "#84939b"}/>)}</Pie><Tooltip formatter={(value, name) => [`${value} listings (${total ? Math.round(Number(value) / total * 100) : 0}%)`, name]} contentStyle={{ borderRadius: 10, border: "1px solid #dde4e5" }}/></PieChart></ResponsiveContainer><div className="reuse-insights__donut-total"><strong>{total}</strong><span>listings</span></div>{!total && <EmptyOverlay message={message}/>}</div><ul className="reuse-insights__legend">{rows.map((row) => <li key={row.label}><i style={{ background: statusColors[row.label] ?? "#84939b" }}/><span>{row.label}</span><strong>{row.count}</strong><small>{total ? `${Math.round(row.count / total * 100)}%` : "0%"}</small></li>)}</ul></div><figcaption>Genuine current status counts</figcaption></figure>;
+}
+
+function CategoryChart({ rows, message }: { rows: CountRow[]; message: string }) {
+  const used = rows.filter((row) => row.count > 0);
+  return <figure className="reuse-insights__chart"><h3>Listings by category</h3><p className="reuse-insights__chart-subtitle">Current published listings</p><div className="reuse-insights__plot reuse-insights__plot--scroll" role="img" aria-label={`Categories: ${used.map((row) => `${row.label} ${row.count}`).join(", ") || message}`}><div style={{ minWidth: used.length > 6 ? used.length * 78 : "100%", height: 195 }}><ResponsiveContainer width="100%" height="100%"><BarChart data={used} margin={{ top: 24, right: 10, left: -14, bottom: 0 }} barCategoryGap={used.length === 1 ? "76%" : "22%"}><CartesianGrid stroke="#e4eaeb" strokeDasharray="3 5" vertical={false}/><XAxis dataKey="label" tick={{ fontSize: 10, fill: "#607173" }} tickLine={false} axisLine={false} interval={0} tickFormatter={(value: string) => value.length > 12 ? `${value.slice(0, 11)}…` : value}/><YAxis allowDecimals={false} domain={[0, Math.max(1, ...used.map((row) => row.count))]} allowDataOverflow ticks={used.length === 1 && used[0].count === 1 ? [0, 1] : undefined} tick={{ fontSize: 11, fill: "#607173" }} tickLine={false} axisLine={false} width={35}/><Tooltip formatter={(value) => [`${value} listings`, "Published"]} contentStyle={{ borderRadius: 10, border: "1px solid #dde4e5" }}/><Bar isAnimationActive={false} dataKey="count" radius={[6, 6, 0, 0]} barSize={used.length === 1 ? 52 : undefined} maxBarSize={56} label={{ position: "top", fill: "#33494a", fontSize: 11 }}>{used.map((row, index) => <Cell key={row.label} fill={categoryColors[index % categoryColors.length]}/>)}</Bar></BarChart></ResponsiveContainer></div>{!used.length && <EmptyOverlay message={message}/>}</div><figcaption>{used.length > 6 ? "Scroll horizontally to see all categories" : "Actual published listing counts"}</figcaption></figure>;
+}
+
+function ConditionChart({ rows, message }: { rows: CountRow[]; message: string }) {
+  const total = rows.reduce((sum, row) => sum + row.count, 0);
+  return <figure className="reuse-insights__chart"><h3>Product condition distribution</h3><p className="reuse-insights__chart-subtitle">Share of current published listings</p><div className="reuse-insights__conditions" role="img" aria-label={`Conditions: ${rows.map((row) => `${row.label} ${row.count}`).join(", ") || message}`}>{rows.map((row) => { const percent = total ? row.count / total * 100 : 0; return <div className="reuse-insights__condition" key={row.label} title={`${row.label}: ${row.count} listings, ${Math.round(percent)}%`}><RadialBarChart width={54} height={54} cx={27} cy={27} innerRadius={17} outerRadius={25} startAngle={90} endAngle={-270} data={[{ value: percent, fill: conditionColors[row.label] ?? "#778b90" }]}><PolarAngleAxis type="number" domain={[0, 100]} tick={false}/><RadialBar isAnimationActive={false} dataKey="value" background={{ fill: "#edf1f1" }} cornerRadius={6}/></RadialBarChart><span>{row.label}<small>{row.count} listing{row.count === 1 ? "" : "s"}</small></span><strong>{Math.round(percent)}%</strong></div>; })}{!total && <p className="reuse-insights__condition-empty" role="status">{message}</p>}</div><figcaption>Each arc is its share of {total} applicable listing{total === 1 ? "" : "s"}</figcaption></figure>;
+}
+
+function EmptyOverlay({ message }: { message: string }) { return <div className="reuse-insights__overlay" role="status">{message}</div>; }

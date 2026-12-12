@@ -15,12 +15,18 @@ from .promotion_analytics import PromotionAnalysisRequest, promotion_analytics
 from .order_analysis import OrderAnalysisRequest, analyze_orders
 from .return_analysis import ReturnAnalysisRequest, analyze_returns
 from .seller_insights import SellerInsightsRequest, analyze_seller_insights
+from .reuse_seller import ReuseSellerRequest, analyze_reuse_seller
 
 app = FastAPI(
     title="CONFLUMIX Analytics",
     version="0.1.0",
     description="Approved FORGE descriptive calculations on API-scoped records.",
 )
+
+
+@app.post("/v1/reuse/seller-dashboard-analysis")
+def analyze_reuse_seller_dashboard(payload: ReuseSellerRequest) -> dict:
+    return analyze_reuse_seller(payload)
 
 
 class PublisherSummaryRequest(BaseModel):

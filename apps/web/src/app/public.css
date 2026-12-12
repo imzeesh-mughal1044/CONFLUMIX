@@ -939,3 +939,81 @@
 .reuse-media-remove:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
 @media(hover:none){.reuse-media-remove{opacity:1;pointer-events:auto}}
 @media(prefers-reduced-motion:reduce){.reuse-media-remove{transition:none}}
+.reuse-management-list--grid{grid-template-columns:repeat(auto-fill,minmax(240px,1fr));align-items:stretch}.reuse-management-list--grid .reuse-management-row{display:flex;flex-direction:column;align-items:stretch;padding:0;overflow:hidden}.reuse-management-list--grid .reuse-management-row__image{width:100%;aspect-ratio:4/3;border-radius:0}.reuse-management-list--grid .reuse-management-row__main,.reuse-management-list--grid .reuse-management-row dl,.reuse-management-list--grid .reuse-management-row__actions{margin:0 16px}.reuse-management-list--grid .reuse-management-row__actions{margin-bottom:16px;margin-top:auto}.reuse-management-row__actions button{min-height:44px;padding:7px 10px;border:0;border-radius:8px;background:transparent;color:var(--brand);font:inherit;font-weight:800;text-align:left;cursor:pointer}.reuse-management-row__actions button:hover{background:var(--surface-subtle)}.reuse-management-row__actions button:disabled{opacity:.5;cursor:wait}.reuse-management-filters .seller-products-view{margin-top:12px}@media(max-width:700px){.reuse-management-list--grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}}
+
+/* Keep RELAY view controls and listing actions aligned with TROVE management. */
+.reuse-management-toolbar{margin:16px 0 12px}
+.reuse-management-toolbar .reuse-management-count{margin:0}
+.reuse-management-results{margin-top:0}
+.reuse-management-row{grid-template-columns:72px minmax(0,1fr) minmax(145px,.45fr) minmax(190px,240px)}
+.reuse-management-row__actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px;min-width:0}
+.reuse-management-row__actions a,.reuse-management-row__actions button{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:7px 11px;border:1px solid #c5d6d7;border-radius:8px;background:#fff;color:var(--brand);font:inherit;font-size:.8rem;font-weight:750;line-height:1.25;text-align:center;text-decoration:none;white-space:nowrap;cursor:pointer}
+.reuse-management-row__actions a:hover,.reuse-management-row__actions button:hover{border-color:var(--brand);background:var(--brand-subtle)}
+.reuse-management-row__actions a:focus-visible,.reuse-management-row__actions button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.reuse-management-row__actions button:disabled{opacity:.5;cursor:wait}
+.reuse-management-list--grid .reuse-management-row__actions{justify-content:flex-start;width:auto;padding-top:12px;border-top:1px solid var(--border)}
+@media(max-width:1100px){.reuse-management-row{grid-template-columns:64px minmax(0,1fr) minmax(135px,.4fr)}.reuse-management-row__actions{grid-column:2/-1;grid-row:auto;justify-content:flex-start;padding-top:10px;border-top:1px solid var(--border)}}
+@media(max-width:700px){.reuse-management-row{grid-template-columns:64px minmax(0,1fr)}.reuse-management-row dl{grid-column:1/-1}.reuse-management-row__actions{grid-column:1/-1;grid-template-columns:none}.reuse-management-toolbar{align-items:center}}
+
+/* RELAY overview and seller-scoped analytical charts. */
+.reuse-dashboard{display:grid;gap:24px;max-width:1500px}
+.reuse-dashboard .seller-dashboard__header{margin:0}
+.reuse-dashboard__identity{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:18px 22px;border:1px solid var(--border);border-radius:16px;background:#fff}
+.reuse-dashboard__identity>div{display:grid;gap:5px;min-width:0}
+.reuse-dashboard__identity span{color:var(--text-secondary);font-size:.78rem}
+.reuse-dashboard__identity strong{overflow-wrap:anywhere;color:var(--text);font-size:1rem}
+.reuse-dashboard .metric-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.reuse-dashboard .metric-card{min-height:132px}
+.reuse-dashboard .dashboard-columns{margin:0;grid-template-columns:minmax(0,1.55fr) minmax(260px,.75fr)}
+.reuse-dashboard__settings{min-width:0;border:1px solid var(--border);border-radius:16px;background:#fff}
+.reuse-dashboard__settings>summary{padding:18px 22px;color:var(--brand);font-weight:800;cursor:pointer}
+.reuse-dashboard__settings>summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.reuse-dashboard__settings .dashboard-panel{border:0;border-top:1px solid var(--border);border-radius:0}
+.reuse-insights{min-width:0;padding:24px;border:1px solid var(--border);border-radius:16px;background:#fff}
+.reuse-insights .dashboard-section-title{align-items:center;margin-bottom:8px}
+.reuse-insights .dashboard-section-title a{color:var(--brand);font-weight:800}
+.reuse-insights__description,.reuse-insights__footnote{max-width:85ch;margin:0;color:var(--text-secondary);line-height:1.5}
+.reuse-insights__filters{display:flex;flex-wrap:wrap;align-items:end;gap:10px;margin:18px 0}
+.reuse-insights__filters label{display:grid;gap:5px;color:var(--text-secondary);font-size:.78rem;font-weight:750}
+.reuse-insights__filters input{min-width:155px;min-height:44px;padding:8px 10px;border:1px solid var(--border-strong);border-radius:8px;background:#fff;color:var(--text);font:inherit}
+.reuse-insights__filters .button{min-height:44px}
+.reuse-insights__state{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0;padding:12px 14px;border-radius:9px;background:var(--surface-subtle);color:var(--text-secondary)}
+.reuse-insights__state.is-error{background:#fff3ef;color:#8c3222}
+.reuse-insights__state button{min-height:44px;padding:8px 12px;border:1px solid currentColor;border-radius:8px;background:transparent;color:inherit;cursor:pointer}
+.reuse-insights__kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.reuse-insights__kpis article{display:grid;align-content:start;gap:5px;min-width:0;min-height:115px;padding:16px;border-top:3px solid var(--brand);border-radius:10px;background:var(--surface-subtle)}
+.reuse-insights__kpis span,.reuse-insights__kpis small{color:var(--text-secondary);font-size:.78rem}
+.reuse-insights__kpis strong{overflow-wrap:anywhere;color:var(--text);font-size:1.25rem;line-height:1.25}
+.reuse-insights__charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.reuse-insights__chart{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:4px;min-width:0;height:310px;margin:0;padding:17px 18px 13px;border:1px solid var(--border);border-radius:14px;background:#fff}
+.reuse-insights__chart h3{margin:0;color:var(--text);font-size:1rem}
+.reuse-insights__chart-subtitle{margin:0;color:var(--text-secondary);font-size:.75rem}
+.reuse-insights__plot{position:relative;min-width:0;min-height:195px;display:grid;align-items:center}
+.reuse-insights__plot--scroll{display:block;overflow-x:auto;overflow-y:hidden}
+.reuse-insights__plot .recharts-wrapper:focus-visible,.reuse-insights__donut .recharts-wrapper:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.reuse-insights__overlay{position:absolute;inset:22px 12px 32px;display:grid;place-items:center;padding:12px;border:1px dashed #d8e4e5;border-radius:10px;background:rgba(255,255,255,.88);color:var(--text-secondary);font-size:.8rem;text-align:center}
+.reuse-insights__donut-layout{display:grid;grid-template-columns:minmax(160px,46%) minmax(0,1fr);align-items:center;gap:12px;min-width:0}
+.reuse-insights__donut{position:relative;min-width:0;height:188px}
+.reuse-insights__donut-total{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.reuse-insights__donut-total strong{font-size:1.65rem;line-height:1;color:var(--text)}
+.reuse-insights__donut-total span{margin-top:4px;color:var(--text-secondary);font-size:.72rem}
+.reuse-insights__legend{display:grid;gap:5px;align-content:center;margin:0;padding:0;list-style:none}
+.reuse-insights__legend li{display:grid;grid-template-columns:8px minmax(0,1fr) auto auto;align-items:center;gap:6px;min-width:0;color:var(--text-secondary);font-size:.72rem}
+.reuse-insights__legend i{height:8px;width:8px;border-radius:50%}
+.reuse-insights__legend span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.reuse-insights__legend strong{color:var(--text);font-size:.76rem}
+.reuse-insights__legend small{min-width:29px;text-align:right}
+.reuse-insights__legend li:last-child:nth-child(odd){grid-column:1/-1}
+.reuse-insights__conditions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:center;gap:7px 14px;min-width:0}
+.reuse-insights__condition{display:grid;grid-template-columns:54px minmax(0,1fr) auto;align-items:center;gap:5px;min-width:0;color:var(--text);font-size:.74rem}
+.reuse-insights__condition span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.reuse-insights__condition small{display:block;color:var(--text-secondary);font-size:.66rem;font-weight:400}
+.reuse-insights__condition strong{color:var(--text);font-size:.76rem}
+.reuse-insights__condition-empty{grid-column:1/-1;margin:0;color:var(--text-secondary);font-size:.75rem;text-align:center}
+.reuse-insights__chart figcaption{min-height:20px;color:var(--text-secondary);font-size:.75rem;line-height:1.4}
+.reuse-insights__footnote{margin-top:18px;font-size:.85rem}
+@media(max-width:1050px){.reuse-dashboard__identity{grid-template-columns:repeat(2,minmax(0,1fr))}.reuse-dashboard .dashboard-columns{grid-template-columns:1fr}.reuse-insights__charts{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.reuse-dashboard .metric-grid,.reuse-insights__kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.reuse-insights__charts{grid-template-columns:1fr}.reuse-insights{padding:18px}.reuse-dashboard .dashboard-section-title{align-items:flex-start;flex-wrap:wrap}}
+@media(max-width:1100px){.reuse-insights__conditions{grid-template-columns:1fr}.reuse-insights__chart:has(.reuse-insights__conditions){height:auto;min-height:310px}.reuse-insights__condition{grid-template-columns:54px minmax(0,1fr) auto}}
+@media(max-width:480px){.reuse-dashboard__identity,.reuse-dashboard .metric-grid,.reuse-insights__kpis{grid-template-columns:1fr}.reuse-insights__filters label,.reuse-insights__filters input,.reuse-insights__filters .button{width:100%}.reuse-insights__chart{padding:14px}.reuse-insights__donut-layout{grid-template-columns:1fr}.reuse-insights__chart:has(.reuse-insights__donut){height:auto}.reuse-insights__legend{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 8px}.reuse-insights__legend li{grid-template-columns:7px minmax(0,1fr) auto auto;gap:4px;font-size:.67rem}.reuse-insights__legend small{min-width:23px;font-size:.62rem}}
+@media(prefers-reduced-motion:reduce){.reuse-insights__chart .recharts-surface *{animation:none!important;transition:none!important}}

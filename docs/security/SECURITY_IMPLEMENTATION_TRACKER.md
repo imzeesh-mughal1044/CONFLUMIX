@@ -1,5 +1,25 @@
 # CONFLUMIX Security Implementation Tracker
 
+## RELAY seller analytics (2026-12-12)
+
+| Control | Source and evidence | Status |
+| --- | --- | --- |
+| Seller and mode scope | `ReuseListingEndpoints.Analytics` reuses RELAY authorization and filters on resolved `seller_profile_id`; no browser seller ID is accepted. | Authenticated demo read returned its genuine empty set; anonymous request returned 401. |
+| Safe analytical request | Only from/to dates are accepted, ordered and capped at 731 days; source is limited to 10,000 records. | Reversed range returned 400; unknown-filter rejection source/build verified. |
+| Least privilege | Existing private listing grants and internal FastAPI forwarding; browser receives aggregate response only. | No migration or new grant. |
+
+[Evidence](../database/BE_RUS_03_VERIFICATION.md).
+
+## BE-RUS-03 seller management (2026-12-12)
+
+| Control | Source and evidence | Status |
+| --- | --- | --- |
+| Seller and mode scope | `ReuseListingEndpoints.Authorize` resolves active RELAY participation/store/category; management SQL constrains `seller_profile_id`. | Authenticated demo seller accepted; a different seller's listing read and mutation returned 404. |
+| Safe filters and state changes | Fixed sort/section allowlists, parameterized SQL, price/page bounds, locked/versioned status transitions, guarded draft soft removal. | Authenticated filters and lifecycle actions passed; stale versions returned 409. Temporary records were cleaned up. |
+| Least privilege | Existing private tables and storage reused; no migration or grant change. | No new exposure; full hosted grant audit not rerun. |
+
+See [BE-RUS-03 verification](../database/BE_RUS_03_VERIFICATION.md).
+
 ## BE-RUS-01 seller/category controls (2026-12-11)
 
 | Control | Source and evidence | Status |
