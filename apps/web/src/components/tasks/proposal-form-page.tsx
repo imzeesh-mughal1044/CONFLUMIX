@@ -1,6 +1,8 @@
 "use client";
+import { forgeMoney as money, proposalPricingError } from "@/lib/forge-pricing";
 
 import Link from "next/link";
+import {getForgeProfile,forgeRoleComplete} from "@/services/forge-profile-api";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { PublicShell } from "@/components/public/public-shell";
@@ -13,11 +15,7 @@ import {
 import { publicTask, publicTaskView } from "@/services/task-discovery";
 import type { TaskDetail } from "@/types/tasks";
 
-const money = new Intl.NumberFormat("en-PK", {
-  style: "currency",
-  currency: "PKR",
-  maximumFractionDigits: 0,
-});
+
 const dateFormat = new Intl.DateTimeFormat("en-PK", {
   day: "numeric",
   month: "long",
@@ -41,6 +39,8 @@ export function ProposalFormPage({ identifier }: { identifier: string }) {
   const [experience, setExperience] = useState("");
   const [completionDate, setCompletionDate] = useState("");
   const [compensation, setCompensation] = useState("");
+  const [pricingMode,setPricingMode]=useState<"offered"|"range">("offered");
+  const [minimum,setMinimum]=useState("");const [maximum,setMaximum]=useState("");
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
@@ -57,6 +57,8 @@ export function ProposalFormPage({ identifier }: { identifier: string }) {
           );
           return;
         }
+        const profile=await getForgeProfile();
+        if(!forgeRoleComplete(profile,"solver")){router.replace(`/dashboard/tasks/solver/profile?next=${encodeURIComponent(`/tasks/${identifier}/propose`)}`);return;}
         const [found, proposals] = await Promise.all([
           publicTask(identifier),
           getMyPersistedProposals(),
@@ -64,13 +66,14 @@ export function ProposalFormPage({ identifier }: { identifier: string }) {
         if (!active) return;
         setSession(current);
         setTask(publicTaskView(found));
+        setCompensation(String(publicTaskView(found).budget));
         setAccess({
           isOwner: found.isOwner,
           acceptsProposals: found.acceptingProposals,
           duplicate: proposals.items.some(
             (proposal) =>
               proposal.taskId === found.id &&
-              ["pending", "accepted"].includes(proposal.status),
+              ["pending", "pending_confirmation", "accepted"].includes(proposal.status),
           ),
         });
       } catch {
@@ -99,8 +102,8 @@ export function ProposalFormPage({ identifier }: { identifier: string }) {
       next.completionDate = "Choose a future completion date.";
     else if (task && completionDate > task.deadline)
       next.completionDate = `Choose a date on or before the task deadline, ${dateFormat.format(new Date(`${task.deadline}T00:00:00`))}.`;
-    if (!Number.isFinite(Number(compensation)) || Number(compensation) <= 0)
-      next.compensation = "Enter a proposed compensation greater than zero.";
+    const pricingError = proposalPricingError(pricingMode,task?.budget,minimum,compensation,maximum);
+    if (pricingError) next.compensation = pricingError;
     setErrors(next);
     if (Object.keys(next).length) {
       queueMicrotask(() => summaryRef.current?.focus());
@@ -114,7 +117,9 @@ export function ProposalFormPage({ identifier }: { identifier: string }) {
       approach: approach.trim(),
       experience: experience.trim(),
       completionDate,
-      proposedCompensation: Number(compensation),
+      proposedCompensation: pricingMode==="offered"?task!.budget:Number(compensation),
+      pricingMode,
+      ...(pricingMode==="range"?{minimumAmount:Number(minimum),preferredAmount:Number(compensation),maximumAmount:Number(maximum)}:{}),
     };
   }
 
@@ -127,7 +132,7 @@ export function ProposalFormPage({ identifier }: { identifier: string }) {
     if (!task || !session || !validate()) return;
     setBusy(true); setErrors({});
     try {
-      await submitPersistedProposal(task.id, { ...input(), proposedCompensation: Number(compensation) });
+      await submitPersistedProposal(task.id, input());
       router.push("/dashboard/tasks/proposals?submitted=1");
     } catch (error) {
       setErrors({ form: error instanceof TaskApiError ? error.message : "Proposal submission failed. Please try again." });
@@ -306,7 +311,7 @@ export function ProposalFormPage({ identifier }: { identifier: string }) {
                   </span>
                 )}
 
-                <div className="proposal-form-row">
+                <fieldset><legend>Proposal pricing</legend><label htmlFor="proposal-pricing-mode">Price agreement</label><select id="proposal-pricing-mode" value={pricingMode} onChange={e=>setPricingMode(e.target.value as "offered"|"range")}><option value="offered">Accept offered price: PKR {task.budget.toLocaleString("en-PK")}</option><option value="range">Negotiate a price range</option></select>{pricingMode==="range"&&<><label>Minimum acceptable price (PKR)<input type="number" min="0.01" step="0.01" value={minimum} required onChange={e=>setMinimum(e.target.value)}/></label><label>Maximum acceptable price (PKR)<input type="number" min={minimum||"0.01"} step="0.01" value={maximum} required onChange={e=>setMaximum(e.target.value)}/></label><p>The publisher can propose a final amount within your range. You must confirm it before an assignment is created.</p></>}</fieldset><div className="proposal-form-row">
                   <div>
                     <label htmlFor="completionDate">
                       Proposed completion date <span aria-hidden="true">*</span>
@@ -330,13 +335,14 @@ export function ProposalFormPage({ identifier }: { identifier: string }) {
                   </div>
                   <div>
                     <label htmlFor="compensation">
-                      Proposed compensation (PKR){" "}
+                      {pricingMode==="range"?"Preferred price (PKR)":"Agreed offered price (PKR)"}{" "}
                       <span aria-hidden="true">*</span>
                     </label>
                     <input
                       id="compensation"
+                      readOnly={pricingMode==="offered"}
                       inputMode="numeric"
-                      value={compensation}
+                      value={pricingMode==="offered"?String(task.budget):compensation}
                       aria-invalid={Boolean(errors.compensation)}
                       onChange={(event) => setCompensation(event.target.value)}
                     />

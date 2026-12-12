@@ -8,8 +8,9 @@ import { readAuthSession } from "@/lib/auth";
 import {
   getEffectiveWorkroom,
   getWorkroomContext,
+  loadEarlierActivity,
   type WorkroomContext,
-} from "@/services/task-workroom";
+} from "@/services/task-execution-api";
 import type { WorkSubmission } from "@/types/tasks";
 import {
   RevisionHistory,
@@ -38,6 +39,8 @@ export function TaskHistoryPage({ identifier }: { identifier: string }) {
   const detailDialog = useRef<HTMLDialogElement>(null);
   const [context, setContext] = useState<WorkroomContext | null>();
   const [selected, setSelected] = useState<WorkSubmission | null>(null);
+  const [error, setError] = useState("");
+  const [loadingEarlier,setLoadingEarlier]=useState(false);
   useEffect(() => {
     let active = true;
     void readAuthSession().then((session) => {
@@ -48,7 +51,7 @@ export function TaskHistoryPage({ identifier }: { identifier: string }) {
         );
         return;
       }
-      setContext(getWorkroomContext(identifier, session) ?? null);
+      void getWorkroomContext(identifier).then(value=>{if(active)setContext(value);}).catch(cause=>{if(active){setError(cause instanceof Error?cause.message:"History unavailable.");setContext(null);}});
     });
     return () => {
       active = false;
@@ -71,8 +74,8 @@ export function TaskHistoryPage({ identifier }: { identifier: string }) {
   if (!context)
     return (
       <HistoryState
-        title="Task not found"
-        body="This task does not exist in the current catalogue."
+        title="History unavailable"
+        body={error || "An assignment and participant access are required to view history."}
       />
     );
   if (context.role === "unauthorized")
@@ -91,12 +94,6 @@ export function TaskHistoryPage({ identifier }: { identifier: string }) {
         taskId={context.task.id}
       />
     );
-  const roleForActor = (actor: string) =>
-    actor === context.task.owner
-      ? "Task Owner"
-      : actor === context.proposal?.solverName
-        ? "Selected Solver"
-        : "Actor role unavailable";
   return (
     <PublicShell>
       <div className="task-history">
@@ -157,7 +154,8 @@ export function TaskHistoryPage({ identifier }: { identifier: string }) {
             </Link>
           </div>
           <main className="history-layout">
-            <TaskActivityTimeline room={room} roleForActor={roleForActor} />
+            <TaskActivityTimeline room={room} />
+            {context.hasEarlierActivity&&<button className="button button--secondary" disabled={loadingEarlier} onClick={async()=>{setLoadingEarlier(true);try{setContext(await loadEarlierActivity(context));}catch(cause){setError(cause instanceof Error?cause.message:"Earlier activity could not be loaded.");}finally{setLoadingEarlier(false);}}}>Load earlier activity</button>}
             <SubmissionHistory
               room={room}
               onView={(submission) => {

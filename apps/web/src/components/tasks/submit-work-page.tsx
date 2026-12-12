@@ -10,7 +10,8 @@ import {
   getWorkroomContext,
   submitTaskDeliverable,
   type WorkroomContext,
-} from "@/services/task-workroom";
+} from "@/services/task-execution-api";
+import { TaskExecutionFiles } from "./task-execution-files";
 
 const date = new Intl.DateTimeFormat("en-PK", {
   day: "numeric",
@@ -44,6 +45,7 @@ export function SubmitWorkPage({ identifier }: { identifier: string }) {
   const [errors, setErrors] = useState<Errors>({});
   const [serviceError, setServiceError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [attachmentIds, setAttachmentIds] = useState<string[]>([]);
 
   useEffect(() => {
     let active = true;
@@ -56,7 +58,7 @@ export function SubmitWorkPage({ identifier }: { identifier: string }) {
         return;
       }
       setSession(current);
-      setContext(getWorkroomContext(identifier, current) ?? null);
+      void getWorkroomContext(identifier).then(value=>{if(active)setContext(value);}).catch(cause=>{if(active){setServiceError(cause instanceof Error?cause.message:"Submission unavailable.");setContext(null);}});
     });
     return () => {
       active = false;
@@ -79,8 +81,8 @@ export function SubmitWorkPage({ identifier }: { identifier: string }) {
   if (!context)
     return (
       <SubmitState
-        title="Task not found"
-        body="This task does not exist in the current catalogue."
+        title="Submission unavailable"
+        body={serviceError || "Only an authorized selected solver can submit work for an assigned task."}
       />
     );
   if (context.role !== "solver")
@@ -162,11 +164,11 @@ export function SubmitWorkPage({ identifier }: { identifier: string }) {
     setServiceError("");
     if (validate()) confirmDialog.current?.showModal();
   }
-  function confirmSubmit() {
+  async function confirmSubmit() {
     if (!session || busy) return;
     setBusy(true);
     setServiceError("");
-    const result = submitTaskDeliverable(
+    const result = await submitTaskDeliverable(
       taskId,
       {
         message,
@@ -176,8 +178,9 @@ export function SubmitWorkPage({ identifier }: { identifier: string }) {
           .map((item) => item.trim())
           .filter(Boolean),
         completionNotes: notes,
+        attachmentIds,
       },
-      session,
+      context!.version,
     );
     if (!result.ok) {
       setBusy(false);
@@ -331,13 +334,7 @@ export function SubmitWorkPage({ identifier }: { identifier: string }) {
                     onChange={(event) => setNotes(event.target.value)}
                   />
                 </div>
-                <div className="attachment-boundary">
-                  <strong>File attachments are unavailable</strong>
-                  <p>
-                    The current frontend has no secure object storage. Add a
-                    permitted HTTPS link or describe the deliverable instead.
-                  </p>
-                </div>
+                <TaskExecutionFiles taskId={taskId} editable onSelection={setAttachmentIds}/>
                 <div className="submission-form-actions">
                   <button className="button button--primary" type="submit">
                     Submit Deliverable
@@ -364,9 +361,9 @@ export function SubmitWorkPage({ identifier }: { identifier: string }) {
                   <div>
                     <dt>Deadline</dt>
                     <dd>
-                      {date.format(
+                      {context.task.deadline ? date.format(
                         new Date(`${context.task.deadline}T00:00:00`),
-                      )}
+                      ) : "Not recorded"}
                     </dd>
                   </div>
                   <div>

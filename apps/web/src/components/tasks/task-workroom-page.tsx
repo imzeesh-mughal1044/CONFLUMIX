@@ -1,4 +1,5 @@
 "use client";
+import { forgeMoney as money } from "@/lib/forge-pricing";
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -12,14 +13,20 @@ import {
   getWorkroomContext,
   requestTaskRevision,
   taskWorkroomEvent,
+  changeWorkroom,
+  loadEarlierActivity,
   workroomPermissions,
   type WorkroomContext,
-} from "@/services/task-workroom";
-import { TaskDashboardNav } from "./task-dashboard-nav";
+} from "@/services/task-execution-api";
+import { TaskExecutionFiles } from "./task-execution-files";
+import { WorkroomProgressPanel } from "./workroom-progress-panel";
+import { TaskFeedbackPanel } from "./task-feedback-panel";
+import type { WorkSubmission } from "@/types/tasks";
 import {
   RevisionHistory,
   SubmissionHistory,
   TaskActivityTimeline,
+  SubmissionDetailContent,
 } from "./task-execution-history";
 
 const date = new Intl.DateTimeFormat("en-PK", {
@@ -27,11 +34,7 @@ const date = new Intl.DateTimeFormat("en-PK", {
   month: "long",
   year: "numeric",
 });
-const money = new Intl.NumberFormat("en-PK", {
-  style: "currency",
-  currency: "PKR",
-  maximumFractionDigits: 0,
-});
+
 const labels: Record<string, string> = {
   "solver-selected": "Solver selected",
   "in-progress": "In progress",
@@ -53,12 +56,21 @@ export function TaskWorkroomPage({ identifier }: { identifier: string }) {
   const revisionDialog = useRef<HTMLDialogElement>(null);
   const acceptDialog = useRef<HTMLDialogElement>(null);
   const cancelDialog = useRef<HTMLDialogElement>(null);
+  const submissionDialog = useRef<HTMLDialogElement>(null);
+  const [selectedSubmission,setSelectedSubmission]=useState<WorkSubmission|null>(null);
   const [session, setSession] = useState<AuthSession | null>();
   const [context, setContext] = useState<WorkroomContext | null>();
   const [instructions, setInstructions] = useState("");
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
+  const [progress, setProgress] = useState("");
+  const [cancellationReason, setCancellationReason] = useState("");
+  const [feedback,setFeedback]=useState("");
+  const [rating,setRating]=useState(0);
+  const [completionRating,setCompletionRating]=useState(0);const [completionFeedback,setCompletionFeedback]=useState("");
+
+  useEffect(()=>{if(context?.role)queueMicrotask(()=>window.dispatchEvent(new CustomEvent("forge-workroom-role",{detail:context.role})));},[context?.role]);
 
   useEffect(() => {
     let active = true;
@@ -72,14 +84,15 @@ export function TaskWorkroomPage({ identifier }: { identifier: string }) {
         return;
       }
       setSession(current);
-      refresh = () =>
-        setContext(getWorkroomContext(identifier, current) ?? null);
+      refresh = () => { void getWorkroomContext(identifier).then(value => { if(active) setContext(value); }).catch(cause => { if(active) { setError(cause instanceof Error ? cause.message : "Workroom unavailable."); setContext(null); } }); };
       refresh();
       window.addEventListener(taskWorkroomEvent, refresh);
+      window.addEventListener("focus", refresh);
     });
     return () => {
       active = false;
       window.removeEventListener(taskWorkroomEvent, refresh);
+      window.removeEventListener("focus", refresh);
     };
   }, [identifier, router]);
 
@@ -89,7 +102,7 @@ export function TaskWorkroomPage({ identifier }: { identifier: string }) {
     (item) => item.status === "submitted",
   );
 
-  function run(
+  async function run(
     action: () => ReturnType<typeof acceptTaskSubmission>,
     dialog: React.RefObject<HTMLDialogElement | null>,
     success: string,
@@ -97,7 +110,7 @@ export function TaskWorkroomPage({ identifier }: { identifier: string }) {
     if (busy) return;
     setBusy(true);
     setError("");
-    const result = action();
+    const result = await action();
     setBusy(false);
     if (!result.ok) {
       setError(result.message);
@@ -124,8 +137,8 @@ export function TaskWorkroomPage({ identifier }: { identifier: string }) {
   if (!context)
     return (
       <WorkroomState
-        title="Task not found"
-        body="This task does not exist in the current catalogue."
+        title="Workroom unavailable"
+        body={error || "An assignment is required, and only its participants may access this workroom."}
       />
     );
   if (context.role === "unauthorized")
@@ -150,7 +163,6 @@ export function TaskWorkroomPage({ identifier }: { identifier: string }) {
     <PublicShell>
       <div className="task-workroom">
         <div className="page-container">
-          <TaskDashboardNav />
           <nav className="task-detail__breadcrumb" aria-label="Breadcrumb">
             <Link href="/dashboard">Dashboard</Link>
             <span>/</span>
@@ -161,7 +173,7 @@ export function TaskWorkroomPage({ identifier }: { identifier: string }) {
                   : "/dashboard/tasks/proposals"
               }
             >
-              {context.role === "owner" ? "My Posted Tasks" : "My Proposals"}
+              {context.role === "owner" ? "Manage Tasks" : "My Proposals"}
             </Link>
             <span>/</span>
             <span aria-current="page">Workroom</span>
@@ -193,15 +205,15 @@ export function TaskWorkroomPage({ identifier }: { identifier: string }) {
             <div>
               <span>Task deadline</span>
               <strong>
-                {date.format(new Date(`${task.deadline}T00:00:00`))}
+                {task.deadline ? date.format(new Date(`${task.deadline}T00:00:00`)) : "Not recorded"}
               </strong>
             </div>
             <div>
               <span>Proposed completion</span>
               <strong>
-                {date.format(
+                {context.proposal.completionDate ? date.format(
                   new Date(`${context.proposal.completionDate}T00:00:00`),
-                )}
+                ) : "Not recorded"}
               </strong>
             </div>
           </section>
@@ -210,8 +222,18 @@ export function TaskWorkroomPage({ identifier }: { identifier: string }) {
               {notice}
             </p>
           )}
+          {error && <p className="field-error" role="alert">{error}</p>}
           <div className="workroom-layout">
             <main className="workroom-main">
+              <WorkroomProgressPanel activity={room.activity} canPost={permissions?.canPostProgress ?? false} busy={busy} value={progress} onChange={setProgress}
+                onStart={permissions?.canStartWork ? async () => { setBusy(true); setError(""); const result=await changeWorkroom(task.id,"start",context.version); if(!result.ok)setError(result.message); setBusy(false); } : undefined}
+                onSave={async () => { if(busy)return; setBusy(true); setError(""); setNotice(""); const result=await changeWorkroom(task.id,"note",context.version,{message:progress}); if(result.ok){setProgress("");setNotice("Progress update saved. Both assignment participants can view it in the task timeline.");}else setError(result.message); setBusy(false); }}/>
+              <div id="workroom-files"><TaskExecutionFiles taskId={task.id} editable={permissions?.canManageFiles ?? false}/></div>
+              {room.status==="completed"&&<TaskFeedbackPanel reviews={context.reviews} pendingReceivedCount={context.receivedPendingFeedbackCount}>
+                <label htmlFor="forge-feedback-rating">Rating<select id="forge-feedback-rating" value={rating} disabled={busy} onChange={event=>setRating(Number(event.target.value))}><option value={0}>No rating (optional for solver)</option>{[1,2,3,4,5].map(value=><option key={value} value={value}>{value}</option>)}</select></label>
+                <label htmlFor="forge-feedback-comment">Your feedback<textarea id="forge-feedback-comment" value={feedback} maxLength={2000} disabled={busy} onChange={event=>setFeedback(event.target.value)}/></label>
+                <button className="button button--secondary" disabled={busy||(!rating&&!feedback.trim())} onClick={async()=>{if(busy)return;setBusy(true);setError("");setNotice("");const result=await changeWorkroom(task.id,"review",context.version,{...(rating?{rating}:{}),message:feedback});if(result.ok){setFeedback("");setNotice("Feedback published. Both participants can view it now.");}else setError(result.message);setBusy(false);}}>{busy?"Saving feedback...":"Submit feedback"}</button>
+              </TaskFeedbackPanel>}
               <section className="workroom-panel">
                 <p className="section-kicker">Expected deliverable</p>
                 <h2>What must be delivered</h2>
@@ -232,9 +254,7 @@ export function TaskWorkroomPage({ identifier }: { identifier: string }) {
                   <div>
                     <dt>Agreed compensation</dt>
                     <dd>
-                      {money.format(
-                        context.proposal.proposedCompensation ?? task.budget,
-                      )}
+                      {context.agreedCompensation===null?"Not recorded":money.format(context.agreedCompensation)}
                     </dd>
                   </div>
                   <div>
@@ -261,9 +281,11 @@ export function TaskWorkroomPage({ identifier }: { identifier: string }) {
                   </p>
                 )}
               </section>
-              <SubmissionHistory room={room} />
+              <SubmissionHistory room={room} onView={submission=>{setSelectedSubmission(submission);requestAnimationFrame(()=>submissionDialog.current?.showModal());}}/>
               <RevisionHistory room={room} />
               <TaskActivityTimeline room={room} />
+              {context.hasEarlierActivity&&<button className="button button--secondary" disabled={busy} onClick={async()=>{setBusy(true);try{setContext(await loadEarlierActivity(context));}catch(cause){setError(cause instanceof Error?cause.message:"Earlier activity could not be loaded.");}finally{setBusy(false);}}}>Load earlier activity</button>}
+
             </main>
             <aside className="workroom-side">
               <section className="workroom-panel">
@@ -319,6 +341,10 @@ export function TaskWorkroomPage({ identifier }: { identifier: string }) {
                 >
                   View Full History
                 </Link>
+                <nav className="workroom-collaboration-links" aria-label="Workroom collaboration">
+                  <a href="#workroom-progress">{permissions?.canPostProgress ? "Post progress update" : "View progress updates"}</a>
+                  <a href="#workroom-files">View workroom files</a>
+                </nav>
               </section>
               {(permissions?.canSubmitWork ||
                 permissions?.canRequestRevision ||
@@ -379,6 +405,7 @@ export function TaskWorkroomPage({ identifier }: { identifier: string }) {
               )}
             </aside>
           </div>
+          <dialog ref={submissionDialog} className="submission-detail-dialog" onClose={()=>setSelectedSubmission(null)}>{selectedSubmission&&<SubmissionDetailContent submission={selectedSubmission} room={room} close={()=>submissionDialog.current?.close()}/>}</dialog>
           <dialog
             ref={revisionDialog}
             className="task-confirm-dialog workroom-dialog"
@@ -397,7 +424,7 @@ export function TaskWorkroomPage({ identifier }: { identifier: string }) {
                         task.id,
                         awaiting.id,
                         instructions,
-                        session,
+                        context.version,
                       ),
                     revisionDialog,
                     "Revision requested. The solver can now prepare a revised submission.",
@@ -450,7 +477,7 @@ export function TaskWorkroomPage({ identifier }: { identifier: string }) {
             className="task-confirm-dialog"
             onClose={() => setError("")}
           >
-            <h2>Accept this submission?</h2>
+            <h2>Accept this submission?</h2><label>Publisher rating *<select value={completionRating} onChange={e=>setCompletionRating(Number(e.target.value))}><option value={0}>Choose a rating</option>{[1,2,3,4,5].map(v=><option value={v} key={v}>{v} stars</option>)}</select></label><label>Written feedback (optional)<textarea maxLength={2000} value={completionFeedback} onChange={e=>setCompletionFeedback(e.target.value)}/></label>
             <p>
               This confirms the deliverable meets the agreed scope and completes
               the task. No payment is processed.
@@ -472,12 +499,13 @@ export function TaskWorkroomPage({ identifier }: { identifier: string }) {
               <button
                 className="button button--accent"
                 type="button"
-                disabled={busy}
+                disabled={busy||completionRating===0}
                 onClick={() =>
                   session &&
+                  completionRating>0 &&
                   awaiting &&
                   run(
-                    () => acceptTaskSubmission(task.id, awaiting.id, session),
+                    () => acceptTaskSubmission(task.id, awaiting.id, context.version,completionRating,completionFeedback),
                     acceptDialog,
                     "Submission accepted. The task is complete.",
                   )
@@ -493,6 +521,8 @@ export function TaskWorkroomPage({ identifier }: { identifier: string }) {
             onClose={() => setError("")}
           >
             <h2>Cancel this task?</h2>
+            <label htmlFor="forge-cancellation-reason">Cancellation reason</label>
+            <textarea id="forge-cancellation-reason" value={cancellationReason} onChange={event=>setCancellationReason(event.target.value)} minLength={10} maxLength={4000}/>
             <p>
               Active work will stop. The agreement and history will remain
               visible as a read-only record.
@@ -518,7 +548,7 @@ export function TaskWorkroomPage({ identifier }: { identifier: string }) {
                 onClick={() =>
                   session &&
                   run(
-                    () => cancelTaskWork(task.id, session),
+                    () => cancelTaskWork(task.id, context.version, cancellationReason),
                     cancelDialog,
                     "Task cancelled. Workroom history remains available.",
                   )

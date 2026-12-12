@@ -1,6 +1,7 @@
 "use client";
 
 import type { TaskWorkroom, WorkSubmission } from "@/types/tasks";
+import { TaskExecutionFiles } from "./task-execution-files";
 
 const dateTime = new Intl.DateTimeFormat("en-PK", {
   dateStyle: "medium",
@@ -101,9 +102,7 @@ export function SubmissionDetailContent({
           </p>
         </section>
       )}
-      <p className="workroom-callout">
-        No file attachments are stored by the current frontend prototype.
-      </p>
+      <TaskExecutionFiles taskId={submission.taskId} submissionId={submission.id}/>
     </div>
   );
 }
@@ -116,7 +115,7 @@ export function SubmissionHistory({
   onView?: (submission: WorkSubmission) => void;
 }) {
   const items = [...room.submissions].sort((a, b) =>
-    a.submittedAt.localeCompare(b.submittedAt),
+    a.version-b.version || a.id.localeCompare(b.id),
   );
   return (
     <section className="workroom-panel">
@@ -158,7 +157,7 @@ export function SubmissionHistory({
 
 export function RevisionHistory({ room }: { room: TaskWorkroom }) {
   const items = [...room.revisions].sort((a, b) =>
-    a.requestedAt.localeCompare(b.requestedAt),
+    new Date(a.requestedAt).getTime()-new Date(b.requestedAt).getTime() || a.id.localeCompare(b.id),
   );
   return (
     <section className="workroom-panel">
@@ -208,12 +207,12 @@ export function TaskActivityTimeline({
   roleForActor?: (actor: string) => string;
 }) {
   const items = [...room.activity].sort((a, b) =>
-    a.occurredAt.localeCompare(b.occurredAt),
+    new Date(a.occurredAt).getTime()-new Date(b.occurredAt).getTime() || a.id.localeCompare(b.id),
   );
   return (
     <section className="workroom-panel">
       <p className="section-kicker">Activity</p>
-      <h2>Task timeline</h2>
+      <h2>Task Journey</h2><p>Recorded assignment, progress, delivery and revision events in chronological order.</p>
       {items.length === 0 ? (
         <p className="workroom-empty">
           No execution events have been recorded.

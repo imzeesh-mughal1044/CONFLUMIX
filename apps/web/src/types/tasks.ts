@@ -100,6 +100,7 @@ export type TaskAuthoringCategory = {
 };
 export type ProposalStatus =
   | "draft"
+  | "pending_confirmation"
   | "pending"
   | "accepted"
   | "rejected"
@@ -124,6 +125,7 @@ export type TaskProposal = {
 export type WorkSubmissionStatus =
   | "submitted"
   | "revision-requested"
+  | "superseded"
   | "accepted";
 export type WorkSubmission = {
   id: string;
@@ -148,6 +150,9 @@ export type TaskRevision = {
   resolvedAt?: string;
 };
 export type TaskActivityType =
+  | "progress-note"
+  | "task-completed"
+  | "feedback-submitted"
   | "solver-selected"
   | "work-started"
   | "work-submitted"
