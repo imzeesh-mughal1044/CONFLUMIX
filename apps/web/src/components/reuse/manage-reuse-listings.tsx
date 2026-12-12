@@ -7,8 +7,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { PublicShell } from "@/components/public/public-shell";
 import {SkeletonTable} from "@/components/system/async-state";
 import { readAuthSession } from "@/lib/auth";
-import { listManagedReuseListings, changeReuseListingStatus, removeReuseDraft, categoryOptions, ReuseApiError, type ReuseManagementCounts } from "@/services/reuse-listing-api";
-import { getCategoryConfiguration } from "@/services/category-configuration";
+import { listOwnedReuseListings, ReuseApiError } from "@/services/reuse-listing-api";
 import type { ReuseListing } from "@/types/reuse";
 import { reuseConditions } from "@/types/reuse";
 
@@ -40,11 +39,7 @@ export function ManageReuseListings() {
         router.replace(`/auth/login?next=${encodeURIComponent(`${pathname}${params.size ? `?${params}` : ""}`)}`);
         return;
       }
-      const request = ++requestNumber.current;
-      const conditionCode = ({ New: "new", "Like New": "like_new", Good: "good", Fair: "fair", "Needs Repair": "needs_repair", Refurbished: "refurbished" } as Record<string, string>)[params.get("condition") ?? ""];
-      const result = await listManagedReuseListings({ section: params.get("section") ?? "all", search: params.get("q") ?? "", categoryId: params.get("category") ?? undefined, condition: conditionCode, minPrice: parseMoney(params.get("min")), maxPrice: parseMoney(params.get("max")), negotiable: params.get("negotiable") === "true" ? true : params.get("negotiable") === "false" ? false : undefined, sort, page, pageSize }, session.email, session.fullName || "Seller");
-      if (request !== requestNumber.current) return;
-      setRecords(result.items); setTotal(result.total); setCounts(result.counts);
+      setRecords(await listOwnedReuseListings(session.email, session.fullName || "Seller"));
       setState("ready");
     } catch (cause) {
       setState(cause instanceof ReuseApiError && cause.status === 403 ? "permission" : "error");
@@ -94,8 +89,7 @@ export function ManageReuseListings() {
           <div><p className="section-kicker">Reuse Seller Center</p><h1>Manage Reuse Listings</h1><p>Search and review only the Reuse listings owned by the current shared seller account.</p></div>
           <Link className="button button--primary" href="/reuse/sell/new">Create Reuse listing</Link>
         </header>
-        {notice && <p className="management-result" role="status">{notice}</p>}
-        <nav className="management-sections" aria-label="Listing sections">{([['all','All Listings'],['published','Published'],['drafts','Drafts'],['reserved','Reserved'],['sold','Sold'],['deactivated','Deactivated']] as const).map(([id,label]) => <button key={id} type="button" aria-current={status === id ? "page" : undefined} className={status === id ? "is-active" : ""} onClick={() => update({ section: id === "all" ? undefined : id })}>{label} <span>{counts ? counts[id] : "—"}</span></button>)}</nav>
+        <div className="prototype-banner" role="note"><strong>Saved RELAY listings</strong><span>These records come from your account through the API. Offers and transactions remain separate later workflows.</span></div>
 
         <section className="reuse-management-filters" aria-labelledby="listing-filters-title">
           <div className="reuse-management-filters__heading"><div><p className="section-kicker">Find listings</p><h2 id="listing-filters-title">Search and filters</h2></div>{params.size > 0 && <button type="button" onClick={() => router.replace(pathname)}>Clear all</button>}</div>
@@ -127,7 +121,7 @@ export function ManageReuseListings() {
 function ListingRow({ item, onAction, busy }: { item: ReuseListing; onAction: (item: ReuseListing, action: "publish" | "deactivate" | "reactivate" | "remove") => void; busy: boolean }) {
   const image = item.media[0];
   const editable = item.lifecycle === "draft" || item.status === "Active";
-  return <article className="reuse-management-row"><div className="reuse-management-row__image">{image?.src ? <Image src={image.src} alt={image.alt} fill sizes="80px" unoptimized /> : <span>No image</span>}</div><div className="reuse-management-row__main"><div><span className="reuse-management-status">{item.lifecycle === "draft" ? "Draft" : item.status === "Removed" ? "Deactivated" : item.status}</span><span>{item.availability}</span></div><h3>{item.title || "Untitled listing"}</h3><p>{item.category} · {item.condition} · {item.negotiable ? "Negotiable" : "Fixed price"}</p></div><dl><div><dt>Asking price</dt><dd>{money.format(item.askingPrice)}</dd></div><div><dt>Listed</dt><dd><time dateTime={item.createdAt}>{date.format(new Date(item.createdAt))}</time></dd></div></dl><div className="reuse-management-row__actions">{item.status === "Active" && <Link href={`/reuse/${item.id}`}>View listing</Link>}{editable ? <Link href={`/reuse/sell/${item.id}/edit`}>{item.lifecycle === "draft" ? "Continue draft" : "Edit listing"}</Link> : null}{item.lifecycle === "draft" && <><button type="button" disabled={busy} onClick={() => onAction(item, "publish")}>Publish</button><button type="button" disabled={busy} onClick={() => onAction(item, "remove")}>Remove draft</button></>}{item.status === "Active" && <button type="button" disabled={busy} onClick={() => onAction(item, "deactivate")}>Deactivate</button>}{item.status === "Removed" && <button type="button" disabled={busy} onClick={() => onAction(item, "reactivate")}>Reactivate</button>}</div></article>;
+  return <article className="reuse-management-row"><div className="reuse-management-row__image">{image?.src ? <Image src={image.src} alt={image.alt} fill sizes="80px" unoptimized /> : <span>No image</span>}</div><div className="reuse-management-row__main"><div><span className="reuse-management-status">{item.lifecycle === "draft" ? "Draft" : item.status}</span><span>{item.availability}</span></div><h3>{item.title || "Untitled listing"}</h3><p>{item.category} · {item.condition}</p></div><dl><div><dt>Asking price</dt><dd>{money.format(item.askingPrice)}</dd></div><div><dt>Listed</dt><dd><time dateTime={item.createdAt}>{date.format(new Date(item.createdAt))}</time></dd></div></dl><div className="reuse-management-row__actions">{item.lifecycle !== "draft" && item.status !== "Removed" && <Link href={`/reuse/${item.id}`}>View listing</Link>}{editable ? <Link href={`/reuse/sell/${item.id}/edit`}>Edit listing</Link> : <span title="No supported edit contract exists for this lifecycle state">Editing unavailable</span>}</div></article>;
 }
 
 function Boundary({ title, text, href, action, onRetry }: { title: string; text: string; href?: string; action?: string; onRetry?: () => void }) {

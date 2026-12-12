@@ -8,7 +8,7 @@ import { PublicShell } from "@/components/public/public-shell";
 import { readAuthProfile, readAuthSession, type AuthSession } from "@/lib/auth";
 import { getOwnReuseStore, SellerApiError, updateOwnStore, uploadStoreMedia, type SellerStore } from "@/lib/seller-api";
 import { readReuseOffers, reuseOfferEvent } from "@/services/reuse-offers";
-import { listManagedReuseListings, type ReuseManagementCounts } from "@/services/reuse-listing-api";
+import { allReuseListings, reuseListingEvent } from "@/services/reuse";
 import { getCategoryConfiguration } from "@/services/category-configuration";
 import type { ReuseListing, ReuseOffer } from "@/types/reuse";
 import { ReuseAnalyticsPanel } from "./reuse-analytics-panel";
@@ -54,7 +54,7 @@ export function ReuseSellerDashboard() {
         return;
       }
       const normalized = session.email.toLowerCase();
-      const [configuration, profile, managed] = await Promise.all([getCategoryConfiguration("reuse"), readAuthProfile(), listManagedReuseListings({ page: 1, pageSize: 5 }, session.email, session.fullName || "Seller")]);
+      const [configuration, profile] = await Promise.all([getCategoryConfiguration("reuse"), readAuthProfile()]);
       const selectedCategories = configuration.taxonomy.flatMap((parent) =>
         configuration.configuration.categoryIds.includes(parent.id) ? [parent.name] : []);
       setState({
@@ -65,8 +65,9 @@ export function ReuseSellerDashboard() {
         store,
         configured: Boolean(configuration.configuration.completedAt),
         categories: selectedCategories,
-        listings: managed.items,
-        listingCounts: managed.counts,
+        listings: allReuseListings().filter(
+          (item) => item.ownerEmail?.toLowerCase() === normalized,
+        ),
         offers: readReuseOffers().filter(
           (offer) => offer.sellerEmail?.toLowerCase() === normalized,
         ),
@@ -137,15 +138,15 @@ function DashboardContent({ state }: { state: Extract<DashboardState, { kind: "r
           <div>
             <p className="section-kicker">RELAY Seller Center</p>
             <h1>{state.store.name}</h1>
-            <p>Manage your pre-owned listings and review recorded seller activity.</p>
+            <p>Manage your saved RELAY listings and review the available seller activity.</p>
           </div>
           <div className="dashboard-primary-actions">
-            {state.configured ? <Link className="button button--primary" href="/reuse/sell/new">Create RELAY listing</Link> : <Link className="button button--primary" href="/dashboard/seller-center/reuse/categories">Configure RELAY</Link>}
-            <Link className="button button--secondary" href="/dashboard/reuse/listings">Manage listings</Link>
+            {state.configured ? <Link className="button button--primary" href="/reuse/sell/new">Create Reuse listing</Link> : <Link className="button button--primary" href="/dashboard/seller-center/reuse/categories">Configure Reuse</Link>}
+            <Link className="button button--secondary" href="/reuse">Browse RELAY</Link>
           </div>
         </header>
 
-        <section className="reuse-dashboard__identity" aria-label="RELAY store identity"><div><span>Seller</span><strong>{state.sellerName}</strong></div><div><span>Store status</span><strong>{state.store.status}</strong></div><div><span>Category setup</span><strong>{state.configured ? `${state.categories.length} configured` : "Incomplete"}</strong></div><div><span>Seller access</span><strong>{state.eligible ? "Active" : "Incomplete"}</strong></div></section>
+        <section id="reuse-shop-configuration"><ReuseShopConfig initial={state.store}/></section>
 
         {!state.configured ? (
           <section className="setup-notice" aria-label="Reuse setup incomplete">
@@ -159,15 +160,20 @@ function DashboardContent({ state }: { state: Extract<DashboardState, { kind: "r
           </section>
         )}
 
+        <div className="prototype-banner" role="note"><strong>Evidence scope</strong><span>Listing counts use saved RELAY records. Pending offers still come from this browser&apos;s prototype records.</span></div>
+
         <section aria-labelledby="reuse-summary-title">
           <div className="dashboard-section-title"><div><p className="section-kicker">Listing management</p><h2 id="reuse-summary-title">At a glance</h2></div><Link href="/dashboard/reuse/listings">Manage listings</Link></div>
           <div className="metric-grid reuse-metric-grid">
-            <Metric label="Total listings" value={state.listingCounts.all} detail="Current seller records" href="/dashboard/reuse/listings" />
-            <Metric label="Published listings" value={summary.active} detail="Active public records" href="/dashboard/reuse/listings?section=published" />
-            <Metric label="Draft listings" value={summary.drafts} detail="Private saved drafts" href="/dashboard/reuse/listings?section=drafts" />
-            <Metric label="Reserved listings" value={summary.reserved} detail="Reserved is not sold" href="/dashboard/reuse/listings?section=reserved" />
-            <Metric label="Sold listings" value={state.listingCounts.sold} detail="Transaction-driven status" href="/dashboard/reuse/listings?section=sold" />
-            <Metric label="Deactivated listings" value={state.listingCounts.deactivated} detail="Withdrawn from public view" href="/dashboard/reuse/listings?section=deactivated" />
+            <Metric label="Seller" value={state.sellerName} detail="Account profile" />
+            <Metric label="Store status" value={state.store.status} detail="Persisted shop record" />
+            <Metric label="Seller eligibility" value={state.eligible ? "Active" : "Incomplete"} detail="Shared seller access" />
+            <Metric label="Active listings" value={summary.active} detail="Published records in Active state" href="/dashboard/reuse/listings?status=Active" />
+            <Metric label="Draft listings" value={summary.drafts} detail="Private saved drafts" href="/dashboard/reuse/listings?status=draft" />
+            <Metric label="Reserved listings" value={summary.reserved} detail="Reserved is not sold" href="/dashboard/reuse/listings?status=Reserved" />
+            <Metric label="Pending offers" value={summary.pendingOffers} detail="Pending is not completed" />
+            <Metric label="Completed transactions" value="Unavailable" detail="No Reuse transaction service" />
+            <Metric label="Average days listed" value="Unavailable" detail="No approved completed-period definition" />
           </div>
         </section>
 

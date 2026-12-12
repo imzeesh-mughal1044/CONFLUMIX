@@ -1,25 +1,5 @@
 # CONFLUMIX - Repository Structure
 
-## Shared notifications (2026-12-12)
-
-`apps/api/NotificationEndpoints.cs` serves recipient-scoped private notifications across modes. `apps/web/src/services/notifications.ts` supplies a shared unread polling snapshot to the header and Seller Center; `components/account/notification-bell.tsx` and `notifications-page.tsx` render persisted records. Historical FORGE null-mode records are classified on read. [Contract and verification](database/SHARED_NOTIFICATION_HANDOVER.md).
-
-## RELAY seller dashboard analytics (2026-12-12)
-
-`apps/api/ReuseListingEndpoints.cs` now forwards bounded, owner-scoped RELAY listing observations to `services/analytics/src/reuse_seller.py` through the existing internal analytics gateway. `apps/web/src/components/reuse/reuse-analytics-panel.tsx` and `services/reuse-seller-analytics.ts` are shared by the RELAY dashboard and its dedicated analytics route. No schema migration or chart dependency was added. [Evidence](database/BE_RUS_03_VERIFICATION.md).
-
-## BE-RUS-03 seller listing management (2026-12-12)
-
-`apps/api/ReuseListingEndpoints.cs` now provides seller-scoped management retrieval and status actions over existing private RELAY tables. `apps/web/src/services/reuse-listing-api.ts` maps the typed response; `components/reuse/manage-reuse-listings.tsx` and `reuse-seller-dashboard.tsx` render the seller workspace. No migration was required. [Verification](database/BE_RUS_03_VERIFICATION.md).
-
-## BE-RUS-01 additions (2026-12-11)
-
-`apps/api/SellerCategoryEndpoints.cs` serves both TROVE and RELAY category configuration through one mode-aware implementation; `SellerShopEndpoints.cs` adds account-scoped marketplace participation reads and second-mode activation. `apps/web/src/components/seller/category-configuration-page.tsx` is the shared typed editor, used by the existing RELAY category route. `supabase/migrations/20261211123446_be_rus_01_category_configuration.sql` enables the shared private configuration table for RELAY. [Verification and limits](database/BE_RUS_01_VERIFICATION.md).
-
-## BE-NPM-10 additions (2026-12-11)
-
-`apps/api/TroveSellerInsightsEndpoints.cs` is the private, seller-scoped analytical source boundary. `services/analytics/src/seller_insights.py` calculates descriptive TROVE measures and `tests/test_seller_insights.py` checks representative cases. `apps/web/src/services/trove-seller-insights.ts` is the typed authenticated browser client; the existing New Product Insights page now renders its response. [Verification and limits](database/BE_NPM_10_VERIFICATION.md).
-
 ## BE-NPM-08 additions (2026-12-09)
 
 `docs/database/CONFLUMIX_PAYMENTS_HANDOVER.md` records the private shared
@@ -236,10 +216,3 @@ The publisher dashboard links a positive persisted proposal count to the UUID-ba
 ### RELAY Seller Center workspace (2026-12-11)
 
 `apps/web/src/components/seller/seller-workspace.tsx` and `seller-sidebar.tsx` provide the shared TROVE/RELAY shell and typed mode navigation. `apps/web/src/app/dashboard/reuse/layout.tsx` mounts it around RELAY management routes under the seller guard. The RELAY category page uses the same shell through the Seller Center layout. Pages retain one shared `PublicShell` navbar. Responsive drawer and desktop scrolling use existing workspace CSS.
-
-### BE-RUS-02 (2026-12-11)
-
-`apps/api/ReuseListingEndpoints.cs` owns private RELAY authoring and `ReusePublicListingEndpoints.cs` owns active public detail/media. `apps/web/src/services/reuse-listing-api.ts` adapts the existing RELAY form and management pages to the API. `apps/web/src/app/reuse/sell/layout.tsx` mounts the shared Seller Center for create/edit. See [verification](database/BE_RUS_02_VERIFICATION.md).
-The 2026-12-11 RELAY listing refinement adds `payment_methods` to the private listing record and create/edit API. The form adapts this field as seller-declared COD/Safepay options and uses the existing media order endpoint for photo cover/order changes. RELAY checkout remains a separate unimplemented workflow.
-
-2026-12-12 RELAY chart presentation: apps/web now depends on Recharts for the shared RELAY seller analytics panel; four persisted listing datasets and their API/Python ownership boundaries are unchanged. See [BE-RUS-03 verification](database/BE_RUS_03_VERIFICATION.md).

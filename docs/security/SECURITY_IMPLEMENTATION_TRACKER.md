@@ -1,44 +1,5 @@
 # CONFLUMIX Security Implementation Tracker
 
-## Shared notification integration (2026-12-12)
-
-The single private `app.notification` table remains behind bearer-authenticated API routes with server-resolved recipient predicates and parameterized SQL. Historical FORGE mode is derived without altering records. Internal-link validation blocks unsafe destinations. Demo API list/count and idempotent already-read update passed; anonymous reads returned 401 and unknown ID returned 404. Second-account isolation and authenticated FORGE recipient tests remain pending. [Handover](../database/SHARED_NOTIFICATION_HANDOVER.md).
-
-## RELAY seller analytics (2026-12-12)
-
-| Control | Source and evidence | Status |
-| --- | --- | --- |
-| Seller and mode scope | `ReuseListingEndpoints.Analytics` reuses RELAY authorization and filters on resolved `seller_profile_id`; no browser seller ID is accepted. | Authenticated demo read returned its genuine empty set; anonymous request returned 401. |
-| Safe analytical request | Only from/to dates are accepted, ordered and capped at 731 days; source is limited to 10,000 records. | Reversed range returned 400; unknown-filter rejection source/build verified. |
-| Least privilege | Existing private listing grants and internal FastAPI forwarding; browser receives aggregate response only. | No migration or new grant. |
-
-[Evidence](../database/BE_RUS_03_VERIFICATION.md).
-
-## BE-RUS-03 seller management (2026-12-12)
-
-| Control | Source and evidence | Status |
-| --- | --- | --- |
-| Seller and mode scope | `ReuseListingEndpoints.Authorize` resolves active RELAY participation/store/category; management SQL constrains `seller_profile_id`. | Authenticated demo seller accepted; a different seller's listing read and mutation returned 404. |
-| Safe filters and state changes | Fixed sort/section allowlists, parameterized SQL, price/page bounds, locked/versioned status transitions, guarded draft soft removal. | Authenticated filters and lifecycle actions passed; stale versions returned 409. Temporary records were cleaned up. |
-| Least privilege | Existing private tables and storage reused; no migration or grant change. | No new exposure; full hosted grant audit not rerun. |
-
-See [BE-RUS-03 verification](../database/BE_RUS_03_VERIFICATION.md).
-
-## BE-RUS-01 seller/category controls (2026-12-11)
-
-| Control | Source and evidence | Status |
-| --- | --- | --- |
-| Authenticated marketplace activation | `SellerShopEndpoints.ActivateAdditionalMarketplace` derives account ID from JWT, requires eligible existing seller, locks its row and validates explicit store fields. | Compiles; authenticated acceptance pending. |
-| Mode and object isolation | `SellerCategoryEndpoints.ResolveSeller` joins owned seller, active participation and matching store; taxonomy ID checks use the requested mode. Composite FK and unique configuration key remain. | Hosted constraint verified; two-account denial pending. |
-| Draft concurrency and reference protection | Category save uses versioned row lock and transaction; RELAY referenced listing categories cannot be removed. | Compiles; live conflict test pending. |
-| Least privilege | Private `app` table grants, default privileges and Storage policies were not widened by BE-RUS-01. | Hosted migration applied; grant audit pending. |
-
-See [BE-RUS-01 verification](../database/BE_RUS_01_VERIFICATION.md).
-
-## BE-NPM-10 analytics boundary (2026-12-11)
-
-The new TROVE insights API requires a bearer identity and resolves the owned store server-side; product selection is checked against that store. SQL parameters, date and row limits, a repeatable-read read-only snapshot, and internal-only API-to-FastAPI forwarding limit data exposure and resource use. No browser business-table grant or analytics service database credential was added. Anonymous access returned 401; authenticated live extraction and unknown-product 404 passed against the updated API on port 5000. A two-seller denial test remains unavailable because the hosted project has one store with listings. See [verification](../database/BE_NPM_10_VERIFICATION.md).
-
 ## BE-NPM-09 review/return controls (2026-12-11)
 
 | Control | Source and evidence | Status / remaining verification |
@@ -311,13 +272,3 @@ See [BE-NPM-08 refinement](../database/BE_NPM_08_REFINEMENT.md).
 - [x] Guarded cleanup deleted both temporary identities and exact test records, with stock restored.
 - [ ] Broader multi-seller BOLA, authenticated browser visual review and genuine provider webhook delivery remain unverified.
 2026-12-11 TROVE operations: seller and buyer routes enforce authenticated ownership via the API; seller routes resolve active TROVE participation/store. Conditional SQL guards and row locks protect pre-dispatch cancellation, once-only stock restoration, return receipt and offline refund recording. Archive is seller-scoped and blocked by open returns/refunds; buyer records remain visible. Private new tables revoke browser-role access. Anonymous route probes returned 401; authenticated write-path regression is outstanding because the test harness could not reach Supabase Auth from this sandbox. See [operational verification](../database/TROVE_OPERATIONAL_REFINEMENT.md).
-
-### BE-RUS-02 (2026-12-11)
-
-- [x] API requires bearer authentication, active RELAY seller participation/store/configuration and listing ownership; anonymous seller GET returned 401.
-- [x] Private hosted table grants, media uniqueness/indexes and active-only public SQL were inspected. Public missing ID returned 404.
-- [x] Parameterized SQL, server validation, transaction/row lock/version controls and private media verification are implemented in source.
-- [ ] Authenticated owner, cross-seller, media and publish acceptance pending an approved test seller login.
-- [ ] Public browse/search integration belongs to BE-RUS-03; current active detail endpoint is the public read surface.
-
-See [BE-RUS-02 verification](../database/BE_RUS_02_VERIFICATION.md).

@@ -27,12 +27,7 @@ export function NewProductInsightsPage() {
     try { const result = await getTroveSellerInsights(filters); if (currentRequest !== requestId.current) return; setData(result); setState(result.status); }
     catch (reason) { if (currentRequest !== requestId.current) return; setData(null); setError(reason instanceof Error ? reason.message : "Insights are unavailable."); setState("error"); }
   }, []);
-  useEffect(() => {
-    let active = true;
-    const requests = requestId;
-    queueMicrotask(() => { if (active) void load(initial); });
-    return () => { active = false; requests.current++; };
-  }, [load]);
+  useEffect(() => { void load(initial); return () => { requestId.current++; }; }, [load]);
   useEffect(() => { let active = true; void getBrowseAnalytics({}).then(result => { if (active) { setPublicData(result); setPublicLoading(false); } }); return () => { active = false; }; }, []);
   function apply(event: React.FormEvent) {
     event.preventDefault();
