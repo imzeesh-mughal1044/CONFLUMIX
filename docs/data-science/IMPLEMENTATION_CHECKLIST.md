@@ -1,27 +1,5 @@
 # Data Science Enhancement Implementation Checklist
 
-## RELAY seller dashboard listing evidence (2026-12-12)
-
-- [x] `reuse_seller.py` calculates reproducible seller-owned current listing state, active category/condition distributions and Decimal mean/median asking price over valid active observations. Pandas buckets actual created timestamps by Pakistan-local Monday week. The API passes only bounded, authorized private RELAY listing records.
-- [x] Dashboard and dedicated seller analytics route render four interactive charts from the same structured FastAPI result. Date range applies only to listing creation activity; current snapshot metrics are explicitly independent. Empty and failed data retain chart structure without invented points or values.
-- [ ] The assigned Data Science Enhancement Word document covers TROVE/FORGE, not a RELAY seller dashboard. PRD FR-DS-005 and Blueprint RUS-10/RUS-12/DS-03 support the implemented listing evidence. Offer, reservation, turnover, completed transaction, benchmark and price-history trend measures await authoritative later groups and definitions.
-
-See [RELAY dashboard evidence](../database/BE_RUS_03_VERIFICATION.md).
-
-## BE-RUS-03 (2026-12-12)
-
-- [x] Seller-owned persisted status counts and structured category/condition/price/negotiability fields are available from the private RELAY listing API for management and later authorized analysis.
-- [ ] Listing counts are operational database aggregation, not Python Data Science. Approved RELAY benchmark, offer, sales and impact analysis require later transaction/metric contracts and remain outside this group.
-
-See [BE-RUS-03 verification](../database/BE_RUS_03_VERIFICATION.md).
-
-## BE-RUS-01 (2026-12-11)
-
-- [x] Persisted, mode-scoped RELAY category selections and typed custom attributes now provide structured future analytical dimensions through the shared API and private PostgreSQL tables.
-- [ ] No approved BE-RUS-01 descriptive chart or metric was identified for onboarding/category setup. RELAY price, turnover, demand, offer and seller outcome analyses require later persisted listing/transaction records and metric contracts; this group does not present fixture counts as operational data.
-
-See [BE-RUS-01 verification](../database/BE_RUS_01_VERIFICATION.md).
-
 ## BE-NPM-10 / DS-02 (2026-12-11)
 
 - [x] Seller-authorized PostgreSQL extraction covers catalogue, effective stock, orders/items, settled payments, refund resolutions, published reviews and return requests in a bounded read-only snapshot.
@@ -197,6 +175,3 @@ database connectivity currently prevents post-publication count/chart verificati
 ### 2026-12-10 refinement data evidence
 The bounded COD test produced actual pending, cancelled and completed records with separate `not_collected` and `offline_recorded` payment states; test data were removed after acceptance. No graph or durable analytical claim was derived from temporary rows. The approved order-analysis unit functions passed two direct assertions; the full Python test collection could not run in the current global interpreter because it lacks project `httpx2`/pytest setup.
 2026-12-11 TROVE refinement: persisted archives leave order analytics intact. Future BE-NPM-10 extraction must keep order fulfillment state, payment state, return quantity/disposition, refund-obligation state and seller listing section separate; a cancelled paid order is not a completed refund, and a received damaged item is not stock. Public 1–5 rating distribution is customer feedback, not an additional analytics dashboard. No new Data Science graph was added.
-
-2026-12-11 BE-RUS-02: persisted RELAY listings capture category, condition, asking price, usage and repair disclosures as structured fields for later authorized descriptive analysis. A listing or asking-price change is not a completed resale or market benchmark. BE-RUS-08 price benchmarking and seller analytics require actual eligible transaction evidence and Python computation; neither is implemented here. The current seller page counts persisted own listings and asking-price reductions only. See [verification](../database/BE_RUS_02_VERIFICATION.md).
-2026-12-11 RELAY listing refinement: COD/Safepay choices are seller declarations only. Do not count these as completed orders, payments, conversions, or demand. No new Python metric is supported until an authorized RELAY checkout record exists.

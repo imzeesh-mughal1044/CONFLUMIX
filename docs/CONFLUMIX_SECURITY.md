@@ -1,21 +1,5 @@
 # Conflumix Security
 
-## RELAY seller analytics boundary (2026-12-12)
-
-The new seller analytics GET requires the existing JWT, active RELAY seller participation, store and category setup. The API determines seller identity; SQL limits observations to that seller and rejects unknown/date-invalid filters. Private listing records move only from ASP.NET Core to internal FastAPI; the browser receives aggregates. The bounded source is read only and uses existing restricted database privileges. No seller ID, private business-table grant or credential is exposed to the browser. [Evidence](database/BE_RUS_03_VERIFICATION.md).
-
-## BE-RUS-03 seller listing controls (2026-12-12)
-
-Management retrieval and mutations reuse validated bearer authentication, active RELAY seller participation/store/category authorization, owner predicates, parameterized SQL, bounded inputs, fixed sort allowlist and version checks. Deactivation/reactivation lock the owned row; unused draft removal is a guarded soft withdrawal. Hosted query shape was inspected. Authenticated owner actions and a different seller's 404 read/mutation rejection passed; the temporary test listings and media were cleaned up. [Evidence](database/BE_RUS_03_VERIFICATION.md).
-
-## BE-RUS-01 marketplace isolation (2026-12-11)
-
-Second-mode activation requires a validated bearer identity, an existing eligible seller workspace and an active different mode; it locks the owned seller row and rejects suspended/withdrawn target participation. Category reads/writes resolve the owned active participation and matching store, use mode-filtered reference IDs and a version-locked transaction. Hosted private-schema privileges were not broadened. Authenticated cross-seller and cross-mode runtime tests remain pending; see [verification](database/BE_RUS_01_VERIFICATION.md).
-
-## BE-NPM-10 seller analytics checkpoint (2026-12-11)
-
-Private TROVE analytics are extracted only after seller-store authorization and optional product ownership validation. Source reads are bounded, parameterized and snapshot-consistent; the browser receives aggregates through the API, not direct access to private tables or FastAPI. Anonymous access is rejected. Authenticated ownership acceptance remains outstanding; see [verification](database/BE_NPM_10_VERIFICATION.md).
-
 ## BE-NPM-09 verified feedback checkpoint (2026-12-11)
 
 TROVE reviews and return requests use validated account identity, order-item ownership, completed/delivered/payment-state eligibility, seller-store authorization, parameterized SQL, bounded text and reason inputs, row locks, unique constraints and transactional notifications. Public review responses mask non-public reviewer identity and omit private order/payment data. A return request or seller decision never asserts a refund or physical return. Actual checks and remaining verification are in the [security implementation tracker](security/SECURITY_IMPLEMENTATION_TRACKER.md) and [verification record](database/BE_NPM_09_VERIFICATION.md).
@@ -1646,6 +1630,3 @@ cleanup used the database-owner management connection and exact row guards.
 ## BE-NPM-08 refinement (2026-12-10)
 Recipient-scoped notifications and addresses, seller-owned shipping and shipment updates, policy-version quote checks, serializable inventory reservation, and private table grants extend the security boundary. Neither return URL parameters nor client-entered totals settle payments. The webhook-only proxy remains route isolated. See [implementation and limitations](database/BE_NPM_08_REFINEMENT.md) and [security tracker](security/SECURITY_IMPLEMENTATION_TRACKER.md).
 2026-12-11 TROVE operational controls: the API owns cancellation, return receipt/disposition, seller archive and offline COD refund evidence. Payment and refund are separate records; a paid cancelled order creates a pending obligation and cannot be archived until resolved. Buyer/seller object ownership, exact state transitions, database transaction boundaries, version checks on draft deletion, server-only private table grants and account-scoped notifications remain required. Authenticated regression and genuine provider refund/webhook verification are outstanding; see [operational verification](database/TROVE_OPERATIONAL_REFINEMENT.md).
-
-2026-12-11 BE-RUS-02: RELAY listing writes require authenticated seller mode and row ownership, with server-side category/attribute validation, row locks and version checks. Media are verified against the authenticated owner's private `product-media` path; active public images are served through the API using a server-only secret. Hosted private-table grants remain restricted. Anonymous seller routes returned 401; authenticated cross-seller and upload acceptance is pending a configured test seller. See [verification](database/BE_RUS_02_VERIFICATION.md).
-2026-12-11 RELAY payment declarations: `payment_methods` is a constrained column in the private `app.reuse_listing` table. The seller listing API checks ownership through its existing authorization path and validates COD/Safepay values. This field carries no payment credential or transaction state; RELAY checkout authorization remains unimplemented.
