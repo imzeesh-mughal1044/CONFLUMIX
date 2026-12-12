@@ -9,7 +9,7 @@ import type { CategoryAttribute, CategoryConfigurationResponse, SellerCustomAttr
 type AttributeDraft = { id?: string; label: string; dataType: SellerCustomAttribute["dataType"]; unit: string; isRequired: boolean; options: string };
 const emptyAttribute: AttributeDraft = { label: "", dataType: "text", unit: "", isRequired: false, options: "" };
 
-export function CategoryConfigurationPage() {
+export function CategoryConfigurationPage({ mode = "trove" }: { mode?: "trove" | "reuse" }) {
   const router = useRouter();
   const [model, setModel] = useState<CategoryConfigurationResponse | null>(null);
   const [selectedParentId, setSelectedParentId] = useState("");
@@ -25,13 +25,13 @@ export function CategoryConfigurationPage() {
   const load = useCallback(async () => {
     setLoading(true); setError("");
     try {
-      const response = await getCategoryConfiguration();
+      const response = await getCategoryConfiguration(mode);
       setModel(response);
       setSelectedParentId((current) => current || response.taxonomy[0]?.id || "");
       setDirty(false);
     } catch (cause) { setError(cause instanceof Error ? cause.message : "Category settings could not be loaded."); }
     finally { setLoading(false); }
-  }, []);
+  }, [mode]);
   useEffect(() => {
     const timer = window.setTimeout(() => { void load(); }, 0);
     return () => window.clearTimeout(timer);
@@ -43,8 +43,8 @@ export function CategoryConfigurationPage() {
   const visibleTaxonomy = useMemo(() => {
     const normalized = query.trim().toLocaleLowerCase();
     if (!normalized) return model?.taxonomy ?? [];
-    return (model?.taxonomy ?? []).filter((category) => category.name.toLocaleLowerCase().includes(normalized) || category.children.some((child) => child.name.toLocaleLowerCase().includes(normalized)));
-  }, [model, query]);
+    return (model?.taxonomy ?? []).filter((category) => category.name.toLocaleLowerCase().includes(normalized) || (mode === "trove" && category.children.some((child) => child.name.toLocaleLowerCase().includes(normalized))));
+  }, [mode, model, query]);
 
   function updateConfiguration(updater: (value: CategoryConfigurationResponse["configuration"]) => CategoryConfigurationResponse["configuration"]) {
     setModel((current) => current ? { ...current, configuration: updater(current.configuration) } : current);
@@ -54,10 +54,10 @@ export function CategoryConfigurationPage() {
     updateConfiguration((configuration) => {
       const active = configuration.categoryIds.includes(category.id);
       const childIds = new Set(category.children.map((child) => child.id));
-      const attributeIds = new Set(category.children.flatMap((child) => child.attributes.map((attribute) => attribute.id)));
+      const attributeIds = new Set([...category.attributes, ...category.children.flatMap((child) => child.attributes)].map((attribute) => attribute.id));
       return { ...configuration, completedAt: null,
         categoryIds: active ? configuration.categoryIds.filter((id) => id !== category.id && !childIds.has(id)) : [...configuration.categoryIds, category.id],
-        attributeIds: active ? configuration.attributeIds.filter((id) => !attributeIds.has(id)) : configuration.attributeIds };
+        attributeIds: active ? configuration.attributeIds.filter((id) => !attributeIds.has(id)) : mode === "reuse" ? [...new Set([...configuration.attributeIds, ...category.attributes.map((attribute) => attribute.id)])] : configuration.attributeIds };
     });
   }
   function toggleSubcategory(category: TaxonomyCategory) {
@@ -76,7 +76,7 @@ export function CategoryConfigurationPage() {
     const options = draft.options.split(",").map((value) => value.trim()).filter(Boolean);
     const uniqueOptions = [...new Map(options.map((value) => [value.toLocaleLowerCase(), value])).values()];
     if ((draft.dataType === "single_choice" || draft.dataType === "multi_choice") && uniqueOptions.length < 2) { setError("Selection attributes require at least two unique options."); return; }
-    const targetId = selectedParent.children.find((child) => selectedIds.has(child.id))?.id ?? selectedParent.id;
+    const targetId = mode === "reuse" ? selectedParent.id : selectedParent.children.find((child) => selectedIds.has(child.id))?.id ?? selectedParent.id;
     if (model?.configuration.customAttributes.some((item) => item.id !== draft.id && item.categoryId === targetId && item.label.toLocaleLowerCase() === label.toLocaleLowerCase())) {
       setError("Use a unique custom attribute name for this category."); return;
     }
@@ -115,59 +115,59 @@ export function CategoryConfigurationPage() {
   }
   async function persist(complete: boolean) {
     if (!model || saving) return;
-    if (complete && !model.taxonomy.some((parent) => parent.children.some((child) => selectedIds.has(child.id)))) { setError("Select at least one product subcategory before continuing to Shop Manager."); return; }
+    if (complete && (mode === "trove" ? !model.taxonomy.some((parent) => parent.children.some((child) => selectedIds.has(child.id))) : !model.configuration.categoryIds.length)) { setError("Select at least one category before continuing to Shop Manager."); return; }
     setSaving(true); setError(""); setNotice("");
     try {
       const response = await saveCategoryConfiguration({ version: model.configuration.version, complete,
         categoryIds: model.configuration.categoryIds, attributeIds: model.configuration.attributeIds,
-        customCategories: model.configuration.customCategories, customAttributes: model.configuration.customAttributes });
+        customCategories: model.configuration.customCategories, customAttributes: model.configuration.customAttributes }, mode);
       setModel({ ...model, configuration: { ...model.configuration, version: response.version, completedAt: response.completedAt } });
       setDirty(false); setNotice(complete ? "Category configuration saved. Opening Shop Manager…" : "Draft category configuration saved.");
-      if (complete) router.push("/dashboard/new-products");
+      if (complete) router.push(mode === "reuse" ? "/dashboard/reuse" : "/dashboard/new-products");
     } catch (cause) { setError(cause instanceof Error ? cause.message : "The configuration could not be saved."); }
     finally { setSaving(false); }
   }
 
-  if (loading) return <div className="route-loading" role="status" aria-live="polite">Loading saved TROVE categories…</div>;
+  if (loading) return <div className="route-loading" role="status" aria-live="polite">Loading saved {mode === "reuse" ? "RELAY" : "TROVE"} categories…</div>;
   if (!model) return <div className="category-config-page"><div className="page-container"><div className="system-state system-state--error" role="alert">
     <h1>Category configuration is unavailable</h1><p>{error}</p><button className="button button--primary" type="button" onClick={() => void load()}>Try again</button>
   </div></div></div>;
 
-  const selectedChildren = selectedParent?.children.filter((child) => selectedIds.has(child.id)) ?? [];
+  const selectedChildren = mode === "trove" ? selectedParent?.children.filter((child) => selectedIds.has(child.id)) ?? [] : [];
   const availableAttributes = selectedChildren.flatMap((child) => child.attributes.map((attribute) => ({ attribute, child })));
-  const parentCustomAttributes = model.configuration.customAttributes.filter((attribute) => attribute.categoryId === selectedParent?.id || selectedChildren.some((child) => child.id === attribute.categoryId));
+  const parentCustomAttributes = model.configuration.customAttributes.filter((attribute) => attribute.categoryId === selectedParent?.id || (mode === "trove" && selectedChildren.some((child) => child.id === attribute.categoryId)));
   const selectedSubcategoryCount = model.taxonomy.reduce((count, parent) => count + parent.children.filter((child) => selectedIds.has(child.id)).length, 0);
 
   return <div className="category-config-page"><div className="page-container">
-    <nav className="seller-back"><Link href="/dashboard/new-products">← TROVE Shop Manager</Link></nav>
-    <header className="category-config-hero"><div><p className="section-kicker">TROVE Seller Center</p><h1>Categories &amp; attributes</h1>
+    <nav className="seller-back"><Link href={mode === "reuse" ? "/dashboard/reuse" : "/dashboard/new-products"}>← {mode === "reuse" ? "RELAY" : "TROVE"} Shop Manager</Link></nav>
+    <header className="category-config-hero"><div><p className="section-kicker">{mode === "reuse" ? "RELAY" : "TROVE"} Seller Center</p><h1>Categories &amp; attributes</h1>
       <p>Select the catalogue areas your store serves and configure structured listing fields. Changes are private to your store.</p></div>
-      <div className="category-metrics" aria-label="Configuration summary"><span><strong>{model.configuration.categoryIds.filter((id) => model.taxonomy.some((parent) => parent.id === id)).length}</strong>Categories</span><span><strong>{selectedSubcategoryCount}</strong>Subcategories</span></div>
+      <div className="category-metrics" aria-label="Configuration summary"><span><strong>{model.configuration.categoryIds.filter((id) => model.taxonomy.some((parent) => parent.id === id)).length}</strong>Categories</span>{mode === "trove" && <span><strong>{selectedSubcategoryCount}</strong>Subcategories</span>}</div>
     </header>
     {error && <div className="config-feedback config-feedback--error" role="alert"><strong>Review these changes</strong><span>{error}</span></div>}
     {notice && <div className="config-feedback config-feedback--success" role="status"><strong>Saved</strong><span>{notice}</span></div>}
     <div className="category-config-layout" aria-busy={saving}>
       <aside className="category-selector"><label className="category-search"><span>Search categories</span><span className="category-search__control">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Category or subcategory" />
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><input type="search" value={query} onChange={(event) => setQuery(event.target.value)} placeholder={mode === "reuse" ? "Category" : "Category or subcategory"} />
       </span></label><div>{visibleTaxonomy.map((category) => <button key={category.id} type="button" className={selectedParentId === category.id ? "is-selected" : ""} onClick={() => setSelectedParentId(category.id)}>
-        <input tabIndex={-1} type="checkbox" checked={selectedIds.has(category.id)} readOnly/><span>{category.name}</span><small>{category.children.length} subcategories</small>
+        <input tabIndex={-1} type="checkbox" checked={selectedIds.has(category.id)} readOnly/><span>{category.name}</span>{mode === "trove" && <small>{category.children.length} subcategories</small>}
       </button>)}{model.configuration.customCategories.filter((item) => !item.parentCategoryId && !item.parentCustomCategoryId).map((item) => <article className="custom-category-item" key={item.id}><span><strong>{item.name}</strong><small>Store-specific category</small></span><button type="button" aria-label={`Remove ${item.name}`} onClick={() => removeCustomCategory(item.id)}>×</button></article>)}</div>
       <button className="button button--secondary" type="button" onClick={() => setCategoryDialog("root")}>Add custom category</button></aside>
       <main className="attribute-config">{selectedParent && <>
         <section><div className="attribute-config__top"><div><p className="section-kicker">Catalogue category</p><h2>{selectedParent.name}</h2></div>
           <label className="enable-switch"><input type="checkbox" checked={selectedIds.has(selectedParent.id)} onChange={() => toggleParent(selectedParent)}/><span>{selectedIds.has(selectedParent.id) ? "Enabled" : "Enable category"}</span></label></div>
-          <p className="configuration-hint">Parent fields are inherited automatically. Choose one or more subcategories to add their specific fields.</p><h3>Subcategories</h3>
+          {mode === "trove" && <><p className="configuration-hint">Parent fields are inherited automatically. Choose one or more subcategories to add their specific fields.</p><h3>Subcategories</h3>
           <div className="subcategory-grid">{selectedParent.children.map((child) => <label key={child.id}><input type="checkbox" disabled={!selectedIds.has(selectedParent.id)} checked={selectedIds.has(child.id)} onChange={() => toggleSubcategory(child)}/><span>{child.name}</span></label>)}
             {model.configuration.customCategories.filter((item) => item.parentCategoryId === selectedParent.id).map((item) => <div className="custom-subcategory-row" key={item.id}><span>{item.name}<small>Custom</small></span><button type="button" aria-label={`Remove ${item.name}`} onClick={() => removeCustomCategory(item.id)}>×</button></div>)}</div>
-          <button className="text-action" type="button" disabled={!selectedIds.has(selectedParent.id)} onClick={() => setCategoryDialog("subcategory")}>+ Add store-specific subcategory</button>
+          <button className="text-action" type="button" disabled={!selectedIds.has(selectedParent.id)} onClick={() => setCategoryDialog("subcategory")}>+ Add store-specific subcategory</button></>}
         </section>
-        <section><div className="attribute-config__top"><div><p className="section-kicker">Structured product data</p><h2>Listing fields</h2></div><span className="template-badge">{selectedParent.attributes.length + availableAttributes.filter(({ attribute }) => selectedAttributeIds.has(attribute.id)).length + parentCustomAttributes.length} fields</span></div>
-          {!selectedIds.has(selectedParent.id) ? <div className="listing-empty">Enable this category to configure its listing fields.</div> : <div className="attribute-builder"><div>
-            <h3>Optional subcategory fields</h3><p>Select fields that apply to your catalogue. Required standard fields remain enforced by the backend.</p>
-            <div className="attribute-choice-list">{availableAttributes.length ? availableAttributes.map(({ attribute, child }) => <button key={`${child.id}-${attribute.id}`} type="button" aria-pressed={selectedAttributeIds.has(attribute.id)} className={selectedAttributeIds.has(attribute.id) ? "is-manual" : ""} onClick={() => toggleAttribute(attribute)}><span>{attribute.label}</span><small>{child.name}{attribute.unit ? ` · ${attribute.unit}` : ""}</small></button>) : <p className="listing-empty">Select a subcategory to see its structured fields.</p>}</div>
-            <div className="custom-attribute-manager"><div><h3>Store-specific fields</h3><p>These fields apply only to your TROVE configuration.</p></div><button className="button button--secondary" type="button" onClick={() => setDialog(emptyAttribute)}>Add custom attribute</button>
+        <section><div className="attribute-config__top"><div><p className="section-kicker">Structured product data</p><h2>Listing fields</h2></div><span className="template-badge">{mode === "reuse" ? selectedParent.attributes.filter((attribute) => selectedAttributeIds.has(attribute.id)).length + parentCustomAttributes.length : selectedParent.attributes.length + availableAttributes.filter(({ attribute }) => selectedAttributeIds.has(attribute.id)).length + parentCustomAttributes.length} fields</span></div>
+          {!selectedIds.has(selectedParent.id) && mode === "trove" ? <div className="listing-empty">Enable this category to configure its listing fields.</div> : <>{mode === "reuse" && !selectedIds.has(selectedParent.id) && <p className="configuration-hint">These are the standard fields for {selectedParent.name}. Enable the category to use it in RELAY listings.</p>}<div className={`attribute-builder ${mode === "reuse" ? "attribute-builder--parent-only" : ""}`}>
+            {mode === "trove" && <div><h3>Optional subcategory fields</h3><p>Select fields that apply to your catalogue. Required standard fields remain enforced by the backend.</p>
+            <div className="attribute-choice-list">{availableAttributes.length ? availableAttributes.map(({ attribute, child }) => <button key={`${child.id}-${attribute.id}`} type="button" aria-pressed={selectedAttributeIds.has(attribute.id)} className={selectedAttributeIds.has(attribute.id) ? "is-manual" : ""} onClick={() => toggleAttribute(attribute)}><span>{attribute.label}</span><small>{child.name}{attribute.unit ? ` · ${attribute.unit}` : ""}</small></button>) : <p className="listing-empty">Select a subcategory to see its structured fields.</p>}</div></div>}
+            <div className="custom-attribute-manager"><div><h3>Store-specific fields</h3><p>These fields apply only to your {mode === "reuse" ? "RELAY" : "TROVE"} configuration.</p></div><button className="button button--secondary" type="button" onClick={() => setDialog(emptyAttribute)}>Add custom attribute</button>
               {parentCustomAttributes.map((attribute) => <article key={attribute.id}><div><strong>{attribute.label}</strong><span>{attribute.dataType.replace("_", " ")}{attribute.isRequired ? " · Required" : ""}</span></div><div><button type="button" onClick={() => setDialog({ id: attribute.id, label: attribute.label, dataType: attribute.dataType, unit: attribute.unit ?? "", isRequired: attribute.isRequired, options: attribute.allowedValues?.join(", ") ?? "" })}>Edit</button><button type="button" onClick={() => removeCustomAttribute(attribute)}>Remove</button></div></article>)}</div>
-          </div><div className="live-form-preview"><h3>Inherited parent fields</h3><p>Standard reference fields cannot be edited by sellers.</p>{selectedParent.attributes.map((attribute) => <PreviewField key={attribute.id} attribute={attribute} source="Parent"/>)}{availableAttributes.filter(({ attribute }) => selectedAttributeIds.has(attribute.id)).map(({ attribute }) => <PreviewField key={attribute.id} attribute={attribute} source="Subcategory"/>)}</div></div>}
+          {mode === "reuse" ? <div className="relay-attribute-picker"><div><h3>Category attributes</h3><p>Choose the fields you want on your RELAY listing form. You can add a removed field again at any time.</p></div><div className="relay-attribute-picker__list">{selectedParent.attributes.map((attribute) => <label key={attribute.id}><input type="checkbox" checked={selectedAttributeIds.has(attribute.id)} disabled={!selectedIds.has(selectedParent.id)} onChange={() => toggleAttribute(attribute)}/><span><strong>{attribute.label}</strong><small>{attribute.dataType === "number" ? "Number" : "Text"}</small></span></label>)}</div></div> : <div className="live-form-preview"><h3>Inherited parent fields</h3><p>Standard reference fields cannot be edited by sellers.</p>{selectedParent.attributes.map((attribute) => <PreviewField key={attribute.id} attribute={attribute} source="Parent"/>)}{availableAttributes.filter(({ attribute }) => selectedAttributeIds.has(attribute.id)).map(({ attribute }) => <PreviewField key={attribute.id} attribute={attribute} source="Subcategory"/>)}</div>}</div></>}
         </section>
       </>}</main>
     </div>

@@ -1,5 +1,16 @@
 # CONFLUMIX — Technical Requirements Document
 
+> **BE-NPM-08 technical update, 2026-12-09:** The old draft's simulated-only
+> payment boundary predates the approved TROVE purchase group. The implemented
+> path is Next.js → authenticated ASP.NET API → private `app` PostgreSQL tables,
+> with Safepay Sandbox server-to-server tracker setup/verification and a signed
+> webhook. Payment state is separate from fulfillment state. Current method
+> eligibility is TROVE COD/Safepay Sandbox only; shared payment tables do not
+> grant other modes a payment workflow. See `backend-flow.md`,
+> `database/MIGRATION_PLAN.md` and `DEVELOPMENT.md` for actual contracts and
+> unverified integration steps. This note does not turn the older proposed
+> architecture sections into implementation evidence.
+
 **The Multi-Mode Marketplace for Local Exchange.**
 
 | Field | Value |
@@ -2409,3 +2420,6 @@ The frontend prototype stores `ShopSection` records with `id`, `storeId`, `name`
 `shop-sections.ts` enforces a maximum of 30 records per store, required trimmed names, a 50-character maximum, and case-insensitive uniqueness within the store. Reordering persists explicit integer order. Deletion removes the section record and clears matching listing assignments without changing listing status or product content.
 
 The current implementation uses browser-local prototype persistence. These checks are not database constraints and will need transaction-safe API and PostgreSQL enforcement when the ASP.NET Core and Supabase persistence layers are implemented. New Product section records are marketplace-specific and must not be reused for Reuse stores.
+
+## BE-NPM-08 refinement technical contract (2026-12-10)
+Additive hosted migration `20261210180000_be_npm_08_fulfillment_notifications.sql` extends `app.notification`, `app.user_address` and `app.sales_order`, and adds private shipping and shipment tables. ASP.NET enforces owner-scoped REST access and order/shipment state, PostgreSQL enforces unique event and shipment identity, and Next.js renders quote, address, notification and tracking views. Safepay reporter/webhook recovery remains the only digital settlement authority. See [technical details](database/BE_NPM_08_REFINEMENT.md).

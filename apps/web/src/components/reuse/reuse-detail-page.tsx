@@ -2,10 +2,11 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/public/icons";
 import { PublicShell } from "@/components/public/public-shell";
-import { getRelatedReuseListings, getReuseListing } from "@/services/reuse";
+import { SaveItemButton } from "@/components/account/save-item-button";
+import { getPublicReuseDetail, getRelatedPublicReuse } from "@/services/public-reuse-api";
 import type { ReuseListing } from "@/types/reuse";
 import { ReuseCard } from "./reuse-card";
 
@@ -28,21 +29,23 @@ export function ReuseDetailPage({ itemId }: { itemId: string }) {
     "loading",
   );
   const [mediaIndex, setMediaIndex] = useState(0);
+  const [viewerOpen, setViewerOpen] = useState(false);
+  const viewerCloseRef = useRef<HTMLButtonElement>(null);
   const [failedMedia, setFailedMedia] = useState<string[]>([]);
   const load = useCallback(async () => {
-    if (!/^[a-z0-9-]+$/.test(itemId)) {
+    if (!/^[0-9a-f-]{36}$/i.test(itemId)) {
       setState("missing");
       return;
     }
     setState("loading");
     try {
-      const result = await getReuseListing(itemId);
+      const result = await getPublicReuseDetail(itemId);
       if (!result || result.status === "Removed") {
         setState("missing");
         return;
       }
       setItem(result);
-      setRelated(await getRelatedReuseListings(result));
+      setRelated(await getRelatedPublicReuse(result.id));
       setMediaIndex(0);
       setFailedMedia([]);
       setState("ready");
@@ -53,12 +56,21 @@ export function ReuseDetailPage({ itemId }: { itemId: string }) {
   useEffect(() => {
     queueMicrotask(() => void load());
   }, [load]);
+  useEffect(() => {
+    if (!viewerOpen) return;
+    viewerCloseRef.current?.focus();
+    const close = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setViewerOpen(false);
+    };
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, [viewerOpen]);
   if (state === "loading")
     return (
       <PublicShell>
         <DetailState
           title="Loading Reuse listing…"
-          text="Retrieving the selected demo record."
+          text="Retrieving the selected RELAY listing."
           loading
         />
       </PublicShell>
@@ -84,12 +96,12 @@ export function ReuseDetailPage({ itemId }: { itemId: string }) {
     );
   if (!item) return null;
   const media = item.media.filter((entry) => !failedMedia.includes(entry.id));
-  const activeMedia =
-    media[Math.min(mediaIndex, Math.max(media.length - 1, 0))];
+  const activeIndex = Math.min(mediaIndex, Math.max(media.length - 1, 0));
+  const activeMedia = media[activeIndex];
   const canOffer =
     item.status === "Active" &&
     item.availability === "Available" &&
-    item.negotiable;
+    item.negotiable && item.demo;
   return (
     <PublicShell>
       <div className="reuse-page reuse-detail-page">
@@ -111,17 +123,26 @@ export function ReuseDetailPage({ itemId }: { itemId: string }) {
             <div className="reuse-gallery">
               <div className="reuse-gallery__main">
                 {activeMedia ? (
-                  <Image
-                    key={activeMedia.id}
-                    src={activeMedia.src}
-                    alt={activeMedia.alt}
-                    fill
-                    priority
-                    sizes="(max-width: 820px) calc(100vw - 36px), 52vw"
-                    onError={() =>
-                      setFailedMedia((current) => [...current, activeMedia.id])
-                    }
-                  />
+                  <button
+                    className="reuse-gallery__expand"
+                    type="button"
+                    onClick={() => setViewerOpen(true)}
+                    aria-label={`View full image: ${activeMedia.alt}`}
+                  >
+                    <Image
+                      key={activeMedia.id}
+                      src={activeMedia.src}
+                      alt={activeMedia.alt}
+                      fill
+                      unoptimized={!item.demo}
+                      priority
+                      sizes="(max-width: 820px) calc(100vw - 36px), 52vw"
+                      onError={() =>
+                        setFailedMedia((current) => [...current, activeMedia.id])
+                      }
+                    />
+                    <span>View larger</span>
+                  </button>
                 ) : (
                   <div className="reuse-gallery__missing">
                     <Icon name="package" size={44} />
@@ -129,33 +150,45 @@ export function ReuseDetailPage({ itemId }: { itemId: string }) {
                     <span>The listing remains readable without media.</span>
                   </div>
                 )}
-                <b>Demo listing</b>
+                {item.demo && <b>Demo listing</b>}
+                {media.length > 1 && (
+                  <>
+                    <button
+                      className="product-gallery__arrow product-gallery__arrow--previous"
+                      type="button"
+                      aria-label="Previous listing image"
+                      onClick={() => setMediaIndex((index) => (index - 1 + media.length) % media.length)}
+                    >
+                      ‹
+                    </button>
+                    <button
+                      className="product-gallery__arrow product-gallery__arrow--next"
+                      type="button"
+                      aria-label="Next listing image"
+                      onClick={() => setMediaIndex((index) => (index + 1) % media.length)}
+                    >
+                      ›
+                    </button>
+                    <span className="product-gallery__count" aria-live="polite">
+                      {activeIndex + 1} / {media.length}
+                    </span>
+                  </>
+                )}
               </div>
               {media.length > 1 && (
-                <div className="reuse-gallery__controls">
-                  <button
-                    type="button"
-                    aria-label="Show previous image"
-                    onClick={() =>
-                      setMediaIndex(
-                        (index) => (index - 1 + media.length) % media.length,
-                      )
-                    }
-                  >
-                    Previous
-                  </button>
-                  <span aria-live="polite">
-                    Image {mediaIndex + 1} of {media.length}
-                  </span>
-                  <button
-                    type="button"
-                    aria-label="Show next image"
-                    onClick={() =>
-                      setMediaIndex((index) => (index + 1) % media.length)
-                    }
-                  >
-                    Next
-                  </button>
+                <div className="reuse-gallery__thumbnails" aria-label="Listing photos">
+                  {media.map((photo, index) => (
+                    <button
+                      key={photo.id}
+                      type="button"
+                      className={index === activeIndex ? "is-active" : ""}
+                      aria-label={`Show image ${index + 1} of ${media.length}`}
+                      aria-pressed={index === activeIndex}
+                      onClick={() => setMediaIndex(index)}
+                    >
+                      <Image src={photo.src} alt="" fill unoptimized={!item.demo} sizes="88px" />
+                    </button>
+                  ))}
                 </div>
               )}
             </div>
@@ -179,8 +212,8 @@ export function ReuseDetailPage({ itemId }: { itemId: string }) {
                 <StateFact label="Availability" value={item.availability} />
                 <StateFact label="Classification" value={item.classification} />
               </div>
-              <p className="reuse-detail-description">{item.description}</p>
               <div className="reuse-detail-actions">
+                <SaveItemButton mode="reuse" itemId={item.id} returnPath={`/reuse/${item.id}`} />
                 {canOffer ? (
                   <Link
                     className="button button--primary"
@@ -215,10 +248,15 @@ export function ReuseDetailPage({ itemId }: { itemId: string }) {
               </p>
             </article>
           </section>
+          <section className="reuse-detail-section reuse-detail-description-section">
+            <p className="section-kicker">About this item</p>
+            <h2>Seller description</h2>
+            <p className="reuse-detail-description">{item.description}</p>
+          </section>
           <section className="reuse-detail-section reuse-detail-columns">
             <div>
               <p className="section-kicker">Item details</p>
-              <h2>Description and disclosure</h2>
+              <h2>Specifications and disclosures</h2>
               <DetailList item={item} />
             </div>
             <div>
@@ -246,7 +284,7 @@ export function ReuseDetailPage({ itemId }: { itemId: string }) {
                 </ul>
               ) : (
                 <p className="reuse-detail-empty">
-                  The seller disclosed no known defects in this demo record.
+                  The seller disclosed no known defects in this listing.
                   This is not an independent inspection.
                 </p>
               )}
@@ -259,7 +297,7 @@ export function ReuseDetailPage({ itemId }: { itemId: string }) {
                 <h2>Repair and refurbishment history</h2>
               </div>
               <p>
-                Entries are supplied by the demo seller and are not
+                Entries are supplied by the seller and are not
                 independently verified.
               </p>
             </div>
@@ -357,6 +395,13 @@ export function ReuseDetailPage({ itemId }: { itemId: string }) {
                   No handover or delivery method was provided.
                 </p>
               )}
+              {Boolean(item.paymentMethods?.length) && (
+                <div className="reuse-seller-note">
+                  <strong>Seller-declared payment options</strong>
+                  <p>{item.paymentMethods?.join(" · ")}</p>
+                  <p>RELAY checkout is not available yet. Do not send payment through this page.</p>
+                </div>
+              )}
               {item.sellerNotes && (
                 <div className="reuse-seller-note">
                   <strong>Seller note</strong>
@@ -370,7 +415,7 @@ export function ReuseDetailPage({ itemId }: { itemId: string }) {
               <div className="reuse-detail-section__heading">
                 <div>
                   <p className="section-kicker">Same category</p>
-                  <h2>Related demo listings</h2>
+                  <h2>Related RELAY listings</h2>
                 </div>
                 <Link
                   href={`/reuse/browse?category=${encodeURIComponent(item.category)}`}
@@ -386,22 +431,73 @@ export function ReuseDetailPage({ itemId }: { itemId: string }) {
             </section>
           )}
           <div className="reuse-detail__notice">
-            <strong>Prototype boundary</strong>
+            <strong>Transaction status</strong>
             <p>
-              This record comes from the same frontend fixture service used by
-              Reuse landing and browse. It is not persisted to Supabase, and
-              availability is not protected by a server-side reservation lock.
+              This listing is stored in the RELAY database. Availability is not
+              protected by a reservation or purchase workflow yet.
             </p>
           </div>
         </div>
       </div>
+      {viewerOpen && activeMedia && (
+        <div
+          className="image-viewer"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Expanded RELAY listing image"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) setViewerOpen(false);
+          }}
+        >
+          <button
+            ref={viewerCloseRef}
+            type="button"
+            onClick={() => setViewerOpen(false)}
+            aria-label="Close expanded image"
+          >
+            <Icon name="close" />
+          </button>
+          <div>
+            <Image
+              src={activeMedia.src}
+              alt={activeMedia.alt}
+              fill
+              unoptimized={!item.demo}
+              sizes="92vw"
+            />
+            {media.length > 1 && (
+              <>
+                <button
+                  className="product-gallery__arrow product-gallery__arrow--previous"
+                  type="button"
+                  aria-label="Previous expanded image"
+                  onClick={() => setMediaIndex((index) => (index - 1 + media.length) % media.length)}
+                >
+                  ‹
+                </button>
+                <button
+                  className="product-gallery__arrow product-gallery__arrow--next"
+                  type="button"
+                  aria-label="Next expanded image"
+                  onClick={() => setMediaIndex((index) => (index + 1) % media.length)}
+                >
+                  ›
+                </button>
+                <span className="product-gallery__count" aria-live="polite">
+                  {activeIndex + 1} / {media.length}
+                </span>
+              </>
+            )}
+          </div>
+        </div>
+      )}
     </PublicShell>
   );
 }
 
 function formatDate(value: string) {
   const parsed = new Date(
-    value.length === 7 ? `${value}-01T00:00:00Z` : `${value}T00:00:00Z`,
+    value.length === 7 ? `${value}-01T00:00:00Z` : value.includes("T") ? value : `${value}T00:00:00Z`,
   );
   return Number.isNaN(parsed.valueOf()) ? value : date.format(parsed);
 }

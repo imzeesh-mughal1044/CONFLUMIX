@@ -72,6 +72,38 @@ export function saveSellerIntent(intent: SellerIntent) {
   });
 }
 
+export async function activateAdditionalMarketplace(mode: "trove" | "reuse", input: {
+  name: string; description: string | null; publicContact: string;
+  storeAddress: string; deliveryOptions: string[]; paymentMethod: string;
+  returnPolicy: string;
+}) {
+  if (!apiBaseUrl) throw new Error("The seller service is not configured.");
+  const { data, error } = await getAuthClient().auth.getSession();
+  if (error || !data.session?.access_token) throw new Error("Sign in to continue seller setup.");
+  const response = await fetch(`${apiBaseUrl}/api/seller/marketplaces/${mode}/activate`, {
+    method: "POST", cache: "no-store",
+    headers: { Accept: "application/json", "Content-Type": "application/json",
+      Authorization: `Bearer ${data.session.access_token}` },
+    body: JSON.stringify(input),
+  });
+  if (!response.ok) {
+    const body = await response.json().catch(() => ({})) as { error?: string };
+    throw new SellerApiError(body.error ?? "The additional marketplace could not be activated.", response.status);
+  }
+  return response.json() as Promise<{ id: string }>;
+}
+
+export async function getActiveSellerMarketplaces(): Promise<Array<"trove" | "reuse">> {
+  if (!apiBaseUrl) throw new Error("The seller service is not configured.");
+  const { data, error } = await getAuthClient().auth.getSession();
+  if (error || !data.session?.access_token) throw new Error("Sign in to view seller workspaces.");
+  const response = await fetch(`${apiBaseUrl}/api/seller/marketplaces`, {
+    cache: "no-store", headers: { Authorization: `Bearer ${data.session.access_token}` },
+  });
+  if (!response.ok) throw new SellerApiError("Seller workspaces could not be loaded.", response.status);
+  return response.json() as Promise<Array<"trove" | "reuse">>;
+}
+
 export function draftDataFromSetup(setup: SellerSetup): SellerDraftData {
   const {
     sellerType, sellerName, email, phone, storeName, description, publicContact,

@@ -1,4 +1,4 @@
 import type { Metadata } from "next";
-import { OrdersPage } from "@/components/seller/orders-page";
+import { PersistedOrdersPage } from "@/components/seller/persisted-orders-page";
 export const metadata:Metadata={title:"TROVE Orders"};
-export default function Page(){return <OrdersPage/>}
+export default function Page(){return <PersistedOrdersPage/>}

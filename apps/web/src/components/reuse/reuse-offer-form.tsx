@@ -55,6 +55,11 @@ export function ReuseOfferForm({ itemId }: { itemId: string }) {
         }
         setListing(item);
         setSession(current);
+        if (!item.demo) {
+          setReason("Offers for persisted RELAY listings are not available yet.");
+          setState("blocked");
+          return;
+        }
         if (item.status !== "Active" || item.availability !== "Available") {
           setReason("This listing is not currently available for negotiation.");
           setState("blocked");

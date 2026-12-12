@@ -76,3 +76,7 @@ object with the server-only `Supabase:SecretKey`; this key must never be placed 
 browser or `NEXT_PUBLIC_*` configuration. Authenticated seller views may use a
 short-lived signed URL for editing and previews. Database rows retain stable object
 paths and media ordering; browser blob URLs are never persisted.
+
+### BE-RUS-02 TROVE edit correction (2026-12-11)
+
+The existing update statement set `status='draft'` and `published_at=null` for every edit, including published products. BE-RUS-02 removes that reset and revalidates an edited published product before commit. The edit form returns to public detail when the updated product remains published. No SKU, order snapshot or media schema was changed. Authenticated TROVE edit regression remains pending a configured test seller; see [BE-RUS-02 verification](BE_RUS_02_VERIFICATION.md).

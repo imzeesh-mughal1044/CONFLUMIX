@@ -130,7 +130,10 @@ export async function saveProduct(data: ListingFormData, hooks: SaveProductHooks
   return await getProduct(saved.id);
 }
 export const getProduct=(id:string)=>request<ApiProduct>(`/${encodeURIComponent(id)}`);
-export type ProductListFilters={search?:string;status?:"draft"|"published"|"";availability?:"in_stock"|"out_of_stock"|"low_stock"|"";sort?:string;page?:number;pageSize?:number};
+export const deleteUnpublishedDraft=(id:string,version:number)=>request<void>(`/${encodeURIComponent(id)}?version=${version}`,{method:"DELETE"});
+export type ProductListFilters={search?:string;status?:"draft"|"published"|"deactivated"|"archived"|"sold_out"|"";section?:"all"|"published"|"drafts"|"sold_out"|"deactivated"|"archived";availability?:"in_stock"|"out_of_stock"|"low_stock"|"";sort?:string;page?:number;pageSize?:number};
+export type ProductSectionCounts={all:number;published:number;drafts:number;soldOut:number;deactivated:number;archived:number};
+export const getProductSectionCounts=()=>request<ProductSectionCounts>("/section-counts");
 export const listOwnedProducts=(filters:ProductListFilters={})=>{const params=new URLSearchParams();for(const [key,value] of Object.entries(filters))if(value)params.set(key,String(value));return request<ApiProduct[]>(params.size?`?${params}`:"");};
 export async function listAllOwnedProducts(filters: Omit<ProductListFilters,"page"|"pageSize"> = {}) {
   const products: ApiProduct[] = [];

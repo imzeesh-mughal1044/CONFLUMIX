@@ -1,19 +1,20 @@
 import { getAuthClient } from "@/lib/auth";
 import { SellerApiError } from "@/lib/seller-api";
 import type {
+  CategoryAttribute,
   CategoryConfigurationResponse,
   SaveCategoryConfigurationInput,
 } from "@/types/category-configuration";
 
 const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/+$/, "") ?? "";
 
-async function request<T>(path = "", init: RequestInit = {}): Promise<T> {
+async function request<T>(mode: "trove" | "reuse", path = "", init: RequestInit = {}): Promise<T> {
   if (!apiBaseUrl) throw new Error("The category service is not configured.");
   const { data, error } = await getAuthClient().auth.getSession();
-  if (error || !data.session?.access_token) throw new Error("Sign in to manage TROVE categories.");
+  if (error || !data.session?.access_token) throw new Error("Sign in to manage seller categories.");
   let response: Response;
   try {
-    response = await fetch(`${apiBaseUrl}/api/seller/trove/categories${path}`, {
+    response = await fetch(`${apiBaseUrl}/api/seller/${mode}/categories${path}`, {
       ...init,
       cache: "no-store",
       headers: {
@@ -37,10 +38,12 @@ async function request<T>(path = "", init: RequestInit = {}): Promise<T> {
   return await response.json() as T;
 }
 
-export const getCategoryConfiguration = () => request<CategoryConfigurationResponse>();
+export const getCategoryConfiguration = (mode: "trove" | "reuse" = "trove") => request<CategoryConfigurationResponse>(mode);
+export const getEffectiveReuseAttributes = (categoryId: string) =>
+  request<CategoryAttribute[]>("reuse", `/effective/${encodeURIComponent(categoryId)}`);
 
-export const saveCategoryConfiguration = (input: SaveCategoryConfigurationInput) =>
-  request<{ version: number; completedAt: string | null; updatedAt: string }>("/configuration", {
+export const saveCategoryConfiguration = (input: SaveCategoryConfigurationInput, mode: "trove" | "reuse" = "trove") =>
+  request<{ version: number; completedAt: string | null; updatedAt: string }>(mode, "/configuration", {
     method: "PUT",
     body: JSON.stringify(input),
   });

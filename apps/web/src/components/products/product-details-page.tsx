@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import {
   checkRequirements,
@@ -15,9 +16,11 @@ import type {
 import { PublicShell } from "@/components/public/public-shell";
 import { Icon } from "@/components/public/icons";
 import { ProductCard } from "./product-card";
-import { ProductCompleteness, ProductRatingAnalysis } from "./trove-analytics";
+import { ProductCompleteness } from "./trove-analytics";
+import { TroveProductReviews } from "./trove-product-reviews";
 import { getProductAnalytics } from "@/services/trove-analytics";
 import type { ProductAnalytics } from "@/types/trove-analytics";
+import { addTroveCartItem } from "@/services/trove-commerce-api";
 
 const money = new Intl.NumberFormat("en-PK", {
   style: "currency",
@@ -26,9 +29,12 @@ const money = new Intl.NumberFormat("en-PK", {
 });
 
 export function ProductDetailsPage({ product }: { product: Product }) {
+  const router = useRouter();
   const detail = product.detail ?? {gallery:[]};
   const [imageIndex, setImageIndex] = useState(0);
   const [viewerOpen, setViewerOpen] = useState(false);
+  const [purchaseBusy, setPurchaseBusy] = useState(false);
+  const [purchaseError, setPurchaseError] = useState("");
   const [variant, setVariant] = useState<ProductVariant | undefined>(
     detail.variants?.find((item) => item.stock > 0),
   );
@@ -75,6 +81,18 @@ export function ProductDetailsPage({ product }: { product: Product }) {
   }
   function moveImage(direction: number) {
     setImageIndex((current) => (current + direction + detail.gallery.length) % detail.gallery.length);
+  }
+  async function addToCart(next: "cart" | "checkout") {
+    setPurchaseBusy(true);
+    setPurchaseError("");
+    try {
+      await addTroveCartItem(product.id, 1, variant?.id);
+      router.push(next === "checkout" ? "/new-products/checkout" : "/new-products/cart");
+    } catch (cause) {
+      if ((cause as { status?: number }).status === 401) {
+        router.push(`/auth/login?next=${encodeURIComponent(`/new-products/${product.id}`)}`);
+      } else setPurchaseError(cause instanceof Error ? cause.message : "This item could not be added to your cart.");
+    } finally { setPurchaseBusy(false); }
   }
 
   return (
@@ -184,7 +202,12 @@ export function ProductDetailsPage({ product }: { product: Product }) {
                   </div>
                 </fieldset>
               )}
-              <p className="purchase-note">{stock ? "Checkout is not available yet. Current availability is shown above." : "Currently unavailable."}</p>
+              {stock > 0 ? <div className="product-purchase__actions">
+                <button className="button button--primary" type="button" disabled={purchaseBusy} onClick={() => void addToCart("checkout")}>{purchaseBusy ? "Adding…" : "Buy now"}</button>
+                <button className="button button--secondary" type="button" disabled={purchaseBusy} onClick={() => void addToCart("cart")}>Add to cart</button>
+                <Link href="/new-products/cart">View cart</Link>
+              </div> : <p className="purchase-note">Currently unavailable.</p>}
+              {purchaseError && <p className="trove-commerce__error" role="alert">{purchaseError}</p>}
               <SellerBlock product={product} policies={detail.policies} />
             </div>
           </section>
@@ -299,9 +322,7 @@ export function ProductDetailsPage({ product }: { product: Product }) {
           )}
           <section className="product-detail-section review-policy-section">
             <div>
-              <p className="section-kicker">Reviews</p>
-              <h2>Buyer feedback</h2>
-              {analyticsReady?<ProductRatingAnalysis data={analytics}/>:<p role="status">Loading buyer feedback…</p>}
+              <TroveProductReviews productId={product.id}/>
             </div>
             <div>
               <p className="section-kicker">Purchase terms</p>

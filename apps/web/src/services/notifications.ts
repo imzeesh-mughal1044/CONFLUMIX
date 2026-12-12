@@ -1,12 +1,57 @@
-import type { AuthSession } from "@/lib/auth";
-import type { AccountNotification } from "@/types/account";
-import { readAccountActivity } from "./account-activity";
+"use client";
 
-const key=(email:string)=>`conflumix:notifications-read:${encodeURIComponent(email.toLowerCase())}:v1`;
-export const notificationEvent="conflumix-notifications";
-function readIds(email:string){try{return new Set<string>(JSON.parse(localStorage.getItem(key(email))??"[]"))}catch{return new Set<string>()}}
-function isNotifiable(title:string){return /order|offer|proposal|workroom|profile/i.test(title)}
-export function readNotifications(session:AuthSession):AccountNotification[]{const read=readIds(session.email);return readAccountActivity(session).filter(item=>isNotifiable(item.title)).map(item=>({...item,read:read.has(item.id)}))}
-export function unreadNotificationCount(session:AuthSession){return readNotifications(session).filter(item=>!item.read).length}
-export function markNotificationRead(session:AuthSession,id:string){const available=readNotifications(session);if(!available.some(item=>item.id===id))return false;const read=readIds(session.email);read.add(id);localStorage.setItem(key(session.email),JSON.stringify([...read]));window.dispatchEvent(new Event(notificationEvent));return true}
-export function markAllNotificationsRead(session:AuthSession){const read=readIds(session.email);readNotifications(session).forEach(item=>read.add(item.id));localStorage.setItem(key(session.email),JSON.stringify([...read]));window.dispatchEvent(new Event(notificationEvent))}
+import { getPersistedUnreadCount } from "@/services/trove-commerce-api";
+import { useSyncExternalStore } from "react";
+
+export const notificationEvent = "conflumix-notifications";
+type Snapshot = { account: string | null; count: number | null; error: string | null };
+let snapshot: Snapshot = { account: null, count: null, error: null };
+const listeners = new Set<() => void>();
+let timer: number | undefined;
+let pending = false;
+let generation = 0;
+
+export function notificationSnapshot() { return snapshot; }
+const serverSnapshot: Snapshot = { account: null, count: null, error: null };
+export function useNotificationSnapshot() { return useSyncExternalStore(subscribeNotifications, notificationSnapshot, () => serverSnapshot); }
+function publish(next: Snapshot) {
+  if (next.account === snapshot.account && next.count === snapshot.count && next.error === snapshot.error) return;
+  snapshot = next;
+  listeners.forEach(listener => listener());
+  if (typeof window !== "undefined") window.dispatchEvent(new Event(notificationEvent));
+}
+export function setNotificationAccount(email: string | null) {
+  const account = email?.toLowerCase() ?? null;
+  if (snapshot.account === account) return;
+  generation++;
+  publish({ account, count: null, error: null });
+  if (account) void refreshNotifications();
+}
+export async function refreshNotifications() {
+  if (!snapshot.account || pending || typeof document === "undefined" || document.hidden) return;
+  pending = true;
+  const current = generation;
+  try {
+    const response = await getPersistedUnreadCount();
+    if (current === generation) publish({ ...snapshot, count: response.count, error: null });
+  } catch (cause) {
+    if (current === generation) publish({ ...snapshot, count: null, error: cause instanceof Error ? cause.message : "Notifications are unavailable." });
+  } finally { pending = false; if (current !== generation) queueMicrotask(() => void refreshNotifications()); }
+}
+function onFocus() { void refreshNotifications(); }
+export function subscribeNotifications(listener: () => void) {
+  listeners.add(listener);
+  if (listeners.size === 1 && typeof window !== "undefined") {
+    timer = window.setInterval(onFocus, 25000);
+    window.addEventListener("focus", onFocus);
+    document.addEventListener("visibilitychange", onFocus);
+  }
+  return () => {
+    listeners.delete(listener);
+    if (!listeners.size && typeof window !== "undefined") {
+      window.clearInterval(timer);
+      window.removeEventListener("focus", onFocus);
+      document.removeEventListener("visibilitychange", onFocus);
+    }
+  };
+}

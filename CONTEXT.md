@@ -1,16 +1,6 @@
 # CONFLUMIX — Project Context
 
-## Dated implementation note - 2026-12-11
-
-Latest hosted checkpoint: Supabase MCP OAuth recovery succeeded. Full project/
-history/schema/default-grant/Storage preflight preceded one-time FORGE applies
-20261211084837 and 20261211084847. Local SQL filenames now match hosted versions;
-no runtime grant or business record was changed. Ten rollback-only actual-role
-constraint checks and post-deployment API smoke/live analytics comparisons pass.
-Authenticated/browser acceptance and coordinated integration with newer main
-remain pending. This supersedes older "no migration applied" candidate statements.
-
-FORGE BE-TSM-04–05 is merged in main `6dfc4e2` (PR #17). Branch `feature/forge-be-tsm-06-08` contains an execution/analytics implementation candidate with explicit undeployed schema and authenticated/browser acceptance limits; see the dated structure/flow/security notes and BE_TSM_06/07/08 verification reports. The approved SRS, Blueprints and Data Science Enhancement documents are now present in ignored `For Agents` and their FORGE sections were inspected. Older statements below that these private sources were unavailable or that the API/analytics are health-only describe historical inspection, not the current checkout. No hosted migration or new domain record was applied/created during this candidate implementation.
+> **2026-12-12 BE-RUS-04 update:** Public RELAY landing, browse and detail now use persisted active listings through ASP.NET Core; authenticated saves use the existing private saved-item table and Python supplies approved RUS-02 asking-price mean/median. This updates the historical browser-local RELAY passages below. [Evidence](docs/database/BE_RUS_04_VERIFICATION.md).
 
 > **Purpose:** Preserve project identity, rationale, business model, architectural intent, implementation evidence, history, and open questions for future team members. Operational coding rules are in [`AGENTS.md`](AGENTS.md). This document must be read with the current source: status can change, and a route or specification alone does not prove a workflow is complete.
 

@@ -58,6 +58,8 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     });
 builder.Services.AddAuthorization();
 builder.Services.AddHttpClient<SellerDocumentVerifier>();
+builder.Services.AddHttpClient<SafepaySandboxClient>(client => client.Timeout = TimeSpan.FromSeconds(8));
+builder.Services.AddHostedService<SafepayEventWorker>();
 builder.Services.AddHttpClient();
 builder.Services.AddRateLimiter(options =>
 {
@@ -71,6 +73,9 @@ builder.Services.AddRateLimiter(options =>
     options.AddPolicy("seller-review", context => RateLimitPartition.GetFixedWindowLimiter(
         context.User.FindFirst("sub")?.Value ?? context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
         _ => new FixedWindowRateLimiterOptions { PermitLimit = 30, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
+    options.AddPolicy("webhook", context => RateLimitPartition.GetFixedWindowLimiter(
+        context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+        _ => new FixedWindowRateLimiterOptions { PermitLimit = 120, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
 });
 
 var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins").Get<string[]>() ?? [];
@@ -201,6 +206,10 @@ app.MapAuthEndpoints();
 app.MapSellerShopEndpoints();
 app.MapSellerOnboardingEndpoints();
 app.MapSellerCategoryEndpoints();
+app.MapReuseListingEndpoints();
+app.MapReusePublicListingEndpoints();
+app.MapReuseDiscoveryEndpoints();
+app.MapReuseSavedEndpoints();
 app.MapTroveProductEndpoints();
 app.MapTrovePromotionEndpoints();
 app.MapTroveTransferEndpoints();
@@ -208,6 +217,19 @@ app.MapTrovePublicProductEndpoints();
 app.MapTroveDiscoveryEndpoints();
 app.MapSellerReviewEndpoints();
 app.MapTroveAnalyticsEndpoints();
+app.MapTroveSellerInsightsEndpoints();
+app.MapSafepayWebhookEndpoints();
+app.MapTroveCartEndpoints();
+app.MapTroveCheckoutEndpoints();
+app.MapTroveOrderEndpoints();
+app.MapTroveOrderOperationsEndpoints();
+app.MapNotificationEndpoints();
+app.MapAddressEndpoints();
+app.MapTroveSavedEndpoints();
+app.MapTroveShippingEndpoints();
+app.MapTroveShipmentEndpoints();
+app.MapTroveReviewEndpoints();
+app.MapTroveReturnEndpoints();
 app.MapTaskEndpoints();
 app.MapForgeProfileEndpoints();
 app.MapTaskAttachmentEndpoints();

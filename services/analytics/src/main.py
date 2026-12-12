@@ -8,17 +8,29 @@ from .forge_insights import insights, proposal_summary
 
 from .trove import BrowseRequest, ProductRequest, browse_analytics, product_analytics
 from .seller_dashboard import SellerDashboardRequest, seller_dashboard_analytics
-
-from .trove import BrowseRequest, ProductRequest, browse_analytics, product_analytics
-from .seller_dashboard import SellerDashboardRequest, seller_dashboard_analytics
 from .import_quality import ImportQualityRequest, import_quality
 from .promotion_analytics import PromotionAnalysisRequest, promotion_analytics
+from .order_analysis import OrderAnalysisRequest, analyze_orders
+from .return_analysis import ReturnAnalysisRequest, analyze_returns
+from .seller_insights import SellerInsightsRequest, analyze_seller_insights
+from .reuse_seller import ReuseSellerRequest, analyze_reuse_seller
+from .reuse_browse import ReuseBrowseRequest, analyze_reuse_browse
 
 app = FastAPI(
     title="CONFLUMIX Analytics",
     version="0.1.0",
     description="Approved FORGE descriptive calculations on API-scoped records.",
 )
+
+
+@app.post("/v1/reuse/browse-analysis")
+def reuse_browse_analysis(payload: ReuseBrowseRequest) -> dict:
+    return analyze_reuse_browse(payload)
+
+
+@app.post("/v1/reuse/seller-dashboard-analysis")
+def analyze_reuse_seller_dashboard(payload: ReuseSellerRequest) -> dict:
+    return analyze_reuse_seller(payload)
 
 
 class PublisherSummaryRequest(BaseModel):
@@ -94,3 +106,18 @@ def analyze_trove_import(payload: ImportQualityRequest) -> dict:
 @app.post("/v1/trove/promotion-analysis")
 def analyze_trove_promotions(payload: PromotionAnalysisRequest) -> dict:
     return promotion_analytics(payload)
+
+
+@app.post("/v1/trove/order-analysis")
+def analyze_trove_orders(payload: OrderAnalysisRequest) -> dict:
+    return analyze_orders(payload)
+
+
+@app.post("/v1/trove/return-analysis")
+def analyze_trove_returns(payload: ReturnAnalysisRequest) -> dict:
+    return analyze_returns(payload)
+
+
+@app.post("/v1/trove/seller-insights")
+def analyze_trove_seller_insights(payload: SellerInsightsRequest) -> dict:
+    return analyze_seller_insights(payload)

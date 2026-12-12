@@ -27,6 +27,8 @@ export type Product = {
   image: string;
   seller: string;
   verifiedSeller?: boolean;
+  ratingCount?: number;
+  ratingAverage?: number | null;
   stock: number;
   createdAt: string;
   locality: Locality;

@@ -6,8 +6,8 @@ import { Breadcrumb, PublicShell } from "@/components/public/public-shell";
 import { Icon } from "@/components/public/icons";
 import {EmptyState, ErrorState, SkeletonGrid} from "@/components/system/async-state";
 import { localities } from "@/data/marketplace";
-import { reuseCategories } from "@/data/reuse";
-import { browseReuse } from "@/services/reuse";
+import { discoverReuse, listReuseCategories, listReuseAttributeFacets, toReuseListing, type ReuseAttributeFacet, type ReuseCategory, type ReuseDiscoveryPage } from "@/services/public-reuse-api";
+import type { ReuseListing } from "@/types/reuse";
 import type { Locality } from "@/types/marketplace";
 import {
   reuseClassifications,
@@ -35,11 +35,13 @@ export function ReuseBrowser() {
   const params = useSearchParams();
   const closeButton = useRef<HTMLButtonElement>(null);
   const q = params.get("q")?.trim() ?? "";
-  const category = reuseCategories.includes(
-    params.get("category") as (typeof reuseCategories)[number],
-  )
-    ? (params.get("category") ?? undefined)
-    : undefined;
+  const category = params.get("category")?.trim() || undefined;
+  const attributeId=params.get("attributeId")||undefined;
+  const attributeValue=params.get("attributeValue")||undefined;
+  const brand=params.get("brand")||undefined;
+  const model=params.get("model")||undefined;
+  const negotiable=params.get("negotiable")||undefined;
+  const page = Math.max(1,Math.min(10000,Number(params.get("page"))||1));
   const condition = reuseConditions.includes(
     params.get("condition") as ReuseCondition,
   )
@@ -59,7 +61,7 @@ export function ReuseBrowser() {
     ? (params.get("locality") as Locality)
     : undefined;
   const availability = (
-    ["Available", "Temporarily unavailable"] as ReuseAvailability[]
+    ["Available", "Temporarily unavailable", "Unavailable"] as ReuseAvailability[]
   ).includes(params.get("availability") as ReuseAvailability)
     ? (params.get("availability") as ReuseAvailability)
     : undefined;
@@ -71,21 +73,26 @@ export function ReuseBrowser() {
   const min = validPrice(params.get("min"));
   const max = validPrice(params.get("max"));
   const [search, setSearch] = useState(q);
+  const [brandDraft,setBrandDraft]=useState(brand??"");
+  const [modelDraft,setModelDraft]=useState(model??"");
+  useEffect(()=>{queueMicrotask(()=>{setBrandDraft(brand??"");setModelDraft(model??"")})},[brand,model]);
   const [minDraft, setMinDraft] = useState(params.get("min") ?? "");
   const [maxDraft, setMaxDraft] = useState(params.get("max") ?? "");
   const [priceError, setPriceError] = useState("");
-  const [items, setItems] = useState<Awaited<ReturnType<typeof browseReuse>>>(
-    [],
-  );
+  const [items, setItems] = useState<ReuseListing[]>([]);
+  const [categories,setCategories] = useState<ReuseCategory[]>([]);
+  const [attributeFacets,setAttributeFacets] = useState<ReuseAttributeFacet[]>([]);
+  const [total,setTotal] = useState(0);
+  const [analysis,setAnalysis] = useState<ReuseDiscoveryPage["analysis"]>({status:"service_unavailable"});
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
   const [reload, setReload] = useState(0);
   const [filtersOpen, setFiltersOpen] = useState(false);
-  const [visible, setVisible] = useState(12);
-  const query = useMemo<ReuseQuery>(
+  const query = useMemo<ReuseQuery & {attributeId?:string;attributeValue?:string;brand?:string;model?:string;negotiable?:string}>(
     () => ({
       q,
       category,
+      attributeId,attributeValue,brand,model,negotiable,
       min,
       max,
       condition,
@@ -98,6 +105,7 @@ export function ReuseBrowser() {
     [
       q,
       category,
+      attributeId,attributeValue,brand,model,negotiable,
       min,
       max,
       condition,
@@ -111,16 +119,19 @@ export function ReuseBrowser() {
   useEffect(() => {
     let active = true;
     queueMicrotask(() => { setLoading(true); setLoadError(false); });
-    browseReuse(query).then((result) => {
+    discoverReuse({...query,page,pageSize:12}).then((result) => {
       if (active) {
-        setItems(result);
-        setVisible(12);
+        setItems(result.items.map(toReuseListing));setTotal(result.total);setAnalysis(result.analysis);
       }
     }).catch(() => { if (active) setLoadError(true); }).finally(() => { if (active) setLoading(false); });
     return () => {
       active = false;
     };
-  }, [query, reload]);
+  }, [query, page, reload]);
+  useEffect(()=>{let active=true;listReuseCategories().then(value=>{if(active)setCategories(value)}).catch(()=>{});return()=>{active=false}},[]);
+  useEffect(()=>{let active=true;if(!category){queueMicrotask(()=>setAttributeFacets([]));return()=>{active=false}}
+    listReuseAttributeFacets(category).then(value=>{if(active)setAttributeFacets(value)}).catch(()=>{if(active)setAttributeFacets([])});
+    return()=>{active=false}},[category]);
   useEffect(() => {
     if (filtersOpen) {
       closeButton.current?.focus();
@@ -132,6 +143,7 @@ export function ReuseBrowser() {
   }, [filtersOpen]);
   const update = (changes: Record<string, string | undefined>) => {
     const next = new URLSearchParams(params.toString());
+    if(!Object.prototype.hasOwnProperty.call(changes,"page"))next.delete("page");
     Object.entries(changes).forEach(([key, value]) =>
       value ? next.set(key, value) : next.delete(key),
     );
@@ -152,11 +164,13 @@ export function ReuseBrowser() {
     update({ min: minDraft || undefined, max: maxDraft || undefined });
   };
   const clearAll = () => {
+    setBrandDraft("");setModelDraft("");
     setMinDraft("");
     setMaxDraft("");
     setPriceError("");
     update({
       category: undefined,
+      attributeId:undefined,attributeValue:undefined,brand:undefined,model:undefined,negotiable:undefined,
       min: undefined,
       max: undefined,
       condition: undefined,
@@ -168,7 +182,11 @@ export function ReuseBrowser() {
     });
   };
   const chips: [string, string, () => void][] = [
-    category && ["Category", category, () => update({ category: undefined })],
+    category && ["Category", category, () => update({ category: undefined,attributeId:undefined,attributeValue:undefined })],
+    attributeValue && ["Attribute",attributeValue,()=>update({attributeId:undefined,attributeValue:undefined})],
+    brand && ["Brand",brand,()=>update({brand:undefined})],
+    model && ["Model",model,()=>update({model:undefined})],
+    negotiable && ["Negotiability",negotiable==="true"?"Negotiable":"Fixed",()=>update({negotiable:undefined})],
     min !== undefined && [
       "Minimum",
       `PKR ${min.toLocaleString()}`,
@@ -217,11 +235,11 @@ export function ReuseBrowser() {
               <p className="section-kicker">RELAY · Pre-Owned Marketplace</p>
               <h1>Browse Reuse Listings</h1>
               <p>
-                Search and refine the available demo catalogue. Condition and
+                Search and refine published listings. Condition and
                 listing status remain separate.
               </p>
             </div>
-            <span>Prototype data</span>
+            <span>Published RELAY listings</span>
           </header>
           <form className="reuse-search reuse-search--browse" onSubmit={submit}>
             <label className="sr-only" htmlFor="reuse-browse-search">
@@ -258,9 +276,10 @@ export function ReuseBrowser() {
               Filters{chips.length ? ` (${chips.length})` : ""}
             </button>
             <p aria-live="polite">
-              <strong>{loading ? "…" : items.length}</strong>{" "}
-              {items.length === 1 ? "listing" : "listings"}
+              <strong>{loading ? "…" : total}</strong>{" "}
+              {total === 1 ? "listing" : "listings"}
             </p>
+            {!loading && !loadError && <p className="reuse-browse__summary" aria-live="polite">{analysis.status==="available" ? `Mean asking price: PKR ${analysis.meanAskingPrice?.toLocaleString("en-PK")} · Median: PKR ${analysis.medianAskingPrice?.toLocaleString("en-PK")} (${analysis.validPriceCount} priced listings)` : analysis.status==="no_data" ? "No matching prices to summarize." : analysis.status==="insufficient_data" ? "Matching listings have no valid PKR asking prices to summarize." : "Asking-price summary is temporarily unavailable."}</p>}
             <label>
               Sort
               <select
@@ -320,15 +339,30 @@ export function ReuseBrowser() {
                 <select
                   value={category ?? ""}
                   onChange={(event) =>
-                    update({ category: event.target.value || undefined })
+                    update({ category: event.target.value || undefined,attributeId:undefined,attributeValue:undefined })
                   }
                 >
-                  <option value="">All 35 categories</option>
-                  {reuseCategories.map((item) => (
-                    <option key={item}>{item}</option>
+                  <option value="">All categories</option>
+                  {categories.map((item) => (
+                    <option key={item.name} value={item.name}>{item.name} ({item.count})</option>
                   ))}
                 </select>
               </label>
+              {category && attributeFacets.length>0 && <label>Category attribute
+                <select value={attributeId&&attributeValue?`${attributeId}|${attributeValue}`:""}
+                  onChange={event=>{const [id,...rest]=event.target.value.split("|");update({attributeId:id||undefined,attributeValue:rest.join("|")||undefined})}}>
+                  <option value="">Any attribute</option>
+                  {attributeFacets.map(facet=><option key={`${facet.id}:${facet.value}`} value={`${facet.id}|${facet.value}`}>
+                    {facet.label}: {facet.type==="boolean"?(facet.value==="true"?"Yes":"No"):facet.value}
+                  </option>)}
+                </select>
+              </label>}
+              <label>Brand<input value={brandDraft} onChange={event=>setBrandDraft(event.target.value)} placeholder="Any brand" maxLength={120} /></label>
+              <label>Model<input value={modelDraft} onChange={event=>setModelDraft(event.target.value)} placeholder="Any model" maxLength={120} /></label>
+              <button type="button" className="button button--secondary" onClick={()=>update({brand:brandDraft.trim()||undefined,model:modelDraft.trim()||undefined})}>Apply brand and model</button>
+              <label>Negotiability<select value={negotiable??""} onChange={event=>update({negotiable:event.target.value||undefined})}>
+                <option value="">Any</option><option value="true">Negotiable</option><option value="false">Fixed price</option>
+              </select></label>
               <fieldset>
                 <legend>Asking price</legend>
                 <div className="reuse-price">
@@ -393,7 +427,7 @@ export function ReuseBrowser() {
               <Select
                 label="Availability"
                 value={availability}
-          values={["Available", "Temporarily unavailable"]}
+          values={["Available", "Temporarily unavailable", "Unavailable"]}
                 onChange={(value) => update({ availability: value })}
               />
               <button
@@ -412,19 +446,15 @@ export function ReuseBrowser() {
               ) : items.length ? (
                 <>
                   <div className="reuse-grid">
-                    {items.slice(0, visible).map((item) => (
+                    {items.map((item) => (
                       <ReuseCard key={item.id} listing={item} />
                     ))}
                   </div>
-                  {visible < items.length && (
-                    <button
-                      className="button button--secondary reuse-load-more"
-                      type="button"
-                      onClick={() => setVisible((count) => count + 12)}
-                    >
-                      Load more listings
-                    </button>
-                  )}
+                  <nav className="reuse-browse__pagination" aria-label="Listing pages">
+                    <button type="button" disabled={page<=1} onClick={()=>update({page:String(page-1)})}>Previous</button>
+                    <span>Page {page} of {Math.max(1,Math.ceil(total/12))}</span>
+                    <button type="button" disabled={page*12>=total} onClick={()=>update({page:String(page+1)})}>Next</button>
+                  </nav>
                 </>
               ) : (
                 <EmptyState title="No Reuse Items Found" description="There are currently no items matching your search. Try adjusting your filters or exploring other categories." actions={[{label:"Clear Filters",onClick:clearAll,variant:"primary"},{label:"Explore Reuse Listings",href:"/reuse",variant:"secondary"}]} />

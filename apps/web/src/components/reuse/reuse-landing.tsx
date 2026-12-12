@@ -5,19 +5,35 @@ import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { PublicShell } from "@/components/public/public-shell";
 import { Icon } from "@/components/public/icons";
-import { reuseCategories, reuseListings } from "@/data/reuse";
-import { allReuseListings, reuseListingEvent } from "@/services/reuse";
+import { localities } from "@/data/marketplace";
+import { discoverReuse, listReuseCategories, toReuseListing, type ReuseCategory } from "@/services/public-reuse-api";
+import type { ReuseListing } from "@/types/reuse";
 import { ReuseCard } from "./reuse-card";
 
 export function ReuseLanding() {
   const router = useRouter();
   const [query, setQuery] = useState("");
-  const [listings, setListings] = useState(reuseListings);
+  const [listings, setListings] = useState<ReuseListing[]>([]);
+  const [categories, setCategories] = useState<ReuseCategory[]>([]);
+  const [refurbished,setRefurbished]=useState<ReuseListing[]>([]);
+  const [surplus,setSurplus]=useState<ReuseListing[]>([]);
+  const [reduced,setReduced]=useState<ReuseListing[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
   useEffect(() => {
-    const refresh = () => setListings(allReuseListings().filter((item) => (item.lifecycle ?? "published") === "published"));
-    queueMicrotask(refresh);
-    window.addEventListener(reuseListingEvent, refresh);
-    return () => window.removeEventListener(reuseListingEvent, refresh);
+    let active=true;
+    Promise.all([discoverReuse({sort:"newest",pageSize:4}),listReuseCategories(),
+      discoverReuse({sort:"newest",classification:"Refurbished",pageSize:4}),
+      discoverReuse({sort:"newest",classification:"Surplus",pageSize:4}),
+      discoverReuse({sort:"price-reduced",reduced:"true",pageSize:4})])
+      .then(([page,groups,refurbishedPage,surplusPage,reducedPage])=>{if(active){
+        setListings(page.items.map(toReuseListing));setCategories(groups);
+        setRefurbished(refurbishedPage.items.map(toReuseListing));setSurplus(surplusPage.items.map(toReuseListing));
+        setReduced(reducedPage.items.map(toReuseListing).filter(item=>item.previousAskingPrice&&item.previousAskingPrice>item.askingPrice));
+      }})
+      .catch(()=>{if(active)setError(true)})
+      .finally(()=>{if(active)setLoading(false)});
+    return ()=>{active=false};
   }, []);
   function submit(event: FormEvent) {
     event.preventDefault();
@@ -26,19 +42,7 @@ export function ReuseLanding() {
       `/reuse/browse${value ? `?q=${encodeURIComponent(value)}` : ""}`,
     );
   }
-  const recent = [...listings]
-    .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
-    .slice(0, 4);
-  const refurbished = listings.filter(
-    (item) => item.classification === "Refurbished",
-  );
-  const surplus = listings.filter(
-    (item) => item.classification === "Surplus",
-  );
-  const reduced = listings.filter(
-    (item) =>
-      item.previousAskingPrice && item.previousAskingPrice > item.askingPrice,
-  );
+  const recent = listings;
   return (
     <PublicShell>
       <div className="reuse-page">
@@ -87,14 +91,9 @@ export function ReuseLanding() {
               </div>
             </div>
             <aside>
-              <span>Prototype catalogue</span>
-              <strong>
-                {listings.length} clearly labelled prototype listings
-              </strong>
-              <p>
-                Data is stored in frontend fixtures and browser-local records,
-                not Supabase or the ASP.NET API.
-              </p>
+              <span>RELAY marketplace</span>
+              <strong>{loading ? "Loading listings…" : error ? "Catalogue unavailable" : `${listings.length} recently published listings`}</strong>
+              <p>{error ? "The listing service did not respond. Please try again later." : "Explore published pre-owned, refurbished and surplus items."}</p>
             </aside>
           </div>
         </section>
@@ -102,24 +101,34 @@ export function ReuseLanding() {
           <div className="page-container">
             <div className="reuse-section__heading">
               <div>
-                <p className="section-kicker">35 main categories</p>
+                <p className="section-kicker">RELAY categories</p>
                 <h2>Browse by category</h2>
               </div>
             </div>
             <div className="reuse-category-grid">
-              {reuseCategories.map((category) => (
+              {categories.map((category) => (
                 <Link
-                  key={category}
-                  href={`/reuse/browse?category=${encodeURIComponent(category)}`}
+                  key={category.name}
+                  href={`/reuse/browse?category=${encodeURIComponent(category.name)}`}
                 >
-                  <span>{category}</span>
+                  <span>{category.name} ({category.count})</span>
                   <Icon name="chevron" size={17} />
                 </Link>
               ))}
             </div>
           </div>
         </section>
-        <Collection title="Recently listed" items={recent} />
+        <section className="reuse-section" aria-label="Discover RELAY listings by locality">
+          <div className="page-container">
+            <div className="reuse-section__heading"><div><p className="section-kicker">Nearby discovery</p>
+              <h2>Explore by locality</h2></div></div>
+            <div className="reuse-category-grid">{localities.slice(0,5).map(locality=><Link
+              key={locality} href={`/reuse/browse?locality=${encodeURIComponent(locality)}`}>
+              <span>{locality}</span><Icon name="chevron" size={17}/>
+            </Link>)}</div>
+          </div>
+        </section>
+        <Collection title="Recently listed" items={recent} loading={loading} error={error} />
         {refurbished.length > 0 && (
           <Collection title="Refurbished items" items={refurbished} />
         )}{" "}
@@ -148,9 +157,11 @@ export function ReuseLanding() {
 function Collection({
   title,
   items,
+  loading=false,error=false,
 }: {
   title: string;
-  items: typeof reuseListings;
+  items: ReuseListing[];
+  loading?:boolean;error?:boolean;
 }) {
   return (
     <section className="reuse-section reuse-section--listings">
@@ -161,11 +172,10 @@ function Collection({
             View all <Icon name="arrow" size={17} />
           </Link>
         </div>
-        <div className="reuse-grid">
-          {items.map((item) => (
-            <ReuseCard key={item.id} listing={item} />
-          ))}
-        </div>
+        {loading?<p role="status">Loading published RELAY listings…</p>:error?
+          <p role="alert">Published listings are temporarily unavailable.</p>:items.length?
+          <div className="reuse-grid">{items.map((item) => <ReuseCard key={item.id} listing={item} />)}</div>:
+          <p>No published RELAY listings are available yet.</p>}
       </div>
     </section>
   );

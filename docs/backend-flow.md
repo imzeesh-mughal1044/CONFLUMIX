@@ -1,78 +1,61 @@
 # CONFLUMIX Backend Flow
 
-## 2026-12-12 FORGE role, agreement and direct-feedback extension
+## BE-RUS-04 public discovery (2026-12-12)
 
-Authenticated `/api/tasks/profiles/me`, `/{role}`, `/photo`, `/{accountId}/photo`, `/solver/{proposalId}` and `/studio/{role}` use permanent account IDs and the restricted runtime connection. Shared email is read-only; professional responses omit contact fields. Complete publisher/solver role data is enforced at new publication/submission boundaries. Existing assignments remain valid.
+`ReuseDiscoveryEndpoints` reads active RELAY listings with active participation/store, validates bounded public filters and performs deterministic SQL pagination. Category and typed observed-attribute facet endpoints use public eligible records. `ReusePublicListingEndpoints` adds persisted price history and seller verification to detail; private media remains proxied by the API. `ReuseSavedEndpoints` enforces bearer authentication and account ownership over existing `app.saved_item` rows. The API forwards all filtered PKR asking prices to internal Python `/v1/reuse/browse-analysis` for mean/median; analytics failure is reported separately from zero matches. [Verification](database/BE_RUS_04_VERIFICATION.md).
 
-Task -> proposal -> confirmation locks serialize selection. Negotiated/changed/legacy offers remain `pending_confirmation` until relevant solver accepts the current confirmation UUID. Assignment creation, immutable price snapshots, competitor rejection, activity and notifications commit together. Decline withdraws only that proposal. New tasks use fixed decimal PKR prices; historical values stay legacy. Completion and mandatory publisher rating are atomic; optional solver text-only feedback is FORGE-specific. Valid reviews are directly published, with one guarded historical publication audit. No new moderation or notification retrieval endpoint.
+## Shared notification flow (2026-12-12)
 
-Hosted tests: 20 rolled-back selection/constraint checks; 30 profile SQL scopes; real SQL/FastAPI consistency; 6 feedback scopes/12 account tabs. See [full report](database/FORGE_APPROVED_ENHANCEMENT_20261212.md).
+`NotificationEndpoints` already exposed authenticated list/count/read/read-all operations. The list now recognizes historical FORGE rows with null mode from their task entity type and filters them as `forge`; new producers should set mode explicitly. Recipient identity is resolved from the validated account, not client input. Stored links are restricted to internal paths on response. No schema change or privilege grant was needed. [Contract and verification](database/SHARED_NOTIFICATION_HANDOVER.md).
 
-Latest secure configuration checkpoint (2026-12-11): user configured the existing
-server key through hidden-input/stdin User Secrets setup; effective .NET presence
-is True. Live production-helper Storage GET checks passed for four existing
-assignment-linked private objects, preserving filename/MIME/size/signature. No
-secret value or file content emitted; DB READ ONLY, no policies/grants/data changes.
-Requested unified service restart succeeded on retry after a dependency warning;
-actual API5000 health/db and all33 HTTP regressions passed. Both-account/browser
-acceptance remains pending, not inferred from this server delivery result.
+## RELAY seller dashboard analytics (2026-12-12)
 
-Received-feedback acceptance follow-up (2026-12-11): shared app.review keeps
-pending/published/hidden/removed semantics. Workroom reads return own records and
-published received records, author display name/time and a separate pending
-received count with no unpublished rating/comment. TaskFeedbackSql constrains both
-author/subject to the actual assignment participant pair. Authenticated GET
-/api/tasks/feedback?tab=received|submitted|pending&page=1 reuses the existing
-execution registration and restricted runtime connection, profiles/suspension
-checks and FORGE limiter. Repeatable-read counts/list are consistent; SQL scopes
-completed task/assignment/accepted proposal relationships, immutable actor and
-20-row pages. Pending tab means eligible tasks awaiting the actor's feedback,
-not fabricated moderation requests. No auto-publication or moderation override.
+`GET /api/seller/reuse/listings/analytics` resolves the authorized RELAY seller and reads a bounded private listing set with a parameterized owner predicate. It validates Pakistan-local date inputs and forwards observations only to internal FastAPI `/v1/reuse/seller-dashboard-analysis`. Python returns current listing snapshot aggregates and period-based creation activity; no transaction or payment values are inferred. No migration or browser table grant was added. [Evidence](database/BE_RUS_03_VERIFICATION.md).
 
-Private attachment correction (2026-12-11): DownloadAttachment formerly applied
-SellerDocumentVerifier's extension-bearing image path regex to extensionless
-FORGE UUID/UUID paths. All five actual objects failed that check before Storage.
-ForgePrivateStorage now validates the actual upload format. After the unchanged
-JWT/profile/task-assignment participant gate and private asset lookup, uploader
-reads use their validated JWT and existing owner SELECT policy; other participant
-reads use server-only Supabase:SecretKey. Missing server configuration and upstream
-authorization/transport failures return meaningful 503, absent objects return
-404. Modern sb_secret keys are apikey-only; legacy service-role JWT compatibility
-is retained. File bytes are bounded to 5 MiB and returned with metadata filename,
-MIME, private/no-store and nosniff. Never substitute owner database credentials.
-Progress/collaboration retains the locked/versioned note transaction and existing
-activity author/time projection; SRS 8.11 does not mandate a separate chat system.
+## BE-RUS-03 seller management (2026-12-12)
 
-Manual acceptance fix (2026-12-11): raw-string SQL concatenation produced ANDp
-and WHEREt in protected analytics queries, reproducing PostgreSQL 42601. Complete
-interpolated literals now preserve predicate boundaries while every user value
-remains parameterized. Solver/owner gates are unchanged. --analytics integration
-checks run actual production SQL builders through the restricted connection in a
-READ ONLY transaction, including foreign scopes and real FastAPI calculation.
-The existing participant-gated progress_note transaction is retained; no migration,
-shared authentication or notification change was required.
+`GET /api/seller/reuse/listings/management` resolves the authenticated RELAY store, validates bounded filters/sort/page, then returns seller-owned listing rows and section counts. Version-checked POST deactivate/reactivate and DELETE unused draft actions preserve separate availability and historical records. The existing publication endpoint remains authoritative. No migration or direct browser table access was added. [Verification](database/BE_RUS_03_VERIFICATION.md).
 
-Hosted checkpoint (2026-12-11): authorized MCP preflight/apply/postflight succeeded
-for 20261211084837 proposal types and 20261211084847 execution links. Runtime
-credentials/grants are unchanged; the draft redundant grant was removed. Existing
-domain counts and participant references remain intact. The actual restricted
-connection passed ten rollback-only integrity checks and stored notice reference/
-recipient/duplicate checks. Temporary API health/db and public/anonymous smoke
-passed. Authenticated write/file retrieval/shared UI acceptance remain pending.
+## BE-RUS-01 seller and category flow (2026-12-11)
 
-2026-12-11 follow-up: execution feedback validation now matches the verified
-shared app.review 2000-character constraint. Expanded preflight checks existing
-account/profile links, validated constraints and shared notification columns in
-READ ONLY transactions. History/Storage remain denied to the runtime role and
-Supabase MCP tools are not exposed. Newer main's shared notification mapper is
-not called; preserve ProfileStore activation and reconcile historical null-mode
-notice retrieval during lead integration. [Consolidated evidence](database/BE_TSM_06_08_DELIVERY_REPORT.md).
+The existing seller draft, identity documents, profile and per-mode store remain the onboarding source. `GET /api/seller/marketplaces` reads account-owned active modes; `POST /api/seller/marketplaces/{mode}/activate` locks the existing eligible seller, validates new store fields and creates only missing participation/store records. TROVE and RELAY category routes share the same ownership, taxonomy, custom-definition and versioned transactional save implementation, scoped by mode. Hosted migration `20261211123446_be_rus_01_category_configuration.sql` widens the private configuration mode constraint. Authenticated runtime acceptance remains pending; see [verification](database/BE_RUS_01_VERIFICATION.md).
 
-## FORGE execution/analytics candidate - 2026-12-11
+## BE-NPM-10 seller insights (2026-12-11)
 
-Program.cs retains all existing middleware/mappers and adds `MapTaskExecutionEndpoints`, `MapTaskAnalyticsEndpoints`, a named FORGE per-user rate policy and safe 503 classification for transient Npgsql transport failures (no automatic mutation retry). Workroom reads authorize the existing task/assignment/proposal relationship. Versioned mutations lock task/assignment, enforce participant/lifecycle rules, write execution/history/shared notices and commit atomically. Shared feedback retains pending moderation; private file download uses a server-only key after participant authorization. Candidate attachment/revision schema is not deployed.
+`GET /api/seller/trove/insights` requires a validated seller identity, resolves its store, checks selected product ownership and reads bounded PostgreSQL records in a repeatable-read, read-only transaction. The API forwards rows to internal FastAPI `POST /v1/trove/seller-insights`; Python calculates approved descriptive measures with Pandas, NumPy and Decimal money. The frontend receives only aggregate results. No database migration or browser privilege was added. Definitions, coverage and verification limits are in [BE-NPM-10 verification](database/BE_NPM_10_VERIFICATION.md).
 
-Analytics flow: JWT -> ProfileStore -> public-published or owned-proposal SQL extraction (≤10000 rows) -> private FastAPI `/forge/insights` or `/forge/proposal-summary` -> Pandas/NumPy JSON -> React charts. Existing `/forge/publisher-summary`, restored `/forge/discovery-summary` and all TROVE routes coexist. `app.user_skill` is absent, so availability/profile ratios are explicitly unavailable. Current runtime can read existing execution tables, but migration-history/Storage metadata access is denied; no schema, grants, bucket or policy was changed on the host. See [06](database/BE_TSM_06_VERIFICATION.md), [07](database/BE_TSM_07_VERIFICATION.md), [08](database/BE_TSM_08_VERIFICATION.md).
+## BE-NPM-08 purchase flow (2026-12-09)
+
+The final payment acceptance evidence is in
+[`database/BE_NPM_08_VERIFICATION.md`](database/BE_NPM_08_VERIFICATION.md).
+Faria's shared-contract handover is in
+[`database/CONFLUMIX_PAYMENTS_HANDOVER.md`](database/CONFLUMIX_PAYMENTS_HANDOVER.md).
+
+`/api/trove/cart` and item mutations require a Supabase JWT and immutable
+account ID. Checkout quote reads current listing/variant stock and exclusive
+promotion price. `POST /api/trove/checkout/orders` accepts a checkout UUID,
+expected amount, contact, address and COD/Safepay Sandbox selection; it
+revalidates a single-store cart in a serializable PostgreSQL transaction,
+locks listing stock, snapshots order items, decrements stock, and converts the
+cart. A buyer/key unique index prevents duplicate orders. COD starts
+`not_collected`; a store-scoped seller can record offline cash only after
+manual order completion. Safepay starts with a persisted pending order,
+payment record and attempt. The ASP.NET server creates the sandbox tracker and
+hosted checkout URL, with no payment instrument data stored locally.
+
+`POST /api/payments/safepay/webhook` accepts only correctly signed raw-body
+HMAC-SHA512 events and durably deduplicates their tokens. Missing webhook
+secret returns 503. A worker checks signed events against Safepay's reporter
+API before confirming tracker, PKR amount and currency. An authenticated buyer
+can also request server-side verification after returning from Safepay;
+the browser redirect alone never settles an order. A due reservation is
+released only after Safepay reports a terminal cancelled/expired tracker;
+ambiguous outcomes require reconciliation. The webhook route is not publicly
+reachable until the project lead sets up the HTTPS tunnel and signing secret.
+
+`GET /api/seller/trove/orders/analytics` extracts only the seller's own saved
+order rows and forwards them to Python's NPM-14 analysis. Missing Python
+service returns a service failure, not zero orders.
 
 ## BE-NPM-07 public discovery (2026-12-09)
 
@@ -275,12 +258,25 @@ seller dashboard analytics passed read-only checks. Import execution and
 rollback persistence remain unverified.
 
 
-## FORGE final audit ? 12?13 December 2026
+## BE-NPM-08 refinement (2026-12-10)
+Authenticated buyer checkout rechecks stock, seller exclusion, single-store cart, coverage, shipping policy version and total inside a serializable transaction. COD creates a shipment; Safepay creates one only after verified payment. Seller shipment transitions and notifications are version/ownership guarded. Private address, notification, saved-product, shipping and shipment routes are in `apps/api`; endpoint contracts and limits are in [BE_NPM_08_REFINEMENT.md](database/BE_NPM_08_REFINEMENT.md).
 
-No backend production implementation changed. Fresh restricted-runtime-role checks covered 30 profile SELECT scopes, 23 rollback-safe enhancement checks, 10 constraint checks, actual SQL/FastAPI aggregates, 9 feedback actor scopes plus 12 account tabs, and delivery of 6 existing private workroom files. Task-first selection/confirmation locking, immutable agreement snapshots, participant authorization and atomic completion/review were inspected. Proper-contract no-token/invalid-token requests to all 33 private route templates returned 401. These do not replace valid-session two-account HTTP or concurrent request acceptance.
+## BE-NPM-09 post-purchase processing (2026-12-11)
+`TroveReviewEndpoints` resolves active Supabase identity, verifies the buyer-owned order item, completed order, delivered shipment, allowed payment state and seller exclusion inside a row-locked transaction. One review per order item is enforced by a partial unique index; review and seller notification commit together. Public published-only rating groups and bounded review pages are selected in PostgreSQL. `TroveReturnEndpoints` validates the same purchase relation, controlled reason and quantity; unique request insertion and append-only status events support a single seller-owned approve/reject decision with buyer notification. Buyer and seller reads include ordered event history. Neither request nor approval changes stock or payment. Seller-authorized return analytics extracts bounded store records and calls FastAPI `/v1/trove/return-analysis`; service failure is surfaced as unavailable. Contracts and hosted schema evidence are in [BE-NPM-09 verification](database/BE_NPM_09_VERIFICATION.md).
+### 2026-12-11 TROVE operational refinement
 
-Hosted history remains 50 migrations; both latest FORGE migrations already exist once and were not reapplied. Shared notification generation persists; shared retrieval/bell dependency stays lead-owned and deferred. `TaskAnalyticsEndpoints` still forwards null availability to insights: profile-skill availability remains partial, despite persisted declared skills now existing. Source and SQL evidence must not be described as complete authored-locality, partial-draft or browser coverage. See the consolidated final audit.
+Owner-scoped order cancellation locks the order and shipment before the dispatch guard, restores reserved stock once, records actor/reason/history and creates a separate pending refund obligation for paid Sandbox cancellations. Seller archive/restore affects only the active seller list. Return request eligibility uses the configurable seven-day interval from confirmed `shipment.delivered_at`; seller decision, buyer manual courier reference, seller physical receipt/disposition, offline COD refund evidence and completion remain distinct transitions. Public product/store ratings use published verified-purchase reviews and indexed aggregate lookups. See [operational verification](database/TROVE_OPERATIONAL_REFINEMENT.md).
+## 2026-12-11 RELAY optional category fields
 
-## FORGE pending DS completion - 13 December 2026
+The existing private seller attribute selection table stores each RELAY store's retained standard category fields. The effective RELAY category endpoint filters standard definitions by those saved selections, while preserving TROVE's inherited parent-field behavior. Category configuration saves still validate taxonomy IDs and serialize versions. Common listing and lifecycle fields are independent of this template. Authenticated end-to-end acceptance remains pending.
 
-This supersedes the previous null-availability checkpoint: marketplace SQL now supplies distinct eligible solver counts per reference UUID/custom normalized key to the existing FastAPI insights route. Eligibility reuses existing completion fields plus blocked-account exclusion; no onboarding change. Only aggregate key/label/count leaves the API. Existing task cohort filters remain; profile counts are a current global snapshot. Owner task authorization still precedes proposal SQL; only that path enables internal `includeComparison`. Solver summary calls do not request individual comparison rows. New read-only SQL fixture/live checks and actual SQL/FastAPI precision comparisons pass. No new routes, migrations, role grants or workflow mutations.
+## 2026-12-11 RELAY Seller Center presentation
+
+The shared frontend workspace consumes the existing account-scoped store API for sidebar identity and dashboard shop status. The RELAY dashboard reads the current profile for seller name and eligibility. Listing and offer summaries remain explicitly browser-local. This layout change adds no endpoint, migration or backend authorization. Later RELAY groups should replace local summaries through approved service boundaries before activating transaction navigation.
+
+### BE-RUS-02 authoring boundary (2026-12-11)
+
+The earlier browser-local listing status above is superseded for RELAY seller listing authoring. Authenticated `/api/seller/reuse/listings` routes enforce seller eligibility, RELAY participation/store/configuration, ownership, typed category attributes, draft versus publish validation, version checks and transactional media ordering. `/api/reuse/listings/{id}` and its image proxy read active listings only. Two hosted migrations extend the existing private RELAY tables; browser roles have no direct grant. The API does not implement RELAY offers, reservations, transactions, browse/search or analytics in this group. Details and verification limits are in [BE-RUS-02 verification](database/BE_RUS_02_VERIFICATION.md).
+# RELAY listing payment declarations (2026-12-11)
+
+`app.reuse_listing.payment_methods` stores only `cod` and `safepay` seller declarations. The private listing API validates the submitted set, returns it to the owner, and requires a selection before publishing. No RELAY order, COD settlement, or Safepay transaction is created by this field.

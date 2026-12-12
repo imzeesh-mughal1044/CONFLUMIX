@@ -1,8 +1,62 @@
 # Conflumix Security
 
-## 2026-12-12 approved FORGE extensions
+## BE-RUS-04 public RELAY and saved-listing boundary (2026-12-12)
 
-FORGE role onboarding is independent of seller authorization and shares immutable account identity. New role/confirmation tables are server-only with RLS and narrow runtime grants. New profile media is private; professional proposal views omit private contacts. Selection requires explicit solver confirmation for negotiated/changed/legacy prices, transactional lifecycle validation and immutable assignment snapshots. Valid completed-participant FORGE feedback now publishes directly under lead approval; other marketplace moderation remains intact. Existing pending eligible FORGE review publication is audited. See [security tracker](security/SECURITY_IMPLEMENTATION_TRACKER.md) and [actual test/limitation report](database/FORGE_APPROVED_ENHANCEMENT_20261212.md).
+Public discovery/detail/media require active listings, active RELAY seller participation and store. All filters are bounded, parameterized and sorted by a fixed allowlist before pagination. Private product media remains in the private bucket and is served through the ASP.NET proxy; no Storage or table privilege was broadened. Saved listing GET/PUT/DELETE requires a validated bearer identity and active account, and every row is constrained by the server-resolved account ID. Anonymous saved retrieval returned 401; the approved demo account passed save/list/remove persistence. Cross-account runtime isolation still needs a second authenticated account. [Evidence](database/BE_RUS_04_VERIFICATION.md).
+
+## Shared notification boundary (2026-12-12)
+
+All notification API reads and updates require a verified bearer identity and active account, then constrain SQL by the server-resolved recipient ID. Read operations are idempotent, inputs are bounded, and unsafe stored deep links are omitted. The private notification table remains unavailable to browser roles. Anonymous list/count returned 401; an unknown notification ID returned 404. Cross-account runtime isolation remains to be verified with a second approved account. [Evidence and limits](database/SHARED_NOTIFICATION_HANDOVER.md).
+
+## RELAY seller analytics boundary (2026-12-12)
+
+The new seller analytics GET requires the existing JWT, active RELAY seller participation, store and category setup. The API determines seller identity; SQL limits observations to that seller and rejects unknown/date-invalid filters. Private listing records move only from ASP.NET Core to internal FastAPI; the browser receives aggregates. The bounded source is read only and uses existing restricted database privileges. No seller ID, private business-table grant or credential is exposed to the browser. [Evidence](database/BE_RUS_03_VERIFICATION.md).
+
+## BE-RUS-03 seller listing controls (2026-12-12)
+
+Management retrieval and mutations reuse validated bearer authentication, active RELAY seller participation/store/category authorization, owner predicates, parameterized SQL, bounded inputs, fixed sort allowlist and version checks. Deactivation/reactivation lock the owned row; unused draft removal is a guarded soft withdrawal. Hosted query shape was inspected. Authenticated owner actions and a different seller's 404 read/mutation rejection passed; the temporary test listings and media were cleaned up. [Evidence](database/BE_RUS_03_VERIFICATION.md).
+
+## BE-RUS-01 marketplace isolation (2026-12-11)
+
+Second-mode activation requires a validated bearer identity, an existing eligible seller workspace and an active different mode; it locks the owned seller row and rejects suspended/withdrawn target participation. Category reads/writes resolve the owned active participation and matching store, use mode-filtered reference IDs and a version-locked transaction. Hosted private-schema privileges were not broadened. Authenticated cross-seller and cross-mode runtime tests remain pending; see [verification](database/BE_RUS_01_VERIFICATION.md).
+
+## BE-NPM-10 seller analytics checkpoint (2026-12-11)
+
+Private TROVE analytics are extracted only after seller-store authorization and optional product ownership validation. Source reads are bounded, parameterized and snapshot-consistent; the browser receives aggregates through the API, not direct access to private tables or FastAPI. Anonymous access is rejected. Authenticated ownership acceptance remains outstanding; see [verification](database/BE_NPM_10_VERIFICATION.md).
+
+## BE-NPM-09 verified feedback checkpoint (2026-12-11)
+
+TROVE reviews and return requests use validated account identity, order-item ownership, completed/delivered/payment-state eligibility, seller-store authorization, parameterized SQL, bounded text and reason inputs, row locks, unique constraints and transactional notifications. Public review responses mask non-public reviewer identity and omit private order/payment data. A return request or seller decision never asserts a refund or physical return. Actual checks and remaining verification are in the [security implementation tracker](security/SECURITY_IMPLEMENTATION_TRACKER.md) and [verification record](database/BE_NPM_09_VERIFICATION.md).
+
+## BE-NPM-08 purchase and payment checkpoint (2026-12-09)
+
+The TROVE cart, checkout and order endpoints require a validated Supabase JWT,
+resolve immutable account ownership on the server, and use parameterized SQL.
+Checkout rechecks listing eligibility and money in a serializable transaction;
+stock updates are conditional and a buyer/checkout-key unique index prevents
+duplicate orders. Seller order access resolves the owned TROVE store. COD is
+`not_collected` until a seller records offline cash after completion.
+
+Safepay is sandbox-only and the API secret stays in .NET user-secrets. The
+webhook uses HMAC-SHA512 over the raw body with constant-time comparison,
+rejects an absent signing secret with 503 and persists signed event IDs in a
+private table with a unique constraint. No browser role can SELECT the payment
+tables. Payment confirmation additionally checks the provider tracker, PKR
+amount and currency through a server-to-server call. A return URL alone cannot
+confirm payment. The optional tunnel helper returns 404 outside the webhook
+route. A Sandbox webhook secret and route-only HTTPS tunnel are configured;
+the public route rejects unsigned requests with 401 and unrelated routes with
+404. One real Sandbox test-card payment was confirmed through the provider
+reporter and persisted. A genuine provider-originated webhook remains
+unobserved, so provider delivery is not an accepted test result.
+
+Build/typecheck, authenticated concurrent COD checkout, stale fulfillment and
+duplicate settlement rejection, synthetic signed webhook replay, provider
+reporter recovery, unauthenticated endpoint 401, HTTPS tunnel isolation and
+payment-table grant checks have been run. A direct browser visual pass and
+genuine provider-originated webhook delivery remain unverified. The runtime
+role deliberately has no DELETE grant on private payment tables; bounded test
+cleanup used the database-owner management connection and exact row guards.
 
 > Source: `Conflumix_Security.docx`. This is the team's security checklist for the Computer Networks project. Its controls are requirements and review items; their presence here does not establish that they are implemented or verified.
 
@@ -1597,14 +1651,9 @@ FORGE role onboarding is independent of seller authorization and shares immutabl
 - Document remaining issues and their possible mitigations.
 - Confirm that the final security review has been completed.
 
-## FORGE final audit checkpoint ? 12?13 December 2026
+## BE-NPM-08 refinement (2026-12-10)
+Recipient-scoped notifications and addresses, seller-owned shipping and shipment updates, policy-version quote checks, serializable inventory reservation, and private table grants extend the security boundary. Neither return URL parameters nor client-entered totals settle payments. The webhook-only proxy remains route isolated. See [implementation and limitations](database/BE_NPM_08_REFINEMENT.md) and [security tracker](security/SECURITY_IMPLEMENTATION_TRACKER.md).
+2026-12-11 TROVE operational controls: the API owns cancellation, return receipt/disposition, seller archive and offline COD refund evidence. Payment and refund are separate records; a paid cancelled order creates a pending obligation and cannot be archived until resolved. Buyer/seller object ownership, exact state transitions, database transaction boundaries, version checks on draft deletion, server-only private table grants and account-scoped notifications remain required. Authenticated regression and genuine provider refund/webhook verification are outstanding; see [operational verification](database/TROVE_OPERATIONAL_REFINEMENT.md).
 
-Scope: current FORGE implementation and narrow monetary UI corrections; no authentication/database/Storage policy change. Fresh restricted-role and MCP checks verified app/ref browser ACL denial (schema/table/column), private FORGE/product buckets, no checked reachable browser SECURITY DEFINER function, non-superuser/non-BYPASSRLS runtime role and retained immutable agreement trigger. Only two app tables have RLS enabled; explicit denied browser grants and authoritative API checks protect the remainder. Do not state that all private tables have RLS or broaden runtime grants for audit convenience.
-
-100 live read-only HTTP assertions passed, including proper multipart auth gates and CORS; six actual workroom objects passed production-helper delivery checks. Valid signed expired-token, cross-account authenticated HTTP and browser acceptance remain unverified. Browser initialization error: `Mcp error -32602: js: codex/sandbox-state-meta: missing field sandboxPolicy`. No restriction bypass or token extraction attempted.
-
-Open hardening observations: inconsistent attachment of named rate limits across FORGE route groups; profile/task upload request-size defaults wider than validated 5 MiB file size; private production networking/service authentication for loopback FastAPI unverified. These are documented for lead disposition, not unapproved features implemented in the audit. Full classification and evidence are in the final delivery report. No secret values are stored in that report.
-
-## FORGE pending DS completion - 13 December 2026
-
-Skill analytics returns only aggregate skill key/label/distinct-profile counts. Existing solver eligibility and blocked-account checks apply; no private profile/contact/avatar data forwarded. Individual compensation analytics is enabled only after existing task publisher ownership validation; solver-wide My Proposals does not receive the new comparison series. Internal FastAPI remains part of the existing private analytical boundary, not a new public retrieval API. No authentication, DB ACL/RLS, Storage policy, credential or onboarding changes. Read-only actual-role SQL privacy/foreign-owner checks pass; updated isolated API returns 401 without credentials. Valid-session cross-account HTTP/browser tests remain unverified due the recorded sandboxPolicy tool blocker.
+2026-12-11 BE-RUS-02: RELAY listing writes require authenticated seller mode and row ownership, with server-side category/attribute validation, row locks and version checks. Media are verified against the authenticated owner's private `product-media` path; active public images are served through the API using a server-only secret. Hosted private-table grants remain restricted. Anonymous seller routes returned 401; authenticated cross-seller and upload acceptance is pending a configured test seller. See [verification](database/BE_RUS_02_VERIFICATION.md).
+2026-12-11 RELAY payment declarations: `payment_methods` is a constrained column in the private `app.reuse_listing` table. The seller listing API checks ownership through its existing authorization path and validates COD/Safepay values. This field carries no payment credential or transaction state; RELAY checkout authorization remains unimplemented.

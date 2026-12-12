@@ -1,4 +1,4 @@
-import { ReuseCategoryConfiguration } from "@/components/reuse/reuse-category-configuration";
+import { CategoryConfigurationPage } from "@/components/seller/category-configuration-page";
 export default function Page() {
-  return <ReuseCategoryConfiguration />;
+  return <CategoryConfigurationPage mode="reuse" />;
 }

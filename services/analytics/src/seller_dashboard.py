@@ -124,7 +124,7 @@ def seller_dashboard_analytics(payload: SellerDashboardRequest) -> dict[str, Any
         products["status"] = products["status"].astype(str).str.strip().str.lower()
         products["stock_numeric"] = pd.to_numeric(products["stock_quantity"], errors="coerce")
         products["category"] = products["category"].fillna("Unknown").astype(str).str.strip().replace("", "Unknown")
-        products["out_of_stock"] = (products["status"] == "sold_out") | (products["stock_numeric"] == 0)
+        products["out_of_stock"] = products["stock_numeric"] == 0
 
     if not returns.empty:
         valid_order_ids = set() if orders.empty else set(orders["id"])
@@ -139,10 +139,10 @@ def seller_dashboard_analytics(payload: SellerDashboardRequest) -> dict[str, Any
     completed_values = completed_valid["total_numeric"].astype(float) if not completed_valid.empty else pd.Series(dtype=float)
     completed_count = len(completed)
     cancelled_count = int((orders["status"] == "cancelled").sum()) if not orders.empty else 0
-    returned_order_ids = set(returns.loc[returns["status"].isin(["approved", "completed"]), "order_id"]) if not returns.empty else set()
+    returned_order_ids = set(returns.loc[returns["status"] == "completed", "order_id"]) if not returns.empty else set()
 
     active_products = products.loc[products["status"].isin(ACTIVE_PRODUCT_STATUSES)].copy() if not products.empty else pd.DataFrame()
-    out_of_stock = active_products.loc[(active_products["status"] == "sold_out") | (active_products["stock_numeric"] == 0)] if not active_products.empty else pd.DataFrame()
+    out_of_stock = active_products.loc[active_products["stock_numeric"] == 0] if not active_products.empty else pd.DataFrame()
 
     completed_ids = set() if completed.empty else set(completed["id"])
     completed_items = items.loc[items["order_id"].isin(completed_ids)].copy() if not items.empty else pd.DataFrame()

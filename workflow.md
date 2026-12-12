@@ -1,237 +1,43 @@
 # CONFLUMIX Frontend Workflow
 
-## FORGE manual acceptance corrections - 2026-12-11
+## 2026-12-12 — Shared persistent notifications
 
-Final cleanup/checkpoint: removed only the isolated verification `.next` output
-and restored its copied config. Original user services remain on 3000 (PID 7004),
-5000 (PID 5192), 8000 (PID 576); temporary 5106 is stopped. The original API PID
-is unchanged and therefore still needs user restart for the SQL correction.
-About 3.49 GiB free remains. Existing staged changes were preserved; new fixes
-and new source/test files remain unstaged for review. No commit/push occurred.
+Existing `app.notification` and API routes were reused. The shared header, account page, personal dashboard and Seller Center now read persisted notifications; browser-local activity no longer supplies unread counts. Historical FORGE null-mode rows are classified as FORGE on read. API isolated build and authenticated demo list/count/validation/anonymous/idempotent-read probes passed. The old port 5000 API was replaced with the new build after process verification; port 5001 test instance was stopped. Desktop/mobile browser checks found 7 persisted rows, unread badge 3, 5 recent dropdown records and no horizontal overflow. Full two-account and FORGE recipient acceptance remain outstanding. [Detailed handover](docs/database/SHARED_NOTIFICATION_HANDOVER.md).
 
-Preserved the existing staged candidate; this follow-up is an unstaged correction
-layer with explicit new source/test files. Approved private SRS/TSM-10 Blueprint
-and TSM-08 Data Science specifications were rechecked. No migration was reapplied
-and no schema/business-record write, shared auth/notification or marketplace
-change was made.
+## 2026-12-11 — TROVE operational refinement acceptance
 
-Progress form/files already existed but were below long scope/requirements/
-submission content, with no direct action beside status/history/Submit Work.
-Placed the typed progress panel/files first, added status-card anchors, explicit
-assignment-active permissions, latest actual notes with author/time/content and
-saved feedback. Start/Submit/revision/completion/history remain intact. Supabase
-READ ONLY checks found four real participant progress_note events with content,
-author names and timestamps, including active task b448dfae-0597-48f2-8b10-
-3d5c9d619ed6 and note 5cab5340-38d5-497c-9c1a-8ae14c868850. These were user-created
-records, not agent fixtures; refresh/reopen/publisher UI acceptance remains to
-be confirmed in the actual browser.
+Hosted migration `20261211062513_trove_operational_refinement` was applied and its private objects/grants inspected. The current branch remains uncommitted. The new API adds pre-dispatch buyer/seller cancellation, seller archive/restore, a centrally configured seven-day delivered return window, approval/instructions, manual return tracking, physical receipt/disposition, single-use restocking, offline COD refund evidence and pending provider-refund obligations. Seller product/order sections and genuine published review summaries are wired into the web UI. The retained paid Safepay orders were not altered, and no new payment or refund was initiated.
 
-The user confirmed the My Proposals error was the API's generic unexpected
-server error. Actual protected SQL joined a closing raw string directly to its
-predicate (ANDp.solver_user_id; marketplace WHEREt.published_at). Reproduced
-PostgreSQL 42601 at ANDp with a read-only EXPLAIN. Replaced concatenation with
-complete SQL literals using server-built clauses and unchanged value parameters.
-Added --analytics integration mode invoking the real production query builders
-through conflumix_api_login in READ ONLY: solver/owner/foreign-scope and filtered
-marketplace queries pass, then actual FastAPI contract passes (3 solver records,
-4 marketplace tasks at checkpoint). Existing anonymous 401 checks alone could
-not have caught this syntax error. No token fabrication or auth bypass was used.
+Final checks: API build passed with zero warnings/errors; web lint passed with three existing unrelated warnings; typecheck and production build passed; analytics tests passed 23/23. Authenticated seller and buyer read probes passed. Two temporary COD buyers exercised two pre-dispatch cancellations (one by each actor), duplicate rejection, ownership rejection, stock restoration, archive/restore, and a third COD order through delivery, timely return, approval, manual tracking, physical restockable receipt, duplicate receipt rejection and return completion. Guarded database and Auth cleanup removed the exact temporary records; hosted postflight showed zero temporary buyers/orders/payments/returns and listing stock restored to 60. The first shipment dispatch test payload used the wrong courier field, then succeeded on the same order with `courierReference`.
 
-My Proposals waits for its existing session check; panel now aborts stale reads,
-supports retry/focus refresh and validates response shape/finite values. Chart
-presenter is isolated from publisher page/auth effects; old Chart imports remain
-compatible. Responsive SVG/card sizing and all three frames survive loading,
-error, zero and populated states; sufficient/insufficient compensation have
-distinct presentations, with no invented observations or changed denominators.
+Remaining verification: exact expired-window boundary, damaged-item receipt, paid COD offline refund, provider refund reconciliation, eligible draft deletion, authenticated responsive browser review, and genuine provider-originated webhook delivery. See `docs/database/TROVE_OPERATIONAL_REFINEMENT.md` for contracts and manual review URLs.
 
-Verification: final frontend typecheck passed; full lint 0 errors/4 existing
-unrelated warnings. 26 Python tests passed with 2 dependency deprecation warnings.
-Existing publisher/proposal and execution/feedback backend suites passed; initial
-sandbox NuGet restore was network-blocked, approved-network rerun passed. React
-markup/contract tests pass four analytics states, malformed inputs, sufficient/
-insufficient boxes, escaped progress author/content/time and 84 role/lifecycle
-cases. Final isolated frontend production build exited 0, including TypeScript
-and 75 static pages. The final copy used one worker, a capped 1536 MiB heap,
-memory optimization and disabled disposable disk caching in export config only;
-repository config and the user's dev server were unchanged. Corrected temporary
-API 5106 passed all 29 smoke checks with the user's existing FastAPI 8000.
+## 2026-12-09 — BE-NPM-08 purchase implementation checkpoint
 
-The user's original 3000/5000/8000 processes were preserved; plain dotnet run on
-5000 needs a user-controlled restart to load the SQL correction. Requested the
-post-restart result through the pending acceptance question. The temporary 5106
-API was stopped gracefully. Browser automation still fails during startup with
-missing sandboxPolicy metadata, so React markup is not claimed as actual mobile/
-desktop or authenticated UI verification. Exact retest URLs, database filters,
-file inventory and remaining acceptance are in the delivery/group reports.
-No commit or push was performed.
+The current branch is `feature/trove-purchase-payments`; all changes remain
+uncommitted under the lead's permanent Git/GitHub restriction. The approved
+hosted migration `20261209143919_be_npm_08_checkout_payments` was applied to
+Supabase project `ddjwwkhvtcmuwkjjukbk`. It adds checkout idempotency and
+private mode-aware payment/attempt/event records. Verified grants: browser
+roles cannot SELECT `app.payment`; `conflumix_api_login` can INSERT. No test
+rows were inserted. API source now has authenticated cart, single-store
+transactional COD/Safepay checkout, buyer/seller order reads, seller status and
+COD settlement, signed Safepay webhook storage and independent tracker
+verification. Web purchase/cart/checkout/result and seller orders routes call
+these endpoints. NPM-14 Python order analysis is exposed through the seller
+API; the full analytics suite passed 20 tests.
 
-## FORGE hosted deployment and postflight - 2026-12-11
-
-Final cleanup: temporary candidate API 5000 and analytics 8000 stopped gracefully;
-final listener check found zero on 3000/5000/8000/3106/5106. Removed the ignored
-live-analysis input. Whitespace and consolidated-report link checks pass. New
-migration filenames, rollback test and latest documentation corrections remain
-available for lead review alongside preserved staged changes; no commit/push.
-
-Supabase OAuth login followed by client restart exposed the actual management
-tools. Verified project URL ddjwwkhvtcmuwkjjukbk, full history, actual columns,
-constraints/indexes, owners/default privileges and private bucket/policies.
-Neither pending FORGE name/version/effect existed and collision/mismatch counts
-were zero. Applied once through MCP: 20261211084837 proposal notification types,
-then 20261211084847 execution attachment/revision links. Local original SQL files
-20261209120000 and 20261210150000 were renamed to match actual hosted versions.
-Preflight showed attachment UPDATE already inherited by the restricted login,
-so removed the unnecessary draft GRANT before apply. No other privilege, runtime
-credential, bucket setting or Storage policy changed.
-
-Postflight verified both codes, three new columns, ten validated constraints,
-three indexes, preserved private 5 MiB bucket/owner policies and the unchanged
-existing active assignment/accepted proposal/solver_selected task. Domain counts
-remain 4 tasks, 2 proposals, 1 assignment, 3 legacy attachments, zero submissions/
-revisions/completions/FORGE reviews and 3 saved proposal notices. No business
-record or historical notification was fabricated/replayed.
-
-Added tests/integration/forge_execution_constraints.sql and --constraints mode
-to the existing verifier. Management MCP cannot SET ROLE to the runtime login;
-that initial attempt stopped before fixtures. Tests instead used the actual
-configured conflumix_api_login connection: ten relational/duplicate/shared-review
-boundary checks passed, fixtures rolled back, no Storage object created.
-Follow-up counts prove no fixture persisted. Notification verifier passes all
-four type references, stored recipient/source integrity and zero duplicate
-groups; restricted history access remains intentionally denied, with MCP
-providing deployment history. This is not authenticated event generation.
-
-Temporary current candidate API 5000 and FastAPI 8000 passed the entire existing
-read-only smoke matrix: health/db and discovery 200, protected anonymous requests
-including all seven execution writes 401, FastAPI health/four empty contracts
-200. Actual SQL-scoped datasets through FastAPI matched: 4 published tasks, mean
-proposals 0.5, 2 solver proposals, 1 decided/accepted proposal, 100% acceptance,
-0% completion, unavailable skill-profile availability. Earlier 26 analytical
-tests and final-source production build remain valid; no application source
-change warranted another production build in this deployment follow-up.
-
-Local/hosted migration comparison by name has no local-only migration. Seven
-hosted TROVE migrations are absent from this older checkout; unrelated seller
-Storage migration timestamp drift (local 20261206070000 / hosted 20261206065757)
-was left untouched. Refreshed approved main remains d0819f3; no merge/rebase was
-performed. Shared notification registration/null-mode/profile activation handoff
-still applies. Before/after project issue findings are unchanged and outside
-FORGE scope. Browser startup still fails with missing sandboxPolicy metadata;
-no rendered or authenticated lifecycle/file/review acceptance is claimed.
-See docs/database/BE_TSM_06_08_DELIVERY_REPORT.md for exact URLs and remaining
-manual acceptance. No commit/push or schema-history repair was performed.
-
-## Supabase MCP startup diagnosis - 2026-12-11
-
-After the user confirmed enabled/authenticated status, a targeted resource query
-against server `supabase` returned the concrete initialization failure:
-OAuth token refresh failed: Failed to parse server response. Sanitized host
-configuration inspection confirms the official endpoint, correct project scope,
-database feature and no tool allow/deny filter; host CLI lists enabled OAuth.
-Earlier sandbox CLI empty-server output was not evidence that the user's host
-server was unconfigured. No token values were read or printed. Started the normal
-`codex mcp login supabase` browser OAuth flow without editing server configuration,
-database credentials or application accounts. Browser completion and successful
-MCP reinitialization are required before any history check/migration deployment.
-
-## 2026-12-11 - BE-TSM-06–08 execution and analytics candidate
-
-Latest authorized deployment follow-up: no Supabase tools (including
-list_migrations/execute_sql/apply_migration) are exposed to this session despite
-the configured server. Resource/template discovery also found no Supabase.
-No authentication-expiry diagnosis can be made without reaching that server.
-Expanded READ ONLY preflight used existing restricted credentials and verified
-actual validated constraints, account/profile compatibility and shared notice
-columns. Assignment/proposal/task remain active/accepted/solver_selected;
-relationship/duplicate/missing participant/profile counts are zero. Both existing
-participants are Auth-linked but app status pending. Hosted shared notification
-mode/priority/dedupe_key/metadata exist; the FORGE execution link columns and two
-proposal reference codes remain absent. History/Storage catalog still return
-42501, so all hosted migration pending/applied classifications remain unknown.
-
-Actual shared review constraint ck_trove_review_comment applies a 2000-character
-limit to every mode. Corrected FORGE API/form's previous 4000 allowance without
-schema changes. Added rating/comment boundary tests and cleared nullable warnings;
-final isolated backend rule run passed. The genuine frontend source correction
-was followed by one cache-disabled isolated production build: exit 0, TypeScript
-and 75 static pages passed. No documentation-only rebuild was performed.
-
-Remote inspection found main advanced to d0819f3 (PR #18), including shared
-notification API/UI and profile activation, not integrated into this candidate.
-Its notification mapper is not registered in Program; mode-filtered retrieval
-does not classify old null-mode FORGE notices, and active-only notification
-resolution depends on preserving upstream profile synchronization. Fresh saved
-notice checks still find two receipts and one selection, all unread, zero
-duplicates or invalid recipients/sources. The reference postflight is blocked,
-not a successful notification delivery test. No existing notice was backfilled.
-
-Required browser skill setup again failed before opening a page due tool
-metadata failure. Rendered/authenticated three-account testing remains pending.
-No password/token fabrication, migration replay, grant elevation or hosted
-business write was performed. The full 20-part candidate handoff, exact testing
-URLs, Supabase instructions and pending acceptance matrix are in
-docs/database/BE_TSM_06_08_DELIVERY_REPORT.md. Actual integration against newer
-main and post-merge verification remain lead-controlled and unexecuted.
-
-Disk-space/build follow-up (supersedes the ENOSPC build blocker below): inspected
-the known verification directories, checked resolved targets remained under
-repository tmp and contained no reparse points, and removed only 26.34 MiB of
-generated Debug/bin/obj output from these runs. Other temporary directories,
-all source copies, installed dependencies, Python venv and Git were retained.
-Production verification started with 3.57 GiB free. The existing isolated source
-export reused the installed node_modules junction; tracked application source,
-package manifests and tsconfig hashes matched the working tree. Only its copied
-next.config.ts temporarily disabled disposable webpack disk caching. The real
-repository configuration was unchanged. `npm.cmd run build` exited 0: optimized
-compilation, TypeScript, 75 static pages and final traces all passed. The existing
-multiple-lockfile/workspace-root warning remains; no dependency changes were
-made. This verifies the candidate with caching disabled, not a default-cache run.
-
-Started the production build briefly on isolated port 3106. Read-only HTTP checks
-returned 200 for FORGE landing/browse/existing task detail, task insights, TROVE,
-RELAY, HAVEN and login; all four CSS assets referenced by FORGE landing returned
-200. No private env or authenticated session was copied, so these are build and
-public-response checks, not visual or authenticated lifecycle acceptance. Stopped
-the temporary server, removed its approximately 19.29 MiB generated `.next`, and
-restored the export's original config. About 3.57 GiB remained; no additional
-disk space is required for this cache-disabled verification. Hosted migration,
-shared dependencies and authenticated lifecycle acceptance remain pending.
-
-Dependency follow-up: reused ignored `services/analytics/.venv` (Python 3.13.7,
-system packages disabled). Installing the existing requirements-dev manifest
-reported every dependency already satisfied; no package was added/upgraded.
-Verified imports for FastAPI, Uvicorn, Pandas, NumPy, Matplotlib, Seaborn, pytest
-and HTTPX; `pip check` passed. The full analytics suite passed 26 tests with two
-upstream deprecation warnings. Added service pytest configuration after a
-repository-root run failed to resolve `src`; service-directory execution passed.
-API port 5106 health, database health and discovery analytics all returned 200
-against FastAPI port 8000. These read-only checks do not prove authenticated new
-workroom writes. Source-export backend publisher/execution rule tests passed;
-frontend lint passed with four existing warnings. The production frontend build
-failed with ENOSPC; only its temporary `.next` output was removed to recover
-about 186 MB. A successful production build remains pending sufficient space.
-No hosted migration or mutation, credential change, commit or push was performed.
-
-Final dependency integration checkpoint: with the clean-export candidate API and
-current FastAPI restarted, all read-only smoke checks passed (health/database,
-public discovery/references/analytics, anonymous protected reads and seven
-mutations returning 401, FastAPI health and all four FORGE empty contracts).
-The first sandboxed API restart hit socket permission error 10013 and Windows
-EventLog/DPAPI permission errors; restarting with approved network access passed
-without changing credentials, logging code or security configuration. The smoke
-script used a process-only execution-policy option; machine/user policy was not
-changed. Repository-root analytics tests now also pass 26/26. Temporary API 5106
-and FastAPI 8000 were stopped after verification; existing user services were
-preserved. Production frontend build, authorized migration deployment and
-authenticated publisher/solver lifecycle acceptance remain pending.
-
-Fetched origin: BE-TSM-04–05 is merged as PR #17, main `6dfc4e2`. Its tree matched feature commit `b422bc0`; started dedicated `feature/forge-be-tsm-06-08` from that merged main, preserving prior groups. Inspected the approved private SRS, Blueprint TSM-10/11/12 and Data Science B.1–B.5 in ignored `For Agents`. No private source was added to Git.
-
-Added participant-authorized persisted workroom/progress/versioned submission/revision/completion/cancellation/shared feedback, private-file integration through the existing bucket, scoped proposal statistics and DS-04 descriptive analytics. Activity has timestamp/UUID keyset pages; mutations lock task/assignment and validate displayed versions. Existing auth/ProfileStore/proxy/layout/marketplace registrations are retained; Program additions are mappers/rate policy and safe 503 handling for transient DB transport errors. Fixed missing discovery FastAPI route and full-scope proposal status summary counts. Candidate additive revision/attachment FKs/indexes/column grant are not deployed. See [06](docs/database/BE_TSM_06_VERIFICATION.md), [07](docs/database/BE_TSM_07_VERIFICATION.md), [08](docs/database/BE_TSM_08_VERIFICATION.md).
-
-Checkpoints executed: publisher/proposal baseline and execution policy matrix passed; API build zero warnings/errors; frontend typecheck and targeted lint passed; full frontend lint zero errors/four existing warnings; full Python suite 24 passed/two upstream deprecation warnings. Installed only existing pinned analytics dependencies in the ignored service venv. Temporary API on 5106 and analytics on 8000 passed cumulative read-only 200/401 smoke checks; public FORGE/TROVE/RELAY page responses were 200. One later discovery request hit a pooler-forced connection close (10054); the subsequent database health and discovery read succeeded, with actual sampleSize=4. No mutation retry or credential change was added.
-
-Hosted READ ONLY preflight: existing assignment `ce551b4e-74cc-471d-871f-f70757fd14d4` remains active, proposal accepted, task solver_selected; participant/submission/revision relationship mismatch counts zero. Runtime execution privileges exist; browser roles lack app schema usage/private submission/activity SELECT. New migration fields absent; migration-history and Storage catalog denied (`42501`). No DDL, grant, bucket/policy, business-data, account or notification write was made. Shared notification retrieval and missing rejection/withdrawal reference types remain lead dependencies; normalized profile-skill availability is absent. Browser tool initialization failed, so rendered/authenticated three-account acceptance is pending. A source-export build checkpoint and final service cleanup are to be recorded after execution; no post-merge verification is implied.
+Checks run: .NET API build passed with zero warnings/errors; web TypeScript
+typecheck and Next production build passed; Python analytics passed 20 tests;
+web lint passed with no errors (remaining warnings are pre-existing). Unsigned webhook returned
+503 while its genuine secret was absent; unauthenticated cart, checkout quote
+and order API returned 401; optional webhook-only proxy returned 404 for an
+unrelated path. End-to-end authorized checkout, payment provider callback,
+webhook replay and browser flow remain unverified. No cloudflared/ngrok command
+was found on PATH. The lead must register the public HTTPS Sandbox endpoint
+and set its genuine webhook secret before signed webhook acceptance can be
+tested. A temporary API and proxy started during checks were gracefully
+stopped; existing analytics listener on 8000 was not touched.
 
 ## 2026-12-10 - FORGE notification migration completion preflight
 
@@ -246,6 +52,54 @@ Hosted read-only inspection confirmed proposal receipt/selection notices are sav
 Read-only hosted inspection verified one accepted proposal, its active assignment and task status `solver_selected`, matching participant/task references and no duplicate assignment. The View Assignment route uses the correct task UUID. Its destination still reads local authored/accepted-proposal/workroom data and requires local `selectedProposalId`, explaining the reported inactive message. Persistent workroom integration remains BE-TSM-06; no application changes or hosted writes were made. Exact records and test limitations: [assignment verification](docs/database/BE_TSM_05_ASSIGNMENT_VERIFICATION.md).
 
 ## Purpose and current status
+
+## 2026-12-10 — BE-NPM-08 live payment and cleanup
+
+The project lead completed one genuine Safepay Sandbox test-card checkout.
+Safepay's reporter returned `TRACKER_ENDED` for the exact tracker and PKR
+amount. The API reporter parser was corrected to read the documented response
+shape, then the existing order, payment and attempt reached
+`sandbox_confirmed`. Repeated verification retained one payment, one attempt
+and one reserved stock unit. Buyer and seller reads returned the same scoped
+orders; an unrelated buyer could not read the paid order.
+
+Safepay appended `order_id` to a return URL that already carried a query string,
+and the frontend dev server had exited. The return path now embeds the order UUID;
+the legacy query parser tolerates the malformed old redirect. The result page
+loads authoritative order state from the API and does not process payment from
+redirect parameters. Both result routes returned HTTP 200 after restarting the
+frontend. API and frontend were separate processes; no evidence showed that the
+API restart caused the frontend exit. The current Cloudflare Quick Tunnel and
+route-only proxy accepted one signed synthetic event twice as one ignored DB
+event; invalid signatures returned 401 and unrelated routes 404. Safepay's
+Webhooks Log v2 was empty, so a genuine provider-originated webhook remains
+unverified. Provider reporter reconciliation supplied the paid state.
+
+After Supabase MCP reconnected, database-owner preflight matched exactly one
+temporary buyer, four orders, four payments, two attempts and one synthetic
+event. A guarded transaction restored only the two test units still reserved,
+removed those records, and the exact temporary Auth user was removed by the
+admin API. Readback returned zero test Auth/app users, orders and attempts.
+API build, frontend typecheck/build, 20 Python tests, and lint with zero errors
+passed. See `docs/database/BE_NPM_08_VERIFICATION.md` for the test matrix and
+remaining genuine-webhook limitation.
+
+Final COD audit on 2026-12-10 used a separate temporary buyer and one stocked
+listing. Same-key checkout returned one order, premature cash settlement and
+stale status writes returned 409, the seller advanced three fulfillment states,
+and one offline cash record was accepted only after completion. A repeated
+settlement returned 409. Buyer/seller order reads agreed. Guarded cleanup
+deleted the exact audit order, payment and account, restored one stock unit
+(49 → 50), and removed the Auth user. Supabase readback showed no audit rows.
+The current public route-only tunnel returned 404 for `/health` and 401 for an
+unsigned webhook POST. A genuine provider webhook was still absent from the
+Safepay log and database; its delivery cause cannot be proven from local data.
+The lead subsequently confirmed both saved event subscriptions are version
+`2.0.0`; this excludes a version mismatch but does not establish event creation
+or delivery. A hung owned Next.js dev process was restarted and `/new-products/cart`
+returned HTTP 200 afterward.
+`docs/database/CONFLUMIX_PAYMENTS_HANDOVER.md` records the shared contract for
+Faria without enabling other modes. No second Sandbox payment was initiated.
 
 2026-12-08 BE-TSM-03 replaces fixtures in FORGE landing/browse/public details with ASP.NET/PostgreSQL discovery, bounded URL pagination, active reference filters and backend availability. Public owner flags reuse JWT identity; draft/privacy restrictions remain server-side. Browse descriptive statistics and charts use FastAPI/Pandas/NumPy over all filtered rows. Public solver attachment access remains undefined and owner-only storage is preserved. See docs/database/BE_TSM_03_VERIFICATION.md for definitions, actual tests and pending live acceptance.
 
@@ -746,6 +600,42 @@ to four structured attributes and a short description preview; the complete
 description and specification list remain below the overview. This changed only
 frontend presentation. TypeScript validation passed. Browser visual acceptance
 remains pending.
+### 2026-12-10 — TROVE order page layout
+
+Styled both `/account/orders` and `/dashboard/new-products/orders` using the existing CONFLUMIX palette and page patterns. The shared account orders component previously had no CSS for its `account-records-*` structure. The added styles give its header, summary, tabs, filters, saved order cards and empty states a responsive layout. The seller orders page now has clearer summary, analysis, filter, table and mobile card spacing. This is presentation only; order and payment behavior is unchanged. The stylesheet parsed successfully with the installed Lightning CSS parser.
+
+### 2026-12-10 — BE-NPM-08 purchase refinement
+Added private shipping policy, delivery snapshots, shipment events, saved addresses, persistent notifications and persisted TROVE saved-product endpoints. Checkout rechecks policy version, coverage, charge and stock; COD shipment is created at placement, digital shipment only after provider confirmation. Seller fulfillment is a guarded state machine with manual events, delay revision and buyer timeline. Hosted migration applied and private role grants verified; API build and frontend typecheck passed, and new authenticated read routes returned 200. No new digital payment was initiated. COD end-to-end, visual and two-buyer concurrency checks remain to be recorded before marking acceptance complete. See `docs/database/BE_NPM_08_REFINEMENT.md`.
+
+### 2026-12-10 — BE-NPM-08 refinement COD acceptance
+A temporary buyer and temporary shipping policy exercised two one-unit COD orders. Reservation, idempotent replay, cancellation restoration, saved address/product, seller milestone and delay history, buyer tracking, offline settlement idempotency and notification read persistence passed. The first seller update exposed an ambiguous SQL `status` reference; the qualified query was rebuilt and the same order completed. Guarded SQL and Auth cleanup removed all test records, restored stock to one and removed the temporary policy. No new digital payment. Two-buyer race and visual browser review remain open.
+
+### 2026-12-10 — two-buyer last-unit race
+Two temporary buyers concurrently placed COD orders for the same final unit. One succeeded (201), one conflicted (409), and stock reached zero once. The losing buyer could not read winner tracking; the buyer could not write seller fulfillment. Cancellation restored one unit. Guarded database/Auth cleanup removed exact test records and temporary policy; hosted postflight showed zero test rows and stock one.
+
+### 2026-12-11 — TROVE seller listings presentation
+
+The seller products page now switches between a compact list and responsive card grid, opening in list view. Both use the existing owner-scoped listing API and retain filters, low-stock alert editing and product actions. TypeScript validation passed; no API, database or analytics contract changed. Authenticated visual browser review is pending.
+
+### 2026-12-11 — checkout delivery-state and list layout correction
+
+The screenshot exposed a broad input CSS selector that enlarged the save-address checkbox and a disabled payment action that still looked active. Checkout now shows a specific seller-delivery setup state, invalidates old quotes when the city changes, and renders disabled actions clearly. The seller list status badge and columns no longer stretch across adjacent fields. Seller delivery coverage and charge remain required before order placement or Safepay; no payment was initiated and no shipping policy was fabricated. Frontend typecheck and CSS parsing passed; authenticated visual review remains pending.
+
+### 2026-12-11 — seller order detail form layout
+
+The seller fulfillment panel now presents courier fields and revised delivery dates in a responsive grid, with readable notes and a separate delivery-delay section. Fulfillment and delay notes use separate state so text from one action is never submitted in the other. No API or database change; authenticated visual review remains pending.
+
+### 2026-12-11 — shared buyer actions in global navbar
+
+Expanded PublicShell without replacing its brand layout. Added saved, cart, orders and account actions. Cart count sums persisted cart quantities; saved count combines persisted TROVE records and account-scoped prototype saves; notification count retains persisted plus prototype unread sources. Counts refresh on mutations, focus and a short polling interval. Seller access still comes from the backend profile. No API, database or analytics change; visual review remains pending.
+
+### 2026-12-11 — BE-NPM-09 TROVE post-purchase implementation
+
+Added verified order-item reviews, public rating distribution/review pagination, buyer review opportunities/history, seller-scoped feedback, delivered-item return requests and seller approve/reject decisions, all through the existing ASP.NET, Supabase Auth, PostgreSQL and notification boundaries. Four narrow hosted migrations were applied; the uncommitted local filenames were aligned to the MCP-assigned versions listed in [BE-NPM-09 verification](docs/database/BE_NPM_09_VERIFICATION.md). Added NPM-15 Python return analysis and React seller charts. No Safepay payment or refund was started. Conservative decisions: one review and one return request per eligible purchased item; no buyer edit/deletion or financial/physical return completion without an approved policy.
+
+Checks: `dotnet build apps/api --no-restore -o .tmp/be-npm-09-api` passed with zero warnings/errors; `npm run typecheck` and `npm run build` passed; `npm run lint` passed with three existing warnings outside this slice; `.venv/Scripts/python.exe -m pytest tests -q` passed 23 tests with two environment/library warnings; `git diff --check` passed with only line-ending warnings. Updated local API returned 401 for anonymous review read; authenticated seller feedback, buyer review/opportunity/return reads and seller return analytics returned 200. One published product with no review returned count 0 and five zero bins. A bounded independent buyer COD order exercised pre-delivery and self-review rejection, invalid rating, concurrent duplicate review (one success/one 409), public/buyer/seller readback, duplicate return prevention, seller approval and retry conflict, analytics request count and unchanged COD payment/stock after request. Guarded cleanup restored exactly one reserved unit and removed the exact test order, review, return, notifications, app buyer and Auth buyer; hosted postflight found zero matching rows. Responsive authenticated browser acceptance, unrelated-buyer BOLA and genuine Safepay webhook delivery remain outstanding.
+2026-12-11 TROVE operational refinement: Applied hosted migration `20261211062513_trove_operational_refinement.sql` for seller archive, return receipt/disposition and refund obligations. Added pre-dispatch buyer/seller cancellation, seven-day return deadline, manual return courier evidence, seller receipt and offline COD refund record, seller order/product sections, and public rating summaries. API build and web typecheck passed; public rating/anonymous guard probes passed. Authenticated write-path acceptance remains outstanding due Supabase Auth connectivity from the test harness. No payment/refund initiated and no temporary records created. Details: `docs/database/TROVE_OPERATIONAL_REFINEMENT.md`.
+
 
 ## 2026-12-10 — FORGE integration restoration
 
@@ -763,190 +653,33 @@ Verification: isolated API build completed with zero warnings/errors; frontend t
 - Registered `POST /forge/publisher-summary` in FastAPI with the API-scoped `{ tasks }` input contract already used by ASP.NET. This restores the missing service route without giving the browser or analytics service database access.
 - Made proposal notification writes conditional on the matching controlled reference type so an unapplied notification-type reference migration cannot roll back a valid locked withdrawal/rejection transaction. The migration remains unapplied; notification delivery is still pending authorized deployment.
 - Python publisher calculations passed 3/3, analytics source compiled, and targeted FORGE ESLint completed without output. The API build is blocked by local NuGet connectivity; FastAPI HTTP startup is blocked because FastAPI is absent from the active Python environment. Authenticated two-account browser/database acceptance remains pending.
+# BE-RUS-01 source and hosted schema checkpoint — 2026-12-11
 
+The existing seller draft, verified-document storage, shared seller profile, per-mode participation/store and TROVE category editor/API were reused. RELAY category setup now calls the shared mode-aware API and persisted configuration; the approved RUS-04A blueprint explicitly has one category per listing and no subcategory system. Existing TROVE sellers can explicitly activate RELAY through a new mode-specific store form, and RELAY sellers can add TROVE without repeating identity documents. The private configuration mode check was widened by hosted migration `20261211123446_be_rus_01_category_configuration.sql`; hosted history and constraint were inspected. .NET isolated build, frontend typecheck, production build and changed-file lint passed. Full lint still fails in the unrelated TROVE insights page. The updated API rejected anonymous seller requests with 401 and `/health/db` returned 200 after approved network access. Authenticated cross-account acceptance remains pending because no approved test seller login was configured and scoped Auth admin creation returned 401 before creating an account. Updated web/API builds are available on ports 3000/5000; analytics remains available on 8000. See [BE-RUS-01 verification](docs/database/BE_RUS_01_VERIFICATION.md) for API, security, Data Science, DSA and later-group boundaries.
 
-## FORGE manual acceptance follow-up: collaboration and private downloads (2026-12-11)
+# BE-RUS-02 implementation checkpoint — 2026-12-11
 
-Read latest attachment and existing reference/source reports; preserved the staged
-BE-TSM-06-08 candidate. SRS 8.11 permits task-associated collaboration through
-available functionality. The top progress panel now explicitly describes
-questions and coordination for both participants using the existing progress_note
-transaction/history, with chronological recent notes; no duplicate chat store.
+RELAY authoring now persists through owner-scoped API draft/create/edit/publish/media routes and two hosted non-destructive migrations. The existing RELAY form and Seller Center layout are reused; owner management and limited seller summaries read persisted listings. Active persisted UUID detail and images use a server-only media proxy. Browse/search, offers and transactions remain later work. TROVE editing source inspection found that update SQL reset published products to drafts; the update now preserves publication state and revalidates changes. .NET build, frontend typecheck and production build passed; anonymous and missing-ID route probes plus database health passed. Authenticated write-path and TROVE edit acceptance await the manually supplied test seller login. See [BE-RUS-02 verification](docs/database/BE_RUS_02_VERIFICATION.md).
 
-Found a concrete second download defect beyond missing server configuration:
-DownloadAttachment applied the unrelated seller-image path regex to FORGE's
-extensionless UUID/UUID keys. Read-only hosted comparison confirmed all five
-objects exist/private, all match FORGE shape, none match seller-image shape.
-First new regression failed on a valid extensionless path; dedicated FORGE
-validation fixed it and the full rerun passed. Existing owner RLS now handles
-uploader reads, and cross-participant reads retain the existing task/assignment
-gate and server-only key requirement. Presence-only User Secrets/environment
-inspection confirmed key missing and project URL correct. No key displayed.
-Modern secret apikey-only and legacy JWT handling, bounded 5 MiB reads, meaningful
-404/503 responses, no-store/nosniff, attached Blob download anchors and explicit
-Download buttons are implemented. No schema, grants, Storage policy or data writes.
+## 2026-12-11 RELAY shop save and layout correction
 
-Checks: 14 simulated Storage credential/path/role-labelled response/failure cases;
-13 task x 4 assignment x 2 role policy matrix and feedback boundaries; publisher
-and proposal policy suite; frontend four analytical states, 84 permission cases,
-Blob filename/MIME/bytes/DOM and six error cases passed. 26 Python tests passed
-(two dependency deprecation warnings). Typecheck/targeted lint passed. Actual
-restricted-role read-only production SQL and local FastAPI comparison passed
-(3 solver proposals, 4 marketplace rows). Temporary corrected API5106 passed
-29 HTTP smoke checks plus actual attachment anonymous401. No authenticated
-publisher/solver download or rendered-browser pass is claimed: browser bootstrap
-still fails before navigation with missing sandboxPolicy. Approved Storage key
-and two-account manual acceptance remain outstanding. User services preserved.
+The RELAY overview shop form had a successful API save message but no next-step navigation, and its button sat between the contact and media fields. The form now groups fields and optional images, verifies the saved store through a fresh API read, and routes to categories or listings according to configuration. Failure leaves the entered form in place with an error. Authenticated browser acceptance remains dependent on the project lead's manually supplied seller login.
+2026-12-11 RELAY listing refinement: the form gained TROVE-style image ordering and cover controls, three end actions, and seller-declared COD/Safepay payment options. Hosted migration `20261211182256_be_rus_02_listing_payment_options` added a constrained private column. API/web build and authenticated form acceptance status are recorded with the task completion; this is a declaration, not a RELAY checkout integration.
 
-Isolated low-memory/no-webpack-cache production verification started with 3.47
-GiB free; repository next.config and user .next untouched. Final build, lint,
-cleanup and listener checkpoint recorded below when completed. No commit/push.
+2026-12-12 RELAY photo-grid refinement: simplified the image tiles to drag ordering, a cover badge on the first image, and a delete icon shown on hover or keyboard focus (always available on touch). Removed the visible move and cover buttons that expanded each tile. No API or database change.
 
-Final acceptance-fix checkpoint: isolated production build exit0, compilation/
-TypeScript/75 pages passed and application bytes match working tree. Full lint
-0 errors/4 existing warnings. Task-generated isolated .next removed (exact verified
-path only), export-only next.config restored. Final free space 3.20 GiB. Temporary
-API5106 stopped gracefully; user frontend3000 PID7004, API5000 PID5192 and
-analytics8000 PID576 preserved. Tasks page returned200 after initial20s timeout
-and retry; API health/db and analytics health200. Existing API requires restart
-to load C# fixes. No migration/data/auth/shared-notification/index/Git operation.
-Detailed consolidated report includes safe hidden-input stdin User Secrets setup,
-exact file list/URLs/DB instructions, all test counts and remaining blockers.
+2026-12-12 RELAY seller navigation correction: publish and Back on the create/edit listing form now land on `/dashboard/reuse/listings`, preserving the Seller Center context. The manager keeps a separate View listing action for the public buyer page. No API or database change.
+# 2026-12-12 — BE-RUS-03 seller listing management
 
+The RELAY management API now returns bounded seller-owned pages, server-side search/filter/sort, filtered totals and genuine lifecycle counts. The existing seller page uses TROVE-style section pills and list/grid switching with edit, publish, deactivate, reactivate and guarded unused-draft removal. The RELAY overview reads persisted counts. Existing owner/updated-time index is used; no schema/grant change. The API configuration issue was caused by a non-Development launch that skipped existing .NET User Secrets; the correct environment restored the existing issuer, JWKS, database and CORS settings. Authenticated API and desktop/mobile browser acceptance passed for RELAY filters, lifecycle actions, version conflicts, owner isolation, image display and dashboard counts. Four bounded test listings and three private media objects were cleaned up; the approved demo account was enabled for RELAY through genuine onboarding APIs and its existing TROVE listings were preserved. API build, web typecheck/lint/production build and a relevant frontend automated test passed. TROVE management loaded; a TROVE edit browser attempt returned a missing-listing state despite an authenticated API read returning 200, so that regression is still open. See `docs/database/BE_RUS_03_VERIFICATION.md`. Reserved/sold continue to depend on BE-RUS-06/07.
 
-## Resumed five-issue acceptance: received feedback (2026-12-11)
+2026-12-12 RELAY seller dashboard analytical follow-up: Reorganized `/dashboard/reuse` around store identity, genuine BE-RUS-03 listing counts, compact charts, recent records and a collapsed shop editor. Added seller-authorized bounded listing extraction through ASP.NET and Python descriptive calculations for creation-week activity, current status/category/condition distribution and active asking-price mean/median. The dashboard and dedicated `/dashboard/reuse/analytics` share one interactive React chart panel. At that point no new dependency, migration, transaction metric or BE-RUS-04 work was added. Source/tests and remaining acceptance limits are recorded in `docs/database/BE_RUS_03_VERIFICATION.md`.
 
-Preserved prior progress/collaboration/private-file/SQL-chart fixes and staged
-candidate. User clarified received feedback should appear in workroom AND shared
-account page. Read USER-08/TSM-10/11/12 and SRS8.12: actual app.review record
-a465bd10-08c6-487e-9cd1-9a1ebd462f30 is pending, so recipient content is correctly
-withheld; UI lacked moderation explanation. Shared account reviews was separately
-a hardcoded zero-count stub. Implemented central TaskFeedbackSql participant
-visibility/count/page queries, existing-mapper /api/tasks/feedback endpoint,
-prominent workroom received/own panel and connected existing account tabs with
-real data/counts/eligible tasks and stale-read guards. Pending body/rating remains
-private to author, received published records show author/time and escaped text.
-No auto-publication, new moderation system, schema or private-record mutation.
+2026-12-12 RELAY graph correction: Replaced the initial hand-drawn area and repetitive horizontal bars with Recharts area, donut, vertical columns and radial condition shares. Kept the four server-approved datasets and date-filter meaning unchanged. The sidebar now distinguishes the overview route from its Store Settings fragment. Browser-only sparse fixtures and the genuine empty seller account were inspected without database writes; five viewport widths passed no-overflow and chart-presence checks. See docs/database/BE_RUS_03_VERIFICATION.md for exact evidence and limits.
 
-Presence-only flattened and effective .NET checks both report SecretKey absent
-for current project UserSecretsId; the user requested the secure command again
-and it was supplied with hidden prompt and JSON stdin, never arguments/history.
-Added --private-storage read-only production helper verifier; currently BLOCKED
-by absent configuration, no Storage GET was attempted. Browser bootstrap again
-fails before navigation with missing sandboxPolicy. No authentication bypass.
+## 2026-12-12 — BE-RUS-04 public RELAY discovery
 
-Verification: policy suites and 14 simulated Storage cases pass; 26 Python tests
-pass (2 dependency deprecations); real READ ONLY analytics comparison passes
-(3 solver/4 market rows); feedback production queries pass6 workroom identity
-scopes +12 account tabs, privacy/counts/pages; React4 analytics/84 permissions/
-5 workroom-feedback/6 account-feedback states and download DOM/error cases pass.
-New presenter JSX fragment and test-only internal-method access failed initially,
-were corrected, and reruns passed. Typecheck passed. Lint0 errors/5 warnings
-(4 pre-existing, one request-counter cleanup warning). Isolated production build
-exit0,75pages/TypeScript, application source matches export. Additional build
-required by fifth-issue source changes; started3.20GiBfree, exact generated.next
-removed and exportconfigrestored afterward; final2.92GiBfree.
+Landing, browse and detail now use eligible persisted RELAY listings instead of fixtures for public content. ASP.NET performs bounded search/filter/sort/pagination, parent-category and observed attribute facets, related lookup and private media proxy; existing saved-item rows now support authenticated RELAY save/list/remove. Python calculates approved full-filtered-result mean and median asking prices. Browser acceptance passed at 1920/1440/1024/768/390 px without document overflow; API/database and authenticated demo integration passed with one eligible hosted listing. See [verification](docs/database/BE_RUS_04_VERIFICATION.md) for exact checks and limits. No BE-RUS-05 workflow or database migration was introduced.
+## 2026-12-12 RELAY public detail layout follow-up
 
-Corrected API5106 passed33HTTP checks (29smoke+3account-anonymous+1realattachment
-anonymous). Stopped gracefully afterward. User3000 PID7004/5000 PID5192/8000 PID576
-preserved; APIhealth/db and analyticshealth200. Actual original API is supervised
-by concurrently-k; restarting only its child would kill siblings, so restart is
-pending the required secure config confirmation. No user service killed. Hosted
-postflight4tasks/3proposals/2assignments/5attachments/1pendingFORGEreview; shared
-existing uq_review_author_context index prevents repeated author/context feedback.
-No migration, data, object, notification, key/log exposure or Git index/history
-operation. Complete file/API/DB/testing/remaining acceptance details are in the
-updated consolidated delivery report. Full acceptance remains unclaimed.
-
-
-Secure configuration/restart resolved: user confirmed hidden-input setup success.
-Effective .NET configured=True; --private-storage fetched4 existing private
-assignment-linked objects via production helper and verified filename/MIME/size/
-independent signature. Restricted DB READ ONLY/Storage GET only; no secret/path/
-content emission. This is server delivery, not authenticated participant HTTP.
-Verified original API5192/supervisor2032; requested API restart required unified
-services to stop together under concurrently-k. Stopped exact API, waited for
-3000/5000/8000 to release, restarted root Development command. First startup
-aborted at Next dependency security nudge and killed siblings; retry succeeded.
-No dependency/auth/config source changed. Actual restarted API5000 passed all33
-checks again, health/db200 and FastAPIhealth/contracts200. Current frontend3000
-PID17968/API5000 PID14156/analytics8000 reloader9444 worker11516. Root session
-left running as requested restart; temporary5106 stopped. No duplicate ports.
-Browser still cannot initialize; two-account manual tests requested. Existing
-review remainspending awaiting approved shared publication; no moderation bypass.
-Latest consolidated report supersedes earlier missing-key/restart-blocked notes.
-
-
-## Lead-approved final FORGE navbar fix (2026-12-11)
-
-Latest lead scope supersedes unfinished feedback/Account Overview work. Backed up
-identified interrupted files under ignored tmp/forge-navigation-isolation-20261211
-then removed only attempted Overview summary/import/mount/copy/styles/tests and
-new forge-feedback-overview/task-dashboard-menu helpers. Earlier working personal
-dashboard/review presenter/reviews page/task landing/forge.css restored to verified
-bytes. Existing feedback/query/record/moderation behaviour preserved. No JSX error
-remains. No database/Storage/API/migration/secret operation or publication feature.
-
-PublicShell's existing session now gates My Dashboard inside existing desktop
-navbar/native disclosure and mobile drawer on strict /tasks,/dashboard/tasks
-contexts only. Existing TaskDashboardNav exports its destinations/current predicate
-for reuse. Both dashboards always reachable without seller/prior activity gates;
-scoped hover/active/focus/responsive styles in public.css; no new navbar/component.
-Manage/Assignment shortcuts and workspace/analytics functionality unchanged.
-
-Typecheck and targetedlint pass; full lint0errors/5existingwarnings. Existing
-analytics/workroom/feedback/download structural regressions pass, six workspace
-nav cases and60 PublicShell session/context/drawer cases pass. Browser connector
-still fails before navigation (missing sandboxPolicy); no visual/authenticated
-mobile/desktop claim. Both anonymous dashboard paths redirect/login200; tasks200.
-Final production build exit0/TypeScript/75pages; source matches verified export.
-Initial1.69GiBguard failure shell mistakenly continued; canceled only isolated
-build process tree, corrected guard exit and reran with3.15GiBfree/oneworker/
-1536MiB/cacheoff. Removed exact generated export.next afterward; final3.13GiBfree.
-No user cache/dependencies/source removed; recovery backup retained.
-
-Pre-task staged-indexSHA256 preserved exactly. No stage/commit/push/branch action.
-Existing3000 PID17968/5000 PID14156/8000 PID9444 healthy and left running;5106free.
-No application server started/stopped. Complete limited source/recovery/docs file
-list and manual desktop/mobile paths are in consolidated report. Shared moderation
-remains separately under Zeeshan; no claim of full BE-TSM-06-08 acceptance.
-
-
-## 2026-12-12 ? Lead-approved final FORGE workflow integration
-
-Implemented independent UUID-keyed role onboarding/private photos, persistent Publisher/Solver Studios, fixed-price new tasks, ranged proposals and explicit solver price confirmation, immutable assignment agreement snapshots, atomic completion/rating and direct FORGE participant feedback. Applied only the two reviewed new migrations (hosted versions 20261212142134/20261212142151); preserved existing records and published the one eligible pending review with an audit entry. Shared notification retrieval remains deferred.
-
-Verified API build, frontend typecheck/targeted lint, 81-static-page production build, 63 Python tests/pip health, actual nine analytics HTTP routes, SQL/FastAPI consistency, 20 rolled-back hosted transaction assertions, 30 profile SQL scopes, feedback isolation/pagination, four existing private Storage objects and frontend regression cases. Browser tool failed to initialize (missing sandboxPolicy), so no authenticated browser/mobile acceptance is claimed. Private DOCX hashes unchanged; no Git commands or dependency/configuration changes. See docs/database/FORGE_APPROVED_ENHANCEMENT_20261212.md for exact URLs, tables, files and remaining acceptance steps.
-
-
-## 2026-12-12 ? Targeted role-aware FORGE navigation correction
-
-Replaced universal four-action landing/fixed navbar links with two actions derived from the existing authenticated backend profile and completeness predicate. Retained Studio sidebars, underlying posted/proposal routes and existing entry actions inside Studios. Shared shell session/context, successful-save invalidation, focus revalidation, abort/session-identity guards and loading/error states prevent stale/incorrect role presentation. No migrations, business/backend/auth implementation, notifications or analytics changes; no Git operations. Controlled role/lifecycle tests and existing regressions (360 navbar cases) pass; frontend typecheck and six-file lint pass. Browser bootstrap remains blocked by missing sandboxPolicy; authenticated browser/mobile acceptance is not claimed. Final build evidence: docs/testing/FORGE_ROLE_NAVIGATION_20261212.md.
-
-
-## 2026-12-12 ? Final Studio UI cleanup
-
-Removed four redundant horizontal personal-dashboard row render sites inside the persistent FORGE Studio shell. Updated publisher heading/metadata to Manage Tasks and role-specific eyebrows, preserving My Proposals and all routes/data/handlers. Fixed oversized execution-file controls at their broad submission-input CSS cause. Reproduced a zero-filled 256px cached logo response (HTTP200 image/webp, all6678 bytes zero); original PNG and 384px variant decode. Existing shared logo now uses direct PNG delivery on FORGE only; live header/footer markup and cookie-free image decode verified. No cache files deleted, authentication changes, business/API/database changes, academic document changes or Git commands. Frontend typecheck, scoped lint and UI/role/regression tests pass. Browser initialization is still blocked by missing sandboxPolicy; signed-in/viewport/actual Incognito acceptance is not claimed. See docs/testing/FORGE_STUDIO_UI_CLEANUP_20261212.md for final build evidence and exact file inventory.
-
-
-## 2026-12-12 ? Final separation of FORGE landing and My Dashboard policies
-
-Final approval keeps landing actions in solver/browse then publisher/post order, including dual-role Solver Studio then Publisher Studio. My Dashboard now shows completed management roles only, Publisher then Solver; it is absent for guests/no completed role/loading/error. Marketplace actions and dashboard leaf pages are excluded from desktop/mobile dropdowns. Backend-derived role loader, onboarding invalidation/session handling, Studio sidebars and all business functionality are unchanged. Exact ordered policy/markup tests, 360 navbar contexts, Studio regressions, typecheck and scoped lint passed. Updated final comprehensive testing criteria before the subsequent audit; no authenticated comprehensive audit is claimed. No Git operations, migrations or academic document changes. Final production/service evidence: docs/testing/FORGE_FINAL_ROLE_NAVIGATION_20261212.md.
-
-## 12?13 December 2026 ? FORGE final independent audit
-
-Read current source/technical docs and approved private references; no Git/GitHub operations. Fresh automated checks included .NET build/rules, 23 rollback enhancement checks, 10 constraints, 30 profile reads, SQL/FastAPI consistency, feedback scopes, 6 existing private-file deliveries, 63 Python tests, 9 analytical endpoint responses, 100 read-only HTTP assertions, frontend typecheck/lint/regressions and matching-source isolated production build (81 static pages). Lint: 0 errors/5 existing warnings; Python: two deprecation warnings. No dependency changes, migrations or permanent fixtures.
-
-Narrow defects corrected: manual/noValidate pricing paths lacked complete early range/precision checks, and seven FORGE currency renderers rounded valid cents away. Added shared presentation/validation helper and 45 regression assertions; API decimal enforcement unchanged. Extended publisher boundary tests and rollback independent-role/seller-isolation tests.
-
-Hosted MCP: expected project, 50 migrations, 5 tasks/4 proposals/3 assignments/2 role profiles unchanged after rollback checks; no checked integrity violations. Actual dual-role accounts: zero, so no live dual-role onboarding claim. Browser runtime still fails `missing field sandboxPolicy`; authenticated/manual viewport/session/IDOR/concurrency verification not claimed. Shared notifications retrieval remains deferred. Approved analytics availability wiring and per-proposal compensation visualization remain partial. Windows execution policy blocked PowerShell smoke scripts; no bypass; independent Python HTTP audit passed.
-
-Decision: READY WITH DOCUMENTED LIMITATIONS. Final A?K evidence, exact audit-only files, remaining acceptance steps, URLs and service lifecycle are in `docs/database/FORGE_APPROVED_ENHANCEMENT_20261212.md`. Approved private DOCX hashes unchanged. Temporary audit-owned services are stopped at completion; unrelated developer processes must be preserved.
-
-## 13 December 2026 - FORGE pending Data Science completion
-
-Completed only DS-04 declared-skill availability and TSM-09 publisher proposal compensation comparison. Existing schema/onboarding/roles/workflows untouched. Reference UUID/custom namespaced declarations aggregate distinct eligible solvers; Python unions profile/demand keys and distinguishes verified zero from unavailable. Current global profile snapshot is explicitly separate from filtered task-publication demand. Owner-scoped existing proposal API requests an additive individual comparison series; seven persisted monetary fields are distinctly labelled, with assignment-only agreed values and no inferred legacy snapshots. My Proposals remains unchanged.
-
-Fresh evidence: API build 0 warnings/errors; 69 Python tests/two existing deprecations; 41 targeted frontend assertions plus existing regressions; typecheck; lint 0 errors/five existing warnings; matching-source isolated production build 81 static pages; all nine analytical endpoints 200. Read-only nine-profile SQL fixtures yield six exact keys, live aggregates/ratios match, and one actual owner proposal's seven amounts match SQL. No hosted test records or migrations. Browser retry still fails missing sandboxPolicy; valid-session visual/cross-account acceptance not claimed.
-
-Existing developer web/API processes were preserved after ports became occupied; updated API tested on temporary 5001. Audit-owned analytics 8000 and isolated API are stopped at completion. Restart the developer API normally to load the new source for manual acceptance. Full implementation files, contracts, formulas, tests, corrected TSM-09 attribution, exact URLs and final lifecycle are in `docs/database/FORGE_APPROVED_ENHANCEMENT_20261212.md`. READY WITH DOCUMENTED LIMITATIONS; shared notification retrieval and earlier broader audit limitations unchanged. No Git/GitHub operations or academic specification edits.
+The public RELAY detail page now keeps the image gallery and purchase summary together, adds selectable image thumbnails, TROVE-style over-image navigation arrows and an expanded image viewer, and places long seller descriptions in a full-width section before structured specifications. Existing listing data, seller disclosures, status and action rules are unchanged. Focused TypeScript and ESLint checks passed. Headless Chrome rendered the persisted Lenovo listing at 1440, 1024, 768 and 390 px with five thumbnails and no document horizontal overflow; screenshots after image load confirmed the gallery. Arrow navigation, expanded viewer and Escape-to-close passed at 1440 and 390 px. This was a frontend layout change with no API, database or analytics change.

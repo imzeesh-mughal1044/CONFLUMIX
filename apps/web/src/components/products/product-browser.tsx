@@ -56,6 +56,7 @@ export function ProductBrowser() {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
   const [reload, setReload] = useState(0);
+  useEffect(()=>{const refresh=()=>{if(!document.hidden)setReload(value=>value+1)};window.addEventListener("focus",refresh);return()=>window.removeEventListener("focus",refresh)},[]);
   const page = Math.max(1, Number(params.get("page")) || 1);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [analytics, setAnalytics] = useState<BrowseAnalytics | null>(null);

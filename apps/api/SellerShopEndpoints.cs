@@ -128,6 +128,10 @@ public static class SellerShopEndpoints
         reuse.MapGet("/store", GetOwnReuseStore);
         reuse.MapPatch("/store", UpdateOwnReuseStore);
         reuse.MapPost("/store/media", AttachReuseStoreMedia);
+        var marketplaces = app.MapGroup("/api/seller/marketplaces")
+            .RequireAuthorization().RequireRateLimiting("seller");
+        marketplaces.MapGet("", GetSellerMarketplaces);
+        marketplaces.MapPost("/{mode}/activate", ActivateAdditionalMarketplace);
         app.MapGet("/api/stores/{storeId:guid}", GetPublicStore);
         app.MapGet("/api/stores/{storeId:guid}/sections", GetPublicSections);
     }
@@ -135,6 +139,112 @@ public static class SellerShopEndpoints
     private static async Task<IResult> GetOwnStore(ClaimsPrincipal user, ProfileStore profiles,
         ConflumixDatabase database, CancellationToken cancellationToken)
         => await GetStoreForMode(user, profiles, database, "trove", cancellationToken);
+
+    private static async Task<IResult> GetSellerMarketplaces(ClaimsPrincipal user, ProfileStore profiles,
+        ConflumixDatabase database, CancellationToken cancellationToken)
+    {
+        var profile = await profiles.EnsureAsync(user, cancellationToken);
+        if (profile is null) return Results.Unauthorized();
+        if (database.DataSource is null) return Unavailable();
+        await using var connection = await database.DataSource.OpenConnectionAsync(cancellationToken);
+        await using var command = connection.CreateCommand();
+        command.CommandText = """
+            SELECT participation.mode FROM app.seller_profile seller
+            JOIN app.seller_participation participation ON participation.seller_profile_id = seller.id
+            JOIN app.store store ON store.seller_profile_id = seller.id AND store.mode = participation.mode
+            WHERE seller.user_id = @user_id AND participation.status = 'active'
+              AND store.status IN ('draft','active')
+            ORDER BY participation.mode;
+            """;
+        command.Parameters.AddWithValue("user_id", profile.AccountId);
+        var modes = new List<string>();
+        await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+        while (await reader.ReadAsync(cancellationToken)) modes.Add(reader.GetString(0));
+        return Results.Ok(modes);
+    }
+
+    private static async Task<IResult> ActivateAdditionalMarketplace(string mode, StoreUpdate input,
+        ClaimsPrincipal user, ProfileStore profiles, ConflumixDatabase database, CancellationToken cancellationToken)
+    {
+        if (mode is not ("trove" or "reuse") || !ValidStoreUpdate(input) ||
+            string.IsNullOrWhiteSpace(input.StoreAddress) || string.IsNullOrWhiteSpace(input.PublicContact) ||
+            string.IsNullOrWhiteSpace(input.ReturnPolicy) || input.DeliveryOptions is not { Length: > 0 } ||
+            input.PaymentMethod is null)
+            return Results.BadRequest(new { error = "Complete the marketplace store information before activation." });
+        var profile = await profiles.EnsureAsync(user, cancellationToken);
+        if (profile is null) return Results.Unauthorized();
+        if (profile.Status is "suspended" or "deleted" || !profile.SellerAccess.HasSellerWorkspace)
+            return Results.Forbid();
+        if (database.DataSource is null) return Unavailable();
+        await using var connection = await database.DataSource.OpenConnectionAsync(cancellationToken);
+        await using var transaction = await connection.BeginTransactionAsync(cancellationToken);
+        Guid sellerId;
+        await using (var command = connection.CreateCommand())
+        {
+            command.Transaction = transaction;
+            command.CommandText = """
+                SELECT seller.id FROM app.seller_profile seller
+                WHERE seller.user_id = @user_id
+                  AND seller.identity_status IN ('profile_complete','pending_review','accepted')
+                FOR UPDATE;
+                """;
+            command.Parameters.AddWithValue("user_id", profile.AccountId);
+            if (await command.ExecuteScalarAsync(cancellationToken) is not Guid id) return Results.Forbid();
+            sellerId = id;
+        }
+        await using (var check = connection.CreateCommand())
+        {
+            check.Transaction = transaction;
+            check.CommandText = """
+                SELECT EXISTS (SELECT 1 FROM app.seller_participation participation
+                    JOIN app.store store ON store.seller_profile_id = participation.seller_profile_id
+                      AND store.mode = participation.mode AND store.status IN ('draft','active')
+                    WHERE participation.seller_profile_id = @seller_id
+                      AND participation.mode <> @mode AND participation.status = 'active'),
+                       EXISTS (SELECT 1 FROM app.seller_participation
+                    WHERE seller_profile_id = @seller_id AND mode = @mode
+                      AND status IN ('suspended','withdrawn'));
+                """;
+            check.Parameters.AddWithValue("seller_id", sellerId);
+            check.Parameters.AddWithValue("mode", mode);
+            await using var reader = await check.ExecuteReaderAsync(cancellationToken);
+            await reader.ReadAsync(cancellationToken);
+            if (!reader.GetBoolean(0) || reader.GetBoolean(1)) return Results.Forbid();
+        }
+        await using (var command = connection.CreateCommand())
+        {
+            command.Transaction = transaction;
+            command.CommandText = """
+                INSERT INTO app.seller_participation
+                    (seller_profile_id, mode, status, verification_status, started_at, completed_at)
+                VALUES (@seller_id, @mode, 'active', 'unverified', now(), now())
+                ON CONFLICT (seller_profile_id, mode) DO UPDATE
+                SET status = 'active', completed_at = coalesce(app.seller_participation.completed_at, now()),
+                    started_at = coalesce(app.seller_participation.started_at, now())
+                WHERE app.seller_participation.status IN ('interested','onboarding');
+                INSERT INTO app.store
+                    (seller_profile_id, mode, name, slug, description, public_contact,
+                     store_address, delivery_options, payment_method, return_policy, status)
+                VALUES (@seller_id, @mode, @name, @slug, @description, @public_contact,
+                        @store_address, @delivery_options, @payment_method, @return_policy, 'active')
+                ON CONFLICT (mode, slug) DO NOTHING;
+                """;
+            command.Parameters.AddWithValue("seller_id", sellerId);
+            command.Parameters.AddWithValue("mode", mode);
+            command.Parameters.AddWithValue("name", input.Name.Trim());
+            command.Parameters.AddWithValue("slug", $"{mode}-{sellerId:N}");
+            command.Parameters.AddWithValue("description", (object?)input.Description?.Trim() ?? DBNull.Value);
+            command.Parameters.AddWithValue("public_contact", input.PublicContact!.Trim());
+            command.Parameters.AddWithValue("store_address", input.StoreAddress!.Trim());
+            command.Parameters.AddWithValue("delivery_options", input.DeliveryOptions!);
+            command.Parameters.AddWithValue("payment_method", input.PaymentMethod!);
+            command.Parameters.AddWithValue("return_policy", input.ReturnPolicy!.Trim());
+            await command.ExecuteNonQueryAsync(cancellationToken);
+        }
+        await transaction.CommitAsync(cancellationToken);
+        var store = await ReadOwnStore(connection, profile.AccountId, cancellationToken, mode);
+        return store is null ? Results.Conflict(new { error = "Marketplace store could not be activated." }) : Results.Ok(store);
+    }
 
     private static async Task<IResult> GetOwnReuseStore(ClaimsPrincipal user, ProfileStore profiles,
         ConflumixDatabase database, CancellationToken cancellationToken)

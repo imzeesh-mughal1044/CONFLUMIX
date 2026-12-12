@@ -3,7 +3,7 @@
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { readAuthProfile, readAuthSession } from "@/lib/auth";
-import { getSellerDraft } from "@/lib/seller-api";
+import { getActiveSellerMarketplaces, getSellerDraft } from "@/lib/seller-api";
 import { getCategoryConfiguration } from "@/services/category-configuration";
 
 export function SellerRouteGuard({
@@ -39,8 +39,9 @@ export function SellerRouteGuard({
       }
       let profile;
       let draft;
+      let activeModes: Array<"trove" | "reuse">;
       try {
-        [profile, draft] = await Promise.all([readAuthProfile(), getSellerDraft()]);
+        [profile, draft, activeModes] = await Promise.all([readAuthProfile(), getSellerDraft(), getActiveSellerMarketplaces()]);
       } catch {
         router.replace("/become-a-seller");
         return;
@@ -48,9 +49,9 @@ export function SellerRouteGuard({
       if (!active) return;
       const access = profile?.sellerAccess;
       const reuseRoute = pathname.includes("/reuse");
-      const hasIntent = reuseRoute
+      const hasIntent = activeModes.includes(reuseRoute ? "reuse" : "trove") || (reuseRoute
         ? draft?.intent === "reuse" || draft?.intent === "both"
-        : draft?.intent === "trove" || draft?.intent === "both";
+        : draft?.intent === "trove" || draft?.intent === "both");
       if (!draft || !hasIntent) {
         router.replace("/become-a-seller");
         return;
@@ -59,15 +60,19 @@ export function SellerRouteGuard({
         router.replace("/dashboard/seller-center/setup");
         return;
       }
-      if (area === "management" && !reuseRoute) {
+      if (!activeModes.includes(reuseRoute ? "reuse" : "trove")) {
+        router.replace("/become-a-seller");
+        return;
+      }
+      if (area === "management") {
         try {
-          const categoryConfiguration = await getCategoryConfiguration();
+          const categoryConfiguration = await getCategoryConfiguration(reuseRoute ? "reuse" : "trove");
           if (!categoryConfiguration.configuration.completedAt) {
-            router.replace("/dashboard/seller-center/new-products/categories");
+            router.replace(reuseRoute ? "/dashboard/seller-center/reuse/categories" : "/dashboard/seller-center/new-products/categories");
             return;
           }
         } catch {
-          router.replace("/dashboard/seller-center/new-products/categories");
+          router.replace(reuseRoute ? "/dashboard/seller-center/reuse/categories" : "/dashboard/seller-center/new-products/categories");
           return;
         }
       }

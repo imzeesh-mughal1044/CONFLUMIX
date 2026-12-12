@@ -270,3 +270,7 @@ places without a shared definition.
 - Refresh cadence for materialized views.
 - Whether insight pages read views directly or via the API.
 - Currency handling if non-PKR listings are allowed.
+
+# RELAY seller listing analytics follow-up (2026-12-12)
+
+The seller dashboard listing slice reads only the current owner's `app.reuse_listing` records through the ASP.NET Core API. Its current snapshot includes listing states and active-listing category/condition/asking-price observations. The period series counts listing creation per Pakistan-local Monday week. Current status and asking-price measures are intentionally independent of the date range because historical state snapshots do not exist. A missing asking-price sample is null, not zero. The API caps source rows at 10,000 and FastAPI returns structured data for interactive React charts. No completed resale, accepted-offer or verified-payment data is available from this slice. See [verification](BE_RUS_03_VERIFICATION.md).

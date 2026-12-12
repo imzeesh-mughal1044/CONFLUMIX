@@ -1,79 +1,46 @@
 # CONFLUMIX Frontend Flow
 
-## 2026-12-12 finalized FORGE role navigation
+## BE-RUS-04 public discovery (2026-12-12)
 
-Marketplace actions and role management now use separate presentation policies over the unchanged persisted backend completion state. Landing order is always solver/browse then publisher/post. My Dashboard is hidden for guests, no completed role, loading or error; otherwise it includes only completed Publisher Studio then Solver Studio. No Browse/Post/Posted Tasks/My Proposals entries appear in the dropdown. Existing Studio sidebars, routes and business functionality are untouched. [Final testing criteria](testing/FORGE_FINAL_COMPREHENSIVE_TESTING_CRITERIA.md) and [correction evidence](testing/FORGE_FINAL_ROLE_NAVIGATION_20261212.md).
+`/reuse`, `/reuse/browse` and `/reuse/[itemId]` read active persisted RELAY listings from the ASP.NET public API. Landing collections use server filters; browse preserves URL search, filters, sort and page while showing Python mean/median asking prices for the full matching set. Detail renders persisted media, disclosures and asking-price history. The shared Save button, Saved Items page and header count use account-scoped API records. Offers and checkout remain separate later workflows. [Verification](database/BE_RUS_04_VERIFICATION.md).
 
-## 2026-12-12 final FORGE Studio presentation cleanup
+## Shared notification flow (2026-12-12)
 
-Removed the redundant horizontal personal-dashboard row from all four production Studio render sites. Publisher task management is labelled Publisher Studio / Manage Tasks; Solver Studio / My Proposals is retained. Existing sidebar, routes, filters, API calls and charts remain. Corrected submission checkbox/file styling by excluding those input types from full-width text-field rules. A reproduced cached 256px logo optimizer response was entirely zero-filled despite HTTP 200; the existing shared logo now uses its valid original PNG directly on FORGE routes only. No business/backend/database changes. [Exact files and verification](testing/FORGE_STUDIO_UI_CLEANUP_20261212.md).
+The shared header bell opens recent persisted notifications and displays the API unread count. `/account/notifications` filters and paginates the same recipient-scoped records, marks one or all read, and shows loading, empty and error states. One account-scoped 25-second polling source pauses while hidden and refreshes on focus. The personal dashboard and Seller Center badge use persisted records; browser activity is no longer counted as notifications. [Handover](database/SHARED_NOTIFICATION_HANDOVER.md).
 
-## 2026-12-12 role-aware FORGE navigation correction
+## RELAY seller dashboard analytics (2026-12-12)
 
-The landing hero and authenticated desktop/mobile navbar now derive their two destinations from existing persisted publisher/solver completion. New `forge-navigation-policy.ts` and `forge-navigation-state.tsx` share the backend profile projection through PublicShell; `forge-landing-actions.tsx` renders the hero/contextual CTA. Successful profile saves invalidate navigation; loading/error/session-change guards prevent incorrect role links. The navbar omits My Posted Tasks/My Proposals while existing Studio sidebars/routes retain them. No backend/database/auth implementation or analytical formula changed. See [navigation verification](testing/FORGE_ROLE_NAVIGATION_20261212.md).
+`/dashboard/reuse` keeps the shared Seller Center shell, presents persisted store identity and six actionable listing counts, then renders the reusable RELAY analytics panel before recent records and the collapsed shop editor. `/dashboard/reuse/analytics` renders the same panel in the dedicated route. Date controls affect creation activity only; the charts retain axes and messages for empty and failed analytical responses. Count and price labels never imply sales or payments. [Evidence](database/BE_RUS_03_VERIFICATION.md).
 
-## 2026-12-12 FORGE Studio and confirmation flow
+## BE-RUS-03 seller management (2026-12-12)
 
-FORGE landing -> Publisher Studio (`/dashboard/tasks/publisher`) or Solver Studio (`/dashboard/tasks/solver`). Both are accessible to the same account, independently of seller eligibility. Profile routes prefill shared identity and return to the intended authoring/proposal route. Existing posted/proposal/workroom routes sit in the persistent Studio layout with a Suspense boundary for query navigation. Offered-price agreement or negotiated range -> publisher final offer -> solver confirmation -> assignment. No workroom before final agreement. Completion collects mandatory publisher rating; solver feedback is optional; valid FORGE feedback publishes directly. Existing shared ReviewsPage is reused under both studio review routes. Account Overview displays persisted FORGE feedback counts. No second global navbar or notification center.
+`/dashboard/reuse/listings` uses TROVE-style section pills and list/grid controls over a single seller-scoped backend page. URL search/filter sections, sort, counts, paging and publish/deactivate/reactivate/unused-draft removal actions are wired to the RELAY API; `/dashboard/reuse` reads genuine section counts. Reserved/sold remain empty until transaction workflows produce records. [Verification and acceptance limits](database/BE_RUS_03_VERIFICATION.md).
 
-Production build/typecheck and markup/HTTP regressions passed. Actual signed-in desktop/mobile acceptance remains open because browser initialization failed; see [verification steps](database/FORGE_APPROVED_ENHANCEMENT_20261212.md).
+## BE-RUS-01 seller and category flow (2026-12-11)
 
-Final navigation scope (2026-12-11): authenticated /tasks and /dashboard/tasks
-pages expose My Dashboard inside the existing PublicShell header/drawer, linking
-to both Posted Tasks and Proposals regardless of seller status or prior activity.
-Path boundaries isolate TROVE/RELAY/HAVEN and guests. Existing TaskDashboardNav
-provides link data and nested active-state logic. Contextual Manage/Assignment
-shortcuts and earlier feedback/workroom/chart behaviour remain. Unapproved
-interrupted Account Overview feedback additions are removed and backed up locally;
-review moderation/publication remains outside this lead-approved navigation fix.
+`/become-a-seller` retains the shared persisted draft for first-mode onboarding and now offers an additional marketplace store form to a completed seller whose other mode is inactive. The form reuses the existing identity and sends only new store details to the authenticated API. `/dashboard/seller-center/reuse/categories` uses the shared category editor and server-persisted RELAY taxonomy/configuration. After completion it opens `/dashboard/reuse`; the dashboard and RELAY listing form read the persisted category setup. Listing records remain browser-local pending BE-RUS-02. See [verification](database/BE_RUS_01_VERIFICATION.md).
 
-USER-08/TSM-10 received-feedback follow-up (2026-12-11): existing account review
-tabs now fetch real FORGE received/submitted/eligible task records with scoped
-counts, pagination, loading/error/retry/focus states and stale-response protection.
-The old hardcoded zero-count placeholder is removed for FORGE only; unsupported
-marketplace review integrations are explicitly described as unavailable. Completed
-workrooms show received and own feedback near the top, author/time and moderation
-status; submitted feedback cannot be resubmitted. A received pending review shows
-an awaiting-moderation explanation but never unpublished body/rating. Submission
-success explicitly explains publication. No new notification center or auth flow.
+## BE-NPM-10 seller insights (2026-12-11)
 
-Workroom acceptance follow-up (2026-12-11): the first main-column panel is
-Progress updates and collaboration. Owner and selected solver can coordinate
-through the same participant-authorized persisted note operation; recent notes
-and full Work History are chronological, with escaped content, author and time.
-Download controls explicitly name the file and retain their list after failure.
-The authenticated API Blob is saved with metadata filename/MIME and a DOM-attached
-anchor, followed by delayed object-URL revocation. Retryable storage failures,
-missing objects, sign-in expiry and forbidden reads remain errors, not empty lists.
-No direct private Storage URL or privileged credential is sent to the browser.
-Actual authenticated download and rendered desktop/mobile acceptance is pending.
+`/insights/new-products` shows the existing public browse analysis from discoverable persisted listings and a separate authenticated TROVE seller section over seller-owned records. Filters for Pakistan local order dates, category, product and listing status drive private backend extraction. The page retains empty chart structures and separates loading, no-data, authorization/service failure and available results. Product insight is private to the owning seller; public marketplace-wide commercial analysis is not exposed. See [verification](database/BE_NPM_10_VERIFICATION.md).
 
-Manual acceptance fix (2026-12-11): Progress updates/files are prominent at the
-top of the workroom, with status-card anchors and recent persisted author/time/
-content previews. Solver and publisher collaboration eligibility derives from
-the active assignment. My Proposals analytics waits for its existing session
-check; retry/focus refresh, abort protection, response validation and always-
-mounted responsive chart frames distinguish loading/error/empty/populated states.
-The publisher Chart re-export remains compatible. No authentication code changed.
+## BE-NPM-08 purchase flow (2026-12-09)
 
-Hosted checkpoint (2026-12-11): FORGE execution/reference migrations are now
-deployed and aligned to local versions 20261211084837/20261211084847. Existing
-assignment routes can use the candidate API without browser-local reconstruction.
-Actual rendered/authenticated tests are still blocked by browser tool startup;
-HTTP and database checks do not certify visual layout or private participant UI.
+TROVE product detail now calls the authenticated cart API for Buy now and Add
+to cart. `/new-products/cart` manages persisted cart lines;
+`/new-products/checkout` displays a fresh server quote and requires explicit
+COD or Safepay Sandbox selection plus delivery details. A changed quote blocks
+order creation and requires review. `/new-products/checkout/result` reads the
+saved order; for pending sandbox payments it requests independent provider
+verification and polls the saved status. It never treats the browser return as
+payment success. `/account/orders` includes authorized persisted TROVE orders
+and labels earlier browser-only records separately. Seller order list/details
+now use protected API records, with manual fulfillment and COD settlement
+actions. Other marketplace prototype records remain distinct.
 
-2026-12-11 follow-up: TSM-10 feedback input matches the hosted shared review
-limit (2000 characters). Candidate workroom pages retain existing styling;
-rendered browser acceptance remains blocked by browser tool initialization.
-Main `d0819f3` has shared persisted notification page/header code that is not yet
-integrated here. Preserve it during lead integration and test existing null-mode
-FORGE notices as well as new notices. See [delivery checklist](database/BE_TSM_06_08_DELIVERY_REPORT.md).
-
-## FORGE persistent execution/analytics candidate - 2026-12-11
-
-TSM-10 `/dashboard/tasks/work/[taskId]`, TSM-11 `/dashboard/tasks/work/[taskId]/submit` and TSM-12 `/dashboard/tasks/work/[taskId]/history` retain their page shells and now call `task-execution-api.ts` -> authenticated ASP.NET workroom routes. Author/selected-solver identity and permissions come from the backend assignment, not email/name/localStorage. Existing historical assignments require no recreation; schema deployment is a prerequisite. Progress, private files, review and lifecycle decisions remain within the task workspace. Earlier browser-local service functions remain only for legacy prototype consumers, not these three route targets.
-
-TSM-08/09 use `ProposalAnalyticsPanel` for authorized persisted proposal summaries. DS-04 `/insights/tasks` now renders `TaskMarketplaceAnalytics` -> typed `task-analytics-api.ts` -> C# extraction -> private FastAPI. Shared chart/typography/layout conventions are retained, with scoped statistical/file styles in forge.css. Publisher charts and discovery remain. Shared notification list/bell still require Zeeshan's persisted retrieval integration; no separate FORGE inbox was added. See [group verification](database/BE_TSM_06_VERIFICATION.md).
+Safepay is sandbox-only. No card information is collected in CONFLUMIX. The
+webhook endpoint still needs the genuine sandbox signing secret and a public
+HTTPS tunnel for end-to-end testing; see `DEVELOPMENT.md`.
 
 ## BE-NPM-07 public discovery (2026-12-09)
 
@@ -273,12 +240,56 @@ seller description and complete structured specifications below. These are
 presentation changes to the existing public product data contract.
 
 
-## FORGE final audit ? 12?13 December 2026
+## BE-NPM-08 refinement (2026-12-10)
+TROVE buyers use `/new-products/cart` → `/new-products/checkout` with structured address, saved address choice, delivery quote and policy version → `/new-products/checkout/result` → `/account/orders/[orderId]` tracking. Sellers configure `/dashboard/new-products/shipping`, view actionable order and unread notification badges, and record shipment milestones in order detail. Shared `/account/notifications` reads recipient-scoped persisted events; RELAY/FORGE prototype activity remains browser-local. See [refinement contract](database/BE_NPM_08_REFINEMENT.md).
 
-Landing uses persisted role completion: guest/new = Browse Tasks then Post a Task; publisher = Browse Tasks then Publisher Studio; solver = Solver Studio then Post a Task; both = Solver Studio then Publisher Studio. My Dashboard is hidden without a completed role and contains completed Publisher Studio then Solver Studio only. Existing Studio sidebars retain operational routes; no exclusive account-role switch or seller activation is introduced. Controlled role/save/focus/session tests passed; authenticated browser acceptance is blocked, not inferred.
+## TROVE seller catalogue views (2026-12-11)
+`/dashboard/new-products/products` offers a compact list and a responsive grid over the same owner-scoped product response. The page opens in list view; search, status, availability, sort, stock-alert editing and existing listing links work in either view. This is a frontend presentation change with no new analytical metric or API contract.
 
-Proposal form and manual final-price selection now call `lib/forge-pricing.ts` before requests because HTML attributes alone do not protect `noValidate`/manual-action flows. Offered mode ignores unused stale range input; range validates positive two-decimal amounts and L <= W <= U; final P must lie inside submitted bounds. Existing error rendering is reused. Seven currency renderers preserve stored cents. API validation/transactions remain authoritative. Four frontend regression scripts, typecheck, lint (five existing warnings) and matching-source isolated production build passed. See the final delivery report for full evidence and open visual/browser acceptance.
+## TROVE checkout blocked state and catalogue alignment (2026-12-11)
+Checkout now renders the save-address checkbox at native control size, marks an unavailable payment button visibly disabled, and explains when the seller has not saved delivery coverage and charges. A city edit invalidates the prior quote until the API confirms new coverage. The seller catalogue list keeps status badges content-sized and aligns row fields consistently. A buyer still cannot pay before the seller saves actual shipping terms; no default charge or coverage is invented.
 
-## FORGE pending DS completion - 13 December 2026
+## TROVE seller order detail form layout (2026-12-11)
+The fulfillment panel on `/dashboard/new-products/orders/[orderId]` now uses scoped, responsive form styles for courier details, the optional fulfillment note and revised delivery dates. The delivery-delay reason is independent from the fulfillment note so each action submits only its own text. API and database contracts are unchanged.
 
-DS-04 retains its original skill/ratio table and adds grouped demand versus declared-profile bars with legends, focusable tooltips and exact values. Copy distinguishes filtered task demand from current platform-wide eligible profile declarations; no claims of live workforce availability. Task-scoped TSM-09 Review Proposals renders original offered/requested/minimum/preferred/maximum/latest negotiated/assignment-agreed series by currency/basis. My Proposals remains unchanged. Missing amounts remain absent, not zero or inferred. Shared SVG/table chart scrolls inside its container. All controlled states, 41 targeted assertions, existing frontend regression scripts, typecheck/lint/build passed. Real authenticated visual/mobile acceptance remains blocked by browser initialization.
+## Shared authenticated navbar (2026-12-11)
+The existing PublicShell header now links account-scoped saved items, persisted TROVE cart, shared order history and notifications. Badges show positive counts from their existing services; unavailable counts are omitted. The account menu contains profile, saved items, orders, settings and sign out. The responsive menu retains marketplace, search, locality and buyer actions alongside the seller entry point; the seller sidebar is independent.
+
+## BE-NPM-09 review and return flow (2026-12-11)
+Published product detail requests the paginated public review endpoint and renders published-only count, average and five-rating distribution. The shared `/account/reviews` route loads buyer-owned review opportunities, authored reviews, return requests, and seller-received feedback from the API. A buyer selects an eligible purchased order item and sends a one-time review or return request; the API decides eligibility and the page refreshes authoritative records. Seller Center `/dashboard/new-products/reviews` lists owned-store feedback and lets the seller approve or reject a recorded request with a reason. `/dashboard/new-products/returns` shows authenticated Python-backed descriptive charts. Order-detail and tracking pages link to these existing routes. Empty, loading, save failure and analytics-service failure states are separate. See [BE-NPM-09 verification](database/BE_NPM_09_VERIFICATION.md).
+### 2026-12-11 TROVE operational refinement
+
+The shared seller product workspace now has backend-counted All, Published, Drafts, Sold Out, Deactivated and Archived sections. Seller orders have active/archived sections and order-detail cancellation, archive/restore and offline COD refund controls. Buyer `/account/orders/[orderId]` shows the API-provided seven-day return deadline in Pakistan time and applicable pre-dispatch cancellation. `/account/reviews?tab=returns` exposes return instructions, manual courier reference and refund state; seller `/dashboard/new-products/reviews` records decision, receipt/disposition and completion. Product cards and storefront show persisted review aggregates. See [operational verification](database/TROVE_OPERATIONAL_REFINEMENT.md).
+
+## 2026-12-11 Seller setup layout correction
+
+The shared Seller Center setup screen now uses the available content width for its form grid and step navigation. This keeps RELAY setup readable beside the Seller Center sidebar on intermediate desktop widths and shows step labels on narrow layouts. RELAY payment preference help text identifies RELAY transactions. The authenticated form still requires manual visual acceptance with a seller account.
+
+Follow-up validation correction: the review error summary filters messages against current form validity, so corrected or no-longer-applicable business fields disappear. Each remaining error opens its form step. The API's required fields and validation rules are unchanged.
+
+RELAY category correction: the shared category page now suppresses subcategory counts, search hints, optional field prompts and previews in RELAY mode. It presents only the selected parent category's standard attributes and store-specific attributes attached to that parent. TROVE retains its subcategory workflow.
+
+The project-lead RELAY catalogue is now hosted as 413 parent-category reference attributes across 35 categories. Selecting a RELAY category immediately previews its standard fields before enabling it; enabling still controls seller participation in that category. Common listing fields and entered values remain part of the later RELAY listing workflow, not this configuration preview.
+
+RELAY standard attributes are now selectable per store and category. Enabling a category starts with all its standard fields selected; the seller may uncheck or restore individual fields and save the choice. The selected count reflects the current template. TROVE parent-field inheritance is unchanged.
+
+### RELAY Seller Center workspace (2026-12-11)
+
+RELAY overview, listings and analytics share a persistent nested Seller Center sidebar. The category page uses the same sidebar through the Seller Center layout. Navigation exposes existing routes for listings, listing evidence, reuse insights, categories and the in-page store settings anchor. Offers, reservations, transactions, tracking, returns, feedback, sections and fair-price benchmark remain future integration points, not live destinations. RELAY uses the existing orange accent for active navigation; TROVE keeps its own configuration and styling.
+
+### BE-RUS-02 (2026-12-11)
+
+`/reuse/sell/new` and `/reuse/sell/{id}/edit` now use the shared Seller Center and persisted RELAY authoring API. The form loads the seller's enabled parent categories and effective typed attributes, saves incomplete drafts, restores owned values/media, orders photos, previews and publishes. Management, overview and seller analytics read owner-scoped persisted listings; offer records remain browser-local. `/reuse/{id}` reads active persisted UUID listings via the public API. Browse/search still use fixtures pending BE-RUS-03. Published TROVE product edits now return to the public product page.
+
+The RELAY overview shop form saves via the existing store API, reads the saved profile back, then continues to category setup when configuration is incomplete or to listings when configured. Shop image uploads remain optional and save separately. The form groups its fields, images and final action with visible feedback.
+# RELAY listing authoring refinement (2026-12-11)
+
+The RELAY create/edit form orders photos by drag and Alt+arrow keyboard movement. The first saved photo remains the cover through the existing media-order API. End actions are Save & Draft (when changed), Save & Publish or Publish, and Back. Preview remains in the header. Sellers declare Cash on Delivery and/or Safepay separately from physical handover choices. These declarations do not activate RELAY checkout or payment capture.
+
+2026-12-12: The photo grid now shows only a cover badge on the first image and a delete icon on hover, keyboard focus, or touch. Drag and Alt+arrow keyboard ordering remain; the move and Set as cover buttons were removed from the tile layout.
+
+2026-12-12: Publishing a RELAY listing, choosing Publish on an unchanged published edit, and using Back now return to Manage RELAY Listings inside Shop Manager. The public buyer detail remains accessible through the manager's View listing action.
+
+### RELAY dashboard graph correction (2026-12-12)
+
+The existing seller analytics API feeds Recharts area, donut, category-column and condition-radial views on both RELAY seller routes. Date selection still filters listing creation activity only. Empty data retains chart framing and is distinct from service errors. Store Settings uses the URL fragment for its sidebar active state. See [verification](database/BE_RUS_03_VERIFICATION.md).

@@ -1,56 +1,83 @@
 # Data Science Enhancement Implementation Checklist
 
-## 2026-12-12 FORGE approved workflow enhancement
+## Shared notification integration (2026-12-12)
 
-- Existing approved discovery, publisher, TSM-08 proposal and TSM-10-12 execution/insights calculations and charts preserved. New Studios/profile/reputation are lead-approved extensions, not invented Blueprint page IDs.
-- PostgreSQL selects authorized persisted proposals/snapshots; FastAPI/Pandas/NumPy compute pricing-mode frequencies, latest confirmation outcomes and agreed-minus-offered descriptive distributions. React reuses existing charts with axes/loading/error/empty states.
-- Pending confirmation is pending activity, not acceptance or a completed decision. Declined offers withdraw; they are not silently counted as publisher rejections. Legacy offered snapshots remain unknown. No paid earnings/revenue/settlement labels or synthetic values.
-- Published rating count/average/distribution exclude null ratings from numeric denominators. Written feedback remains visible. Declared skill coverage deduplicates normalized reference IDs; it is not verified competence or AI matching.
-- Free-text availability is not maintained workforce capacity; availability ratios remain unavailable. Existing discovery input-validation fix preserved. Complete suite: 63 passed; actual nine-route HTTP and SQL/FastAPI consistency passed.
-- Authenticated chart/browser/mobile acceptance remains open due browser initialization failure. [Exact evidence and manual steps](../database/FORGE_APPROVED_ENHANCEMENT_20261212.md). Approved private specification documents unchanged.
+The shared notification consumer reads persisted recipient events and unread state only. It adds no analytics, synthetic demand metric or Python computation. Existing mode-specific Data Science work is unchanged; delivery/event counts must not be interpreted as purchases, completed tasks or handovers. [Source and limits](../database/SHARED_NOTIFICATION_HANDOVER.md).
 
-2026-12-11 received-feedback follow-up: cross-referenced Blueprints USER-08 and
-TSM-10/11/12 with the private Data Science Enhancement document. USER-08 has no
-page-specific analytical heading in that document; this fix adds operational
-record counts/list eligibility only. Existing TSM-08 proposal analytics and
-DS-04/Python calculations remain unchanged. Pending feedback is never used as
-published ratings or fabricated analytical evidence. No predictive/AI feature.
+## RELAY seller dashboard listing evidence (2026-12-12)
 
-Manual acceptance fix (2026-12-11): protected TSM-08/09 and DS-04 query syntax
-now avoids raw-string ANDp/WHEREt concatenation. Actual restricted-role query
-results pass solver/owner/foreign-scope checks and FastAPI contract (three solver
-proposals/four public tasks at checkpoint). No rate denominator or Python formula
-changed. TSM-08 retains its approved status bar, compensation box/insufficient
-state and weekly activity plus statistics in loading/error/empty/populated states;
-explicit responsive chart framing and retry prevent service failure appearing
-as zero activity. Four-state React markup tests pass; actual browser responsiveness
-and authenticated rendered acceptance still need confirmation.
+- [x] `reuse_seller.py` calculates reproducible seller-owned current listing state, active category/condition distributions and Decimal mean/median asking price over valid active observations. Pandas buckets actual created timestamps by Pakistan-local Monday week. The API passes only bounded, authorized private RELAY listing records.
+- [x] Dashboard and dedicated seller analytics route render four interactive charts from the same structured FastAPI result. Date range applies only to listing creation activity; current snapshot metrics are explicitly independent. Empty and failed data retain chart structure without invented points or values.
+- [ ] The assigned Data Science Enhancement Word document covers TROVE/FORGE, not a RELAY seller dashboard. PRD FR-DS-005 and Blueprint RUS-10/RUS-12/DS-03 support the implemented listing evidence. Offer, reservation, turnover, completed transaction, benchmark and price-history trend measures await authoritative later groups and definitions.
 
-## BE-TSM-06–08 / FORGE (2026-12-11)
+See [RELAY dashboard evidence](../database/BE_RUS_03_VERIFICATION.md).
 
-Post-migration calculation check uses actual SQL-scoped records through running
-FastAPI: 4 published tasks, mean proposals 0.5, 2 solver proposals, 1 accepted
-decision, 100% acceptance and 0% task completion matched independent SQL. Shared
-profile-skill availability remains unavailable, as required for missing data.
-Migrations are now deployed, but authenticated analytical gateway scoping and
-rendered chart acceptance still require browser testing; no fake data was committed.
+## BE-RUS-03 (2026-12-12)
 
-Final traceability and acceptance matrix: [consolidated report](../database/BE_TSM_06_08_DELIVERY_REPORT.md).
-All 26 analytical tests pass on the candidate; authorized page/SQL comparison
-and rendered charts remain pending. Normalized profile-skill availability is
-still unavailable. Upstream `d0819f3` adds TROVE order analysis; preserve that
-router alongside all four FORGE analytical routes during lead integration and
-repeat the combined suite after the actual merge. No merged-main test is claimed.
+- [x] Seller-owned persisted status counts and structured category/condition/price/negotiability fields are available from the private RELAY listing API for management and later authorized analysis.
+- [ ] Listing counts are operational database aggregation, not Python Data Science. Approved RELAY benchmark, offer, sales and impact analysis require later transaction/metric contracts and remain outside this group.
 
-- [x] Inspected private approved SRS/Blueprint and Enhancement report B.1–B.5. Operational TSM-10/11/12 records feed recorded lifecycle analysis; no unsupported standalone history chart was invented.
-- [x] Retained TSM-07 publisher/Pandas contract and charts; restored missing TSM-02 discovery FastAPI router; retained all TROVE analytical routes.
-- [x] Added solver/authorized publisher proposal rates/activity/comparable compensation, status chart and supported box summaries for TSM-08/09, with completed acceptance preserved and pending/withdrawn excluded from decision denominators.
-- [x] DS-04 source implements public-published cohort category/skill/status frequencies, budget groups/histograms/KDE, category box plots, budget-proposal scatter, actual-time activity, completed durations, correlation/pair counts, IQR outliers retained, and bounded multivariate crosstabs. Loading/service failure/empty/zero/insufficient states are distinct.
-- [x] Tests cover empty/deduplicated/cohort/comparability/invalid-duration/acceptance/outlier cases; full Python suite passed 24 tests at the recorded checkpoint. Existing discovery returned real sampleSize=4; no fake dataset was inserted.
-- [ ] Recorded profile-skill availability is blocked: app.user_skill is absent and no normalized maintained source is established. API explicitly returns unavailable/null, not a proxy based on proposals.
-- [ ] Hosted execution migration, authenticated statistical comparison/ownership tests, rendered mobile/desktop chart acceptance and actual post-merge regression remain pending. No predictive model or solver ranking was added.
+See [BE-RUS-03 verification](../database/BE_RUS_03_VERIFICATION.md).
 
-Definitions, thresholds, cohort semantics, charts and test limitations: [BE-TSM-08](../database/BE_TSM_08_VERIFICATION.md).
+## BE-RUS-01 (2026-12-11)
+
+- [x] Persisted, mode-scoped RELAY category selections and typed custom attributes now provide structured future analytical dimensions through the shared API and private PostgreSQL tables.
+- [ ] No approved BE-RUS-01 descriptive chart or metric was identified for onboarding/category setup. RELAY price, turnover, demand, offer and seller outcome analyses require later persisted listing/transaction records and metric contracts; this group does not present fixture counts as operational data.
+
+See [BE-RUS-01 verification](../database/BE_RUS_01_VERIFICATION.md).
+
+## BE-NPM-10 / DS-02 (2026-12-11)
+
+- [x] Seller-authorized PostgreSQL extraction covers catalogue, effective stock, orders/items, settled payments, refund resolutions, published reviews and return requests in a bounded read-only snapshot.
+- [x] FastAPI/Pandas/NumPy calculate approved category, stock, order, feedback, return and descriptive statistics. Decimal arithmetic preserves exact PKR financial totals.
+- [x] The existing TROVE insights page reads the API and renders current data with category bars, weekly order line, status ring, reason Pareto and category/reason heatmap. Empty observations remain visibly structured; errors are separate.
+- [x] Product ownership and date/category/product/status filtering are enforced at the API; Python reports source quality and minimum-sample conditions.
+- [ ] Authenticated live extraction and responsive browser acceptance remain pending. Public marketplace-wide commercial metrics and historical engagement/conversion need an approved safe aggregate contract and genuine event history.
+
+See [BE-NPM-10 verification](../database/BE_NPM_10_VERIFICATION.md) for definitions and executed checks.
+
+## BE-NPM-08 / NPM-14 (2026-12-09)
+
+- [x] API selects only authenticated seller-store order rows, aggregated once
+  per order, then forwards bounded records to Python.
+- [x] Python parses dates, validates amount/quantity/status, removes duplicate
+  IDs, computes mean/median/population standard deviation, status counts and
+  ordered units. IQR upper outliers are reported only for at least eight
+  valid orders; outliers are not treated as fraud.
+- [x] Seller orders page shows compact descriptive statistics above the table
+  and retains the order detail timeline. Zero orders and analytics failure
+  have separate states. Two focused Python tests pass.
+- [x] Authenticated seller extraction of four bounded persisted test orders
+  returned available analysis; those records were later removed by guarded
+  cleanup. The analytics UI renders the resulting statistics, but direct
+  visual browser acceptance was not performed.
+- [x] NPM-15 descriptive return analysis is implemented in BE-NPM-09 using
+  seller-scoped persisted requests and completed-order cohorts. See the
+  BE-NPM-09 section below; live nonempty analysis is pending eligible records.
+
+## BE-NPM-09 / NPM-15 and USER-08 (2026-12-11)
+
+- [x] Published-only product rating count, average and five-bin frequency come
+  from PostgreSQL `app.review`, filtered by product; no unrated product receives
+  a fabricated score. Hidden/removed reviews are excluded.
+- [x] The seller-authorized `/api/seller/trove/returns/analytics` endpoint sends
+  at most 20,000 persisted return rows and completed-order category rows to
+  Python. Pandas validates dates/reasons/statuses, removes duplicate IDs and
+  groups reason frequency, category/reason frequency and monthly activity;
+  NumPy computes cumulative shares and completed-return rates.
+- [x] React renders approved NPM-15 reason Pareto, category/reason heatmap,
+  monthly trend and category return-rate data. Empty observations, invalid rows
+  and service failure remain distinguishable. Requested/approved cases are not
+  counted as physically returned; a completed-return numerator is restricted
+  to the selected completed-order cohort.
+- [x] Three focused Python tests cover frequency versus completed return,
+  empty data and out-of-cohort returns. Full analytics suite result is in the
+  [verification record](../database/BE_NPM_09_VERIFICATION.md).
+- [x] A bounded authenticated COD test produced one persisted request and the
+  seller analytics returned that request with zero physically completed returns.
+  Guarded cleanup removed every test record and restored stock. The hosted
+  database had zero completed orders and returns before the test.
+- [ ] Authenticated responsive chart visual acceptance remains outstanding.
 
 ## BE-NPM-07 / NPM-02 and NPM-03 (2026-12-09)
 
@@ -165,25 +192,17 @@ database connectivity currently prevents post-publication count/chart verificati
 - [ ] Two-account BOLA and authenticated browser rendering of approved visualizations remain unverified: only one authorized demo account and no browser-control tool were available. Do not describe these as passed.
 - [ ] The available Data Science Word document explicitly identifies NPM-12 import/export quality, but no NPM-10 or NPM-11 labels were found in its extracted text. Do not invent their requirements; reconcile with the project lead's authoritative page-ID mapping when available.
 
-## FORGE fresh final audit ? 12?13 December 2026
+## BE-NPM-08 refinement Data Science (2026-12-10)
+- [x] Public product and approved price/availability analytics use active variant stock when variants exist, otherwise base listing stock. Order analytics continue to use persisted status and item rows.
+- [x] Cart additions and saved-product counts are labeled distinct interest, not purchases. Verified payment, reserved units and delivered fulfillment remain distinct states.
+- [x] No new graphs or unapproved analytical features were added. Python order analysis remains descriptive and does not label order values verified revenue.
+- [ ] Full bounded COD/fulfillment live data acceptance and authenticated chart rendering need separate evidence. See [refinement contract](../database/BE_NPM_08_REFINEMENT.md).
 
-- [x] Complete current Python suite: 63 passed, two dependency deprecation warnings; pip check clean, existing versions unchanged.
-- [x] All nine registered analytical POST routes returned 200 with valid contracts; malformed discovery returned 422. Legitimate missing/null/empty skills remain distinct from malformed task identity/type.
-- [x] Actual restricted-role SQL/FastAPI solver/owner/foreign and marketplace/filter comparisons passed; four proposal and five marketplace rows in this snapshot. No fabricated metrics or inferred legacy price snapshots.
-- [x] Controlled chart loading/error/empty/populated render contracts and status/activity/pricing/confirmation charts retained; frontend typecheck/lint/build passed.
-- [ ] DS-04 profile-declaration availability/demand ratio is not wired: persisted `forge_role_profile.skill_ids` exist, but marketplace API supplies `availability=null`. This is partial integration, not justification for inventing workforce availability.
-- [ ] Approved per-proposal compensation comparison bar visualization remains absent; grouped statistics/box plots do not substitute for that view.
-- [ ] Actual authenticated desktop/mobile chart acceptance remains blocked by browser runtime initialization. User-reported prior manual acceptance is separate evidence.
+### 2026-12-10 refinement data evidence
+The bounded COD test produced actual pending, cancelled and completed records with separate `not_collected` and `offline_recorded` payment states; test data were removed after acceptance. No graph or durable analytical claim was derived from temporary rows. The approved order-analysis unit functions passed two direct assertions; the full Python test collection could not run in the current global interpreter because it lacks project `httpx2`/pytest setup.
+2026-12-11 TROVE refinement: persisted archives leave order analytics intact. Future BE-NPM-10 extraction must keep order fulfillment state, payment state, return quantity/disposition, refund-obligation state and seller listing section separate; a cancelled paid order is not a completed refund, and a received damaged item is not stock. Public 1–5 rating distribution is customer feedback, not an additional analytics dashboard. No new Data Science graph was added.
 
-Lead review must disposition these coverage gaps before marking all approved page-specific DS requirements complete. See the final independent audit in `docs/database/FORGE_APPROVED_ENHANCEMENT_20261212.md`.
+2026-12-11 BE-RUS-02: persisted RELAY listings capture category, condition, asking price, usage and repair disclosures as structured fields for later authorized descriptive analysis. A listing or asking-price change is not a completed resale or market benchmark. BE-RUS-08 price benchmarking and seller analytics require actual eligible transaction evidence and Python computation; neither is implemented here. The current seller page counts persisted own listings and asking-price reductions only. See [verification](../database/BE_RUS_02_VERIFICATION.md).
+2026-12-11 RELAY listing refinement: COD/Safepay choices are seller declarations only. Do not count these as completed orders, payments, conversions, or demand. No new Python metric is supported until an authorized RELAY checkout record exists.
 
-## FORGE pending requirements completion - 13 December 2026
-
-This supersedes the preceding two unchecked implementation gaps, not the open browser acceptance item.
-
-- [x] DS-04 distinct eligible solver-profile counts from persisted reference/custom declarations forwarded by existing API, matched by stable namespaced keys; no individual profile data exposed.
-- [x] Recorded demand/profile key union handles demand-only, declared-only, zero/unavailable, positive denominator and empty cohorts; grouped comparison and existing ratio table retained.
-- [x] TSM-09 Review Proposals individual compensation bars show actual offered/requested/range/latest negotiated/assignment-agreed fields without implying a pending offer is agreed. TSM-08 My Proposals retains its approved existing analytics.
-- [x] Six new Python tests (complete suite 69 passed), nine-profile/six-key read-only SQL fixtures, two live skill groups, one owner proposal with seven SQL monetary comparisons and 41 new frontend assertions passed.
-- [x] Existing frontend regressions, typecheck/lint (five existing warnings), production build and all nine analytical HTTP endpoints passed.
-- [ ] Authenticated browser desktop/mobile, valid-session two-account HTTP acceptance remain unverified due missing sandboxPolicy. Exact manual URLs in the consolidated delivery report.
+2026-12-12 BE-RUS-04 RUS-02: [x] Python computes mean and median PKR asking prices over all eligible filtered RELAY listing rows before pagination, with ID deduplication and invalid/currency exclusion. [x] Browse labels the result as asking prices and distinguishes zero matches from analytics failure. [x] No detailed browse graph was added; the approved Enhancement source assigns distributions to DS-03 and benchmarks to RUS-09. [ ] Diverse live data for subgroup and multi-page distribution validation remains unavailable (one eligible hosted listing). [Evidence](../database/BE_RUS_04_VERIFICATION.md).
