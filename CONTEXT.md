@@ -1,5 +1,7 @@
 # CONFLUMIX — Project Context
 
+> **2026-12-12 BE-RUS-04 update:** Public RELAY landing, browse and detail now use persisted active listings through ASP.NET Core; authenticated saves use the existing private saved-item table and Python supplies approved RUS-02 asking-price mean/median. This updates the historical browser-local RELAY passages below. [Evidence](docs/database/BE_RUS_04_VERIFICATION.md).
+
 > **Purpose:** Preserve project identity, rationale, business model, architectural intent, implementation evidence, history, and open questions for future team members. Operational coding rules are in [`AGENTS.md`](AGENTS.md). This document must be read with the current source: status can change, and a route or specification alone does not prove a workflow is complete.
 
 ## 1. Document purpose and status vocabulary

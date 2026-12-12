@@ -1,5 +1,9 @@
 # CONFLUMIX Frontend Flow
 
+## BE-RUS-04 public discovery (2026-12-12)
+
+`/reuse`, `/reuse/browse` and `/reuse/[itemId]` read active persisted RELAY listings from the ASP.NET public API. Landing collections use server filters; browse preserves URL search, filters, sort and page while showing Python mean/median asking prices for the full matching set. Detail renders persisted media, disclosures and asking-price history. The shared Save button, Saved Items page and header count use account-scoped API records. Offers and checkout remain separate later workflows. [Verification](database/BE_RUS_04_VERIFICATION.md).
+
 ## Shared notification flow (2026-12-12)
 
 The shared header bell opens recent persisted notifications and displays the API unread count. `/account/notifications` filters and paginates the same recipient-scoped records, marks one or all read, and shows loading, empty and error states. One account-scoped 25-second polling source pauses while hidden and refreshes on focus. The personal dashboard and Seller Center badge use persisted records; browser activity is no longer counted as notifications. [Handover](database/SHARED_NOTIFICATION_HANDOVER.md).

@@ -193,6 +193,8 @@ app.MapSellerOnboardingEndpoints();
 app.MapSellerCategoryEndpoints();
 app.MapReuseListingEndpoints();
 app.MapReusePublicListingEndpoints();
+app.MapReuseDiscoveryEndpoints();
+app.MapReuseSavedEndpoints();
 app.MapTroveProductEndpoints();
 app.MapTrovePromotionEndpoints();
 app.MapTroveTransferEndpoints();

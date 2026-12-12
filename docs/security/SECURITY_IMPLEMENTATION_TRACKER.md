@@ -1,5 +1,16 @@
 # CONFLUMIX Security Implementation Tracker
 
+## BE-RUS-04 public discovery and saved listings (2026-12-12)
+
+| Control | Evidence | Status |
+| --- | --- | --- |
+| Public eligibility | Discovery, detail, related and media queries require active RELAY listing, seller participation and store. | Live public listing/media passed; inactive-state SQL predicates inspected. |
+| Input bounds | Fixed sort allowlist, 1–48 page size, numeric price bounds, validated UUID attribute key, parameterized SQL. | Invalid sort/minimum returned 400; selected facet matched genuine data. |
+| Saved ownership | Bearer identity and active account required; GET/PUT/DELETE constrain `app.saved_item` by server-resolved account ID. | Anonymous GET 401; approved demo save/list/remove persisted. Second-account runtime isolation pending. |
+| Private data | No browser table grants or migration. Product media remains private through the server-only media proxy. | Proxied image returned HTTP 200; no credential or document field in public response. |
+
+[Full evidence](../database/BE_RUS_04_VERIFICATION.md).
+
 ## Shared notification integration (2026-12-12)
 
 The single private `app.notification` table remains behind bearer-authenticated API routes with server-resolved recipient predicates and parameterized SQL. Historical FORGE mode is derived without altering records. Internal-link validation blocks unsafe destinations. Demo API list/count and idempotent already-read update passed; anonymous reads returned 401 and unknown ID returned 404. Second-account isolation and authenticated FORGE recipient tests remain pending. [Handover](../database/SHARED_NOTIFICATION_HANDOVER.md).

@@ -50,6 +50,8 @@ hosted-data acceptance. Public route adapters use `src/services/public-product-a
 
 > Current-source reference. This document describes the repository layout as it exists now. For product/implementation status, see `CONTEXT.md` and `workflow.md`; for setup, see `docs/DEVELOPMENT.md`.
 
+BE-RUS-04 adds `apps/api/ReuseDiscoveryEndpoints.cs` and `ReuseSavedEndpoints.cs`, `apps/web/src/services/public-reuse-api.ts`, and `services/analytics/src/reuse_browse.py`; these extend the existing public RELAY routes and private saved-item table. [Verification](database/BE_RUS_04_VERIFICATION.md).
+
 ## Root
 
 ```text

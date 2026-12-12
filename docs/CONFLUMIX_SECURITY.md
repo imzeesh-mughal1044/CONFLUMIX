@@ -1,5 +1,9 @@
 # Conflumix Security
 
+## BE-RUS-04 public RELAY and saved-listing boundary (2026-12-12)
+
+Public discovery/detail/media require active listings, active RELAY seller participation and store. All filters are bounded, parameterized and sorted by a fixed allowlist before pagination. Private product media remains in the private bucket and is served through the ASP.NET proxy; no Storage or table privilege was broadened. Saved listing GET/PUT/DELETE requires a validated bearer identity and active account, and every row is constrained by the server-resolved account ID. Anonymous saved retrieval returned 401; the approved demo account passed save/list/remove persistence. Cross-account runtime isolation still needs a second authenticated account. [Evidence](database/BE_RUS_04_VERIFICATION.md).
+
 ## Shared notification boundary (2026-12-12)
 
 All notification API reads and updates require a verified bearer identity and active account, then constrain SQL by the server-resolved recipient ID. Read operations are idempotent, inputs are bounded, and unsafe stored deep links are omitted. The private notification table remains unavailable to browser roles. Anonymous list/count returned 401; an unknown notification ID returned 404. Cross-account runtime isolation remains to be verified with a second approved account. [Evidence and limits](database/SHARED_NOTIFICATION_HANDOVER.md).
