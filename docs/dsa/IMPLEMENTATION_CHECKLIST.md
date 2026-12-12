@@ -1,5 +1,32 @@
 # DSA implementation checklist
 
+## Shared notification integration (2026-12-12)
+
+The API uses a bounded `(created_at DESC,id DESC)` database sort with offset pagination (`pageSize` at most 50), recipient/mode predicates and indexed unread counting. Client polling uses one subscriber set and a generation counter to reject stale account results; update notification cost is O(s) for `s` mounted subscribers. No custom ranking or fabricated event stream was introduced. [Evidence](../database/SHARED_NOTIFICATION_HANDOVER.md).
+
+## RELAY seller listing analytics (2026-12-12)
+
+- [x] `ReuseListingEndpoints.Analytics` uses parameterized PostgreSQL owner retrieval with an existing owner B-tree index and a 10,001-row limit; index lookup/order cost is database-managed and plan-dependent. Application transfer is O(n) time/space for at most 10,000 authorized rows.
+- [x] `reuse_seller.py` uses a set to deduplicate IDs and Counters for status/category/condition, expected O(n) time and O(n) space. Decimal price sort costs O(p log p) time and O(p) space for `p` active valid prices; mean/median use exact decimal values. Pandas date grouping is library-provided over `n` timestamps, not a custom forecasting algorithm.
+- [x] React chart point/bar rendering is O(k) for bounded returned series, with the activity view displaying at most the latest 12 weekly points. No custom ranking or transaction inference was introduced.
+
+[Evidence](../database/BE_RUS_03_VERIFICATION.md).
+
+## BE-RUS-03 / seller management (2026-12-12)
+
+- [x] Fixed lifecycle section and sort allowlists in `ReuseListingEndpoints.Management` reject arbitrary SQL selectors. For constant-size sets, application selection is O(1) time/space; PostgreSQL performs database-managed indexed owner lookup, filtering, ordering and pagination over `n` seller listings. The existing owner/updated-time B-tree index was observed in hosted `EXPLAIN`; sort/filter plan cost varies with selectivity and offset.
+- [x] The API accumulates at most `k=50` page IDs/responses, O(k) application space and O(k) read calls; the database computes section counts over the seller's `n` rows. Status changes use one locked row plus optimistic version check, O(1) application space. These are database/library operations, not custom sorting algorithms.
+
+See [BE-RUS-03 verification](../database/BE_RUS_03_VERIFICATION.md).
+
+## BE-RUS-01 / seller category configuration (2026-12-11)
+
+- [x] Reused `SellerCategoryEndpoints.ReadTaxonomy`: a `Dictionary<Guid, MutableCategory>` builds a two-level category tree from `n` ordered reference rows; expected O(n) lookup/build time and O(n) space, followed by sibling sorting O(n log n) worst case. The dictionary is library-provided and SQL supplies deterministic category/attribute order.
+- [x] Reused `HashSet<Guid>` in configuration read for selected categories and attributes, avoiding duplicates from SQL joins; expected O(n) time/space over joined rows, with hash-collision caveats. `ValidTaxonomyIds` uses SQL set membership and parent relationship checks; indexed/database cost depends on its plan.
+- [x] RELAY category removal checks existing seller-owned listings before save. The SQL anti-membership check is database-managed; cost depends on listing count and indexes, with O(1) application memory. The category save retains the existing optimistic version check and row lock, so concurrent stale edits return 409.
+
+Source: `apps/api/SellerCategoryEndpoints.cs`; [verification limits](../database/BE_RUS_01_VERIFICATION.md). No artificial RELAY-only algorithm was added.
+
 ## BE-NPM-09 / verified feedback and returns (2026-12-11)
 
 - [x] `TroveReviewEndpoints.PublicReviews` consumes SQL `GROUP BY rating` into a fixed five-element frequency array and calculates a decimal weighted mean. With five possible ratings, application aggregation is O(1) time/space after the database result; SQL scan/index cost depends on the query plan and eligible row count `n`.
@@ -59,3 +86,5 @@ A one-unit listing was reserved once, restored once after cancellation, then res
 ### 2026-12-10 last-unit concurrency evidence
 Two independent buyers raced one final unit through concurrent COD checkout. One conditional transaction inserted an order (201); the other returned conflict (409). Stock changed from one to zero, then to one after a single eligible cancellation. This is bounded live evidence for atomic reservation and restoration, not a throughput benchmark.
 2026-12-11 TROVE operational DSA: `TroveOrderOperationsEndpoints.Cancel` uses a row-locked state transition, ordered item traversal and a single-use `inventory_restored_at` guard; for i order items, application work is O(i) time/O(i) auxiliary space plus indexed database operations. `TroveReturnEndpoints.Receive` uses an approved-to-received conditional update for one-time inventory restoration, O(1) application space. `TroveProductEndpoints.SectionCounts` and order section counts use SQL filtered aggregation over owner-scoped indexed records; cost depends on the selected database plan and matching row count, not a guaranteed constant. Public ratings use indexed lookups into published reviews with count/mean aggregation; for r reviews of a product, aggregation is O(r) work after lookup, plan-dependent. No named sort/search algorithm is claimed from SQL engine internals.
+
+2026-12-11 BE-RUS-02: `ReuseListingEndpoints.ValidateReferences` uses keyed attribute definitions and validates each provided value; for a attributes it performs O(a) application iterations and indexed DB lookups. `OrderMedia` uses a set equality check for duplicate/missing media IDs, O(m) average time and O(m) space, then persists an indexed photo sequence in O(m) writes for m <= 20. The owner retrieval index `(seller_profile_id, updated_at desc, id desc)` supports ordered bounded reads; exact database cost is plan dependent. Client UUID plus row ownership and version checks prevent duplicate creates and stale updates. See [verification](../database/BE_RUS_02_VERIFICATION.md).

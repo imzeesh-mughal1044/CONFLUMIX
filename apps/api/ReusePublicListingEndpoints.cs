@@ -20,7 +20,7 @@ public static class ReusePublicListingEndpoints
             select l.id,l.title,l.description,l.asking_price,l.condition,l.classification,l.status,l.availability,
                    l.brand,l.model,l.purchase_date,l.usage_duration,l.reason_for_selling,l.warranty_status,
                    l.accessories,l.defects,l.attributes::text,l.seller_notes,l.quantity,l.negotiable,l.handover_methods,
-                   locality.name,category.name,custom.name,store.name,seller.seller_type,l.created_at,l.updated_at,l.payment_methods
+                   locality.name,category.name,custom.name,store.name,seller.seller_type,l.created_at,l.updated_at,l.payment_methods,participation.verification_status
             from app.reuse_listing l
             join app.seller_profile seller on seller.id=l.seller_profile_id
             join app.seller_participation participation on participation.seller_profile_id=seller.id and participation.mode='reuse' and participation.status='active'
@@ -31,7 +31,7 @@ public static class ReusePublicListingEndpoints
             where l.id=@id and l.status='active'
             """, connection);
         cmd.Parameters.AddWithValue("id", id);
-        Guid listingId; string title, description, condition, classification, availability, sellerName, sellerType, categoryName, localityName;
+        Guid listingId; string title, description, condition, classification, availability, sellerName, sellerType, sellerVerification, categoryName, localityName;
         decimal price; string? brand, model, purchaseDate, usage, reason, warranty, notes; string[] accessories, defects, handover, paymentMethods; bool negotiable; int quantity; DateTime created, updated;
         await using (var row = await cmd.ExecuteReaderAsync(ct))
         {
@@ -47,6 +47,7 @@ public static class ReusePublicListingEndpoints
             localityName=row.IsDBNull(21)?"":row.GetString(21); categoryName=row.IsDBNull(22)?row.IsDBNull(23)?"":row.GetString(23):row.GetString(22);
             sellerName=row.GetString(24); sellerType=row.GetString(25); created=row.GetDateTime(26); updated=row.GetDateTime(27);
             paymentMethods=row.GetFieldValue<string[]>(28);
+            sellerVerification=row.GetString(29);
         }
         var attributes=new List<object>();
         await using(var fields=new NpgsqlCommand("""
@@ -73,7 +74,13 @@ public static class ReusePublicListingEndpoints
             repair.Parameters.AddWithValue("id",id);await using var row=await repair.ExecuteReaderAsync(ct);
             while(await row.ReadAsync(ct))repairs.Add(new{date=row.GetDateTime(0).ToString("yyyy-MM-dd"),component=row.GetString(1),type=row.GetString(2),notes=row.IsDBNull(3)?null:row.GetString(3),partsWarranty=row.IsDBNull(4)?null:row.GetString(4)});
         }
-        return Results.Ok(new{id=listingId,title,description,askingPrice=price,condition,classification,status="active",availability,brand,model,purchaseDate,usageDuration=usage,reasonForSelling=reason,warrantyStatus=warranty,accessories,defects,attributes,sellerNotes=notes,quantity,negotiable,handoverMethods=handover,paymentMethods,locality=localityName,category=categoryName,sellerName,sellerType,createdAt=created,updatedAt=updated,media,repairs});
+        var priceHistory=new List<object>();
+        await using(var history=new NpgsqlCommand("select id,asking_price,changed_at from app.reuse_price_history where listing_id=@id order by changed_at,id",connection))
+        {
+            history.Parameters.AddWithValue("id",id);await using var row=await history.ExecuteReaderAsync(ct);
+            while(await row.ReadAsync(ct))priceHistory.Add(new{id=row.GetGuid(0),askingPrice=row.GetDecimal(1),changedAt=row.GetDateTime(2)});
+        }
+        return Results.Ok(new{id=listingId,title,description,askingPrice=price,condition,classification,status="active",availability,brand,model,purchaseDate,usageDuration=usage,reasonForSelling=reason,warrantyStatus=warranty,accessories,defects,attributes,sellerNotes=notes,quantity,negotiable,handoverMethods=handover,paymentMethods,locality=localityName,category=categoryName,sellerName,sellerType,sellerVerification,createdAt=created,updatedAt=updated,media,repairs,priceHistory});
     }
 
     private static async Task<IResult> Image(Guid id, Guid mediaId, ConflumixDatabase db, IConfiguration config, IHttpClientFactory clients, HttpContext context, CancellationToken ct)

@@ -11,7 +11,8 @@ import { Icon } from "./icons";
 import { SearchBar } from "./search-bar";
 import { setNotificationAccount } from "@/services/notifications";
 import { NotificationBell } from "@/components/account/notification-bell";
-import { readSavedItems, savedItemsEvent } from "@/services/saved-items";
+import { savedItemsEvent } from "@/services/saved-items";
+import { listSavedReuse } from "@/services/public-reuse-api";
 import { getTroveCart, listTroveSavedProducts, troveCartEvent } from "@/services/trove-commerce-api";
 
 const nav = [
@@ -86,7 +87,7 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
     };
   }, []);
   useEffect(() => { setNotificationAccount(session?.email ?? null); }, [session]);
-  useEffect(()=>{let active=true;if(!session){queueMicrotask(()=>{setCartCount(null);setSavedCount(null)});return}const sync=()=>{if(document.hidden)return;void getTroveCart().then(value=>{if(active)setCartCount(value.items.reduce((sum,item)=>sum+item.quantity,0))}).catch(()=>{if(active)setCartCount(null)});void listTroveSavedProducts().then(value=>{if(active)setSavedCount(value.items.length+readSavedItems(session).filter(item=>item.mode!=="new-products").length)}).catch(()=>{if(active)setSavedCount(null)})};sync();const timer=window.setInterval(sync,30000);window.addEventListener(troveCartEvent,sync);window.addEventListener(savedItemsEvent,sync);window.addEventListener("focus",sync);return()=>{active=false;window.clearInterval(timer);window.removeEventListener(troveCartEvent,sync);window.removeEventListener(savedItemsEvent,sync);window.removeEventListener("focus",sync)}},[session]);
+  useEffect(()=>{let active=true;if(!session){queueMicrotask(()=>{setCartCount(null);setSavedCount(null)});return}const sync=()=>{if(document.hidden)return;void getTroveCart().then(value=>{if(active)setCartCount(value.items.reduce((sum,item)=>sum+item.quantity,0))}).catch(()=>{if(active)setCartCount(null)});void Promise.all([listTroveSavedProducts(),listSavedReuse()]).then(([products,listings])=>{if(active)setSavedCount(products.items.length+listings.items.length)}).catch(()=>{if(active)setSavedCount(null)})};sync();const timer=window.setInterval(sync,30000);window.addEventListener(troveCartEvent,sync);window.addEventListener(savedItemsEvent,sync);window.addEventListener("focus",sync);return()=>{active=false;window.clearInterval(timer);window.removeEventListener(troveCartEvent,sync);window.removeEventListener(savedItemsEvent,sync);window.removeEventListener("focus",sync)}},[session]);
   useEffect(()=>{const close=(event:PointerEvent)=>{if(accountMenu.current&&!accountMenu.current.contains(event.target as Node))accountMenu.current.open=false};document.addEventListener("pointerdown",close);return()=>document.removeEventListener("pointerdown",close)},[]);
   useEffect(() => { document.body.style.overflow = menuOpen ? "hidden" : ""; return () => { document.body.style.overflow = ""; }; }, [menuOpen]);
 
