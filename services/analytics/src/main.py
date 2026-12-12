@@ -7,9 +7,6 @@ from .discovery import discovery_summary
 
 from .trove import BrowseRequest, ProductRequest, browse_analytics, product_analytics
 from .seller_dashboard import SellerDashboardRequest, seller_dashboard_analytics
-
-from .trove import BrowseRequest, ProductRequest, browse_analytics, product_analytics
-from .seller_dashboard import SellerDashboardRequest, seller_dashboard_analytics
 from .import_quality import ImportQualityRequest, import_quality
 from .promotion_analytics import PromotionAnalysisRequest, promotion_analytics
 from .order_analysis import OrderAnalysisRequest, analyze_orders
