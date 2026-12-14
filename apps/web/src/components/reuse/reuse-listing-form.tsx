@@ -762,6 +762,10 @@ export function ReuseListingForm({
                   />
                   <span>Price is negotiable</span>
                 </label>
+                {pathway === "professional" && (original ?
+                  <Link className="button button--secondary" href={`/reuse/${original.id}/price-benchmark`}>
+                    View market benchmark
+                  </Link> : <p>Save this listing as a draft to compare its proposed asking price with genuine public RELAY observations.</p>)}
               </Section>
               <Section title="Photos">
                 <div className="reuse-media-manager">

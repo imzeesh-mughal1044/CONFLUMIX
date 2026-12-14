@@ -14,12 +14,18 @@ from .return_analysis import ReturnAnalysisRequest, analyze_returns
 from .seller_insights import SellerInsightsRequest, analyze_seller_insights
 from .reuse_seller import ReuseSellerRequest, analyze_reuse_seller
 from .reuse_browse import ReuseBrowseRequest, analyze_reuse_browse
+from .reuse_benchmark import BenchmarkRequest, analyze_reuse_benchmark
 
 app = FastAPI(
     title="CONFLUMIX Analytics",
     version="0.1.0",
     description="Approved FORGE descriptive calculations on API-scoped records.",
 )
+
+
+@app.post("/v1/reuse/price-benchmark")
+def reuse_price_benchmark(payload: BenchmarkRequest) -> dict:
+    return analyze_reuse_benchmark(payload)
 
 
 @app.post("/v1/reuse/browse-analysis")

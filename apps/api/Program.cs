@@ -204,6 +204,7 @@ app.MapReuseReturnEndpoints();
 app.MapReuseReviewEndpoints();
 app.MapReusePublicListingEndpoints();
 app.MapReuseDiscoveryEndpoints();
+app.MapReuseBenchmarkEndpoints();
 app.MapReuseSavedEndpoints();
 app.MapTroveProductEndpoints();
 app.MapTrovePromotionEndpoints();

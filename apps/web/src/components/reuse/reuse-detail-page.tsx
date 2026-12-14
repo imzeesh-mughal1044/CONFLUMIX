@@ -8,6 +8,7 @@ import { Icon } from "@/components/public/icons";
 import { PublicShell } from "@/components/public/public-shell";
 import { SaveItemButton } from "@/components/account/save-item-button";
 import { getPublicReuseDetail, getRelatedPublicReuse } from "@/services/public-reuse-api";
+import { getReusePriceBenchmark, type ReuseBenchmarkResult } from "@/services/reuse-benchmark";
 import type { ReuseListing } from "@/types/reuse";
 import { ReuseCard } from "./reuse-card";
 import { addReuseCartItem, createDirectReuseReservation, listReuseReservations, type ReuseReservation } from "@/services/reuse-commerce-api";
@@ -23,6 +24,36 @@ const date = new Intl.DateTimeFormat("en-PK", {
   year: "numeric",
   timeZone: "UTC",
 });
+
+function ReuseBenchmarkSummary({ item }: { item: ReuseListing }) {
+  const [result, setResult] = useState<ReuseBenchmarkResult | null>(null);
+  const [state, setState] = useState<"loading" | "ready" | "error">("loading");
+  useEffect(() => {
+    let active = true;
+    void getReusePriceBenchmark(item).then(value => {
+      if (active) { setResult(value); setState("ready"); }
+    }).catch(() => { if (active) setState("error"); });
+    return () => { active = false; };
+  }, [item]);
+  return <section className="reuse-detail-section reuse-benchmark-summary">
+    <div className="reuse-detail-section__heading"><div>
+      <p className="section-kicker">RELAY price evidence</p><h2>Fair market price benchmark</h2>
+    </div></div>
+    {state === "loading" && <p role="status">Checking comparable prices…</p>}
+    {state === "error" && <p role="status">Price evidence is temporarily unavailable.</p>}
+    {state === "ready" && result?.status === "insufficient" &&
+      <p role="status">Reliable range unavailable: {result.comparableCount ?? 0} comparable asking prices. At least {result.minimumCount} are required.</p>}
+    {state === "ready" && result?.status === "available" && <div>
+      <strong>{money.format(result.lowerBound)}–{money.format(result.upperBound)}</strong>
+      <p>Middle 50% of {result.comparableCount} comparable active asking prices; median {money.format(result.statistics.median)}.
+        Your listing asks {money.format(item.askingPrice)} ({result.statistics.askingPercentageDifferenceFromMedian ?? 0}% from the median).</p>
+      <p>CONFLUMIX listing observations only. This is not a completed-sale valuation.</p>
+    </div>}
+    <Link className="button button--secondary" href={`/reuse/${item.id}/price-benchmark`}>
+      View detailed price analysis
+    </Link>
+  </section>;
+}
 
 export function ReuseDetailPage({ itemId }: { itemId: string }) {
   const router = useRouter();
@@ -269,6 +300,9 @@ export function ReuseDetailPage({ itemId }: { itemId: string }) {
                     Offers unavailable
                   </button>
                 ) : null}
+                <Link className="button button--secondary" href={`/reuse/${item.id}/price-benchmark`}>
+                  Price benchmark
+                </Link>
                 <Link className="button button--secondary" href={`/reuse/${item.id}/reviews`}>
                   Verified reviews
                 </Link>
@@ -391,6 +425,7 @@ export function ReuseDetailPage({ itemId }: { itemId: string }) {
               </p>
             )}
           </section>
+          <ReuseBenchmarkSummary item={item} />
           <section className="reuse-detail-section reuse-seller-location">
             <div>
               <p className="section-kicker">Public seller information</p>
