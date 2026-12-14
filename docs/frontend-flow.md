@@ -1,13 +1,5 @@
 # CONFLUMIX Frontend Flow
 
-## RELAY purchase entry and seller orders (2026-12-14)
-
-`/reuse/[itemId]` separates Buy Now (non-holding checkout), a 24-hour explicit reservation, Add to Cart and price negotiation. The detail no longer links to price benchmark. Cart checkout also opens a non-holding quote. A reservation or accepted offer still enters checkout with its reservation ID. The RELAY seller order list uses TROVE-style status sections, search, sort, table and mobile cards; the backend supplies full-dataset section counts. Delivery completion is shown as a completed order. See [verification](database/BE_RUS_07_VERIFICATION.md).
-
-## RELAY order progression and tracking (2026-12-13)
-
-Professional RELAY seller and buyer order details now show the same persisted shipment timeline used by their dedicated tracking routes. The seller sees the next allowed fulfillment action, delay and failed-delivery controls, and private recipient details; the buyer sees read-only progress, the original/revised estimate and a refresh action. Buyer tracking checks for updates every 30 seconds while open. The mobile Seller Center drawer stays fully hidden when closed. These are manual seller milestones, not live courier locations. [Verification](database/BE_RUS_07_VERIFICATION.md).
-
 ## BE-RUS-04 public discovery (2026-12-12)
 
 `/reuse`, `/reuse/browse` and `/reuse/[itemId]` read active persisted RELAY listings from the ASP.NET public API. Landing collections use server filters; browse preserves URL search, filters, sort and page while showing Python mean/median asking prices for the full matching set. Detail renders persisted media, disclosures and asking-price history. The shared Save button, Saved Items page and header count use account-scoped API records. Offers and checkout remain separate later workflows. [Verification](database/BE_RUS_04_VERIFICATION.md).
@@ -298,18 +290,6 @@ The RELAY create/edit form orders photos by drag and Alt+arrow keyboard movement
 
 2026-12-12: Publishing a RELAY listing, choosing Publish on an unchanged published edit, and using Back now return to Manage RELAY Listings inside Shop Manager. The public buyer detail remains accessible through the manager's View listing action.
 
-### BE-RUS-05 personal selling and negotiation (2026-12-12)
-
-Public `/reuse/start-selling` offers personal and professional paths. Personal `/account/reuse/listings` authoring, editing and management reuse the RELAY form and manager with account-scoped API endpoints and shared category definitions; professional routes stay in Seller Center. Persisted listing detail links to the private `/reuse/{id}/offer` form, `/reuse/offers/{id}` history/actions, account offer inbox and professional incoming-offer route. Consent-enabled personal sellers use a persisted public profile in the existing `/users/{userId}` route; private profiles do not receive a link. See [verification](database/BE_RUS_05_VERIFICATION.md).
-
 ### RELAY dashboard graph correction (2026-12-12)
 
 The existing seller analytics API feeds Recharts area, donut, category-column and condition-radial views on both RELAY seller routes. Date selection still filters listing creation activity only. Empty data retains chart framing and is distinct from service errors. Store Settings uses the URL fragment for its sidebar active state. See [verification](database/BE_RUS_03_VERIFICATION.md).
-
-### Professional RELAY commerce (2026-12-13)
-
-The current professional RELAY rule requires a saved seller delivery policy and listing-level COD or Safepay. The checkout page shows delivery address, current server charge/estimate and only eligible payment choices. Seller management identifies older active or reserved listings missing commercial options and links to the shared Shipping & Fulfillment page; its owner action can repair listing methods without changing a held reservation or price. Local collection/cash at handover UI belongs to the deferred personal-item flow. The older local-collection description below records prior behavior.
-
-Public RELAY detail now leads to cart or direct reservation/checkout for eligible professional items. Shared `/cart` separates TROVE and RELAY lines. Buyer routes show reservations, checkout, orders, tracking, local collection inspection, returns and completed-purchase review; Seller Center routes show reservations, orders, shipping, returns and feedback. Forms use authenticated API responses and surface server errors. The normal professional return window is seven calendar days after completed delivery or handover; quality claims remain reviewable later. Seller analytics adds labeled completed-transaction indicators without a new graph. Browser-local state is not used for these transaction records. See [BE-RUS-06](database/BE_RUS_06_VERIFICATION.md) and [BE-RUS-07](database/BE_RUS_07_VERIFICATION.md).
-
-The RELAY seller dashboard also reads professional offer, active-reservation and order aggregates from the API. It displays payment pending, open, delivery processing, completed, cancelled and uncollected states separately; failed operational reads show unavailable values. Accepted negotiations are never labeled as sales or revenue.

@@ -3,7 +3,8 @@
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
 from .publisher import publisher_summary
-from .discovery import discovery_summary
+from .discovery import DiscoverySummaryRequest, discovery_summary
+from .forge_insights import insights, proposal_summary
 
 from .trove import BrowseRequest, ProductRequest, browse_analytics, product_analytics
 from .seller_dashboard import SellerDashboardRequest, seller_dashboard_analytics
@@ -38,6 +39,16 @@ class PublisherSummaryRequest(BaseModel):
     tasks: list[dict] = Field(default_factory=list)
 
 
+class ForgeInsightsRequest(BaseModel):
+    tasks: list[dict] = Field(default_factory=list, max_length=10000)
+    availability: list[dict] | None = None
+
+
+class ForgeProposalsRequest(BaseModel):
+    proposals: list[dict] = Field(default_factory=list, max_length=10000)
+    includeComparison: bool = False
+
+
 @app.get("/")
 def root() -> dict[str, str]:
     return {
@@ -55,6 +66,21 @@ def health() -> dict[str, str]:
 @app.post("/forge/publisher-summary")
 def summarize_publisher(payload: PublisherSummaryRequest) -> dict:
     return publisher_summary(payload.tasks)
+
+
+@app.post("/forge/discovery-summary")
+def summarize_discovery(payload: DiscoverySummaryRequest) -> dict:
+    return discovery_summary([task.model_dump() for task in payload.tasks])
+
+
+@app.post("/forge/insights")
+def analyze_forge(payload: ForgeInsightsRequest) -> dict:
+    return insights(payload.tasks, payload.availability)
+
+
+@app.post("/forge/proposal-summary")
+def analyze_proposals(payload: ForgeProposalsRequest) -> dict:
+    return proposal_summary(payload.proposals, include_comparison=payload.includeComparison)
 
 
 @app.post("/v1/trove/browse-analysis")

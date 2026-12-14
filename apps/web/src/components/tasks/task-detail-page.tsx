@@ -1,4 +1,5 @@
 "use client";
+import { forgeMoney as money } from "@/lib/forge-pricing";
 import "./task-discovery.css";
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -9,11 +10,7 @@ import type { PublicTask } from "@/services/task-discovery";
 import { closePublisherTask } from "@/services/task-api";
 import { taskAuthoringCategories } from "@/data/task-authoring";
 
-const money = new Intl.NumberFormat("en-PK", {
-  style: "currency",
-  currency: "PKR",
-  maximumFractionDigits: 0,
-});
+
 const labels = {
   open: "Open for proposals",
   reviewing: "Under review",

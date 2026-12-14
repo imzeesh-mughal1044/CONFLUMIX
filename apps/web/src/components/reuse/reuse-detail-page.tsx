@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
 import { Icon } from "@/components/public/icons";
 import { PublicShell } from "@/components/public/public-shell";
 import { SaveItemButton } from "@/components/account/save-item-button";
@@ -51,10 +50,6 @@ export function ReuseDetailPage({ itemId }: { itemId: string }) {
         return;
       }
       setItem(result);
-      if(result.status==="Reserved")
-        void listReuseReservations().then(value=>setMyReservation(value.items.find(entry=>
-          entry.listingId===result.id&&entry.status==="active"&&entry.role==="buyer")??null)).catch(()=>setMyReservation(null));
-      else setMyReservation(null);
       setRelated(await getRelatedPublicReuse(result.id));
       setMediaIndex(0);
       setFailedMedia([]);
@@ -243,15 +238,6 @@ export function ReuseDetailPage({ itemId }: { itemId: string }) {
               </div>
               <div className="reuse-detail-actions">
                 <SaveItemButton mode="reuse" itemId={item.id} returnPath={`/reuse/${item.id}`} />
-                {item.sellerPathway==="professional"&&item.status==="Active"&&!item.commercialReady&&
-                  <p role="status">The seller is completing RELAY delivery and payment setup. Purchase options will appear when eligible.</p>}
-                {canPurchase&&<><Link className="button button--primary" href={`/reuse/checkout?listingId=${encodeURIComponent(item.id)}`}>Buy Now</Link>
-                  <button className="button button--secondary" type="button" disabled={purchaseBusy!==null}
-                    onClick={()=>void purchase("reserve")}>{purchaseBusy==="reserve"?"Reserving…":"Reserve for 24 hours"}</button>
-                  <button className="button button--secondary" type="button" disabled={purchaseBusy!==null}
-                  onClick={()=>void purchase("cart")}>{purchaseBusy==="cart"?"Adding…":"Add to Cart"}</button></>}
-                {myReservation&&<Link className="button button--primary" href={`/reuse/reservations/${myReservation.id}`}>
-                  View your reservation</Link>}
                 {canOffer ? (
                   <Link
                     className="button button--primary"
@@ -468,8 +454,8 @@ export function ReuseDetailPage({ itemId }: { itemId: string }) {
           <div className="reuse-detail__notice">
             <strong>Transaction status</strong>
             <p>
-              RELAY purchase availability is checked by the server at reservation and checkout.
-              A listing or accepted offer alone does not confirm payment or delivery.
+              This listing is stored in the RELAY database. Availability is not
+              protected by a reservation or purchase workflow yet.
             </p>
           </div>
         </div>

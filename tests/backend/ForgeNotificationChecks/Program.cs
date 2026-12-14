@@ -62,7 +62,7 @@ try
     // History is deliberately last: restricted roles normally lack access.
     try
     {
-        command.CommandText = "SELECT version FROM supabase_migrations.schema_migrations WHERE version='20261209120000'";
+        command.CommandText = "SELECT version FROM supabase_migrations.schema_migrations WHERE name='forge_proposal_notification_types' ORDER BY version DESC LIMIT 1";
         Console.WriteLine($"migration_version={await command.ExecuteScalarAsync() ?? "absent"}");
     }
     catch (PostgresException error) when (error.SqlState == "42501")

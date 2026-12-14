@@ -1,13 +1,5 @@
 # CONFLUMIX Security Implementation Tracker
 
-## RELAY fulfillment visibility (2026-12-13)
-
-Seller and buyer order pages share a UI panel but use separate participant-scoped tracking API paths. Seller changes require the existing payment state, order state, expected shipment status and version; buyer updates are read only. Authenticated cross-role reads returned 404, and buyer JSON omitted delivery contact/address. No permission or schema change. [Evidence](../database/BE_RUS_07_VERIFICATION.md).
-
-## Professional RELAY checkout eligibility (2026-12-13)
-
-Authenticated owner-only commercial-settings repair uses a version check and requires a saved store policy; buyer checkout requires a held reservation and repeats delivery, payment and authoritative total checks. New professional direct and negotiated commitments require commercial setup. Existing reservations and accepted prices are not changed. No schema grant, provider secret exposure or new payment engine was added. [Evidence](../database/BE_RUS_06_VERIFICATION.md).
-
 ## BE-RUS-04 public discovery and saved listings (2026-12-12)
 
 | Control | Evidence | Status |
@@ -340,27 +332,3 @@ See [BE-NPM-08 refinement](../database/BE_NPM_08_REFINEMENT.md).
 - [ ] Public browse/search integration belongs to BE-RUS-03; current active detail endpoint is the public read surface.
 
 See [BE-RUS-02 verification](../database/BE_RUS_02_VERIFICATION.md).
-
-### BE-RUS-05 (2026-12-12)
-
-- [x] Hosted owner constraint requires exactly one personal user or professional seller profile; prior professional listings remain intact.
-- [x] New event-table privileges exclude browser roles. Existing private table and private Storage boundaries remain intact.
-- [x] Personal and professional management routes use separate authorization predicates; a second approved account could not read another owner's listing.
-- [x] Offer submission rejected the owner; participant reads, turn checks, stale version conflict and exclusive 24-hour reservation passed bounded live tests.
-- [x] Expiry worker reopened the item, expired reservation/thread and recorded one event; test records, notifications and Storage objects were removed.
-- [ ] Multi-buyer race, high load, persisted public-profile linking and later payment/transaction authorization remain separate acceptance work.
-
-See [BE-RUS-05 verification](../database/BE_RUS_05_VERIFICATION.md).
-
-### BE-RUS-06/07 (2026-12-13)
-
-- [x] Hosted private grants were checked after both migrations: restricted API runtime access, no `anon`/`authenticated` direct access to new tables.
-- [x] Two-account authenticated tests covered cart ownership, cross-participant order access, professional checkout, accepted-price preservation, one renewal, stale conflict, cancellation/restock, local handover and completed-buyer review uniqueness.
-- [x] Server-derived shipping quote, order amount and stock state remained distinct from payment state; delivered COD order remained `not_collected`.
-- [x] Return acceptance, receipt and completion were tested without collecting or refunding money. Synthetic rows, media, notifications and policy were removed.
-- [ ] Genuine Safepay charge/webhook/refund, independent carrier tracking, high-contention purchase race and actual cash reconciliation remain unverified.
-
-See [BE-RUS-06](../database/BE_RUS_06_VERIFICATION.md) and [BE-RUS-07](../database/BE_RUS_07_VERIFICATION.md).
-## 2026-12-14 RELAY direct checkout follow-up
-
-Opening checkout is read only. The server validates the buyer and listing/payment/shipping/stock/price within a serializable transaction before creating an order; an internal reservation is completed before commit. No new browser grants or credential exposure. API build and unauthenticated 401 checks passed. An authenticated eligible quote left reservation count unchanged; a wrong-total order returned 409 without a hold. See `../database/BE_RUS_07_VERIFICATION.md`.
