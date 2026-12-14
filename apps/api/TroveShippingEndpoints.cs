@@ -14,14 +14,51 @@ public static class TroveShippingEndpoints
     public static IEndpointRouteBuilder MapTroveShippingEndpoints(this IEndpointRouteBuilder app)
     {
         var group=app.MapGroup("/api/seller/trove/shipping").RequireAuthorization().RequireRateLimiting("seller");
-        group.MapGet("",Get);
-        group.MapPut("",Save);
-        group.MapGet("/cities",Cities);
+        group.MapGet("",(ClaimsPrincipal principal,ProfileStore profiles,ConflumixDatabase db,CancellationToken ct)=>
+            Get(principal,profiles,db,ct,"trove"));
+        group.MapPut("",(Policy input,ClaimsPrincipal principal,ProfileStore profiles,ConflumixDatabase db,CancellationToken ct)=>
+            Save(input,principal,profiles,db,ct,"trove"));
+        group.MapGet("/cities",(ClaimsPrincipal principal,ProfileStore profiles,ConflumixDatabase db,CancellationToken ct)=>
+            Cities(principal,profiles,db,ct,"trove"));
         app.MapPut("/api/seller/trove/products/{id:guid}/stock-alert",SetStockAlert)
             .RequireAuthorization().RequireRateLimiting("seller");
         app.MapGet("/api/seller/trove/stock-alerts",ListStockAlerts)
             .RequireAuthorization().RequireRateLimiting("seller");
         return app;
+    }
+    public static IEndpointRouteBuilder MapReuseShippingEndpoints(this IEndpointRouteBuilder app)
+    {
+        var group=app.MapGroup("/api/seller/reuse/shipping").RequireAuthorization().RequireRateLimiting("seller");
+        group.MapGet("",(ClaimsPrincipal principal,ProfileStore profiles,ConflumixDatabase db,CancellationToken ct)=>
+            Get(principal,profiles,db,ct,"reuse"));
+        group.MapPut("",(Policy input,ClaimsPrincipal principal,ProfileStore profiles,ConflumixDatabase db,CancellationToken ct)=>
+            Save(input,principal,profiles,db,ct,"reuse"));
+        group.MapGet("/cities",(ClaimsPrincipal principal,ProfileStore profiles,ConflumixDatabase db,CancellationToken ct)=>
+            Cities(principal,profiles,db,ct,"reuse"));
+        return app;
+    }
+    private static async Task<(TroveProductEndpoints.SellerContext? Value,IResult? Error)> ShippingSeller(
+        ClaimsPrincipal principal,ProfileStore profiles,ConflumixDatabase db,CancellationToken ct,string mode)
+    {
+        if(mode=="trove")return await TroveProductEndpoints.ResolveSeller(principal,profiles,db,ct);
+        if(db.DataSource is null)return(null,Results.StatusCode(503));
+        var profile=await profiles.EnsureAsync(principal,ct);
+        if(profile is null)return(null,Results.Unauthorized());
+        if(profile.Status!="active"||!profile.SellerAccess.HasSellerWorkspace)return(null,Results.Forbid());
+        await using var connection=await db.DataSource.OpenConnectionAsync(ct);
+        await using var cmd=new NpgsqlCommand("""
+            SELECT seller.id,store.id FROM app.seller_profile seller
+            JOIN app.seller_participation p ON p.seller_profile_id=seller.id
+              AND p.mode='reuse' AND p.status='active'
+            JOIN app.store store ON store.seller_profile_id=seller.id
+              AND store.mode='reuse' AND store.status='active'
+            WHERE seller.user_id=@user LIMIT 1
+            """,connection);
+        cmd.Parameters.AddWithValue("user",profile.AccountId);
+        await using var row=await cmd.ExecuteReaderAsync(ct);
+        return await row.ReadAsync(ct)
+            ?(new TroveProductEndpoints.SellerContext(profile.AccountId,row.GetGuid(0),row.GetGuid(1)),null)
+            :(null,Results.Forbid());
     }
     private static async Task<IResult> ListStockAlerts(ClaimsPrincipal principal,
         ProfileStore profiles,ConflumixDatabase db,CancellationToken ct)
@@ -58,9 +95,9 @@ public static class TroveShippingEndpoints
         return await command.ExecuteScalarAsync(ct) is null?Results.NotFound():Results.NoContent();
     }
     private static async Task<IResult> Get(ClaimsPrincipal principal,ProfileStore profiles,
-        ConflumixDatabase db,CancellationToken ct)
+        ConflumixDatabase db,CancellationToken ct,string mode="trove")
     {
-        var seller=await TroveProductEndpoints.ResolveSeller(principal,profiles,db,ct);
+        var seller=await ShippingSeller(principal,profiles,db,ct,mode);
         if(seller.Error is not null)return seller.Error;
         await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
         await using var command=new NpgsqlCommand("""
@@ -78,9 +115,9 @@ public static class TroveShippingEndpoints
             freeDelivery=reader.GetBoolean(8),version=reader.GetInt32(9)});
     }
     private static async Task<IResult> Cities(ClaimsPrincipal principal,ProfileStore profiles,
-        ConflumixDatabase db,CancellationToken ct)
+        ConflumixDatabase db,CancellationToken ct,string mode)
     {
-        var seller=await TroveProductEndpoints.ResolveSeller(principal,profiles,db,ct);
+        var seller=await ShippingSeller(principal,profiles,db,ct,mode);
         if(seller.Error is not null)return seller.Error;
         await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
         await using var command=new NpgsqlCommand("SELECT DISTINCT ON (lower(city)) id,city FROM ref.locality WHERE is_active AND country='Pakistan' AND city IS NOT NULL ORDER BY lower(city),id",connection);
@@ -90,7 +127,7 @@ public static class TroveShippingEndpoints
         return Results.Ok(rows);
     }
     private static async Task<IResult> Save(Policy input,ClaimsPrincipal principal,ProfileStore profiles,
-        ConflumixDatabase db,CancellationToken ct)
+        ConflumixDatabase db,CancellationToken ct,string mode="trove")
     {
         if(input.Method is not ("seller_delivery" or "courier") ||
             input.Coverage is not ("city" or "selected_cities" or "pakistan") ||
@@ -102,7 +139,7 @@ public static class TroveShippingEndpoints
             input.SelectedCityIds.Distinct().Count()!=input.SelectedCityIds.Length||
             (input.Coverage=="selected_cities"&&input.SelectedCityIds.Length==0)||input.Version<0)
             return Results.BadRequest(new{error="Invalid shipping settings."});
-        var seller=await TroveProductEndpoints.ResolveSeller(principal,profiles,db,ct);
+        var seller=await ShippingSeller(principal,profiles,db,ct,mode);
         if(seller.Error is not null)return seller.Error;
         await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
         await using var tx=await connection.BeginTransactionAsync(ct);

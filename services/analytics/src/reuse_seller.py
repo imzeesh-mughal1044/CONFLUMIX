@@ -12,6 +12,8 @@ from pydantic import BaseModel, Field
 
 class ReuseSellerRequest(BaseModel):
     listings: list[dict[str, Any]] = Field(default_factory=list, max_length=10000)
+    offers: list[dict[str, Any]] = Field(default_factory=list, max_length=10000)
+    transactions: list[dict[str, Any]] = Field(default_factory=list, max_length=10000)
     from_date: str | None = None
     to_date: str | None = None
 
@@ -68,6 +70,60 @@ def analyze_reuse_seller(request: ReuseSellerRequest) -> dict[str, Any]:
             counts = days.value_counts().sort_index()
             weeks = [{"week": day.isoformat(), "count": int(count)} for day, count in counts.items()]
 
+    # The API sends only negotiations for this seller. Each thread contributes
+    # once to the denominator, even when it contains multiple counteroffers.
+    threads: dict[str, dict[str, Any]] = {}
+    valid_proposals: list[Decimal] = []
+    for offer in request.offers:
+        identifier = str(offer.get("negotiation_id", ""))
+        if not identifier or offer.get("status") not in {"open", "accepted", "rejected", "withdrawn", "expired", "cancelled"}:
+            continue
+        threads.setdefault(identifier, offer)
+        amount = _price(offer.get("amount"))
+        if amount is not None and amount > 0:
+            valid_proposals.append(amount)
+    offer_statuses = Counter(str(thread["status"]) for thread in threads.values())
+    ever_accepted = sum(bool(thread.get("ever_accepted")) for thread in threads.values())
+    submitted = len(threads)
+    # Acceptance is an agreement, not payment or a completed sale.
+    acceptance_rate = round(100 * ever_accepted / submitted, 1) if submitted else None
+    proposal_median = None
+    if valid_proposals:
+        ordered = sorted(valid_proposals)
+        midpoint = len(ordered) // 2
+        proposal_median = (ordered[midpoint] if len(ordered) % 2 else
+                           (ordered[midpoint - 1] + ordered[midpoint]) / 2).quantize(Decimal("0.01"))
+
+    completed: list[dict[str, Any]] = []
+    completed_ids: set[str] = set()
+    for transaction in request.transactions:
+        identifier = str(transaction.get("id", ""))
+        if not identifier or identifier in completed_ids:
+            continue
+        completed_ids.add(identifier)
+        completed_at = pd.to_datetime(transaction.get("completed_at"), utc=True, errors="coerce")
+        if pd.isna(completed_at):
+            continue
+        local_day = completed_at.tz_convert("Asia/Karachi").date()
+        if request.from_date and local_day < pd.Timestamp(request.from_date).date():
+            continue
+        if request.to_date and local_day > pd.Timestamp(request.to_date).date():
+            continue
+        completed.append(transaction)
+    totals = sorted(amount for transaction in completed
+                    if (amount := _price(transaction.get("order_total"))) is not None)
+    completed_median = ((totals[(len(totals) - 1) // 2] + totals[len(totals) // 2]) / 2
+                        if totals else None)
+    sale_days = []
+    for transaction in completed:
+        published = pd.to_datetime(transaction.get("published_at"), utc=True, errors="coerce")
+        finished = pd.to_datetime(transaction.get("completed_at"), utc=True, errors="coerce")
+        if not pd.isna(published) and not pd.isna(finished) and finished >= published:
+            sale_days.append((finished - published).total_seconds() / 86400)
+    sale_days.sort()
+    sale_median = ((sale_days[(len(sale_days) - 1) // 2] + sale_days[len(sale_days) // 2]) / 2
+                   if sale_days else None)
+
     return {
         "status": "available" if rows else "no_data",
         "snapshot": {
@@ -92,4 +148,23 @@ def analyze_reuse_seller(request: ReuseSellerRequest) -> dict[str, Any]:
             "categoryAndCondition": "Current active listings only. A listing contributes once to each distribution.",
         },
         "dataQuality": {"excludedRows": invalid, "askingPriceSample": len(prices)},
+        "offerAnalysis": {
+            "submittedNegotiations": submitted,
+            "everAccepted": ever_accepted,
+            "acceptanceRatePercent": acceptance_rate,
+            "proposalCount": len(valid_proposals),
+            "medianProposedAmount": str(proposal_median) if proposal_median is not None else None,
+            "statusDistribution": [{"label": status.title(), "count": offer_statuses[status]}
+                                   for status in ("open", "accepted", "rejected", "withdrawn", "expired", "cancelled")],
+            "definition": "Accepted at least once / all submitted seller negotiations. Accepted offers are agreements, not sales. Proposal amounts include counteroffers and are not realized prices.",
+        },
+        "completedTransactions": {
+            "count": len(completed),
+            "orderValueSample": len(totals),
+            "medianOrderValue": str(completed_median.quantize(Decimal("0.01"))) if completed_median is not None else None,
+            "returnRequestCount": sum(bool(transaction.get("has_return")) for transaction in completed),
+            "medianDaysFromPublication": round(sale_median, 1) if sale_median is not None else None,
+            "timeToSaleSample": len(sale_days),
+            "definition": "Completed seller-owned RELAY orders by Pakistan-local completion date. Order value includes delivery charge; it is not settled payment or realized revenue. Return requests remain separate. Time to sale is publication to completed handover or delivery, for valid timestamps only.",
+        },
     }

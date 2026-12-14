@@ -9,7 +9,7 @@ import { localities } from "@/data/marketplace";
 import { readAuthSession, type AuthSession } from "@/lib/auth";
 import { getOwnReuseStore } from "@/lib/seller-api";
 import { getCategoryConfiguration, getEffectiveReuseAttributes } from "@/services/category-configuration";
-import { categoryOptions, getOwnedReuseListing, persistReuseListing } from "@/services/reuse-listing-api";
+import { categoryOptions, getOwnedReuseListing, getPersonalReuseCategories, personalDefinitions, persistReuseListing, type PersonalCategory, type ReusePathway } from "@/services/reuse-listing-api";
 import type { CategoryAttribute } from "@/types/category-configuration";
 import {
   reuseConditions,
@@ -103,9 +103,11 @@ const toForm = (item: ReuseListing): FormState => ({
 export function ReuseListingForm({
   mode,
   itemId,
+  pathway = "professional",
 }: {
   mode: "create" | "edit";
   itemId?: string;
+  pathway?: ReusePathway;
 }) {
   const router = useRouter(),
     fileRef = useRef<HTMLInputElement>(null),
@@ -115,6 +117,7 @@ export function ReuseListingForm({
     [original, setOriginal] = useState<ReuseListing | null>(null),
     [categories, setCategories] = useState<string[]>([]),
     [categoryIds, setCategoryIds] = useState<Record<string, string>>({}),
+    [personalCategories, setPersonalCategories] = useState<PersonalCategory[]>([]),
     [definitions, setDefinitions] = useState<CategoryAttribute[]>([]),
     [pendingDefinitions, setPendingDefinitions] = useState<CategoryAttribute[]>([]),
     [storeName, setStoreName] = useState("Seller"),
@@ -133,7 +136,7 @@ export function ReuseListingForm({
       if (!active) return;
       if (!current) {
         router.replace(
-          `/auth/login?next=${encodeURIComponent(mode === "create" ? "/reuse/sell/new" : `/reuse/sell/${itemId}/edit`)}`,
+          `/auth/login?next=${encodeURIComponent(pathway === "personal" ? mode === "create" ? "/account/reuse/listings/new" : `/account/reuse/listings/${itemId}/edit` : mode === "create" ? "/reuse/sell/new" : `/reuse/sell/${itemId}/edit`)}`,
         );
         return;
       }
@@ -141,13 +144,23 @@ export function ReuseListingForm({
       let resolvedStoreName = "Seller";
       let completed = false;
       try {
-        const [config, store] = await Promise.all([getCategoryConfiguration("reuse"), getOwnReuseStore()]);
-        const options = categoryOptions(config);
-        configuredCategories = options.map((category) => category.name);
-        setCategoryIds(Object.fromEntries(options.map((category) => [category.name, category.id])));
-        setStoreName(store.name);
-        resolvedStoreName = store.name;
-        completed = Boolean(config.configuration.completedAt);
+        if (pathway === "personal") {
+          const options = await getPersonalReuseCategories();
+          setPersonalCategories(options);
+          configuredCategories = options.map((category) => category.name);
+          setCategoryIds(Object.fromEntries(options.map((category) => [category.name, category.id])));
+          resolvedStoreName = current.fullName || "Individual Seller";
+          setStoreName(resolvedStoreName);
+          completed = true;
+        } else {
+          const [config, store] = await Promise.all([getCategoryConfiguration("reuse"), getOwnReuseStore()]);
+          const options = categoryOptions(config);
+          configuredCategories = options.map((category) => category.name);
+          setCategoryIds(Object.fromEntries(options.map((category) => [category.name, category.id])));
+          setStoreName(store.name);
+          resolvedStoreName = store.name;
+          completed = Boolean(config.configuration.completedAt);
+        }
       } catch {
         if (active) { setBlocked("RELAY category configuration could not be loaded. Try again when the service is available."); setReady(true); }
         return;
@@ -167,8 +180,8 @@ export function ReuseListingForm({
         const pending = sessionStorage.getItem(key);
         if (pending && /^[0-9a-f-]{36}$/i.test(pending)) {
           try {
-            const saved = await getOwnedReuseListing(pending, current.email, resolvedStoreName);
-            if (saved.lifecycle === "draft") { pendingId.current = saved.id; setOriginal(saved); setData(toForm(saved)); router.replace(`/reuse/sell/${saved.id}/edit`); return; }
+            const saved = await getOwnedReuseListing(pending, current.email, resolvedStoreName, pathway);
+            if (saved.lifecycle === "draft") { pendingId.current = saved.id; setOriginal(saved); setData(toForm(saved)); router.replace(pathway === "personal" ? `/account/reuse/listings/${saved.id}/edit` : `/reuse/sell/${saved.id}/edit`); return; }
           } catch { sessionStorage.removeItem(key); }
         }
       }
@@ -179,7 +192,7 @@ export function ReuseListingForm({
           return;
         }
         let item: ReuseListing;
-        try { item = await getOwnedReuseListing(itemId, current.email, resolvedStoreName); }
+        try { item = await getOwnedReuseListing(itemId, current.email, resolvedStoreName, pathway); }
         catch (cause) { setBlocked(cause instanceof Error ? cause.message : "The requested RELAY listing was not found."); setReady(true); return; }
         if (item.lifecycle !== "draft" && item.status !== "Active") {
           setBlocked(
@@ -203,14 +216,15 @@ export function ReuseListingForm({
     return () => {
       active = false;
     };
-  }, [itemId, mode, router]);
+  }, [itemId, mode, pathway, router]);
   useEffect(() => {
     let active = true;
     const id = categoryIds[data.category];
     if (!id) { queueMicrotask(() => { if (active) setDefinitions([]); }); return () => { active = false; }; }
-    void getEffectiveReuseAttributes(id).then((fields) => { if (active) setDefinitions(fields); }).catch(() => { if (active) setErrors((current) => ({ ...current, category: "Category fields could not be loaded." })); });
+    if (pathway === "personal") { queueMicrotask(() => { if (active) setDefinitions(personalDefinitions(personalCategories, id)); }); }
+    else void getEffectiveReuseAttributes(id).then((fields) => { if (active) setDefinitions(fields); }).catch(() => { if (active) setErrors((current) => ({ ...current, category: "Category fields could not be loaded." })); });
     return () => { active = false; };
-  }, [categoryIds, data.category]);
+  }, [categoryIds, data.category, pathway, personalCategories]);
   const dirty =
     ready &&
     !blocked &&
@@ -242,7 +256,7 @@ export function ReuseListingForm({
   }
   async function chooseCategory(value: string) {
     let next: CategoryAttribute[] = [];
-    try { if (value) next = await getEffectiveReuseAttributes(categoryIds[value]); }
+    try { if (value) next = pathway === "personal" ? personalDefinitions(personalCategories, categoryIds[value]) : await getEffectiveReuseAttributes(categoryIds[value]); }
     catch { setErrors((current) => ({ ...current, category: "Category fields could not be loaded." })); return; }
     const incompatible = Object.keys(data.attributes).filter(
       (key) =>
@@ -318,7 +332,7 @@ export function ReuseListingForm({
     if (publish && !data.title.trim()) next.title = "Enter a product title.";
     if (publish && data.description.trim().length < 20)
       next.description = "Enter at least 20 characters describing the item.";
-    if (publish && !data.category) next.category = "Choose a configured main category.";
+    if (publish && !data.category) next.category = "Choose a main category.";
     if (publish && !reuseConditions.includes(data.condition))
       next.condition = "Choose a valid condition.";
     if (
@@ -338,7 +352,17 @@ export function ReuseListingForm({
     if (publish && !data.handoverMethods.length)
       next.handoverMethods = "Choose at least one handover method.";
     if (publish && !data.paymentMethods.length)
-      next.paymentMethods = "Choose Cash on Delivery or Safepay.";
+      next.paymentMethods = "Choose an available payment method.";
+    if (publish && pathway === "professional" && !data.handoverMethods.includes("Seller-arranged local delivery"))
+      next.handoverMethods = "Professional RELAY listings require seller delivery.";
+    if (publish && pathway === "professional" &&
+      !(data.paymentMethods.includes("Cash on Delivery") || data.paymentMethods.includes("Safepay")))
+      next.paymentMethods = "Choose COD or Safepay for seller delivery.";
+    if (publish && pathway === "personal" && data.handoverMethods.length && data.paymentMethods.length &&
+      !((data.handoverMethods.includes("Local pickup") || data.handoverMethods.includes("Public-place handover")) && data.paymentMethods.includes("Cash at Handover")) &&
+      !(data.handoverMethods.includes("Seller-arranged local delivery") &&
+        (data.paymentMethods.includes("Cash on Delivery") || data.paymentMethods.includes("Safepay"))))
+      next.paymentMethods = "Choose a payment method that works with an offered handover method.";
     if (publish)
       definitions
         .filter((field) => field.isRequired)
@@ -370,9 +394,7 @@ export function ReuseListingForm({
       classification: data.classification,
       status: original?.status ?? "Active",
       availability: original?.availability ?? "Available",
-      sellerType:
-        original?.sellerType ??
-        "Individual",
+      sellerType: pathway === "personal" ? "Individual" : original?.sellerType ?? "Local Business",
       sellerName:
         original?.sellerName ??
         (storeName || session?.fullName || "Seller"),
@@ -406,7 +428,7 @@ export function ReuseListingForm({
               ? [{ id: crypto.randomUUID(), changedAt: now, askingPrice: price }]
               : []),
       ownerEmail: session?.email,
-      quantity: Number(data.quantity) || 1,
+      quantity: pathway === "personal" ? 1 : Number(data.quantity) || 1,
       lifecycle,
       updatedAt: original?.updatedAt,
       version: original?.version,
@@ -416,14 +438,14 @@ export function ReuseListingForm({
   async function save(lifecycle: "draft" | "published") {
     if (saving || (mode === "edit" && !dirty && lifecycle === "draft")) return;
     if (mode === "edit" && !dirty && lifecycle === "published" && original?.lifecycle === "published") {
-      router.push("/dashboard/reuse/listings");
+      router.push(pathway === "personal" ? "/account/reuse/listings" : "/dashboard/reuse/listings");
       return;
     }
     if (!validate(lifecycle === "published")) return;
     setSaving(true);
     if (mode === "create" && !pendingId.current) { pendingId.current = crypto.randomUUID(); if (session) sessionStorage.setItem(`conflumix:reuse:pending:${session.email.toLowerCase()}`, pendingId.current); }
     try {
-      const result = await persistReuseListing(build(lifecycle), (persisted) => { setOriginal(persisted); }, (imageId, path) => setData((current) => ({ ...current, media: current.media.map((image) => image.id === imageId ? { ...image, objectPath: path } : image) })));
+      const result = await persistReuseListing(build(lifecycle), (persisted) => { setOriginal(persisted); }, (imageId, path) => setData((current) => ({ ...current, media: current.media.map((image) => image.id === imageId ? { ...image, objectPath: path } : image) })), pathway);
       setOriginal(result);
       setData(toForm(result));
       setNotice(
@@ -435,8 +457,8 @@ export function ReuseListingForm({
             ? "RELAY listing changes saved."
             : "RELAY listing published.",
       );
-      if (lifecycle === "published") router.push("/dashboard/reuse/listings");
-      else if (mode === "create") router.replace(`/reuse/sell/${result.id}/edit`);
+      if (lifecycle === "published") router.push(pathway === "personal" ? "/account/reuse/listings" : "/dashboard/reuse/listings");
+      else if (mode === "create") router.replace(pathway === "personal" ? `/account/reuse/listings/${result.id}/edit` : `/reuse/sell/${result.id}/edit`);
       if (lifecycle === "published" && session) sessionStorage.removeItem(`conflumix:reuse:pending:${session.email.toLowerCase()}`);
     } catch (value) {
       setErrors({
@@ -454,7 +476,7 @@ export function ReuseListingForm({
       !dirty ||
       window.confirm("Discard your unsaved changes and leave this form?")
     )
-      router.push("/dashboard/reuse/listings");
+      router.push(pathway === "personal" ? "/account/reuse/listings" : "/dashboard/reuse/listings");
   }
   if (!ready)
     return (
@@ -474,9 +496,9 @@ export function ReuseListingForm({
           <div>
             <Link
               className="button button--primary"
-              href="/dashboard/seller-center/reuse/categories"
+              href={pathway === "personal" ? "/account/reuse/listings" : "/dashboard/seller-center/reuse/categories"}
             >
-              Configure Reuse categories
+              {pathway === "personal" ? "My listings" : "Configure Reuse categories"}
             </Link>
             <Link className="button button--secondary" href="/reuse">
               Return to Reuse
@@ -492,7 +514,7 @@ export function ReuseListingForm({
           <header className="reuse-listing-header">
             <div>
               <p className="section-kicker">
-                RELAY Seller Center
+                {pathway === "personal" ? "Personal RELAY listing" : "RELAY Seller Center"}
               </p>
               <h1>
                 {mode === "create"
@@ -555,7 +577,7 @@ export function ReuseListingForm({
                     value={data.category}
                     onChange={(e) => void chooseCategory(e.target.value)}
                   >
-                    <option value="">Choose a configured category</option>
+                    <option value="">Choose a category</option>
                     {categories.map((value) => (
                       <option key={value}>{value}</option>
                     ))}
@@ -610,8 +632,7 @@ export function ReuseListingForm({
                   ))
                 ) : (
                   <p className="listing-empty">
-                    Choose a configured main category to load its supported
-                    fields.
+                    {pathway === "personal" ? "Choose a RELAY category to load its item fields." : "Choose a configured main category to load its supported fields."}
                   </p>
                 )}
               </Section>
@@ -725,14 +746,14 @@ export function ReuseListingForm({
                     onChange={(e) => update("price", e.target.value)}
                   />
                 </Field>
-                <Field id="quantity" label="Quantity" error={errors.quantity}>
+                {pathway === "professional" && <Field id="quantity" label="Quantity" error={errors.quantity}>
                   <input
                     id="quantity"
                     inputMode="numeric"
                     value={data.quantity}
                     onChange={(e) => update("quantity", e.target.value)}
                   />
-                </Field>
+                </Field>}
                 <label className="reuse-check">
                   <input
                     type="checkbox"
@@ -853,11 +874,11 @@ export function ReuseListingForm({
                 </Field>
                 <fieldset className="reuse-handover">
                   <legend>Handover methods</legend>
-                  {[
+                  {(pathway === "professional" ? ["Seller-arranged local delivery"] : [
                     "Local pickup",
                     "Public-place handover",
                     "Seller-arranged local delivery",
-                  ].map((value) => (
+                  ]).map((value) => (
                     <label key={value}>
                       <input
                         type="checkbox"
@@ -884,7 +905,7 @@ export function ReuseListingForm({
                 </fieldset>
                 <fieldset className="reuse-handover">
                   <legend>Accepted payment methods</legend>
-                  {(["Cash on Delivery", "Safepay"] as const).map((value) => (
+                  {(pathway === "professional" ? ["Cash on Delivery", "Safepay"] as const : ["Cash at Handover", "Cash on Delivery", "Safepay"] as const).map((value) => (
                     <label key={value}>
                       <input
                         type="checkbox"
@@ -897,7 +918,7 @@ export function ReuseListingForm({
                     </label>
                   ))}
                   {errors.paymentMethods && <p id="paymentMethods" className="field-error">{errors.paymentMethods}</p>}
-                  <p>These are seller-declared options. Payment and order checkout are not available for RELAY yet.</p>
+                  <p>{pathway === "professional" ? "Set accurate Shipping & Delivery terms in the RELAY Seller Center before publishing. COD and Safepay appear only when enabled and eligible." : "These are seller-declared choices. Personal-item purchase checkout remains deferred."}</p>
                 </fieldset>
               </Section>
               <div className="reuse-form-actions">
@@ -930,10 +951,7 @@ export function ReuseListingForm({
               <strong>
                 {dirty ? "Unsaved changes" : "No unsaved changes"}
               </strong>
-              <p>
-                Only configured categories appear. Listing values never modify
-                category templates.
-              </p>
+              <p>{pathway === "personal" ? "Choose the item’s category directly. Your listing does not change a shop catalogue." : "Only configured categories appear. Listing values never modify category templates."}</p>
               <dl>
                 <div>
                   <dt>Photos</dt>

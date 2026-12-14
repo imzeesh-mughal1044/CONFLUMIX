@@ -6,6 +6,8 @@ export type ReuseDashboardAnalytics = {
   charts: { weeklyListingActivity: { week: string; count: number }[]; statusDistribution: { label: string; count: number }[]; categoryDistribution: { label: string; count: number }[]; conditionDistribution: { label: string; count: number }[] };
   definitions: { snapshot: string; askingPrice: string; activity: string; categoryAndCondition: string };
   dataQuality: { excludedRows: number; askingPriceSample: number };
+  offerAnalysis?: { submittedNegotiations: number; everAccepted: number; acceptanceRatePercent: number | null; proposalCount: number; medianProposedAmount: string | null; statusDistribution: { label: string; count: number }[]; definition: string };
+  completedTransactions?: { count: number; orderValueSample: number; medianOrderValue: string | null; returnRequestCount: number; medianDaysFromPublication: number | null; timeToSaleSample: number; definition: string };
 };
 
 export async function getReuseDashboardAnalytics(filters: { from?: string; to?: string } = {}): Promise<ReuseDashboardAnalytics> {

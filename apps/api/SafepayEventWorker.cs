@@ -56,6 +56,8 @@ public sealed class SafepayEventWorker(
             await MarkEvent(connection,eventId,"ignored",ct);
             return;
         }
+        if (await ReuseSafepayLifecycle.TryProcessWebhook(connection,safepay,tracker,eventId,ct))
+            return;
         Guid attemptId;
         Guid paymentId;
         Guid orderId;
@@ -194,6 +196,7 @@ public sealed class SafepayEventWorker(
         var safepay=scope.ServiceProvider.GetRequiredService<SafepaySandboxClient>();
         if (db.DataSource is null || !safepay.IsConfigured) return;
         await using var connection=await db.DataSource.OpenConnectionAsync(ct);
+        await ReuseSafepayLifecycle.ProcessDue(connection,safepay,ct);
         Guid orderId;
         Guid attemptId;
         Guid paymentId;

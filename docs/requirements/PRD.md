@@ -445,6 +445,8 @@ The RELAY (Pre-Owned Marketplace) specification referenced by the team is treate
 
 Support the intended seller categories: **Individual**; **Local business or shop**; **Refurbishment or repair shop**; **Lot importer**; **Used-vehicle or property dealer**.
 
+The project lead confirmed that an active ordinary account may list its own personal item directly in RELAY without professional shop onboarding or seller privileges. Professional sellers continue through the existing Seller Center. Both pathways share RELAY discovery and negotiation, while listing ownership remains distinct.
+
 Relevant profile information may include contact details, neighborhood or location, product categories, handover methods, inspection arrangements, and return or exchange policies.
 
 Verification must be **manual or simulated** for the initial release, with understandable states such as **Unverified**, **Basic Verified Citizen**, and **Local Business Verified**. These states must **not** imply an actual government verification integration.
@@ -453,7 +455,7 @@ Verification must be **manual or simulated** for the initial release, with under
 
 Support used, pre-owned, refurbished, and surplus goods; category-specific attributes for electronics, furniture, fashion, vehicles, property, and other agreed categories; condition grades; listing lifecycle; seller dashboards and storefronts; search, filters, and sorting; listing management; CSV/Excel import and export; safe reversible bulk operations; and appropriate deterministic batch rules. **Not every category requires identical attributes.**
 
-RELAY sellers may declare Cash on Delivery and Safepay as accepted payment choices on a listing. Payment choices are separate from pickup, meeting, or delivery arrangements. A declaration does not represent an available checkout, captured payment, or completed order; those require the RELAY transaction workflow.
+RELAY sellers may declare Cash at Handover, Cash on Delivery and Safepay as applicable payment choices on a listing. Payment choices are separate from pickup, meeting, or delivery arrangements. A declaration does not represent an available checkout, captured payment, or completed order; those require the RELAY transaction workflow.
 
 ### 8.3 Offers and Reservations
 
@@ -461,12 +463,12 @@ Support direct offers and counteroffers. After an offer is accepted, implement a
 
 1. An accepted offer temporarily reserves the item.
 2. The reservation prevents conflicting offers or orders according to the agreed reservation policy.
-3. A deadline is established (for example, a configurable 24-hour period).
+3. An accepted offer reserves the item for 24 hours, as approved by the project lead for BE-RUS-05.
 4. If the required checkout or handover scheduling step is not completed before expiration, the reservation is released.
 5. The listing returns to the appropriate active state if still eligible.
 6. State transitions are validated to prevent stale or conflicting operations.
 
-The exact deadline and handling of edge cases remain configurable product decisions unless otherwise resolved by the revised specification (**see DEC-003**).
+The 24-hour deadline is resolved for accepted offers. Reservation cancellation and transaction-dependent edge cases remain for BE-RUS-06/07 (**see DEC-003**).
 
 ### 8.4 Repair and Refurbishment Disclosure
 
@@ -933,7 +935,7 @@ Each requirement lists: **ID**, **Title**, **Description**, **Priority**, **Modu
 
 - *Description:* An accepted offer temporarily reserves the item until a deadline; failure to complete the next required step releases the reservation.
 - *Acceptance criteria:* Acceptance creates a reservation; conflicting offers/orders are prevented per policy; a deadline is set; expiration releases the reservation and restores the listing if eligible; stale/conflicting operations are rejected.
-- *Dependencies/Limitations:* Deadline default and edge cases are TBD (**DEC-003**).
+- *Policy:* Accepted-offer and direct-purchase holds last 24 hours. The buyer may renew once for another 24 hours. Cancellation or expiry releases the item if no purchase completed (**DEC-003**, resolved 2026-12-13).
 
 **FR-RUS-006 — Refurbishment & Repair Disclosure Logger**
 
@@ -988,8 +990,10 @@ Each requirement lists: **ID**, **Title**, **Description**, **Priority**, **Modu
 
 **FR-RUS-016 — Demo checkout and order status**
 
-- *Description:* Support a demonstrative checkout and order status for reuse transactions.
-- *Acceptance criteria:* A simulated order can be created after an accepted offer; status is visible; process is clearly demonstrative.
+- *Description:* Professional RELAY sellers support direct purchase or an accepted-offer purchase with a server-held reservation, mode-aware cart, scoped order lifecycle and seller-configured delivery. The shared TROVE shipping, COD, Safepay Sandbox, order and tracking infrastructure applies to both prices.
+- *Commercial setup:* A professional listing requires valid seller Shipping & Delivery settings, a delivery handover method, and COD or Safepay before it becomes purchasable. Existing listings and accepted-price reservations remain intact while the seller completes setup. Personal-item local collection and cash at handover remain a separate deferred workflow.
+- *Acceptance criteria:* Checkout snapshots agreed price and fulfillment choice, prevents duplicate purchase and stock allocation, exposes participant-scoped order/tracking/handover states, keeps payment collection separate from order completion, and supports cancellation, eligible return/refund resolution and completed-purchase reviews.
+- *Return policy:* Normal professional RELAY requests may be submitted for seven calendar days after confirmed delivery or handover; quality, damage, mismatch and wrong-item claims remain reviewable afterward. Approval and refund completion remain separate decisions. Personal selling has its own rules.
 
 ### 13.4 FORGE — Task & Skill Marketplace (`FR-TSM`)
 
@@ -1545,7 +1549,7 @@ Only unresolved decisions that materially affect product behavior. If a decision
 | --- | --- | --- | --- |
 | DEC-001 | Exact MVP requirement set and release priorities. | Determines what the academic demo must contain vs. defer. | Open |
 | DEC-002 | Role/permission model details (roles, ownership, verification effects). | Drives access control (FR-COM-002, BR-001). | Open |
-| DEC-003 | Reservation deadline default and expiration edge cases. | Affects fairness and lifecycle correctness (FR-RUS-005). | Open |
+| DEC-003 | Accepted offers and direct purchase use a 24-hour reservation; one buyer renewal adds 24 hours. Cancel/expiry release eligible stock, while completed purchase consumes the hold. | Affects fairness and lifecycle correctness (FR-RUS-005). | Resolved 2026-12-13 |
 | DEC-004 | Supported product categories and their attributes per mode. | Underpins listing structure, requirement checks, checklists (FR-NPM-002, FR-RUS-001, FR-DON-003). | Open |
 | DEC-005 | Minimum sample size for price benchmarks and warning generation; benchmark definition details. | Prevents misleading outputs (BR-007, BR-008). | Open |
 | DEC-006 | Data dictionary and definitions of key analytics metrics; availability of weight/monetary data. | Required for consistent analytics (FR-DS, FR-DON-012). | Open |
@@ -1582,3 +1586,7 @@ Only unresolved decisions that materially affect product behavior. If a decision
 
 ## BE-NPM-08 approved refinement (2026-12-10)
 TROVE purchase requires verified available stock, a single store per checkout, complete Pakistan delivery contact/address details, and a seller-configured delivery policy. COD reserves at placement; digital payment is accepted only after provider verification. Buyers can view manual shipment milestones and original/revised delivery estimates; sellers can update guarded fulfillment states. Shared private notifications cover order, payment, stock and fulfillment events, with separate actionable-order badges. Product saves and cart interest are not sales. The implemented contract and remaining verification limits are in [BE_NPM_08_REFINEMENT.md](../database/BE_NPM_08_REFINEMENT.md).
+
+# RELAY direct purchase clarification (2026-12-14)
+
+Opening Buy Now or viewing a checkout quote does not create a reservation or change listing availability. A buyer may explicitly reserve an eligible professional RELAY item for 24 hours, or negotiate where enabled. Direct checkout validates the current price and availability at final order confirmation. An accepted-offer hold retains its agreed price. Seller order sections reflect persisted payment, fulfillment and completion states; delivered orders become completed. Order drafts are not a persisted commercial order state.

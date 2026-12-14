@@ -1,5 +1,17 @@
 # CONFLUMIX - Repository Structure
 
+## RELAY checkout and seller orders (2026-12-14)
+
+`apps/api/ReuseCheckoutEndpoints.cs` supports read-only direct listing quotes and atomic direct order confirmation alongside accepted-offer reservation checkout. `apps/web/src/components/reuse/reuse-detail-page.tsx` separates Buy Now, Reserve and Negotiate; `reuse-checkout-page.tsx` handles both checkout modes. `reuse-orders-page.tsx` shares TROVE order layout patterns. No migration was required. [Evidence](database/BE_RUS_07_VERIFICATION.md).
+
+## RELAY fulfillment presentation (2026-12-13)
+
+`components/reuse/reuse-shipment-panel.tsx` is the shared seller-action and buyer-progress component for RELAY order detail and dedicated tracking pages. `ReuseShipmentEndpoints.cs` reads the Safepay-created shipment estimate and links seller milestone notifications to buyer tracking. No schema or new service was added. [Evidence](database/BE_RUS_07_VERIFICATION.md).
+
+## Professional RELAY checkout correction (2026-12-13)
+
+`ReuseCheckoutEndpoints`, `ReuseReservationEndpoints` and `ReuseOfferEndpoints` now enforce delivery and seller shipping/payment setup before new professional purchases. `ReuseListingEndpoints` validates new publication and provides a scoped commercial-settings repair action for older active/reserved listings. The existing `TroveShippingEndpoints` and shared `TroveShippingPage` serve RELAY seller settings. The RELAY checkout and management components present eligible COD/Safepay choices and seller setup actions. No migration or separate payment engine was added. [Evidence](database/BE_RUS_06_VERIFICATION.md).
+
 ## Shared notifications (2026-12-12)
 
 `apps/api/NotificationEndpoints.cs` serves recipient-scoped private notifications across modes. `apps/web/src/services/notifications.ts` supplies a shared unread polling snapshot to the header and Seller Center; `components/account/notification-bell.tsx` and `notifications-page.tsx` render persisted records. Historical FORGE null-mode records are classified on read. [Contract and verification](database/SHARED_NOTIFICATION_HANDOVER.md).
@@ -245,3 +257,7 @@ The publisher dashboard links a positive persisted proposal count to the UUID-ba
 The 2026-12-11 RELAY listing refinement adds `payment_methods` to the private listing record and create/edit API. The form adapts this field as seller-declared COD/Safepay options and uses the existing media order endpoint for photo cover/order changes. RELAY checkout remains a separate unimplemented workflow.
 
 2026-12-12 RELAY chart presentation: apps/web now depends on Recharts for the shared RELAY seller analytics panel; four persisted listing datasets and their API/Python ownership boundaries are unchanged. See [BE-RUS-03 verification](database/BE_RUS_03_VERIFICATION.md).
+
+2026-12-12 BE-RUS-05: `apps/api/ReuseOfferEndpoints.cs` and `ReuseReservationExpiryService.cs` add one RELAY negotiation and expiry path. The existing `ReuseListingEndpoints.cs` now maps professional and direct account listing routes. `apps/web/src/services/reuse-offer-api.ts` and the shared listing API adapter feed personal account routes, professional offer inbox and public offer pages. `services/analytics/src/reuse_seller.py` computes authorized offer observations. Hosted migration `20261212170000_be_rus_05_personal_selling_negotiation.sql` extends private ownership and event tables. See [verification](database/BE_RUS_05_VERIFICATION.md).
+
+2026-12-13 BE-RUS-06/07: API `ReuseCart`, `Reservation`, `Checkout`, `Order`, `SafepayLifecycle`, `Shipment`, `Handover`, `Return` and `Review` endpoint modules add professional RELAY commerce using shared cart, payment, shipment and return records. Two private hosted migrations extend these tables and event histories. Web `reuse-commerce-api.ts` and the shared cart plus RELAY buyer/seller pages consume server-owned records. Python `reuse_seller.py` computes completed-order indicators from seller-scoped API extraction. See [purchase](database/BE_RUS_06_VERIFICATION.md) and [post-purchase](database/BE_RUS_07_VERIFICATION.md) verification.

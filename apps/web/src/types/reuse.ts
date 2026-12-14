@@ -84,6 +84,8 @@ export type ReuseListing = {
   availability: ReuseAvailability;
   sellerType: ReuseSellerType;
   sellerName: string;
+  sellerPathway?: "professional" | "personal";
+  sellerUserId?: string | null;
   sellerVerification: ReuseVerification;
   image?: string;
   media: ReuseMedia[];
@@ -99,7 +101,8 @@ export type ReuseListing = {
   attributes: ReuseAttribute[];
   sellerNotes?: string;
   handoverMethods: string[];
-  paymentMethods?: ("Cash on Delivery" | "Safepay")[];
+  paymentMethods?: ("Cash on Delivery" | "Safepay" | "Cash at Handover")[];
+  commercialReady?: boolean;
   repairHistory: ReuseRepairDisclosure[];
   priceHistory: ReusePriceHistory[];
   ownerEmail?: string;

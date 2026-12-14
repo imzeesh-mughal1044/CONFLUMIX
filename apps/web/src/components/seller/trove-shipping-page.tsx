@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useEffect,useState,type FormEvent } from "react";
 import { PublicShell } from "@/components/public/public-shell";
-import { getTroveShipping,listTroveShippingCities,saveTroveShipping } from "@/services/trove-commerce-api";
+import { commerceRequest,getTroveShipping,listTroveShippingCities,saveTroveShipping,type ShippingPolicy } from "@/services/trove-commerce-api";
 
 type Form={method:"seller_delivery"|"courier";coverage:"city"|"selected_cities"|"pakistan";
  selectedCityIds:string[];processingMinDays:number;processingMaxDays:number;
@@ -10,12 +10,18 @@ type Form={method:"seller_delivery"|"courier";coverage:"city"|"selected_cities"|
 const empty:Form={method:"seller_delivery",coverage:"pakistan",selectedCityIds:[],
  processingMinDays:1,processingMaxDays:2,transitMinDays:2,transitMaxDays:5,
  deliveryCharge:0,freeDelivery:true,version:0};
-export function TroveShippingPage(){
+export function TroveShippingPage({marketplace="trove"}:{marketplace?:"trove"|"reuse"}){
+ const reuse=marketplace==="reuse";
+ const savePolicy=(value:Required<Omit<ShippingPolicy,"configured">>)=>reuse?
+   commerceRequest<{version:number}>("/api/seller/reuse/shipping",{method:"PUT",body:JSON.stringify(value)}):saveTroveShipping(value);
  const [form,setForm]=useState<Form>(empty),[cities,setCities]=useState<{id:string;name:string}[]>([]);
  const [loading,setLoading]=useState(true),[busy,setBusy]=useState(false),[error,setError]=useState("");
  const [configured,setConfigured]=useState(false);
  const [notice,setNotice]=useState("");
- useEffect(()=>{let live=true;Promise.all([getTroveShipping(),listTroveShippingCities()])
+ useEffect(()=>{let live=true;Promise.all(marketplace==="reuse"?[
+   commerceRequest<ShippingPolicy>("/api/seller/reuse/shipping"),
+   commerceRequest<{id:string;name:string}[]>("/api/seller/reuse/shipping/cities")]:[
+   getTroveShipping(),listTroveShippingCities()])
    .then(([value,options])=>{if(!live)return;setCities(options);setConfigured(value.configured);if(value.configured)setForm({
      method:value.method??"seller_delivery",coverage:value.coverage??"pakistan",
      selectedCityIds:value.selectedCityIds??[],processingMinDays:value.processingMinDays??1,
@@ -23,18 +29,18 @@ export function TroveShippingPage(){
      transitMaxDays:value.transitMaxDays??5,deliveryCharge:value.deliveryCharge??0,
      freeDelivery:value.freeDelivery??false,version:value.version??0});})
    .catch(cause=>{if(live)setError(cause instanceof Error?cause.message:"Shipping settings unavailable.");})
-   .finally(()=>{if(live)setLoading(false)});return()=>{live=false}},[]);
+   .finally(()=>{if(live)setLoading(false)});return()=>{live=false}},[marketplace]);
  const set=<K extends keyof Form>(key:K,value:Form[K])=>setForm(current=>({...current,[key]:value}));
  async function submit(event:FormEvent<HTMLFormElement>){
    event.preventDefault();if(busy)return;setBusy(true);setError("");setNotice("");
-   try{const result=await saveTroveShipping({...form,deliveryCharge:form.freeDelivery?0:form.deliveryCharge});
+   try{const result=await savePolicy({...form,deliveryCharge:form.freeDelivery?0:form.deliveryCharge});
      set("version",result.version);setConfigured(true);setNotice("Delivery settings saved. New checkout quotes use these terms.");}
    catch(cause){setError(cause instanceof Error?cause.message:"Could not save shipping settings.");}
    finally{setBusy(false)}
  }
  return <PublicShell><main className="page-container shipping-page">
-   <header className="shipping-page__hero"><div><Link href="/dashboard/new-products">← Seller dashboard</Link>
-     <p className="section-kicker">TROVE Seller Center</p><h1>Shipping &amp; Fulfillment</h1>
+   <header className="shipping-page__hero"><div><Link href={reuse?"/dashboard/reuse":"/dashboard/new-products"}>← Seller dashboard</Link>
+     <p className="section-kicker">{reuse?"RELAY":"TROVE"} Seller Center</p><h1>Shipping &amp; Fulfillment</h1>
      <p>Set honest delivery commitments for new orders. Existing order snapshots stay as recorded.</p></div></header>
    {error&&<p className="trove-commerce__error" role="alert">{error}</p>}
    {notice&&<p className="management-result" role="status">{notice}</p>}

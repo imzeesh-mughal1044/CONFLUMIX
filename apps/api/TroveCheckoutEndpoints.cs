@@ -294,6 +294,8 @@ public static class TroveCheckoutEndpoints
                     "trove_order",orderId,$"/new-products/checkout/result?orderId={orderId}",
                     $"order:{orderId}:buyer:placed",ct);
             }
+            // A shared cart may also hold RELAY items. Preserve those lines in the
+            // active cart while recording this TROVE cart as converted.
             await using (var converted=new NpgsqlCommand("""
                 UPDATE app.cart SET status='converted',updated_at=now()
                 WHERE buyer_user_id=@buyer AND status='active'
@@ -301,6 +303,24 @@ public static class TroveCheckoutEndpoints
             {
                 converted.Parameters.AddWithValue("buyer",buyerId);
                 await converted.ExecuteNonQueryAsync(ct);
+            }
+            await using (var carry=new NpgsqlCommand("""
+                WITH new_cart AS (
+                    INSERT INTO app.cart(buyer_user_id,status)
+                    SELECT @buyer,'active'
+                    WHERE EXISTS (
+                        SELECT 1 FROM app.cart_item ci JOIN app.cart c ON c.id=ci.cart_id
+                        WHERE c.buyer_user_id=@buyer AND c.status='converted'
+                          AND ci.reuse_listing_id IS NOT NULL)
+                    RETURNING id)
+                UPDATE app.cart_item ci SET cart_id=(SELECT id FROM new_cart)
+                FROM app.cart c WHERE c.id=ci.cart_id AND c.buyer_user_id=@buyer
+                  AND c.status='converted' AND ci.reuse_listing_id IS NOT NULL
+                  AND EXISTS(SELECT 1 FROM new_cart)
+                """,connection,tx))
+            {
+                carry.Parameters.AddWithValue("buyer",buyerId);
+                await carry.ExecuteNonQueryAsync(ct);
             }
             await tx.CommitAsync(ct);
             if (request.PaymentMethod=="safepay_sandbox")
@@ -470,7 +490,7 @@ public static class TroveCheckoutEndpoints
                         (promotion.discount_type<>'fixed' OR promotion.discount_value<p.price)
                 ) SELECT name,price FROM candidate WHERE (SELECT count(*) FROM candidate)=1
             ) offer ON ci.variant_id IS NULL
-            WHERE c.buyer_user_id=@buyer AND c.status='active'
+            WHERE c.buyer_user_id=@buyer AND c.status='active' AND ci.listing_id IS NOT NULL
               AND (ci.variant_id IS NULL OR v.id IS NOT NULL)
             ORDER BY p.id,ci.id {lockClause}
             """,connection,tx);
@@ -492,7 +512,7 @@ public static class TroveCheckoutEndpoints
     {
         await using var command=new NpgsqlCommand("""
             SELECT count(*) FROM app.cart c JOIN app.cart_item ci ON ci.cart_id=c.id
-            WHERE c.buyer_user_id=@buyer AND c.status='active'
+            WHERE c.buyer_user_id=@buyer AND c.status='active' AND ci.listing_id IS NOT NULL
             """,connection,tx);
         command.Parameters.AddWithValue("buyer",buyer);
         return Convert.ToInt32(await command.ExecuteScalarAsync(ct));
