@@ -17,7 +17,9 @@ const money = new Intl.NumberFormat("en-PK", { style: "currency", currency: "PKR
 const date = new Intl.DateTimeFormat("en-PK", { day: "numeric", month: "short", year: "numeric" });
 type PageState = "loading" | "permission" | "ready" | "error";
 
-export function ManageReuseListings() {
+export function ManageReuseListings({ pathway = "professional" }: { pathway?: ReusePathway }) {
+  const personal = pathway === "personal";
+  const createHref = personal ? "/account/reuse/listings/new" : "/reuse/sell/new";
   const pathname = usePathname();
   const router = useRouter();
   const params = useSearchParams();
@@ -26,6 +28,9 @@ export function ManageReuseListings() {
   const [categories, setCategories] = useState<{ id: string; name: string }[]>([]);
   const [total, setTotal] = useState(0);
   const [counts, setCounts] = useState<ReuseManagementCounts | null>(null);
+  const [commercialSetup, setCommercialSetup] = useState<{ shippingConfigured: boolean; checkoutSetupNeeded: number } | null>(null);
+  const [configureId, setConfigureId] = useState("");
+  const [paymentChoice, setPaymentChoice] = useState<("cod" | "safepay")[]>([]);
   const [view, setView] = useState<"list" | "grid">("list");
   const [busy, setBusy] = useState("");
   const [notice, setNotice] = useState("");
@@ -49,12 +54,12 @@ export function ManageReuseListings() {
     } catch (cause) {
       setState(cause instanceof ReuseApiError && cause.status === 403 ? "permission" : "error");
     }
-  }, [params, pathname, router, page, sort]);
+  }, [params, pathname, router, page, sort, pathway]);
 
   useEffect(() => {
     queueMicrotask(() => void load());
   }, [load]);
-  useEffect(() => { getCategoryConfiguration("reuse").then((config) => setCategories(categoryOptions(config))).catch(() => {}); }, []);
+  useEffect(() => { if (personal) getPersonalReuseCategories().then(setCategories).catch(() => {}); else getCategoryConfiguration("reuse").then((config) => setCategories(categoryOptions(config))).catch(() => {}); }, [personal]);
 
   const query = params.get("q")?.trim() ?? "";
   const status = params.get("section") ?? "all";
@@ -78,21 +83,41 @@ export function ManageReuseListings() {
   async function act(item: ReuseListing, action: "publish" | "deactivate" | "reactivate" | "remove") {
     if (busy || !window.confirm(action === "remove" ? `Remove the unused draft ${item.title}? This withdraws it from your workspace while preserving its audit record.` : `${action} ${item.title}?`)) return;
     setBusy(item.id); setNotice("");
-    try { if (action === "remove") await removeReuseDraft(item.id, item.version ?? 1); else await changeReuseListingStatus(item.id, item.version ?? 1, action); await load(); setNotice("Listing updated."); }
+    try { if (action === "remove") await removeReuseDraft(item.id, item.version ?? 1, pathway); else await changeReuseListingStatus(item.id, item.version ?? 1, action, pathway); await load(); setNotice("Listing updated."); }
     catch (cause) { setNotice(cause instanceof Error ? cause.message : "Listing could not be updated."); }
+    finally { setBusy(""); }
+  }
+  const configuring = records.find(item => item.id === configureId);
+  function openCommercialSettings(item: ReuseListing) {
+    setConfigureId(item.id);
+    setPaymentChoice([
+      ...(item.paymentMethods?.includes("Cash on Delivery") ? ["cod" as const] : []),
+      ...(item.paymentMethods?.includes("Safepay") ? ["safepay" as const] : []),
+    ]);
+    setNotice("");
+  }
+  async function saveCommercialSettings() {
+    if (!configuring || !commercialSetup?.shippingConfigured || !paymentChoice.length || busy) return;
+    setBusy(configuring.id); setNotice("");
+    try {
+      await saveReuseCommercialSettings(configuring.id, configuring.version ?? 1, paymentChoice);
+      setConfigureId("");
+      await load();
+      setNotice("Delivery payment options saved. Existing reservations and agreed prices were kept.");
+    } catch (cause) { setNotice(cause instanceof Error ? cause.message : "Purchase settings could not be saved."); }
     finally { setBusy(""); }
   }
 
   if (state === "loading") return <PublicShell><div className="reuse-management page-container"><SkeletonTable columns={6} label="Loading your Reuse listings"/></div></PublicShell>;
-  if (state === "permission") return <PublicShell><Boundary title="Reuse seller access required" text="This account has not started Reuse seller setup." href="/become-a-seller" action="Start seller setup" /></PublicShell>;
+  if (state === "permission") return <PublicShell><Boundary title={personal ? "Account access required" : "Reuse seller access required"} text={personal ? "This account cannot manage personal RELAY listings." : "This account has not started Reuse seller setup."} href={personal ? "/account/profile" : "/become-a-seller"} action={personal ? "View profile" : "Start seller setup"} /></PublicShell>;
   if (state === "error") return <PublicShell><Boundary title="Listings could not be loaded" text="Saved RELAY listings remain in your account. Try again when the API is available." onRetry={() => { setState("loading"); void load(); }} /></PublicShell>;
 
   return (
     <PublicShell>
       <main className="reuse-management page-container">
         <header className="reuse-management__header">
-          <div><p className="section-kicker">Reuse Seller Center</p><h1>Manage Reuse Listings</h1><p>Search and review only the Reuse listings owned by the current shared seller account.</p></div>
-          <Link className="button button--primary" href="/reuse/sell/new">Create Reuse listing</Link>
+          <div><p className="section-kicker">{personal ? "Your account · RELAY" : "Reuse Seller Center"}</p><h1>{personal ? "My Listings" : "Manage Reuse Listings"}</h1><p>Search and review only the RELAY listings owned by this {personal ? "account" : "shop"}.</p></div>
+          <div className="reuse-management__header-actions"><Link className="button button--secondary" href={personal ? "/account/reuse/incoming-offers" : "/dashboard/reuse/offers"}>Incoming offers</Link><Link className="button button--primary" href={createHref}>Create Reuse listing</Link></div>
         </header>
         {notice && <p className="management-result" role="status">{notice}</p>}
         <nav className="management-sections" aria-label="Listing sections">{([['all','All Listings'],['published','Published'],['drafts','Drafts'],['reserved','Reserved'],['sold','Sold'],['deactivated','Deactivated']] as const).map(([id,label]) => <button key={id} type="button" aria-current={status === id ? "page" : undefined} className={status === id ? "is-active" : ""} onClick={() => update({ section: id === "all" ? undefined : id })}>{label} <span>{counts ? counts[id] : "—"}</span></button>)}</nav>
@@ -115,7 +140,7 @@ export function ManageReuseListings() {
 
         <section className="reuse-management-results" aria-labelledby="listing-results-title">
           <div className="dashboard-section-title"><div><p className="section-kicker">Current records</p><h2 id="listing-results-title">Your Reuse listings</h2></div><p>Condition, listing status, and availability are separate fields.</p></div>
-          {visible.length ? <div className={view === "grid" ? "reuse-management-list reuse-management-list--grid" : "reuse-management-list"}>{visible.map((item) => <ListingRow key={item.id} item={item} onAction={act} busy={busy === item.id} />)}</div> : <div className="reuse-management-empty"><h3>{counts?.all ? "No listings match these filters" : "No Reuse listings yet"}</h3><p>{counts?.all ? "Clear or change the active filters to see other seller records." : "Create a draft or published listing to begin managing it here."}</p>{!counts?.all && <Link className="button button--primary" href="/reuse/sell/new">Create listing</Link>}</div>}
+          {visible.length ? <div className={view === "grid" ? "reuse-management-list reuse-management-list--grid" : "reuse-management-list"}>{visible.map((item) => <ListingRow key={item.id} item={item} onAction={act} onConfigure={openCommercialSettings} busy={busy === item.id} pathway={pathway} />)}</div> : <div className="reuse-management-empty"><h3>{counts?.all ? "No listings match these filters" : "No Reuse listings yet"}</h3><p>{counts?.all ? "Clear or change the active filters to see other seller records." : "Create a draft or published listing to begin managing it here."}</p>{!counts?.all && <Link className="button button--primary" href={createHref}>Create listing</Link>}</div>}
           {total > pageSize && <nav className="reuse-pagination" aria-label="Listing pages"><button type="button" disabled={page === 1} onClick={() => setPage(page - 1)}>Previous</button><span>Page {page} of {pageCount}</span><button type="button" disabled={page === pageCount} onClick={() => setPage(page + 1)}>Next</button></nav>}
         </section>
 
@@ -124,7 +149,7 @@ export function ManageReuseListings() {
   );
 }
 
-function ListingRow({ item, onAction, busy }: { item: ReuseListing; onAction: (item: ReuseListing, action: "publish" | "deactivate" | "reactivate" | "remove") => void; busy: boolean }) {
+function ListingRow({ item, onAction, onConfigure, busy, pathway }: { item: ReuseListing; onAction: (item: ReuseListing, action: "publish" | "deactivate" | "reactivate" | "remove") => void; onConfigure: (item: ReuseListing) => void; busy: boolean; pathway: ReusePathway }) {
   const image = item.media[0];
   const editable = item.lifecycle === "draft" || item.status === "Active";
   return <article className="reuse-management-row"><div className="reuse-management-row__image">{image?.src ? <Image src={image.src} alt={image.alt} fill sizes="80px" unoptimized /> : <span>No image</span>}</div><div className="reuse-management-row__main"><div><span className="reuse-management-status">{item.lifecycle === "draft" ? "Draft" : item.status === "Removed" ? "Deactivated" : item.status}</span><span>{item.availability}</span></div><h3>{item.title || "Untitled listing"}</h3><p>{item.category} · {item.condition} · {item.negotiable ? "Negotiable" : "Fixed price"}</p></div><dl><div><dt>Asking price</dt><dd>{money.format(item.askingPrice)}</dd></div><div><dt>Listed</dt><dd><time dateTime={item.createdAt}>{date.format(new Date(item.createdAt))}</time></dd></div></dl><div className="reuse-management-row__actions">{item.status === "Active" && <Link href={`/reuse/${item.id}`}>View listing</Link>}{editable ? <Link href={`/reuse/sell/${item.id}/edit`}>{item.lifecycle === "draft" ? "Continue draft" : "Edit listing"}</Link> : null}{item.lifecycle === "draft" && <><button type="button" disabled={busy} onClick={() => onAction(item, "publish")}>Publish</button><button type="button" disabled={busy} onClick={() => onAction(item, "remove")}>Remove draft</button></>}{item.status === "Active" && <button type="button" disabled={busy} onClick={() => onAction(item, "deactivate")}>Deactivate</button>}{item.status === "Removed" && <button type="button" disabled={busy} onClick={() => onAction(item, "reactivate")}>Reactivate</button>}</div></article>;

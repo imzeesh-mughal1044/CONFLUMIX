@@ -30,7 +30,7 @@ export function ReuseAnalyticsPanel({ full = false }: { full?: boolean }) {
   const snapshot = data?.snapshot;
   return <section className="reuse-insights" aria-labelledby="reuse-insights-title" aria-busy={loading}>
     <div className="dashboard-section-title"><div><p className="section-kicker">Recorded listing activity</p><h2 id="reuse-insights-title">RELAY seller analytics</h2></div>{!full && <Link href="/dashboard/reuse/analytics">View analytics</Link>}</div>
-    <p className="reuse-insights__description">Current listing states and asking prices are seller scoped. Date filters apply to listing creation activity only; asking prices are not sale value.</p>
+    <p className="reuse-insights__description">Current listing states and asking prices are seller scoped. Date filters apply to listing activity and completed transactions; asking prices are not sale value.</p>
     <form className="reuse-insights__filters" onSubmit={(event) => { event.preventDefault(); if (from && to && from > to) { setError("From date must be on or before To date."); return; } const filters = { from: from || undefined, to: to || undefined }; setApplied(filters); void load(filters); }}>
       <label>From date<input type="date" value={from} max={to || undefined} onChange={(event) => setFrom(event.target.value)} /></label>
       <label>To date<input type="date" value={to} min={from || undefined} onChange={(event) => setTo(event.target.value)} /></label>
@@ -45,13 +45,23 @@ export function ReuseAnalyticsPanel({ full = false }: { full?: boolean }) {
       <Kpi label="Average asking price" value={snapshot ? money(snapshot.averageAskingPrice) : "—"} detail={snapshot ? `${snapshot.askingPriceSample} active price observations` : "Active listings only"} />
       <Kpi label="Median asking price" value={snapshot ? money(snapshot.medianAskingPrice) : "—"} detail="Active listings only" />
     </div>
+    <div className="reuse-insights__kpis" aria-label="Negotiation analysis indicators">
+      <Kpi label="Negotiations submitted" value={data?.offerAnalysis ? data.offerAnalysis.submittedNegotiations.toLocaleString("en-PK") : "—"} detail="Distinct seller negotiations" />
+      <Kpi label="Offers accepted at least once" value={data?.offerAnalysis ? data.offerAnalysis.everAccepted.toLocaleString("en-PK") : "—"} detail="Agreement, not a completed sale" />
+      <Kpi label="Offer acceptance rate" value={data?.offerAnalysis?.acceptanceRatePercent === null || !data?.offerAnalysis ? "No observations" : `${data.offerAnalysis.acceptanceRatePercent}%`} detail="Accepted / submitted negotiations" />
+    </div>
+    <div className="reuse-insights__kpis" aria-label="Completed transaction indicators">
+      <Kpi label="Completed purchases" value={data?.completedTransactions ? data.completedTransactions.count.toLocaleString("en-PK") : "—"} detail="Delivered or handed over" />
+      <Kpi label="Median completed order value" value={data?.completedTransactions ? money(data.completedTransactions.medianOrderValue) : "—"} detail="Includes delivery, not settled revenue" />
+      <Kpi label="Median time to sale" value={data?.completedTransactions?.medianDaysFromPublication == null ? "No observations" : `${data.completedTransactions.medianDaysFromPublication} days`} detail="Publication to completion" />
+    </div>
     <div className="reuse-insights__charts">
       <ActivityChart points={data?.charts.weeklyListingActivity ?? []} message={error ? "Analytics unavailable" : loading ? "Loading observations…" : "No listings recorded for this period"} />
       <StatusChart rows={data?.charts.statusDistribution ?? []} message={error ? "Analytics unavailable" : "No listing states recorded"} />
       <CategoryChart rows={data?.charts.categoryDistribution ?? []} message={error ? "Analytics unavailable" : "No active listings recorded"} />
       <ConditionChart rows={data?.charts.conditionDistribution ?? []} message={error ? "Analytics unavailable" : "No active conditions recorded"} />
     </div>
-    {full && <p className="reuse-insights__footnote">{data?.definitions.activity ?? "Listing activity is grouped by Pakistan-local week."} {data?.definitions.askingPrice ?? "Asking prices are not completed transaction values."} Completed resale, negotiation, reservation, and time-to-sale analysis await authoritative RELAY transaction workflows.</p>}
+    {full && <p className="reuse-insights__footnote">{data?.definitions.activity ?? "Listing activity is grouped by Pakistan-local week."} {data?.definitions.askingPrice ?? "Asking prices are not completed transaction values."} {data?.offerAnalysis?.definition ?? "Offer analysis requires persisted negotiation records."} {data?.completedTransactions?.definition ?? "Completed transaction analysis requires persisted records."} Return requests in this period: {data?.completedTransactions?.returnRequestCount ?? "—"}.</p>}
   </section>;
 }
 

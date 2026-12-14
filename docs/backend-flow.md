@@ -257,6 +257,10 @@ health, authenticated import/bulk previews, export, import-quality gateway and
 seller dashboard analytics passed read-only checks. Import execution and
 rollback persistence remain unverified.
 
+## BE-RUS-05 personal selling and offers (2026-12-12)
+
+Authenticated `/api/account/reuse/listings` reuses the existing RELAY authoring service with direct `owner_user_id` ownership; professional `/api/seller/reuse/listings` still requires active seller participation, store and category setup. The same public discovery and private media proxy include eligible personal listings. `/api/reuse/offers` resolves buyer and owner server-side, stores ordered negotiation events, and enforces turn, version and listing row-lock checks. Acceptance atomically creates one 24-hour reservation; `ReuseReservationExpiryService` releases it and records expiry. Notification writes share the transaction. The seller analytics gateway sends only owner-scoped offer rows to Python. See [BE-RUS-05 verification](database/BE_RUS_05_VERIFICATION.md).
+
 
 ## BE-NPM-08 refinement (2026-12-10)
 Authenticated buyer checkout rechecks stock, seller exclusion, single-store cart, coverage, shipping policy version and total inside a serializable transaction. COD creates a shipment; Safepay creates one only after verified payment. Seller shipment transitions and notifications are version/ownership guarded. Private address, notification, saved-product, shipping and shipment routes are in `apps/api`; endpoint contracts and limits are in [BE_NPM_08_REFINEMENT.md](database/BE_NPM_08_REFINEMENT.md).

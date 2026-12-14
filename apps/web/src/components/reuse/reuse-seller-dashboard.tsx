@@ -10,7 +10,6 @@ import { getOwnReuseStore, SellerApiError, updateOwnStore, uploadStoreMedia, typ
 import { readReuseOffers, reuseOfferEvent } from "@/services/reuse-offers";
 import { listManagedReuseListings, type ReuseManagementCounts } from "@/services/reuse-listing-api";
 import { getCategoryConfiguration } from "@/services/category-configuration";
-import type { ReuseListing, ReuseOffer } from "@/types/reuse";
 import { ReuseAnalyticsPanel } from "./reuse-analytics-panel";
 
 type DashboardState =
@@ -24,9 +23,13 @@ type DashboardState =
       store: SellerStore;
       configured: boolean;
       categories: string[];
-      listings: ReuseListing[];
+      listings: { id: string; title: string; status: string; category: string; createdAt: string; updatedAt: string; lifecycle: "draft" | "published" }[];
       listingCounts: ReuseManagementCounts;
-      offers: ReuseOffer[];
+      operations: {
+        offers: { open: number; accepted: number } | null;
+        reservations: number | null;
+        orders: ReuseOrderListSummary | null;
+      };
     }
   | { kind: "error" };
 
@@ -57,6 +60,10 @@ export function ReuseSellerDashboard() {
       const [configuration, profile, managed] = await Promise.all([getCategoryConfiguration("reuse"), readAuthProfile(), listManagedReuseListings({ page: 1, pageSize: 5 }, session.email, session.fullName || "Seller")]);
       const selectedCategories = configuration.taxonomy.flatMap((parent) =>
         configuration.configuration.categoryIds.includes(parent.id) ? [parent.name] : []);
+      const categoryNames = new Map([
+        ...configuration.taxonomy.map((item) => [item.id, item.name] as const),
+        ...configuration.configuration.customCategories.map((item) => [item.id, item.name] as const),
+      ]);
       setState({
         kind: "ready",
         session,
@@ -123,8 +130,7 @@ function DashboardContent({ state }: { state: Extract<DashboardState, { kind: "r
     active: state.listingCounts.published,
     drafts: state.listingCounts.drafts,
     reserved: state.listingCounts.reserved,
-    pendingOffers: state.offers.filter((offer) => offer.status === "pending").length,
-  }), [state.listingCounts, state.offers]);
+  }), [state.listingCounts]);
   const recent = useMemo(
     () => [...state.listings].sort((a, b) => (b.updatedAt ?? b.createdAt).localeCompare(a.updatedAt ?? a.createdAt)).slice(0, 5),
     [state.listings],
@@ -169,6 +175,7 @@ function DashboardContent({ state }: { state: Extract<DashboardState, { kind: "r
             <Metric label="Sold listings" value={state.listingCounts.sold} detail="Transaction-driven status" href="/dashboard/reuse/listings?section=sold" />
             <Metric label="Deactivated listings" value={state.listingCounts.deactivated} detail="Withdrawn from public view" href="/dashboard/reuse/listings?section=deactivated" />
           </div>
+          {Object.values(state.operations).some((value) => value === null) && <p role="status">Some live transaction counts are unavailable. Refresh to retry; unavailable values are shown as —.</p>}
         </section>
 
         <ReuseAnalyticsPanel />
@@ -180,7 +187,7 @@ function DashboardContent({ state }: { state: Extract<DashboardState, { kind: "r
             </Panel>
           </div>
           <aside className="dashboard-stack">
-            <Panel kicker="Offers" title="Offer activity"><p className="dashboard-empty">{summary.pendingOffers ? `${summary.pendingOffers} pending offer${summary.pendingOffers === 1 ? "" : "s"} in this browser's prototype records.` : "No pending offers are recorded in this browser."} Offer counts are separate from persisted listing analytics.</p></Panel>
+            <Panel kicker="Offers" title="Offer activity"><p className="dashboard-empty">{state.operations.offers === null ? "Live offer activity is unavailable. Refresh to retry." : state.operations.offers.open ? `${state.operations.offers.open} open professional negotiation${state.operations.offers.open === 1 ? "" : "s"} need a response or buyer action.` : "No open professional negotiations are recorded."} Accepted agreements remain separate from completed orders and payment.</p><Link href="/dashboard/reuse/offers">Review offers</Link></Panel>
             <Panel kicker="Next steps" title="Manage your store" action={<Link href="/dashboard/seller-center/reuse/categories">Categories</Link>}><p className="dashboard-empty">Update your store details and configured RELAY categories as your inventory changes.</p></Panel>
           </aside>
         </div>

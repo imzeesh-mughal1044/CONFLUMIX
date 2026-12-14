@@ -10,9 +10,11 @@ public static class ReusePublicListingEndpoints
     {
         app.MapGet("/api/reuse/listings/{id:guid}", Get);
         app.MapGet("/api/reuse/listings/{id:guid}/images/{mediaId:guid}", Image);
+        app.MapGet("/api/reuse/personal-sellers/{userId:guid}", PersonalSeller);
     }
 
-    private static async Task<IResult> Get(Guid id, ConflumixDatabase db, CancellationToken ct)
+    private static async Task<IResult> Get(Guid id, ConflumixDatabase db,
+        SafepaySandboxClient safepay, CancellationToken ct)
     {
         if (db.DataSource is null) return Results.Problem(statusCode: 503);
         await using var connection = await db.DataSource.OpenConnectionAsync(ct);
@@ -22,13 +24,18 @@ public static class ReusePublicListingEndpoints
                    l.accessories,l.defects,l.attributes::text,l.seller_notes,l.quantity,l.negotiable,l.handover_methods,
                    locality.name,category.name,custom.name,store.name,seller.seller_type,l.created_at,l.updated_at,l.payment_methods,participation.verification_status
             from app.reuse_listing l
-            join app.seller_profile seller on seller.id=l.seller_profile_id
-            join app.seller_participation participation on participation.seller_profile_id=seller.id and participation.mode='reuse' and participation.status='active'
-            join app.store store on store.seller_profile_id=seller.id and store.mode='reuse' and store.status='active'
+            left join app.seller_profile seller on seller.id=l.seller_profile_id
+            left join app.seller_participation participation on participation.seller_profile_id=seller.id and participation.mode='reuse' and participation.status='active'
+            left join app.store store on store.seller_profile_id=seller.id and store.mode='reuse' and store.status='active'
+            left join app.store_shipping_policy policy on policy.store_id=store.id
+            left join app.app_user personal on personal.id=l.owner_user_id and personal.status='active'
+            left join app.user_profile profile on profile.user_id=personal.id
+            left join app.user_setting settings on settings.user_id=personal.id
             left join ref.locality locality on locality.id=l.locality_id
             left join ref.category category on category.id=l.category_id
             left join app.seller_custom_category custom on custom.id=l.custom_category_id
-            where l.id=@id and l.status='active'
+            where l.id=@id and l.status in ('active','reserved','sold') and
+              (personal.id is not null or (seller.id is not null and participation.id is not null and store.id is not null))
             """, connection);
         cmd.Parameters.AddWithValue("id", id);
         Guid listingId; string title, description, condition, classification, availability, sellerName, sellerType, sellerVerification, categoryName, localityName;
@@ -37,7 +44,7 @@ public static class ReusePublicListingEndpoints
         {
             if (!await row.ReadAsync(ct)) return Results.NotFound();
             listingId=row.GetGuid(0); title=row.GetString(1); description=row.GetString(2); price=row.GetDecimal(3);
-            condition=row.GetString(4); classification=row.GetString(5); availability=row.GetString(7);
+            condition=row.GetString(4); classification=row.GetString(5); status=row.GetString(6); availability=row.GetString(7);
             brand=row.IsDBNull(8)?null:row.GetString(8); model=row.IsDBNull(9)?null:row.GetString(9);
             purchaseDate=row.IsDBNull(10)?null:row.GetDateTime(10).ToString("yyyy-MM-dd");
             usage=row.IsDBNull(11)?null:row.GetString(11); reason=row.IsDBNull(12)?null:row.GetString(12);
@@ -90,10 +97,11 @@ public static class ReusePublicListingEndpoints
         await using var cmd=new NpgsqlCommand("""
             select a.object_path,a.mime_type from app.reuse_media m
             join app.uploaded_asset a on a.id=m.asset_id and a.deleted_at is null and a.bucket='product-media'
-            join app.reuse_listing l on l.id=m.listing_id and l.status='active'
-            join app.seller_participation p on p.seller_profile_id=l.seller_profile_id and p.mode='reuse' and p.status='active'
-            join app.store s on s.seller_profile_id=l.seller_profile_id and s.mode='reuse' and s.status='active'
-            where l.id=@id and m.id=@media
+            join app.reuse_listing l on l.id=m.listing_id and l.status in ('active','reserved','sold')
+            left join app.seller_participation p on p.seller_profile_id=l.seller_profile_id and p.mode='reuse' and p.status='active'
+            left join app.store s on s.seller_profile_id=l.seller_profile_id and s.mode='reuse' and s.status='active'
+            left join app.app_user personal on personal.id=l.owner_user_id and personal.status='active'
+            where l.id=@id and m.id=@media and (personal.id is not null or (p.id is not null and s.id is not null))
             """,connection);
         cmd.Parameters.AddWithValue("id",id);cmd.Parameters.AddWithValue("media",mediaId);
         await using var row=await cmd.ExecuteReaderAsync(ct);if(!await row.ReadAsync(ct))return Results.NotFound();

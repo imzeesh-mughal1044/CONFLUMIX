@@ -675,11 +675,13 @@
 .trove-commerce__stack{display:grid;gap:20px;min-width:0}
 .trove-commerce__panel{min-width:0;padding:clamp(20px,3vw,30px);border:1px solid var(--border);border-radius:16px;background:#fff;box-shadow:0 10px 35px rgba(6,58,62,.045)}
 .trove-commerce__panel h2{margin:0 0 18px;font-size:21px;line-height:1.3}
+.trove-commerce__panel legend{padding:0 5px;font-size:21px;font-weight:700;line-height:1.3}
 .trove-commerce__panel>p{line-height:1.6;color:var(--text-secondary)}
 .trove-commerce__panel .button--primary{display:inline-flex;justify-content:center;align-items:center;min-height:46px;margin-top:18px}
 .trove-commerce__panel label:not(.trove-commerce__option){display:block;margin:16px 0 7px;font-weight:650}
 .trove-commerce__panel input:not([type=radio]):not([type=checkbox]),.trove-commerce__panel textarea{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--text)}
-.trove-commerce__panel input:focus-visible,.trove-commerce__panel textarea:focus-visible,.trove-commerce__panel button:focus-visible,.trove-commerce__panel a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.trove-commerce__panel select{display:block;width:100%;min-height:44px;margin-top:8px;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--text)}
+.trove-commerce__panel input:focus-visible,.trove-commerce__panel select:focus-visible,.trove-commerce__panel textarea:focus-visible,.trove-commerce__panel button:focus-visible,.trove-commerce__panel a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .trove-commerce__item{display:flex;justify-content:space-between;gap:20px;padding:22px 0;border-bottom:1px solid var(--border)}
 .trove-commerce__item:first-child{padding-top:0}.trove-commerce__item:last-child{padding-bottom:0;border-bottom:0}
 .trove-commerce__item h2{margin:4px 0 7px;font-size:19px}.trove-commerce__item h2 a{color:var(--text);text-decoration:none}

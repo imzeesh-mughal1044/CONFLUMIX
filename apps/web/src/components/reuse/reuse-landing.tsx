@@ -84,9 +84,9 @@ export function ReuseLanding() {
                 </Link>
                 <Link
                   className="button button--secondary"
-                  href="/reuse/sell/new"
+                  href="/reuse/start-selling"
                 >
-                  Start a Reuse listing
+                  Sell an item
                 </Link>
               </div>
             </div>

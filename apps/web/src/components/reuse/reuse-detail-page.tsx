@@ -9,6 +9,7 @@ import { SaveItemButton } from "@/components/account/save-item-button";
 import { getPublicReuseDetail, getRelatedPublicReuse } from "@/services/public-reuse-api";
 import type { ReuseListing } from "@/types/reuse";
 import { ReuseCard } from "./reuse-card";
+import { addReuseCartItem, createDirectReuseReservation, listReuseReservations, type ReuseReservation } from "@/services/reuse-commerce-api";
 
 const money = new Intl.NumberFormat("en-PK", {
   style: "currency",
@@ -23,6 +24,7 @@ const date = new Intl.DateTimeFormat("en-PK", {
 });
 
 export function ReuseDetailPage({ itemId }: { itemId: string }) {
+  const router = useRouter();
   const [item, setItem] = useState<ReuseListing | null>(null);
   const [related, setRelated] = useState<ReuseListing[]>([]);
   const [state, setState] = useState<"loading" | "ready" | "missing" | "error">(
@@ -32,6 +34,9 @@ export function ReuseDetailPage({ itemId }: { itemId: string }) {
   const [viewerOpen, setViewerOpen] = useState(false);
   const viewerCloseRef = useRef<HTMLButtonElement>(null);
   const [failedMedia, setFailedMedia] = useState<string[]>([]);
+  const [purchaseBusy,setPurchaseBusy]=useState<"reserve"|"cart"|null>(null);
+  const [purchaseError,setPurchaseError]=useState("");
+  const [myReservation,setMyReservation]=useState<ReuseReservation|null>(null);
   const load = useCallback(async () => {
     if (!/^[0-9a-f-]{36}$/i.test(itemId)) {
       setState("missing");
@@ -101,7 +106,26 @@ export function ReuseDetailPage({ itemId }: { itemId: string }) {
   const canOffer =
     item.status === "Active" &&
     item.availability === "Available" &&
-    item.negotiable && item.demo;
+    item.negotiable && !item.demo &&
+    (item.sellerPathway!=="professional" || item.commercialReady===true);
+  const canPurchase=item.status==="Active"&&item.availability==="Available"&&
+    item.sellerPathway==="professional"&&item.commercialReady===true&&!item.demo;
+  async function purchase(action:"reserve"|"cart"){
+    if(!canPurchase||purchaseBusy)return;
+    setPurchaseBusy(action);setPurchaseError("");
+    try{
+      if(action==="cart"){
+        await addReuseCartItem(item!.id,1);router.push("/cart");
+      }else{
+        const hold=await createDirectReuseReservation(item!.id,1);
+        router.push(`/reuse/reservations/${encodeURIComponent(hold.id)}`);
+      }
+    }catch(cause){
+      if((cause as {status?:number}).status===401){router.push(`/auth/login?next=${encodeURIComponent(`/reuse/${item!.id}`)}`);return;}
+      setPurchaseError(cause instanceof Error?cause.message:"The purchase action could not be completed.");
+      void load();
+    }finally{setPurchaseBusy(null);}
+  }
   return (
     <PublicShell>
       <div className="reuse-page reuse-detail-page">
@@ -219,32 +243,28 @@ export function ReuseDetailPage({ itemId }: { itemId: string }) {
                     className="button button--primary"
                     href={`/reuse/${item.id}/offer`}
                   >
-                    Make an offer
+                    Negotiate price
                   </Link>
-                ) : (
+                ) : item.negotiable && item.status==="Active" ? (
                   <button
                     className="button button--primary"
                     type="button"
                     disabled
-                    title={
-                      !item.negotiable
-                        ? "The seller marked this listing as fixed price"
-                        : `Offers are unavailable while this listing is ${item.status.toLowerCase()}`
-                    }
+                    title="Offers are unavailable while this item cannot be purchased"
                   >
                     Offers unavailable
                   </button>
-                )}
-                <Link
-                  className="button button--secondary"
-                  href={`/reuse/${item.id}/price-benchmark`}
-                >
-                  View price benchmark
+                ) : null}
+                <Link className="button button--secondary" href={`/reuse/${item.id}/reviews`}>
+                  Verified reviews
                 </Link>
               </div>
+              {purchaseError&&<p className="field-error" role="alert">{purchaseError}</p>}
               <p className="reuse-action-note">
-                Offers use browser-local prototype records. Submitting an offer
-                does not reserve the item, accept payment, or confirm handover.
+                {item.status==="Reserved"?"This item is temporarily held for a buyer. New purchases and offers are unavailable.":
+                 item.status==="Sold"?"This item has sold; its details remain visible as history.":
+                 item.sellerPathway==="personal"?"Personal-item purchases are deferred. You may negotiate where enabled.":
+                 "Buy Now and Add to Cart do not reserve this item. Use Reserve for 24 hours for an exclusive hold; checkout verifies availability and price."}
               </p>
             </article>
           </section>
@@ -361,6 +381,7 @@ export function ReuseDetailPage({ itemId }: { itemId: string }) {
             <div>
               <p className="section-kicker">Public seller information</p>
               <h2>{item.sellerName}</h2>
+              {item.sellerUserId && <Link href={`/users/${item.sellerUserId}`}>View public seller profile</Link>}
               <dl className="reuse-specs">
                 <div>
                   <dt>Seller type</dt>
@@ -399,7 +420,7 @@ export function ReuseDetailPage({ itemId }: { itemId: string }) {
                 <div className="reuse-seller-note">
                   <strong>Seller-declared payment options</strong>
                   <p>{item.paymentMethods?.join(" · ")}</p>
-                  <p>RELAY checkout is not available yet. Do not send payment through this page.</p>
+                  <p>Checkout presents only methods enabled for this item and fulfillment choice.</p>
                 </div>
               )}
               {item.sellerNotes && (

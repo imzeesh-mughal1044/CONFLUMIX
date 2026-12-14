@@ -251,5 +251,13 @@ historical; inspect current source and `workflow.md` for actual evidence.
 
 The project lead authorizes routine implementation and authenticated integration testing for approved CONFLUMIX development groups. Agents may use the existing approved local test-account configuration and demo scripts, read test credentials programmatically without displaying them, query Supabase Auth/JWKS and approved read-only project data, run HTTPS/DNS/TCP/database diagnostics, and start or restart identified CONFLUMIX development services as needed. Browser testing, builds, numerical checks, and temporary API/analytics instances are included. Identify process ownership first, preserve unrelated services, and leave the latest healthy frontend, API and analytics services available when the lead requests manual acceptance. Platform permission dialogs still apply. This authorization does not permit credential disclosure, destructive database changes, new payments or refunds without their own approval, or any Git/GitHub operation prohibited in section 22.
 
+## 25. BE-RUS-05 checkpoint
+
+The project lead approved ordinary-account personal RELAY selling alongside professional shop selling and a 24-hour accepted-offer reservation. Hosted migration `20261212170000` adds direct personal listing ownership and private ordered negotiation events. The shared API, React flows, Python offer analysis, notifications and expiry worker are implemented; bounded two-account authenticated tests passed and temporary records were removed. Accepted offers remain distinct from payment, purchase and physical handover. Fixed-price commitment and cancellation continue in BE-RUS-06, with payment/fulfillment in BE-RUS-07. See [BE-RUS-05 verification](docs/database/BE_RUS_05_VERIFICATION.md) for evidence and limits; historical scaffold/prototype claims above do not supersede current source.
+
+## 26. Professional RELAY purchase rule (2026-12-13)
+
+Professional RELAY sellers use the shared TROVE shipping, COD and Safepay Sandbox infrastructure. Require a saved RELAY shipping policy, delivery and COD or Safepay before professional publication or a new purchase commitment. Existing active/reserved listings can be repaired through seller-authorized commercial settings without changing reservation or accepted price. Personal-item local collection and cash at handover are deferred. The LaptopZ testing policy and held-listing quote are documented in [BE-RUS-06 verification](docs/database/BE_RUS_06_VERIFICATION.md). Historical local-collection statements elsewhere in this file are superseded for new professional checkout.
+
 
 

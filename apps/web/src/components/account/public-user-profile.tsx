@@ -7,9 +7,21 @@ import { readStoredListings } from "@/services/product-listings";
 import { readLocalReuseListings } from "@/services/reuse";
 import { PublicShell } from "@/components/public/public-shell";
 
+type PersistedRelayProfile = { userId: string; displayName: string; bio: string | null; city: string | null; locality: string | null; listings: { id: string; title: string; askingPrice: number; category: string; imageUrl: string | null }[] };
+const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const apiBase = process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/+$/, "") ?? "";
+
 export function PublicUserProfile({userId}:{userId:string}){
   const [state,setState]=useState<ReturnType<typeof readPublicUserProfile>|undefined>(undefined);
+  const [persisted,setPersisted]=useState<PersistedRelayProfile|null>(null);
+  const [persistedState,setPersistedState]=useState<"loading"|"ready"|"unavailable">("loading");
   useEffect(()=>{queueMicrotask(()=>setState(readPublicUserProfile(userId)))},[userId]);
+  useEffect(()=>{if(!uuidPattern.test(userId))return;let active=true;void (async()=>{try{if(!apiBase)throw new Error("Profile service unavailable");const response=await fetch(`${apiBase}/api/reuse/personal-sellers/${encodeURIComponent(userId)}`,{cache:"no-store"});if(!response.ok)throw new Error("Profile unavailable");const result=await response.json() as PersistedRelayProfile;if(active){setPersisted(result);setPersistedState("ready")}}catch{if(active)setPersistedState("unavailable")}})();return()=>{active=false}},[userId]);
+  if(uuidPattern.test(userId)){
+    if(persistedState==="loading")return <PublicShell><div className="public-profile-state" role="status">Loading public profile…</div></PublicShell>;
+    if(persistedState==="unavailable"||!persisted)return <PublicShell><div className="public-profile-state"><p className="section-kicker">Public RELAY profile</p><h1>Profile unavailable</h1><p>This seller has not enabled a public profile or the account is unavailable.</p><Link className="button button--secondary" href="/reuse">Return to RELAY</Link></div></PublicShell>;
+    return <PublicShell><main className="public-profile-page"><div className="page-container"><header className="public-profile-header"><div className="public-profile-avatar" aria-hidden="true"><span>{persisted.displayName.slice(0,2).toUpperCase()}</span></div><div><p className="section-kicker">Individual RELAY seller</p><h1>{persisted.displayName}</h1>{persisted.bio&&<p>{persisted.bio}</p>}{(persisted.locality||persisted.city)&&<small>{[persisted.locality,persisted.city].filter(Boolean).join(", ")}</small>}</div></header><section className="public-listings" id="public-listings"><h2>Published RELAY items</h2>{persisted.listings.length?<div className="public-listing-grid">{persisted.listings.map(item=><Link href={`/reuse/${item.id}`} key={item.id}><div className="public-listing-image">{item.imageUrl?<Image src={`${apiBase}${item.imageUrl}`} alt="" fill sizes="(max-width: 600px) 100vw, 280px" unoptimized/>:<span>No image</span>}</div><span>{item.category}</span><h3>{item.title}</h3><strong>PKR {item.askingPrice.toLocaleString("en-PK")}</strong></Link>)}</div>:<p>No public RELAY items are available.</p>}</section></div></main></PublicShell>;
+  }
   if(state===undefined)return <PublicShell><div className="public-profile-state" role="status"><div className="public-profile-skeleton"/><p>Loading public profile…</p></div></PublicShell>;
   if(!state)return <PublicShell><div className="public-profile-state"><p className="section-kicker">Public profile</p><h1>Profile unavailable</h1><p>This public profile could not be found or is not available. No private account information has been disclosed.</p><Link className="button button--primary" href="/marketplace">Return to Marketplace</Link></div></PublicShell>;
   const profile=state,products=readStoredListings().filter(item=>item.status==="published"&&item.id&&(!profile.storeId||!item.storeId||item.storeId===profile.storeId)),reuse=readLocalReuseListings().filter(item=>item.ownerEmail?.toLowerCase()===profile.ownerEmail.toLowerCase()&&(item.lifecycle??"published")==="published"&&item.status!=="Removed"),initials=profile.displayName.split(/\s+/).slice(0,2).map(part=>part[0]).join("").toUpperCase(),storeAvailable=profile.newProductSeller&&Boolean(profile.storeId);
