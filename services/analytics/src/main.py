@@ -3,7 +3,8 @@
 from fastapi import FastAPI
 from pydantic import BaseModel, Field
 from .publisher import publisher_summary
-from .discovery import discovery_summary
+from .discovery import DiscoverySummaryRequest, discovery_summary
+from .forge_insights import insights, proposal_summary
 
 from .trove import BrowseRequest, ProductRequest, browse_analytics, product_analytics
 from .seller_dashboard import SellerDashboardRequest, seller_dashboard_analytics
@@ -14,18 +15,12 @@ from .return_analysis import ReturnAnalysisRequest, analyze_returns
 from .seller_insights import SellerInsightsRequest, analyze_seller_insights
 from .reuse_seller import ReuseSellerRequest, analyze_reuse_seller
 from .reuse_browse import ReuseBrowseRequest, analyze_reuse_browse
-from .reuse_benchmark import BenchmarkRequest, analyze_reuse_benchmark
 
 app = FastAPI(
     title="CONFLUMIX Analytics",
     version="0.1.0",
     description="Approved FORGE descriptive calculations on API-scoped records.",
 )
-
-
-@app.post("/v1/reuse/price-benchmark")
-def reuse_price_benchmark(payload: BenchmarkRequest) -> dict:
-    return analyze_reuse_benchmark(payload)
 
 
 @app.post("/v1/reuse/browse-analysis")
@@ -42,6 +37,16 @@ class PublisherSummaryRequest(BaseModel):
     """Publisher-owned task records selected by the ASP.NET Core API."""
 
     tasks: list[dict] = Field(default_factory=list)
+
+
+class ForgeInsightsRequest(BaseModel):
+    tasks: list[dict] = Field(default_factory=list, max_length=10000)
+    availability: list[dict] | None = None
+
+
+class ForgeProposalsRequest(BaseModel):
+    proposals: list[dict] = Field(default_factory=list, max_length=10000)
+    includeComparison: bool = False
 
 
 @app.get("/")
@@ -61,6 +66,21 @@ def health() -> dict[str, str]:
 @app.post("/forge/publisher-summary")
 def summarize_publisher(payload: PublisherSummaryRequest) -> dict:
     return publisher_summary(payload.tasks)
+
+
+@app.post("/forge/discovery-summary")
+def summarize_discovery(payload: DiscoverySummaryRequest) -> dict:
+    return discovery_summary([task.model_dump() for task in payload.tasks])
+
+
+@app.post("/forge/insights")
+def analyze_forge(payload: ForgeInsightsRequest) -> dict:
+    return insights(payload.tasks, payload.availability)
+
+
+@app.post("/forge/proposal-summary")
+def analyze_proposals(payload: ForgeProposalsRequest) -> dict:
+    return proposal_summary(payload.proposals, include_comparison=payload.includeComparison)
 
 
 @app.post("/v1/trove/browse-analysis")

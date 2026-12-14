@@ -67,6 +67,7 @@ public static class TaskEndpoints
         await using var transaction = await connection.BeginTransactionAsync(cancellationToken);
         try
         {
+            if (input.PublicationState == "published" && !await ForgeProfileEndpoints.Complete(connection, transaction, profile.AccountId, "publisher", cancellationToken)) return ForgeProfileEndpoints.Required("publisher");
             var references = await ResolveReferences(connection, transaction, input, cancellationToken);
             if (references.Error is not null) return Results.ValidationProblem(references.Error);
             var slug = await UniqueSlug(connection, transaction, profile.AccountId, input.Title!, cancellationToken);
@@ -113,6 +114,7 @@ public static class TaskEndpoints
                 return Results.Conflict(new { error = "This task can no longer be edited in its current lifecycle state." });
             if (input.Version != existing.Version)
                 return Results.Conflict(new { error = "This task changed. Refresh before saving.", currentVersion = existing.Version });
+            if (existing.Status == "draft" && input.PublicationState == "published" && !await ForgeProfileEndpoints.Complete(connection, transaction, profile.AccountId, "publisher", cancellationToken)) return ForgeProfileEndpoints.Required("publisher");
             var references = await ResolveReferences(connection, transaction, input, cancellationToken);
             if (references.Error is not null) return Results.ValidationProblem(references.Error);
             var requested = input.PublicationState ?? existing.Status;
@@ -136,8 +138,8 @@ public static class TaskEndpoints
         if (string.IsNullOrWhiteSpace(input.ExpectedDeliverable) || input.ExpectedDeliverable.Trim().Length is < 10 or > 4000) Add("expectedDeliverable", "Expected deliverable must be 10 to 4000 characters.");
         if (string.IsNullOrWhiteSpace(input.CategoryId)) Add("categoryId", "Choose an approved task category.");
         if (input.SkillIds is null || input.SkillIds.Length is 0 || input.SkillIds.Length > 12 || input.SkillIds.Distinct(StringComparer.OrdinalIgnoreCase).Count() != input.SkillIds.Length) Add("skillIds", "Provide 1 to 12 distinct approved skills.");
-        if (input.BudgetAmount is null || input.BudgetAmount <= 0 || input.BudgetAmount > 999999999999.99m) Add("budgetAmount", "Budget must be a positive supported amount.");
-        if (input.BudgetType is not ("fixed" or "hourly")) Add("budgetType", "Budget type must be fixed or hourly.");
+        if (!ForgePricingRules.ValidAmount(input.BudgetAmount)) Add("budgetAmount", "Budget must be a positive supported amount.");
+        if ((!updating && input.BudgetType != "fixed") || input.BudgetType is not ("fixed" or "hourly")) Add("budgetType", "Budget type must be fixed or hourly.");
         if (!string.Equals(input.Currency, "PKR", StringComparison.OrdinalIgnoreCase)) Add("currency", "PKR is the currently supported currency.");
         if (input.Deadline is null || input.Deadline <= DateTimeOffset.UtcNow) Add("deadline", "Deadline must be in the future.");
         if (input.ExperienceLevel is not (null or "beginner" or "intermediate" or "expert")) Add("experienceLevel", "Experience level is invalid.");
@@ -168,8 +170,8 @@ public static class TaskEndpoints
     {
         await using var command = connection.CreateCommand(); command.Transaction = transaction;
         command.CommandText = existing is null ? """
-            INSERT INTO app.task (owner_user_id, category_id, title, slug, description, expected_outcome, expected_deliverable, requirements, submission_expectation, budget_type, budget_amount, currency, deadline, duration, experience_level, arrangement, status, published_at)
-            VALUES (@owner, @category, @title, @slug, @description, @outcome, @deliverable, @requirements, @submission, @budget_type, @budget_amount, 'PKR', @deadline, @duration, @experience, @arrangement, @status, CASE WHEN @status = 'published' THEN now() END)
+            INSERT INTO app.task (owner_user_id, category_id, title, slug, description, expected_outcome, expected_deliverable, requirements, submission_expectation, budget_type, budget_amount, currency, deadline, duration, experience_level, arrangement, status, published_at, pricing_contract_version)
+            VALUES (@owner, @category, @title, @slug, @description, @outcome, @deliverable, @requirements, @submission, @budget_type, @budget_amount, 'PKR', @deadline, @duration, @experience, @arrangement, @status, CASE WHEN @status = 'published' THEN now() END, 1)
             RETURNING id;
             """ : """
             UPDATE app.task SET category_id = @category, title = @title, description = @description, expected_outcome = @outcome, expected_deliverable = @deliverable, requirements = @requirements, submission_expectation = @submission, budget_type = @budget_type, budget_amount = @budget_amount, currency = 'PKR', deadline = @deadline, duration = @duration, experience_level = @experience, arrangement = @arrangement, status = @status, published_at = CASE WHEN @status = 'published' THEN COALESCE(published_at, now()) ELSE published_at END, version = version + 1, updated_at = now()

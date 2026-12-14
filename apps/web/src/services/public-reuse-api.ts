@@ -3,7 +3,7 @@ import type { ReuseListing, ReuseQuery } from "@/types/reuse";
 
 const base = process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/+$/, "") ?? "";
 type Row = { id:string;title:string;askingPrice:number;condition:string;classification:string;
-  status?:string;availability:string;negotiable?:boolean;createdAt:string;category:string;locality:string;
+  availability:string;negotiable?:boolean;createdAt:string;category:string;locality:string;
   sellerName:string;sellerType:string;imageUrl:string|null;previousAskingPrice?:number|null };
 export type ReuseDiscoveryPage = {items:Row[];total:number;page:number;pageSize:number;
   analysis:{status:string;count?:number;validPriceCount?:number;meanAskingPrice?:number|null;medianAskingPrice?:number|null;currency?:string}};
@@ -26,7 +26,7 @@ export function toReuseListing(row:Row):ReuseListing{
   const availability=({available:"Available",temporarily_unavailable:"Temporarily unavailable",unavailable:"Unavailable"} as Record<string,ReuseListing["availability"]>)[row.availability]??"Unavailable";
   return {id:row.id,title:row.title,description:"",askingPrice:Number(row.askingPrice),
     previousAskingPrice:row.previousAskingPrice?Number(row.previousAskingPrice):undefined,
-    condition,classification,availability,status:({reserved:"Reserved",sold:"Sold"} as Record<string,ReuseListing["status"]>)[row.status??""]??"Active",category:row.category,locality:row.locality as ReuseListing["locality"],
+    condition,classification,availability,status:"Active",category:row.category,locality:row.locality as ReuseListing["locality"],
     sellerName:row.sellerName,sellerType,sellerVerification:"Unverified",image,
     media:image?[{id:row.id,src:image,alt:row.title,type:"image"}]:[],negotiable:row.negotiable??false,
     attributes:[],handoverMethods:[],repairHistory:[],priceHistory:[],createdAt:row.createdAt,demo:false};
@@ -56,21 +56,20 @@ export async function getPublicReuseDetail(id:string):Promise<ReuseListing|null>
     usageDuration:string|null;reasonForSelling:string|null;warrantyStatus:string|null;
     accessories:string[];defects:string[];attributes:{label:string;value:string}[];
     sellerNotes:string|null;quantity:number;negotiable:boolean;handoverMethods:string[];
-    paymentMethods:string[];commercialReady:boolean;sellerVerification:string;updatedAt:string;media:{id:string;url:string}[];
-    sellerPathway?:"professional"|"personal";
+    paymentMethods:string[];sellerVerification:string;updatedAt:string;media:{id:string;url:string}[];
     repairs:{date:string;component:string;type:string;notes:string|null;partsWarranty:string|null}[];
     priceHistory:{id:string;askingPrice:number;changedAt:string}[]};
   const row=await response.json() as Detail;
   const media=row.media.map(entry=>({id:entry.id,src:`${base}${entry.url}`,alt:row.title,type:"image" as const}));
   const mapped=toReuseListing({...row,imageUrl:row.media[0]?.url??null});
-  return {...mapped,description:row.description,media,image:media[0]?.src,sellerPathway:row.sellerPathway,
+  return {...mapped,description:row.description,media,image:media[0]?.src,
     sellerVerification:({basic_verified_citizen:"Basic Verified Citizen",local_business_verified:"Local Business Verified"} as Record<string,ReuseListing["sellerVerification"]>)[row.sellerVerification]??"Unverified",
     brand:row.brand??undefined,
     model:row.model??undefined,purchaseDate:row.purchaseDate??undefined,usageDuration:row.usageDuration??undefined,
     reasonForSelling:row.reasonForSelling??undefined,warrantyStatus:row.warrantyStatus??undefined,
     accessories:row.accessories,defects:row.defects,attributes:row.attributes,
     sellerNotes:row.sellerNotes??undefined,quantity:row.quantity,negotiable:row.negotiable,
-    handoverMethods:row.handoverMethods,paymentMethods:row.paymentMethods.map(value=>value==="cod"?"Cash on Delivery" as const:value==="cash_handover"?"Cash at Handover" as const:"Safepay" as const),commercialReady:row.commercialReady,
+    handoverMethods:row.handoverMethods,paymentMethods:row.paymentMethods.map(value=>value==="cod"?"Cash on Delivery" as const:"Safepay" as const),
     updatedAt:row.updatedAt,repairHistory:row.repairs.map((repair,index)=>({id:`${index}-${repair.date}`,
       date:repair.date,component:repair.component,type:repair.type==="authorized"?"Authorized" as const:
         repair.type==="third_party"?"Third-party" as const:"DIY" as const,notes:repair.notes??"",

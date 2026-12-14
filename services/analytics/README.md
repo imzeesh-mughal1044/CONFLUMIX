@@ -1,5 +1,11 @@
 # CONFLUMIX Analytics Service (services/analytics)
 
+## FORGE analytical routes (2026-12-11 candidate)
+
+`POST /forge/publisher-summary` retains the existing owner-scoped task contract. `POST /forge/discovery-summary` restores the existing filtered-public calculation route. New `/forge/insights` accepts `{tasks,availability:null|[...]}` and `/forge/proposal-summary` accepts `{proposals}` from the authenticated C# gateway. Inputs are capped at 10,000 rows for the new routes. Python has no database credentials and performs no operational writes. Bind to loopback locally and keep the service private in deployment; website clients use ASP.NET.
+
+`src/forge_insights.py` calculates comparable-currency/basis summaries, histograms/KDE, quantiles/box data/outliers, actual UTC activity, skills/category distributions and correlation/crosstab matrices. Missing profile availability and insufficient/constant pairs stay unavailable; no fabricated observations, predictive forecasting or worker scoring is used. Completion duration is publication-to-recorded-completion days for valid completed records. Details and denominators: [BE-TSM-08](../../docs/database/BE_TSM_08_VERIFICATION.md). All existing TROVE routes/modules remain registered.
+
 ## Status
 
 This service now includes the first reusable descriptive analytics slice for
@@ -27,27 +33,24 @@ Empty or insufficient datasets return explicit availability states rather than
 
 ## Windows PowerShell setup
 
-Create and activate a local virtual environment so the project never depends on
-a globally installed Python:
+Reuse the service virtual environment, creating it only if absent. Run its
+Python directly so activation and execution-policy changes are unnecessary:
 
 ```powershell
 cd services/analytics
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
+if (!(Test-Path .venv/Scripts/python.exe)) { python -m venv .venv }
+.venv/Scripts/python.exe -m pip install -r requirements-dev.txt
+.venv/Scripts/python.exe -m pip check
 ```
 
-If PowerShell blocks activation, run this once for the current user:
-
-```powershell
-Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
-```
+For runtime-only installations use `requirements.txt`. Re-run the manifest
+installation after repository updates; satisfied versions remain installed.
+Do not upgrade packages independently of the approved manifests.
 
 Start the service:
 
 ```powershell
-python -m uvicorn src.main:app --reload --host 127.0.0.1 --port 8000
+.venv/Scripts/python.exe -m uvicorn src.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
 Verify:
@@ -70,8 +73,8 @@ python -m uvicorn src.main:app --reload --host 127.0.0.1 --port 8000
 ## Tests
 
 ```powershell
-python -m pip install -r requirements-dev.txt
-python -m pytest
+.venv/Scripts/python.exe -m pip install -r requirements-dev.txt
+.venv/Scripts/python.exe -m pytest
 ```
 
 ## Configuration
@@ -87,3 +90,15 @@ be exposed to the browser.
 - Development/test dependencies are pinned in
   [`requirements-dev.txt`](requirements-dev.txt).
 - The virtual environment (`.venv/`) is ignored by Git.
+
+From the repository root, start the three configured services with
+`$env:ASPNETCORE_ENVIRONMENT='Development'; npm.cmd run dev` after checking that
+ports 3000, 5000 and 8000 are free. The root script already uses this virtual
+environment. Existing API User Secrets and frontend local configuration remain
+required; see [development setup](../../docs/DEVELOPMENT.md).
+
+Verified 2026-12-11: Python 3.13.7; all pinned runtime/test libraries imported,
+`pip check` passed, and 26 analytics tests passed. No package versions changed.
+The configured test API on port 5106 returned HTTP 200 for database health and
+discovery analytics through FastAPI on port 8000. Authenticated new analytical
+cohorts still require publisher/solver acceptance testing.
