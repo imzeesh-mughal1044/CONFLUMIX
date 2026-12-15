@@ -185,6 +185,7 @@ function DashboardContent({ state }: { state: Extract<DashboardState, { kind: "r
             <Metric label="Sold listings" value={state.listingCounts.sold} detail="Transaction-driven status" href="/dashboard/reuse/listings?section=sold" />
             <Metric label="Deactivated listings" value={state.listingCounts.deactivated} detail="Withdrawn from public view" href="/dashboard/reuse/listings?section=deactivated" />
           </div>
+          {Object.values(state.operations).some((value) => value === null) && <p role="status">Some live transaction counts are unavailable. Refresh to retry; unavailable values are shown as —.</p>}
         </section>
 
         <section aria-labelledby="reuse-operations-title">

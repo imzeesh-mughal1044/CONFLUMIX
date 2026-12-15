@@ -113,7 +113,7 @@ public static class TaskAttachmentEndpoints
         await using var reader=await command.ExecuteReaderAsync(ct); return await reader.ReadAsync(ct)?(reader.GetString(0),reader.GetString(1),reader.GetString(2)):null;
     }
 
-    private static string? Signature(byte[] b)
+    internal static string? Signature(byte[] b)
     {
         if(b.Length>=8 && b.AsSpan(0,8).SequenceEqual(new byte[]{137,80,78,71,13,10,26,10}))return "image/png";
         if(b.Length>=3 && b[0]==255 && b[1]==216 && b[2]==255)return "image/jpeg";

@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import {getForgeProfile,forgeRoleComplete} from "@/services/forge-profile-api";
 import {
   useEffect,
   useMemo,
@@ -206,6 +207,7 @@ export function TaskAuthoringForm({
       slug: string;
       createdAt: string;
     } | null>(null);
+  const [profileReady,setProfileReady]=useState(mode==="edit");
   useEffect(() => {
     void readAuthSession().then((value) => {
       setSession(value);
@@ -215,10 +217,12 @@ export function TaskAuthoringForm({
         );
         return;
       }
+      if(mode==="create")void getForgeProfile().then(p=>{if(!forgeRoleComplete(p,"publisher"))router.replace("/dashboard/tasks/publisher/profile?next=%2Ftasks%2Fnew");else setProfileReady(true);}).catch(()=>setNotice("Publisher profile could not be checked. Please retry."));
       void getForgeTaskCategories().then(setCategoryOptions).catch(() => setNotice("Task categories could not be loaded. Try again."));
       void getForgeSkills().then(setSkillOptions).catch(() => setNotice("Required skills could not be loaded. Try again."));
       if (mode === "edit" && identifier) {
-        void getForgeTaskForEdit(identifier).then((persisted) => {
+        void getForgeTaskForEdit(identifier).then(async (persisted) => {
+          if(persisted.status==="draft"&&!forgeRoleComplete(await getForgeProfile(),"publisher")){router.replace(`/dashboard/tasks/publisher/profile?next=${encodeURIComponent(`/tasks/${persisted.id}/edit`)}`);return;}
           const found = taskDetailFromPersisted(persisted, value.fullName);
           const initial = initialFromPersisted(persisted);
           setTask(found); setServerTask(persisted); setState(initial); setOriginal(JSON.stringify(initial));
@@ -468,10 +472,10 @@ export function TaskAuthoringForm({
       categoryRef.current?.showModal();
     } else set("categoryId", value);
   }
-  if (session === undefined || task === undefined)
+  if (session === undefined || task === undefined || (session && !profileReady))
     return (
       <PublicShell>
-        <div className="task-author-loading">Loading task editor…</div>
+        <div className="task-author-loading">{notice&&<p role="alert">{notice}<button type="button" onClick={()=>window.location.reload()}>Retry profile check</button></p>}Loading task editor…</div>
       </PublicShell>
     );
   if (!session)
@@ -847,7 +851,7 @@ export function TaskAuthoringForm({
             <section>
               <h2>Compensation</h2>
               <div className="task-compensation-row">
-                <Field id="budgetType" label="Budget type">
+                {mode==="edit" && serverTask?.budgetType==="hourly" ? <Field id="budgetType" label="Historical compensation type">
                   <select
                     id="budgetType"
                     value={state.budgetType}
@@ -858,7 +862,7 @@ export function TaskAuthoringForm({
                     <option>Fixed price</option>
                     <option>Hourly</option>
                   </select>
-                </Field>
+                </Field> : <p>Fixed offered price (PKR)</p>}
                 <Field id="budget" label="Amount (PKR)" error={errors.budget}>
                   <input
                     id="budget"

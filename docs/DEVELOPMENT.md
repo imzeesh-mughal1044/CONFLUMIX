@@ -39,6 +39,25 @@ paths or tooling.
 
 ## Unified development startup
 
+FORGE execution/analytics (2026-12-11): use the existing API User Secrets in Development; no separate FORGE login is required. Supabase MCP connectivity/history preflight and deployment succeeded: `20261211084837_forge_proposal_notification_types.sql` and `20261211084847_forge_execution_attachment_links.sql` are recorded and verified hosted. Original unexecuted candidate filenames were renamed to match those generated hosted versions; do not replay the old filenames. Existing tasks, assignments, attachments and notifications were retained. Authenticated lifecycle/browser acceptance remains pending. Cross-participant private file delivery requires server-only `Supabase:SecretKey` using the existing private-media pattern; never expose it through NEXT_PUBLIC variables. Analytics remains loopback/internal.
+
+From a free-port repository checkout after existing setup:
+
+```powershell
+$env:ASPNETCORE_ENVIRONMENT = "Development"
+npm.cmd run dev
+```
+
+For analytics dependency setup, use the service virtual environment rather than global Python:
+
+```powershell
+if (!(Test-Path services/analytics/.venv/Scripts/python.exe)) { python -m venv services/analytics/.venv }
+services/analytics/.venv/Scripts/python.exe -m pip install -r services/analytics/requirements-dev.txt
+services/analytics/.venv/Scripts/python.exe -m pip check
+```
+
+Standalone analytics: `services/analytics/.venv/Scripts/python.exe -m uvicorn src.main:app --app-dir services/analytics --host 127.0.0.1 --port 8000`. Standalone API: `dotnet run --project apps/api/Conflumix.Api.csproj --urls http://localhost:5000` with Development environment set. Standalone web: `npm.cmd --prefix apps/web run dev`. Do not start duplicates when the unified command or existing teammate processes own these ports. Run Python tests from services/analytics (`.venv/Scripts/python.exe -m pytest`), not the repository root. Group verification/deployment limits: [06](database/BE_TSM_06_VERIFICATION.md), [07](database/BE_TSM_07_VERIFICATION.md), [08](database/BE_TSM_08_VERIFICATION.md).
+
 Before using any startup command, inspect listeners and process ownership for
 ports 3000 (web), 5000 (API), and 8000 (analytics):
 
@@ -61,7 +80,7 @@ After completing the one-time frontend, API and analytics environment setup
 below, start all three services from the repository root:
 
 ```powershell
-npm run dev
+$env:ASPNETCORE_ENVIRONMENT='Development'; npm.cmd run dev
 ```
 
 This starts WEB on `http://localhost:3000`, API on
@@ -172,11 +191,10 @@ First-time dependency setup:
 
 ```powershell
 cd services/analytics
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-python -m uvicorn src.main:app --reload --host 127.0.0.1 --port 8000
+if (!(Test-Path .venv/Scripts/python.exe)) { python -m venv .venv }
+.venv/Scripts/python.exe -m pip install -r requirements.txt
+.venv/Scripts/python.exe -m pip check
+.venv/Scripts/python.exe -m uvicorn src.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
 Verify with:
@@ -185,17 +203,15 @@ Verify with:
 Invoke-RestMethod http://127.0.0.1:8000/health
 ```
 
-If PowerShell blocks script activation:
-
-```powershell
-Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned
-```
+Activation and execution-policy changes are unnecessary when invoking the
+virtual environment's Python directly. Do not upgrade pip or libraries as a
+routine setup step; use the existing pinned manifests after repository updates.
 
 Development/test dependencies:
 
 ```powershell
-python -m pip install -r requirements-dev.txt
-python -m pytest
+.venv/Scripts/python.exe -m pip install -r requirements-dev.txt
+.venv/Scripts/python.exe -m pytest
 ```
 
 Runtime versions are pinned in `requirements.txt`; test-only versions are in

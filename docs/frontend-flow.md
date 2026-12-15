@@ -326,3 +326,7 @@ Public RELAY detail loads a compact asking-price benchmark summary after the per
 RELAY detail records a rate-limited authenticated view through the API; cart addition and eligible checkout quote events are produced by the API. Seller Analytics shows event trends, category/product counts, weekday heatmap and an account-product progression cohort, with unavailable and empty states separated. The login form uses POST as the native fallback. Hosted event results remain unavailable until the private migration is applied. See [verification](database/BE_RUS_09_VERIFICATION.md).
 
 2026-12-16: Hosted event results are available. The approved seller analytics page passed seven-tab responsive checks at 1920, 1440, 1024, 768 and 390 pixels. Test events were removed, so empty prospective charts reflect the current dataset. See [verification](database/BE_RUS_09_VERIFICATION.md).
+
+### RELAY dashboard graph correction (2026-12-12)
+
+The existing seller analytics API feeds Recharts area, donut, category-column and condition-radial views on both RELAY seller routes. Date selection still filters listing creation activity only. Empty data retains chart framing and is distinct from service errors. Store Settings uses the URL fragment for its sidebar active state. See [verification](database/BE_RUS_03_VERIFICATION.md).
