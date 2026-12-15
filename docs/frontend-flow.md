@@ -1,5 +1,13 @@
 # CONFLUMIX Frontend Flow
 
+## RELAY purchase entry and seller orders (2026-12-14)
+
+`/reuse/[itemId]` separates Buy Now (non-holding checkout), a 24-hour explicit reservation, Add to Cart and price negotiation. The detail no longer links to price benchmark. Cart checkout also opens a non-holding quote. A reservation or accepted offer still enters checkout with its reservation ID. The RELAY seller order list uses TROVE-style status sections, search, sort, table and mobile cards; the backend supplies full-dataset section counts. Delivery completion is shown as a completed order. See [verification](database/BE_RUS_07_VERIFICATION.md).
+
+## RELAY order progression and tracking (2026-12-13)
+
+Professional RELAY seller and buyer order details now show the same persisted shipment timeline used by their dedicated tracking routes. The seller sees the next allowed fulfillment action, delay and failed-delivery controls, and private recipient details; the buyer sees read-only progress, the original/revised estimate and a refresh action. Buyer tracking checks for updates every 30 seconds while open. The mobile Seller Center drawer stays fully hidden when closed. These are manual seller milestones, not live courier locations. [Verification](database/BE_RUS_07_VERIFICATION.md).
+
 ## BE-RUS-04 public discovery (2026-12-12)
 
 `/reuse`, `/reuse/browse` and `/reuse/[itemId]` read active persisted RELAY listings from the ASP.NET public API. Landing collections use server filters; browse preserves URL search, filters, sort and page while showing Python mean/median asking prices for the full matching set. Detail renders persisted media, disclosures and asking-price history. The shared Save button, Saved Items page and header count use account-scoped API records. Offers and checkout remain separate later workflows. [Verification](database/BE_RUS_04_VERIFICATION.md).
@@ -289,6 +297,35 @@ The RELAY create/edit form orders photos by drag and Alt+arrow keyboard movement
 2026-12-12: The photo grid now shows only a cover badge on the first image and a delete icon on hover, keyboard focus, or touch. Drag and Alt+arrow keyboard ordering remain; the move and Set as cover buttons were removed from the tile layout.
 
 2026-12-12: Publishing a RELAY listing, choosing Publish on an unchanged published edit, and using Back now return to Manage RELAY Listings inside Shop Manager. The public buyer detail remains accessible through the manager's View listing action.
+
+### BE-RUS-05 personal selling and negotiation (2026-12-12)
+
+Public `/reuse/start-selling` offers personal and professional paths. Personal `/account/reuse/listings` authoring, editing and management reuse the RELAY form and manager with account-scoped API endpoints and shared category definitions; professional routes stay in Seller Center. Persisted listing detail links to the private `/reuse/{id}/offer` form, `/reuse/offers/{id}` history/actions, account offer inbox and professional incoming-offer route. Consent-enabled personal sellers use a persisted public profile in the existing `/users/{userId}` route; private profiles do not receive a link. See [verification](database/BE_RUS_05_VERIFICATION.md).
+
+### RELAY dashboard graph correction (2026-12-12)
+
+The existing seller analytics API feeds Recharts area, donut, category-column and condition-radial views on both RELAY seller routes. Date selection still filters listing creation activity only. Empty data retains chart framing and is distinct from service errors. Store Settings uses the URL fragment for its sidebar active state. See [verification](database/BE_RUS_03_VERIFICATION.md).
+
+### Professional RELAY commerce (2026-12-13)
+
+The current professional RELAY rule requires a saved seller delivery policy and listing-level COD or Safepay. The checkout page shows delivery address, current server charge/estimate and only eligible payment choices. Seller management identifies older active or reserved listings missing commercial options and links to the shared Shipping & Fulfillment page; its owner action can repair listing methods without changing a held reservation or price. Local collection/cash at handover UI belongs to the deferred personal-item flow. The older local-collection description below records prior behavior.
+
+Public RELAY detail now leads to cart or direct reservation/checkout for eligible professional items. Shared `/cart` separates TROVE and RELAY lines. Buyer routes show reservations, checkout, orders, tracking, local collection inspection, returns and completed-purchase review; Seller Center routes show reservations, orders, shipping, returns and feedback. Forms use authenticated API responses and surface server errors. The normal professional return window is seven calendar days after completed delivery or handover; quality claims remain reviewable later. Seller analytics adds labeled completed-transaction indicators without a new graph. Browser-local state is not used for these transaction records. See [BE-RUS-06](database/BE_RUS_06_VERIFICATION.md) and [BE-RUS-07](database/BE_RUS_07_VERIFICATION.md).
+
+The RELAY seller dashboard also reads professional offer, active-reservation and order aggregates from the API. It displays payment pending, open, delivery processing, completed, cancelled and uncollected states separately; failed operational reads show unavailable values. Accepted negotiations are never labeled as sales or revenue.
+### BE-RUS-08 RELAY benchmark flow (2026-12-14)
+
+Public RELAY detail loads a compact asking-price benchmark summary after the persisted listing, with loading/insufficient/failure states distinct. Its detailed `/reuse/[itemId]/price-benchmark` route offers source, comparable scope, condition, locality and time controls. React renders API/Python statistics, a price position marker, histogram, box plot, grouped condition/locality evidence, eligible attribute heatmap, genuine listing price-change history and public comparable cards only where evidence supports them. Manage Listings and published edit routes link to the benchmark; creation explains the publish-before-comparison boundary. Completed-sale small groups are suppressed. See [verification](database/BE_RUS_08_VERIFICATION.md).
+# BE-RUS-09 (2026-12-14)
+
+`/dashboard/reuse/analytics` uses the persistent RELAY Seller Center shell and renders the existing concise listing charts plus tabbed commercial, inventory, negotiation, engagement, product and reuse sections. The overview at `/dashboard/reuse` retains compact KPIs. Product views and historical engagement display unavailable states because durable events are absent. [Evidence](database/BE_RUS_09_VERIFICATION.md).
+
+2026-12-15 follow-up: the detailed page adds pricing scatter, condition duration boxes, a bounded negotiation-difference histogram, resale trends, equal-length prior-period merchandise comparison, and category/condition/current-status/product filters. Product rows show public eligible cover images through the existing API media proxy and retain a table placeholder for private or missing media. The current dataset is sparse; no missing view or lifecycle event is rendered as zero. [Evidence](database/BE_RUS_09_VERIFICATION.md).
+
+## BE-RUS-09 prospective engagement (2026-12-15)
+RELAY detail records a rate-limited authenticated view through the API; cart addition and eligible checkout quote events are produced by the API. Seller Analytics shows event trends, category/product counts, weekday heatmap and an account-product progression cohort, with unavailable and empty states separated. The login form uses POST as the native fallback. Hosted event results remain unavailable until the private migration is applied. See [verification](database/BE_RUS_09_VERIFICATION.md).
+
+2026-12-16: Hosted event results are available. The approved seller analytics page passed seven-tab responsive checks at 1920, 1440, 1024, 768 and 390 pixels. Test events were removed, so empty prospective charts reflect the current dataset. See [verification](database/BE_RUS_09_VERIFICATION.md).
 
 ### RELAY dashboard graph correction (2026-12-12)
 

@@ -9,7 +9,7 @@ import { localities } from "@/data/marketplace";
 import { readAuthSession, type AuthSession } from "@/lib/auth";
 import { getOwnReuseStore } from "@/lib/seller-api";
 import { getCategoryConfiguration, getEffectiveReuseAttributes } from "@/services/category-configuration";
-import { categoryOptions, getOwnedReuseListing, persistReuseListing } from "@/services/reuse-listing-api";
+import { categoryOptions, getOwnedReuseListing, getPersonalReuseCategories, personalDefinitions, persistReuseListing, type PersonalCategory, type ReusePathway } from "@/services/reuse-listing-api";
 import type { CategoryAttribute } from "@/types/category-configuration";
 import {
   reuseConditions,
@@ -144,13 +144,23 @@ export function ReuseListingForm({
       let resolvedStoreName = "Seller";
       let completed = false;
       try {
-        const [config, store] = await Promise.all([getCategoryConfiguration("reuse"), getOwnReuseStore()]);
-        const options = categoryOptions(config);
-        configuredCategories = options.map((category) => category.name);
-        setCategoryIds(Object.fromEntries(options.map((category) => [category.name, category.id])));
-        setStoreName(store.name);
-        resolvedStoreName = store.name;
-        completed = Boolean(config.configuration.completedAt);
+        if (pathway === "personal") {
+          const options = await getPersonalReuseCategories();
+          setPersonalCategories(options);
+          configuredCategories = options.map((category) => category.name);
+          setCategoryIds(Object.fromEntries(options.map((category) => [category.name, category.id])));
+          resolvedStoreName = current.fullName || "Individual Seller";
+          setStoreName(resolvedStoreName);
+          completed = true;
+        } else {
+          const [config, store] = await Promise.all([getCategoryConfiguration("reuse"), getOwnReuseStore()]);
+          const options = categoryOptions(config);
+          configuredCategories = options.map((category) => category.name);
+          setCategoryIds(Object.fromEntries(options.map((category) => [category.name, category.id])));
+          setStoreName(store.name);
+          resolvedStoreName = store.name;
+          completed = Boolean(config.configuration.completedAt);
+        }
       } catch {
         if (active) { setBlocked("RELAY category configuration could not be loaded. Try again when the service is available."); setReady(true); }
         return;

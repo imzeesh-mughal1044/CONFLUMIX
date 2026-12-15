@@ -157,6 +157,7 @@ public static class ReuseCheckoutEndpoints
         var methods=PaymentMethods(item,selected,safepay.IsConfigured);
         var available=direct?DirectEligible(item):Eligible(item);
         var eligible=available&&shipping.Error is null&&methods.Length>0;
+        if(eligible) await ReuseEngagementEndpoints.RecordAsync(db,null,item.ListingId,buyer.Id!.Value,"checkout_start",ct);
         return Results.Ok(new {item.ReservationId,item.ListingId,item.Title,item.Condition,
             item.Quantity,price=item.Price,originalAskingPrice=item.OriginalPrice,
             expiresAt=direct?(DateTime?)null:item.ExpiresAt,fulfillment=selected,availableFulfillmentMethods=

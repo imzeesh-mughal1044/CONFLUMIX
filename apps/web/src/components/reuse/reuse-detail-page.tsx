@@ -3,13 +3,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import { Icon } from "@/components/public/icons";
 import { PublicShell } from "@/components/public/public-shell";
 import { SaveItemButton } from "@/components/account/save-item-button";
 import { getPublicReuseDetail, getRelatedPublicReuse } from "@/services/public-reuse-api";
+import { getReusePriceBenchmark, type ReuseBenchmarkResult } from "@/services/reuse-benchmark";
 import type { ReuseListing } from "@/types/reuse";
 import { ReuseCard } from "./reuse-card";
-import { addReuseCartItem, createDirectReuseReservation, listReuseReservations, type ReuseReservation } from "@/services/reuse-commerce-api";
+import { addReuseCartItem, createDirectReuseReservation, listReuseReservations, recordReuseListingView, type ReuseReservation } from "@/services/reuse-commerce-api";
 
 const money = new Intl.NumberFormat("en-PK", {
   style: "currency",
@@ -80,6 +82,11 @@ export function ReuseDetailPage({ itemId }: { itemId: string }) {
         return;
       }
       setItem(result);
+      void recordReuseListingView(result.id).catch(() => undefined);
+      if(result.status==="Reserved")
+        void listReuseReservations().then(value=>setMyReservation(value.items.find(entry=>
+          entry.listingId===result.id&&entry.status==="active"&&entry.role==="buyer")??null)).catch(()=>setMyReservation(null));
+      else setMyReservation(null);
       setRelated(await getRelatedPublicReuse(result.id));
       setMediaIndex(0);
       setFailedMedia([]);
@@ -268,6 +275,15 @@ export function ReuseDetailPage({ itemId }: { itemId: string }) {
               </div>
               <div className="reuse-detail-actions">
                 <SaveItemButton mode="reuse" itemId={item.id} returnPath={`/reuse/${item.id}`} />
+                {item.sellerPathway==="professional"&&item.status==="Active"&&!item.commercialReady&&
+                  <p role="status">The seller is completing RELAY delivery and payment setup. Purchase options will appear when eligible.</p>}
+                {canPurchase&&<><Link className="button button--primary" href={`/reuse/checkout?listingId=${encodeURIComponent(item.id)}`}>Buy Now</Link>
+                  <button className="button button--secondary" type="button" disabled={purchaseBusy!==null}
+                    onClick={()=>void purchase("reserve")}>{purchaseBusy==="reserve"?"Reserving…":"Reserve for 24 hours"}</button>
+                  <button className="button button--secondary" type="button" disabled={purchaseBusy!==null}
+                  onClick={()=>void purchase("cart")}>{purchaseBusy==="cart"?"Adding…":"Add to Cart"}</button></>}
+                {myReservation&&<Link className="button button--primary" href={`/reuse/reservations/${myReservation.id}`}>
+                  View your reservation</Link>}
                 {canOffer ? (
                   <Link
                     className="button button--primary"
@@ -285,6 +301,9 @@ export function ReuseDetailPage({ itemId }: { itemId: string }) {
                     Offers unavailable
                   </button>
                 ) : null}
+                <Link className="button button--secondary" href={`/reuse/${item.id}/price-benchmark`}>
+                  Price benchmark
+                </Link>
                 <Link className="button button--secondary" href={`/reuse/${item.id}/reviews`}>
                   Verified reviews
                 </Link>
@@ -485,8 +504,8 @@ export function ReuseDetailPage({ itemId }: { itemId: string }) {
           <div className="reuse-detail__notice">
             <strong>Transaction status</strong>
             <p>
-              This listing is stored in the RELAY database. Availability is not
-              protected by a reservation or purchase workflow yet.
+              RELAY purchase availability is checked by the server at reservation and checkout.
+              A listing or accepted offer alone does not confirm payment or delivery.
             </p>
           </div>
         </div>

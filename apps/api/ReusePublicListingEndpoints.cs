@@ -22,7 +22,13 @@ public static class ReusePublicListingEndpoints
             select l.id,l.title,l.description,l.asking_price,l.condition,l.classification,l.status,l.availability,
                    l.brand,l.model,l.purchase_date,l.usage_duration,l.reason_for_selling,l.warranty_status,
                    l.accessories,l.defects,l.attributes::text,l.seller_notes,l.quantity,l.negotiable,l.handover_methods,
-                   locality.name,category.name,custom.name,store.name,seller.seller_type,l.created_at,l.updated_at,l.payment_methods,participation.verification_status
+                   locality.name,category.name,custom.name,
+                   coalesce(store.name,case when settings.public_profile_enabled then profile.display_name end,'Individual Seller'),
+                   case when personal.id is not null then 'individual' else seller.seller_type end,
+                   l.created_at,l.updated_at,l.payment_methods,coalesce(participation.verification_status,'unverified'),
+                   case when personal.id is not null then 'personal' else 'professional' end,
+                   case when settings.public_profile_enabled then personal.id end,
+                   policy.store_id is not null
             from app.reuse_listing l
             left join app.seller_profile seller on seller.id=l.seller_profile_id
             left join app.seller_participation participation on participation.seller_profile_id=seller.id and participation.mode='reuse' and participation.status='active'
@@ -38,8 +44,8 @@ public static class ReusePublicListingEndpoints
               (personal.id is not null or (seller.id is not null and participation.id is not null and store.id is not null))
             """, connection);
         cmd.Parameters.AddWithValue("id", id);
-        Guid listingId; string title, description, condition, classification, availability, sellerName, sellerType, sellerVerification, categoryName, localityName;
-        decimal price; string? brand, model, purchaseDate, usage, reason, warranty, notes; string[] accessories, defects, handover, paymentMethods; bool negotiable; int quantity; DateTime created, updated;
+        Guid listingId; Guid? sellerUserId; string title, description, condition, classification, status, availability, sellerName, sellerType, sellerVerification, sellerPathway, categoryName, localityName;
+        decimal price; string? brand, model, purchaseDate, usage, reason, warranty, notes; string[] accessories, defects, handover, paymentMethods; bool negotiable, shippingConfigured; int quantity; DateTime created, updated;
         await using (var row = await cmd.ExecuteReaderAsync(ct))
         {
             if (!await row.ReadAsync(ct)) return Results.NotFound();
@@ -54,7 +60,8 @@ public static class ReusePublicListingEndpoints
             localityName=row.IsDBNull(21)?"":row.GetString(21); categoryName=row.IsDBNull(22)?row.IsDBNull(23)?"":row.GetString(23):row.GetString(22);
             sellerName=row.GetString(24); sellerType=row.GetString(25); created=row.GetDateTime(26); updated=row.GetDateTime(27);
             paymentMethods=row.GetFieldValue<string[]>(28);
-            sellerVerification=row.GetString(29);
+            sellerVerification=row.GetString(29); sellerPathway=row.GetString(30); sellerUserId=row.IsDBNull(31)?null:row.GetGuid(31);
+            shippingConfigured=row.GetBoolean(32);
         }
         var attributes=new List<object>();
         await using(var fields=new NpgsqlCommand("""
@@ -87,7 +94,47 @@ public static class ReusePublicListingEndpoints
             history.Parameters.AddWithValue("id",id);await using var row=await history.ExecuteReaderAsync(ct);
             while(await row.ReadAsync(ct))priceHistory.Add(new{id=row.GetGuid(0),askingPrice=row.GetDecimal(1),changedAt=row.GetDateTime(2)});
         }
-        return Results.Ok(new{id=listingId,title,description,askingPrice=price,condition,classification,status="active",availability,brand,model,purchaseDate,usageDuration=usage,reasonForSelling=reason,warrantyStatus=warranty,accessories,defects,attributes,sellerNotes=notes,quantity,negotiable,handoverMethods=handover,paymentMethods,locality=localityName,category=categoryName,sellerName,sellerType,sellerVerification,createdAt=created,updatedAt=updated,media,repairs,priceHistory});
+        var commercialReady=sellerPathway=="professional"&&shippingConfigured&&handover.Contains("delivery")&&
+            (paymentMethods.Contains("cod")||paymentMethods.Contains("safepay")&&safepay.IsConfigured);
+        return Results.Ok(new{id=listingId,title,description,askingPrice=price,condition,classification,status,availability,brand,model,purchaseDate,usageDuration=usage,reasonForSelling=reason,warrantyStatus=warranty,accessories,defects,attributes,sellerNotes=sellerPathway=="personal"?null:notes,quantity,negotiable,handoverMethods=handover,paymentMethods,commercialReady,locality=localityName,category=categoryName,sellerName,sellerType,sellerPathway,sellerUserId,sellerVerification,createdAt=created,updatedAt=updated,media,repairs,priceHistory});
+    }
+
+    private static async Task<IResult> PersonalSeller(Guid userId, ConflumixDatabase db, CancellationToken ct)
+    {
+        if (db.DataSource is null) return Results.Problem(statusCode: 503);
+        await using var connection = await db.DataSource.OpenConnectionAsync(ct);
+        await using (var profile = new NpgsqlCommand("""
+            select coalesce(nullif(p.display_name,''),'Individual Seller'),p.bio,p.city,loc.name
+            from app.app_user u join app.user_setting settings on settings.user_id=u.id and settings.public_profile_enabled
+            left join app.user_profile p on p.user_id=u.id
+            left join ref.locality loc on loc.id=p.locality_id
+            where u.id=@user and u.status='active'
+            """, connection))
+        {
+            profile.Parameters.AddWithValue("user", userId);
+            await using var row = await profile.ExecuteReaderAsync(ct);
+            if (!await row.ReadAsync(ct)) return Results.NotFound();
+            var name = row.GetString(0);
+            var bio = row.IsDBNull(1) ? null : row.GetString(1);
+            var city = row.IsDBNull(2) ? null : row.GetString(2);
+            var locality = row.IsDBNull(3) ? null : row.GetString(3);
+            await row.DisposeAsync();
+            await using var listings = new NpgsqlCommand("""
+                select l.id,l.title,l.asking_price,coalesce(c.name,'RELAY item'),m.id
+                from app.reuse_listing l
+                left join ref.category c on c.id=l.category_id and c.mode='reuse' and c.is_active
+                left join lateral(select m.id from app.reuse_media m join app.uploaded_asset a on a.id=m.asset_id
+                  and a.deleted_at is null where m.listing_id=l.id order by m.is_primary desc,m.sort_order,m.id limit 1)m on true
+                where l.owner_user_id=@user and l.status='active'
+                order by l.published_at desc,l.id desc limit 24
+                """, connection);
+            listings.Parameters.AddWithValue("user", userId);
+            var items = new List<object>();
+            await using var rows = await listings.ExecuteReaderAsync(ct);
+            while (await rows.ReadAsync(ct)) items.Add(new { id = rows.GetGuid(0), title = rows.GetString(1), askingPrice = rows.GetDecimal(2),
+                category = rows.GetString(3), imageUrl = rows.IsDBNull(4) ? null : $"/api/reuse/listings/{rows.GetGuid(0)}/images/{rows.GetGuid(4)}" });
+            return Results.Ok(new { userId, displayName = name, bio, city, locality, listings = items });
+        }
     }
 
     private static async Task<IResult> Image(Guid id, Guid mediaId, ConflumixDatabase db, IConfiguration config, IHttpClientFactory clients, HttpContext context, CancellationToken ct)

@@ -1,5 +1,13 @@
 # CONFLUMIX Backend Flow
 
+## RELAY direct checkout boundary (2026-12-14)
+
+`ReuseCheckoutEndpoints` accepts either a buyer-owned reservation or an active professional listing. A listing quote is read only. Direct confirmation rechecks buyer, stock, shipping, payment and total in a serializable transaction, then creates and consumes the required internal reservation atomically with the order. The order list now includes shipment status and full-dataset total for seller sections. No schema, new payment engine or browser database grant was added. See [verification](database/BE_RUS_07_VERIFICATION.md).
+
+## RELAY order progression and tracking (2026-12-13)
+
+`ReuseShipmentEndpoints` continues to enforce seller-owned, version-matched, payment-eligible status transitions and ordered shipment events. Its read now takes the original estimate from `app.shipment` when Safepay verification created the shipment after checkout; the older order snapshot remains a fallback. Buyer and seller tracking reads retain participant scope, with destination/contact fields omitted from buyer responses. A milestone notification links to buyer tracking. No migration, privilege grant or analytical computation changed. [Verification](database/BE_RUS_07_VERIFICATION.md).
+
 ## BE-RUS-04 public discovery (2026-12-12)
 
 `ReuseDiscoveryEndpoints` reads active RELAY listings with active participation/store, validates bounded public filters and performs deterministic SQL pagination. Category and typed observed-attribute facet endpoints use public eligible records. `ReusePublicListingEndpoints` adds persisted price history and seller verification to detail; private media remains proxied by the API. `ReuseSavedEndpoints` enforces bearer authentication and account ownership over existing `app.saved_item` rows. The API forwards all filtered PKR asking prices to internal Python `/v1/reuse/browse-analysis` for mean/median; analytics failure is reported separately from zero matches. [Verification](database/BE_RUS_04_VERIFICATION.md).
@@ -284,3 +292,24 @@ The earlier browser-local listing status above is superseded for RELAY seller li
 # RELAY listing payment declarations (2026-12-11)
 
 `app.reuse_listing.payment_methods` stores only `cod` and `safepay` seller declarations. The private listing API validates the submitted set, returns it to the owner, and requires a selection before publishing. No RELAY order, COD settlement, or Safepay transaction is created by this field.
+
+# Professional RELAY transaction integration (2026-12-13)
+
+Current professional checkout requires the existing `app.store_shipping_policy`, seller delivery and COD or configured Safepay at publication and before new direct/accepted-offer commitments. The shared shipping calculator determines the charge/estimate and checkout repeats eligibility under the held reservation. Owner-only `PATCH /api/seller/reuse/listings/{id}/commercial-settings` repairs delivery/payment options for older active or reserved listings with an expected version; it preserves reservation and accepted-price rows. Management reports the missing-option count and shipping-policy state. Historical local collection records remain readable, but no new professional cash-at-handover checkout is accepted.
+
+The preceding 2026-12-11 statement describes the listing declaration stage and is superseded for professional RELAY purchases. API-owned cart and reservation endpoints create one 24-hour hold, with one buyer renewal. Checkout validates the buyer, item, current hold, seller shipping policy, address, payment choice and stock under database locks, then snapshots the order and writes a mode-scoped payment record. TROVE cart and checkout remain isolated. Seller shipment events, buyer tracking, local inspection/handover, cancellation, seven-day normal return eligibility, separate refund resolution and completed-buyer reviews use participant authorization and conditional state changes. `Reuse:ProfessionalReturnWindowDays` in `appsettings.json` is the central non-secret rule; defect/description claims remain reviewable afterward. Python receives only bounded seller-scoped completed-order observations through the API. See [BE-RUS-06](database/BE_RUS_06_VERIFICATION.md) and [BE-RUS-07](database/BE_RUS_07_VERIFICATION.md).
+
+Professional dashboard reads include full-scope SQL order/payment status aggregates, a professional-only offer status count and active professional reservation count. Recent listing preview uses one bounded management response instead of per-item attribute/media requests. Failed operational reads are represented as unavailable on the frontend; a 429 rate limit is not treated as zero activity.
+### BE-RUS-08 RELAY benchmark flow (2026-12-14)
+
+The anonymous rate-limited `GET /api/reuse/listings/{id}/benchmark` validates source/scope/condition/location/days, reads at most 1,000 category/brand-filtered eligible asking or completed merchandise observations from private PostgreSQL tables, excludes the current item and known illustrative demo titles, then calls private FastAPI `POST /v1/reuse/price-benchmark`. Python returns finite descriptive aggregates and a minimum-evidence state. Completed orders require completed status and recorded settlement; refunded records are excluded. No raw buyer/order/payment identifiers or transaction rows are returned. Existing category/status indexes are reused; no migration or role change. See [verification](database/BE_RUS_08_VERIFICATION.md).
+# BE-RUS-09 (2026-12-14)
+
+The authorized seller analytics GET resolves seller ownership from the token, uses bounded private PostgreSQL reads and forwards only scoped observations to the existing FastAPI seller analysis endpoint. The extended Python response distinguishes completed settled merchandise, delivery, recorded refunds, current inventory age and unique negotiation cohorts. No migration was applied. [Definitions and evidence](database/BE_RUS_09_VERIFICATION.md).
+
+2026-12-15 follow-up: validated category, condition, current-status and product filters select from seller-owned listings; the Python service applies that selection to negotiation and completed transaction records. The API passes a public-media-proxy path for eligible covers, never a Storage object path. Python computes completed-sale duration, negotiated ask differences, condition quartiles and equal-length prior-period merchandise totals. No new database grant or migration was needed. [Evidence](database/BE_RUS_09_VERIFICATION.md).
+
+## BE-RUS-09 prospective engagement (2026-12-15)
+
+2026-12-16: Hosted migration `20261215200051_be_rus_09_engagement` applied. Authenticated view, cart-add and eligible quote producers persisted one deduplicated event per type; seller aggregate/cohort reads and cross-seller isolation passed. Bounded test events and cart line were removed. See [verification](database/BE_RUS_09_VERIFICATION.md).
+The API owns private RELAY event writes and seller-scoped bounded reads. Cart additions share the cart transaction; eligible quote reads produce deduplicated checkout-start events. Python aggregates event trends, category/product counts, Pakistan-local heatmap and privacy-safe conversion cohorts. Confirmed item transitions linked to seller listings are read without creating transitions. Hosted migration and persistence acceptance remain pending Supabase MCP availability. See [verification](database/BE_RUS_09_VERIFICATION.md).

@@ -21,9 +21,10 @@ const nav: Record<Mode, Group[]> = {
   ],
   reuse: [
     { label: "Workspace", items: [{ label: "Dashboard", href: "/dashboard", icon: "user" }, { label: "RELAY Seller Overview", href: "/dashboard/reuse", icon: "shop" }] },
-    { label: "Listings", items: [{ label: "Create a RELAY Listing", href: "/reuse/sell/new", icon: "plus" }, { label: "Manage RELAY Listings", href: "/dashboard/reuse/listings", icon: "package" }] },
+    { label: "Listings", items: [{ label: "Create a RELAY Listing", href: "/reuse/sell/new", icon: "plus" }, { label: "Manage RELAY Listings", href: "/dashboard/reuse/listings", icon: "package" }, { label: "Incoming Offers", href: "/dashboard/reuse/offers", icon: "package" }] },
+    { label: "Orders & Customers", items: [{ label: "RELAY Orders", href: "/dashboard/reuse/orders", icon: "package" }, { label: "Reservations", href: "/dashboard/reuse/reservations", icon: "heart" }, { label: "Returns and Cancellations", href: "/dashboard/reuse/returns", icon: "arrow" }, { label: "Customer Feedback", href: "/dashboard/reuse/reviews", icon: "heart" }] },
     { label: "Analytics & Insights", items: [{ label: "Seller Analytics", href: "/dashboard/reuse/analytics", icon: "spark" }, { label: "Reuse Insights", href: "/insights/reuse", icon: "arrow" }] },
-    { label: "Store Configuration", items: [{ label: "Categories & Attributes", href: "/dashboard/seller-center/reuse/categories", icon: "package" }, { label: "Store Settings", href: "/dashboard/reuse#reuse-shop-configuration", icon: "user" }] },
+    { label: "Store Configuration", items: [{ label: "Categories & Attributes", href: "/dashboard/seller-center/reuse/categories", icon: "package" }, { label: "Shipping & Fulfillment", href: "/dashboard/reuse/shipping", icon: "arrow" }, { label: "Store Settings", href: "/dashboard/reuse#reuse-shop-configuration", icon: "user" }] },
   ],
 };
 

@@ -131,7 +131,12 @@ Module._load=function(id,parent,isMain){
   if(id==="@/services/forge-navigation-policy")return require(path.join(web,"src/services/forge-navigation-policy.ts"));
   if(id==="../tasks/forge-navigation-state"&&parent.filename.endsWith("public-shell.tsx"))return {ForgeNavigationContext:React.createContext(null),useForgeNavigationState:()=>({state:shellRoles,retry:noop})};
   if(id==="@/data/marketplace")return {localities:["DHA Phase 6"]};
-  if(id==="@/services/notifications")return {notificationEvent:"notice-test",unreadNotificationCount:()=>0};
+  if(id==="@/services/notifications")return {setNotificationAccount:noop};
+  if(id==="@/components/account/notification-bell")return {NotificationBell:()=>null};
+  if(id==="@/services/saved-items")return {savedItemsEvent:"saved-test"};
+  if(id==="@/services/public-reuse-api")return {listSavedReuse:async()=>({items:[]})};
+  if(id==="@/services/trove-commerce-api")return {getTroveCart:async()=>({items:[]}),listTroveSavedProducts:async()=>({items:[]}),troveCartEvent:"cart-test"};
+  if(id==="@/services/reuse-commerce-api")return {getReuseCart:async()=>({items:[]})};
   if(id==="./search-bar"&&parent.filename.endsWith("public-shell.tsx"))return {SearchBar:()=>null};
   if(id==="react"&&parent.filename.endsWith("public-shell.tsx"))return {...React,useState:initial=>{
     const current=shellState++;return React.useState(current===0?shellDrawer:initial===null?shellSession:initial);

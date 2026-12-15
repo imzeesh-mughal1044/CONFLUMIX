@@ -87,9 +87,40 @@ public static class ReuseListingEndpoints
         return Results.Ok(items);
     }
 
-    private static async Task<IResult> Management(string? section, string? search, Guid? categoryId, string? condition, decimal? minPrice, decimal? maxPrice, bool? negotiable, string? sort, int? page, int? pageSize, ClaimsPrincipal principal, ProfileStore profiles, ConflumixDatabase database, CancellationToken ct)
+    private static async Task<IResult> PersonalCategories(ClaimsPrincipal principal, ProfileStore profiles, ConflumixDatabase database, CancellationToken ct)
     {
-        var auth = await Authorize(principal, profiles, database, ct); if (auth.Error is not null) return auth.Error;
+        if (database.DataSource is null) return Results.StatusCode(503);
+        var profile = await profiles.EnsureAsync(principal, ct);
+        if (profile is not { Status: "active" }) return Results.Forbid();
+        await using var db = await database.DataSource.OpenConnectionAsync(ct);
+        await using var cmd = new NpgsqlCommand("""
+            select c.id,c.name,d.id,d.label,d.data_type,d.is_required,d.allowed_values::text,d.sort_order
+            from ref.category c
+            left join ref.category_attribute_definition d on d.category_id=c.id and d.is_active
+            where c.mode='reuse' and c.is_active and c.parent_id is null
+            order by c.sort_order,c.name,d.sort_order,d.label
+            """, db);
+        var categories = new List<object>();
+        Guid? current = null; string? name = null;
+        var fields = new List<object>();
+        await using var rows = await cmd.ExecuteReaderAsync(ct);
+        while (await rows.ReadAsync(ct))
+        {
+            var id = rows.GetGuid(0);
+            if (current != id)
+            {
+                if (current.HasValue) categories.Add(new { id = current.Value, name, attributes = fields.ToArray() });
+                current = id; name = rows.GetString(1); fields = [];
+            }
+            if (!rows.IsDBNull(2)) fields.Add(new { id = rows.GetGuid(2), label = rows.GetString(3), dataType = rows.GetString(4), required = rows.GetBoolean(5), allowedValues = rows.IsDBNull(6) ? Array.Empty<string>() : JsonSerializer.Deserialize<string[]>(rows.GetString(6)) ?? [], sortOrder = rows.GetInt32(7) });
+        }
+        if (current.HasValue) categories.Add(new { id = current.Value, name, attributes = fields.ToArray() });
+        return Results.Ok(categories);
+    }
+
+    private static async Task<IResult> Management(string? section, string? search, Guid? categoryId, string? condition, decimal? minPrice, decimal? maxPrice, bool? negotiable, string? sort, int? page, int? pageSize, ClaimsPrincipal principal, ProfileStore profiles, ConflumixDatabase database, HttpContext http, CancellationToken ct)
+    {
+        var auth = await Authorize(principal, profiles, database, http, ct); if (auth.Error is not null) return auth.Error;
         section ??= "all"; sort ??= "updated";
         if (section is not ("all" or "published" or "drafts" or "reserved" or "sold" or "deactivated") ||
             sort is not ("updated" or "newest" or "oldest" or "price_asc" or "price_desc" or "title") ||
@@ -102,7 +133,7 @@ public static class ReuseListingEndpoints
         var order = sort switch { "newest" => "created_at desc,id desc", "oldest" => "created_at asc,id asc", "price_asc" => "asking_price asc,id asc", "price_desc" => "asking_price desc,id desc", "title" => "lower(title) asc,id asc", _ => "updated_at desc,id desc" };
         await using var db = await database.DataSource!.OpenConnectionAsync(ct);
         await using var cmd = new NpgsqlCommand($"""
-            with owned as (select * from app.reuse_listing where seller_profile_id=@seller and (status<>'removed' or published_at is not null)),
+            with owned as (select * from app.reuse_listing where ((not @personal and seller_profile_id=@seller) or (@personal and owner_user_id=@seller)) and (status<>'removed' or published_at is not null)),
             filtered as (select * from owned where (@status is null or status=@status)
                 and (@search='' or title ilike '%' || @search || '%' or brand ilike '%' || @search || '%' or model ilike '%' || @search || '%' or exists(select 1 from ref.category c where c.id=category_id and c.name ilike '%' || @search || '%') or exists(select 1 from app.seller_custom_category c where c.id=custom_category_id and c.name ilike '%' || @search || '%'))
                 and (@category is null or category_id=@category or custom_category_id=@category)
@@ -115,107 +146,39 @@ public static class ReuseListingEndpoints
                 (select count(*) from owned where status='draft') draft_count,
                 (select count(*) from owned where status='reserved') reserved_count,
                 (select count(*) from owned where status='sold') sold_count,
-                (select count(*) from owned where status='removed' and published_at is not null) deactivated_count
+                (select count(*) from owned where status='removed' and published_at is not null) deactivated_count,
+                (select count(*) from owned where status in ('active','reserved')
+                  and (not ('delivery'=any(handover_methods)) or
+                    not ('cod'=any(payment_methods) or 'safepay'=any(payment_methods)))) checkout_setup_needed,
+                exists(select 1 from app.store_shipping_policy where store_id=@store) shipping_configured
             from (select 1) anchor left join lateral (select id from filtered order by {order} limit @limit offset @offset) page on true
             """, db);
         cmd.Parameters.AddWithValue("seller", auth.Value!.Value.SellerId);
+        cmd.Parameters.AddWithValue("store", auth.Value.Value.StoreId);
+        cmd.Parameters.AddWithValue("personal", auth.Value.Value.Personal);
         Nullable(cmd, "status", NpgsqlDbType.Text, status); cmd.Parameters.AddWithValue("search", search?.Trim() ?? "");
         Nullable(cmd, "category", NpgsqlDbType.Uuid, categoryId); Nullable(cmd, "condition", NpgsqlDbType.Text, condition);
         Nullable(cmd, "min", NpgsqlDbType.Numeric, minPrice); Nullable(cmd, "max", NpgsqlDbType.Numeric, maxPrice);
         Nullable(cmd, "negotiable", NpgsqlDbType.Boolean, negotiable); cmd.Parameters.AddWithValue("limit", pageSize ?? 20); cmd.Parameters.AddWithValue("offset", offset);
-        var ids = new List<Guid>(); long total = 0, all = 0, published = 0, drafts = 0, reserved = 0, sold = 0, deactivated = 0;
+        var ids = new List<Guid>(); long total = 0, all = 0, published = 0, drafts = 0, reserved = 0, sold = 0, deactivated = 0, checkoutSetupNeeded = 0;
+        var shippingConfigured = false;
         await using (var rows = await cmd.ExecuteReaderAsync(ct)) while (await rows.ReadAsync(ct))
         {
             if (!rows.IsDBNull(0)) ids.Add(rows.GetGuid(0)); total = rows.GetInt64(1); all = rows.GetInt64(2); published = rows.GetInt64(3);
             drafts = rows.GetInt64(4); reserved = rows.GetInt64(5); sold = rows.GetInt64(6); deactivated = rows.GetInt64(7);
+            checkoutSetupNeeded = rows.GetInt64(8); shippingConfigured = rows.GetBoolean(9);
         }
         var items = new List<ListingResponse>();
         foreach (var id in ids) if (await Read(db, null, auth.Value.Value, id, false, ct) is { } item) items.Add(item);
-        return Results.Ok(new { items, total, page = page ?? 1, pageSize = pageSize ?? 20, counts = new { all, published, drafts, reserved, sold, deactivated } });
+        return Results.Ok(new { items, total, page = page ?? 1, pageSize = pageSize ?? 20,
+            counts = new { all, published, drafts, reserved, sold, deactivated },
+            commercialSetup = new { shippingConfigured, checkoutSetupNeeded } });
     }
 
     private static async Task<IResult> Analytics(HttpRequest request, ClaimsPrincipal principal, ProfileStore profiles, ConflumixDatabase database, IHttpClientFactory clients, IConfiguration configuration, CancellationToken ct)
     {
-        var auth = await Authorize(principal, profiles, database, ct); if (auth.Error is not null) return auth.Error;
-        if (request.Query.Keys.Any(key => key is not ("from" or "to"))) return Bad("Unsupported analytics filter.");
-        var fromText = request.Query["from"].ToString(); var toText = request.Query["to"].ToString();
-        if ((fromText.Length > 0 && !DateOnly.TryParseExact(fromText, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out _)) ||
-            (toText.Length > 0 && !DateOnly.TryParseExact(toText, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out _)))
-            return Bad("Invalid analytics date range.");
-        DateOnly? from = fromText.Length > 0 ? DateOnly.ParseExact(fromText, "yyyy-MM-dd", CultureInfo.InvariantCulture) : null;
-        DateOnly? to = toText.Length > 0 ? DateOnly.ParseExact(toText, "yyyy-MM-dd", CultureInfo.InvariantCulture) : null;
-        if (from > to || (from is not null && to is not null && to.Value.DayNumber - from.Value.DayNumber > 731)) return Bad("Date range must be ordered and at most two years.");
-        await using var db = await database.DataSource!.OpenConnectionAsync(ct);
-        await using var cmd = new NpgsqlCommand("""
-            select l.id,l.status,l.availability,l.asking_price,l.condition,
-              coalesce(c.name,cc.name,'Uncategorized') category,l.created_at,l.published_at
-            from app.reuse_listing l
-            left join ref.category c on c.id=l.category_id
-            left join app.seller_custom_category cc on cc.id=l.custom_category_id
-            where l.seller_profile_id=@seller and (l.status<>'removed' or l.published_at is not null)
-            order by l.id limit 10001
-            """, db);
-        cmd.Parameters.AddWithValue("seller", auth.Value!.Value.SellerId);
-        var listings = new List<object>();
-        await using (var rows = await cmd.ExecuteReaderAsync(ct)) while (await rows.ReadAsync(ct))
-            listings.Add(new { id=rows.GetGuid(0), status=rows.GetString(1), availability=rows.GetString(2),
-                asking_price=rows.GetDecimal(3).ToString(CultureInfo.InvariantCulture), condition=rows.GetString(4),
-                category=rows.GetString(5), created_at=rows.GetDateTime(6).ToUniversalTime(),
-                published_at=rows.IsDBNull(7)?(DateTime?)null:rows.GetDateTime(7).ToUniversalTime() });
-        if (listings.Count > 10000) return Results.Json(new { status="unavailable", error="Analytical source exceeds the bounded request size." }, statusCode:503);
-        return await TroveAnalyticsEndpoints.ForwardAsync(clients, configuration, "/v1/reuse/seller-dashboard-analysis",
-            new { listings, from_date=fromText.Length > 0 ? fromText : null, to_date=toText.Length > 0 ? toText : null }, ct);
-    }
-
-    private static async Task<IResult> Deactivate(Guid id, VersionRequest request, ClaimsPrincipal principal, ProfileStore profiles, ConflumixDatabase database, CancellationToken ct)
-        => await ChangeStatus(id, request, "active", "removed", principal, profiles, database, ct);
-
-    private static async Task<IResult> Reactivate(Guid id, VersionRequest request, ClaimsPrincipal principal, ProfileStore profiles, ConflumixDatabase database, CancellationToken ct)
-        => await ChangeStatus(id, request, "removed", "active", principal, profiles, database, ct);
-
-    private static async Task<IResult> RemoveDraft(Guid id, [FromBody] VersionRequest request, ClaimsPrincipal principal, ProfileStore profiles, ConflumixDatabase database, CancellationToken ct)
-    {
-        var auth = await Authorize(principal, profiles, database, ct); if (auth.Error is not null) return auth.Error;
-        await using var db = await database.DataSource!.OpenConnectionAsync(ct);
-        if (await Read(db, null, auth.Value!.Value, id, false, ct) is null) return Results.NotFound();
-        await using var cmd = new NpgsqlCommand("""
-            update app.reuse_listing set status='removed',version=version+1,updated_at=now()
-            where id=@id and seller_profile_id=@seller and status='draft' and published_at is null and version=@version
-              and not exists(select 1 from app.reuse_negotiation where listing_id=@id)
-              and not exists(select 1 from app.reuse_transaction where listing_id=@id)
-            returning id
-            """, db);
-        cmd.Parameters.AddWithValue("id", id); cmd.Parameters.AddWithValue("seller", auth.Value.Value.SellerId); cmd.Parameters.AddWithValue("version", request.Version);
-        if (await cmd.ExecuteScalarAsync(ct) is Guid) return Results.Ok(new { removed = true });
-        return Results.Conflict(new { error = "Only an unused, unchanged draft may be removed." });
-    }
-
-    private static async Task<IResult> ChangeStatus(Guid id, VersionRequest request, string from, string to, ClaimsPrincipal principal, ProfileStore profiles, ConflumixDatabase database, CancellationToken ct)
-    {
-        var auth = await Authorize(principal, profiles, database, ct); if (auth.Error is not null) return auth.Error;
-        await using var db = await database.DataSource!.OpenConnectionAsync(ct); await using var tx = await db.BeginTransactionAsync(ct);
-        var item = await Read(db, tx, auth.Value!.Value, id, true, ct);
-        if (item is null) return Results.NotFound();
-        if (item.Status != from || item.Availability != "available") return Results.Conflict(new { error = "This listing cannot change status while unavailable or in its current lifecycle state." });
-        if (item.Version != request.Version) return Results.Conflict(new { error = "This listing changed. Refresh before trying again." });
-        if (to == "active" && await PublicationError(db, tx, auth.Value.Value, id, ct) is { } error) return Bad(error);
-        await using var cmd = new NpgsqlCommand("""
-            update app.reuse_listing set status=@to,version=version+1,updated_at=now()
-            where id=@id and seller_profile_id=@seller and status=@from and availability='available' and version=@version
-              and (@to<>'active' or published_at is not null)
-              and not exists(select 1 from app.reuse_reservation where listing_id=@id and status='active')
-              and not exists(select 1 from app.reuse_transaction where listing_id=@id and status in ('pending','agreed','purchased','handover_scheduled','completed'))
-            """, db, tx);
-        cmd.Parameters.AddWithValue("to", to); cmd.Parameters.AddWithValue("from", from); cmd.Parameters.AddWithValue("id", id);
-        cmd.Parameters.AddWithValue("seller", auth.Value.Value.SellerId); cmd.Parameters.AddWithValue("version", request.Version);
-        if (await cmd.ExecuteNonQueryAsync(ct) != 1) return Results.Conflict(new { error = "The listing changed before this action completed." });
-        await tx.CommitAsync(ct); return Results.Ok(await Read(db, null, auth.Value.Value, id, false, ct));
-    }
-
-    private static async Task<IResult> Get(Guid id, ClaimsPrincipal principal, ProfileStore profiles, ConflumixDatabase database, CancellationToken ct)
-    {
         var auth = await Authorize(principal, profiles, database, request.HttpContext, ct); if (auth.Error is not null) return auth.Error;
-        if (request.Query.Keys.Any(key => key is not ("from" or "to"))) return Bad("Unsupported analytics filter.");
+        if (request.Query.Keys.Any(key => key is not ("from" or "to" or "category" or "condition" or "listingStatus" or "productId"))) return Bad("Unsupported analytics filter.");
         var fromText = request.Query["from"].ToString(); var toText = request.Query["to"].ToString();
         if ((fromText.Length > 0 && !DateOnly.TryParseExact(fromText, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out _)) ||
             (toText.Length > 0 && !DateOnly.TryParseExact(toText, "yyyy-MM-dd", CultureInfo.InvariantCulture, DateTimeStyles.None, out _)))
@@ -223,13 +186,22 @@ public static class ReuseListingEndpoints
         DateOnly? from = fromText.Length > 0 ? DateOnly.ParseExact(fromText, "yyyy-MM-dd", CultureInfo.InvariantCulture) : null;
         DateOnly? to = toText.Length > 0 ? DateOnly.ParseExact(toText, "yyyy-MM-dd", CultureInfo.InvariantCulture) : null;
         if (from > to || (from is not null && to is not null && to.Value.DayNumber - from.Value.DayNumber > 731)) return Bad("Date range must be ordered and at most two years.");
+        var category = request.Query["category"].ToString();
+        var condition = request.Query["condition"].ToString();
+        var listingStatus = request.Query["listingStatus"].ToString();
+        var productId = request.Query["productId"].ToString();
+        if (category.Length > 100 || condition.Length > 40 || listingStatus.Length > 40 ||
+            (productId.Length > 0 && !Guid.TryParse(productId, out _))) return Bad("Invalid analytics filter.");
         await using var db = await database.DataSource!.OpenConnectionAsync(ct);
         await using var cmd = new NpgsqlCommand("""
             select l.id,l.status,l.availability,l.asking_price,l.condition,
-              coalesce(c.name,cc.name,'Uncategorized') category,l.created_at,l.published_at
+              coalesce(c.name,cc.name,'Uncategorized') category,l.created_at,l.published_at,
+              l.title,l.quantity,coalesce(saves.count,0) saved_count,cover.id cover_media_id
             from app.reuse_listing l
             left join ref.category c on c.id=l.category_id
             left join app.seller_custom_category cc on cc.id=l.custom_category_id
+            left join lateral (select count(*) count from app.saved_item s where s.reuse_listing_id=l.id) saves on true
+            left join lateral (select m.id from app.reuse_media m join app.uploaded_asset a on a.id=m.asset_id and a.deleted_at is null and a.bucket='product-media' where m.listing_id=l.id order by m.sort_order,m.id limit 1) cover on true
             where l.seller_profile_id=@seller and (l.status<>'removed' or l.published_at is not null)
             order by l.id limit 10001
             """, db);
@@ -239,12 +211,16 @@ public static class ReuseListingEndpoints
             listings.Add(new { id=rows.GetGuid(0), status=rows.GetString(1), availability=rows.GetString(2),
                 asking_price=rows.GetDecimal(3).ToString(CultureInfo.InvariantCulture), condition=rows.GetString(4),
                 category=rows.GetString(5), created_at=rows.GetDateTime(6).ToUniversalTime(),
-                published_at=rows.IsDBNull(7)?(DateTime?)null:rows.GetDateTime(7).ToUniversalTime() });
+                published_at=rows.IsDBNull(7)?(DateTime?)null:rows.GetDateTime(7).ToUniversalTime(),
+                title=rows.GetString(8),quantity=rows.GetInt32(9),saved_count=rows.GetInt64(10),
+                image_url=rows.IsDBNull(11) || rows.GetString(1) is not ("active" or "reserved" or "sold")
+                    ? null : $"/api/reuse/listings/{rows.GetGuid(0)}/images/{rows.GetGuid(11)}" });
         if (listings.Count > 10000) return Results.Json(new { status="unavailable", error="Analytical source exceeds the bounded request size." }, statusCode:503);
         var offers = new List<object>();
         await using (var offerCmd = new NpgsqlCommand("""
             select n.id,n.status,n.created_at,n.accepted_offer_id is not null accepted,
-              o.amount,o.created_at proposal_at,o.kind
+              o.amount,o.created_at proposal_at,o.kind,o.id
+              ,n.listing_id
             from app.reuse_negotiation n
             join app.reuse_listing l on l.id=n.listing_id
             join app.reuse_offer o on o.negotiation_id=n.id
@@ -257,15 +233,23 @@ public static class ReuseListingEndpoints
             while (await rows.ReadAsync(ct)) offers.Add(new { negotiation_id=rows.GetGuid(0), status=rows.GetString(1),
                 created_at=rows.GetDateTime(2).ToUniversalTime(), ever_accepted=rows.GetBoolean(3),
                 amount=rows.GetDecimal(4).ToString(CultureInfo.InvariantCulture), proposal_at=rows.GetDateTime(5).ToUniversalTime(),
-                kind=rows.GetString(6) });
+                kind=rows.GetString(6),offer_id=rows.GetGuid(7),listing_id=rows.GetGuid(8) });
         }
         if (offers.Count > 10000) return Results.Json(new { status="unavailable", error="Analytical offer source exceeds the bounded request size." }, statusCode:503);
         var transactions = new List<object>();
         await using (var transactionCmd = new NpgsqlCommand("""
             select t.id,t.total,t.agreed_price,t.quantity,t.completed_at,l.published_at,
-              exists(select 1 from app.return_request r where r.reuse_transaction_id=t.id) has_return
+              exists(select 1 from app.return_request r where r.reuse_transaction_id=t.id) has_return,
+              t.listing_id,t.original_asking_price,t.delivery_charge,t.payment_method,t.payment_state,
+              coalesce(c.name,cc.name,'Uncategorized') category,l.condition,
+              coalesce(refunds.amount_minor,0)::bigint refund_minor,offer.negotiation_id
             from app.reuse_transaction t
             join app.reuse_listing l on l.id=t.listing_id
+            left join ref.category c on c.id=l.category_id
+            left join app.seller_custom_category cc on cc.id=l.custom_category_id
+            left join app.reuse_offer offer on offer.id=t.offer_id
+            left join lateral (select sum(r.amount_minor) amount_minor from app.reuse_refund_resolution r
+              where r.transaction_id=t.id and r.state in ('provider_confirmed','offline_recorded')) refunds on true
             where t.seller_user_id=@seller_user and t.status='completed' and t.completed_at is not null
             order by t.completed_at desc,t.id limit 10001
             """, db))
@@ -277,11 +261,80 @@ public static class ReuseListingEndpoints
                 agreed_price=rows.IsDBNull(2)?(decimal?)null:rows.GetDecimal(2),
                 quantity=rows.GetInt32(3), completed_at=rows.GetDateTime(4).ToUniversalTime(),
                 published_at=rows.IsDBNull(5)?(DateTime?)null:rows.GetDateTime(5).ToUniversalTime(),
-                has_return=rows.GetBoolean(6) });
+                has_return=rows.GetBoolean(6),listing_id=rows.GetGuid(7),
+                original_asking_price=rows.IsDBNull(8)?(decimal?)null:rows.GetDecimal(8),
+                delivery_charge=rows.GetDecimal(9),payment_method=rows.IsDBNull(10)?null:rows.GetString(10),
+                payment_state=rows.GetString(11),category=rows.GetString(12),condition=rows.GetString(13),
+                refund_minor=rows.GetInt64(14),negotiation_id=rows.IsDBNull(15)?(Guid?)null:rows.GetGuid(15) });
         }
         if (transactions.Count > 10000) return Results.Json(new { status="unavailable", error="Completed transaction source exceeds the bounded request size." }, statusCode:503);
+        var engagement = new List<object>();
+        var engagementAvailable = true;
+        await using (var engagementCmd = new NpgsqlCommand("""
+            select e.id,e.listing_id,e.event_type,e.occurred_at
+            from app.reuse_engagement_event e join app.reuse_listing l on l.id=e.listing_id
+            where l.seller_profile_id=@seller
+              and e.occurred_at>=coalesce(@from::timestamptz,now()-interval '2 years')
+              and e.occurred_at<coalesce(@to::timestamptz,now()+interval '1 day')
+            order by e.occurred_at desc,e.id limit 10001
+            """, db))
+        {
+            engagementCmd.Parameters.AddWithValue("seller", auth.Value.Value.SellerId);
+            engagementCmd.Parameters.AddWithValue("from", NpgsqlTypes.NpgsqlDbType.TimestampTz).Value = from is null ? DBNull.Value : new DateTimeOffset(from.Value.ToDateTime(TimeOnly.MinValue), TimeSpan.FromHours(5)).ToUniversalTime();
+            engagementCmd.Parameters.AddWithValue("to", NpgsqlTypes.NpgsqlDbType.TimestampTz).Value = to is null ? DBNull.Value : new DateTimeOffset(to.Value.AddDays(1).ToDateTime(TimeOnly.MinValue), TimeSpan.FromHours(5)).ToUniversalTime();
+            try
+            {
+                await using var rows = await engagementCmd.ExecuteReaderAsync(ct);
+                while (await rows.ReadAsync(ct)) engagement.Add(new { id=rows.GetGuid(0), listing_id=rows.GetGuid(1), event_type=rows.GetString(2), occurred_at=rows.GetDateTime(3).ToUniversalTime() });
+            }
+            catch (PostgresException error) when (error.SqlState == PostgresErrorCodes.UndefinedTable) { engagementAvailable = false; }
+        }
+        if (engagement.Count > 10000) return Results.Json(new { status="unavailable", error="Analytical engagement source exceeds the bounded request size." }, statusCode:503);
+        var engagementCohorts = new List<object>();
+        if (engagementAvailable)
+        {
+            await using var cohortCmd = new NpgsqlCommand("""
+                with actors as (
+                  select e.listing_id,e.actor_user_id,
+                    bool_or(e.event_type='view') viewed,
+                    bool_or(e.event_type='cart_add') carted,
+                    bool_or(e.event_type='checkout_start') checked
+                  from app.reuse_engagement_event e join app.reuse_listing l on l.id=e.listing_id
+                  where l.seller_profile_id=@seller
+                    and e.occurred_at>=coalesce(@from::timestamptz,now()-interval '2 years')
+                    and e.occurred_at<coalesce(@to::timestamptz,now()+interval '1 day')
+                  group by e.listing_id,e.actor_user_id
+                )
+                select listing_id,count(*) filter(where viewed),
+                  count(*) filter(where viewed and carted),
+                  count(*) filter(where viewed and carted and checked)
+                from actors group by listing_id order by listing_id limit 10001
+                """,db);
+            cohortCmd.Parameters.AddWithValue("seller",auth.Value.Value.SellerId);
+            cohortCmd.Parameters.AddWithValue("from",NpgsqlTypes.NpgsqlDbType.TimestampTz).Value=from is null?DBNull.Value:new DateTimeOffset(from.Value.ToDateTime(TimeOnly.MinValue),TimeSpan.FromHours(5)).ToUniversalTime();
+            cohortCmd.Parameters.AddWithValue("to",NpgsqlTypes.NpgsqlDbType.TimestampTz).Value=to is null?DBNull.Value:new DateTimeOffset(to.Value.AddDays(1).ToDateTime(TimeOnly.MinValue),TimeSpan.FromHours(5)).ToUniversalTime();
+            await using var rows=await cohortCmd.ExecuteReaderAsync(ct);
+            while(await rows.ReadAsync(ct)) engagementCohorts.Add(new { listing_id=rows.GetGuid(0),viewers=rows.GetInt64(1),view_to_cart=rows.GetInt64(2),view_cart_checkout=rows.GetInt64(3) });
+        }
+        if(engagementCohorts.Count>10000)return Results.Json(new{status="unavailable",error="Analytical engagement cohort exceeds the bounded request size."},statusCode:503);
+        var lifecycle = new List<object>();
+        await using (var lifecycleCmd = new NpgsqlCommand("""
+            select distinct t.id,l.id,t.source_mode,t.target_mode,t.confirmed_at
+            from app.reuse_listing l join app.item_transition t on t.item_id=l.item_id
+            where l.seller_profile_id=@seller and t.status='confirmed' and t.confirmed_at is not null
+            order by t.confirmed_at desc,t.id,l.id limit 10001
+            """, db))
+        {
+            lifecycleCmd.Parameters.AddWithValue("seller",auth.Value.Value.SellerId);
+            await using var rows=await lifecycleCmd.ExecuteReaderAsync(ct);
+            while(await rows.ReadAsync(ct)) lifecycle.Add(new { id=rows.GetGuid(0),listing_id=rows.GetGuid(1),
+                source_mode=rows.GetString(2),target_mode=rows.GetString(3),confirmed_at=rows.GetDateTime(4).ToUniversalTime() });
+        }
+        if(lifecycle.Count>10000) return Results.Json(new { status="unavailable", error="Analytical lifecycle source exceeds the bounded request size." }, statusCode:503);
         return await TroveAnalyticsEndpoints.ForwardAsync(clients, configuration, "/v1/reuse/seller-dashboard-analysis",
-            new { listings, offers, transactions, from_date=fromText.Length > 0 ? fromText : null, to_date=toText.Length > 0 ? toText : null }, ct);
+            new { listings, offers, transactions, engagement, engagement_cohorts=engagementCohorts, lifecycle, engagement_available=engagementAvailable, from_date=fromText.Length > 0 ? fromText : null, to_date=toText.Length > 0 ? toText : null,
+                category=category.Length > 0 ? category : null, condition=condition.Length > 0 ? condition : null,
+                listing_status=listingStatus.Length > 0 ? listingStatus : null, product_id=productId.Length > 0 ? productId : null }, ct);
     }
 
     private static async Task<IResult> Deactivate(Guid id, VersionRequest request, ClaimsPrincipal principal, ProfileStore profiles, ConflumixDatabase database, HttpContext http, CancellationToken ct)
