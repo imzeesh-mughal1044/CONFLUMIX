@@ -47,9 +47,6 @@ function callbackErrorMessage(code: string | null): { tone: "error" | "warning";
 
 function LoginContent() {
   const router = useRouter();
-  async function diagnostic(stage: string) {
-    if (process.env.NODE_ENV === "development") await fetch(`/auth/diagnostics?stage=${encodeURIComponent(stage)}`, { method: "POST" }).catch(() => undefined);
-  }
   const params = useSearchParams();
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [failure, setFailure] = useState("");
@@ -131,7 +128,7 @@ function LoginContent() {
 
       <AuthDivider label="or continue with email" />
 
-      <form onSubmit={submit} noValidate>
+      <form method="post" onSubmit={submit} noValidate>
         <Field
           label="Email address"
           name="email"

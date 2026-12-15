@@ -203,6 +203,7 @@ app.MapReuseHandoverEndpoints();
 app.MapReuseReturnEndpoints();
 app.MapReuseReviewEndpoints();
 app.MapReusePublicListingEndpoints();
+app.MapReuseEngagementEndpoints();
 app.MapReuseDiscoveryEndpoints();
 app.MapReuseBenchmarkEndpoints();
 app.MapReuseSavedEndpoints();

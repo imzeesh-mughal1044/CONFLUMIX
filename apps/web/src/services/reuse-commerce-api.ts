@@ -51,6 +51,8 @@ export type ReuseOrderDetail = {
 };
 
 export const getReuseCart = () => commerceRequest<{ items: ReuseCartItem[]; currency: string }>("/api/reuse/cart");
+export const recordReuseListingView = (listingId: string) =>
+  commerceRequest<void>(`/api/reuse/listings/${encodeURIComponent(listingId)}/view`, { method: "POST" });
 export const addReuseCartItem = (listingId: string, quantity = 1) =>
   commerceRequest<{ itemId: string }>("/api/reuse/cart/items", { method: "POST", body: JSON.stringify({ listingId, quantity }) })
     .then(result => { cartChanged(); return result; });

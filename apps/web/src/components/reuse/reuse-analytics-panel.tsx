@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, Pie, PieChart, PolarAngleAxis, RadialBar, RadialBarChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { getReuseDashboardAnalytics, type ReuseDashboardAnalytics } from "@/services/reuse-seller-analytics";
+import { getReuseDashboardAnalytics, type ReuseAnalyticsFilters, type ReuseDashboardAnalytics } from "@/services/reuse-seller-analytics";
+import { ReuseAdvancedAnalytics } from "./reuse-advanced-analytics";
 
 const money = (value: string | null) => value === null ? "No observations" : `Rs ${Number(value).toLocaleString("en-PK", { maximumFractionDigits: 2 })}`;
 const categoryColors = ["#0b5d63", "#ff6b2c", "#5375a9", "#409485", "#ac714b", "#6c8e9c", "#8d74a6", "#79a765"];
@@ -17,12 +18,17 @@ export function ReuseAnalyticsPanel({ full = false }: { full?: boolean }) {
   const [error, setError] = useState("");
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
-  const [applied, setApplied] = useState<{ from?: string; to?: string }>({});
+  const [category, setCategory] = useState("");
+  const [condition, setCondition] = useState("");
+  const [listingStatus, setListingStatus] = useState("");
+  const [productId, setProductId] = useState("");
+  const [allProducts, setAllProducts] = useState<NonNullable<ReuseDashboardAnalytics["products"]>>([]);
+  const [applied, setApplied] = useState<ReuseAnalyticsFilters>({});
   const requestId = useRef(0);
-  const load = useCallback(async (filters: { from?: string; to?: string }) => {
+  const load = useCallback(async (filters: ReuseAnalyticsFilters) => {
     const current = ++requestId.current;
     setLoading(true); setError("");
-    try { const result = await getReuseDashboardAnalytics(filters); if (current === requestId.current) setData(result); }
+    try { const result = await getReuseDashboardAnalytics(filters); if (current === requestId.current) { setData(result); if (!filters.category && !filters.condition && !filters.listingStatus && !filters.productId) setAllProducts(result.products ?? []); } }
     catch (cause) { if (current === requestId.current) { setData(null); setError(cause instanceof Error ? cause.message : "Analytics unavailable."); } }
     finally { if (current === requestId.current) setLoading(false); }
   }, []);
@@ -31,11 +37,12 @@ export function ReuseAnalyticsPanel({ full = false }: { full?: boolean }) {
   return <section className="reuse-insights" aria-labelledby="reuse-insights-title" aria-busy={loading}>
     <div className="dashboard-section-title"><div><p className="section-kicker">Recorded listing activity</p><h2 id="reuse-insights-title">RELAY seller analytics</h2></div>{!full && <Link href="/dashboard/reuse/analytics">View analytics</Link>}</div>
     <p className="reuse-insights__description">Current listing states and asking prices are seller scoped. Date filters apply to listing activity and completed transactions; asking prices are not sale value.</p>
-    <form className="reuse-insights__filters" onSubmit={(event) => { event.preventDefault(); if (from && to && from > to) { setError("From date must be on or before To date."); return; } const filters = { from: from || undefined, to: to || undefined }; setApplied(filters); void load(filters); }}>
+    <form className="reuse-insights__filters" onSubmit={(event) => { event.preventDefault(); if (from && to && from > to) { setError("From date must be on or before To date."); return; } const filters = { from: from || undefined, to: to || undefined, category: category || undefined, condition: condition || undefined, listingStatus: listingStatus || undefined, productId: productId || undefined }; setApplied(filters); void load(filters); }}>
       <label>From date<input type="date" value={from} max={to || undefined} onChange={(event) => setFrom(event.target.value)} /></label>
       <label>To date<input type="date" value={to} min={from || undefined} onChange={(event) => setTo(event.target.value)} /></label>
-      <button className="button button--secondary" type="submit" disabled={loading}>Apply date range</button>
-      {(applied.from || applied.to) && <button className="button button--secondary" type="button" onClick={() => { setFrom(""); setTo(""); setApplied({}); void load({}); }}>Clear</button>}
+      {full && <><label>Category<select value={category} onChange={event => setCategory(event.target.value)}><option value="">All categories</option>{[...new Set(allProducts.map(row => row.category))].sort().map(value => <option key={value} value={value}>{value}</option>)}</select></label><label>Condition<select value={condition} onChange={event => setCondition(event.target.value)}><option value="">All conditions</option>{[...new Set(allProducts.map(row => row.condition))].sort().map(value => <option key={value} value={value}>{value.replaceAll("_", " ")}</option>)}</select></label><label>Listing status<select value={listingStatus} onChange={event => setListingStatus(event.target.value)}><option value="">All statuses</option>{[...new Set(allProducts.map(row => row.status))].sort().map(value => <option key={value} value={value}>{value}</option>)}</select></label><label>Product<select value={productId} onChange={event => setProductId(event.target.value)}><option value="">All products</option>{allProducts.map(row => <option key={row.id} value={row.id}>{row.title}</option>)}</select></label></>}
+      <button className="button button--secondary" type="submit" disabled={loading}>Apply filters</button>
+      {Object.values(applied).some(Boolean) && <button className="button button--secondary" type="button" onClick={() => { setFrom(""); setTo(""); setCategory(""); setCondition(""); setListingStatus(""); setProductId(""); setApplied({}); void load({}); }}>Clear</button>}
     </form>
     {loading && <p className="reuse-insights__state" role="status">Loading recorded RELAY analytics…</p>}
     {error && <div className="reuse-insights__state is-error" role="alert"><span>{error}</span><button type="button" onClick={() => void load(applied)}>Retry</button></div>}
@@ -51,8 +58,8 @@ export function ReuseAnalyticsPanel({ full = false }: { full?: boolean }) {
       <Kpi label="Offer acceptance rate" value={data?.offerAnalysis?.acceptanceRatePercent === null || !data?.offerAnalysis ? "No observations" : `${data.offerAnalysis.acceptanceRatePercent}%`} detail="Accepted / submitted negotiations" />
     </div>
     <div className="reuse-insights__kpis" aria-label="Completed transaction indicators">
-      <Kpi label="Completed purchases" value={data?.completedTransactions ? data.completedTransactions.count.toLocaleString("en-PK") : "—"} detail="Delivered or handed over" />
-      <Kpi label="Median completed order value" value={data?.completedTransactions ? money(data.completedTransactions.medianOrderValue) : "—"} detail="Includes delivery, not settled revenue" />
+      <Kpi label="Completed settled purchases" value={data?.commercial ? data.commercial.completedOrders.toLocaleString("en-PK") : "—"} detail="Delivered or handed over; payment recorded" />
+      <Kpi label="Median merchandise sale" value={data?.commercial ? money(data.commercial.medianSale) : "—"} detail="Excludes delivery and pending payments" />
       <Kpi label="Median time to sale" value={data?.completedTransactions?.medianDaysFromPublication == null ? "No observations" : `${data.completedTransactions.medianDaysFromPublication} days`} detail="Publication to completion" />
     </div>
     <div className="reuse-insights__charts">
@@ -61,6 +68,7 @@ export function ReuseAnalyticsPanel({ full = false }: { full?: boolean }) {
       <CategoryChart rows={data?.charts.categoryDistribution ?? []} message={error ? "Analytics unavailable" : "No active listings recorded"} />
       <ConditionChart rows={data?.charts.conditionDistribution ?? []} message={error ? "Analytics unavailable" : "No active conditions recorded"} />
     </div>
+    {full && !loading && !error && <ReuseAdvancedAnalytics data={data} />}
     {full && <p className="reuse-insights__footnote">{data?.definitions.activity ?? "Listing activity is grouped by Pakistan-local week."} {data?.definitions.askingPrice ?? "Asking prices are not completed transaction values."} {data?.offerAnalysis?.definition ?? "Offer analysis requires persisted negotiation records."} {data?.completedTransactions?.definition ?? "Completed transaction analysis requires persisted records."} Return requests in this period: {data?.completedTransactions?.returnRequestCount ?? "—"}.</p>}
   </section>;
 }

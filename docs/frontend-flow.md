@@ -316,3 +316,13 @@ The RELAY seller dashboard also reads professional offer, active-reservation and
 ### BE-RUS-08 RELAY benchmark flow (2026-12-14)
 
 Public RELAY detail loads a compact asking-price benchmark summary after the persisted listing, with loading/insufficient/failure states distinct. Its detailed `/reuse/[itemId]/price-benchmark` route offers source, comparable scope, condition, locality and time controls. React renders API/Python statistics, a price position marker, histogram, box plot, grouped condition/locality evidence, eligible attribute heatmap, genuine listing price-change history and public comparable cards only where evidence supports them. Manage Listings and published edit routes link to the benchmark; creation explains the publish-before-comparison boundary. Completed-sale small groups are suppressed. See [verification](database/BE_RUS_08_VERIFICATION.md).
+# BE-RUS-09 (2026-12-14)
+
+`/dashboard/reuse/analytics` uses the persistent RELAY Seller Center shell and renders the existing concise listing charts plus tabbed commercial, inventory, negotiation, engagement, product and reuse sections. The overview at `/dashboard/reuse` retains compact KPIs. Product views and historical engagement display unavailable states because durable events are absent. [Evidence](database/BE_RUS_09_VERIFICATION.md).
+
+2026-12-15 follow-up: the detailed page adds pricing scatter, condition duration boxes, a bounded negotiation-difference histogram, resale trends, equal-length prior-period merchandise comparison, and category/condition/current-status/product filters. Product rows show public eligible cover images through the existing API media proxy and retain a table placeholder for private or missing media. The current dataset is sparse; no missing view or lifecycle event is rendered as zero. [Evidence](database/BE_RUS_09_VERIFICATION.md).
+
+## BE-RUS-09 prospective engagement (2026-12-15)
+RELAY detail records a rate-limited authenticated view through the API; cart addition and eligible checkout quote events are produced by the API. Seller Analytics shows event trends, category/product counts, weekday heatmap and an account-product progression cohort, with unavailable and empty states separated. The login form uses POST as the native fallback. Hosted event results remain unavailable until the private migration is applied. See [verification](database/BE_RUS_09_VERIFICATION.md).
+
+2026-12-16: Hosted event results are available. The approved seller analytics page passed seven-tab responsive checks at 1920, 1440, 1024, 768 and 390 pixels. Test events were removed, so empty prospective charts reflect the current dataset. See [verification](database/BE_RUS_09_VERIFICATION.md).

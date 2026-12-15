@@ -11,7 +11,7 @@ import { getPublicReuseDetail, getRelatedPublicReuse } from "@/services/public-r
 import { getReusePriceBenchmark, type ReuseBenchmarkResult } from "@/services/reuse-benchmark";
 import type { ReuseListing } from "@/types/reuse";
 import { ReuseCard } from "./reuse-card";
-import { addReuseCartItem, createDirectReuseReservation, listReuseReservations, type ReuseReservation } from "@/services/reuse-commerce-api";
+import { addReuseCartItem, createDirectReuseReservation, listReuseReservations, recordReuseListingView, type ReuseReservation } from "@/services/reuse-commerce-api";
 
 const money = new Intl.NumberFormat("en-PK", {
   style: "currency",
@@ -82,6 +82,7 @@ export function ReuseDetailPage({ itemId }: { itemId: string }) {
         return;
       }
       setItem(result);
+      void recordReuseListingView(result.id).catch(() => undefined);
       if(result.status==="Reserved")
         void listReuseReservations().then(value=>setMyReservation(value.items.find(entry=>
           entry.listingId===result.id&&entry.status==="active"&&entry.role==="buyer")??null)).catch(()=>setMyReservation(null));

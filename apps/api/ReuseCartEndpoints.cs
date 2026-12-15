@@ -105,6 +105,7 @@ public static class ReuseCartEndpoints
             add.Parameters.AddWithValue("qty",request.Quantity); add.Parameters.AddWithValue("price",price);
             if (await add.ExecuteScalarAsync(ct) is not Guid itemId)
                 return Results.Conflict(new { error="This item is already in your cart." });
+            await ReuseEngagementEndpoints.RecordAsync(db,tx,request.ListingId,buyer.Id.Value,"cart_add",ct);
             await tx.CommitAsync(ct);
             return Results.Created($"/api/reuse/cart/items/{itemId}",new { itemId,quantity=request.Quantity });
         }

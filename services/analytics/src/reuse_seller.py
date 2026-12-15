@@ -8,14 +8,28 @@ from typing import Any
 
 import pandas as pd
 from pydantic import BaseModel, Field
+from .reuse_seller_advanced import analyze_advanced, local_day
+
+
+def _in_period_lifecycle(value: Any, start: str | None, end: str | None) -> bool:
+    day = local_day(value)
+    return day is not None and (not start or day >= pd.Timestamp(start).date()) and (not end or day <= pd.Timestamp(end).date())
 
 
 class ReuseSellerRequest(BaseModel):
     listings: list[dict[str, Any]] = Field(default_factory=list, max_length=10000)
     offers: list[dict[str, Any]] = Field(default_factory=list, max_length=10000)
     transactions: list[dict[str, Any]] = Field(default_factory=list, max_length=10000)
+    engagement: list[dict[str, Any]] = Field(default_factory=list, max_length=10000)
+    engagement_cohorts: list[dict[str, Any]] = Field(default_factory=list, max_length=10000)
+    lifecycle: list[dict[str, Any]] = Field(default_factory=list, max_length=10000)
+    engagement_available: bool = True
     from_date: str | None = None
     to_date: str | None = None
+    category: str | None = None
+    condition: str | None = None
+    listing_status: str | None = None
+    product_id: str | None = None
 
 
 STATUSES = ("active", "draft", "reserved", "sold", "removed", "expired", "transitioned")
@@ -31,10 +45,19 @@ def _price(value: Any) -> Decimal | None:
 
 
 def analyze_reuse_seller(request: ReuseSellerRequest) -> dict[str, Any]:
+    selected = {str(row.get("id")) for row in request.listings
+                if (not request.category or row.get("category") == request.category)
+                and (not request.condition or row.get("condition") == request.condition)
+                and (not request.listing_status or row.get("status") == request.listing_status)
+                and (not request.product_id or str(row.get("id")) == request.product_id)}
+    selected_listings = [row for row in request.listings if str(row.get("id")) in selected]
+    filtered = any((request.category, request.condition, request.listing_status, request.product_id))
+    selected_offers = [row for row in request.offers if not filtered or str(row.get("listing_id")) in selected]
+    selected_transactions = [row for row in request.transactions if not filtered or str(row.get("listing_id")) in selected]
     seen: set[str] = set()
     rows: list[dict[str, Any]] = []
     invalid = 0
-    for row in request.listings:
+    for row in selected_listings:
         identifier = str(row.get("id", ""))
         if not identifier or identifier in seen:
             invalid += 1
@@ -74,7 +97,7 @@ def analyze_reuse_seller(request: ReuseSellerRequest) -> dict[str, Any]:
     # once to the denominator, even when it contains multiple counteroffers.
     threads: dict[str, dict[str, Any]] = {}
     valid_proposals: list[Decimal] = []
-    for offer in request.offers:
+    for offer in selected_offers:
         identifier = str(offer.get("negotiation_id", ""))
         if not identifier or offer.get("status") not in {"open", "accepted", "rejected", "withdrawn", "expired", "cancelled"}:
             continue
@@ -96,7 +119,7 @@ def analyze_reuse_seller(request: ReuseSellerRequest) -> dict[str, Any]:
 
     completed: list[dict[str, Any]] = []
     completed_ids: set[str] = set()
-    for transaction in request.transactions:
+    for transaction in selected_transactions:
         identifier = str(transaction.get("id", ""))
         if not identifier or identifier in completed_ids:
             continue
@@ -124,7 +147,34 @@ def analyze_reuse_seller(request: ReuseSellerRequest) -> dict[str, Any]:
     sale_median = ((sale_days[(len(sale_days) - 1) // 2] + sale_days[len(sale_days) // 2]) / 2
                    if sale_days else None)
 
+    selected_engagement = [row for row in request.engagement if str(row.get("listing_id")) in selected]
+    advanced = analyze_advanced(rows, selected_offers, selected_transactions, request.from_date, request.to_date,
+                                engagement=selected_engagement)
+    cohorts = [row for row in request.engagement_cohorts if str(row.get("listing_id")) in selected]
+    viewers = sum(int(row.get("viewers") or 0) for row in cohorts)
+    carts = sum(int(row.get("view_to_cart") or 0) for row in cohorts)
+    checkouts = sum(int(row.get("view_cart_checkout") or 0) for row in cohorts)
+    advanced["engagement"]["conversion"] = {"viewers": viewers, "viewToCart": carts,
+        "viewCartCheckout": checkouts,
+        "viewToCartPercent": round(100*carts/viewers,1) if viewers else None,
+        "cartToCheckoutPercent": round(100*checkouts/carts,1) if carts else None,
+        "definition": "Distinct account-product cohorts within the selected period. Each later stage requires earlier events for the same product. A buyer appearing on two products contributes to two cohorts. No purchase is inferred from a checkout quote."}
+    if not request.engagement_available:
+        advanced["engagement"]["viewsAvailable"] = False
+        advanced["engagement"]["definition"] = "Prospective engagement storage is unavailable until the private database migration is applied. Current saves are a genuine snapshot; event counts cannot be inferred."
+    lifecycle_seen: set[str] = set()
+    lifecycle_counts: Counter[str] = Counter()
+    for event in request.lifecycle:
+        event_id = str(event.get("id") or "")
+        if not event_id or event_id in lifecycle_seen or str(event.get("listing_id")) not in selected:
+            continue
+        if not _in_period_lifecycle(event.get("confirmed_at"), request.from_date, request.to_date):
+            continue
+        lifecycle_seen.add(event_id)
+        lifecycle_counts[f'{event.get("source_mode")} → {event.get("target_mode")}'] += 1
+    advanced["reuse"]["lifecycle"] = [{"label": label, "count": count} for label, count in sorted(lifecycle_counts.items())]
     return {
+        **advanced,
         "status": "available" if rows else "no_data",
         "snapshot": {
             "total": len(rows), "published": status_counts["active"],

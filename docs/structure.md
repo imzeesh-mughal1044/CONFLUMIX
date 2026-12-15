@@ -1,5 +1,9 @@
 # CONFLUMIX - Repository Structure
 
+## BE-RUS-09 seller analytics (2026-12-14)
+
+`ReuseListingEndpoints.Analytics` sends bounded seller-owned listing, negotiation, completed transaction, saved-item and recorded-refund observations to `reuse_seller.py` and `reuse_seller_advanced.py`. The detailed Seller Center page renders separate Sales, Inventory, Negotiations, Engagement, Products and Reuse sections. See [verification](database/BE_RUS_09_VERIFICATION.md) for implemented formulas and absent event sources.
+
 ## RELAY checkout and seller orders (2026-12-14)
 
 `apps/api/ReuseCheckoutEndpoints.cs` supports read-only direct listing quotes and atomic direct order confirmation alongside accepted-offer reservation checkout. `apps/web/src/components/reuse/reuse-detail-page.tsx` separates Buy Now, Reserve and Negotiate; `reuse-checkout-page.tsx` handles both checkout modes. `reuse-orders-page.tsx` shares TROVE order layout patterns. No migration was required. [Evidence](database/BE_RUS_07_VERIFICATION.md).
@@ -264,3 +268,8 @@ The 2026-12-11 RELAY listing refinement adds `payment_methods` to the private li
 ### BE-RUS-08 price evidence (2026-12-14)
 
 `apps/api/ReuseBenchmarkEndpoints.cs` provides the bounded public RELAY comparable cohort and internal analytics relay. `services/analytics/src/reuse_benchmark.py` computes descriptive price statistics, sample adequacy, grouped comparisons and privacy-suppressed completed aggregates. `apps/web/src/services/reuse-benchmark.ts` connects the public detail summary and dedicated `/reuse/[itemId]/price-benchmark` interface; seller management and edit link to the same persisted listing analysis. Existing `app.reuse_listing`, `app.reuse_price_history`, `app.reuse_transaction` and refund records are read only. No migration was introduced. See [BE-RUS-08 verification](database/BE_RUS_08_VERIFICATION.md) for partial acceptance and data limits.
+
+## BE-RUS-09 event source (2026-12-15)
+`apps/api/ReuseEngagementEndpoints.cs`, the private prospective `app.reuse_engagement_event` migration, seller analytics API/Python aggregation and React charts now form the RELAY engagement path. Confirmed shared item transitions are read where linked. Hosted migration and event persistence tests remain pending. [Verification](database/BE_RUS_09_VERIFICATION.md).
+
+2026-12-16: The private migration is hosted and authenticated event persistence, deduplication, seller isolation and responsive charts passed. Temporary test rows were removed. [Verification](database/BE_RUS_09_VERIFICATION.md).
