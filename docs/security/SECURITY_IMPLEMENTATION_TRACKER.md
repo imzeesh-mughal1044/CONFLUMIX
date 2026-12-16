@@ -374,13 +374,3 @@ Opening checkout is read only. The server validates the buyer and listing/paymen
 2026-12-15 BE-RUS-09: Private event-table migration authored with no browser grants, authenticated rate-limited view producer, transactional cart producer, eligible quote producer, daily deduplication and seller-only aggregate output. Hosted privileges, persistence and cross-account rejection remain unverified pending Supabase MCP. See [verification](../database/BE_RUS_09_VERIFICATION.md).
 
 2026-12-16: Hosted grants, persistence, deduplication and cross-seller isolation passed. Test rows were removed. Existing Supabase security warnings are documented in the verification report; no unrelated security settings changed. See [verification](../database/BE_RUS_09_VERIFICATION.md).
-### BE-RUS-10 community privacy and isolation (2026-12-16)
-
-- [x] JWT-resolved personal owner writes and separate professional seller authorization; two-account cross-owner read/sold checks.
-- [x] Private listing-specific contact table with explicit consent; public API discloses selected methods only while active. Hosted browser-role SELECT denial inspected.
-- [x] Private owner-scoped media path and signature/MIME/size verification; personal MP4 cap and photographic cover; draft media kept private.
-- [x] Existing unique saved-item relation and private report table; idempotent save, account isolation and duplicate open-report rejection tested.
-- [x] Community ID rejection at professional cart, reservation and structured offer creation; no payment/refund test initiated.
-- [ ] Playable MP4 and populated community detail need manual browser acceptance with a genuine fixture. Full moderation-case handling follows shared governance.
-
-[BE-RUS-10 verification](../database/BE_RUS_10_VERIFICATION.md).

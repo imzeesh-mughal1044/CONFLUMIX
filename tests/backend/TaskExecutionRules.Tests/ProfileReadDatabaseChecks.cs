@@ -15,9 +15,9 @@ internal static class ProfileReadDatabaseChecks
         q.CommandText="SELECT owner_user_id,solver_user_id,proposal_id FROM app.task_assignment ORDER BY assigned_at LIMIT 1";
         Guid owner,solver,proposal;await using(var r=await q.ExecuteReaderAsync()){if(!await r.ReadAsync())throw new Exception("Existing assignment required");owner=r.GetGuid(0);solver=r.GetGuid(1);proposal=r.GetGuid(2);}
         var source=File.ReadAllText("apps/api/ForgeProfileEndpoints.cs");int queries=0,scopes=0;
-        foreach(Match match in Regex.Matches(source,"q.CommandText=\"\"\"([\\s\\S]*?)\"\"\";"))
+        foreach(Match match in Regex.Matches(source,"q.CommandText=\\$*\"\"\"([\\s\\S]*?)\"\"\";"))
         {
-            var sql=match.Groups[1].Value.Trim();if(!sql.StartsWith("SELECT")&&!sql.StartsWith("WITH tasks")&&!sql.StartsWith("WITH solver_feedback"))continue;
+            var sql=match.Groups[1].Value.Trim().Replace("{{ForgeTaskSkills.CoverageMatchSql}}",Conflumix.Api.ForgeTaskSkills.CoverageMatchSql);if(!sql.StartsWith("SELECT")&&!sql.StartsWith("WITH tasks")&&!sql.StartsWith("WITH solver_feedback"))continue;
             queries++;
             foreach(var actor in new[]{owner,solver,Guid.NewGuid()})
             foreach(var publisher in new[]{true,false})

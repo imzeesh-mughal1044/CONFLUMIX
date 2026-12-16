@@ -81,7 +81,7 @@ public static class ReuseDiscoveryEndpoints
             with eligible as (
               select l.id,l.title,l.asking_price,l.condition,l.classification,l.availability,
                      l.negotiable,l.created_at,l.published_at,coalesce(category.name,custom.name,'Uncategorized') as category,
-                     coalesce(l.community_area,l.community_city,locality.name) as locality,
+                     locality.name as locality,
                      coalesce(store.name,case when settings.public_profile_enabled then profile.display_name end,'Individual Seller') as seller_name,
                      case when personal.id is not null then 'individual' else seller.seller_type end as seller_type,
                      case when personal.id is not null then 'personal' else 'professional' end as seller_pathway,
@@ -101,7 +101,7 @@ public static class ReuseDiscoveryEndpoints
               and (@condition is null or l.condition=@condition)
               and (@classification is null or l.classification=@classification)
               and (@seller_type is null or case when personal.id is not null then 'individual' else seller.seller_type end=@seller_type)
-              and (@locality is null or locality.name=@locality or l.community_city=@locality or l.community_area=@locality)
+              and (@locality is null or locality.name=@locality)
               and (@availability is null or l.availability=@availability)
               and (@attribute is null or exists (select 1 from jsonb_each_text(l.attributes) attribute
                 where attribute.value ilike @attribute_pattern))
@@ -182,8 +182,6 @@ public static class ReuseDiscoveryEndpoints
         await using var command=new NpgsqlCommand("""
             select category.name,count(l.id)::bigint from ref.category category
             left join app.reuse_listing l on l.category_id=category.id and l.status='active'
-              and (@pathway is null or (@pathway='personal' and l.owner_user_id is not null)
-                or (@pathway='professional' and l.seller_profile_id is not null))
               and ((l.owner_user_id is not null and exists(select 1 from app.app_user u where u.id=l.owner_user_id and u.status='active'))
                 or (l.seller_profile_id is not null
                   and exists(select 1 from app.seller_participation p where p.seller_profile_id=l.seller_profile_id
@@ -216,8 +214,6 @@ public static class ReuseDiscoveryEndpoints
               and s.mode='reuse' and s.status='active'
             left join app.app_user personal on personal.id=l.owner_user_id and personal.status='active'
             where c.name=@category and d.is_active and (personal.id is not null or (p.id is not null and s.id is not null))
-              and (@pathway is null or (@pathway='personal' and personal.id is not null)
-                or (@pathway='professional' and s.id is not null))
               and l.attributes ? d.id::text
               and length(l.attributes ->> d.id::text) between 1 and 120
             order by d.label,d.id,value limit 250
@@ -236,7 +232,7 @@ public static class ReuseDiscoveryEndpoints
         await using var connection=await db.DataSource.OpenConnectionAsync(ct);
         await using var command=new NpgsqlCommand("""
             select l.id,l.title,l.asking_price,l.condition,l.classification,l.availability,l.created_at,
-              coalesce(c.name,cc.name,'Uncategorized'),coalesce(l.community_area,l.community_city,loc.name,''),
+              coalesce(c.name,cc.name,'Uncategorized'),coalesce(loc.name,''),
               coalesce(s.name,case when us.public_profile_enabled then up.display_name end,'Individual Seller'),
               case when personal.id is not null then 'individual' else sp.seller_type end,m.id,
               case when personal.id is not null then 'personal' else 'professional' end
@@ -255,9 +251,7 @@ public static class ReuseDiscoveryEndpoints
               order by rm.is_primary desc,rm.sort_order,rm.id limit 1)m on true
             where l.status='active' and (personal.id is not null or (p.id is not null and s.id is not null))
               and l.id<>@id and l.category_id=(select category_id from app.reuse_listing
-              where id=@id and status='active')
-              and (l.owner_user_id is not null)=(select owner_user_id is not null from app.reuse_listing where id=@id)
-              order by l.published_at desc nulls last,l.id desc limit 4
+              where id=@id and status='active') order by l.published_at desc nulls last,l.id desc limit 4
             """,connection);
         command.Parameters.AddWithValue("id",id);var items=new List<object>();await using var reader=await command.ExecuteReaderAsync(ct);
         while(await reader.ReadAsync(ct)){var listingId=reader.GetGuid(0);items.Add(new{id=listingId,title=reader.GetString(1),askingPrice=reader.GetDecimal(2),

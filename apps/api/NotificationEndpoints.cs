@@ -56,10 +56,10 @@ public static class NotificationEndpoints
             return Results.BadRequest(new{error="Invalid notification filter."});
         await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
         await using var command=new NpgsqlCommand("""
-            SELECT id,CASE WHEN mode IS NULL AND entity_type IN ('task','task_proposal','task_assignment') THEN 'forge' ELSE coalesce(mode,'account') END AS source_mode,type_code,title,body,entity_type,entity_id,deep_link,read_at,created_at,
+            SELECT id,CASE WHEN mode IS NULL AND entity_type IN ('task','task_proposal','task_assignment','task_submission','task_completion') THEN 'forge' ELSE coalesce(mode,'account') END AS source_mode,type_code,title,body,entity_type,entity_id,deep_link,read_at,created_at,
               count(*) OVER() FROM app.notification
             WHERE recipient_user_id=@recipient AND (@mode='' OR
-              CASE WHEN mode IS NULL AND entity_type IN ('task','task_proposal','task_assignment') THEN 'forge' ELSE coalesce(mode,'account') END=@mode)
+              CASE WHEN mode IS NULL AND entity_type IN ('task','task_proposal','task_assignment','task_submission','task_completion') THEN 'forge' ELSE coalesce(mode,'account') END=@mode)
             ORDER BY created_at DESC,id DESC LIMIT @size OFFSET @offset
             """,connection);
         command.Parameters.AddWithValue("recipient",resolved.User!.Value);

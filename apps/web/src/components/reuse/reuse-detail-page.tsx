@@ -7,8 +7,7 @@ import { useRouter } from "next/navigation";
 import { Icon } from "@/components/public/icons";
 import { PublicShell } from "@/components/public/public-shell";
 import { SaveItemButton } from "@/components/account/save-item-button";
-import { getPublicReuseDetail, getRelatedPublicReuse, reportCommunityListing } from "@/services/public-reuse-api";
-import { readAuthSession } from "@/lib/auth";
+import { getPublicReuseDetail, getRelatedPublicReuse } from "@/services/public-reuse-api";
 import { getReusePriceBenchmark, type ReuseBenchmarkResult } from "@/services/reuse-benchmark";
 import type { ReuseListing } from "@/types/reuse";
 import { ReuseCard } from "./reuse-card";
@@ -290,11 +289,6 @@ export function ReuseDetailPage({ itemId }: { itemId: string }) {
                   onClick={()=>void purchase("cart")}>{purchaseBusy==="cart"?"Adding…":"Add to Cart"}</button></>}
                 {myReservation&&<Link className="button button--primary" href={`/reuse/reservations/${myReservation.id}`}>
                   View your reservation</Link>}
-                {item.sellerPathway === "personal" && item.status === "Active" && item.contact && <div className="reuse-community-contact" aria-label="Contact this item owner">
-                  {item.contact.whatsapp && <a className="button button--primary" href={`https://wa.me/${item.contact.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(`Hi, I am interested in ${item.title}: /reuse/${item.id}`)}`} target="_blank" rel="noopener noreferrer">Contact on WhatsApp</a>}
-                  {item.contact.phone && <a className="button button--secondary" href={`tel:${item.contact.phone}`}>Call Seller</a>}
-                  {item.contact.email && <a className="button button--secondary" href={`mailto:${encodeURIComponent(item.contact.email)}?subject=${encodeURIComponent(`RELAY enquiry: ${item.title}`)}`}>Send Email</a>}
-                </div>}
                 {canOffer ? (
                   <Link
                     className="button button--primary"
@@ -314,6 +308,9 @@ export function ReuseDetailPage({ itemId }: { itemId: string }) {
                 ) : null}
                 <Link className="button button--secondary" href={`/reuse/${item.id}/price-benchmark`}>
                   Price benchmark
+                </Link>
+                <Link className="button button--secondary" href={`/reuse/${item.id}/reviews`}>
+                  Verified reviews
                 </Link>
                 {item.sellerPathway === "professional" && <Link className="button button--secondary" href={`/reuse/${item.id}/reviews`}>
                   Verified reviews
@@ -523,7 +520,8 @@ export function ReuseDetailPage({ itemId }: { itemId: string }) {
           <div className="reuse-detail__notice">
             <strong>Transaction status</strong>
             <p>
-              {item.sellerPathway === "personal" ? "Inspect items in person where practical, protect your personal information and take care when arranging a meeting or payment. The owner reports sold status; it is not a verified sale." : "RELAY purchase availability is checked by the server at reservation and checkout. A listing or accepted offer alone does not confirm payment or delivery."}
+              RELAY purchase availability is checked by the server at reservation and checkout.
+              A listing or accepted offer alone does not confirm payment or delivery.
             </p>
           </div>
         </div>

@@ -162,7 +162,7 @@ public static class ForgeProfileEndpoints
     {
         var p=await Identity(user,profiles,ct);if(p is null)return Results.Unauthorized();if(db.DataSource is null)return Results.StatusCode(503);
         await using var c=await db.DataSource.OpenConnectionAsync(ct);await using var q=c.CreateCommand();
-        q.CommandText="""
+        q.CommandText=$$"""
             WITH solver_feedback AS (SELECT r.* FROM app.review r JOIN app.task_assignment a ON a.task_id=r.task_id
               AND a.status='completed' AND r.subject_user_id=a.solver_user_id AND r.author_user_id=a.owner_user_id)
             SELECT jsonb_build_object('accountId',u.user_id,'name',u.display_name,'hasPhoto',u.avatar_asset_id IS NOT NULL,'introduction',f.introduction,
@@ -171,8 +171,8 @@ public static class ForgeProfileEndpoints
              'customCategories',coalesce(f.custom_categories,'{}'),'customSkills',coalesce(f.custom_skills,'{}'),
              'experience',f.experience,'portfolioLinks',coalesce(f.portfolio_links,'{}'),'professionalLinks',coalesce(f.professional_links,'{}'),
              'availability',f.availability,
-             'requiredSkillCount',(SELECT count(*) FROM app.task_skill x WHERE x.task_id=t.id),
-             'matchedSkillCount',(SELECT count(DISTINCT x.skill_id) FROM app.task_skill x WHERE x.task_id=t.id AND x.skill_id=ANY(f.skill_ids)),
+             'requiredSkillCount',(SELECT count(*) FROM app.task_required_skill x WHERE x.task_id=t.id),
+             'matchedSkillCount',({{ForgeTaskSkills.CoverageMatchSql}}),
              'ratingCount',(SELECT count(r.rating) FROM solver_feedback r WHERE r.subject_user_id=u.user_id AND r.mode='forge' AND r.status='published'),
              'averageRating',(SELECT avg(r.rating) FROM solver_feedback r WHERE r.subject_user_id=u.user_id AND r.mode='forge' AND r.status='published'),
              'ratingDistribution',(SELECT jsonb_agg(jsonb_build_object('label',stars::text,'value',(SELECT count(*) FROM solver_feedback r WHERE r.mode='forge' AND r.status='published' AND r.subject_user_id=u.user_id AND r.rating=stars))) FROM generate_series(1,5) stars),

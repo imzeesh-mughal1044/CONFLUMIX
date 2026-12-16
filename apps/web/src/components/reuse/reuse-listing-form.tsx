@@ -9,7 +9,7 @@ import { localities } from "@/data/marketplace";
 import { readAuthSession, type AuthSession } from "@/lib/auth";
 import { getOwnReuseStore } from "@/lib/seller-api";
 import { getCategoryConfiguration, getEffectiveReuseAttributes } from "@/services/category-configuration";
-import { categoryOptions, getOwnedReuseListing, getPersonalReuseCategories, getPersonalReuseLocationSuggestion, personalDefinitions, persistReuseListing, type PersonalCategory, type ReusePathway } from "@/services/reuse-listing-api";
+import { categoryOptions, getOwnedReuseListing, getPersonalReuseCategories, personalDefinitions, persistReuseListing, type PersonalCategory, type ReusePathway } from "@/services/reuse-listing-api";
 import type { CategoryAttribute } from "@/types/category-configuration";
 import {
   reuseConditions,

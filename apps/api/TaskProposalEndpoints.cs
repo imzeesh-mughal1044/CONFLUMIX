@@ -111,9 +111,10 @@ public static partial class TaskProposalEndpoints
             if (!ForgePricingRules.ValidAmount(amount)) return Results.BadRequest(new {error="Specify the final offered price with at most two decimal places."});
             if(proposal.Mode=="range" && !ForgePricingRules.Eligible(proposal.Minimum!.Value,proposal.Maximum!.Value,amount!.Value)) return Results.BadRequest(new {error="The final price must be within the solver's submitted range."});
             if(!ForgePricingRules.ImmediateAgreement(proposal.Mode,proposal.Offered,task.Budget,amount)) {
-                await using var offer=connection.CreateCommand();offer.Transaction=tx;offer.CommandText="INSERT INTO app.forge_price_confirmation(proposal_id,amount,proposed_by) VALUES(@proposal,@amount,@actor);";
-                offer.Parameters.AddWithValue("proposal",proposalId);offer.Parameters.AddWithValue("amount",amount!.Value);offer.Parameters.AddWithValue("actor",profile.AccountId);await offer.ExecuteNonQueryAsync(ct);
+                await using var offer=connection.CreateCommand();offer.Transaction=tx;offer.CommandText="INSERT INTO app.forge_price_confirmation(proposal_id,amount,proposed_by) VALUES(@proposal,@amount,@actor) RETURNING id;";
+                offer.Parameters.AddWithValue("proposal",proposalId);offer.Parameters.AddWithValue("amount",amount!.Value);offer.Parameters.AddWithValue("actor",profile.AccountId);var confirmationId=(Guid)(await offer.ExecuteScalarAsync(ct))!;
                 await SetProposal(connection,tx,proposalId,"pending_confirmation",ct);await Activity(connection,tx,taskId,profile.AccountId,"price_proposed",ct);
+                if(!await NotifyPrice(connection,tx,confirmationId,"task_price_proposed",ct))return PriceNotificationsUnavailable();
                 await tx.CommitAsync(ct);return Results.Ok(new {id=proposalId,status="pending_confirmation",preferenceScore=proposal.Mode=="range"?ForgePricingRules.Preference(proposal.Minimum!.Value,proposal.Preferred!.Value,proposal.Maximum!.Value,amount.Value):null});
             }
             await FinalizeSelection(connection,tx,task,proposal,amount!.Value,null,profile.AccountId,ct);
@@ -132,11 +133,13 @@ public static partial class TaskProposalEndpoints
                 WHERE task_id=@task AND id<>@selected AND status IN ('pending','pending_confirmation')
                 RETURNING id,solver_user_id
             )
-            INSERT INTO app.notification(recipient_user_id,type_code,title,body,entity_type,entity_id,deep_link)
+            INSERT INTO app.notification(recipient_user_id,type_code,title,body,entity_type,entity_id,deep_link,mode,dedupe_key)
             SELECT solver_user_id,'proposal_rejected','Proposal not selected',
-                   'The task publisher selected another proposal.','task_proposal',id,'/dashboard/tasks/proposals'
+                   'The task publisher selected another proposal.','task_proposal',id,'/dashboard/tasks/proposals',
+                   'forge','forge:proposal_rejected:task_proposal:'||id::text
             FROM rejected
-            WHERE EXISTS(SELECT 1 FROM ref.notification_type WHERE code='proposal_rejected');
+            WHERE EXISTS(SELECT 1 FROM ref.notification_type WHERE code='proposal_rejected')
+            ON CONFLICT (recipient_user_id,dedupe_key) WHERE dedupe_key IS NOT NULL DO NOTHING;
             """;
         command.Parameters.AddWithValue("task",taskId);
         command.Parameters.AddWithValue("selected",selectedProposalId);
@@ -150,7 +153,15 @@ public static partial class TaskProposalEndpoints
     private static async Task SetProposal(NpgsqlConnection c,NpgsqlTransaction t,Guid id,string status,CancellationToken ct){await using var q=c.CreateCommand();q.Transaction=t;q.CommandText="UPDATE app.task_proposal SET status=@status,updated_at=now(),version=version+1 WHERE id=@id;";q.Parameters.AddWithValue("id",id);q.Parameters.AddWithValue("status",status);await q.ExecuteNonQueryAsync(ct);}
     private static async Task UpdateTaskStatus(NpgsqlConnection c,NpgsqlTransaction t,Guid id,string status,CancellationToken ct){await using var q=c.CreateCommand();q.Transaction=t;q.CommandText="UPDATE app.task SET status=@status,updated_at=now(),version=version+1 WHERE id=@id;";q.Parameters.AddWithValue("id",id);q.Parameters.AddWithValue("status",status);await q.ExecuteNonQueryAsync(ct);}
     private static async Task Activity(NpgsqlConnection c,NpgsqlTransaction t,Guid task,Guid actor,string type,CancellationToken ct){await using var q=c.CreateCommand();q.Transaction=t;q.CommandText="INSERT INTO app.task_activity(task_id,event_type,actor_user_id) VALUES(@task,@actor_type,@actor);";q.Parameters.AddWithValue("task",task);q.Parameters.AddWithValue("actor",actor);q.Parameters.AddWithValue("actor_type",type);await q.ExecuteNonQueryAsync(ct);}
-    private static async Task Notify(NpgsqlConnection c,NpgsqlTransaction t,Guid recipient,string type,string title,string body,string entity,Guid id,string link,CancellationToken ct){await using var q=c.CreateCommand();q.Transaction=t;q.CommandText="""INSERT INTO app.notification(recipient_user_id,type_code,title,body,entity_type,entity_id,deep_link) SELECT @recipient,@type,@title,@body,@entity,@id,@link WHERE EXISTS (SELECT 1 FROM ref.notification_type WHERE code=@type);""";q.Parameters.AddWithValue("recipient",recipient);q.Parameters.AddWithValue("type",type);q.Parameters.AddWithValue("title",title);q.Parameters.AddWithValue("body",body);q.Parameters.AddWithValue("entity",entity);q.Parameters.AddWithValue("id",id);q.Parameters.AddWithValue("link",link);await q.ExecuteNonQueryAsync(ct);}
+    private static async Task Notify(NpgsqlConnection c,NpgsqlTransaction t,Guid recipient,string type,string title,string body,string entity,Guid id,string link,CancellationToken ct)
+    {
+        await using var reference=c.CreateCommand();reference.Transaction=t;
+        reference.CommandText="SELECT EXISTS(SELECT 1 FROM ref.notification_type WHERE code=@type);";
+        reference.Parameters.AddWithValue("type",type);
+        if(!(bool)(await reference.ExecuteScalarAsync(ct))!)return;
+        await NotificationEndpoints.Add(c,t,recipient,"forge",type,title,body,entity,id,link,
+            $"forge:{type}:{entity}:{id:D}",ct);
+    }
     private static async Task<bool> IsOwner(NpgsqlConnection c,Guid task,Guid owner,CancellationToken ct){await using var q=c.CreateCommand();q.CommandText="SELECT EXISTS(SELECT 1 FROM app.task WHERE id=@task AND owner_user_id=@owner);";q.Parameters.AddWithValue("task",task);q.Parameters.AddWithValue("owner",owner);return (bool)(await q.ExecuteScalarAsync(ct))!;}
     private static async Task<int> Count(NpgsqlConnection c,string where,Guid user,string? status,CancellationToken ct,Guid? task=null){await using var q=c.CreateCommand();q.CommandText=$"SELECT count(*)::int FROM app.task_proposal p WHERE {where};";q.Parameters.AddWithValue("user",user);if(task is not null)q.Parameters.AddWithValue("task",task.Value);if(status is not null and not "all")q.Parameters.AddWithValue("status",status);return (int)(await q.ExecuteScalarAsync(ct))!;}
     private static async Task<List<ProposalDto>> ReadList(NpgsqlConnection c,string where,Guid user,string? status,int take,int skip,bool ownerView,CancellationToken ct,Guid? task=null){await using var q=c.CreateCommand();q.CommandText=$"""SELECT p.id,p.task_id,p.status,p.approach,p.experience,p.completion_date,p.proposed_compensation,p.currency,p.submitted_at,p.withdrawn_at,p.created_at,t.title,t.slug,t.status,owner.display_name,solver.display_name,a.id,a.status,p.pricing_mode,p.offered_amount,p.minimum_amount,p.preferred_amount,p.maximum_amount,(SELECT f.amount FROM app.forge_price_confirmation f WHERE f.proposal_id=p.id AND f.status='pending'),(SELECT f.id FROM app.forge_price_confirmation f WHERE f.proposal_id=p.id AND f.status='pending') FROM app.task_proposal p JOIN app.task t ON t.id=p.task_id JOIN app.user_profile owner ON owner.user_id=t.owner_user_id JOIN app.user_profile solver ON solver.user_id=p.solver_user_id LEFT JOIN app.task_assignment a ON a.proposal_id=p.id WHERE {where} ORDER BY p.submitted_at DESC NULLS LAST,p.created_at DESC,p.id DESC LIMIT @take OFFSET @skip;""";q.Parameters.AddWithValue("user",user);if(task is not null)q.Parameters.AddWithValue("task",task.Value);if(status is not null and not "all")q.Parameters.AddWithValue("status",status);q.Parameters.AddWithValue("take",take);q.Parameters.AddWithValue("skip",skip);await using var r=await q.ExecuteReaderAsync(ct);var rows=new List<ProposalDto>();while(await r.ReadAsync(ct))rows.Add(new(r.GetGuid(0),r.GetGuid(1),r.GetString(2),r.GetString(3),r.IsDBNull(4)?null:r.GetString(4),r.IsDBNull(5)?null:r.GetFieldValue<DateOnly>(5),r.IsDBNull(6)?null:r.GetDecimal(6),r.GetString(7),r.IsDBNull(8)?null:r.GetFieldValue<DateTimeOffset>(8),r.IsDBNull(9)?null:r.GetFieldValue<DateTimeOffset>(9),r.GetFieldValue<DateTimeOffset>(10),r.GetString(11),r.GetString(12),r.GetString(13),r.GetString(14),ownerView?r.GetString(15):null,r.IsDBNull(16)?null:r.GetGuid(16),r.IsDBNull(17)?null:r.GetString(17),r.GetString(18),r.IsDBNull(19)?null:r.GetDecimal(19),r.IsDBNull(20)?null:r.GetDecimal(20),r.IsDBNull(21)?null:r.GetDecimal(21),r.IsDBNull(22)?null:r.GetDecimal(22),r.IsDBNull(23)?null:r.GetDecimal(23),r.IsDBNull(24)?null:r.GetGuid(24)));return rows;}
