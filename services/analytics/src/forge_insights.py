@@ -1,7 +1,9 @@
 """FORGE descriptive analysis of API-scoped records; never ranks people or writes data."""
 import numpy as np
 import pandas as pd
+from collections import Counter
 from .publisher import publisher_summary
+from .forge_skill_identity import skill_declarations, skill_key
 
 
 def numbers(values):
@@ -125,8 +127,12 @@ def insights(records, availability=None):
             correlations.append({"label": f"{currency} · {basis} · {cohort}", "variables": variables,
                 "matrix": [[None if pd.isna(value) else float(value) for value in row] for row in matrix.to_numpy()],
                 "pairCounts": [[int(numeric[[a,b]].notna().all(axis=1).sum()) for b in variables] for a in variables]})
-    skill_rows = [{"category": row.category, "skill": skill, "status": row.status, "period": str(pd.Timestamp(row.publishedAt).strftime("%G-W%V"))} for row in df.itertuples() for skill in set(row.skills or [])]
-    skill_frequency = frequency([row["skill"] for row in skill_rows])
+    declared_rows = [(row, skill_declarations(row._asdict())) for row in df.itertuples()]
+    labels = {}
+    for _, declarations in declared_rows:
+        for key, label in declarations.items():
+            labels.setdefault(key, label)
+    skill_rows = [{"category": row.category, "skill": key, "status": row.status, "period": str(pd.Timestamp(row.publishedAt).strftime("%G-W%V"))} for row, declarations in declared_rows for key in declarations]
     heat = pd.crosstab(pd.Series([r["category"] for r in skill_rows], name="category"), pd.Series([r["skill"] for r in skill_rows], name="skill"))
     outcomes = pd.crosstab(df.category, df.status)
     multivariate = []
@@ -137,20 +143,11 @@ def insights(records, availability=None):
                 continue
             table = pd.crosstab([expanded.category, expanded.skill], expanded[column])
             if table.size <= 10000:
-                multivariate.append({"title": title, "matrix": {"rows": [" · ".join(map(str, label)) for label in table.index], "columns": list(table.columns), "values": table.values.tolist()}})
-    # UUID reference keys prevent similarly named skills merging. Legacy service
-    # callers retain exact-label keys; custom keys are normalized by SQL and never
-    # implicitly mapped to a reference UUID or stripped of punctuation.
-    counts, labels = {}, {}
-    for row in df.itertuples():
-        declarations = row.skillDeclarations if isinstance(row.skillDeclarations, list) else [
-            {"key": label, "label": label} for label in row.skills]
-        for key, label in {str(item["key"]): str(item["label"]) for item in declarations}.items():
-            counts[key] = counts.get(key, 0) + 1
-            labels[key] = label
+                multivariate.append({"title": title, "matrix": {"rows": [" · ".join((str(category), labels[key])) for category, key in table.index], "columns": list(table.columns), "values": table.values.tolist()}})
+    counts = Counter(row["skill"] for row in skill_rows)
     availability_counts = {}
     for row in availability or []:
-        key = str(row.get("key", row["skill"]))
+        key = skill_key(str(row.get("key", row["skill"])))
         availability_counts[key] = int(row["profiles"])
         labels.setdefault(key, str(row["skill"]))
     demand = []
@@ -166,7 +163,7 @@ def insights(records, availability=None):
         "categoryDurations": [{"label": str(category), "box": box(rows.duration)} for category, rows in df.groupby("category")],
         "categories": [{**row, "percentage": row["value"]/len(df)*100 if len(df) else None} for row in frequency(df.category)],
         "skills": demand, "skillAvailabilityState": "available" if availability is not None else "unavailable",
-        "skillHeatmap": {"rows": list(heat.index), "columns": list(heat.columns), "values": heat.values.tolist()},
+        "skillHeatmap": {"rows": list(heat.index), "columns": [labels[key] for key in heat.columns], "values": heat.values.tolist()},
         "categoryOutcomes": {"rows": list(outcomes.index), "columns": list(outcomes.columns), "values": outcomes.values.tolist()},
         "proposalActivity": weekly([date for dates in df.proposalDates for date in dates or []]),
         "correlations": correlations, "multivariate": multivariate, "dataQuality": {"missingBudgets": int(df.budget.isna().sum()), "validDurationCount": int(df.duration.notna().sum())},
