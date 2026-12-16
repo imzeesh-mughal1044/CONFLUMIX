@@ -1,0 +1,374 @@
+{
+  "verifiedDate": "2026-12-16",
+  "source": "GET /api/tasks/categories; cross-checked read-only Supabase ref.category for mode=forge and is_active",
+  "totalActiveRecords": 50,
+  "parentGroups": 6,
+  "specificTaskCategories": 40,
+  "standaloneLegacyCategories": 4,
+  "groups": [
+    {
+      "id": "e142487a-978d-4207-98b9-db6dcf139c9f",
+      "name": "Software & Development",
+      "slug": "software-development-group",
+      "parentId": null,
+      "sortOrder": 100,
+      "children": [
+        {
+          "id": "537a4d4b-f4b0-477a-be0c-e4ff042714c8",
+          "name": "Web Development",
+          "slug": "web-development",
+          "parentId": "e142487a-978d-4207-98b9-db6dcf139c9f",
+          "sortOrder": 1
+        },
+        {
+          "id": "b77b5507-caf8-4842-afb0-232d84f87174",
+          "name": "Mobile App Development",
+          "slug": "mobile-app-development",
+          "parentId": "e142487a-978d-4207-98b9-db6dcf139c9f",
+          "sortOrder": 2
+        },
+        {
+          "id": "099505f4-a2a5-400f-8341-1ff7e410f554",
+          "name": "Software Development",
+          "slug": "software-development",
+          "parentId": "e142487a-978d-4207-98b9-db6dcf139c9f",
+          "sortOrder": 3
+        },
+        {
+          "id": "0c6cdef0-f69f-41ee-9afe-1eb570abfbc0",
+          "name": "Programming & Coding",
+          "slug": "programming-coding",
+          "parentId": "e142487a-978d-4207-98b9-db6dcf139c9f",
+          "sortOrder": 4
+        },
+        {
+          "id": "a49a8b0a-1897-46ed-8af8-b4251846cb20",
+          "name": "Bug Fixing & Debugging",
+          "slug": "bug-fixing",
+          "parentId": "e142487a-978d-4207-98b9-db6dcf139c9f",
+          "sortOrder": 5
+        },
+        {
+          "id": "355576cb-4bfc-4af9-b3c4-5c35f8960640",
+          "name": "UI/UX Design",
+          "slug": "ui-ux-design",
+          "parentId": "e142487a-978d-4207-98b9-db6dcf139c9f",
+          "sortOrder": 6
+        },
+        {
+          "id": "d4d9562a-50e0-4e5f-8bf6-2956a6e006fa",
+          "name": "Database Management",
+          "slug": "database-management",
+          "parentId": "e142487a-978d-4207-98b9-db6dcf139c9f",
+          "sortOrder": 7
+        },
+        {
+          "id": "ba0f5899-be29-4ccc-95af-a4c266ec641d",
+          "name": "API Integration",
+          "slug": "api-integration",
+          "parentId": "e142487a-978d-4207-98b9-db6dcf139c9f",
+          "sortOrder": 8
+        },
+        {
+          "id": "423329a8-1601-4e63-b9f2-d0ef7eefe1fa",
+          "name": "Website Testing & Quality Assurance",
+          "slug": "website-testing",
+          "parentId": "e142487a-978d-4207-98b9-db6dcf139c9f",
+          "sortOrder": 9
+        },
+        {
+          "id": "69225996-1ced-4704-89d0-ef23b3869370",
+          "name": "Technical Support & Troubleshooting",
+          "slug": "technical-support",
+          "parentId": "e142487a-978d-4207-98b9-db6dcf139c9f",
+          "sortOrder": 10
+        },
+        {
+          "id": "b82568b3-97be-4ffd-aa9f-8e8368f0ffe3",
+          "name": "Computer Networking Tasks",
+          "slug": "networking",
+          "parentId": "e142487a-978d-4207-98b9-db6dcf139c9f",
+          "sortOrder": 11
+        },
+        {
+          "id": "4442ff2d-a4b1-4a96-8183-9b6f56e74473",
+          "name": "Cybersecurity Consultation",
+          "slug": "cybersecurity",
+          "parentId": "e142487a-978d-4207-98b9-db6dcf139c9f",
+          "sortOrder": 12
+        }
+      ]
+    },
+    {
+      "id": "8d1b4035-68d4-40a7-9fa3-aa36d37528a6",
+      "name": "Design & Multimedia",
+      "slug": "design-multimedia",
+      "parentId": null,
+      "sortOrder": 101,
+      "children": [
+        {
+          "id": "1944d73b-1329-4d53-acdc-1d4fa1058352",
+          "name": "Graphic Design",
+          "slug": "graphic-design",
+          "parentId": "8d1b4035-68d4-40a7-9fa3-aa36d37528a6",
+          "sortOrder": 13
+        },
+        {
+          "id": "165459f6-c469-4f08-b812-8043b0e8fcfd",
+          "name": "Logo & Branding Design",
+          "slug": "logo-branding",
+          "parentId": "8d1b4035-68d4-40a7-9fa3-aa36d37528a6",
+          "sortOrder": 14
+        },
+        {
+          "id": "c01b2a64-1273-406e-a5cc-71bcf2301422",
+          "name": "Video Editing",
+          "slug": "video-editing",
+          "parentId": "8d1b4035-68d4-40a7-9fa3-aa36d37528a6",
+          "sortOrder": 15
+        },
+        {
+          "id": "8c2a15ee-fde3-4f89-82bf-f0cb35794178",
+          "name": "Photo Editing",
+          "slug": "photo-editing",
+          "parentId": "8d1b4035-68d4-40a7-9fa3-aa36d37528a6",
+          "sortOrder": 16
+        },
+        {
+          "id": "c63f10c2-6cc0-4e44-9864-622b691997ed",
+          "name": "3D Modeling & Rendering",
+          "slug": "3d-modeling",
+          "parentId": "8d1b4035-68d4-40a7-9fa3-aa36d37528a6",
+          "sortOrder": 17
+        },
+        {
+          "id": "fc7ab4a3-cf6e-4a1f-ac0c-fac369776356",
+          "name": "Animation & Motion Graphics",
+          "slug": "animation",
+          "parentId": "8d1b4035-68d4-40a7-9fa3-aa36d37528a6",
+          "sortOrder": 18
+        },
+        {
+          "id": "6be2fdda-fb17-4c10-b410-0a202d8322f0",
+          "name": "Audio Editing & Sound Design",
+          "slug": "audio-editing",
+          "parentId": "8d1b4035-68d4-40a7-9fa3-aa36d37528a6",
+          "sortOrder": 19
+        },
+        {
+          "id": "52b7254f-6c3e-49b9-941e-dae516629cf5",
+          "name": "Presentation & PowerPoint Design",
+          "slug": "presentation-design",
+          "parentId": "8d1b4035-68d4-40a7-9fa3-aa36d37528a6",
+          "sortOrder": 20
+        }
+      ]
+    },
+    {
+      "id": "99d2a52e-1018-4135-b516-d2e757266c4a",
+      "name": "Writing, Language & Documents",
+      "slug": "writing-language-documents",
+      "parentId": null,
+      "sortOrder": 102,
+      "children": [
+        {
+          "id": "5a108939-7984-4d03-b236-dbc06c151e5d",
+          "name": "Content Writing",
+          "slug": "content-writing",
+          "parentId": "99d2a52e-1018-4135-b516-d2e757266c4a",
+          "sortOrder": 21
+        },
+        {
+          "id": "b1e208ac-d577-4a9d-bbb1-53ce2be58672",
+          "name": "Copywriting",
+          "slug": "copywriting",
+          "parentId": "99d2a52e-1018-4135-b516-d2e757266c4a",
+          "sortOrder": 22
+        },
+        {
+          "id": "09a0c526-7237-4d21-804b-9e46d427b0bb",
+          "name": "Proofreading & Editing",
+          "slug": "proofreading",
+          "parentId": "99d2a52e-1018-4135-b516-d2e757266c4a",
+          "sortOrder": 23
+        },
+        {
+          "id": "ecfdeeca-10b4-4a65-b3a7-f7bc78102d8f",
+          "name": "Translation & Transcription",
+          "slug": "translation",
+          "parentId": "99d2a52e-1018-4135-b516-d2e757266c4a",
+          "sortOrder": 24
+        },
+        {
+          "id": "21195d43-d0fa-4c44-b8f0-ebd598859331",
+          "name": "Document Formatting",
+          "slug": "document-formatting",
+          "parentId": "99d2a52e-1018-4135-b516-d2e757266c4a",
+          "sortOrder": 25
+        },
+        {
+          "id": "b3fadeff-85e7-477e-9116-ae7221955c04",
+          "name": "Research",
+          "slug": "research",
+          "parentId": "99d2a52e-1018-4135-b516-d2e757266c4a",
+          "sortOrder": 50
+        }
+      ]
+    },
+    {
+      "id": "c652d751-9df4-44c3-8f80-a9d2e904da58",
+      "name": "Data & Analytics",
+      "slug": "data-analytics",
+      "parentId": null,
+      "sortOrder": 103,
+      "children": [
+        {
+          "id": "07e16c89-d93f-427e-bddf-f5aff0ee133f",
+          "name": "Data Entry",
+          "slug": "data-entry",
+          "parentId": "c652d751-9df4-44c3-8f80-a9d2e904da58",
+          "sortOrder": 27
+        },
+        {
+          "id": "984f5d9d-44fe-4b79-8f8a-2bfbe040158c",
+          "name": "Data Visualization",
+          "slug": "data-visualization",
+          "parentId": "c652d751-9df4-44c3-8f80-a9d2e904da58",
+          "sortOrder": 29
+        },
+        {
+          "id": "f4139879-5d8e-4f33-b3b2-aacdca361b63",
+          "name": "Excel & Spreadsheet Tasks",
+          "slug": "spreadsheet",
+          "parentId": "c652d751-9df4-44c3-8f80-a9d2e904da58",
+          "sortOrder": 30
+        },
+        {
+          "id": "77e36eb7-e32d-49d8-94ef-df939b6f89de",
+          "name": "Data Cleaning",
+          "slug": "data-cleaning",
+          "parentId": "c652d751-9df4-44c3-8f80-a9d2e904da58",
+          "sortOrder": 31
+        },
+        {
+          "id": "b8117e95-ab6e-4f7b-8f3d-32855ab2b1ee",
+          "name": "Machine Learning & AI Tasks",
+          "slug": "machine-learning",
+          "parentId": "c652d751-9df4-44c3-8f80-a9d2e904da58",
+          "sortOrder": 32
+        },
+        {
+          "id": "c19fa453-9f46-4281-a7a8-b2d03d620ca6",
+          "name": "Data Analysis",
+          "slug": "data-analysis",
+          "parentId": "c652d751-9df4-44c3-8f80-a9d2e904da58",
+          "sortOrder": 40
+        }
+      ]
+    },
+    {
+      "id": "5677fd59-d12c-4822-992d-edf0484e23d8",
+      "name": "Marketing & Online Business",
+      "slug": "marketing-online-business",
+      "parentId": null,
+      "sortOrder": 104,
+      "children": [
+        {
+          "id": "a7ecf907-1cbe-45c0-bf71-8582bcab5ff3",
+          "name": "Digital Marketing",
+          "slug": "digital-marketing",
+          "parentId": "5677fd59-d12c-4822-992d-edf0484e23d8",
+          "sortOrder": 33
+        },
+        {
+          "id": "748dd1d7-71a7-4e1f-aef3-665bdd5b1a8b",
+          "name": "Social Media Management",
+          "slug": "social-media",
+          "parentId": "5677fd59-d12c-4822-992d-edf0484e23d8",
+          "sortOrder": 34
+        },
+        {
+          "id": "b841597a-056d-4d1d-92dd-d99399a59f49",
+          "name": "SEO (Search Engine Optimization)",
+          "slug": "seo",
+          "parentId": "5677fd59-d12c-4822-992d-edf0484e23d8",
+          "sortOrder": 35
+        },
+        {
+          "id": "0afb1748-e92f-4eba-902a-d2e81970253a",
+          "name": "E-commerce Support",
+          "slug": "ecommerce",
+          "parentId": "5677fd59-d12c-4822-992d-edf0484e23d8",
+          "sortOrder": 36
+        },
+        {
+          "id": "162ca6c7-c112-4e0b-9cc4-a1f5ef912ab3",
+          "name": "WordPress & CMS Management",
+          "slug": "wordpress",
+          "parentId": "5677fd59-d12c-4822-992d-edf0484e23d8",
+          "sortOrder": 37
+        }
+      ]
+    },
+    {
+      "id": "33df5ed6-6504-430b-a242-9294a27a7409",
+      "name": "Administrative & Educational Tasks",
+      "slug": "administrative-educational",
+      "parentId": null,
+      "sortOrder": 105,
+      "children": [
+        {
+          "id": "ff41b588-259d-4081-94db-9b830610eebd",
+          "name": "Virtual Assistance",
+          "slug": "virtual-assistance",
+          "parentId": "33df5ed6-6504-430b-a242-9294a27a7409",
+          "sortOrder": 38
+        },
+        {
+          "id": "dd9e4727-36f3-48a7-8e42-f1228b6e89f6",
+          "name": "Email & Calendar Management",
+          "slug": "email-calendar",
+          "parentId": "33df5ed6-6504-430b-a242-9294a27a7409",
+          "sortOrder": 39
+        },
+        {
+          "id": "9d05f4cd-bf1d-4ae9-9287-4f64a7a67406",
+          "name": "Academic & Educational Support",
+          "slug": "academic-support",
+          "parentId": "33df5ed6-6504-430b-a242-9294a27a7409",
+          "sortOrder": 40
+        }
+      ]
+    }
+  ],
+  "standalone": [
+    {
+      "id": "726fac8b-3794-419e-9074-b7a8a95ce952",
+      "name": "Design",
+      "slug": "design",
+      "parentId": null,
+      "sortOrder": 10
+    },
+    {
+      "id": "d0bc0863-04df-4f7c-a5f6-ceeaa1d21eaf",
+      "name": "Writing",
+      "slug": "writing",
+      "parentId": null,
+      "sortOrder": 20
+    },
+    {
+      "id": "d9893b25-7e2a-471c-91d6-0a5e826e6b3a",
+      "name": "Programming",
+      "slug": "programming",
+      "parentId": null,
+      "sortOrder": 30
+    },
+    {
+      "id": "f4146e28-9dda-427b-92e6-7ce234eb75af",
+      "name": "Office and Digital Support",
+      "slug": "office-digital-support",
+      "parentId": null,
+      "sortOrder": 60
+    }
+  ]
+}

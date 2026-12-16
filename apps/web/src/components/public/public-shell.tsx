@@ -11,6 +11,8 @@ import { Icon } from "./icons";
 import { SearchBar } from "./search-bar";
 import { setNotificationAccount } from "@/services/notifications";
 import { NotificationBell } from "@/components/account/notification-bell";
+import { ForgeNavigationContext, useForgeNavigationState } from "../tasks/forge-navigation-state";
+import { forgeStudioLinks, forgeNavigationIsActive } from "@/services/forge-navigation-policy";
 import { savedItemsEvent } from "@/services/saved-items";
 import { listSavedReuse } from "@/services/public-reuse-api";
 import { getTroveCart, listTroveSavedProducts, troveCartEvent } from "@/services/trove-commerce-api";

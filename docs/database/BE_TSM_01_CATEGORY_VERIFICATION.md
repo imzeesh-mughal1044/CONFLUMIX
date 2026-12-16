@@ -57,3 +57,23 @@ The original form submitted `Design`, a display label, while the API accepts UUI
 Verification: ASP.NET build passed without warnings. Frontend typecheck reports existing auth/seller errors; no task-component errors. Authenticated endpoint creation, update, isolation, inactive-category rejection and refresh persistence have not yet been executed. Category reference persistence is verified; task persistence is not claimed by this report.
 
 Acceptance: sign in and open http://localhost:3000/tasks/new, select Graphic Design, provide complete task fields and an approved skill, publish, inspect the POST response ID, then open `/tasks/{id}/edit`. Confirm request categoryId matches the UUID returned for `graphic-design`; inspect `app.task.category_id` through an authorized database session. Repeat edit and refresh; verify the same task ID. Use a second authorized account for ownership rejection tests.
+
+
+## FORGE category search correction ? 16 December 2026
+
+API-backed search/select now uses existing parent/group metadata, normalized name/group matching and explicit loading/empty/error/retry states. Persisted edit slugs and specialized fields are preserved; Solver search shares the matcher. All 50 active reference records and 40 authored field mappings verified, frontend category/Studio/notification regressions and typecheck/lint pass, and real draft/publish/edit helpers pass rollback-only persistence/owner checks. Existing category UUIDs/skill declarations and DS-04 inputs remain unchanged; no new metric, schema, API contract or migration. Browser/native-popup acceptance remains manual due sandboxPolicy initialization failure. Existing web/API reused on 3000/5000 (healthy); analytics 8000 not running or required. [Implementation, tests, affected files and manual checks](../testing/FORGE_CATEGORY_SEARCH_20261216.md).
+
+
+### FORGE dependent category selectors ? 16 December 2026
+
+Supersedes the single grouped picker: Category uses six existing parent groups; Task category is disabled until selection and then shows only its children. Search/clear and native scrolling/keyboard behavior retained. Parent changes clear incompatible selection after the existing attribute-protection confirmation; edits restore parent from saved leaf. Solver uses grouped multi-checkboxes and preserves legacy saved selections. Verified inventory: 50 active records = 6 groups + 40 original task categories + 4 standalone legacy records; no taxonomy/database write. Typecheck, targeted lint, expanded category regression and seven FORGE suites pass. Native popup/signed-in visual acceptance remains manual; current web/API healthy on 3000/5000; analytics 8000 stopped. Existing DS-04 UUID declarations/analytics contracts preserved. [Exact inventory, changes, evidence and acceptance](../testing/FORGE_CATEGORY_HIERARCHY_20261216.md).
+
+
+### Publisher-only custom required skills ? 16 December 2026
+
+Task authoring/editing accepts free-text skills with optional verified-label suggestions, Add/Enter, chips, normalized dedupe and neutral pristine validation. Solver UI/client and complete role rows are unchanged. Approved hosted migrations 20261216070011 (private task_custom_skill + unified invoker view) and 20261216070344 (narrow inherited view writes) are aligned locally. Existing UUID/custom declarations feed read-only normalized coverage and DS-04 extraction without taxonomy/profile writes; Python response/formulas unchanged. Frontend/real-helper persistence/coverage/notification checks and 86 Python tests pass; signed-in browser acceptance remains manual. [Changes, fingerprints, security, exact tests and acceptance](../testing/FORGE_PUBLISHER_SKILLS_20261216.md).
+
+
+### FORGE skill review and approval deviation ? 16 December 2026
+
+Both applied skill migrations remain unchanged. The additional view-write restriction lacked separate lead approval; current lead disposition is to keep it, with the deviation documented for Zeeshan. Solver role/reference hashes and all 50 category inventory records match baseline. Primary custom persistence/coverage and SQL-to-Python demand checks plus cumulative FORGE/86 Python tests pass. Legacy analytics.v_forge_skill_demand has no discovered runtime code or hosted view/function consumers, excludes custom requirements and includes drafts; no correction migration prepared. Active primary demand includes custom keys, but secondary heatmap/discovery group raw case-sensitive labels, so cross-surface normalization remains PARTIAL. Shared /insights is also browser-local. Exact evidence, prose-only proposals and manual acceptance: [review report](../testing/FORGE_SKILLS_REVIEW_20261216.md). No Solver production changes, migration or Git write in this review.
