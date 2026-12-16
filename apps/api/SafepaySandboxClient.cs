@@ -33,7 +33,12 @@ public sealed class SafepaySandboxClient(HttpClient http, IConfiguration configu
     }
 
     public async Task<string> ResumeAsync(Guid orderId,string tracker,CancellationToken ct)
+        => await ResumeAsync(orderId,tracker,"trove",ct);
+
+    public async Task<string> ResumeAsync(Guid orderId,string tracker,string marketplace,CancellationToken ct)
     {
+        if(marketplace is not ("trove" or "reuse"))
+            throw new ArgumentOutOfRangeException(nameof(marketplace));
         if (!IsConfigured || !tracker.StartsWith("track_",StringComparison.Ordinal) || tracker.Length>200)
             throw new InvalidOperationException("Safepay checkout cannot be resumed.");
         using var passport=await SendAsync(HttpMethod.Post,"/client/passport/v1/token",new { },ct);
@@ -48,8 +53,8 @@ public sealed class SafepaySandboxClient(HttpClient http, IConfiguration configu
         var query=new Dictionary<string,string> {
             ["tbt"]=token,["tracker"]=tracker,["order_id"]=orderId.ToString(),
             ["environment"]="sandbox",["source"]="hosted",
-            ["redirect_url"]=$"{returnBase}/new-products/checkout/result/{orderId}",
-            ["cancel_url"]=$"{returnBase}/new-products/checkout/result/{orderId}"
+            ["redirect_url"]=$"{returnBase}/{(marketplace=="trove"?"new-products":"reuse")}/checkout/result/{orderId}",
+            ["cancel_url"]=$"{returnBase}/{(marketplace=="trove"?"new-products":"reuse")}/checkout/result/{orderId}"
         };
         var url=$"{Host}/embedded/?{string.Join('&',query.Select(x=>$"{Uri.EscapeDataString(x.Key)}={Uri.EscapeDataString(x.Value)}"))}";
         return url;

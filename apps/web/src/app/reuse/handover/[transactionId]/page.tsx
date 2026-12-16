@@ -6,5 +6,5 @@ export default async function Page({
   params: Promise<{ transactionId: string }>;
 }) {
   const { transactionId } = await params;
-  return <ReuseHandoverPage transactionId={transactionId} />;
+  return <ReuseHandoverPage orderId={transactionId} />;
 }

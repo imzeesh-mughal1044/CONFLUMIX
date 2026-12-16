@@ -66,7 +66,7 @@ export class CommerceApiError extends Error {
 }
 
 async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
-  if (!base) throw new CommerceApiError("The TROVE purchase service is not configured.", 503);
+  if (!base) throw new CommerceApiError("The purchase service is not configured.", 503);
   const { data, error } = await getAuthClient().auth.getSession();
   if (error || !data.session?.access_token)
     throw new CommerceApiError("Sign in to continue your purchase.", 401);
@@ -95,6 +95,7 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   }
   return response.status === 204 ? undefined as T : await response.json() as T;
 }
+export const commerceRequest = request;
 
 export const troveCartEvent = "conflumix-trove-cart";
 const cartChanged = () => { if (typeof window !== "undefined") window.dispatchEvent(new Event(troveCartEvent)); };

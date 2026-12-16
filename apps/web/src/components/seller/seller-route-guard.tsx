@@ -6,6 +6,11 @@ import { readAuthProfile, readAuthSession } from "@/lib/auth";
 import { getActiveSellerMarketplaces, getSellerDraft } from "@/lib/seller-api";
 import { getCategoryConfiguration } from "@/services/category-configuration";
 
+async function retryOnce<T>(read: () => Promise<T>): Promise<T> {
+  try { return await read(); }
+  catch { await new Promise((resolve) => setTimeout(resolve, 600)); return read(); }
+}
+
 export function SellerRouteGuard({
   children,
   area,
@@ -14,26 +19,29 @@ export function SellerRouteGuard({
   area: "onboarding" | "management";
 }) {
   const pathname = usePathname(),
+    [initialPathname] = useState(pathname),
     router = useRouter(),
-    [allowed, setAllowed] = useState(false);
+    [allowed, setAllowed] = useState(false),
+    [error, setError] = useState(false),
+    [retry, setRetry] = useState(0);
   useEffect(() => {
     let active = true;
     void readAuthSession().then(async (session) => {
       if (!active) return;
       if (!session) {
-        router.replace(`/auth/login?next=${encodeURIComponent(pathname)}`);
+        router.replace(`/auth/login?next=${encodeURIComponent(initialPathname)}`);
         return;
       }
       if (
         process.env.NODE_ENV === "development" &&
-        pathname.endsWith("/test-data")
+        initialPathname.endsWith("/test-data")
       ) {
         setAllowed(true);
         return;
       }
       // The setup page loads the account's authoritative draft from the API.
       // The legacy browser-local onboarding record is not created by the new flow.
-      if (pathname.endsWith("/seller-center/setup")) {
+      if (initialPathname.endsWith("/seller-center/setup")) {
         setAllowed(true);
         return;
       }
@@ -41,14 +49,16 @@ export function SellerRouteGuard({
       let draft;
       let activeModes: Array<"trove" | "reuse">;
       try {
-        [profile, draft, activeModes] = await Promise.all([readAuthProfile(), getSellerDraft(), getActiveSellerMarketplaces()]);
+        [profile, draft, activeModes] = await Promise.all([
+          retryOnce(readAuthProfile), retryOnce(getSellerDraft), retryOnce(getActiveSellerMarketplaces),
+        ]);
       } catch {
-        router.replace("/become-a-seller");
+        if (active) setError(true);
         return;
       }
       if (!active) return;
       const access = profile?.sellerAccess;
-      const reuseRoute = pathname.includes("/reuse");
+      const reuseRoute = initialPathname.includes("/reuse");
       const hasIntent = activeModes.includes(reuseRoute ? "reuse" : "trove") || (reuseRoute
         ? draft?.intent === "reuse" || draft?.intent === "both"
         : draft?.intent === "trove" || draft?.intent === "both");
@@ -66,24 +76,27 @@ export function SellerRouteGuard({
       }
       if (area === "management") {
         try {
-          const categoryConfiguration = await getCategoryConfiguration(reuseRoute ? "reuse" : "trove");
+          const categoryConfiguration = await retryOnce(() => getCategoryConfiguration(reuseRoute ? "reuse" : "trove"));
           if (!categoryConfiguration.configuration.completedAt) {
             router.replace(reuseRoute ? "/dashboard/seller-center/reuse/categories" : "/dashboard/seller-center/new-products/categories");
             return;
           }
         } catch {
-          router.replace(reuseRoute ? "/dashboard/seller-center/reuse/categories" : "/dashboard/seller-center/new-products/categories");
+          if (active) setError(true);
           return;
         }
       }
+      setError(false);
       setAllowed(true);
     });
     return () => {
       active = false;
     };
-  }, [area, pathname, router]);
+  }, [area, initialPathname, retry, router]);
   return allowed ? (
     <>{children}</>
+  ) : error ? (
+    <div className="route-loading" role="alert">Seller access could not be checked. <button type="button" onClick={() => { setError(false); setAllowed(false); setRetry((value) => value + 1); }}>Try again</button></div>
   ) : (
     <div className="route-loading" role="status">
       Checking seller access…

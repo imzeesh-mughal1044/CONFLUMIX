@@ -48,9 +48,10 @@ public static class ReuseSavedEndpoints
         await using var command=new NpgsqlCommand("""
             insert into app.saved_item(user_id,reuse_listing_id)
             select @buyer,l.id from app.reuse_listing l
-            join app.seller_participation p on p.seller_profile_id=l.seller_profile_id and p.mode='reuse' and p.status='active'
-            join app.store s on s.seller_profile_id=l.seller_profile_id and s.mode='reuse' and s.status='active'
-            where l.id=@id and l.status='active'
+            left join app.seller_participation p on p.seller_profile_id=l.seller_profile_id and p.mode='reuse' and p.status='active'
+            left join app.store s on s.seller_profile_id=l.seller_profile_id and s.mode='reuse' and s.status='active'
+            left join app.app_user personal on personal.id=l.owner_user_id and personal.status='active'
+            where l.id=@id and l.status='active' and (personal.id is not null or (p.id is not null and s.id is not null))
             on conflict(user_id,reuse_listing_id) where reuse_listing_id is not null do nothing
             """,connection);
         command.Parameters.AddWithValue("buyer",buyer.Id!.Value);command.Parameters.AddWithValue("id",id);

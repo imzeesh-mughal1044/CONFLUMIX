@@ -7,10 +7,11 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { PublicShell } from "@/components/public/public-shell";
 import { readAuthProfile, readAuthSession, type AuthSession } from "@/lib/auth";
 import { getOwnReuseStore, SellerApiError, updateOwnStore, uploadStoreMedia, type SellerStore } from "@/lib/seller-api";
-import { readReuseOffers, reuseOfferEvent } from "@/services/reuse-offers";
-import { listManagedReuseListings, type ReuseManagementCounts } from "@/services/reuse-listing-api";
+import { reuseOfferEvent } from "@/services/reuse-offers";
+import { listReuseDashboardListings, type ReuseManagementCounts } from "@/services/reuse-listing-api";
+import { listReuseOfferThreads } from "@/services/reuse-offer-api";
+import { listReuseReservations, listSellerReuseOrders, type ReuseOrderListSummary } from "@/services/reuse-commerce-api";
 import { getCategoryConfiguration } from "@/services/category-configuration";
-import type { ReuseListing, ReuseOffer } from "@/types/reuse";
 import { ReuseAnalyticsPanel } from "./reuse-analytics-panel";
 
 type DashboardState =
@@ -24,9 +25,13 @@ type DashboardState =
       store: SellerStore;
       configured: boolean;
       categories: string[];
-      listings: ReuseListing[];
+      listings: { id: string; title: string; status: string; category: string; createdAt: string; updatedAt: string; lifecycle: "draft" | "published" }[];
       listingCounts: ReuseManagementCounts;
-      offers: ReuseOffer[];
+      operations: {
+        offers: { open: number; accepted: number } | null;
+        reservations: number | null;
+        orders: ReuseOrderListSummary | null;
+      };
     }
   | { kind: "error" };
 
@@ -53,10 +58,16 @@ export function ReuseSellerDashboard() {
         setState(cause instanceof SellerApiError && [403, 404].includes(cause.status) ? { kind: "permission" } : { kind: "error" });
         return;
       }
-      const normalized = session.email.toLowerCase();
-      const [configuration, profile, managed] = await Promise.all([getCategoryConfiguration("reuse"), readAuthProfile(), listManagedReuseListings({ page: 1, pageSize: 5 }, session.email, session.fullName || "Seller")]);
+      const [configuration, profile, managed] = await Promise.all([getCategoryConfiguration("reuse"), readAuthProfile(), listReuseDashboardListings()]);
+      const [offerResult, reservationResult, orderResult] = await Promise.allSettled([
+        listReuseOfferThreads("selling", 1, true), listReuseReservations(), listSellerReuseOrders(),
+      ]);
       const selectedCategories = configuration.taxonomy.flatMap((parent) =>
         configuration.configuration.categoryIds.includes(parent.id) ? [parent.name] : []);
+      const categoryNames = new Map([
+        ...configuration.taxonomy.map((item) => [item.id, item.name] as const),
+        ...configuration.configuration.customCategories.map((item) => [item.id, item.name] as const),
+      ]);
       setState({
         kind: "ready",
         session,
@@ -65,11 +76,16 @@ export function ReuseSellerDashboard() {
         store,
         configured: Boolean(configuration.configuration.completedAt),
         categories: selectedCategories,
-        listings: managed.items,
+        listings: managed.items.map((item) => ({ id: item.id, title: item.title, status: item.status,
+          category: categoryNames.get(item.categoryId ?? item.customCategoryId ?? "") ?? "Uncategorized",
+          createdAt: item.createdAt, updatedAt: item.updatedAt,
+          lifecycle: item.status === "draft" ? "draft" as const : "published" as const })),
         listingCounts: managed.counts,
-        offers: readReuseOffers().filter(
-          (offer) => offer.sellerEmail?.toLowerCase() === normalized,
-        ),
+        operations: {
+          offers: offerResult.status === "fulfilled" ? { open: offerResult.value.openCount, accepted: offerResult.value.acceptedCount } : null,
+          reservations: reservationResult.status === "fulfilled" ? reservationResult.value.sellerActiveCount : null,
+          orders: orderResult.status === "fulfilled" ? orderResult.value.summary : null,
+        },
       });
     } catch {
       setState({ kind: "error" });
@@ -123,8 +139,7 @@ function DashboardContent({ state }: { state: Extract<DashboardState, { kind: "r
     active: state.listingCounts.published,
     drafts: state.listingCounts.drafts,
     reserved: state.listingCounts.reserved,
-    pendingOffers: state.offers.filter((offer) => offer.status === "pending").length,
-  }), [state.listingCounts, state.offers]);
+  }), [state.listingCounts]);
   const recent = useMemo(
     () => [...state.listings].sort((a, b) => (b.updatedAt ?? b.createdAt).localeCompare(a.updatedAt ?? a.createdAt)).slice(0, 5),
     [state.listings],
@@ -142,6 +157,7 @@ function DashboardContent({ state }: { state: Extract<DashboardState, { kind: "r
           <div className="dashboard-primary-actions">
             {state.configured ? <Link className="button button--primary" href="/reuse/sell/new">Create RELAY listing</Link> : <Link className="button button--primary" href="/dashboard/seller-center/reuse/categories">Configure RELAY</Link>}
             <Link className="button button--secondary" href="/dashboard/reuse/listings">Manage listings</Link>
+            <Link className="button button--secondary" href="/dashboard/reuse/listings?section=published">View market benchmarks</Link>
           </div>
         </header>
 
@@ -169,6 +185,24 @@ function DashboardContent({ state }: { state: Extract<DashboardState, { kind: "r
             <Metric label="Sold listings" value={state.listingCounts.sold} detail="Transaction-driven status" href="/dashboard/reuse/listings?section=sold" />
             <Metric label="Deactivated listings" value={state.listingCounts.deactivated} detail="Withdrawn from public view" href="/dashboard/reuse/listings?section=deactivated" />
           </div>
+          {Object.values(state.operations).some((value) => value === null) && <p role="status">Some live transaction counts are unavailable. Refresh to retry; unavailable values are shown as —.</p>}
+        </section>
+
+        <section aria-labelledby="reuse-operations-title">
+          <div className="dashboard-section-title"><div><p className="section-kicker">Persisted transaction activity</p><h2 id="reuse-operations-title">Offers, holds and orders</h2></div><Link href="/dashboard/reuse/orders">Manage orders</Link></div>
+          <div className="metric-grid reuse-metric-grid">
+            <Metric label="Open negotiations" value={state.operations.offers?.open ?? "—"} detail="Seller-owned professional threads" href="/dashboard/reuse/offers" />
+            <Metric label="Accepted negotiations" value={state.operations.offers?.accepted ?? "—"} detail="Agreement, not a sale" href="/dashboard/reuse/offers" />
+            <Metric label="Active reservations" value={state.operations.reservations ?? "—"} detail="Exclusive holds, not orders" href="/dashboard/reuse/reservations" />
+            <Metric label="Pending payment orders" value={state.operations.orders?.pending ?? "—"} detail="Awaiting verified Sandbox payment" href="/dashboard/reuse/orders" />
+            <Metric label="Open orders" value={state.operations.orders?.open ?? "—"} detail="Fulfillment needs attention" href="/dashboard/reuse/orders" />
+            <Metric label="Delivery processing" value={state.operations.orders?.processing ?? "—"} detail="Seller-reported shipping progress" href="/dashboard/reuse/orders" />
+            <Metric label="Completed orders" value={state.operations.orders?.completed ?? "—"} detail="Delivered or handed over" href="/dashboard/reuse/orders" />
+            <Metric label="Cancelled orders" value={state.operations.orders?.cancelled ?? "—"} detail="Recorded cancellations" href="/dashboard/reuse/orders" />
+            <Metric label="Cash uncollected" value={state.operations.orders?.cashUncollected ?? "—"} detail="Payment still separate from completion" href="/dashboard/reuse/orders" />
+            <Metric label="Payments recorded" value={state.operations.orders?.paymentsRecorded ?? "—"} detail="Sandbox verified or cash recorded" href="/dashboard/reuse/orders" />
+          </div>
+          {Object.values(state.operations).some((value) => value === null) && <p role="status">Some live transaction counts are unavailable. Refresh to retry; unavailable values are shown as —.</p>}
         </section>
 
         <ReuseAnalyticsPanel />
@@ -180,7 +214,7 @@ function DashboardContent({ state }: { state: Extract<DashboardState, { kind: "r
             </Panel>
           </div>
           <aside className="dashboard-stack">
-            <Panel kicker="Offers" title="Offer activity"><p className="dashboard-empty">{summary.pendingOffers ? `${summary.pendingOffers} pending offer${summary.pendingOffers === 1 ? "" : "s"} in this browser's prototype records.` : "No pending offers are recorded in this browser."} Offer counts are separate from persisted listing analytics.</p></Panel>
+            <Panel kicker="Offers" title="Offer activity"><p className="dashboard-empty">{state.operations.offers === null ? "Live offer activity is unavailable. Refresh to retry." : state.operations.offers.open ? `${state.operations.offers.open} open professional negotiation${state.operations.offers.open === 1 ? "" : "s"} need a response or buyer action.` : "No open professional negotiations are recorded."} Accepted agreements remain separate from completed orders and payment.</p><Link href="/dashboard/reuse/offers">Review offers</Link></Panel>
             <Panel kicker="Next steps" title="Manage your store" action={<Link href="/dashboard/seller-center/reuse/categories">Categories</Link>}><p className="dashboard-empty">Update your store details and configured RELAY categories as your inventory changes.</p></Panel>
           </aside>
         </div>

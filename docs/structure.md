@@ -1,5 +1,21 @@
 # CONFLUMIX - Repository Structure
 
+## BE-RUS-09 seller analytics (2026-12-14)
+
+`ReuseListingEndpoints.Analytics` sends bounded seller-owned listing, negotiation, completed transaction, saved-item and recorded-refund observations to `reuse_seller.py` and `reuse_seller_advanced.py`. The detailed Seller Center page renders separate Sales, Inventory, Negotiations, Engagement, Products and Reuse sections. See [verification](database/BE_RUS_09_VERIFICATION.md) for implemented formulas and absent event sources.
+
+## RELAY checkout and seller orders (2026-12-14)
+
+`apps/api/ReuseCheckoutEndpoints.cs` supports read-only direct listing quotes and atomic direct order confirmation alongside accepted-offer reservation checkout. `apps/web/src/components/reuse/reuse-detail-page.tsx` separates Buy Now, Reserve and Negotiate; `reuse-checkout-page.tsx` handles both checkout modes. `reuse-orders-page.tsx` shares TROVE order layout patterns. No migration was required. [Evidence](database/BE_RUS_07_VERIFICATION.md).
+
+## RELAY fulfillment presentation (2026-12-13)
+
+`components/reuse/reuse-shipment-panel.tsx` is the shared seller-action and buyer-progress component for RELAY order detail and dedicated tracking pages. `ReuseShipmentEndpoints.cs` reads the Safepay-created shipment estimate and links seller milestone notifications to buyer tracking. No schema or new service was added. [Evidence](database/BE_RUS_07_VERIFICATION.md).
+
+## Professional RELAY checkout correction (2026-12-13)
+
+`ReuseCheckoutEndpoints`, `ReuseReservationEndpoints` and `ReuseOfferEndpoints` now enforce delivery and seller shipping/payment setup before new professional purchases. `ReuseListingEndpoints` validates new publication and provides a scoped commercial-settings repair action for older active/reserved listings. The existing `TroveShippingEndpoints` and shared `TroveShippingPage` serve RELAY seller settings. The RELAY checkout and management components present eligible COD/Safepay choices and seller setup actions. No migration or separate payment engine was added. [Evidence](database/BE_RUS_06_VERIFICATION.md).
+
 ## Shared notifications (2026-12-12)
 
 `apps/api/NotificationEndpoints.cs` serves recipient-scoped private notifications across modes. `apps/web/src/services/notifications.ts` supplies a shared unread polling snapshot to the header and Seller Center; `components/account/notification-bell.tsx` and `notifications-page.tsx` render persisted records. Historical FORGE null-mode records are classified on read. [Contract and verification](database/SHARED_NOTIFICATION_HANDOVER.md).
@@ -246,43 +262,14 @@ The 2026-12-11 RELAY listing refinement adds `payment_methods` to the private li
 
 2026-12-12 RELAY chart presentation: apps/web now depends on Recharts for the shared RELAY seller analytics panel; four persisted listing datasets and their API/Python ownership boundaries are unchanged. See [BE-RUS-03 verification](database/BE_RUS_03_VERIFICATION.md).
 
-## FORGE notification producer integration - 13 December 2026
+2026-12-12 BE-RUS-05: `apps/api/ReuseOfferEndpoints.cs` and `ReuseReservationExpiryService.cs` add one RELAY negotiation and expiry path. The existing `ReuseListingEndpoints.cs` now maps professional and direct account listing routes. `apps/web/src/services/reuse-offer-api.ts` and the shared listing API adapter feed personal account routes, professional offer inbox and public offer pages. `services/analytics/src/reuse_seller.py` computes authorized offer observations. Hosted migration `20261212170000_be_rus_05_personal_selling_negotiation.sql` extends private ownership and event tables. See [verification](database/BE_RUS_05_VERIFICATION.md).
 
-`TaskProposalEndpoints` and `TaskExecutionEndpoints` now reuse the existing shared writer with explicit forge mode and deterministic recipient/type/source keys; set-based competing rejection follows the same existing unique-index contract. No shared API/frontend or schema changed. New tests: `ForgeNotificationIntegrationChecks.cs` (--notifications dispatch) and `forge-notification-integration.cjs`. Producer rollback assertions 16 PASS; controlled store/bell assertions 21 PASS. Shared historical fallback and navbar fixes were not approved; current frontend typecheck/lint/build fail. See [complete integration evidence](database/FORGE_NOTIFICATION_INTEGRATION_20261213.md). User next-env modification preserved.
+2026-12-13 BE-RUS-06/07: API `ReuseCart`, `Reservation`, `Checkout`, `Order`, `SafepayLifecycle`, `Shipment`, `Handover`, `Return` and `Review` endpoint modules add professional RELAY commerce using shared cart, payment, shipment and return records. Two private hosted migrations extend these tables and event histories. Web `reuse-commerce-api.ts` and the shared cart plus RELAY buyer/seller pages consume server-owned records. Python `reuse_seller.py` computes completed-order indicators from seller-scoped API extraction. See [purchase](database/BE_RUS_06_VERIFICATION.md) and [post-purchase](database/BE_RUS_07_VERIFICATION.md) verification.
+### BE-RUS-08 price evidence (2026-12-14)
 
-## Approved FORGE notification recovery - 13 December 2026
+`apps/api/ReuseBenchmarkEndpoints.cs` provides the bounded public RELAY comparable cohort and internal analytics relay. `services/analytics/src/reuse_benchmark.py` computes descriptive price statistics, sample adequacy, grouped comparisons and privacy-suppressed completed aggregates. `apps/web/src/services/reuse-benchmark.ts` connects the public detail summary and dedicated `/reuse/[itemId]/price-benchmark` interface; seller management and edit link to the same persisted listing analysis. Existing `app.reuse_listing`, `app.reuse_price_history`, `app.reuse_transaction` and refund records are read only. No migration was introduced. See [BE-RUS-08 verification](database/BE_RUS_08_VERIFICATION.md) for partial acceptance and data limits.
 
-Supersedes the previous shared-source approval/frontend-failure checkpoint. Approved PublicShell imports and existing-policy mobile Studio links restored; shared NotificationEndpoints projection/filter now cover historical submissions/completions. Recharts 3.11.3 installed from existing declarations with manifests/lockfiles unchanged. Frontend typecheck/lint/build PASS (86 static pages); normal public routes 200. Price hooks/payload builder are in TaskProposalPricingEndpoints and use existing shared writer/confirmation IDs. Proposed `20261213000000_forge_price_notification_types.sql` remains UNAPPLIED by explicit user instruction. New recovery checks cover 15 historical rows/42 mode cases and 25 pure price-payload assertions; persistence test is gated BLOCKED until reference deployment. Complete 25-part continuation: `database/FORGE_NOTIFICATION_INTEGRATION_20261213.md`. Existing 5000 API intentionally preserved until the reference-dependent build can be activated safely.
+## BE-RUS-09 event source (2026-12-15)
+`apps/api/ReuseEngagementEndpoints.cs`, the private prospective `app.reuse_engagement_event` migration, seller analytics API/Python aggregation and React charts now form the RELAY engagement path. Confirmed shared item transitions are read where linked. Hosted migration and event persistence tests remain pending. [Verification](database/BE_RUS_09_VERIFICATION.md).
 
-
-## FORGE UI regression recovery
-
-FORGE UI recovery restores only the missing original FORGE blocks in public.css; root imports/forge.css are intact. New tests/frontend/forge-css-recovery.cjs verifies 25 authored stylesheet contracts and optional production asset class coverage. Component/API/database architecture is unchanged. See the latest Complete FORGE UI regression recovery section in database/FORGE_NOTIFICATION_INTEGRATION_20261213.md.
-
-### FORGE hosted activation — 15 December 2026 (supersedes deployment blockers)
-Approved three-code migration deployed via MCP as 20261215171445_forge_price_notification_types; local SQL renamed to match hosted version, no remote-history rewrite. All codes/defaults verified. Historical 15 notifications remain unread and full-row fingerprint afc93d105616b109b1dc0f80dcba1a54 unchanged after deployment/rollback tests. Price persistence 12, producer 16, payload 25 and classification 42 checks pass; seven frontend suites and 86 Python tests pass. Updated web/API/analytics running on 3000/5000/8000 for manual acceptance; health/database health 200. Anonymous notification routes 401; public marketplace pages 200. Browser sandboxPolicy connection failure and unavailable dedicated FORGE sessions leave signed-in cross-account/read-state/visual acceptance manual. TROVE public script is partial due Windows PowerShell unsupported SkipHttpErrorCheck; discovery/categories and negative-price probes passed separately. No academic completion inferred from manual gaps; analytical source/computation unchanged. Full evidence, current migration path, service PIDs and exact acceptance URLs: [FORGE integration report](database/FORGE_NOTIFICATION_INTEGRATION_20261213.md), latest approved hosted activation section (resolve from repository root).
-
-
-## FORGE category search correction ? 16 December 2026
-
-API-backed search/select now uses existing parent/group metadata, normalized name/group matching and explicit loading/empty/error/retry states. Persisted edit slugs and specialized fields are preserved; Solver search shares the matcher. All 50 active reference records and 40 authored field mappings verified, frontend category/Studio/notification regressions and typecheck/lint pass, and real draft/publish/edit helpers pass rollback-only persistence/owner checks. Existing category UUIDs/skill declarations and DS-04 inputs remain unchanged; no new metric, schema, API contract or migration. Browser/native-popup acceptance remains manual due sandboxPolicy initialization failure. Existing web/API reused on 3000/5000 (healthy); analytics 8000 not running or required. [Implementation, tests, affected files and manual checks](testing/FORGE_CATEGORY_SEARCH_20261216.md).
-
-
-### FORGE dependent category selectors ? 16 December 2026
-
-Supersedes the single grouped picker: Category uses six existing parent groups; Task category is disabled until selection and then shows only its children. Search/clear and native scrolling/keyboard behavior retained. Parent changes clear incompatible selection after the existing attribute-protection confirmation; edits restore parent from saved leaf. Solver uses grouped multi-checkboxes and preserves legacy saved selections. Verified inventory: 50 active records = 6 groups + 40 original task categories + 4 standalone legacy records; no taxonomy/database write. Typecheck, targeted lint, expanded category regression and seven FORGE suites pass. Native popup/signed-in visual acceptance remains manual; current web/API healthy on 3000/5000; analytics 8000 stopped. Existing DS-04 UUID declarations/analytics contracts preserved. [Exact inventory, changes, evidence and acceptance](testing/FORGE_CATEGORY_HIERARCHY_20261216.md).
-
-
-### Publisher-only custom required skills ? 16 December 2026
-
-Task authoring/editing accepts free-text skills with optional verified-label suggestions, Add/Enter, chips, normalized dedupe and neutral pristine validation. Solver UI/client and complete role rows are unchanged. Approved hosted migrations 20261216070011 (private task_custom_skill + unified invoker view) and 20261216070344 (narrow inherited view writes) are aligned locally. Existing UUID/custom declarations feed read-only normalized coverage and DS-04 extraction without taxonomy/profile writes; Python response/formulas unchanged. Frontend/real-helper persistence/coverage/notification checks and 86 Python tests pass; signed-in browser acceptance remains manual. [Changes, fingerprints, security, exact tests and acceptance](testing/FORGE_PUBLISHER_SKILLS_20261216.md).
-
-
-### FORGE skill review and approval deviation ? 16 December 2026
-
-Both applied skill migrations remain unchanged. The additional view-write restriction lacked separate lead approval; current lead disposition is to keep it, with the deviation documented for Zeeshan. Solver role/reference hashes and all 50 category inventory records match baseline. Primary custom persistence/coverage and SQL-to-Python demand checks plus cumulative FORGE/86 Python tests pass. Legacy analytics.v_forge_skill_demand has no discovered runtime code or hosted view/function consumers, excludes custom requirements and includes drafts; no correction migration prepared. Active primary demand includes custom keys, but secondary heatmap/discovery group raw case-sensitive labels, so cross-surface normalization remains PARTIAL. Shared /insights is also browser-local. Exact evidence, prose-only proposals and manual acceptance: [review report](testing/FORGE_SKILLS_REVIEW_20261216.md). No Solver production changes, migration or Git write in this review.
-
-
-### FORGE analytical skill normalization ? 16 December 2026
-
-Resolved the previously documented secondary case-split gap: primary demand, heatmaps/multivariate skill rows and discovery summaries now share canonical per-task skill identities, with original representative display labels retained. Discovery forwards existing skillDeclarations internally; no response/schema/taxonomy change. Targeted Python 55 and complete Python 91 tests pass; cumulative frontend suites/typecheck and API build pass. Stored records/Solver UI and legacy analytics.v_forge_skill_demand remain unchanged; that unused view is still predefined-only and lacks its documented publication predicate. No migrations or Git writes. [Current verification and remaining manual acceptance](testing/FORGE_SKILLS_REVIEW_20261216.md), final normalization-correction section.
+2026-12-16: The private migration is hosted and authenticated event persistence, deduplication, seller isolation and responsive charts passed. Temporary test rows were removed. [Verification](database/BE_RUS_09_VERIFICATION.md).

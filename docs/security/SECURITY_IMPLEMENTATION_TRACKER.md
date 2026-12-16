@@ -1,5 +1,13 @@
 # CONFLUMIX Security Implementation Tracker
 
+## RELAY fulfillment visibility (2026-12-13)
+
+Seller and buyer order pages share a UI panel but use separate participant-scoped tracking API paths. Seller changes require the existing payment state, order state, expected shipment status and version; buyer updates are read only. Authenticated cross-role reads returned 404, and buyer JSON omitted delivery contact/address. No permission or schema change. [Evidence](../database/BE_RUS_07_VERIFICATION.md).
+
+## Professional RELAY checkout eligibility (2026-12-13)
+
+Authenticated owner-only commercial-settings repair uses a version check and requires a saved store policy; buyer checkout requires a held reservation and repeats delivery, payment and authoritative total checks. New professional direct and negotiated commitments require commercial setup. Existing reservations and accepted prices are not changed. No schema grant, provider secret exposure or new payment engine was added. [Evidence](../database/BE_RUS_06_VERIFICATION.md).
+
 ## BE-RUS-04 public discovery and saved listings (2026-12-12)
 
 | Control | Evidence | Status |
@@ -333,53 +341,36 @@ See [BE-NPM-08 refinement](../database/BE_NPM_08_REFINEMENT.md).
 
 See [BE-RUS-02 verification](../database/BE_RUS_02_VERIFICATION.md).
 
-## FORGE shared notification producer checkpoint - 13 December 2026
+### BE-RUS-05 (2026-12-12)
 
-- PASS: seven existing types retained; explicit forge mode, deterministic source keys, shared writer/partial uniqueness, safe hardcoded destinations and domain transaction preserved.
-- PASS: 16 restricted-role rollback assertions, including selection/competitor rejection, repeated-write ID/time/read-state preservation and zero residual fixtures. Existing 104 execution-rule combinations and private Storage simulations pass.
-- PASS: five anonymous list/count/filter/read/read-all HTTP probes reject with 401; browser notification SELECT/schema usage denied. Controlled account-generation/unread/bell regression: 21 assertions.
-- BLOCKED: actual signed-in publisher/solver API/browser isolation, newly read/mark-all persistence and genuine event UI acceptance. No credentials configured; missing sandboxPolicy.
-- FAIL/approval pending: eight historical null-mode submission/completion notices classified Account; shared navbar missing imports; frontend missing local recharts package. Shared source unchanged as explicitly requested.
-- PRESERVED: all 15 historical FORGE notification rows/content/read markers, user next-env modification, all shared notification/auth/payment source and no migration. Exact evidence/manual steps: `../database/FORGE_NOTIFICATION_INTEGRATION_20261213.md`.
+- [x] Hosted owner constraint requires exactly one personal user or professional seller profile; prior professional listings remain intact.
+- [x] New event-table privileges exclude browser roles. Existing private table and private Storage boundaries remain intact.
+- [x] Personal and professional management routes use separate authorization predicates; a second approved account could not read another owner's listing.
+- [x] Offer submission rejected the owner; participant reads, turn checks, stale version conflict and exclusive 24-hour reservation passed bounded live tests.
+- [x] Expiry worker reopened the item, expired reservation/thread and recorded one event; test records, notifications and Storage objects were removed.
+- [ ] Multi-buyer race, high load, persisted public-profile linking and later payment/transaction authorization remain separate acceptance work.
 
-## Approved notification/frontend recovery - 13 December 2026
+See [BE-RUS-05 verification](../database/BE_RUS_05_VERIFICATION.md).
 
-- PASS: restored shared imports and existing-policy mobile links; no auth/navigation removal or duplicate shared infrastructure. Typecheck/lint/build now pass; five prior warnings unchanged.
-- PASS: actual shared CASE expressions classify all 15 saved null-mode FORGE rows; 42 explicit/null-mode combinations retain other marketplaces. Historical full-row fingerprint unchanged.
-- PASS: 25 production payload assertions, 16 existing rollback producer assertions, 21 store/bell assertions, existing lifecycle/file regressions and updated API anonymous 401 gates.
-- BLOCKED DEPLOYMENT: new task_price_proposed/confirmed/declined codes absent behind ref.notification_type FK. Three-row additive migration prepared; user explicitly said not to apply. MCP OAuth refresh failed. No runtime role escalation or migration bypass.
-- BLOCKED ACCEPTANCE: no agent-accessible approved accounts; browser missing sandboxPolicy. Real two-account/mark-all/logout and visual acceptance remain manual after migration/API activation.
-- PRESERVED: genuine notification history, user next-env edit, manifests/lockfiles, shared authentication/payment/fulfillment/client/poller code. Separate error-page styling remains unapproved. See current continuation in `../database/FORGE_NOTIFICATION_INTEGRATION_20261213.md`.
+### BE-RUS-06/07 (2026-12-13)
 
+- [x] Hosted private grants were checked after both migrations: restricted API runtime access, no `anon`/`authenticated` direct access to new tables.
+- [x] Two-account authenticated tests covered cart ownership, cross-participant order access, professional checkout, accepted-price preservation, one renewal, stale conflict, cancellation/restock, local handover and completed-buyer review uniqueness.
+- [x] Server-derived shipping quote, order amount and stock state remained distinct from payment state; delivered COD order remained `not_collected`.
+- [x] Return acceptance, receipt and completion were tested without collecting or refunding money. Synthetic rows, media, notifications and policy were removed.
+- [ ] Genuine Safepay charge/webhook/refund, independent carrier tracking, high-contention purchase race and actual cash reconciliation remain unverified.
 
-## FORGE UI regression recovery
+See [BE-RUS-06](../database/BE_RUS_06_VERIFICATION.md) and [BE-RUS-07](../database/BE_RUS_07_VERIFICATION.md).
+## 2026-12-14 RELAY direct checkout follow-up
 
-Presentation-only FORGE CSS restoration preserves persisted role gating, session lifecycle, existing notification/bell state, private files and moderation. No backend activation, migration, credentials, payment or database record changes. Controlled role/nav tests pass; actual authenticated visual acceptance remains blocked by browser sandboxPolicy and is not claimed. See latest recovery evidence in ../database/FORGE_NOTIFICATION_INTEGRATION_20261213.md.
+Opening checkout is read only. The server validates the buyer and listing/payment/shipping/stock/price within a serializable transaction before creating an order; an internal reservation is completed before commit. No new browser grants or credential exposure. API build and unauthenticated 401 checks passed. An authenticated eligible quote left reservation count unchanged; a wrong-total order returned 409 without a hold. See `../database/BE_RUS_07_VERIFICATION.md`.
+2026-12-14 BE-RUS-08: [x] Public benchmark validates a bounded query vocabulary, uses parameterized SQL and the shared rate limiter, sends only scoped observations to internal FastAPI, and returns completed-sale aggregates only above a floor of 10. [x] No buyer, order, payment, shipping or private offer identifiers are returned. [x] Existing demo sample titles are excluded from evidence. [ ] A durable synthetic-data provenance marker and populated-cohort privacy review remain open. No database role or Storage policy changed. [Evidence](../database/BE_RUS_08_VERIFICATION.md).
+# BE-RUS-09 seller analytics (2026-12-14)
 
-### FORGE hosted activation — 15 December 2026 (supersedes deployment blockers)
-Approved three-code migration deployed via MCP as 20261215171445_forge_price_notification_types; local SQL renamed to match hosted version, no remote-history rewrite. All codes/defaults verified. Historical 15 notifications remain unread and full-row fingerprint afc93d105616b109b1dc0f80dcba1a54 unchanged after deployment/rollback tests. Price persistence 12, producer 16, payload 25 and classification 42 checks pass; seven frontend suites and 86 Python tests pass. Updated web/API/analytics running on 3000/5000/8000 for manual acceptance; health/database health 200. Anonymous notification routes 401; public marketplace pages 200. Browser sandboxPolicy connection failure and unavailable dedicated FORGE sessions leave signed-in cross-account/read-state/visual acceptance manual. TROVE public script is partial due Windows PowerShell unsupported SkipHttpErrorCheck; discovery/categories and negative-price probes passed separately. No academic completion inferred from manual gaps; analytical source/computation unchanged. Full evidence, current migration path, service PIDs and exact acceptance URLs: [FORGE integration report](../database/FORGE_NOTIFICATION_INTEGRATION_20261213.md), latest approved hosted activation section (resolve from repository root).
+- [x] Seller identity resolved by authenticated API from active RELAY profile/store; no client seller ID. Parameterized bounded reads and no raw buyer identity in analytics response. Separate approved account observed only its own empty analytics. [Verification](../database/BE_RUS_09_VERIFICATION.md).
+- [x] Category, condition, status and product filters are applied only to the seller-owned listing set; an authenticated LaptopZ filter check returned five category listings and exactly one requested owned product. Eligible cover thumbnails use the existing public RELAY media proxy; draft and deactivated Storage paths are omitted. No browser role or database grant was added. [Verification](../database/BE_RUS_09_VERIFICATION.md).
+- [ ] Hosted permission and large-cohort query-plan review remain open.
 
+2026-12-15 BE-RUS-09: Private event-table migration authored with no browser grants, authenticated rate-limited view producer, transactional cart producer, eligible quote producer, daily deduplication and seller-only aggregate output. Hosted privileges, persistence and cross-account rejection remain unverified pending Supabase MCP. See [verification](../database/BE_RUS_09_VERIFICATION.md).
 
-## FORGE category search correction ? 16 December 2026
-
-API-backed search/select now uses existing parent/group metadata, normalized name/group matching and explicit loading/empty/error/retry states. Persisted edit slugs and specialized fields are preserved; Solver search shares the matcher. All 50 active reference records and 40 authored field mappings verified, frontend category/Studio/notification regressions and typecheck/lint pass, and real draft/publish/edit helpers pass rollback-only persistence/owner checks. Existing category UUIDs/skill declarations and DS-04 inputs remain unchanged; no new metric, schema, API contract or migration. Browser/native-popup acceptance remains manual due sandboxPolicy initialization failure. Existing web/API reused on 3000/5000 (healthy); analytics 8000 not running or required. [Implementation, tests, affected files and manual checks](../testing/FORGE_CATEGORY_SEARCH_20261216.md).
-
-
-### FORGE dependent category selectors ? 16 December 2026
-
-Supersedes the single grouped picker: Category uses six existing parent groups; Task category is disabled until selection and then shows only its children. Search/clear and native scrolling/keyboard behavior retained. Parent changes clear incompatible selection after the existing attribute-protection confirmation; edits restore parent from saved leaf. Solver uses grouped multi-checkboxes and preserves legacy saved selections. Verified inventory: 50 active records = 6 groups + 40 original task categories + 4 standalone legacy records; no taxonomy/database write. Typecheck, targeted lint, expanded category regression and seven FORGE suites pass. Native popup/signed-in visual acceptance remains manual; current web/API healthy on 3000/5000; analytics 8000 stopped. Existing DS-04 UUID declarations/analytics contracts preserved. [Exact inventory, changes, evidence and acceptance](../testing/FORGE_CATEGORY_HIERARCHY_20261216.md).
-
-
-### Publisher-only custom required skills ? 16 December 2026
-
-Task authoring/editing accepts free-text skills with optional verified-label suggestions, Add/Enter, chips, normalized dedupe and neutral pristine validation. Solver UI/client and complete role rows are unchanged. Approved hosted migrations 20261216070011 (private task_custom_skill + unified invoker view) and 20261216070344 (narrow inherited view writes) are aligned locally. Existing UUID/custom declarations feed read-only normalized coverage and DS-04 extraction without taxonomy/profile writes; Python response/formulas unchanged. Frontend/real-helper persistence/coverage/notification checks and 86 Python tests pass; signed-in browser acceptance remains manual. [Changes, fingerprints, security, exact tests and acceptance](../testing/FORGE_PUBLISHER_SKILLS_20261216.md).
-
-
-### FORGE skill review and approval deviation ? 16 December 2026
-
-Both applied skill migrations remain unchanged. The additional view-write restriction lacked separate lead approval; current lead disposition is to keep it, with the deviation documented for Zeeshan. Solver role/reference hashes and all 50 category inventory records match baseline. Primary custom persistence/coverage and SQL-to-Python demand checks plus cumulative FORGE/86 Python tests pass. Legacy analytics.v_forge_skill_demand has no discovered runtime code or hosted view/function consumers, excludes custom requirements and includes drafts; no correction migration prepared. Active primary demand includes custom keys, but secondary heatmap/discovery group raw case-sensitive labels, so cross-surface normalization remains PARTIAL. Shared /insights is also browser-local. Exact evidence, prose-only proposals and manual acceptance: [review report](../testing/FORGE_SKILLS_REVIEW_20261216.md). No Solver production changes, migration or Git write in this review.
-
-
-### FORGE analytical skill normalization ? 16 December 2026
-
-Resolved the previously documented secondary case-split gap: primary demand, heatmaps/multivariate skill rows and discovery summaries now share canonical per-task skill identities, with original representative display labels retained. Discovery forwards existing skillDeclarations internally; no response/schema/taxonomy change. Targeted Python 55 and complete Python 91 tests pass; cumulative frontend suites/typecheck and API build pass. Stored records/Solver UI and legacy analytics.v_forge_skill_demand remain unchanged; that unused view is still predefined-only and lacks its documented publication predicate. No migrations or Git writes. [Current verification and remaining manual acceptance](../testing/FORGE_SKILLS_REVIEW_20261216.md), final normalization-correction section.
+2026-12-16: Hosted grants, persistence, deduplication and cross-seller isolation passed. Test rows were removed. Existing Supabase security warnings are documented in the verification report; no unrelated security settings changed. See [verification](../database/BE_RUS_09_VERIFICATION.md).
