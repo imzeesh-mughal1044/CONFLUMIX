@@ -273,3 +273,6 @@ The 2026-12-11 RELAY listing refinement adds `payment_methods` to the private li
 `apps/api/ReuseEngagementEndpoints.cs`, the private prospective `app.reuse_engagement_event` migration, seller analytics API/Python aggregation and React charts now form the RELAY engagement path. Confirmed shared item transitions are read where linked. Hosted migration and event persistence tests remain pending. [Verification](database/BE_RUS_09_VERIFICATION.md).
 
 2026-12-16: The private migration is hosted and authenticated event persistence, deduplication, seller isolation and responsive charts passed. Temporary test rows were removed. [Verification](database/BE_RUS_09_VERIFICATION.md).
+### BE-RUS-10 community pathway (2026-12-16)
+
+The additional approved RELAY extension reuses the existing `reuse_listing` ownership split and shared web components. `/reuse/community` is the separate discovery route; account-level create/edit/manage routes require an ordinary active account. `ReuseListingEndpoints`, `ReuseDiscoveryEndpoints`, `ReusePublicListingEndpoints`, `ReuseSavedEndpoints` and `ReuseBenchmarkEndpoints` retain the modular API boundary. The private contact/location/media migration and actual verification are recorded in [BE-RUS-10](database/BE_RUS_10_VERIFICATION.md). Historical scaffold descriptions earlier in this file do not describe the current implementation.

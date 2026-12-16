@@ -259,5 +259,9 @@ The project lead approved ordinary-account personal RELAY selling alongside prof
 
 Professional RELAY sellers use the shared TROVE shipping, COD and Safepay Sandbox infrastructure. Require a saved RELAY shipping policy, delivery and COD or Safepay before professional publication or a new purchase commitment. Existing active/reserved listings can be repaired through seller-authorized commercial settings without changing reservation or accepted price. Personal-item local collection and cash at handover are deferred. The LaptopZ testing policy and held-listing quote are documented in [BE-RUS-06 verification](docs/database/BE_RUS_06_VERIFICATION.md). Historical local-collection statements elsewhere in this file are superseded for new professional checkout.
 
+## 27. BE-RUS-10 community listing rule (2026-12-16)
+
+The project lead approved Community Listings as the ordinary-account pathway within RELAY, separate from professional shop commerce. Community items use direct owner contact after listing-specific consent; new community cart, structured offers, reservations, payment, shipping, orders and verified reviews are excluded. Existing professional RELAY functionality remains. Owner-reported Sold is a listing state, not verified revenue or a completed transaction. The applied private contact/location/media migration, current routes, authorization tests and limits are in [BE-RUS-10 verification](docs/database/BE_RUS_10_VERIFICATION.md). Earlier BE-RUS-05 descriptions of personal structured negotiations are historical for new community listing creation; preserve legacy record history without creating new personal offers.
+
 
 

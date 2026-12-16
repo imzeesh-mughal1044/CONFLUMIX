@@ -103,3 +103,11 @@ Two independent buyers raced one final unit through concurrent COD checkout. One
 2026-12-15 BE-RUS-09 follow-up: [x] PostgreSQL uniqueness enforces O(log n) indexed daily event conflict checks in the planned private table; the API bounds seller reads at 10,000 rows and groups account-product cohorts in SQL. Python hash sets deduplicate events/transition IDs and counters aggregate at O(n) expected time and O(n) memory. [ ] Hosted index/query-plan evidence awaits migration. [Evidence](../database/BE_RUS_09_VERIFICATION.md).
 
 2026-12-16: [x] Hosted daily uniqueness and cohort grouping tested with repeat buyer actions. [ ] A larger-scale EXPLAIN plan remains unavailable; the current demo cohort is too small for meaningful performance evidence. [Evidence](../database/BE_RUS_09_VERIFICATION.md).
+## BE-RUS-10 community algorithms (2026-12-16)
+
+- [x] `ReuseListingEndpoints.PersonalCategories` reads ordered parent taxonomy and keyed active attributes; returning c categories and a fields costs O(c+a) application time/space after the database query. `ValidateReferences` iterates a supplied attributes and performs keyed DB lookups, O(a) application work; database cost depends on indexes and plan.
+- [x] `ReuseDiscoveryEndpoints.Search` uses indexed eligible listing selection, parameterized filters, deterministic SQL ranking and pagination. The application holds only k returned cards plus bounded analysis input; SQL scan/sort cost is plan dependent. The community location index covers active region/city/date lookup. Related items are bounded to four in the same category and pathway.
+- [x] `ReuseSavedEndpoints` relies on the unique `(user_id,reuse_listing_id)` index for membership and duplicate prevention, with bounded account-only retrieval. Indexed lookup is typically O(log n), subject to planner choice; no custom search algorithm is claimed.
+- [x] `ReuseBenchmarkEndpoints` uses bounded, indexed comparable selection and the existing NumPy/Pandas descriptive algorithms. Personal drafts are actor-scoped; community sold flags are excluded from verified completed-price observations.
+
+[BE-RUS-10 verification](../database/BE_RUS_10_VERIFICATION.md).

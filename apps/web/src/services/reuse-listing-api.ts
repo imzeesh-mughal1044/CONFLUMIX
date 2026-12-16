@@ -25,7 +25,9 @@ export type ApiReuseListing = {
   attributes: Record<string, string | number | boolean>; sellerNotes: string | null; quantity: number; negotiable: boolean;
   handoverMethods: string[]; locality: string | null; version: number; createdAt: string; updatedAt: string;
   paymentMethods: string[];
-  media: { id: string; objectPath: string; originalFilename: string | null; sortOrder: number; isPrimary: boolean }[];
+  contact?: ReuseListing["contact"];
+  communityRegion?: string | null; communityCity?: string | null; communityArea?: string | null;
+  media: { id: string; objectPath: string; originalFilename: string | null; sortOrder: number; isPrimary: boolean; mimeType: string }[];
   repairs: { id: string; date: string; component: string; type: string; notes: string | null; partsWarranty: string | null }[];
   priceHistory: { id: string; changedAt: string; askingPrice: number }[];
 };
@@ -55,10 +57,13 @@ export const categoryOptions = (config: CategoryConfigurationResponse) => [
 export async function getPersonalReuseCategories(): Promise<PersonalCategory[]> {
   return await call<PersonalCategory[]>("/categories", {}, "personal");
 }
+export async function getPersonalReuseLocationSuggestion(): Promise<{ city: string | null; area: string | null }> {
+  return await call<{ city: string | null; area: string | null }>("/location-suggestion", {}, "personal");
+}
 export const personalDefinitions = (categories: PersonalCategory[], id: string): CategoryAttribute[] =>
   (categories.find((item) => item.id === id)?.attributes ?? []).map((item) => ({ id: item.id, key: item.label, label: item.label, dataType: item.dataType, unit: null, isRequired: item.required, allowedValues: item.allowedValues, validation: null, sortOrder: item.sortOrder, source: "standard" }));
 
-export async function toReuseListing(item: ApiReuseListing, config: CategoryConfigurationResponse | PersonalCategory[], sellerEmail: string, sellerName: string): Promise<ReuseListing> {
+export async function toReuseListing(item: ApiReuseListing, config: CategoryConfigurationResponse | PersonalCategory[], sellerEmail: string, sellerName: string, pathway: ReusePathway = "professional"): Promise<ReuseListing> {
   const client = getAuthClient();
   const categoryId = item.categoryId ?? item.customCategoryId;
   const definitions = categoryId ? Array.isArray(config) ? personalDefinitions(config, categoryId) : await getEffectiveReuseAttributes(categoryId) : [];
@@ -66,17 +71,17 @@ export async function toReuseListing(item: ApiReuseListing, config: CategoryConf
   const media: ReuseMedia[] = await Promise.all(item.media.map(async (image) => {
     const signed = await client.storage.from("product-media").createSignedUrl(image.objectPath, 3600);
     if (!signed.data?.signedUrl) throw new ReuseApiError("Saved images could not be loaded. Try again before editing this listing.", 503);
-    return { id: image.id, src: signed.data.signedUrl, alt: image.originalFilename ?? item.title, type: "image" as const, objectPath: image.objectPath };
+    return { id: image.id, src: signed.data.signedUrl, alt: image.originalFilename ?? item.title, type: image.mimeType === "video/mp4" ? "video" as const : "image" as const, objectPath: image.objectPath };
   }));
   const repairHistory: ReuseRepairDisclosure[] = item.repairs.map((value) => ({ id: value.id, date: value.date, component: value.component, type: value.type === "third_party" ? "Third-party" : value.type === "authorized" ? "Authorized" : "DIY", notes: value.notes ?? "", partsWarranty: value.partsWarranty ?? undefined }));
   const status = ({ draft: "Draft", active: "Active", reserved: "Reserved", sold: "Sold", expired: "Expired", removed: "Removed", transitioned: "Transitioned" } as const)[item.status as "draft" | "active" | "reserved" | "sold" | "expired" | "removed" | "transitioned"] ?? "Removed";
   const availability = ({ available: "Available", temporarily_unavailable: "Temporarily unavailable", unavailable: "Unavailable" } as const)[item.availability as "available" | "temporarily_unavailable" | "unavailable"] ?? "Unavailable";
-  return { id: item.id, title: item.title, description: item.description, category: nameFor(config, categoryId), locality: (item.locality ?? "DHA Phase 6") as Locality, createdAt: item.createdAt, updatedAt: item.updatedAt, askingPrice: item.askingPrice, condition: conditionFromApi[item.condition] ?? "Good", classification: classificationFromApi[item.classification] ?? "Pre-owned", status, availability, sellerType: item.sellerType === "individual" ? "Individual" : "Local Business", sellerName, sellerVerification: "Unverified", image: media[0]?.src, media, negotiable: item.negotiable, brand: item.brand ?? undefined, model: item.model ?? undefined, purchaseDate: item.purchaseDate ?? undefined, usageDuration: item.usageDuration ?? undefined, reasonForSelling: item.reasonForSelling ?? undefined, warrantyStatus: item.warrantyStatus ?? undefined, accessories: item.accessories, defects: item.defects, attributes, sellerNotes: item.sellerNotes ?? undefined, handoverMethods: item.handoverMethods.map((method) => handoverFromApi[method] ?? method), paymentMethods: item.paymentMethods.map((method) => method === "cod" ? "Cash on Delivery" as const : method === "cash_handover" ? "Cash at Handover" as const : "Safepay" as const), repairHistory, priceHistory: item.priceHistory, ownerEmail: sellerEmail, quantity: item.quantity, lifecycle: item.status === "draft" ? "draft" : "published", version: item.version, demo: false };
+  return { id: item.id, title: item.title, description: item.description, category: nameFor(config, categoryId), locality: (item.communityArea ?? item.communityCity ?? item.locality ?? "") as Locality, communityRegion: item.communityRegion ?? undefined, communityCity: item.communityCity ?? undefined, communityArea: item.communityArea ?? undefined, createdAt: item.createdAt, updatedAt: item.updatedAt, askingPrice: item.askingPrice, condition: conditionFromApi[item.condition] ?? "Good", classification: classificationFromApi[item.classification] ?? "Pre-owned", status, availability, sellerType: item.sellerType === "individual" ? "Individual" : "Local Business", sellerPathway: pathway, sellerName, sellerVerification: "Unverified", image: media.find(value => value.type === "image")?.src, media, contact: item.contact, negotiable: item.negotiable, brand: item.brand ?? undefined, model: item.model ?? undefined, purchaseDate: item.purchaseDate ?? undefined, usageDuration: item.usageDuration ?? undefined, reasonForSelling: item.reasonForSelling ?? undefined, warrantyStatus: item.warrantyStatus ?? undefined, accessories: item.accessories, defects: item.defects, attributes, sellerNotes: item.sellerNotes ?? undefined, handoverMethods: item.handoverMethods.map((method) => handoverFromApi[method] ?? method), paymentMethods: item.paymentMethods.map((method) => method === "cod" ? "Cash on Delivery" as const : method === "cash_handover" ? "Cash at Handover" as const : "Safepay" as const), repairHistory, priceHistory: item.priceHistory, ownerEmail: sellerEmail, quantity: item.quantity, lifecycle: item.status === "draft" ? "draft" : "published", version: item.version, demo: false };
 }
 
 export async function listOwnedReuseListings(sellerEmail: string, sellerName: string, pathway: ReusePathway = "professional"): Promise<ReuseListing[]> {
   const [items, config] = await Promise.all([call<ApiReuseListing[]>("", {}, pathway), pathway === "personal" ? getPersonalReuseCategories() : getCategoryConfiguration("reuse")]);
-  return await Promise.all(items.map((item) => toReuseListing(item, config, sellerEmail, sellerName)));
+  return await Promise.all(items.map((item) => toReuseListing(item, config, sellerEmail, sellerName, pathway)));
 }
 export type ReuseManagementFilters = { section?: string; search?: string; categoryId?: string; condition?: string; minPrice?: number; maxPrice?: number; negotiable?: boolean; sort?: string; page?: number; pageSize?: number };
 export type ReuseManagementCounts = { all: number; published: number; drafts: number; reserved: number; sold: number; deactivated: number };
@@ -88,14 +93,14 @@ export async function listManagedReuseListings(filters: ReuseManagementFilters, 
   const query = new URLSearchParams();
   Object.entries(filters).forEach(([key, value]) => { if (value !== undefined && value !== "") query.set(key, String(value)); });
   const [result, config] = await Promise.all([call<{ items: ApiReuseListing[]; total: number; page: number; pageSize: number; counts: ReuseManagementCounts; commercialSetup: { shippingConfigured: boolean; checkoutSetupNeeded: number } }>(`/management?${query}`, {}, pathway), pathway === "personal" ? getPersonalReuseCategories() : getCategoryConfiguration("reuse")]);
-  return { ...result, items: await Promise.all(result.items.map((item) => toReuseListing(item, config, sellerEmail, sellerName))) };
+  return { ...result, items: await Promise.all(result.items.map((item) => toReuseListing(item, config, sellerEmail, sellerName, pathway))) };
 }
 export async function saveReuseCommercialSettings(id: string, version: number, paymentMethods: ("cod" | "safepay")[]) {
   return await call<ApiReuseListing>(`/${encodeURIComponent(id)}/commercial-settings`, {
     method: "PATCH", body: JSON.stringify({ version, paymentMethods }),
   });
 }
-export async function changeReuseListingStatus(id: string, version: number, action: "publish" | "deactivate" | "reactivate", pathway: ReusePathway = "professional") {
+export async function changeReuseListingStatus(id: string, version: number, action: "publish" | "deactivate" | "reactivate" | "sold", pathway: ReusePathway = "professional") {
   return await call<ApiReuseListing>(`/${encodeURIComponent(id)}/${action}`, { method: "POST", body: JSON.stringify({ version }) }, pathway);
 }
 export async function removeReuseDraft(id: string, version: number, pathway: ReusePathway = "professional") {
@@ -103,7 +108,7 @@ export async function removeReuseDraft(id: string, version: number, pathway: Reu
 }
 export async function getOwnedReuseListing(id: string, sellerEmail: string, sellerName: string, pathway: ReusePathway = "professional"): Promise<ReuseListing> {
   const [item, config] = await Promise.all([call<ApiReuseListing>(`/${encodeURIComponent(id)}`, {}, pathway), pathway === "personal" ? getPersonalReuseCategories() : getCategoryConfiguration("reuse")]);
-  return await toReuseListing(item, config, sellerEmail, sellerName);
+  return await toReuseListing(item, config, sellerEmail, sellerName, pathway);
 }
 
 export async function persistReuseListing(listing: ReuseListing, onPersisted?: (item: ReuseListing) => void, onImagePath?: (imageId: string, path: string) => void, pathway: ReusePathway = "professional"): Promise<ReuseListing> {
@@ -117,21 +122,21 @@ export async function persistReuseListing(listing: ReuseListing, onPersisted?: (
     if (!definition) continue;
     values[definition.id] = definition.dataType === "number" ? Number(entry.value) : definition.dataType === "boolean" ? entry.value === "true" : entry.value;
   }
-  const write = { clientId: listing.id, version: listing.version ?? 1, categoryId: category?.custom ? null : category?.id ?? null, customCategoryId: category?.custom ? category.id : null, title: listing.title === "Untitled draft" ? "" : listing.title, description: listing.description, askingPrice: listing.askingPrice, condition: conditionToApi[listing.condition], classification: classificationToApi[listing.classification], brand: listing.brand ?? null, model: listing.model ?? null, purchaseDate: listing.purchaseDate ?? null, usageDuration: listing.usageDuration ?? null, reasonForSelling: listing.reasonForSelling ?? null, warrantyStatus: listing.warrantyStatus ?? null, accessories: listing.accessories ?? [], defects: listing.defects ?? [], attributes: values, sellerNotes: listing.sellerNotes ?? null, quantity: listing.quantity ?? 1, negotiable: listing.negotiable, handoverMethods: listing.handoverMethods.map((method) => handoverToApi[method] ?? method), paymentMethods: (listing.paymentMethods ?? []).map((method) => method === "Cash on Delivery" ? "cod" : method === "Cash at Handover" ? "cash_handover" : "safepay"), locality: listing.locality, repairs: listing.repairHistory.map((repair) => ({ id: repair.id, date: repair.date, component: repair.component, type: repair.type === "Third-party" ? "third_party" : repair.type === "Authorized" ? "authorized" : "diy", notes: repair.notes, partsWarranty: repair.partsWarranty ?? null })) };
+  const write = { clientId: listing.id, version: listing.version ?? 1, categoryId: category?.custom ? null : category?.id ?? null, customCategoryId: category?.custom ? category.id : null, title: listing.title === "Untitled draft" ? "" : listing.title, description: listing.description, askingPrice: listing.askingPrice, condition: conditionToApi[listing.condition], classification: classificationToApi[listing.classification], brand: listing.brand ?? null, model: listing.model ?? null, purchaseDate: listing.purchaseDate ?? null, usageDuration: listing.usageDuration ?? null, reasonForSelling: listing.reasonForSelling ?? null, warrantyStatus: listing.warrantyStatus ?? null, accessories: listing.accessories ?? [], defects: listing.defects ?? [], attributes: values, sellerNotes: listing.sellerNotes ?? null, quantity: listing.quantity ?? 1, negotiable: listing.negotiable, handoverMethods: pathway === "personal" ? [] : listing.handoverMethods.map((method) => handoverToApi[method] ?? method), paymentMethods: pathway === "personal" ? [] : (listing.paymentMethods ?? []).map((method) => method === "Cash on Delivery" ? "cod" : method === "Cash at Handover" ? "cash_handover" : "safepay"), contact: pathway === "personal" ? listing.contact ?? { phone: null, whatsapp: null, email: null, consent: false } : null, communityRegion: pathway === "personal" ? listing.communityRegion : null, communityCity: pathway === "personal" ? listing.communityCity : null, communityArea: pathway === "personal" ? listing.communityArea : null, locality: pathway === "personal" ? "" : listing.locality, repairs: listing.repairHistory.map((repair) => ({ id: repair.id, date: repair.date, component: repair.component, type: repair.type === "Third-party" ? "third_party" : repair.type === "Authorized" ? "authorized" : "diy", notes: repair.notes, partsWarranty: repair.partsWarranty ?? null })) };
   let saved: ApiReuseListing;
   if (listing.version) saved = await call<ApiReuseListing>(`/${listing.id}`, { method: "PUT", body: JSON.stringify(write) }, pathway);
   else saved = await call<ApiReuseListing>("", { method: "POST", body: JSON.stringify(write) }, pathway);
-  const initial = await toReuseListing(saved, config, listing.ownerEmail ?? "", listing.sellerName);
+  const initial = await toReuseListing(saved, config, listing.ownerEmail ?? "", listing.sellerName, pathway);
   onPersisted?.(initial);
   const attached = new Map<string, string>();
   for (const media of listing.media.filter((image) => image.local)) {
     const existing = media.objectPath ? saved.media.find((image) => image.objectPath === media.objectPath) : undefined;
     if (existing) { attached.set(media.id, existing.id); continue; }
     const blob = await fetch(media.src).then((response) => response.blob());
-    if (!["image/jpeg", "image/png", "image/webp"].includes(blob.type) || blob.size > 5 * 1024 * 1024) throw new ReuseApiError("Choose a JPEG, PNG, or WebP image no larger than 5 MB.", 400);
+    if (!["image/jpeg", "image/png", "image/webp", ...(pathway === "personal" ? ["video/mp4"] : [])].includes(blob.type) || blob.size > 5 * 1024 * 1024) throw new ReuseApiError("Choose a supported photo or short MP4 video no larger than 5 MB.", 400);
     const { data: user } = await getAuthClient().auth.getUser();
     if (!user.user) throw new ReuseApiError("Sign in again before uploading images.", 401);
-    const ext = blob.type === "image/jpeg" ? "jpg" : blob.type === "image/png" ? "png" : "webp";
+    const ext = blob.type === "image/jpeg" ? "jpg" : blob.type === "image/png" ? "png" : blob.type === "video/mp4" ? "mp4" : "webp";
     const path = media.objectPath ?? `${user.user.id}/${crypto.randomUUID()}.${ext}`;
     onImagePath?.(media.id, path);
     const upload = await getAuthClient().storage.from("product-media").upload(path, blob, { contentType: blob.type, upsert: false });
@@ -148,5 +153,5 @@ export async function persistReuseListing(listing: ReuseListing, onPersisted?: (
   await call<ApiReuseListing>(`/${saved.id}/media/order`, { method: "PUT", body: JSON.stringify({ mediaIds: ids }) }, pathway);
   saved = await call<ApiReuseListing>(`/${saved.id}`, {}, pathway);
   if (listing.lifecycle === "published" && saved.status === "draft") saved = await call<ApiReuseListing>(`/${saved.id}/publish`, { method: "POST", body: JSON.stringify({ version: saved.version }) }, pathway);
-  return await toReuseListing(saved, config, listing.ownerEmail ?? "", listing.sellerName);
+  return await toReuseListing(saved, config, listing.ownerEmail ?? "", listing.sellerName, pathway);
 }

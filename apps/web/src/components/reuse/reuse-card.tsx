@@ -13,7 +13,7 @@ export function ReuseCard({ listing }: { listing: ReuseListing }) {
       {listing.demo && <b>Demo</b>}
     </Link>
     <div className="reuse-card__body">
-      <div className="reuse-card__meta"><span>{listing.condition}</span><span>{listing.status}</span></div>
+      <div className="reuse-card__meta"><span>{listing.sellerPathway === "personal" ? "Community Listing" : "Professional Seller"}</span><span>{listing.condition}</span></div>
       <h3><Link href={`/reuse/${listing.id}`}>{listing.title}</Link></h3>
       <div className="reuse-card__price"><strong>{money.format(listing.askingPrice)}</strong>{listing.previousAskingPrice && <del>{money.format(listing.previousAskingPrice)}</del>}</div>
       <p>{listing.category} · {listing.negotiable?"Negotiable":"Fixed price"}</p><p>{listing.locality} · {listing.sellerType} · {listing.availability}</p>

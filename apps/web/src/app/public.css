@@ -1136,3 +1136,15 @@
 .reuse-benchmark-paired svg{display:block;width:100%;max-width:700px;height:auto}
 .reuse-benchmark-page .page-container{min-width:0}.reuse-benchmark-page .reuse-detail-breadcrumb{flex-wrap:wrap;min-width:0;overflow-wrap:anywhere}.reuse-benchmark-header h1{white-space:normal;overflow-wrap:anywhere}.reuse-benchmark-controls label{flex:1 1 280px;min-width:0}.reuse-benchmark-controls select{min-width:0;max-width:100%}@media(max-width:600px){.reuse-benchmark-header h1{font-size:clamp(1.8rem,8vw,2.35rem)}.reuse-benchmark-controls{display:grid;grid-template-columns:minmax(0,1fr)}.reuse-benchmark-controls label{width:100%}.reuse-benchmark-listing{min-width:0}.reuse-benchmark-result{min-width:0}.reuse-benchmark-result dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.reuse-benchmark-result dl div{min-width:0}}
 .reuse-advanced__heatmap{display:grid;gap:.5rem;overflow-x:auto;margin:1rem 0}.reuse-advanced__heatmap>div{display:grid;grid-template-columns:3rem repeat(4,minmax(3.5rem,1fr));gap:.5rem;align-items:center}.reuse-advanced__heatmap span{display:grid;place-items:center;min-height:2.5rem;border-radius:.4rem;color:#14201f;font-weight:700}
+.reuse-pathways{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}
+.reuse-pathways article{display:flex;flex-direction:column;align-items:flex-start;gap:.75rem;padding:2rem;border:1px solid var(--border,#dde4e5);border-radius:1.25rem;background:#fff;min-width:0}
+.reuse-pathways article span{color:#0b5d63;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.78rem}
+.reuse-pathways article h3{font-size:clamp(1.5rem,2.2vw,2rem);margin:0}
+.reuse-pathways article p{max-width:45ch;line-height:1.55;flex:1;margin:0;color:#526365}
+.reuse-pathways article>div{display:flex;flex-wrap:wrap;gap:.75rem}
+@media(max-width:720px){.reuse-pathways{grid-template-columns:1fr}.reuse-pathways article{padding:1.4rem}}
+.reuse-community-contact{display:flex;flex-wrap:wrap;gap:.75rem;grid-column:1/-1}
+.reuse-gallery__video{width:100%;height:100%;max-height:36rem;object-fit:contain;background:#101b1b}
+.reuse-video-thumb{display:grid;place-items:center;width:100%;height:100%;background:#e2f0f0;color:#0b5d63;font-weight:700}
+.reuse-media-photo video{width:100%;height:100%;object-fit:contain;background:#101b1b}
+.reuse-seller-avatar{width:3.5rem;height:3.5rem;border-radius:50%;object-fit:cover;border:1px solid #dde4e5}

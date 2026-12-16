@@ -230,3 +230,10 @@ The bounded COD test produced actual pending, cancelled and completed records wi
 2026-12-15 BE-RUS-09 follow-up: [x] Python event trend, category/product count, Pakistan-local heatmap and distinct account-product progression calculations with numerical tests. [x] Confirmed seller-linked item transitions are counted without fabricated history. [ ] Hosted event persistence and real cohort validation await the private migration and Supabase MCP. Historical events are not backfilled. [Evidence](../database/BE_RUS_09_VERIFICATION.md).
 
 2026-12-16 BE-RUS-09 acceptance: [x] Hosted prospective view/cart/checkout persistence and genuine account-product cohort verified; temporary events cleaned. [x] 56 Python tests passed. [x] Seven analytics tabs checked at five widths. [ ] Historical events and confirmed lifecycle transitions are absent; BE-SHR-05 transition creation remains deferred. [Evidence](../database/BE_RUS_09_VERIFICATION.md).
+## BE-RUS-10 community pricing boundary (2026-12-16)
+
+- [x] Existing BE-RUS-08 Python benchmark remains the only price-analysis engine. Public active community and professional asking prices enter comparable selection with a visible pathway label; only settled completed professional merchandise prices enter completed-price evidence.
+- [x] Owner-reported Sold creates no verified sale, revenue, payment, lifecycle transition or seller analytics row. No individual commercial analytics dashboard was added.
+- [x] Existing insufficient-data threshold remains; no historical observations were fabricated. The hosted community catalogue is empty after bounded test cleanup, so a populated community benchmark chart remains unverified.
+
+[BE-RUS-10 evidence](../database/BE_RUS_10_VERIFICATION.md).

@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Breadcrumb, PublicShell } from "@/components/public/public-shell";
 import { Icon } from "@/components/public/icons";
@@ -30,7 +31,7 @@ const validPrice = (value: string | null) =>
     ? Number(value)
     : undefined;
 
-export function ReuseBrowser() {
+export function ReuseBrowser({ pathway = "professional" }: { pathway?: "professional" | "personal" }) {
   const router = useRouter();
   const params = useSearchParams();
   const closeButton = useRef<HTMLButtonElement>(null);
@@ -41,6 +42,8 @@ export function ReuseBrowser() {
   const brand=params.get("brand")||undefined;
   const model=params.get("model")||undefined;
   const negotiable=params.get("negotiable")||undefined;
+  const region=params.get("region")||undefined;
+  const city=params.get("city")||undefined;
   const page = Math.max(1,Math.min(10000,Number(params.get("page"))||1));
   const condition = reuseConditions.includes(
     params.get("condition") as ReuseCondition,
@@ -88,11 +91,11 @@ export function ReuseBrowser() {
   const [loadError, setLoadError] = useState(false);
   const [reload, setReload] = useState(0);
   const [filtersOpen, setFiltersOpen] = useState(false);
-  const query = useMemo<ReuseQuery & {attributeId?:string;attributeValue?:string;brand?:string;model?:string;negotiable?:string}>(
+  const query = useMemo<ReuseQuery & {attributeId?:string;attributeValue?:string;brand?:string;model?:string;negotiable?:string;pathway?:"professional"|"personal";region?:string;city?:string}>(
     () => ({
       q,
       category,
-      attributeId,attributeValue,brand,model,negotiable,
+      attributeId,attributeValue,brand,model,negotiable,pathway,region,city,
       min,
       max,
       condition,
@@ -105,7 +108,7 @@ export function ReuseBrowser() {
     [
       q,
       category,
-      attributeId,attributeValue,brand,model,negotiable,
+      attributeId,attributeValue,brand,model,negotiable,pathway,region,city,
       min,
       max,
       condition,
@@ -128,10 +131,10 @@ export function ReuseBrowser() {
       active = false;
     };
   }, [query, page, reload]);
-  useEffect(()=>{let active=true;listReuseCategories().then(value=>{if(active)setCategories(value)}).catch(()=>{});return()=>{active=false}},[]);
+  useEffect(()=>{let active=true;listReuseCategories(pathway).then(value=>{if(active)setCategories(value)}).catch(()=>{});return()=>{active=false}},[pathway]);
   useEffect(()=>{let active=true;if(!category){queueMicrotask(()=>setAttributeFacets([]));return()=>{active=false}}
-    listReuseAttributeFacets(category).then(value=>{if(active)setAttributeFacets(value)}).catch(()=>{if(active)setAttributeFacets([])});
-    return()=>{active=false}},[category]);
+    listReuseAttributeFacets(category,pathway).then(value=>{if(active)setAttributeFacets(value)}).catch(()=>{if(active)setAttributeFacets([])});
+    return()=>{active=false}},[category,pathway]);
   useEffect(() => {
     if (filtersOpen) {
       closeButton.current?.focus();
@@ -147,7 +150,7 @@ export function ReuseBrowser() {
     Object.entries(changes).forEach(([key, value]) =>
       value ? next.set(key, value) : next.delete(key),
     );
-    router.push(`/reuse/browse${next.size ? `?${next}` : ""}`);
+    router.push(`${pathway === "personal" ? "/reuse/community" : "/reuse/browse"}${next.size ? `?${next}` : ""}`);
   };
   const submit = (event: FormEvent) => {
     event.preventDefault();
@@ -177,6 +180,8 @@ export function ReuseBrowser() {
       classification: undefined,
       sellerType: undefined,
       locality: undefined,
+      region: undefined,
+      city: undefined,
       availability: undefined,
       sort: undefined,
     });
@@ -229,17 +234,16 @@ export function ReuseBrowser() {
     <PublicShell>
       <div className="reuse-page reuse-browse">
         <div className="page-container">
-          <Breadcrumb current="Browse Reuse Listings" />
+          <Breadcrumb current={pathway === "personal" ? "Explore Community" : "Shop Pre-Owned"} />
           <header className="reuse-browse__heading">
             <div>
-              <p className="section-kicker">RELAY · Pre-Owned Marketplace</p>
-              <h1>Browse Reuse Listings</h1>
+              <p className="section-kicker">RELAY · {pathway === "personal" ? "Community Listings" : "Professional Sellers"}</p>
+              <h1>{pathway === "personal" ? "Explore Community" : "Shop Pre-Owned"}</h1>
               <p>
-                Search and refine published listings. Condition and
-                listing status remain separate.
+                {pathway === "personal" ? "Find personal second-hand belongings near you. Contact the owner directly to arrange inspection and any transaction." : "Browse published products from professional RELAY shops with platform checkout and delivery."}
               </p>
             </div>
-            <span>Published RELAY listings</span>
+            {pathway === "personal" ? <Link className="button button--primary" href="/account/reuse/listings/new">Post an Item</Link> : <span>Professional RELAY listings</span>}
           </header>
           <form className="reuse-search reuse-search--browse" onSubmit={submit}>
             <label className="sr-only" htmlFor="reuse-browse-search">
@@ -359,6 +363,12 @@ export function ReuseBrowser() {
               </label>}
               <label>Brand<input value={brandDraft} onChange={event=>setBrandDraft(event.target.value)} placeholder="Any brand" maxLength={120} /></label>
               <label>Model<input value={modelDraft} onChange={event=>setModelDraft(event.target.value)} placeholder="Any model" maxLength={120} /></label>
+              {pathway === "personal" && <>
+                <label>Province or region<select value={region??""} onChange={event=>update({region:event.target.value||undefined})}>
+                  <option value="">All regions</option>{["Punjab","Sindh","Khyber Pakhtunkhwa","Balochistan","Islamabad Capital Territory","Gilgit-Baltistan","Azad Jammu and Kashmir"].map(value=><option key={value}>{value}</option>)}
+                </select></label>
+                <label>City<input defaultValue={city??""} key={city??""} maxLength={80} onBlur={event=>update({city:event.target.value.trim()||undefined})} placeholder="Any city" /></label>
+              </>}
               <button type="button" className="button button--secondary" onClick={()=>update({brand:brandDraft.trim()||undefined,model:modelDraft.trim()||undefined})}>Apply brand and model</button>
               <label>Negotiability<select value={negotiable??""} onChange={event=>update({negotiable:event.target.value||undefined})}>
                 <option value="">Any</option><option value="true">Negotiable</option><option value="false">Fixed price</option>
@@ -412,18 +422,18 @@ export function ReuseBrowser() {
                 values={reuseClassifications}
                 onChange={(value) => update({ classification: value })}
               />
-              <Select
+              {pathway === "professional" && <Select
                 label="Seller type"
                 value={sellerType}
                 values={reuseSellerTypes}
                 onChange={(value) => update({ sellerType: value })}
-              />
-              <Select
+              />}
+              {pathway === "professional" && <Select
                 label="Locality"
                 value={locality}
                 values={localities}
                 onChange={(value) => update({ locality: value })}
-              />
+              />}
               <Select
                 label="Availability"
                 value={availability}

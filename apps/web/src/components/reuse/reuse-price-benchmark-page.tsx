@@ -35,7 +35,8 @@ export function ReusePriceBenchmarkPage({ itemId }: { itemId: string }) {
     const publicListing = await getPublicReuseDetail(itemId);
     if (publicListing) return { listing: publicListing, draft: false };
     try {
-      const draft = await getOwnedReuseListing(itemId, "", "", "professional");
+      const draft = await getOwnedReuseListing(itemId, "", "", "professional").catch(() =>
+        getOwnedReuseListing(itemId, "", "", "personal"));
       return draft.lifecycle === "draft" ? { listing: draft, draft: true } : null;
     } catch { return null; }
   }, [itemId]);
@@ -103,7 +104,7 @@ export function ReusePriceBenchmarkPage({ itemId }: { itemId: string }) {
   }
 
   const { listing } = state;
-  const backHref = state.draft ? `/reuse/sell/${listing.id}/edit` : `/reuse/${listing.id}`;
+  const backHref = state.draft ? listing.sellerPathway === "personal" ? `/account/reuse/listings/${listing.id}/edit` : `/reuse/sell/${listing.id}/edit` : `/reuse/${listing.id}`;
   const image = state.draft ? undefined : listing.media[0];
   return (
     <PublicShell>
@@ -196,7 +197,7 @@ export function ReusePriceBenchmarkPage({ itemId }: { itemId: string }) {
               <div className="reuse-benchmark-comparables">
                 {state.result.comparableListings.map(entry => <Link key={entry.id} href={`/reuse/${entry.id}`}>
                   {entry.imageUrl && <Image src={`${process.env.NEXT_PUBLIC_API_BASE_URL}${entry.imageUrl}`} alt="" width={80} height={80} unoptimized />}
-                  <span><strong>{entry.title}</strong><small>{entry.condition} · {entry.locality || "Location not supplied"}</small></span>
+                  <span><strong>{entry.title}</strong><small>{entry.sellerPathway === "personal" ? "Community asking price" : "Professional asking price"} · {entry.condition} · {entry.locality || "Location not supplied"}</small></span>
                   <b>{money.format(entry.askingPrice)}</b>
                 </Link>)}
               </div>

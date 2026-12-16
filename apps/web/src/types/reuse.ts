@@ -50,7 +50,7 @@ export type ReuseMedia = {
   id: string;
   src: string;
   alt: string;
-  type: "image";
+  type: "image" | "video";
   local?: boolean;
   objectPath?: string;
 };
@@ -86,6 +86,11 @@ export type ReuseListing = {
   sellerName: string;
   sellerPathway?: "professional" | "personal";
   sellerUserId?: string | null;
+  sellerPhotoUrl?: string | null;
+  contact?: { phone?: string | null; whatsapp?: string | null; email?: string | null; consent?: boolean } | null;
+  communityRegion?: string;
+  communityCity?: string;
+  communityArea?: string;
   sellerVerification: ReuseVerification;
   image?: string;
   media: ReuseMedia[];

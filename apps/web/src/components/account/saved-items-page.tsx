@@ -12,7 +12,7 @@ import { listSavedReuse, removePublicReuse, type SavedReuseListing } from "@/ser
 import { PublicShell } from "@/components/public/public-shell";
 
 type Entry = { key:string;id:string;mode:"new-products"|"reuse";title:string;
-  savedAt:string;detail:string;status:string;image:string;href?:string };
+  savedAt:string;detail:string;status:string;image:string;href?:string;listingType?:"professional"|"personal" };
 const apiBase=process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/+$/,"")??"";
 
 export function SavedItemsPage(){
@@ -21,6 +21,7 @@ export function SavedItemsPage(){
   const [reuse,setReuse]=useState<SavedReuseListing[]>([]);
   const [ready,setReady]=useState(false);
   const [mode,setMode]=useState<"all"|"new-products"|"reuse">("all");
+  const [listingType,setListingType]=useState<"all"|"professional"|"personal">("all");
   const [sort,setSort]=useState<"recent"|"oldest">("recent");
   const [notice,setNotice]=useState("");
   const load=useCallback(async()=>{
@@ -42,14 +43,14 @@ export function SavedItemsPage(){
   const entries=useMemo<Entry[]>(()=>[
     ...trove.map(item=>({key:`trove:${item.id}`,id:item.id,mode:"new-products" as const,title:item.title,
       savedAt:item.savedAt,detail:item.price===null?"Price unavailable":`PKR ${item.price.toLocaleString("en-PK")}`,
-      status:item.stock>0?"Available":"Out of stock",image:findPublicProduct(item.id)?.image||"/products/home.jpg",href:`/new-products/${item.id}`})),
+      status:item.stock>0?"Available":"Out of stock",image:findPublicProduct(item.id)?.image||"/products/home.jpg",href:`/new-products/${item.id}`,listingType:undefined})),
     ...reuse.map(item=>({key:`reuse:${item.id}`,id:item.id,mode:"reuse" as const,title:item.title,
       savedAt:item.savedAt,detail:`${item.category} · PKR ${item.askingPrice.toLocaleString("en-PK")}`,
       status:item.status==="active"?item.availability:"Unavailable",
       image:item.imageUrl?`${apiBase}${item.imageUrl}`:"/marketplace/used-laptop.png",
-      href:item.status==="active"?`/reuse/${item.id}`:undefined})),
-  ].filter(item=>mode==="all"||item.mode===mode).sort((a,b)=>sort==="recent"
-    ?b.savedAt.localeCompare(a.savedAt):a.savedAt.localeCompare(b.savedAt)),[trove,reuse,mode,sort]);
+      href:item.status==="active"?`/reuse/${item.id}`:undefined,listingType:item.sellerPathway})),
+  ].filter(item=>(mode==="all"||item.mode===mode)&&(listingType==="all"||item.listingType===listingType)).sort((a,b)=>sort==="recent"
+    ?b.savedAt.localeCompare(a.savedAt):a.savedAt.localeCompare(b.savedAt)),[trove,reuse,mode,listingType,sort]);
   async function remove(item:Entry){
     try{
       if(item.mode==="reuse")await removePublicReuse(item.id);else await removeTroveSavedProduct(item.id);
@@ -66,6 +67,7 @@ export function SavedItemsPage(){
       <label><span>Marketplace mode</span><select value={mode} onChange={event=>setMode(event.target.value as typeof mode)}>
         <option value="all">All Saved Items</option><option value="new-products">TROVE</option><option value="reuse">RELAY</option>
       </select></label>
+      <label><span>RELAY listing type</span><select value={listingType} onChange={event=>setListingType(event.target.value as typeof listingType)}><option value="all">All listing types</option><option value="professional">Professional Seller</option><option value="personal">Community Listing</option></select></label>
       <label><span>Sort by</span><select value={sort} onChange={event=>setSort(event.target.value as typeof sort)}>
         <option value="recent">Recently Saved</option><option value="oldest">Oldest Saved</option>
       </select></label><Link className="button button--primary" href="/marketplace">Explore More</Link>
@@ -73,7 +75,7 @@ export function SavedItemsPage(){
     {!ready?<div className="route-loading" role="status">Loading saved items…</div>:entries.length?
       <div className="saved-grid">{entries.map(item=><article key={item.key}>
         <div className="saved-image"><Image src={item.image} alt="" fill sizes="(max-width: 600px) 100vw, 300px" unoptimized/></div>
-        <div><span>{item.mode==="new-products"?"TROVE":"RELAY"}</span><h2>{item.title}</h2>
+        <div><span>{item.mode==="new-products"?"TROVE":item.listingType==="personal"?"RELAY · Community Listing":"RELAY · Professional Seller"}</span><h2>{item.title}</h2>
           <p>{item.detail}</p><small>Saved {new Date(item.savedAt).toLocaleDateString("en-PK")}</small><b>{item.status}</b>
           <footer>{item.href?<Link href={item.href}>View Item</Link>:<span>Item unavailable</span>}
             <button type="button" onClick={()=>void remove(item)}>Remove from Saved</button></footer>

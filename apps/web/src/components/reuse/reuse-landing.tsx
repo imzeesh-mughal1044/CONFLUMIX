@@ -18,18 +18,21 @@ export function ReuseLanding() {
   const [refurbished,setRefurbished]=useState<ReuseListing[]>([]);
   const [surplus,setSurplus]=useState<ReuseListing[]>([]);
   const [reduced,setReduced]=useState<ReuseListing[]>([]);
+  const [community,setCommunity]=useState<ReuseListing[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   useEffect(() => {
     let active=true;
-    Promise.all([discoverReuse({sort:"newest",pageSize:4}),listReuseCategories(),
-      discoverReuse({sort:"newest",classification:"Refurbished",pageSize:4}),
-      discoverReuse({sort:"newest",classification:"Surplus",pageSize:4}),
-      discoverReuse({sort:"price-reduced",reduced:"true",pageSize:4})])
-      .then(([page,groups,refurbishedPage,surplusPage,reducedPage])=>{if(active){
+    Promise.all([discoverReuse({sort:"newest",pathway:"professional",pageSize:4}),listReuseCategories(),
+      discoverReuse({sort:"newest",pathway:"professional",classification:"Refurbished",pageSize:4}),
+      discoverReuse({sort:"newest",pathway:"professional",classification:"Surplus",pageSize:4}),
+      discoverReuse({sort:"price-reduced",pathway:"professional",reduced:"true",pageSize:4}),
+      discoverReuse({sort:"newest",pathway:"personal",pageSize:4})])
+      .then(([page,groups,refurbishedPage,surplusPage,reducedPage,communityPage])=>{if(active){
         setListings(page.items.map(toReuseListing));setCategories(groups);
         setRefurbished(refurbishedPage.items.map(toReuseListing));setSurplus(surplusPage.items.map(toReuseListing));
         setReduced(reducedPage.items.map(toReuseListing).filter(item=>item.previousAskingPrice&&item.previousAskingPrice>item.askingPrice));
+        setCommunity(communityPage.items.map(toReuseListing));
       }})
       .catch(()=>{if(active)setError(true)})
       .finally(()=>{if(active)setLoading(false)});
@@ -52,8 +55,7 @@ export function ReuseLanding() {
               <p className="section-kicker">RELAY · Pre-Owned Marketplace</p>
               <h1>Give Products Another Life.</h1>
               <p>
-                Search second-hand and refurbished products offered through
-                CONFLUMIX&apos;s local marketplace.
+                Shop professionally sold pre-owned products or discover personal belongings offered by people nearby.
               </p>
               <form className="reuse-search" onSubmit={submit}>
                 <label className="sr-only" htmlFor="reuse-landing-search">
@@ -80,14 +82,15 @@ export function ReuseLanding() {
               </form>
               <div className="reuse-hero__actions">
                 <Link className="button button--primary" href="/reuse/browse">
-                  Browse all listings
+                  Shop Pre-Owned
                 </Link>
                 <Link
                   className="button button--secondary"
-                  href="/reuse/start-selling"
+                  href="/reuse/community"
                 >
-                  Sell an item
+                  Explore Community
                 </Link>
+                <Link className="button button--secondary" href="/account/reuse/listings/new">Post an Item</Link>
               </div>
             </div>
             <aside>
@@ -95,6 +98,15 @@ export function ReuseLanding() {
               <strong>{loading ? "Loading listings…" : error ? "Catalogue unavailable" : `${listings.length} recently published listings`}</strong>
               <p>{error ? "The listing service did not respond. Please try again later." : "Explore published pre-owned, refurbished and surplus items."}</p>
             </aside>
+          </div>
+        </section>
+        <section className="reuse-section" aria-labelledby="reuse-pathways-title">
+          <div className="page-container">
+            <div className="reuse-section__heading"><div><p className="section-kicker">Two ways to explore RELAY</p><h2 id="reuse-pathways-title">Choose your path</h2></div></div>
+            <div className="reuse-pathways">
+              <article><span>Professional Seller</span><h3>Shop Pre-Owned</h3><p>Refurbished, imported and used products from RELAY shops. Pay through the shared checkout with seller delivery.</p><Link className="button button--primary" href="/reuse/browse">Browse shop products</Link></article>
+              <article><span>Community Listing</span><h3>Explore Community</h3><p>Personal second-hand belongings posted by local people. Contact the owner directly; payment and collection are arranged independently.</p><div><Link className="button button--secondary" href="/reuse/community">Explore listings</Link><Link className="button button--secondary" href="/account/reuse/listings/new">Post an Item</Link></div></article>
+            </div>
           </div>
         </section>
         <section className="reuse-section">
@@ -128,7 +140,8 @@ export function ReuseLanding() {
             </Link>)}</div>
           </div>
         </section>
-        <Collection title="Recently listed" items={recent} loading={loading} error={error} />
+        <Collection title="Recently listed by professional shops" items={recent} loading={loading} error={error} />
+        <Collection title="New in the community" items={community} href="/reuse/community" />
         {refurbished.length > 0 && (
           <Collection title="Refurbished items" items={refurbished} />
         )}{" "}
@@ -157,18 +170,18 @@ export function ReuseLanding() {
 function Collection({
   title,
   items,
-  loading=false,error=false,
+  loading=false,error=false,href="/reuse/browse",
 }: {
   title: string;
   items: ReuseListing[];
-  loading?:boolean;error?:boolean;
+  loading?:boolean;error?:boolean;href?:string;
 }) {
   return (
     <section className="reuse-section reuse-section--listings">
       <div className="page-container">
         <div className="reuse-section__heading">
           <h2>{title}</h2>
-          <Link href="/reuse/browse">
+          <Link href={href}>
             View all <Icon name="arrow" size={17} />
           </Link>
         </div>
