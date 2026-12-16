@@ -10,7 +10,7 @@ export type ReuseDiscoveryPage = {items:Row[];total:number;page:number;pageSize:
 export type ReuseCategory = {name:string;count:number};
 export type ReuseAttributeFacet = {id:string;label:string;type:string;value:string};
 export type SavedReuseListing = {id:string;savedAt:string;title:string;askingPrice:number;
-  status:string;availability:string;category:string;imageUrl:string|null};
+  status:string;availability:string;category:string;imageUrl:string|null;sellerPathway?:"professional"|"personal"};
 
 async function read<T>(path:string):Promise<T>{
   if(!base)throw new Error("RELAY catalogue is not configured.");
@@ -33,7 +33,7 @@ export function toReuseListing(row:Row):ReuseListing{
 }
 const encode=(query:Record<string,string|number|undefined>)=>{const params=new URLSearchParams();
   Object.entries(query).forEach(([key,value])=>{if(value!==undefined&&value!=="")params.set(key,String(value))});return params.toString()};
-export async function discoverReuse(query:ReuseQuery & {page?:number;pageSize?:number;attribute?:string;attributeId?:string;attributeValue?:string;brand?:string;model?:string;negotiable?:string;reduced?:string}):Promise<ReuseDiscoveryPage>{
+export async function discoverReuse(query:ReuseQuery & {page?:number;pageSize?:number;attribute?:string;attributeId?:string;attributeValue?:string;brand?:string;model?:string;negotiable?:string;reduced?:string;pathway?:"professional"|"personal";region?:string;city?:string}):Promise<ReuseDiscoveryPage>{
   const condition=({New:"new","Like New":"like_new",Good:"good",Fair:"fair","Needs Repair":"needs_repair",Refurbished:"refurbished"} as Record<string,string>)[query.condition??""];
   const classification=({"Pre-owned":"pre_owned",Refurbished:"refurbished",Surplus:"surplus"} as Record<string,string>)[query.classification??""];
   const sellerType=({Individual:"individual","Local Business":"local_business","Refurbishment Shop":"refurbishment_shop","Secondary Dealer":"secondary_dealer"} as Record<string,string>)[query.sellerType??""];
@@ -41,8 +41,8 @@ export async function discoverReuse(query:ReuseQuery & {page?:number;pageSize?:n
   const params=encode({...query,condition,classification,sellerType,availability});
   return read<ReuseDiscoveryPage>(`/api/reuse/discovery?${params}`);
 }
-export const listReuseCategories=()=>read<ReuseCategory[]>("/api/reuse/discovery/categories");
-export const listReuseAttributeFacets=(category:string)=>read<ReuseAttributeFacet[]>(`/api/reuse/discovery/attributes?category=${encodeURIComponent(category)}`);
+export const listReuseCategories=(pathway?:"professional"|"personal")=>read<ReuseCategory[]>(`/api/reuse/discovery/categories${pathway?`?pathway=${pathway}`:""}`);
+export const listReuseAttributeFacets=(category:string,pathway?:"professional"|"personal")=>read<ReuseAttributeFacet[]>(`/api/reuse/discovery/attributes?category=${encodeURIComponent(category)}${pathway?`&pathway=${pathway}`:""}`);
 export const getRelatedPublicReuse=async(id:string)=>{
   const data=await read<{items:Row[]}>(`/api/reuse/listings/${encodeURIComponent(id)}/related`);
   return data.items.map(toReuseListing);
@@ -61,7 +61,7 @@ export async function getPublicReuseDetail(id:string):Promise<ReuseListing|null>
     repairs:{date:string;component:string;type:string;notes:string|null;partsWarranty:string|null}[];
     priceHistory:{id:string;askingPrice:number;changedAt:string}[]};
   const row=await response.json() as Detail;
-  const media=row.media.map(entry=>({id:entry.id,src:`${base}${entry.url}`,alt:row.title,type:"image" as const}));
+  const media=row.media.map(entry=>({id:entry.id,src:`${base}${entry.url}`,alt:row.title,type:entry.mimeType==="video/mp4"?"video" as const:"image" as const}));
   const mapped=toReuseListing({...row,imageUrl:row.media[0]?.url??null});
   return {...mapped,description:row.description,media,image:media[0]?.src,sellerPathway:row.sellerPathway,
     sellerVerification:({basic_verified_citizen:"Basic Verified Citizen",local_business_verified:"Local Business Verified"} as Record<string,ReuseListing["sellerVerification"]>)[row.sellerVerification]??"Unverified",
@@ -86,3 +86,12 @@ async function authorized<T>(path:string,method="GET"):Promise<T>{
 export const listSavedReuse=()=>authorized<{items:SavedReuseListing[]}>("/api/reuse/saved-listings");
 export const savePublicReuse=(id:string)=>authorized<void>(`/api/reuse/saved-listings/${encodeURIComponent(id)}`,"PUT");
 export const removePublicReuse=(id:string)=>authorized<void>(`/api/reuse/saved-listings/${encodeURIComponent(id)}`,"DELETE");
+
+export async function reportCommunityListing(id:string,reason:"fraud"|"misleading"|"inappropriate"|"other",details:string):Promise<void>{
+  const {data:{session}}=await getAuthClient().auth.getSession();
+  if(!session)throw new Error("Sign in before reporting a community listing.");
+  const response=await fetch(`${base}/api/reuse/listings/${encodeURIComponent(id)}/report`,{
+    method:"POST",headers:{Authorization:`Bearer ${session.access_token}`,"Content-Type":"application/json"},
+    body:JSON.stringify({reason,details:details.trim()}),cache:"no-store"});
+  if(!response.ok){const body=await response.json().catch(()=>null) as {error?:string}|null;throw new Error(body?.error??"The report could not be submitted.")}
+}

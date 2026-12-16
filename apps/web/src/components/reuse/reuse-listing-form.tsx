@@ -29,6 +29,10 @@ type FormState = {
   negotiable: boolean;
   quantity: string;
   locality: ReuseListing["locality"];
+  communityRegion: string;
+  communityCity: string;
+  communityArea: string;
+  contact: { phone: string; whatsapp: string; email: string; consent: boolean };
   usageDuration: string;
   purchaseDate: string;
   reasonForSelling: string;
@@ -54,6 +58,10 @@ const blank: FormState = {
   negotiable: false,
   quantity: "1",
   locality: "DHA Phase 6",
+  communityRegion: "",
+  communityCity: "",
+  communityArea: "",
+  contact: { phone: "", whatsapp: "", email: "", consent: false },
   usageDuration: "",
   purchaseDate: "",
   reasonForSelling: "",
@@ -84,6 +92,10 @@ const toForm = (item: ReuseListing): FormState => ({
   negotiable: item.negotiable,
   quantity: String(item.quantity ?? 1),
   locality: item.locality,
+  communityRegion: item.communityRegion ?? "",
+  communityCity: item.communityCity ?? "",
+  communityArea: item.communityArea ?? "",
+  contact: { phone: item.contact?.phone ?? "", whatsapp: item.contact?.whatsapp ?? "", email: item.contact?.email ?? "", consent: item.contact?.consent ?? false },
   usageDuration: item.usageDuration ?? "",
   purchaseDate: item.purchaseDate ?? "",
   reasonForSelling: item.reasonForSelling ?? "",
@@ -176,6 +188,11 @@ export function ReuseListingForm({
         return;
       }
       if (mode === "create") {
+        if (pathway === "personal") {
+          const suggestion = await getPersonalReuseLocationSuggestion().catch(() => null);
+          if (!active) return;
+          setData({ ...blank, locality: "" as ReuseListing["locality"], communityCity: suggestion?.city ?? "", communityArea: suggestion?.area ?? "" });
+        }
         const key = `conflumix:reuse:pending:${current.email.toLowerCase()}`;
         const pending = sessionStorage.getItem(key);
         if (pending && /^[0-9a-f-]{36}$/i.test(pending)) {
@@ -229,7 +246,7 @@ export function ReuseListingForm({
     ready &&
     !blocked &&
     JSON.stringify(data) !==
-      JSON.stringify(original ? toForm(original) : blank);
+      JSON.stringify(original ? toForm(original) : pathway === "personal" ? { ...blank, locality: "" } : blank);
   useEffect(() => {
     const warn = (event: BeforeUnloadEvent) => {
       if (dirty) {
@@ -252,6 +269,7 @@ export function ReuseListingForm({
     const to = next.findIndex((image) => image.id === targetId);
     if (from < 0 || to < 0) return;
     next.splice(to, 0, ...next.splice(from, 1));
+    if (next[0]?.type === "video") return;
     update("media", next);
   }
   async function chooseCategory(value: string) {
@@ -299,10 +317,11 @@ export function ReuseListingForm({
       }));
       return;
     }
-    if (files.some((file) => !["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 5 * 1024 * 1024)) {
+    if (files.some((file) => !["image/jpeg", "image/png", "image/webp", ...(pathway === "personal" ? ["video/mp4"] : [])].includes(file.type) || file.size > 5 * 1024 * 1024) ||
+        data.media.filter(media => media.type === "video").length + files.filter(file => file.type === "video/mp4").length > 2) {
       setErrors((value) => ({
         ...value,
-        media: "Use JPEG, PNG, or WebP photos no larger than 5 MB each.",
+        media: pathway === "personal" ? "Use JPEG, PNG or WebP photos and up to two MP4 clips, each no larger than 5 MB." : "Use JPEG, PNG, or WebP photos no larger than 5 MB each.",
       }));
       return;
     }
@@ -316,7 +335,7 @@ export function ReuseListingForm({
                 id: crypto.randomUUID(),
                 src: String(reader.result),
                 alt: `Local preview for ${file.name}`,
-                type: "image",
+                type: file.type === "video/mp4" ? "video" : "image",
                 local: true,
               });
             reader.onerror = () => reject(reader.error);
@@ -324,7 +343,8 @@ export function ReuseListingForm({
           }),
       ),
     );
-    update("media", [...data.media, ...additions]);
+    const all = [...data.media, ...additions];
+    update("media", [...all.filter(file => file.type === "image"), ...all.filter(file => file.type === "video")]);
     event.target.value = "";
   }
   function validate(publish: boolean) {
@@ -345,24 +365,23 @@ export function ReuseListingForm({
       (!Number.isInteger(Number(data.quantity)) || Number(data.quantity) < 1)
     )
       next.quantity = "Enter a whole quantity of at least one.";
-    if (publish && !data.media.length)
+    if (publish && !data.media.some(media => media.type === "image"))
       next.media = "Add at least one photo before publishing.";
     if (data.media.length > 20)
       next.media = "A listing can contain up to 20 photos.";
-    if (publish && !data.handoverMethods.length)
+    if (publish && pathway === "professional" && !data.handoverMethods.length)
       next.handoverMethods = "Choose at least one handover method.";
-    if (publish && !data.paymentMethods.length)
+    if (publish && pathway === "professional" && !data.paymentMethods.length)
       next.paymentMethods = "Choose an available payment method.";
     if (publish && pathway === "professional" && !data.handoverMethods.includes("Seller-arranged local delivery"))
       next.handoverMethods = "Professional RELAY listings require seller delivery.";
     if (publish && pathway === "professional" &&
       !(data.paymentMethods.includes("Cash on Delivery") || data.paymentMethods.includes("Safepay")))
       next.paymentMethods = "Choose COD or Safepay for seller delivery.";
-    if (publish && pathway === "personal" && data.handoverMethods.length && data.paymentMethods.length &&
-      !((data.handoverMethods.includes("Local pickup") || data.handoverMethods.includes("Public-place handover")) && data.paymentMethods.includes("Cash at Handover")) &&
-      !(data.handoverMethods.includes("Seller-arranged local delivery") &&
-        (data.paymentMethods.includes("Cash on Delivery") || data.paymentMethods.includes("Safepay"))))
-      next.paymentMethods = "Choose a payment method that works with an offered handover method.";
+    if (publish && pathway === "personal") {
+      if (!data.communityRegion || !data.communityCity.trim()) next.communityCity = "Choose a Pakistan region and enter your city.";
+      if (!data.contact.consent || ![data.contact.phone, data.contact.whatsapp, data.contact.email].some(value => value.trim())) next.contact = "Choose at least one contact method and consent to sharing it.";
+    }
     if (publish)
       definitions
         .filter((field) => field.isRequired)
@@ -383,7 +402,11 @@ export function ReuseListingForm({
       title: data.title.trim() || "Untitled draft",
       description: data.description.trim(),
       category: data.category,
-      locality: data.locality,
+      locality: pathway === "personal" ? "" as ReuseListing["locality"] : data.locality,
+      communityRegion: pathway === "personal" ? data.communityRegion : undefined,
+      communityCity: pathway === "personal" ? data.communityCity.trim() : undefined,
+      communityArea: pathway === "personal" ? data.communityArea.trim() : undefined,
+      contact: pathway === "personal" ? data.contact : undefined,
       createdAt: original?.createdAt ?? now,
       askingPrice: price,
       previousAskingPrice:
@@ -414,8 +437,8 @@ export function ReuseListingForm({
         .filter(([, value]) => value.trim())
         .map(([label, value]) => ({ label, value })),
       sellerNotes: data.sellerNotes || undefined,
-      handoverMethods: data.handoverMethods,
-      paymentMethods: data.paymentMethods,
+      handoverMethods: pathway === "personal" ? [] : data.handoverMethods,
+      paymentMethods: pathway === "personal" ? [] : data.paymentMethods,
       repairHistory: data.repairs,
       priceHistory:
         original && original.askingPrice !== price
@@ -517,12 +540,12 @@ export function ReuseListingForm({
                 {pathway === "personal" ? "Personal RELAY listing" : "RELAY Seller Center"}
               </p>
               <h1>
-                {mode === "create"
-                  ? "Create Reuse Listing"
-                  : "Edit Reuse Listing"}
+                {pathway === "personal"
+                  ? mode === "create" ? "Post an Item" : "Edit Item"
+                  : mode === "create" ? "Create Reuse Listing" : "Edit Reuse Listing"}
               </h1>
               <p>
-                List a pre-owned, refurbished, or surplus item. Save a draft or publish when ready.
+                {pathway === "personal" ? "Share a personal item with local buyers. Save a draft or publish when ready." : "List a pre-owned, refurbished, or surplus item. Save a draft or publish when ready."}
               </p>
             </div>
             <button
@@ -762,18 +785,18 @@ export function ReuseListingForm({
                   />
                   <span>Price is negotiable</span>
                 </label>
-                {pathway === "professional" && (original ?
+                {(original ?
                   <Link className="button button--secondary" href={`/reuse/${original.id}/price-benchmark`}>
                     View market benchmark
                   </Link> : <p>Save this listing as a draft to compare its proposed asking price with genuine public RELAY observations.</p>)}
               </Section>
-              <Section title="Photos">
+              <Section title={pathway === "personal" ? "Photos and short videos" : "Photos"}>
                 <div className="reuse-media-manager">
                   <input
                     ref={fileRef}
                     className="sr-only"
                     type="file"
-                    accept="image/jpeg,image/png,image/webp"
+                    accept={pathway === "personal" ? "image/jpeg,image/png,image/webp,video/mp4" : "image/jpeg,image/png,image/webp"}
                     multiple
                     onChange={chooseMedia}
                   />
@@ -782,9 +805,9 @@ export function ReuseListingForm({
                     className="reuse-media-picker"
                     onClick={() => fileRef.current?.click()}
                   >
-                    <strong>Select photos</strong>
+                    <strong>Select {pathway === "personal" ? "photos or videos" : "photos"}</strong>
                     <span>
-                      Up to 20 JPEG, PNG, or WebP images. Local previews are
+                      {pathway === "personal" ? "Up to 20 media files, including two MP4 clips under 5 MB each." : "Up to 20 JPEG, PNG, or WebP images."} Local previews are
                       uploaded securely when saved. Drag to reorder; the first photo is the cover.
                     </span>
                   </button>
@@ -827,14 +850,14 @@ export function ReuseListingForm({
                         }}
                       >
                         <div className="reuse-media-photo">
-                          <Image
+                          {media.type === "video" ? <video src={media.src} controls preload="metadata" aria-label={media.alt} /> : <Image
                             src={media.src}
                             alt={media.alt}
                             fill
                             unoptimized
                             sizes="160px"
-                          />
-                          {index === 0 && <span className="reuse-media-cover">Cover</span>}
+                          />}
+                          {index === 0 && media.type === "image" && <span className="reuse-media-cover">Cover</span>}
                           <button
                             type="button"
                             className="reuse-media-remove"
@@ -859,7 +882,20 @@ export function ReuseListingForm({
                   onChange={(value) => update("repairs", value)}
                 />
               </Section>
-              <Section title="Location and handover">
+              {pathway === "personal" && <Section title="Your public location and contact choices">
+                <p>Show only your city and general area. Do not enter a home address or precise coordinates.</p>
+                <Field id="communityRegion" label="Province or region"><select id="communityRegion" value={data.communityRegion} onChange={event => update("communityRegion", event.target.value)}><option value="">Choose a region</option>{["Punjab","Sindh","Khyber Pakhtunkhwa","Balochistan","Islamabad Capital Territory","Gilgit-Baltistan","Azad Jammu and Kashmir"].map(value=><option key={value}>{value}</option>)}</select></Field>
+                <Field id="communityCity" label="City" error={errors.communityCity}><input id="communityCity" value={data.communityCity} onChange={event => update("communityCity", event.target.value)} maxLength={80} /></Field>
+                <Field id="communityArea" label="Area or locality (optional)"><input id="communityArea" value={data.communityArea} onChange={event => update("communityArea", event.target.value)} maxLength={100} /></Field>
+                <p>Choose only the contact methods you want buyers to use. Your account email and private profile phone are never copied automatically.</p>
+                <Field id="contactPhone" label="Phone number (optional)"><input id="contactPhone" type="tel" inputMode="tel" value={data.contact.phone} onChange={event => update("contact", { ...data.contact, phone: event.target.value })} placeholder="03xx xxxxxxx" /></Field>
+                <Field id="contactWhatsapp" label="WhatsApp number (optional)"><input id="contactWhatsapp" type="tel" inputMode="tel" value={data.contact.whatsapp} onChange={event => update("contact", { ...data.contact, whatsapp: event.target.value })} placeholder="03xx xxxxxxx" /></Field>
+                <Field id="contactEmail" label="Email address (optional)"><input id="contactEmail" type="email" value={data.contact.email} onChange={event => update("contact", { ...data.contact, email: event.target.value })} placeholder="you@example.com" /></Field>
+                <label className="reuse-check"><input type="checkbox" checked={data.contact.consent} onChange={event => update("contact", { ...data.contact, consent: event.target.checked })} /><span>I agree to display only the contact methods entered above on this community listing.</span></label>
+                {errors.contact && <p id="contact" className="field-error" role="alert">{errors.contact}</p>}
+                <p>CONFLUMIX connects you with interested people. You arrange any negotiation, payment, inspection and collection independently.</p>
+              </Section>}
+              {pathway === "professional" && <Section title="Location and delivery">
                 <Field id="locality" label="Locality">
                   <select
                     id="locality"
@@ -878,11 +914,7 @@ export function ReuseListingForm({
                 </Field>
                 <fieldset className="reuse-handover">
                   <legend>Handover methods</legend>
-                  {(pathway === "professional" ? ["Seller-arranged local delivery"] : [
-                    "Local pickup",
-                    "Public-place handover",
-                    "Seller-arranged local delivery",
-                  ]).map((value) => (
+                  {["Seller-arranged local delivery"].map((value) => (
                     <label key={value}>
                       <input
                         type="checkbox"
@@ -909,7 +941,7 @@ export function ReuseListingForm({
                 </fieldset>
                 <fieldset className="reuse-handover">
                   <legend>Accepted payment methods</legend>
-                  {(pathway === "professional" ? ["Cash on Delivery", "Safepay"] as const : ["Cash at Handover", "Cash on Delivery", "Safepay"] as const).map((value) => (
+                  {(["Cash on Delivery", "Safepay"] as const).map((value) => (
                     <label key={value}>
                       <input
                         type="checkbox"
@@ -922,9 +954,9 @@ export function ReuseListingForm({
                     </label>
                   ))}
                   {errors.paymentMethods && <p id="paymentMethods" className="field-error">{errors.paymentMethods}</p>}
-                  <p>{pathway === "professional" ? "Set accurate Shipping & Delivery terms in the RELAY Seller Center before publishing. COD and Safepay appear only when enabled and eligible." : "These are seller-declared choices. Personal-item purchase checkout remains deferred."}</p>
+                  <p>Set accurate Shipping &amp; Delivery terms in the RELAY Seller Center before publishing. COD and Safepay appear only when enabled and eligible.</p>
                 </fieldset>
-              </Section>
+              </Section>}
               <div className="reuse-form-actions">
                 <button
                   className="button button--secondary"
@@ -932,7 +964,7 @@ export function ReuseListingForm({
                   disabled={saving || !dirty}
                   onClick={() => void save("draft")}
                 >
-                  Save &amp; Draft
+                  {pathway === "personal" ? "Save Draft" : "Save & Draft"}
                 </button>
                 <button
                   className="button button--primary"
@@ -940,7 +972,7 @@ export function ReuseListingForm({
                   disabled={saving}
                   onClick={() => void save("published")}
                 >
-                  {saving ? "Saving…" : dirty ? "Save & Publish" : "Publish"}
+                  {saving ? "Saving…" : pathway === "personal" ? original?.lifecycle === "published" ? "Update Item" : "Publish Item" : dirty ? "Save & Publish" : "Publish"}
                 </button>
                 <button
                   className="button button--secondary"

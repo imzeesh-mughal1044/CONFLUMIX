@@ -25,12 +25,12 @@ public static class ReuseSavedEndpoints
         await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
         await using var command=new NpgsqlCommand("""
             select l.id,si.saved_at,l.title,l.asking_price,l.status,l.availability,
-              coalesce(c.name,cc.name,'Uncategorized'),m.id
+              coalesce(c.name,cc.name,'Uncategorized'),m.id,l.owner_user_id is not null
             from app.saved_item si join app.reuse_listing l on l.id=si.reuse_listing_id
             left join ref.category c on c.id=l.category_id
             left join app.seller_custom_category cc on cc.id=l.custom_category_id
             left join lateral(select rm.id from app.reuse_media rm join app.uploaded_asset a on a.id=rm.asset_id
-              and a.deleted_at is null and a.bucket='product-media' where rm.listing_id=l.id
+              and a.deleted_at is null and a.bucket='product-media' and a.mime_type like 'image/%' where rm.listing_id=l.id
               order by rm.is_primary desc,rm.sort_order,rm.id limit 1)m on true
             where si.user_id=@buyer order by si.saved_at desc,si.id desc limit 200
             """,connection);
@@ -38,7 +38,8 @@ public static class ReuseSavedEndpoints
         await using var reader=await command.ExecuteReaderAsync(ct);
         while(await reader.ReadAsync(ct)){var id=reader.GetGuid(0);items.Add(new{id,savedAt=reader.GetDateTime(1),title=reader.GetString(2),
             askingPrice=reader.GetDecimal(3),status=reader.GetString(4),availability=reader.GetString(5),category=reader.GetString(6),
-            imageUrl=reader.IsDBNull(7)?null:$"/api/reuse/listings/{id}/images/{reader.GetGuid(7)}"});}
+            imageUrl=reader.IsDBNull(7)?null:$"/api/reuse/listings/{id}/images/{reader.GetGuid(7)}",
+            sellerPathway=reader.GetBoolean(8)?"personal":"professional"});}
         return Results.Ok(new{items});
     }
     private static async Task<IResult> Save(Guid id,ClaimsPrincipal user,ProfileStore profiles,ConflumixDatabase db,CancellationToken ct)

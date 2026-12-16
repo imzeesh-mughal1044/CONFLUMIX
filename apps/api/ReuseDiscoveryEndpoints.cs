@@ -27,7 +27,7 @@ public static class ReuseDiscoveryEndpoints
         left join app.seller_custom_category custom on custom.id=l.custom_category_id and custom.is_active
         left join ref.locality locality on locality.id=l.locality_id
         left join lateral (select m.id from app.reuse_media m
-            join app.uploaded_asset a on a.id=m.asset_id and a.deleted_at is null and a.bucket='product-media'
+            join app.uploaded_asset a on a.id=m.asset_id and a.deleted_at is null and a.bucket='product-media' and a.mime_type like 'image/%'
             where m.listing_id=l.id order by m.is_primary desc,m.sort_order,m.id limit 1) media on true
         left join lateral (select h.asking_price from app.reuse_price_history h
             where h.listing_id=l.id and h.asking_price>l.asking_price
@@ -45,6 +45,7 @@ public static class ReuseDiscoveryEndpoints
         var q=Get("q");var category=Get("category");var condition=Get("condition");
         var classification=Get("classification");var sellerType=Get("sellerType");
         var locality=Get("locality");var availability=Get("availability");
+        var pathway=Get("pathway");var region=Get("region");var city=Get("city");
         var attribute=Get("attribute");var attributeId=Get("attributeId");var attributeValue=Get("attributeValue");
         var brand=Get("brand");var model=Get("model");var negotiable=Get("negotiable");var reduced=Get("reduced");
         var sort=Get("sort")??"newest";
@@ -55,9 +56,10 @@ public static class ReuseDiscoveryEndpoints
             System.Globalization.CultureInfo.InvariantCulture,out var maxValue);
         var allowed=new HashSet<string>(StringComparer.Ordinal){"q","category","condition","classification","sellerType",
             "locality","availability","attribute","attributeId","attributeValue","brand","model","negotiable",
-            "reduced","sort","min","max","page","pageSize"};
-        if(query.Count>19 || query.Any(x=>x.Value.Count!=1||!allowed.Contains(x.Key)) ||
+            "reduced","sort","min","max","page","pageSize","pathway","region","city"};
+        if(query.Count>22 || query.Any(x=>x.Value.Count!=1||!allowed.Contains(x.Key)) ||
             new[]{q,category,locality,attribute,attributeValue,brand,model}.Any(x=>x?.Length>120) ||
+            pathway is not (null or "personal" or "professional") || region?.Length>80 || city?.Length>80 ||
             (attributeId is not null && !Guid.TryParse(attributeId,out _)) ||
             ((attributeId is null) != (attributeValue is null)) ||
             negotiable is not (null or "" or "true" or "false") ||
@@ -89,8 +91,13 @@ public static class ReuseDiscoveryEndpoints
               and (@q is null or l.title ilike @pattern or l.description ilike @pattern
                 or store.name ilike @pattern or category.name ilike @pattern or custom.name ilike @pattern
                 or l.brand ilike @pattern or l.model ilike @pattern or locality.name ilike @pattern
+                or l.community_city ilike @pattern or l.community_area ilike @pattern
                 or exists(select 1 from jsonb_each_text(l.attributes) a where a.value ilike @pattern))
               and (@category is null or category.name=@category or custom.name=@category)
+              and (@pathway is null or (@pathway='personal' and personal.id is not null)
+                or (@pathway='professional' and seller.id is not null))
+              and (@region is null or l.community_region=@region)
+              and (@city is null or l.community_city ilike @city)
               and (@condition is null or l.condition=@condition)
               and (@classification is null or l.classification=@classification)
               and (@seller_type is null or case when personal.id is not null then 'individual' else seller.seller_type end=@seller_type)
@@ -123,6 +130,7 @@ public static class ReuseDiscoveryEndpoints
         var escaped=q?.Replace("\\","\\\\").Replace("%","\\%").Replace("_","\\_");
         T(command,"pattern",escaped is null?null:$"%{escaped}%");
         T(command,"category",category);T(command,"condition",condition);T(command,"classification",classification);
+        T(command,"pathway",pathway);T(command,"region",region);T(command,"city",city);
         T(command,"seller_type",sellerType);T(command,"locality",locality);T(command,"availability",availability);
         T(command,"attribute",attribute);T(command,"attribute_pattern",attribute is null?null:$"%{attribute.Replace("%","\\%").Replace("_","\\_")}%");
         T(command,"attribute_id",attributeId);T(command,"attribute_value",attributeValue);
@@ -166,8 +174,9 @@ public static class ReuseDiscoveryEndpoints
         return Results.Ok(new{items,total,page,pageSize=size,analysis});
     }
 
-    private static async Task<IResult> Categories(ConflumixDatabase db,CancellationToken ct)
+    private static async Task<IResult> Categories(string? pathway, ConflumixDatabase db,CancellationToken ct)
     {
+        if(pathway is not (null or "personal" or "professional")) return Results.BadRequest(new{error="Invalid listing pathway."});
         if(db.DataSource is null)return Results.Problem(statusCode:503);
         await using var connection=await db.DataSource.OpenConnectionAsync(ct);
         await using var command=new NpgsqlCommand("""
@@ -182,14 +191,16 @@ public static class ReuseDiscoveryEndpoints
             where category.mode='reuse' and category.is_active and category.parent_id is null
             group by category.id,category.name,category.sort_order order by category.sort_order,category.name
             """,connection);
+        command.Parameters.Add("pathway",NpgsqlDbType.Text).Value=pathway is null?DBNull.Value:pathway;
         var result=new List<object>();await using var reader=await command.ExecuteReaderAsync(ct);
         while(await reader.ReadAsync(ct))result.Add(new{name=reader.GetString(0),count=reader.GetInt64(1)});
         return Results.Ok(result);
     }
 
-    private static async Task<IResult> Attributes(string? category,ConflumixDatabase db,CancellationToken ct)
+    private static async Task<IResult> Attributes(string? category,string? pathway,ConflumixDatabase db,CancellationToken ct)
     {
         if(string.IsNullOrWhiteSpace(category)||category.Length>120)return Results.BadRequest(new{error="Choose a category."});
+        if(pathway is not (null or "personal" or "professional"))return Results.BadRequest(new{error="Invalid listing pathway."});
         if(db.DataSource is null)return Results.Problem(statusCode:503);
         await using var connection=await db.DataSource.OpenConnectionAsync(ct);
         await using var command=new NpgsqlCommand("""
@@ -208,6 +219,7 @@ public static class ReuseDiscoveryEndpoints
             order by d.label,d.id,value limit 250
             """,connection);
         command.Parameters.AddWithValue("category",category.Trim());
+        command.Parameters.Add("pathway",NpgsqlDbType.Text).Value=pathway is null?DBNull.Value:pathway;
         var values=new List<object>();await using var reader=await command.ExecuteReaderAsync(ct);
         while(await reader.ReadAsync(ct))values.Add(new{id=reader.GetGuid(0),label=reader.GetString(1),
             type=reader.GetString(2),value=reader.GetString(3)});
@@ -235,7 +247,7 @@ public static class ReuseDiscoveryEndpoints
             left join app.seller_custom_category cc on cc.id=l.custom_category_id and cc.is_active
             left join ref.locality loc on loc.id=l.locality_id
             left join lateral(select rm.id from app.reuse_media rm join app.uploaded_asset a on a.id=rm.asset_id
-              and a.deleted_at is null and a.bucket='product-media' where rm.listing_id=l.id
+              and a.deleted_at is null and a.bucket='product-media' and a.mime_type like 'image/%' where rm.listing_id=l.id
               order by rm.is_primary desc,rm.sort_order,rm.id limit 1)m on true
             where l.status='active' and (personal.id is not null or (p.id is not null and s.id is not null))
               and l.id<>@id and l.category_id=(select category_id from app.reuse_listing

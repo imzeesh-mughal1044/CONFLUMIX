@@ -12,6 +12,8 @@ public static class ReuseBenchmarkEndpoints
         app.MapGet("/api/reuse/listings/{id:guid}/benchmark", Get).RequireRateLimiting("seller");
         app.MapGet("/api/seller/reuse/listings/{id:guid}/benchmark", GetSeller)
             .RequireAuthorization().RequireRateLimiting("seller");
+        app.MapGet("/api/account/reuse/listings/{id:guid}/benchmark", GetPersonal)
+            .RequireAuthorization().RequireRateLimiting("seller");
         return app;
     }
 
@@ -26,6 +28,15 @@ public static class ReuseBenchmarkEndpoints
         var profile = await profiles.EnsureAsync(principal, ct);
         if (profile is null) return Results.Unauthorized();
         if (profile.Status != "active" || !profile.SellerAccess.HasSellerWorkspace) return Results.Forbid();
+        return await GetCore(id, request, database, clients, configuration, profile.AccountId, ct);
+    }
+
+    private static async Task<IResult> GetPersonal(Guid id, HttpRequest request, ClaimsPrincipal principal,
+        ProfileStore profiles, ConflumixDatabase database, IHttpClientFactory clients,
+        IConfiguration configuration, CancellationToken ct)
+    {
+        var profile = await profiles.EnsureAsync(principal, ct);
+        if (profile is not { Status: "active" }) return Results.Unauthorized();
         return await GetCore(id, request, database, clients, configuration, profile.AccountId, ct);
     }
 
@@ -51,7 +62,7 @@ public static class ReuseBenchmarkEndpoints
         if (database.DataSource is null) return Results.StatusCode(503);
         await using var db = await database.DataSource.OpenConnectionAsync(ct);
         const string targetSql = """
-            select l.asking_price,l.category_id,l.custom_category_id,l.brand,l.model,l.condition,l.attributes::text,l.locality_id
+            select l.asking_price,l.category_id,l.custom_category_id,l.brand,l.model,l.condition,l.attributes::text,l.locality_id,l.community_region,l.community_city
             from app.reuse_listing l
             left join app.app_user owner on owner.id=l.owner_user_id and owner.status='active'
             left join app.seller_profile seller on seller.id=l.seller_profile_id
@@ -60,10 +71,11 @@ public static class ReuseBenchmarkEndpoints
             left join app.store store on store.seller_profile_id=seller.id and store.mode='reuse' and store.status='active'
             where l.id=@id and ((l.status in ('active','reserved','sold')
               and (owner.id is not null or (participation.id is not null and store.id is not null)))
-              or (l.status='draft' and @actor::uuid is not null and seller.user_id=@actor
-                and participation.id is not null and store.id is not null))
+              or (l.status='draft' and @actor::uuid is not null and
+                (owner.id is not null and l.owner_user_id=@actor or
+                 seller.user_id=@actor and participation.id is not null and store.id is not null)))
             """;
-        decimal asking; Guid? category, custom, locality; string? brand, model; string condition, attributes;
+        decimal asking; Guid? category, custom, locality; string? brand, model, communityRegion, communityCity; string condition, attributes;
         await using (var target = new NpgsqlCommand(targetSql, db))
         {
             target.Parameters.AddWithValue("id", id);
@@ -77,6 +89,8 @@ public static class ReuseBenchmarkEndpoints
             condition = row.GetString(5);
             attributes = row.GetString(6);
             locality = row.IsDBNull(7) ? null : row.GetGuid(7);
+            communityRegion = row.IsDBNull(8) ? null : row.GetString(8);
+            communityCity = row.IsDBNull(9) ? null : row.GetString(9);
         }
         if (string.IsNullOrWhiteSpace(brand) || (scope is "model" or "exact") && string.IsNullOrWhiteSpace(model))
             return Results.Ok(new { source, scope, comparableDefinition = "Missing brand or model",
@@ -91,7 +105,8 @@ public static class ReuseBenchmarkEndpoints
         // The category and brand predicates bound the scan. A model comparison never broadens silently.
         var sql = source == "asking" ? """
             select l.asking_price,l.condition,coalesce(locality.name,''),l.published_at,
-              l.id,l.title,media.id,labeled.attributes::text,null::numeric,null::boolean
+              l.id,l.title,media.id,labeled.attributes::text,null::numeric,null::boolean,
+              case when owner.id is not null then 'personal' else 'professional' end
             from app.reuse_listing l
             left join app.app_user owner on owner.id=l.owner_user_id and owner.status='active'
             left join app.seller_profile seller on seller.id=l.seller_profile_id
@@ -101,7 +116,7 @@ public static class ReuseBenchmarkEndpoints
             left join ref.locality locality on locality.id=l.locality_id
             left join lateral (select m.id from app.reuse_media m
               join app.uploaded_asset asset on asset.id=m.asset_id and asset.deleted_at is null
-                and asset.bucket='product-media'
+                and asset.bucket='product-media' and asset.mime_type like 'image/%'
               where m.listing_id=l.id order by m.is_primary desc,m.sort_order,m.id limit 1) media on true
             left join lateral (select coalesce(jsonb_object_agg(coalesce(reference.label,custom.label),field_value.value)
               filter (where coalesce(reference.label,custom.label) is not null),'{}'::jsonb) as attributes
@@ -116,13 +131,15 @@ public static class ReuseBenchmarkEndpoints
               and (@model::text is null or lower(trim(l.model))=lower(trim(@model::text)))
               and (@scope <> 'exact' or l.attributes=@attributes::jsonb)
               and (@condition_filter='all' or l.condition=@condition)
-              and (@location_filter='all' or l.locality_id is not distinct from @locality)
+              and (@location_filter='all' or (@community_region::text is not null
+                and l.community_region=@community_region and l.community_city=@community_city)
+                or (@community_region::text is null and l.locality_id is not distinct from @locality))
               and (@days=0 or l.published_at>=now()-make_interval(days=>@days))
             order by l.published_at desc nulls last,l.id desc limit 1000
             """ : """
             select t.agreed_price,l.condition,coalesce(locality.name,''),t.completed_at,
               null::uuid,null::text,null::uuid,labeled.attributes::text,
-              t.original_asking_price,t.offer_id is not null
+              t.original_asking_price,t.offer_id is not null,'professional'::text
             from app.reuse_transaction t
             join app.reuse_listing l on l.id=t.listing_id
             left join ref.locality locality on locality.id=l.locality_id
@@ -131,7 +148,7 @@ public static class ReuseBenchmarkEndpoints
               from jsonb_each_text(l.attributes) field_value
               left join ref.category_attribute_definition reference on reference.id::text=field_value.key
               left join app.seller_custom_attribute_definition custom on custom.id::text=field_value.key) labeled on true
-            where l.id<>@id and t.status='completed' and t.agreed_price>0
+            where l.id<>@id and l.seller_profile_id is not null and t.status='completed' and t.agreed_price>0
               and l.title !~* 'RELAY-DEMO-[0-9]{3} sample$'
               and t.payment_state in ('sandbox_confirmed','offline_recorded')
               and l.category_id is not distinct from @category and l.custom_category_id is not distinct from @custom
@@ -139,7 +156,9 @@ public static class ReuseBenchmarkEndpoints
               and (@model::text is null or lower(trim(l.model))=lower(trim(@model::text)))
               and (@scope <> 'exact' or l.attributes=@attributes::jsonb)
               and (@condition_filter='all' or l.condition=@condition)
-              and (@location_filter='all' or l.locality_id is not distinct from @locality)
+              and (@location_filter='all' or (@community_region::text is not null
+                and l.community_region=@community_region and l.community_city=@community_city)
+                or (@community_region::text is null and l.locality_id is not distinct from @locality))
               and (@days=0 or t.completed_at>=now()-make_interval(days=>@days))
               and not exists(select 1 from app.reuse_refund_resolution refund where refund.transaction_id=t.id
                 and refund.state in ('offline_recorded','provider_confirmed'))
@@ -161,6 +180,8 @@ public static class ReuseBenchmarkEndpoints
             cmd.Parameters.AddWithValue("condition_filter", conditionFilter);
             cmd.Parameters.AddWithValue("location_filter", locationFilter);
             cmd.Parameters.AddWithValue("locality", (object?)locality ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("community_region", (object?)communityRegion ?? DBNull.Value);
+            cmd.Parameters.AddWithValue("community_city", (object?)communityCity ?? DBNull.Value);
             cmd.Parameters.AddWithValue("days", int.Parse(daysText));
             await using var rows = await cmd.ExecuteReaderAsync(ct);
             while (await rows.ReadAsync(ct))
@@ -173,7 +194,7 @@ public static class ReuseBenchmarkEndpoints
                 if (source == "asking" && publicComparables.Count < 12)
                 {
                     var listingId = rows.GetGuid(4);
-                    publicComparables.Add(new { id = listingId, title = rows.GetString(5),
+                    publicComparables.Add(new { id = listingId, title = rows.GetString(5), sellerPathway = rows.GetString(10),
                         askingPrice = rows.GetDecimal(0), condition = rows.GetString(1), locality = rows.GetString(2),
                         imageUrl = rows.IsDBNull(6) ? null : $"/api/reuse/listings/{listingId}/images/{rows.GetGuid(6)}" });
                 }

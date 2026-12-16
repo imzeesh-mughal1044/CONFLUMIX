@@ -81,8 +81,8 @@ export function ManageReuseListings({ pathway = "professional" }: { pathway?: Re
     router.replace(`${pathname}${next.size ? `?${next}` : ""}`);
   }
 
-  async function act(item: ReuseListing, action: "publish" | "deactivate" | "reactivate" | "remove") {
-    if (busy || !window.confirm(action === "remove" ? `Remove the unused draft ${item.title}? This withdraws it from your workspace while preserving its audit record.` : `${action} ${item.title}?`)) return;
+  async function act(item: ReuseListing, action: "publish" | "deactivate" | "reactivate" | "sold" | "remove") {
+    if (busy || !window.confirm(action === "remove" ? `Remove the unused draft ${item.title}? This withdraws it from your workspace while preserving its audit record.` : action === "sold" ? `Mark ${item.title} as sold? This is your report, not a verified platform sale.` : `${action} ${item.title}?`)) return;
     setBusy(item.id); setNotice("");
     try { if (action === "remove") await removeReuseDraft(item.id, item.version ?? 1, pathway); else await changeReuseListingStatus(item.id, item.version ?? 1, action, pathway); await load(); setNotice("Listing updated."); }
     catch (cause) { setNotice(cause instanceof Error ? cause.message : "Listing could not be updated."); }
@@ -118,7 +118,7 @@ export function ManageReuseListings({ pathway = "professional" }: { pathway?: Re
       <main className="reuse-management page-container">
         <header className="reuse-management__header">
           <div><p className="section-kicker">{personal ? "Your account · RELAY" : "Reuse Seller Center"}</p><h1>{personal ? "My Listings" : "Manage Reuse Listings"}</h1><p>Search and review only the RELAY listings owned by this {personal ? "account" : "shop"}.</p></div>
-          <div className="reuse-management__header-actions"><Link className="button button--secondary" href={personal ? "/account/reuse/incoming-offers" : "/dashboard/reuse/offers"}>Incoming offers</Link><Link className="button button--primary" href={createHref}>Create Reuse listing</Link></div>
+          <div className="reuse-management__header-actions">{!personal && <Link className="button button--secondary" href="/dashboard/reuse/offers">Incoming offers</Link>}{personal && <Link className="button button--secondary" href="/reuse/community">Explore Community</Link>}<Link className="button button--primary" href={createHref}>{personal ? "Post an Item" : "Create Reuse listing"}</Link></div>
         </header>
         {notice && <p className="management-result" role="status">{notice}</p>}
         {!personal && commercialSetup && (!commercialSetup.shippingConfigured || commercialSetup.checkoutSetupNeeded > 0) &&
@@ -165,7 +165,7 @@ export function ManageReuseListings({ pathway = "professional" }: { pathway?: Re
   );
 }
 
-function ListingRow({ item, onAction, onConfigure, busy, pathway }: { item: ReuseListing; onAction: (item: ReuseListing, action: "publish" | "deactivate" | "reactivate" | "remove") => void; onConfigure: (item: ReuseListing) => void; busy: boolean; pathway: ReusePathway }) {
+function ListingRow({ item, onAction, onConfigure, busy, pathway }: { item: ReuseListing; onAction: (item: ReuseListing, action: "publish" | "deactivate" | "reactivate" | "sold" | "remove") => void; onConfigure: (item: ReuseListing) => void; busy: boolean; pathway: ReusePathway }) {
   const image = item.media[0];
   const editable = item.lifecycle === "draft" || item.status === "Active";
   const needsCommercialSetup = pathway === "professional" && (item.status === "Active" || item.status === "Reserved") && (!item.handoverMethods.includes("Seller-arranged local delivery") || !(item.paymentMethods?.includes("Cash on Delivery") || item.paymentMethods?.includes("Safepay")));

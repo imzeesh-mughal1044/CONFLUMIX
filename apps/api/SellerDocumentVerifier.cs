@@ -12,8 +12,12 @@ public sealed class SellerDocumentVerifier(HttpClient http, IConfiguration confi
     private static readonly Regex ObjectPathPattern = new(
         @"\A(?<owner>[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/(?<object>[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\.(?<extension>jpg|jpeg|png|webp)\z",
         RegexOptions.Compiled | RegexOptions.CultureInvariant);
+    private static readonly Regex ProductMediaPathPattern = new(
+        @"\A(?<owner>[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/(?<object>[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\.(?<extension>jpg|jpeg|png|webp|mp4)\z",
+        RegexOptions.Compiled | RegexOptions.CultureInvariant);
 
     public static bool ValidObjectPath(string path) => ObjectPathPattern.IsMatch(path);
+    public static bool ValidProductMediaPath(string path) => ProductMediaPathPattern.IsMatch(path);
 
     public bool IsConfigured =>
         Uri.TryCreate(configuration["Supabase:Url"], UriKind.Absolute, out var uri) &&
@@ -30,14 +34,14 @@ public sealed class SellerDocumentVerifier(HttpClient http, IConfiguration confi
 
     public async Task<VerifiedSellerDocument?> VerifyProductMediaAsync(
         Guid authUserId, string objectPath, string accessToken, CancellationToken cancellationToken)
-        => await VerifyObjectAsync(authUserId, objectPath, accessToken, "product-media", false, cancellationToken);
+        => await VerifyObjectAsync(authUserId, objectPath, accessToken, "product-media", false, cancellationToken, true);
 
     private async Task<VerifiedSellerDocument?> VerifyObjectAsync(
         Guid authUserId, string objectPath, string accessToken, string bucket, bool publicObject,
-        CancellationToken cancellationToken)
+        CancellationToken cancellationToken, bool allowVideo = false)
     {
         if (!IsConfigured) return null;
-        var match = ObjectPathPattern.Match(objectPath);
+        var match = (allowVideo ? ProductMediaPathPattern : ObjectPathPattern).Match(objectPath);
         if (!match.Success || match.Groups["owner"].Value != authUserId.ToString("D"))
             return null;
 
@@ -47,6 +51,7 @@ public sealed class SellerDocumentVerifier(HttpClient http, IConfiguration confi
             "jpg" or "jpeg" => "image/jpeg",
             "png" => "image/png",
             "webp" => "image/webp",
+            "mp4" when allowVideo => "video/mp4",
             _ => null,
         };
         if (expectedMime is null) return null;
@@ -72,7 +77,9 @@ public sealed class SellerDocumentVerifier(HttpClient http, IConfiguration confi
             if (count == 0) break;
             read += count;
         }
-        if (!HasImageSignature(expectedMime, header.AsSpan(0, read))) return null;
+        if (expectedMime == "video/mp4"
+            ? read < 12 || !header.AsSpan(4, 4).SequenceEqual("ftyp"u8)
+            : !HasImageSignature(expectedMime, header.AsSpan(0, read))) return null;
 
         long byteSize;
         if (length is long knownLength)

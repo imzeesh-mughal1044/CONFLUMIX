@@ -162,7 +162,7 @@ Purpose: browser-local demonstration of TROVE->RELAY, TROVE->HAVEN, RELAY->HAVEN
 - Sensitive checks in UI are not security boundaries.
 - `tests/frontend/` contains browser scripts; there is no npm test script in `apps/web/package.json`.
 - Keep new work inside existing route/component/service/type boundaries.
-# BE-NPM-03 — TROVE product authoring
+# BE-NPM-03 â TROVE product authoring
 
 `/new-products/sell/new` uses the existing `ProductListingForm`, but draft saves
 now call the authenticated ASP.NET product API. The service resolves the selected
@@ -249,7 +249,7 @@ presentation changes to the existing public product data contract.
 
 
 ## BE-NPM-08 refinement (2026-12-10)
-TROVE buyers use `/new-products/cart` → `/new-products/checkout` with structured address, saved address choice, delivery quote and policy version → `/new-products/checkout/result` → `/account/orders/[orderId]` tracking. Sellers configure `/dashboard/new-products/shipping`, view actionable order and unread notification badges, and record shipment milestones in order detail. Shared `/account/notifications` reads recipient-scoped persisted events; RELAY/FORGE prototype activity remains browser-local. See [refinement contract](database/BE_NPM_08_REFINEMENT.md).
+TROVE buyers use `/new-products/cart` â `/new-products/checkout` with structured address, saved address choice, delivery quote and policy version â `/new-products/checkout/result` â `/account/orders/[orderId]` tracking. Sellers configure `/dashboard/new-products/shipping`, view actionable order and unread notification badges, and record shipment milestones in order detail. Shared `/account/notifications` reads recipient-scoped persisted events; RELAY/FORGE prototype activity remains browser-local. See [refinement contract](database/BE_NPM_08_REFINEMENT.md).
 
 ## TROVE seller catalogue views (2026-12-11)
 `/dashboard/new-products/products` offers a compact list and a responsive grid over the same owner-scoped product response. The page opens in list view; search, status, availability, sort, stock-alert editing and existing listing links work in either view. This is a frontend presentation change with no new analytical metric or API contract.
@@ -344,7 +344,7 @@ Restored missing PublicShell navigation imports and the mobile drawer's existing
 
 Restored the approved original navbar dropdown/mobile styles, Studio metric/profile forms/photos, compensation panels and scoped FORGE feedback cards from working commit 1ac36fe. Role policy, landing actions, sidebars and workflow components are unchanged. Actual live CSS assets contain restored selectors; 360 navbar cases and role lifecycle tests pass. Browser visual acceptance remains manual due sandboxPolicy initialization failure; full URL checklist is in database/FORGE_NOTIFICATION_INTEGRATION_20261213.md.
 
-### FORGE hosted activation � 15 December 2026 (supersedes deployment blockers)
+### FORGE hosted activation  15 December 2026 (supersedes deployment blockers)
 Approved three-code migration deployed via MCP as 20261215171445_forge_price_notification_types; local SQL renamed to match hosted version, no remote-history rewrite. All codes/defaults verified. Historical 15 notifications remain unread and full-row fingerprint afc93d105616b109b1dc0f80dcba1a54 unchanged after deployment/rollback tests. Price persistence 12, producer 16, payload 25 and classification 42 checks pass; seven frontend suites and 86 Python tests pass. Updated web/API/analytics running on 3000/5000/8000 for manual acceptance; health/database health 200. Anonymous notification routes 401; public marketplace pages 200. Browser sandboxPolicy connection failure and unavailable dedicated FORGE sessions leave signed-in cross-account/read-state/visual acceptance manual. TROVE public script is partial due Windows PowerShell unsupported SkipHttpErrorCheck; discovery/categories and negative-price probes passed separately. No academic completion inferred from manual gaps; analytical source/computation unchanged. Full evidence, current migration path, service PIDs and exact acceptance URLs: [FORGE integration report](database/FORGE_NOTIFICATION_INTEGRATION_20261213.md), latest approved hosted activation section (resolve from repository root).
 
 

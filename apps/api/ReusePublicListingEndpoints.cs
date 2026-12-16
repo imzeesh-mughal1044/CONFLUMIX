@@ -1,5 +1,6 @@
 using System.Net.Http.Headers;
 using System.Text.Json;
+using System.Security.Claims;
 using Npgsql;
 
 namespace Conflumix.Api;
@@ -11,6 +12,36 @@ public static class ReusePublicListingEndpoints
         app.MapGet("/api/reuse/listings/{id:guid}", Get);
         app.MapGet("/api/reuse/listings/{id:guid}/images/{mediaId:guid}", Image);
         app.MapGet("/api/reuse/personal-sellers/{userId:guid}", PersonalSeller);
+        app.MapGet("/api/reuse/personal-sellers/{userId:guid}/photo", PersonalSellerPhoto).RequireRateLimiting("seller");
+        app.MapPost("/api/reuse/listings/{id:guid}/report", Report).RequireAuthorization().RequireRateLimiting("seller");
+    }
+
+    private sealed record ListingReport(string Reason, string? Details);
+
+    private static async Task<IResult> Report(Guid id, ListingReport request, ClaimsPrincipal principal,
+        ProfileStore profiles, ConflumixDatabase db, CancellationToken ct)
+    {
+        if (db.DataSource is null) return Results.StatusCode(503);
+        var account = await profiles.EnsureAsync(principal, ct);
+        if (account is not { Status: "active" }) return Results.Unauthorized();
+        if (request.Reason is not ("fraud" or "misleading" or "inappropriate" or "other") || request.Details?.Length > 400)
+            return Results.BadRequest(new { error = "Choose a valid report reason and keep details below 400 characters." });
+        await using var connection = await db.DataSource.OpenConnectionAsync(ct);
+        await using var command = new NpgsqlCommand("""
+            insert into app.moderation_record(target_type,target_id,reporter_user_id,reason,status)
+            select 'reuse_listing',l.id,@reporter,@reason,'open'
+            from app.reuse_listing l where l.id=@id and l.owner_user_id is not null
+              and l.owner_user_id<>@reporter and l.status='active'
+              and not exists(select 1 from app.moderation_record r where r.target_type='reuse_listing'
+                and r.target_id=l.id and r.reporter_user_id=@reporter and r.status in ('open','under_review'))
+            returning id
+            """, connection);
+        command.Parameters.AddWithValue("id", id);
+        command.Parameters.AddWithValue("reporter", account.AccountId);
+        command.Parameters.AddWithValue("reason", request.Details is { Length: > 0 }
+            ? $"{request.Reason}: {request.Details.Trim()}" : request.Reason);
+        return await command.ExecuteScalarAsync(ct) is Guid
+            ? Results.Accepted() : Results.Conflict(new { error = "This listing cannot be reported or you already have an open report." });
     }
 
     private static async Task<IResult> Get(Guid id, ConflumixDatabase db,
@@ -77,10 +108,10 @@ public static class ReusePublicListingEndpoints
             while(await row.ReadAsync(ct))attributes.Add(new{label=row.GetString(0),value=row.GetString(1)});
         }
         var media=new List<object>();
-        await using (var images=new NpgsqlCommand("select m.id,m.sort_order from app.reuse_media m join app.uploaded_asset a on a.id=m.asset_id and a.deleted_at is null and a.bucket='product-media' where m.listing_id=@id order by m.sort_order,m.id",connection))
+        await using (var images=new NpgsqlCommand("select m.id,m.sort_order,a.mime_type from app.reuse_media m join app.uploaded_asset a on a.id=m.asset_id and a.deleted_at is null and a.bucket='product-media' where m.listing_id=@id order by m.sort_order,m.id",connection))
         {
             images.Parameters.AddWithValue("id",id); await using var row=await images.ExecuteReaderAsync(ct);
-            while(await row.ReadAsync(ct))media.Add(new{id=row.GetGuid(0),url=$"/api/reuse/listings/{id}/images/{row.GetGuid(0)}",sortOrder=row.GetInt32(1)});
+            while(await row.ReadAsync(ct))media.Add(new{id=row.GetGuid(0),url=$"/api/reuse/listings/{id}/images/{row.GetGuid(0)}",sortOrder=row.GetInt32(1),mimeType=row.GetString(2)});
         }
         var repairs=new List<object>();
         await using (var repair=new NpgsqlCommand("select event_date,component,classification,notes,parts_warranty from app.reuse_repair_disclosure where listing_id=@id order by event_date,id",connection))
@@ -142,7 +173,7 @@ public static class ReusePublicListingEndpoints
         if (db.DataSource is null) return Results.Problem(statusCode:503);
         await using var connection=await db.DataSource.OpenConnectionAsync(ct);
         await using var cmd=new NpgsqlCommand("""
-            select a.object_path,a.mime_type from app.reuse_media m
+            select a.object_path,a.mime_type,l.owner_user_id is not null from app.reuse_media m
             join app.uploaded_asset a on a.id=m.asset_id and a.deleted_at is null and a.bucket='product-media'
             join app.reuse_listing l on l.id=m.listing_id and l.status in ('active','reserved','sold')
             left join app.seller_participation p on p.seller_profile_id=l.seller_profile_id and p.mode='reuse' and p.status='active'
@@ -152,8 +183,9 @@ public static class ReusePublicListingEndpoints
             """,connection);
         cmd.Parameters.AddWithValue("id",id);cmd.Parameters.AddWithValue("media",mediaId);
         await using var row=await cmd.ExecuteReaderAsync(ct);if(!await row.ReadAsync(ct))return Results.NotFound();
-        var path=row.GetString(0);var mime=row.GetString(1);
-        if(!SellerDocumentVerifier.ValidObjectPath(path)||mime is not("image/jpeg" or "image/png" or "image/webp"))return Results.NotFound();
+        var path=row.GetString(0);var mime=row.GetString(1);var community=row.GetBoolean(2);
+        if(!SellerDocumentVerifier.ValidProductMediaPath(path)||
+            (mime is not("image/jpeg" or "image/png" or "image/webp") && !(community && mime=="video/mp4")))return Results.NotFound();
         var key=config.GetSection(SupabaseOptions.SectionName).Get<SupabaseOptions>()?.SecretKey;
         var url=config["Supabase:Url"];
         if(string.IsNullOrWhiteSpace(key)||!Uri.TryCreate(url,UriKind.Absolute,out var project)||project.Scheme!=Uri.UriSchemeHttps)return Results.Problem(statusCode:503);

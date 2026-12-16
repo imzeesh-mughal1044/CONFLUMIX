@@ -100,6 +100,7 @@ public static class ReuseOfferEndpoints
         await using var tx = await db.BeginTransactionAsync(ct);
         var listing = await ReadListing(db, tx, listingId, true, ct);
         if (listing is null) return Results.NotFound();
+        if (!listing.Professional) return Results.Conflict(new { error = "Community sellers arrange any price discussion directly through their chosen contact methods." });
         if (listing.SellerId == account.Id) return Results.BadRequest(new { error = "You cannot offer on your own item." });
         if (listing.Status != "active" || listing.Availability != "available" || !listing.Negotiable)
             return Results.Conflict(new { error = "This item is not available for negotiation." });

@@ -14,7 +14,7 @@ export type ReuseBenchmarkAvailable = {
   methodology: "p25-p75";
   limitations: string[];
   comparableListings: { id: string; title: string; askingPrice: number; condition: string;
-    locality: string; imageUrl: string | null }[];
+    locality: string; imageUrl: string | null; sellerPathway?: "professional" | "personal" }[];
   statistics: { min: number; max: number; mean: number; median: number;
     standardDeviation: number; excludedOutliers: number; adequacy: "limited" | "adequate";
     position: "below" | "within" | "above";
@@ -56,7 +56,7 @@ export async function getReusePriceBenchmark(
   const params = new URLSearchParams({ source, scope, condition, location, days: String(days) });
   const token = privateDraft ? (await getAuthClient().auth.getSession()).data.session?.access_token : null;
   if (privateDraft && !token) throw new Error("Sign in to compare your draft.");
-  const path = privateDraft ? "/api/seller/reuse/listings" : "/api/reuse/listings";
+  const path = privateDraft ? listing.sellerPathway === "personal" ? "/api/account/reuse/listings" : "/api/seller/reuse/listings" : "/api/reuse/listings";
   const response = await fetch(`${base}${path}/${encodeURIComponent(listing.id)}/benchmark?${params}`,
     { cache: "no-store", headers: token ? { Authorization: `Bearer ${token}` } : undefined });
   if (!response.ok) throw new Error("RELAY benchmark is temporarily unavailable.");

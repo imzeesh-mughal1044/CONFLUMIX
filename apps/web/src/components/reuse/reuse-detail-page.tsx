@@ -69,6 +69,11 @@ export function ReuseDetailPage({ itemId }: { itemId: string }) {
   const [purchaseBusy,setPurchaseBusy]=useState<"reserve"|"cart"|null>(null);
   const [purchaseError,setPurchaseError]=useState("");
   const [myReservation,setMyReservation]=useState<ReuseReservation|null>(null);
+  const [reportOpen,setReportOpen]=useState(false);
+  const [reportReason,setReportReason]=useState<"fraud"|"misleading"|"inappropriate"|"other">("misleading");
+  const [reportDetails,setReportDetails]=useState("");
+  const [reportBusy,setReportBusy]=useState(false);
+  const [reportNotice,setReportNotice]=useState("");
   const load = useCallback(async () => {
     if (!/^[0-9a-f-]{36}$/i.test(itemId)) {
       setState("missing");
@@ -143,8 +148,8 @@ export function ReuseDetailPage({ itemId }: { itemId: string }) {
   const canOffer =
     item.status === "Active" &&
     item.availability === "Available" &&
-    item.negotiable && !item.demo &&
-    (item.sellerPathway!=="professional" || item.commercialReady===true);
+    item.negotiable && !item.demo && item.sellerPathway === "professional" &&
+    item.commercialReady===true;
   const canPurchase=item.status==="Active"&&item.availability==="Available"&&
     item.sellerPathway==="professional"&&item.commercialReady===true&&!item.demo;
   async function purchase(action:"reserve"|"cart"){
@@ -173,7 +178,7 @@ export function ReuseDetailPage({ itemId }: { itemId: string }) {
             <Link href="/reuse">Reuse</Link>
             <Icon name="chevron" size={14} />
             <Link
-              href={`/reuse/browse?category=${encodeURIComponent(item.category)}`}
+              href={`${item.sellerPathway === "personal" ? "/reuse/community" : "/reuse/browse"}?category=${encodeURIComponent(item.category)}`}
             >
               {item.category}
             </Link>
@@ -183,7 +188,7 @@ export function ReuseDetailPage({ itemId }: { itemId: string }) {
           <section className="reuse-detail-overview">
             <div className="reuse-gallery">
               <div className="reuse-gallery__main">
-                {activeMedia ? (
+                {activeMedia?.type === "video" ? <video className="reuse-gallery__video" src={activeMedia.src} controls preload="metadata" aria-label={activeMedia.alt} /> : activeMedia ? (
                   <button
                     className="reuse-gallery__expand"
                     type="button"
@@ -247,14 +252,14 @@ export function ReuseDetailPage({ itemId }: { itemId: string }) {
                       aria-pressed={index === activeIndex}
                       onClick={() => setMediaIndex(index)}
                     >
-                      <Image src={photo.src} alt="" fill unoptimized={!item.demo} sizes="88px" />
+                      {photo.type === "video" ? <span className="reuse-video-thumb">Video</span> : <Image src={photo.src} alt="" fill unoptimized={!item.demo} sizes="88px" />}
                     </button>
                   ))}
                 </div>
               )}
             </div>
             <article className="reuse-detail-summary">
-              <p className="section-kicker">{item.category}</p>
+              <p className="section-kicker">{item.sellerPathway === "personal" ? "Community Listing" : "Professional Seller"} · {item.category}</p>
               <h1>{item.title}</h1>
               <div className="reuse-detail__price">
                 <strong>{money.format(item.askingPrice)}</strong>
@@ -291,7 +296,7 @@ export function ReuseDetailPage({ itemId }: { itemId: string }) {
                   >
                     Negotiate price
                   </Link>
-                ) : item.negotiable && item.status==="Active" ? (
+                ) : item.sellerPathway === "professional" && item.negotiable && item.status==="Active" ? (
                   <button
                     className="button button--primary"
                     type="button"
@@ -307,12 +312,22 @@ export function ReuseDetailPage({ itemId }: { itemId: string }) {
                 <Link className="button button--secondary" href={`/reuse/${item.id}/reviews`}>
                   Verified reviews
                 </Link>
+                {item.sellerPathway === "professional" && <Link className="button button--secondary" href={`/reuse/${item.id}/reviews`}>
+                  Verified reviews
+                </Link>}
+                {item.sellerPathway === "personal" && <button type="button" className="button button--secondary" onClick={() => void readAuthSession().then(session => session ? setReportOpen(true) : router.push(`/auth/login?next=${encodeURIComponent(`/reuse/${item.id}`)}`))}>Report Listing</button>}
               </div>
+              {reportOpen && item.sellerPathway === "personal" && <form className="reuse-community-report" onSubmit={event => {event.preventDefault();setReportBusy(true);setReportNotice("");void reportCommunityListing(item.id,reportReason,reportDetails).then(()=>{setReportNotice("Report received for review.");setReportOpen(false)}).catch(error=>setReportNotice(error instanceof Error?error.message:"Report failed.")).finally(()=>setReportBusy(false))}}>
+                <label>Reason<select value={reportReason} onChange={event=>setReportReason(event.target.value as typeof reportReason)}><option value="fraud">Fraud or scam</option><option value="misleading">Misleading information</option><option value="inappropriate">Inappropriate content</option><option value="other">Other concern</option></select></label>
+                <label>Details (optional)<textarea maxLength={400} value={reportDetails} onChange={event=>setReportDetails(event.target.value)} /></label>
+                <div><button type="submit" className="button button--primary" disabled={reportBusy}>{reportBusy?"Submitting…":"Submit report"}</button><button type="button" className="button button--secondary" onClick={()=>setReportOpen(false)}>Cancel</button></div>
+              </form>}
+              {reportNotice && <p role="status">{reportNotice}</p>}
               {purchaseError&&<p className="field-error" role="alert">{purchaseError}</p>}
               <p className="reuse-action-note">
                 {item.status==="Reserved"?"This item is temporarily held for a buyer. New purchases and offers are unavailable.":
                  item.status==="Sold"?"This item has sold; its details remain visible as history.":
-                 item.sellerPathway==="personal"?"Personal-item purchases are deferred. You may negotiate where enabled.":
+                 item.sellerPathway==="personal"?"Discuss price directly using an owner-selected contact method. CONFLUMIX does not process community payments or arrange handover.":
                  "Buy Now and Add to Cart do not reserve this item. Use Reserve for 24 hours for an exclusive hold; checkout verifies availability and price."}
               </p>
             </article>
@@ -430,29 +445,30 @@ export function ReuseDetailPage({ itemId }: { itemId: string }) {
           <section className="reuse-detail-section reuse-seller-location">
             <div>
               <p className="section-kicker">Public seller information</p>
+              {item.sellerPathway === "personal" && item.sellerPhotoUrl && <Image className="reuse-seller-avatar" src={item.sellerPhotoUrl} alt="" width={56} height={56} unoptimized />}
               <h2>{item.sellerName}</h2>
               {item.sellerUserId && <Link href={`/users/${item.sellerUserId}`}>View public seller profile</Link>}
               <dl className="reuse-specs">
                 <div>
                   <dt>Seller type</dt>
-                  <dd>{item.sellerType}</dd>
+                  <dd>{item.sellerPathway === "personal" ? "Community member" : item.sellerType}</dd>
                 </div>
-                <div>
+                {item.sellerPathway === "professional" && <div>
                   <dt>Verification state</dt>
                   <dd>{item.sellerVerification}</dd>
-                </div>
+                </div>}
                 <div>
-                  <dt>Public locality</dt>
-                  <dd>{item.locality}</dd>
+                  <dt>Public location</dt>
+                  <dd>{[item.communityArea,item.communityCity,item.communityRegion].filter(Boolean).join(", ") || item.locality}</dd>
                 </div>
               </dl>
-              <p className="reuse-verification-note">
+              {item.sellerPathway === "professional" && <p className="reuse-verification-note">
                 Verification is a manual or simulated prototype state. It is not
                 government verification, product certification, or a transaction
                 guarantee.
-              </p>
+              </p>}
             </div>
-            <div>
+            {item.sellerPathway === "professional" && <div>
               <p className="section-kicker">Handover context</p>
               <h2>Location and method</h2>
               {item.handoverMethods.length ? (
@@ -479,7 +495,7 @@ export function ReuseDetailPage({ itemId }: { itemId: string }) {
                   <p>{item.sellerNotes}</p>
                 </div>
               )}
-            </div>
+            </div>}
           </section>
           {related.length > 0 && (
             <section className="reuse-detail-section">
@@ -489,7 +505,7 @@ export function ReuseDetailPage({ itemId }: { itemId: string }) {
                   <h2>Related RELAY listings</h2>
                 </div>
                 <Link
-                  href={`/reuse/browse?category=${encodeURIComponent(item.category)}`}
+                  href={`${item.sellerPathway === "personal" ? "/reuse/community" : "/reuse/browse"}?category=${encodeURIComponent(item.category)}`}
                 >
                   Browse {item.category}
                 </Link>
@@ -510,7 +526,7 @@ export function ReuseDetailPage({ itemId }: { itemId: string }) {
           </div>
         </div>
       </div>
-      {viewerOpen && activeMedia && (
+      {viewerOpen && activeMedia?.type === "image" && (
         <div
           className="image-viewer"
           role="dialog"
