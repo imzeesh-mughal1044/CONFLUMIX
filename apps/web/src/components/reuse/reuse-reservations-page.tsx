@@ -61,7 +61,7 @@ export function ReuseReservationsPage({reservationId}:{reservationId?:string}){
           {item.canCancel&&<div><label>Cancellation reason<input value={reason} maxLength={500} onChange={event=>setReason(event.target.value)} placeholder="Why are you cancelling?"/></label>
             <button type="button" className="button button--secondary" disabled={busy||reason.trim().length<5}
               onClick={()=>void cancel(item)}>Cancel reservation</button></div>}
-          {!reservationId&&<Link href={`/reuse/reservations/${item.id}`}>View reservation details</Link>}
+          {!reservationId&&<Link href={`${item.role==="seller"?"/dashboard/reuse/reservations":"/reuse/reservations"}/${item.id}`}>View reservation details</Link>}
         </article>})}</div>}
   </main></PublicShell>;
 }

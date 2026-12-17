@@ -8,6 +8,7 @@ import { authConfigured, authSessionEvent, getAuthClient, readAuthProfile, readA
 import { localities } from "@/data/marketplace";
 import type { Locality } from "@/types/marketplace";
 import { Icon } from "./icons";
+import { marketplaceForPath, marketplaceLinks, navigationActive, personalLinks } from "@/services/shared-navigation";
 import { SearchBar } from "./search-bar";
 import { setNotificationAccount } from "@/services/notifications";
 import { NotificationBell } from "@/components/account/notification-bell";
@@ -33,7 +34,9 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const isForgeContext = pathname === "/tasks" || pathname.startsWith("/tasks/") || pathname === "/dashboard/tasks" || pathname.startsWith("/dashboard/tasks/");
   const forgeDisclosure = useRef<HTMLDetailsElement>(null);
-  const currentMarketplace = marketplaceIdentity.find((item) => item.match.some((prefix) => pathname.startsWith(prefix)));
+  const marketplaceName = marketplaceForPath(pathname);
+  const currentMarketplace = marketplaceIdentity.find(item => item.name === marketplaceName);
+  const contextLinks = marketplaceName ? marketplaceLinks[marketplaceName] : [];
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -48,6 +51,7 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
   const [cartCount,setCartCount]=useState<number|null>(null);
   const [savedCount,setSavedCount]=useState<number|null>(null);
   const accountMenu=useRef<HTMLDetailsElement>(null);
+  const sessionEmail = session?.email ?? null;
   useEffect(() => {
     let active = true;
     let revision = 0;
@@ -58,6 +62,7 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
         try {
           const restoredSession = await readAuthSession();
           if (!active || current !== revision) return;
+          setNotificationAccount(restoredSession?.email ?? null);
           setSession(restoredSession);
           setHasSellerJourney(false);
           setAuthReady(true);
@@ -79,6 +84,7 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
     const { data: listener } = authConfigured ? getAuthClient().auth.onAuthStateChange((event: string) => {
       if (event === "SIGNED_OUT") {
         revision += 1;
+        setNotificationAccount(null);
         setSession(null);
         setHasSellerJourney(false);
         setSellerHref("/dashboard/new-products");
@@ -94,12 +100,19 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
       listener?.subscription.unsubscribe();
     };
   }, []);
-  useEffect(() => { setNotificationAccount(session?.email ?? null); }, [session]);
-  useEffect(()=>{let active=true;if(!session){queueMicrotask(()=>{setCartCount(null);setSavedCount(null)});return}const sync=()=>{if(document.hidden)return;void Promise.allSettled([getTroveCart(),getReuseCart()]).then(([products,reuse])=>{if(active)setCartCount((products.status==="fulfilled"?products.value.items.reduce((sum,item)=>sum+item.quantity,0):0)+(reuse.status==="fulfilled"?reuse.value.items.reduce((sum,item)=>sum+item.quantity,0):0))});void Promise.all([listTroveSavedProducts(),listSavedReuse()]).then(([products,listings])=>{if(active)setSavedCount(products.items.length+listings.items.length)}).catch(()=>{if(active)setSavedCount(null)})};sync();const timer=window.setInterval(sync,30000);window.addEventListener(troveCartEvent,sync);window.addEventListener(savedItemsEvent,sync);window.addEventListener("focus",sync);return()=>{active=false;window.clearInterval(timer);window.removeEventListener(troveCartEvent,sync);window.removeEventListener(savedItemsEvent,sync);window.removeEventListener("focus",sync)}},[session]);
+  useEffect(() => { setNotificationAccount(sessionEmail); }, [sessionEmail]);
+  useEffect(()=>{let active=true;if(!sessionEmail){queueMicrotask(()=>{setCartCount(null);setSavedCount(null)});return}const sync=()=>{if(document.hidden)return;void Promise.allSettled([getTroveCart(),getReuseCart()]).then(([products,reuse])=>{if(active)setCartCount((products.status==="fulfilled"?products.value.items.reduce((sum,item)=>sum+item.quantity,0):0)+(reuse.status==="fulfilled"?reuse.value.items.reduce((sum,item)=>sum+item.quantity,0):0))});void Promise.all([listTroveSavedProducts(),listSavedReuse()]).then(([products,listings])=>{if(active)setSavedCount(products.items.length+listings.items.length)}).catch(()=>{if(active)setSavedCount(null)})};sync();const timer=window.setInterval(sync,30000);window.addEventListener(troveCartEvent,sync);window.addEventListener(savedItemsEvent,sync);window.addEventListener("focus",sync);return()=>{active=false;window.clearInterval(timer);window.removeEventListener(troveCartEvent,sync);window.removeEventListener(savedItemsEvent,sync);window.removeEventListener("focus",sync)}},[sessionEmail]);
   useEffect(()=>{const close=(event:PointerEvent)=>{if(accountMenu.current&&!accountMenu.current.contains(event.target as Node))accountMenu.current.open=false};document.addEventListener("pointerdown",close);return()=>document.removeEventListener("pointerdown",close)},[]);
-  useEffect(() => { document.body.style.overflow = menuOpen ? "hidden" : ""; return () => { document.body.style.overflow = ""; }; }, [menuOpen]);
+  useEffect(() => {
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+    const escape = (event: KeyboardEvent) => { if (event.key === "Escape" && menuOpen) { setMenuOpen(false); document.querySelector<HTMLButtonElement>(".menu-toggle")?.focus(); } };
+    if (menuOpen) document.querySelector<HTMLAnchorElement>(".mobile-drawer a")?.focus();
+    document.addEventListener("keydown", escape);
+    return () => { document.body.style.overflow = ""; document.removeEventListener("keydown", escape); };
+  }, [menuOpen]);
   useEffect(() => {
     if (forgeDisclosure.current) forgeDisclosure.current.open = false;
+    if (accountMenu.current) accountMenu.current.open = false;
   }, [pathname, menuOpen]);
   useEffect(() => {
     const dismiss = (event: PointerEvent) => {
@@ -116,7 +129,8 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
 
   async function logOut() {
     await signOutAccount();
-    setSession(null);
+    setNotificationAccount(null);
+        setSession(null);
     setMenuOpen(false);
     if(accountMenu.current)accountMenu.current.open=false;
     router.replace("/auth/login");
@@ -129,7 +143,7 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
       <div className="public-header__inner">
         <Link href="/" className="public-logo" aria-label="CONFLUMIX home"><Image unoptimized={isForgeContext} src="/CONFLUMIX_nav.png" alt="CONFLUMIX" width={990} height={185} priority sizes="(max-width: 767px) 154px, 190px"/></Link>
         <nav className="desktop-nav" aria-label="Primary navigation">
-          {nav.map(([label, href]) => <Link key={label} href={href} className={(label === "Marketplace" && pathname === "/marketplace") || (label === "TROVE" && pathname.startsWith("/new-products")) || (label === "RELAY" && pathname.startsWith("/reuse")) || (label === "FORGE" && isForgeContext) || (label === "HAVEN" && pathname.startsWith("/donations")) ? "is-active" : ""}>{label}</Link>)}
+          {nav.map(([label, href]) => <Link key={label} href={href} className={(href === "/marketplace" ? pathname === href : label === marketplaceName) ? "is-active" : ""} aria-current={(href === "/marketplace" ? pathname === href : label === marketplaceName) ? "page" : undefined}>{label}</Link>)}
         </nav>
         <div className="header-actions">
           <button className="icon-action search-toggle" type="button" aria-label="Open search" aria-expanded={searchOpen} onClick={() => setSearchOpen((open) => !open)}><Icon name="search"/></button>
@@ -143,19 +157,22 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
               onClick={() => { if (forgeDisclosure.current) forgeDisclosure.current.open = false; }}>{label}</Link>)}</nav>
           </details>}
           {authReady&&!session&&<Link className="account-link" href="/auth/login"><Icon name="user" size={18}/>Sign in</Link>}
+          {authReady&&!session&&<Link className="header-register" href="/auth/register">Sign up</Link>}
           {session&&<Link className="header-sell" href={hasSellerJourney?sellerHref:"/become-a-seller"}>{hasSellerJourney?"Shop Manager":"Start selling"}</Link>}
           {session&&<Link className="header-icon-action header-saved" href="/account/saved" aria-label="Saved items" title="Saved items"><Icon name="heart" size={19}/>{savedCount!==null&&savedCount>0&&<span>{savedCount>99?"99+":savedCount}</span>}</Link>}
           {session&&<Link className="header-icon-action header-cart" href="/cart" aria-label={cartCount===null?"Shopping cart":`Shopping cart, ${cartCount} items`} title="Shopping cart"><Icon name="cart" size={20}/>{cartCount!==null&&cartCount>0&&<span>{cartCount>99?"99+":cartCount}</span>}</Link>}
           {session&&<Link className="header-icon-action header-orders" href="/account/orders" aria-label="My orders and transactions" title="My orders and transactions"><Icon name="package" size={20}/></Link>}
-          {session&&<NotificationBell key={session.email}/>}
-          {session&&<details className="header-account" ref={accountMenu}><summary aria-label="User account menu" title="User account"><Icon name="user" size={19}/></summary><div className="header-account__menu"><p>{session.fullName||session.email}</p><Link href="/account/profile" onClick={()=>{if(accountMenu.current)accountMenu.current.open=false}}>My profile</Link><Link href="/account/saved" onClick={()=>{if(accountMenu.current)accountMenu.current.open=false}}>Saved items</Link><Link href="/account/reuse/listings" onClick={()=>{if(accountMenu.current)accountMenu.current.open=false}}>My RELAY listings</Link><Link href="/account/reuse/offers" onClick={()=>{if(accountMenu.current)accountMenu.current.open=false}}>My RELAY offers</Link><Link href="/account/orders" onClick={()=>{if(accountMenu.current)accountMenu.current.open=false}}>My orders and transactions</Link><Link href="/account/settings" onClick={()=>{if(accountMenu.current)accountMenu.current.open=false}}>Account settings</Link><button type="button" onClick={()=>void logOut()}><Icon name="logout" size={18}/>Log out</button></div></details>}
+          {session&&<NotificationBell key={session.email} expectedAccount={session.email}/>}
+          {session&&<details className="header-account" ref={accountMenu} onKeyDown={event=>{if(event.key==="Escape"&&accountMenu.current){accountMenu.current.open=false;accountMenu.current.querySelector("summary")?.focus();}}} onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget))event.currentTarget.open=false;}}><summary aria-label="User account menu" title="User account"><Icon name="user" size={19}/></summary><div className="header-account__menu"><p>{session.fullName||session.email}</p>{personalLinks.map(([label,href])=><Link key={href} href={href} onClick={()=>{if(accountMenu.current)accountMenu.current.open=false}}>{label}</Link>)}<hr/><Link href={hasSellerJourney?sellerHref:"/become-a-seller"}>{hasSellerJourney?"Shop Manager":"Start Selling"}</Link>{forgeDashboardLinks.map(([label,href])=><Link key={href} href={href}>{label}</Link>)}<Link href="/dashboard/donations">My HAVEN Activity</Link><button type="button" onClick={()=>void logOut()}><Icon name="logout" size={18}/>Sign Out</button></div></details>}
           <button className="icon-action menu-toggle" type="button" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} onClick={() => setMenuOpen((open) => !open)}><Icon name={menuOpen ? "close" : "menu"}/></button>
         </div>
       </div>
       {searchOpen && <div className="header-search"><SearchBar compact locality={locality}/></div>}
     </header>
     {currentMarketplace&&<div className="marketplace-identity" aria-label={`${currentMarketplace.name}, ${currentMarketplace.description}`}><div><strong>{currentMarketplace.name}</strong><span>{currentMarketplace.description}</span><p>{currentMarketplace.tagline}</p></div></div>}
-    {menuOpen && <div className="mobile-drawer" role="dialog" aria-modal="true" aria-label="Navigation menu"><nav><Link href="/search" onClick={()=>setMenuOpen(false)}>Search<Icon name="chevron" size={17}/></Link>{nav.map(([label, href]) => <Link key={label} href={href} onClick={() => setMenuOpen(false)}>{label}<Icon name="chevron" size={17}/></Link>)}{showForgeDashboard && <div className="mobile-forge-dashboard">{forgeDashboardLinks.map(([label, href]) => <Link key={href} href={href} className={forgeNavigationIsActive(pathname, href) ? "is-active" : ""} aria-current={forgeNavigationIsActive(pathname, href) ? "page" : undefined} onClick={() => setMenuOpen(false)}>{label}</Link>)}</div>}{session&&<><Link href="/account/saved" onClick={()=>setMenuOpen(false)}>Saved items<Icon name="chevron" size={17}/></Link><Link href="/account/reuse/listings" onClick={()=>setMenuOpen(false)}>My RELAY listings<Icon name="chevron" size={17}/></Link><Link href="/account/reuse/offers" onClick={()=>setMenuOpen(false)}>My RELAY offers<Icon name="chevron" size={17}/></Link><Link href="/cart" onClick={()=>setMenuOpen(false)}>Shopping cart<Icon name="chevron" size={17}/></Link><Link href="/account/orders" onClick={()=>setMenuOpen(false)}>My orders and transactions<Icon name="chevron" size={17}/></Link><Link href="/account/notifications" onClick={()=>setMenuOpen(false)}>Notifications<Icon name="chevron" size={17}/></Link><Link href={hasSellerJourney?sellerHref:"/become-a-seller"} onClick={()=>setMenuOpen(false)}>{hasSellerJourney?"Shop Manager":"Start selling"}<Icon name="chevron" size={17}/></Link><Link href="/account/profile" onClick={()=>setMenuOpen(false)}>My profile<Icon name="chevron" size={17}/></Link><Link href="/account/settings" onClick={()=>setMenuOpen(false)}>Account settings<Icon name="chevron" size={17}/></Link></>}</nav><label className="mobile-locality">Locality<select value={locality} onChange={event=>chooseLocality(event.target.value as Locality)}>{localities.map(item=><option key={item}>{item}</option>)}</select></label>{session?<div className="mobile-account-actions"><Link className="button button--primary" href={hasSellerJourney?sellerHref:"/become-a-seller"} onClick={() => setMenuOpen(false)}>{hasSellerJourney?"Shop Manager":"Start selling"}</Link><button className="button button--secondary" type="button" onClick={()=>void logOut()}><Icon name="logout" size={18}/>Log out</button></div>:<Link className="button button--primary" href="/auth/login" onClick={() => setMenuOpen(false)}>Sign in</Link>}</div>}
+    {!!contextLinks.length && <nav className="marketplace-context-nav" aria-label={marketplaceName+" navigation"}><div className="page-container">{contextLinks.map(([label,href])=><Link key={href} href={href} className={navigationActive(pathname,href,contextLinks)?"is-active":""} aria-current={navigationActive(pathname,href,contextLinks)?"page":undefined}>{label}</Link>)}{(marketplaceName==="TROVE"||marketplaceName==="RELAY")&&<Link href={hasSellerJourney?sellerHref:"/become-a-seller"}>{hasSellerJourney?"Shop Manager":"Start Selling"}</Link>}</div></nav>}
+    {(pathname==="/dashboard"||pathname.startsWith("/account/"))&&<nav className="personal-context-nav" aria-label="Personal account"><div className="page-container">{personalLinks.map(([label,href])=><Link key={href} href={href} aria-current={navigationActive(pathname,href,personalLinks)?"page":undefined}>{label}</Link>)}</div></nav>}
+    {menuOpen && <div className="mobile-drawer" role="dialog" onKeyDown={event=>{if(event.key==="Escape"){setMenuOpen(false);document.querySelector<HTMLButtonElement>(".menu-toggle")?.focus();}}} aria-label="Navigation menu"><nav>{session&&personalLinks.filter(([,href])=>["/dashboard","/account/exchange-activity","/insights"].includes(href)).map(([label,href])=><Link key={href} href={href} onClick={()=>setMenuOpen(false)}>{label}</Link>)}<Link href="/search" onClick={()=>setMenuOpen(false)}>Search<Icon name="chevron" size={17}/></Link>{nav.map(([label, href]) => <Link key={label} href={href} onClick={() => setMenuOpen(false)}>{label}<Icon name="chevron" size={17}/></Link>)}{showForgeDashboard && <div className="mobile-forge-dashboard">{forgeDashboardLinks.map(([label, href]) => <Link key={href} href={href} className={forgeNavigationIsActive(pathname, href) ? "is-active" : ""} aria-current={forgeNavigationIsActive(pathname, href) ? "page" : undefined} onClick={() => setMenuOpen(false)}>{label}</Link>)}</div>}{session&&<><Link href="/account/saved" onClick={()=>setMenuOpen(false)}>Saved items<Icon name="chevron" size={17}/></Link><Link href="/account/reuse/listings" onClick={()=>setMenuOpen(false)}>My RELAY listings<Icon name="chevron" size={17}/></Link><Link href="/account/reuse/offers" onClick={()=>setMenuOpen(false)}>My RELAY offers<Icon name="chevron" size={17}/></Link><Link href="/cart" onClick={()=>setMenuOpen(false)}>Shopping cart<Icon name="chevron" size={17}/></Link><Link href="/account/orders" onClick={()=>setMenuOpen(false)}>My orders and transactions<Icon name="chevron" size={17}/></Link><Link href="/account/notifications" onClick={()=>setMenuOpen(false)}>Notifications<Icon name="chevron" size={17}/></Link><Link href={hasSellerJourney?sellerHref:"/become-a-seller"} onClick={()=>setMenuOpen(false)}>{hasSellerJourney?"Shop Manager":"Start selling"}<Icon name="chevron" size={17}/></Link><Link href="/account/profile" onClick={()=>setMenuOpen(false)}>My profile<Icon name="chevron" size={17}/></Link><Link href="/account/settings" onClick={()=>setMenuOpen(false)}>Account settings<Icon name="chevron" size={17}/></Link></>}{!session&&<Link href="/auth/register" onClick={()=>setMenuOpen(false)}>Sign up</Link>}</nav><label className="mobile-locality">Locality<select value={locality} onChange={event=>chooseLocality(event.target.value as Locality)}>{localities.map(item=><option key={item}>{item}</option>)}</select></label>{session?<div className="mobile-account-actions"><Link className="button button--primary" href={hasSellerJourney?sellerHref:"/become-a-seller"} onClick={() => setMenuOpen(false)}>{hasSellerJourney?"Shop Manager":"Start selling"}</Link><button className="button button--secondary" type="button" onClick={()=>void logOut()}><Icon name="logout" size={18}/>Log out</button></div>:<Link className="button button--primary" href="/auth/login" onClick={() => setMenuOpen(false)}>Sign in</Link>}</div>}
     <main id="main-content" tabIndex={-1}>{children}</main>
     <footer className="public-footer">
       <div className="public-footer__main">

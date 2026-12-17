@@ -294,6 +294,8 @@ public static partial class TaskExecutionEndpoints
                 notice.Parameters.AddWithValue("entityType",notificationEntityType);notice.Parameters.AddWithValue("entityId",entity!.Value);notice.Parameters.AddWithValue("link",$"/dashboard/tasks/work/{taskId}");
                 if(await notice.ExecuteNonQueryAsync(ct)==0)logger.LogWarning("FORGE notification skipped: controlled type {Type} is absent.",notificationType);
             }
+            if(operation=="complete")
+                await ForgePaymentEndpoints.Required(c,tx,taskId,g.AssignmentId,profile.AccountId,ct);
             await tx.CommitAsync(ct);return Results.Ok(new {id=entity??taskId,status=next,version=g.Version+1});
         }
         catch(PostgresException error) when(error.SqlState=="23505")

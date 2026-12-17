@@ -21,6 +21,7 @@ import {
 import { TaskExecutionFiles } from "./task-execution-files";
 import { WorkroomProgressPanel } from "./workroom-progress-panel";
 import { TaskFeedbackPanel } from "./task-feedback-panel";
+import { TaskPaymentPanel } from "./task-payment-panel";
 import type { WorkSubmission } from "@/types/tasks";
 import {
   RevisionHistory,
@@ -225,6 +226,7 @@ export function TaskWorkroomPage({ identifier }: { identifier: string }) {
           {error && <p className="field-error" role="alert">{error}</p>}
           <div className="workroom-layout">
             <main className="workroom-main">
+              <TaskPaymentPanel taskId={task.id}/>
               <WorkroomProgressPanel activity={room.activity} canPost={permissions?.canPostProgress ?? false} busy={busy} value={progress} onChange={setProgress}
                 onStart={permissions?.canStartWork ? async () => { setBusy(true); setError(""); const result=await changeWorkroom(task.id,"start",context.version); if(!result.ok)setError(result.message); setBusy(false); } : undefined}
                 onSave={async () => { if(busy)return; setBusy(true); setError(""); setNotice(""); const result=await changeWorkroom(task.id,"note",context.version,{message:progress}); if(result.ok){setProgress("");setNotice("Progress update saved. Both assignment participants can view it in the task timeline.");}else setError(result.message); setBusy(false); }}/>
@@ -480,7 +482,7 @@ export function TaskWorkroomPage({ identifier }: { identifier: string }) {
             <h2>Accept this submission?</h2><label>Publisher rating *<select value={completionRating} onChange={e=>setCompletionRating(Number(e.target.value))}><option value={0}>Choose a rating</option>{[1,2,3,4,5].map(v=><option value={v} key={v}>{v} stars</option>)}</select></label><label>Written feedback (optional)<textarea maxLength={2000} value={completionFeedback} onChange={e=>setCompletionFeedback(e.target.value)}/></label>
             <p>
               This confirms the deliverable meets the agreed scope and completes
-              the task. No payment is processed.
+              the task. You can then pay the agreed compensation through Safepay Sandbox in this workroom.
             </p>
             {error && (
               <p className="field-error" role="alert">

@@ -250,6 +250,7 @@ app.MapTaskPublisherEndpoints();
 app.MapTaskDiscoveryEndpoints();
 app.MapTaskProposalEndpoints();
 app.MapTaskExecutionEndpoints();
+app.MapForgePaymentEndpoints();
 app.MapTaskAnalyticsEndpoints();
 
 app.Run();

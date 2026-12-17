@@ -243,7 +243,7 @@ export function ReuseBrowser({ pathway = "professional" }: { pathway?: "professi
                 {pathway === "personal" ? "Find personal second-hand belongings near you. Contact the owner directly to arrange inspection and any transaction." : "Browse published products from professional RELAY shops with platform checkout and delivery."}
               </p>
             </div>
-            {pathway === "personal" ? <Link className="button button--primary" href="/account/reuse/listings/new">Post an Item</Link> : <span>Professional RELAY listings</span>}
+            {pathway === "personal" ? <div className="reuse-management__header-actions"><Link className="button button--primary" href="/account/reuse/listings/new">Post an Item</Link><Link className="button button--secondary" href="/account/reuse/listings">My Listings</Link></div> : <span>Professional RELAY listings</span>}
           </header>
           <form className="reuse-search reuse-search--browse" onSubmit={submit}>
             <label className="sr-only" htmlFor="reuse-browse-search">

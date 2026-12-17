@@ -1594,3 +1594,13 @@ Opening Buy Now or viewing a checkout quote does not create a reservation or cha
 ## BE-RUS-10 approved community extension (2026-12-16)
 
 RELAY now has two explicit selling pathways. Professional shops retain onboarding, seller authorization and the complete commercial purchase workflow. An ordinary active CONFLUMIX account may post a personal item directly in Community Listings without a shop or professional seller role. Community buyers contact the owner using only listing-specific methods the owner validates and explicitly consents to publish. Platform checkout, payments, reservations, structured offers, delivery and verified purchase reviews do not apply to community items. Draft, published, deactivated and owner-reported sold statuses remain distinct; owner-reported sold is not a verified completed transaction. Shared category definitions, Saved Items, reporting and evidence-limited fair market pricing are reused. The implementation and limits are in [BE-RUS-10 verification](../database/BE_RUS_10_VERIFICATION.md).
+
+
+### Shared notification state clarification — 2026-12-17
+
+The global bell badge represents unseen notifications, not all unread history. Presentation acknowledges explicit retrieved IDs with an authoritative server timestamp. Reading also marks seen; existing read history is preserved. Mark All as Read covers the authenticated user’s full existing unread history across pages and modes; an atomic server statement snapshot/cutoff excludes later arrivals. See [shared integration contract](../database/SHARED_NAVIGATION_NOTIFICATION_VERIFICATION.md).
+
+## Approved FORGE Sandbox payment refinement — 2026-12-17
+
+After the publisher accepts submitted work and completes the assigned task, the publisher may pay the immutable final agreed PKR compensation through the shared Safepay Sandbox infrastructure. Only the two assignment participants may read payment/history; only the publisher initiates/resumes. Proposal, selection, submission or redirect success alone is not payment. Persisted provider verification controls paid status; pending/uncertain attempts prevent duplicate setup, terminal unpaid sessions permit a safe retry, and verified payment cannot be paid again. This adds no escrow, wallet, payout, refund or production settlement. Shared FORGE notices link to the existing workroom. [Implementation evidence](../database/FORGE_SHARED_PAYMENT_VERIFICATION.md).
+

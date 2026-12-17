@@ -56,6 +56,8 @@ public sealed class SafepayEventWorker(
             await MarkEvent(connection,eventId,"ignored",ct);
             return;
         }
+        if (await ForgePaymentEndpoints.TryProcessWebhook(connection,safepay,tracker,eventId,ct))
+            return;
         if (await ReuseSafepayLifecycle.TryProcessWebhook(connection,safepay,tracker,eventId,ct))
             return;
         Guid attemptId;

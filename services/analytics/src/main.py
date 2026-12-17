@@ -5,6 +5,7 @@ from pydantic import BaseModel, Field
 from .publisher import publisher_summary
 from .discovery import DiscoverySummaryRequest, discovery_summary
 from .forge_insights import insights, proposal_summary
+from .forge_payments import payment_summary
 
 from .trove import BrowseRequest, ProductRequest, browse_analytics, product_analytics
 from .seller_dashboard import SellerDashboardRequest, seller_dashboard_analytics
@@ -22,6 +23,14 @@ app = FastAPI(
     version="0.1.0",
     description="Approved FORGE descriptive calculations on API-scoped records.",
 )
+
+class ForgePaymentsRequest(BaseModel):
+    assignments: list[dict] = Field(default_factory=list, max_length=10000)
+
+
+@app.post("/forge/payment-summary")
+def summarize_forge_payments(payload: ForgePaymentsRequest) -> dict:
+    return payment_summary(payload.assignments)
 
 
 @app.post("/v1/reuse/price-benchmark")

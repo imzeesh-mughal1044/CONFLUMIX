@@ -198,12 +198,12 @@ export const changeSellerTroveShipment=(id:string,input:{expectedStatus:string;n
     {method:"POST",body:JSON.stringify(input)});
 
 export type PersistedNotification={id:string;mode:string;type:string;title:string;body:string|null;
-  entityType:string|null;entityId:string|null;href:string|null;readAt:string|null;createdAt:string};
-export const listPersistedNotifications=(mode?:string,page=1)=>request<{items:PersistedNotification[];total:number;page:number;pageSize:number}>(
-  `/api/notifications?page=${page}&pageSize=30${mode?`&mode=${encodeURIComponent(mode)}`:""}`);
-export const getPersistedUnreadCount=()=>request<{count:number}>("/api/notifications/unread-count");
+  entityType:string|null;entityId:string|null;href:string|null;seenAt:string|null;readAt:string|null;createdAt:string};
+export const listPersistedNotifications=(mode?:string,page=1,unread=false,pageSize=30)=>request<{items:PersistedNotification[];total:number;page:number;pageSize:number}>(
+  `/api/notifications?page=${page}&pageSize=${pageSize}&unread=${unread}${mode?`&mode=${encodeURIComponent(mode)}`:""}`);
+export const getPersistedUnreadCount=()=>request<{count:number;unreadCount:number;unseenCount:number}>("/api/notifications/counts");
 export const markPersistedNotificationRead=(id:string)=>request<void>(`/api/notifications/${encodeURIComponent(id)}/read`,{method:"POST"});
-export const markAllPersistedNotificationsRead=()=>request<{updated:number}>("/api/notifications/read-all",{method:"POST"});
+export const markAllPersistedNotificationsRead=()=>request<{updated:number;cutoff:string}>("/api/notifications/read-all",{method:"POST"});
 export type SavedAddress={id:string;label:string|null;recipientName:string|null;contactEmail:string|null;
   contactPhone:string|null;line1:string;area:string|null;city:string|null;province:string|null;
   country:string;postalCode:string|null;landmark:string|null;deliveryInstructions:string|null;isDefault:boolean};
@@ -254,3 +254,5 @@ export type ReturnAnalysis={status:"no_data"|"insufficient_data"|"available";req
 export const getTroveReturnAnalysis=(filters:{reason?:string;from?:string;to?:string}={})=>{const p=new URLSearchParams();
   Object.entries(filters).forEach(([key,value])=>{if(value)p.set(key,value)});
   return request<ReturnAnalysis>(`/api/seller/trove/returns/analytics?${p}`)};
+
+export const acknowledgePersistedNotifications=(ids:string[])=>request<{updated:number}>("/api/notifications/seen",{method:"POST",body:JSON.stringify({ids})});

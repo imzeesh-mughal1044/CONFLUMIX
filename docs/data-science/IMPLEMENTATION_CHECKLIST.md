@@ -1,5 +1,9 @@
 # Data Science Enhancement Implementation Checklist
 
+## Shared UI-COM-001 / USER-01, USER-05–07 integration (2026-12-17)
+
+[x] Cross-referenced the local Blueprint and Data Science Enhancement DOCX. No new notification analytical computation is specified; unseen/unread counts are operational state only. [x] Existing marketplace insight entry points retained; no synthetic analytics, demand, sales, completed work or delivery claims introduced. [x] Python regression suite: 107 passed. [ ] HAVEN persisted event/ownership dependencies remain with its development group. Full shared-group completion is not claimed. [Evidence](../database/SHARED_NAVIGATION_NOTIFICATION_VERIFICATION.md).
+
 2026-12-14 RELAY checkout entry: [x] A quote or Buy Now click is not an order, reservation or completed sale and contributes no sales evidence. [x] Explicit holds and pending Safepay orders remain separate from delivered/completed transactions. [x] The seller order summary counts persisted order statuses; no synthetic draft order or new analytical measure was introduced. [Evidence](../database/BE_RUS_07_VERIFICATION.md).
 
 2026-12-13 RELAY tracking follow-up: [x] Seller shipment events and buyer timeline use persisted order/shipment records and keep `placed`, `delivered`, `completed` and payment states distinct. [x] No new analytical measure was added; a visible tracking milestone is not counted as a sale or fulfilled delivery until the corresponding persisted state exists. [ ] The existing completed-transaction analysis still depends on genuine eligible completed records. [Evidence](../database/BE_RUS_07_VERIFICATION.md).
@@ -237,3 +241,13 @@ The bounded COD test produced actual pending, cancelled and completed records wi
 - [x] Existing insufficient-data threshold remains; no historical observations were fabricated. The hosted community catalogue is empty after bounded test cleanup, so a populated community benchmark chart remains unverified.
 
 [BE-RUS-10 evidence](../database/BE_RUS_10_VERIFICATION.md).
+
+## FORGE payment integration (2026-12-17)
+
+- [x] TSM-07/08/09 and DS-04: existing budget/proposal/agreement/completion distinctions preserved; participant Studio payment summaries use persisted assignment/payment facts through the private API→Python path.
+- [x] Pandas/NumPy deduplication/state grouping separates completed agreed value from exact matching provider-verified Sandbox value; neither represents solver payout or production earnings. Empty/error/loading remain distinct.
+- [x] Numerical tests cover duplicates, unpaid/completed/mismatched amounts and empty strict JSON; full analytics suite 109 passed.
+- [ ] Genuine FORGE provider-paid cohort and production settlement evidence unavailable; no historical data fabricated.
+
+[Evidence](../database/FORGE_SHARED_PAYMENT_VERIFICATION.md).
+

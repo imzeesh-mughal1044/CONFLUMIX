@@ -1,5 +1,13 @@
 # Shared notification infrastructure handover — 2026-12-12
 
+## Current contract supersedes the historical 2026-12-12 section below (2026-12-17)
+
+See [shared integration verification](SHARED_NAVIGATION_NOTIFICATION_VERIFICATION.md) for the applied `20261216184408_shared_notification_seen_state` migration, seen/read semantics, counts, source audit and Faria handover. `POST /seen` accepts `{ids: UUID[]}` (1–50) for the presented batch. **`POST /read-all` takes no body and marks all existing unread notifications for the authenticated recipient as read and seen, across every marketplace and page.** It returns `{updated,cutoff}`. Filters, page numbers, client IDs and recipient identifiers do not constrain or authorize this global operation. Both shared UI actions use the authoritative account-wide unread count, including when the displayed page contains no unread rows. No batch-read action is retained.
+
+The global operation uses one PostgreSQL statement: a materialized `statement_timestamp()` boundary and a recipient-scoped conditional UPDATE over its MVCC snapshot. Only visible unread rows with `created_at <= cutoff` qualify. Notifications inserted or committed after that statement's snapshot remain unread/unseen even if their producer transaction began earlier and their created_at predates the cutoff. Newly read timestamps use the returned server cutoff; prior seen timestamps and already-read rows are preserved. A repeated request with no intervening arrivals updates zero rows. Each later click starts a new operation and can include intervening arrivals.
+
+GET items include seenAt; GET /counts returns unreadCount/unseenCount plus compatibility count. Historical read_at is preserved. Null-mode task submission/completion/price-confirmation records classify as FORGE without overriding explicit modes. Producers leave seen/read null and use a deterministic event-instance key in the existing transaction. No schema migration, privilege expansion or producer change was required for this refinement. Successful mutations refresh the shared snapshot and broadcast invalidation; failed requests retain persisted state and expose retry.
+
 ## Source and contract
 
 `app.notification` remains the single private notification table. `recipient_user_id` references `app.app_user(id)`; `type_code` references `ref.notification_type(code)`. `read_at` is the durable read marker. `mode`, `deep_link`, `entity_type`, `entity_id`, `dedupe_key` and `created_at` are existing columns. Existing indexes cover recipient plus creation time, unread recipient rows and recipient plus mode; a partial unique index covers `(recipient_user_id,dedupe_key)` when the key is present. No schema migration or browser table grant was added in this integration.
@@ -11,7 +19,7 @@
 | `GET /api/notifications` | Optional `page` 1–10000, `pageSize` 1–50, `mode` `trove`, `reuse`, `forge`, `haven`, `account` | `{items,total,page,pageSize}`; each item has `id,mode,type,title,body,entityType,entityId,href,readAt,createdAt` |
 | `GET /api/notifications/unread-count` | None | `{count}` across all modes |
 | `POST /api/notifications/{id}/read` | GUID path ID, no body | 204 for an owned notification, including an already-read one; 404 otherwise |
-| `POST /api/notifications/read-all` | No body | `{updated}` unread rows changed for this recipient only |
+| `POST /api/notifications/read-all` | No body | `{updated,cutoff}` all existing unread rows changed for this recipient at the statement snapshot |
 
 The list orders by `(created_at DESC,id DESC)` and uses bounded offset pagination. Query cost depends on PostgreSQL's index plan and offset; the API caps page and size. The unread query uses the partial unread index. Read updates are idempotent; SQL scopes each mutation to `recipient_user_id`.
 
@@ -32,3 +40,12 @@ The API built with zero warnings in isolated output. Authenticated demo account 
 Port 5000 initially held an older CONFLUMIX API process. After verifying its executable path, it was stopped with the approved elevated process control and replaced by this build. Authenticated list/count reads on the restarted port 5000 returned 200 with 7 records and 3 unread. The temporary port 5001 test instance was stopped. No migration, privilege change or marketplace producer rewrite was performed.
 
 Final service check: Next.js `localhost:3000/account/notifications` 200, ASP.NET Core `localhost:5000/health` 200, FastAPI `localhost:8000/health` 200. Ports 3000, 5000 and 8000 are listening; 5001 is free. Frontend typecheck and production build passed; lint passed with four pre-existing warnings outside this integration.
+
+Later arrivals are excluded from the bulk read operation. Their existing independent presentation/seen acknowledgement still applies if the open dropdown or history subsequently displays them; being displayed does not mark them read.
+
+2026-12-17 global-read acceptance passed: three-page/two-marketplace retrieval, full-recipient isolation, blocked-update concurrent arrivals (including late commit from an older transaction), reauthentication, repeat-operation idempotence, both UI entry points and two-tab synchronization. All 69 technical fixtures were removed; no schema migration or privilege change was needed. Detailed evidence is in the shared verification document.
+
+## FORGE payment producers — 2026-12-17
+
+The shared pipeline now accepts explicit FORGE `forge_payment_required`, `forge_payment_verified` and `forge_payment_failed` events. Transactional recipient/event deduplication and existing workroom links are used. Seen/read defaults, account-wide atomic Mark All as Read cutoff, recipient isolation, pagination and cross-tab store are unchanged. Technical payment-test notices were removed; the retained genuine acceptance task has its publisher completion notice. [Payment verification](FORGE_SHARED_PAYMENT_VERIFICATION.md).
+

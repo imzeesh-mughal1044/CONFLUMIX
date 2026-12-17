@@ -265,3 +265,13 @@ The project lead approved Community Listings as the ordinary-account pathway wit
 
 
 
+
+
+## Shared notification/navigation checkpoint (2026-12-17)
+
+`app.notification.seen_at` is persisted separately from `read_at` (hosted migration 20261216184408). Bell badges count unseen. Seen acknowledgement uses explicit retrieved IDs, 1–50. Mark All as Read covers all existing unread records for the authenticated recipient using an atomic server statement snapshot/cutoff; reading implies seen. Preserve existing recipient ownership, historical read state, explicit marketplace modes and producer event keys. `PublicShell` and `services/shared-navigation.ts` own the shared/contextual navigation; HAVEN organization/request/handovers routes remain unavailable dependencies, not links to invent. See [shared verification](docs/database/SHARED_NAVIGATION_NOTIFICATION_VERIFICATION.md) and [route matrix](docs/SHARED_NAVIGATION_ROUTE_MATRIX.md). This slice does not complete all BE-SHR groups.
+
+## FORGE shared Sandbox payment checkpoint (2026-12-17)
+
+Hosted migration `20261217173155` adds private assignment-aware shared payment constraints. Completed accepted FORGE assignments use the existing shared Safepay adapter, single signed receiver, worker, reporter, workroom controls, history and explicit notices; no merchandise order, escrow, wallet or payout. Participant Python summaries distinguish contract values from verified Sandbox payment. Technical reporter/concurrency/security and regression tests passed; real FORGE card submission/provider callback remain manual acceptance and must not be claimed. No new payment/refund/Git operation was initiated. See [verification](docs/database/FORGE_SHARED_PAYMENT_VERIFICATION.md).
+

@@ -1,5 +1,9 @@
 # CONFLUMIX Backend Flow
 
+## Shared notification seen/read API (2026-12-17)
+
+Bearer-authenticated recipient-scoped GET list/counts and POST seen/read/read-all reuse `app.notification`. Seen acknowledgement requires 1–50 explicit IDs. Global read-all takes no body and atomically updates all existing unread records for the authenticated recipient across filters/pages, excluding arrivals after its statement snapshot/cutoff. Hosted migration `20261216184408` adds seen_at, historical-read backfill, read-implies-seen constraint and unseen index. No new grant or marketplace producer rewrite. [Verification](database/SHARED_NAVIGATION_NOTIFICATION_VERIFICATION.md).
+
 ## RELAY direct checkout boundary (2026-12-14)
 
 `ReuseCheckoutEndpoints` accepts either a buyer-owned reservation or an active professional listing. A listing quote is read only. Direct confirmation rechecks buyer, stock, shipping, payment and total in a serializable transaction, then creates and consumes the required internal reservation atomically with the order. The order list now includes shipment status and full-dataset total for seller sections. No schema, new payment engine or browser database grant was added. See [verification](database/BE_RUS_07_VERIFICATION.md).
@@ -316,3 +320,8 @@ The API owns private RELAY event writes and seller-scoped bounded reads. Cart ad
 ## BE-RUS-10 individual selling (2026-12-16)
 
 The account listing API resolves an active user from the JWT and uses `owner_user_id`; professional listing writes retain seller profile, participation, store and category authorization. Community publication validates platform category/required attributes, location, cover photo and consented contact. Public detail discloses only selected contact fields from the private table for active community listings. The private `product-media` bucket now accepts owner-scoped MP4 alongside images; the API verifies MIME/signature and proxies eligible media. Existing saved-item uniqueness and private moderation records are reused. Professional cart/reservation/offer endpoints reject community IDs. Owner-reported Sold does not create a transaction. BE-RUS-08 benchmark reads community asking prices with pathway labels and verified professional completed sale prices separately. Hosted migration versions, test results and limits: [BE-RUS-10](database/BE_RUS_10_VERIFICATION.md).
+
+### FORGE shared payment boundary (2026-12-17)
+
+Authenticated `GET /api/tasks/{taskId}/payment` and bodyless `POST .../checkout|verify` resolve the publisher/solver and persisted completed assignment. Row locks and a unique unresolved-attempt index prevent duplicate setup; exact PKR minor units come from final agreed compensation. Shared setup/hosted checkout/reporter and the single signed receiver feed domain reconciliation, not browser callbacks. Completion/verified/terminal-unpaid notices are transactionally deduplicated. Participant-only `GET /api/tasks/analytics/payments?role=publisher|solver` extracts bounded private records to Python `/forge/payment-summary`. [Contract, migration and evidence](database/FORGE_SHARED_PAYMENT_VERIFICATION.md).
+

@@ -1,5 +1,9 @@
 # CONFLUMIX Security Implementation Tracker
 
+## Shared notification integration checkpoint (2026-12-17)
+
+Verified: active account/JWT-derived recipient, parameterized ID-array mutations, safe internal links, 1–50 batch bounds, idempotence, other-account 404/no-op, no browser table grants and no read-without-seen records. Runtime roles/default privileges/Storage policies were not broadened. Existing Supabase advisor warnings remain: mutable search_path on promotion validation, pg_trgm in public and disabled leaked-password protection; these are outside this change. [Verification](../database/SHARED_NAVIGATION_NOTIFICATION_VERIFICATION.md).
+
 ## RELAY fulfillment visibility (2026-12-13)
 
 Seller and buyer order pages share a UI panel but use separate participant-scoped tracking API paths. Seller changes require the existing payment state, order state, expected shipment status and version; buyer updates are read only. Authenticated cross-role reads returned 404, and buyer JSON omitted delivery contact/address. No permission or schema change. [Evidence](../database/BE_RUS_07_VERIFICATION.md).
@@ -384,3 +388,13 @@ Opening checkout is read only. The server validates the buyer and listing/paymen
 - [ ] Playable MP4 and populated community detail need manual browser acceptance with a genuine fixture. Full moderation-case handling follows shared governance.
 
 [BE-RUS-10 verification](../database/BE_RUS_10_VERIFICATION.md).
+
+### FORGE shared Sandbox payment — 2026-12-17
+
+- [x] Hosted private assignment scope, immutable amount/parties, exact attempt FK and unresolved-attempt uniqueness; no browser grants or Storage change.
+- [x] Authenticated participant isolation, publisher-only initiation, body/query tampering rejection, unavailable/cancelled eligibility rejection; signed synthetic replay and simulated reporter mismatch/stale/idempotence checks.
+- [x] Eight concurrent simulated-provider checkouts created one tracker; pending resume, terminal retry and confirmed repeat prevention passed.
+- [ ] Genuine FORGE test-card submission and provider-originated callback remain manual acceptance; no new payment was initiated.
+
+[Evidence](../database/FORGE_SHARED_PAYMENT_VERIFICATION.md).
+

@@ -1,5 +1,9 @@
 # CONFLUMIX Frontend Flow
 
+## Shared navigation and notification state (2026-12-17)
+
+The bell counts unseen records; opening acknowledges retrieved IDs without reading them. Reading persists before navigation. Mark All as Read updates the authenticated user’s full existing unread history across pages/modes at an atomic server cutoff, and both buttons use the account-wide unread count. History supports All/Unread/mode filters and bounded pages. One shared snapshot polls on active tabs and broadcasts invalidation. PublicShell renders the shared navigation definitions, RELAY Community exposes My Listings/Post an Item, and HAVEN has only existing contextual destinations. [Contracts and evidence](database/SHARED_NAVIGATION_NOTIFICATION_VERIFICATION.md).
+
 ## RELAY purchase entry and seller orders (2026-12-14)
 
 `/reuse/[itemId]` separates Buy Now (non-holding checkout), a 24-hour explicit reservation, Add to Cart and price negotiation. The detail no longer links to price benchmark. Cart checkout also opens a non-holding quote. A reservation or accepted offer still enters checkout with its reservation ID. The RELAY seller order list uses TROVE-style status sections, search, sort, table and mobile cards; the backend supplies full-dataset section counts. Delivery completion is shown as a completed order. See [verification](database/BE_RUS_07_VERIFICATION.md).
@@ -333,3 +337,8 @@ The existing seller analytics API feeds Recharts area, donut, category-column an
 ## BE-RUS-10 community flow (2026-12-16)
 
 `/reuse` presents Shop Pre-Owned and Explore Community. Professional discovery stays at `/reuse/browse`; personal discovery uses `/reuse/community` with the same card and filter system plus pathway and location filters. Ordinary signed-in accounts post and edit at `/account/reuse/listings/new` and `/account/reuse/listings/[itemId]/edit`; My Listings is `/account/reuse/listings`. The shared form loads parent RELAY categories, platform attributes and optional profile city/area suggestion, then saves a private draft or publishes through the account API. The shared detail page selects direct contact and a privacy notice for community records, while professional commerce actions remain conditional on the professional pathway. Saved Items labels and filters both RELAY types. [Evidence](database/BE_RUS_10_VERIFICATION.md).
+
+### FORGE post-completion payment (2026-12-17)
+
+TSM-07/08 → existing TSM-10 workroom → participant-only payment status/history. After publisher acceptance/completion, only the publisher can initiate or resume shared Safepay Sandbox checkout for persisted final compensation. The task return marker requests server verification; browser success parameters cannot mark paid. Polling/focus refresh synchronizes authoritative state, with overlapping polls suppressed. TSM-11/12 execution and shared notification navigation are retained. [Evidence and manual acceptance](database/FORGE_SHARED_PAYMENT_VERIFICATION.md).
+
