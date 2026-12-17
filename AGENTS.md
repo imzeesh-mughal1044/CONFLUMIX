@@ -264,6 +264,9 @@ Professional RELAY sellers use the shared TROVE shipping, COD and Safepay Sandbo
 The project lead approved Community Listings as the ordinary-account pathway within RELAY, separate from professional shop commerce. Community items use direct owner contact after listing-specific consent; new community cart, structured offers, reservations, payment, shipping, orders and verified reviews are excluded. Existing professional RELAY functionality remains. Owner-reported Sold is a listing state, not verified revenue or a completed transaction. The applied private contact/location/media migration, current routes, authorization tests and limits are in [BE-RUS-10 verification](docs/database/BE_RUS_10_VERIFICATION.md). Earlier BE-RUS-05 descriptions of personal structured negotiations are historical for new community listing creation; preserve legacy record history without creating new personal offers.
 
 
+The project lead approved Community Listings as the ordinary-account pathway within RELAY, separate from professional shop commerce. Community items use direct owner contact after listing-specific consent; new community cart, structured offers, reservations, payment, shipping, orders and verified reviews are excluded. Existing professional RELAY functionality remains. Owner-reported Sold is a listing state, not verified revenue or a completed transaction. The applied private contact/location/media migration, current routes, authorization tests and limits are in [BE-RUS-10 verification](docs/database/BE_RUS_10_VERIFICATION.md). Earlier BE-RUS-05 descriptions of personal structured negotiations are historical for new community listing creation; preserve legacy record history without creating new personal offers.
+
+
 
 
 

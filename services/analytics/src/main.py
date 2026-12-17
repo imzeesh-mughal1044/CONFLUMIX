@@ -38,6 +38,11 @@ def reuse_price_benchmark(payload: BenchmarkRequest) -> dict:
     return analyze_reuse_benchmark(payload)
 
 
+@app.post("/v1/reuse/price-benchmark")
+def reuse_price_benchmark(payload: BenchmarkRequest) -> dict:
+    return analyze_reuse_benchmark(payload)
+
+
 @app.post("/v1/reuse/browse-analysis")
 def reuse_browse_analysis(payload: ReuseBrowseRequest) -> dict:
     return analyze_reuse_browse(payload)

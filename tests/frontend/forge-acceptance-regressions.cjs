@@ -142,6 +142,7 @@ Module._load=function(id,parent,isMain){
   if(id==="react"&&parent.filename.endsWith("public-shell.tsx"))return {...React,useState:initial=>{
     const current=shellState++;return React.useState(current===0?shellDrawer:initial===null?shellSession:initial);
   }};
+  if(id.startsWith("@/"))return loadModule.call(this,path.join(web,"src",id.slice(2)),parent,isMain);
   return loadModule.call(this,id,parent,isMain);
 };
 let PublicShell;

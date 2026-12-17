@@ -1,9 +1,5 @@
 # Data Science Enhancement Implementation Checklist
 
-## Shared UI-COM-001 / USER-01, USER-05–07 integration (2026-12-17)
-
-[x] Cross-referenced the local Blueprint and Data Science Enhancement DOCX. No new notification analytical computation is specified; unseen/unread counts are operational state only. [x] Existing marketplace insight entry points retained; no synthetic analytics, demand, sales, completed work or delivery claims introduced. [x] Python regression suite: 107 passed. [ ] HAVEN persisted event/ownership dependencies remain with its development group. Full shared-group completion is not claimed. [Evidence](../database/SHARED_NAVIGATION_NOTIFICATION_VERIFICATION.md).
-
 2026-12-14 RELAY checkout entry: [x] A quote or Buy Now click is not an order, reservation or completed sale and contributes no sales evidence. [x] Explicit holds and pending Safepay orders remain separate from delivered/completed transactions. [x] The seller order summary counts persisted order statuses; no synthetic draft order or new analytical measure was introduced. [Evidence](../database/BE_RUS_07_VERIFICATION.md).
 
 2026-12-13 RELAY tracking follow-up: [x] Seller shipment events and buyer timeline use persisted order/shipment records and keep `placed`, `delivered`, `completed` and payment states distinct. [x] No new analytical measure was added; a visible tracking milestone is not counted as a sale or fulfilled delivery until the corresponding persisted state exists. [ ] The existing completed-transaction analysis still depends on genuine eligible completed records. [Evidence](../database/BE_RUS_07_VERIFICATION.md).
@@ -234,20 +230,3 @@ The bounded COD test produced actual pending, cancelled and completed records wi
 2026-12-15 BE-RUS-09 follow-up: [x] Python event trend, category/product count, Pakistan-local heatmap and distinct account-product progression calculations with numerical tests. [x] Confirmed seller-linked item transitions are counted without fabricated history. [ ] Hosted event persistence and real cohort validation await the private migration and Supabase MCP. Historical events are not backfilled. [Evidence](../database/BE_RUS_09_VERIFICATION.md).
 
 2026-12-16 BE-RUS-09 acceptance: [x] Hosted prospective view/cart/checkout persistence and genuine account-product cohort verified; temporary events cleaned. [x] 56 Python tests passed. [x] Seven analytics tabs checked at five widths. [ ] Historical events and confirmed lifecycle transitions are absent; BE-SHR-05 transition creation remains deferred. [Evidence](../database/BE_RUS_09_VERIFICATION.md).
-## BE-RUS-10 community pricing boundary (2026-12-16)
-
-- [x] Existing BE-RUS-08 Python benchmark remains the only price-analysis engine. Public active community and professional asking prices enter comparable selection with a visible pathway label; only settled completed professional merchandise prices enter completed-price evidence.
-- [x] Owner-reported Sold creates no verified sale, revenue, payment, lifecycle transition or seller analytics row. No individual commercial analytics dashboard was added.
-- [x] Existing insufficient-data threshold remains; no historical observations were fabricated. The hosted community catalogue is empty after bounded test cleanup, so a populated community benchmark chart remains unverified.
-
-[BE-RUS-10 evidence](../database/BE_RUS_10_VERIFICATION.md).
-
-## FORGE payment integration (2026-12-17)
-
-- [x] TSM-07/08/09 and DS-04: existing budget/proposal/agreement/completion distinctions preserved; participant Studio payment summaries use persisted assignment/payment facts through the private API→Python path.
-- [x] Pandas/NumPy deduplication/state grouping separates completed agreed value from exact matching provider-verified Sandbox value; neither represents solver payout or production earnings. Empty/error/loading remain distinct.
-- [x] Numerical tests cover duplicates, unpaid/completed/mismatched amounts and empty strict JSON; full analytics suite 109 passed.
-- [ ] Genuine FORGE provider-paid cohort and production settlement evidence unavailable; no historical data fabricated.
-
-[Evidence](../database/FORGE_SHARED_PAYMENT_VERIFICATION.md).
-

@@ -71,7 +71,7 @@ public static partial class TaskExecutionEndpoints
                 'budget',t.budget_amount,'budgetType',t.budget_type,'currency',t.currency,
                 'deadline',t.deadline,'publishedAt',t.published_at,'createdAt',t.created_at,'updatedAt',t.updated_at,'status',t.status,'version',t.version,
                 'category',c.name,'arrangement',t.arrangement,'locality',l.name,
-                'skills',COALESCE((SELECT jsonb_agg(s.name ORDER BY s.name) FROM app.task_skill ts JOIN ref.skill s ON s.id=ts.skill_id WHERE ts.task_id=t.id),'[]'),
+                'skills',COALESCE((SELECT jsonb_agg(s.name ORDER BY s.name) FROM app.task_required_skill s WHERE s.task_id=t.id),'[]'),
                 'ownerName',COALESCE(owner.display_name,'Task owner'),
                 'solverName',COALESCE(solver.display_name,'Selected solver'),
                 'proposal',jsonb_build_object('id',p.id,'approach',p.approach,'experience',p.experience,
@@ -283,19 +283,7 @@ public static partial class TaskExecutionEndpoints
                 await activity.ExecuteNonQueryAsync(ct);
             }
             if(notificationType is not null)
-            {
-                await using var notice=c.CreateCommand();notice.Transaction=tx;notice.CommandText="""
-                    INSERT INTO app.notification(recipient_user_id,type_code,title,body,entity_type,entity_id,deep_link)
-                    SELECT @recipient,@type,@title,@body,@entityType,@entityId,@link
-                    WHERE EXISTS(SELECT 1 FROM ref.notification_type WHERE code=@type);
-                    """;
-                notice.Parameters.AddWithValue("recipient",recipient);notice.Parameters.AddWithValue("type",notificationType);
-                notice.Parameters.AddWithValue("title",eventType switch {"work_submitted"=>"Deliverable submitted","work_resubmitted"=>"Revised deliverable submitted","revision_requested"=>"Revision requested",_=>"Task completed"});notice.Parameters.AddWithValue("body","There is an update in your FORGE workroom.");
-                notice.Parameters.AddWithValue("entityType",notificationEntityType);notice.Parameters.AddWithValue("entityId",entity!.Value);notice.Parameters.AddWithValue("link",$"/dashboard/tasks/work/{taskId}");
-                if(await notice.ExecuteNonQueryAsync(ct)==0)logger.LogWarning("FORGE notification skipped: controlled type {Type} is absent.",notificationType);
-            }
-            if(operation=="complete")
-                await ForgePaymentEndpoints.Required(c,tx,taskId,g.AssignmentId,profile.AccountId,ct);
+                await NotifyExecution(c,tx,recipient,notificationType,eventType,notificationEntityType,entity!.Value,taskId,logger,ct);
             await tx.CommitAsync(ct);return Results.Ok(new {id=entity??taskId,status=next,version=g.Version+1});
         }
         catch(PostgresException error) when(error.SqlState=="23505")
@@ -312,6 +300,20 @@ public static partial class TaskExecutionEndpoints
     {
         q.Parameters.AddWithValue("task",task);q.Parameters.AddWithValue("assignment",gate.AssignmentId);q.Parameters.AddWithValue("proposal",gate.ProposalId);q.Parameters.AddWithValue("actor",actor);
     }
+    private static async Task NotifyExecution(NpgsqlConnection c,NpgsqlTransaction tx,Guid recipient,string notificationType,string eventType,string entityType,Guid entityId,Guid taskId,ILogger logger,CancellationToken ct)
+    {
+                await using var reference=c.CreateCommand();reference.Transaction=tx;
+                reference.CommandText="SELECT EXISTS(SELECT 1 FROM ref.notification_type WHERE code=@type);";
+                reference.Parameters.AddWithValue("type",notificationType);
+                if((bool)(await reference.ExecuteScalarAsync(ct))!)
+                    await NotificationEndpoints.Add(c,tx,recipient,"forge",notificationType,
+                        eventType switch {"work_submitted"=>"Deliverable submitted","work_resubmitted"=>"Revised deliverable submitted","revision_requested"=>"Revision requested",_=>"Task completed"},
+                        eventType switch {"work_submitted"=>"The selected solver submitted work for your review.","work_resubmitted"=>"The selected solver submitted a revised deliverable for your review.","revision_requested"=>"The publisher requested changes to your submitted deliverable.",_=>"The publisher accepted your deliverable and marked the task complete."},
+                        entityType,entityId,$"/dashboard/tasks/work/{taskId}",
+                        $"forge:{notificationType}:{entityType}:{entityId:D}",ct);
+                else logger.LogWarning("FORGE notification skipped: controlled type {Type} is absent.",notificationType);
+    }
+
     private static async Task<int> Execute(NpgsqlConnection c,NpgsqlTransaction tx,string sql,Guid task,ExecutionGate g,Guid actor,CancellationToken ct)
     {
         await using var q=c.CreateCommand();q.Transaction=tx;q.CommandText=sql;AddGate(q,task,g,actor);return await q.ExecuteNonQueryAsync(ct);
