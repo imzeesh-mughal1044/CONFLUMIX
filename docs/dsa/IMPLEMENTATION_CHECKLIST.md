@@ -1,5 +1,9 @@
 # DSA implementation checklist
 
+## BE-SHR-02/shared navigation (2026-12-17)
+
+[x] Explicit ID batch distinct/set membership: average O(k) application time/space for k<=50; PostgreSQL ANY lookup remains indexed/plan-dependent. [x] Recipient/time ordering and bounded offset pagination; deep-page cost grows with skipped rows, not O(1). [x] Existing unique recipient/dedupe B-tree guards repeated event delivery; no duplicate groups in hosted postflight. [x] Route hierarchy uses segment-aware prefix matching and more-specific precedence, O(n² * L) for bounded menu n and path length L. [x] Subscriber Set and account generations prevent stale publication; polling coalesces requests. [x] Tests cover actual state/route behavior; no artificial algorithms. [Evidence](../database/SHARED_NAVIGATION_NOTIFICATION_VERIFICATION.md).
+
 ## Shared notification integration (2026-12-12)
 
 The API uses a bounded `(created_at DESC,id DESC)` database sort with offset pagination (`pageSize` at most 50), recipient/mode predicates and indexed unread counting. Client polling uses one subscriber set and a generation counter to reject stale account results; update notification cost is O(s) for `s` mounted subscribers. No custom ranking or fabricated event stream was introduced. [Evidence](../database/SHARED_NOTIFICATION_HANDOVER.md).

@@ -2423,3 +2423,13 @@ The current implementation uses browser-local prototype persistence. These check
 
 ## BE-NPM-08 refinement technical contract (2026-12-10)
 Additive hosted migration `20261210180000_be_npm_08_fulfillment_notifications.sql` extends `app.notification`, `app.user_address` and `app.sales_order`, and adds private shipping and shipment tables. ASP.NET enforces owner-scoped REST access and order/shipment state, PostgreSQL enforces unique event and shipment identity, and Next.js renders quote, address, notification and tracking views. Safepay reporter/webhook recovery remains the only digital settlement authority. See [technical details](database/BE_NPM_08_REFINEMENT.md).
+
+
+### Implemented shared notification contract — 2026-12-17
+
+The current recipient-scoped `/api/notifications` contract, hosted seen-state migration, batch synchronization and navigation integration supersede earlier proposed notification sketches for this slice. [API and evidence](database/SHARED_NAVIGATION_NOTIFICATION_VERIFICATION.md). No entire BE-SHR group is marked complete.
+
+## Implemented FORGE shared payment extension — 2026-12-17
+
+Migration `20261217173155_forge_shared_payments.sql` extends shared private payments with assignment references, exact immutable amount snapshots, composite attempt FK and unresolved-attempt uniqueness. The authenticated ASP.NET assignment payment routes use row-locked persisted completion eligibility and the existing shared Safepay adapter/receiver/worker. React workroom controls and participant Python summaries use these APIs. Redirect parameters cannot confirm payment. No separate gateway, browser DB grants, merchandise orders, payout or escrow were introduced. [Detailed contract and verification](database/FORGE_SHARED_PAYMENT_VERIFICATION.md).
+

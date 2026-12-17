@@ -128,6 +128,7 @@ Module._load=function(id,parent,isMain){
   if(id==="next/link")return {__esModule:true,default:({href,children,...props})=>React.createElement("a",{href,...props},children)};
   if(id==="next/image")return {__esModule:true,default:({priority,unoptimized,...props})=>React.createElement("img",props)};
   if(id==="@/lib/auth")return {authConfigured:false,authSessionEvent:"auth-test"};
+  if(id==="@/services/shared-navigation")return require(path.join(web,"src/services/shared-navigation.ts"));
   if(id==="@/services/forge-navigation-policy")return require(path.join(web,"src/services/forge-navigation-policy.ts"));
   if(id==="../tasks/forge-navigation-state"&&parent.filename.endsWith("public-shell.tsx"))return {ForgeNavigationContext:React.createContext(null),useForgeNavigationState:()=>({state:shellRoles,retry:noop})};
   if(id==="@/data/marketplace")return {localities:["DHA Phase 6"]};
@@ -164,7 +165,7 @@ for(const roles of [{status:"ready",publisher:false,solver:false},{status:"ready
     if(drawer){const mobile=html.match(/<div class="mobile-forge-dashboard">([\s\S]*?)<\/div>/)[1];assert.deepEqual([...mobile.matchAll(/href="([^"]+)"/g)].map(match=>match[1]),entries.map(entry=>entry[1]));}
     assert.ok(html.includes("My Dashboard"));
   }else assert.ok(!html.includes("My Dashboard"));
-  for(const href of ["/tasks/browse","/tasks/new","/dashboard/tasks/posted","/dashboard/tasks/proposals"])assert.ok(!html.includes(`href="${href}"`),`${pathname}: marketplace actions/leaf dashboards excluded from dropdown`);
+  for(const href of ["/tasks/browse","/tasks/new","/dashboard/tasks/posted","/dashboard/tasks/proposals"])assert.ok(!(html.match(/<nav aria-label="FORGE dashboards">([\s\S]*?)<\/nav>/)?.[1]??"").includes(`href="${href}"`),`${pathname}: marketplace actions/leaf dashboards excluded from Studio dropdown`);
   shellCases++;
 }
 console.log(`PASS: ${shellCases} shared-navbar session/context/drawer render cases including FORGE, other marketplaces, guests and similar-prefix isolation. Controlled state, not signed-in/browser layout acceptance.`);

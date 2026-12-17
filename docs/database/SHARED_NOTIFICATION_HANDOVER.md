@@ -1,4 +1,12 @@
-# Shared notification infrastructure handover — 2026-12-12
+# Shared notification infrastructure handover â€” 2026-12-12
+
+## Current contract supersedes the historical 2026-12-12 section below (2026-12-17)
+
+See [shared integration verification](SHARED_NAVIGATION_NOTIFICATION_VERIFICATION.md) for the applied `20261216184408_shared_notification_seen_state` migration, seen/read semantics, counts, source audit and Faria handover. `POST /seen` accepts `{ids: UUID[]}` (1â€“50) for the presented batch. **`POST /read-all` takes no body and marks all existing unread notifications for the authenticated recipient as read and seen, across every marketplace and page.** It returns `{updated,cutoff}`. Filters, page numbers, client IDs and recipient identifiers do not constrain or authorize this global operation. Both shared UI actions use the authoritative account-wide unread count, including when the displayed page contains no unread rows. No batch-read action is retained.
+
+The global operation uses one PostgreSQL statement: a materialized `statement_timestamp()` boundary and a recipient-scoped conditional UPDATE over its MVCC snapshot. Only visible unread rows with `created_at <= cutoff` qualify. Notifications inserted or committed after that statement's snapshot remain unread/unseen even if their producer transaction began earlier and their created_at predates the cutoff. Newly read timestamps use the returned server cutoff; prior seen timestamps and already-read rows are preserved. A repeated request with no intervening arrivals updates zero rows. Each later click starts a new operation and can include intervening arrivals.
+
+GET items include seenAt; GET /counts returns unreadCount/unseenCount plus compatibility count. Historical read_at is preserved. Null-mode task submission/completion/price-confirmation records classify as FORGE without overriding explicit modes. Producers leave seen/read null and use a deterministic event-instance key in the existing transaction. No schema migration, privilege expansion or producer change was required for this refinement. Successful mutations refresh the shared snapshot and broadcast invalidation; failed requests retain persisted state and expose retry.
 
 ## Source and contract
 
@@ -8,10 +16,10 @@
 
 | Route | Request | Response |
 | --- | --- | --- |
-| `GET /api/notifications` | Optional `page` 1–10000, `pageSize` 1–50, `mode` `trove`, `reuse`, `forge`, `haven`, `account` | `{items,total,page,pageSize}`; each item has `id,mode,type,title,body,entityType,entityId,href,readAt,createdAt` |
+| `GET /api/notifications` | Optional `page` 1â€“10000, `pageSize` 1â€“50, `mode` `trove`, `reuse`, `forge`, `haven`, `account` | `{items,total,page,pageSize}`; each item has `id,mode,type,title,body,entityType,entityId,href,readAt,createdAt` |
 | `GET /api/notifications/unread-count` | None | `{count}` across all modes |
 | `POST /api/notifications/{id}/read` | GUID path ID, no body | 204 for an owned notification, including an already-read one; 404 otherwise |
-| `POST /api/notifications/read-all` | No body | `{updated}` unread rows changed for this recipient only |
+| `POST /api/notifications/read-all` | No body | `{updated,cutoff}` all existing unread rows changed for this recipient at the statement snapshot |
 
 The list orders by `(created_at DESC,id DESC)` and uses bounded offset pagination. Query cost depends on PostgreSQL's index plan and offset; the API caps page and size. The unread query uses the partial unread index. Read updates are idempotent; SQL scopes each mutation to `recipient_user_id`.
 
@@ -68,5 +76,5 @@ CLI OAuth registration is visible for the correct project, but this conversation
 
 This session exposes no Supabase MCP tools, although read-only CLI/config metadata still shows the correct enabled OAuth registration. Current project/SQL/history/migration access is unverified; no current initialization error is available. Approved migration and all implementation work remain preserved, with no database changes or updated API activation. Current 3000/5000/8000 service probes failed and no listeners were found; previous healthy-service evidence is historical. Latest source matches the passing frontend/API candidates. See the restart recheck in FORGE_NOTIFICATION_INTEGRATION_20261213.md for the required /mcp-status next step and unchanged deployment gates.
 
-### FORGE hosted activation � 15 December 2026 (supersedes deployment blockers)
+### FORGE hosted activation — 15 December 2026 (supersedes deployment blockers)
 Approved three-code migration deployed via MCP as 20261215171445_forge_price_notification_types; local SQL renamed to match hosted version, no remote-history rewrite. All codes/defaults verified. Historical 15 notifications remain unread and full-row fingerprint afc93d105616b109b1dc0f80dcba1a54 unchanged after deployment/rollback tests. Price persistence 12, producer 16, payload 25 and classification 42 checks pass; seven frontend suites and 86 Python tests pass. Updated web/API/analytics running on 3000/5000/8000 for manual acceptance; health/database health 200. Anonymous notification routes 401; public marketplace pages 200. Browser sandboxPolicy connection failure and unavailable dedicated FORGE sessions leave signed-in cross-account/read-state/visual acceptance manual. TROVE public script is partial due Windows PowerShell unsupported SkipHttpErrorCheck; discovery/categories and negative-price probes passed separately. No academic completion inferred from manual gaps; analytical source/computation unchanged. Full evidence, current migration path, service PIDs and exact acceptance URLs: [FORGE integration report](FORGE_NOTIFICATION_INTEGRATION_20261213.md), latest approved hosted activation section (resolve from repository root).

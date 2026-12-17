@@ -10,6 +10,7 @@ public static class TaskAnalyticsEndpoints
     {
         app.MapGet("/api/tasks/analytics/marketplace",Marketplace).RequireAuthorization().RequireRateLimiting("forge");
         app.MapGet("/api/tasks/analytics/proposals",Proposals).RequireAuthorization().RequireRateLimiting("forge");
+        app.MapGet("/api/tasks/analytics/payments",Payments).RequireAuthorization().RequireRateLimiting("forge");
     }
 
     // Keep SQL boundaries inside the literal: a closing raw string removes its
@@ -102,6 +103,25 @@ public static class TaskAnalyticsEndpoints
         q.CommandText=ProposalRowsSql(taskId.HasValue);
         var rows=await Rows(q,ct);if(rows.Count>10000)return Results.Problem(statusCode:503,title:"Proposal analytical dataset exceeds the supported bound");
         return await Forward("/forge/proposal-summary",new {proposals=rows,includeComparison=taskId.HasValue},config,clients,ct);
+    }
+
+    private static async Task<IResult> Payments(string role,ClaimsPrincipal user,ProfileStore profiles,
+        ConflumixDatabase db,IConfiguration config,IHttpClientFactory clients,CancellationToken ct)
+    {
+        if(role is not ("publisher" or "solver"))return Results.BadRequest(new{error="Choose a FORGE role."});
+        var actor=await profiles.EnsureAsync(user,ct);if(actor is not {Status:"active"})return Results.Unauthorized();
+        if(db.DataSource is null)return Unavailable();
+        await using var c=await db.DataSource.OpenConnectionAsync(ct);
+        await using var q=new NpgsqlCommand("""
+            SELECT jsonb_build_object('id',a.id,'status',a.status,'currency',a.currency,
+              'agreedAmount',a.agreed_compensation,'paymentState',p.state,'amountMinor',p.amount_minor)::text
+            FROM app.task_assignment a LEFT JOIN app.payment p ON p.forge_assignment_id=a.id AND p.mode='forge'
+            WHERE (@publisher AND a.owner_user_id=@actor) OR (NOT @publisher AND a.solver_user_id=@actor)
+            ORDER BY a.assigned_at,a.id LIMIT 10001
+            """,c);
+        q.Parameters.AddWithValue("actor",actor.AccountId);q.Parameters.AddWithValue("publisher",role=="publisher");
+        var rows=await Rows(q,ct);if(rows.Count>10000)return Results.Problem(statusCode:503,title:"Payment dataset exceeds supported bound");
+        return await Forward("/forge/payment-summary",new{assignments=rows},config,clients,ct);
     }
 
     private static async Task<List<JsonElement>> Rows(NpgsqlCommand q,CancellationToken ct)
