@@ -255,27 +255,3 @@ The bounded COD test produced actual pending, cancelled and completed records wi
 
 [Evidence](../database/FORGE_SHARED_PAYMENT_VERIFICATION.md).
 
-
-
-## BE-DON-02 / DON-07 B.5 and DON-12 B.2 (2026-12-18)
-
-- [x] Read full HAVEN DS section and appended statistic/graph tables; DON-07 includes status duration, two-bar comparison and progress indicator.
-- [x] Persistent selected need + distinct linked completed handovers + compatible category/unit reconciliation → Python requested/fulfilled/unmet/percentage/status duration → React.
-- [x] DON-12 existing four-chart calculation retained; published needs integrated, with six management charts for recorded category/urgency/status/locality/publication and compatible quantities.
-- [x] Zero, invalid denominator, incompatible/missing evidence and service failure remain distinct.
-- [ ] DON-11/DON-02/DON-09/DS-05 and matching/contribution/physical fulfillment producers remain their assigned later groups.
-
-[Evidence](../database/BE_DON_02_VERIFICATION.md).
-
-
-### 2026-12-18 HAVEN BE-DON-02 refinement + BE-DON-06
-
-DON-11 B.1 from the complete DOCX tables is implemented: compatible-unit donated supply/outstanding demand/gap/coverage/unmet percentage, urgency frequency, unmatched counts and locality supply gaps. Grouped supply-demand bars, urgency-category heatmap, unmatched bars and locality-category unmatched heatmap/table use authorized persisted sources. Additional lead-approved descriptive views separately label TROVE/RELAY potential stock, score distributions, selected-attribute evidence coverage and alternative estimated funding scenarios. Item pools and IDs deduplicate; unlike quantities/alternatives are not summed. Actual conversion remains unavailable pending contributions; no matching opportunity becomes a receipt.
-
-DON-07 B.5 and existing DON-12 B.2 computations/charts are preserved. Python performs calculations, C# business matching and authorization, React rendering. No later DON-02/DON-09/DS-05 page completion is claimed. Empty/failure/quality states and exact executed numerical/browser checks are recorded in [BE-DON-06](../database/BE_DON_06_VERIFICATION.md).
-
-
-2026-12-18 DON-06 usability follow-up: contained category search, category-only RELAY and accessible save-error feedback. Frontend-only; existing API authorization, schema/migrations and analytical definitions are unchanged. Controlled browser acceptance and scope are recorded in the latest `workflow.md` entry.
-
-
-2026-12-18 DON-07 presentation follow-up: scoped need-detail layout and responsive/readability changes; existing ownership, lifecycle, schema and analytics contracts retained. Verification and live-record access limitation are in the latest `workflow.md` entry.

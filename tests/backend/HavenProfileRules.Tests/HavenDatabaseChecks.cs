@@ -6,7 +6,7 @@ internal static class HavenDatabaseChecks
 {
     public static async Task Run()
     {
-        using var manifest=JsonDocument.Parse(File.ReadAllText(Environment.GetEnvironmentVariable("HAVEN_TEST_MANIFEST")??".tmp/haven-live-manifest.json"));
+        using var manifest=JsonDocument.Parse(File.ReadAllText(".tmp/haven-live-manifest.json"));
         var ids=manifest.RootElement.GetProperty("organizations").EnumerateArray().Select(x=>x.GetProperty("id").GetGuid()).ToArray();
         if(ids.Length!=2)throw new Exception("Two labelled fixtures required");
         var config=new ConfigurationBuilder().AddUserSecrets("358379f0-303c-4c1f-93b2-43f9d9d8cb9e").AddEnvironmentVariables().Build();
@@ -14,7 +14,7 @@ internal static class HavenDatabaseChecks
         await using var q=c.CreateCommand();q.Transaction=tx;
         q.CommandText="SELECT NOT rolsuper AND NOT rolbypassrls AND pg_has_role(current_user,'conflumix_app','MEMBER') FROM pg_roles WHERE rolname=current_user";
         if(await q.ExecuteScalarAsync() is not true)throw new Exception("Restricted runtime connection required");
-        var owners=new List<Guid>();foreach(var id in ids){q.CommandText="SELECT created_by FROM app.organization WHERE id=@id AND (name LIKE 'HAVEN acceptance %' OR name LIKE 'HAVEN G2 acceptance %')";q.Parameters.Clear();q.Parameters.AddWithValue("id",id);owners.Add((Guid)(await q.ExecuteScalarAsync())!);}
+        var owners=new List<Guid>();foreach(var id in ids){q.CommandText="SELECT created_by FROM app.organization WHERE id=@id AND name LIKE 'HAVEN acceptance %'";q.Parameters.Clear();q.Parameters.AddWithValue("id",id);owners.Add((Guid)(await q.ExecuteScalarAsync())!);}
         q.Parameters.Clear();q.CommandText=$"""
             DO $$ DECLARE n integer; BEGIN
               SELECT count(*) INTO n FROM app.haven_organization_profile; IF n<>0 THEN RAISE EXCEPTION 'Missing actor RLS failure'; END IF;

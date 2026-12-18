@@ -329,22 +329,3 @@ The account listing API resolves an active user from the JWT and uses `owner_use
 
 Authenticated `GET /api/tasks/{taskId}/payment` and bodyless `POST .../checkout|verify` resolve the publisher/solver and persisted completed assignment. Row locks and a unique unresolved-attempt index prevent duplicate setup; exact PKR minor units come from final agreed compensation. Shared setup/hosted checkout/reporter and the single signed receiver feed domain reconciliation, not browser callbacks. Completion/verified/terminal-unpaid notices are transactionally deduplicated. Participant-only `GET /api/tasks/analytics/payments?role=publisher|solver` extracts bounded private records to Python `/forge/payment-summary`. [Contract, migration and evidence](database/FORGE_SHARED_PAYMENT_VERIFICATION.md).
 
-
-
-## BE-DON-02 resource needs (2026-12-18)
-
-Lead-approved Group 2 implements DON-06/DON-07/DON-12 need publication/management under completion-based eligibility, with authenticity separate. Applied migrations `20261218080814` and `20261218082939` retain Group 1 and existing need IDs, add history/private attachments, runtime RLS/current public eligibility and quantity/lifecycle conservation. See [Group 2 contract and evidence](database/BE_DON_02_VERIFICATION.md).
-JWT-derived active owner and completed organization gate every private route. Public GET uses server-scoped RLS and whitelisted responses; no private documents/contacts. Unique request IDs, serialized ownership/version checks and history triggers protect writes. Distinct linked completed handovers and state timestamps feed internal `/v1/haven/need-progress`; analytics failure returns 503. Matching, contribution and fulfillment producers remain later groups.
-
-
-## 2026-12-18 — HAVEN BE-DON-06
-
-Need writes validate independent marketplace category ancestry, actual inherited/public custom definitions, operators, conditions and optional PKR estimates/caps. Nullable legacy contracts remain. An isolated HAVEN worker performs bounded SQL candidate filtering, C# mandatory checks/text/weighted ranking, atomic opportunity upserts/stale deactivation and existing shared notice insertion. A PostgreSQL advisory transaction lock serializes evaluations; recipient/dedupe uniqueness and content fingerprints suppress retries/unchanged declines. Minute reevaluation plus explicit refresh handles publication, edits, listing changes and closure. Freshness older than two minutes returns 503.
-
-Authorized matching source snapshots flow to internal FastAPI `/v1/haven/matching-analysis`; Python never changes operational decisions. Native `donation_match` reuses actual resource identity; commercial inventory uses private `haven_listing_opportunity`, not fabricated donated resources. No contribution/payment/inventory mutation. [Exact endpoint/scoring/security contract](database/BE_DON_06_VERIFICATION.md).
-
-
-2026-12-18 DON-06 usability follow-up: contained category search, category-only RELAY and accessible save-error feedback. Frontend-only; existing API authorization, schema/migrations and analytical definitions are unchanged. Controlled browser acceptance and scope are recorded in the latest `workflow.md` entry.
-
-
-2026-12-18 DON-07 presentation follow-up: scoped need-detail layout and responsive/readability changes; existing ownership, lifecycle, schema and analytics contracts retained. Verification and live-record access limitation are in the latest `workflow.md` entry.

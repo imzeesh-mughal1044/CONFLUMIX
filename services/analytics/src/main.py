@@ -7,8 +7,6 @@ from .discovery import DiscoverySummaryRequest, discovery_summary
 from .forge_insights import insights, proposal_summary
 from .forge_payments import payment_summary
 from .haven import HavenDashboardRequest, dashboard as haven_dashboard
-from .haven_needs import NeedProgressRequest, need_progress
-from .haven_matching import MatchingRequest, matching_analysis
 
 from .trove import BrowseRequest, ProductRequest, browse_analytics, product_analytics
 from .seller_dashboard import SellerDashboardRequest, seller_dashboard_analytics
@@ -30,11 +28,6 @@ app = FastAPI(
 @app.post("/v1/haven/organization-dashboard")
 def summarize_haven_organization(payload: HavenDashboardRequest) -> dict:
     return haven_dashboard(payload)
-
-@app.post("/v1/haven/need-progress")
-def summarize_need_progress(payload: NeedProgressRequest) -> dict:
-    return need_progress(payload)
-
 
 class ForgePaymentsRequest(BaseModel):
     assignments: list[dict] = Field(default_factory=list, max_length=10000)

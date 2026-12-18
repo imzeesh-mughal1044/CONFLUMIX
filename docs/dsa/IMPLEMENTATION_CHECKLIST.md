@@ -129,17 +129,3 @@ Two independent buyers raced one final unit through concurrent COD checkout. One
 
 [Verification](../database/FORGE_SHARED_PAYMENT_VERIFICATION.md).
 
-
-
-## BE-DON-02 (2026-12-18)
-
-- [x] Reference ancestry and keyed attribute validation; dictionary errors; deterministic bounded need filtering/pagination.
-- [x] Explicit lifecycle, request uniqueness, optimistic versions and row-locked allocation conservation.
-- [x] Natural-grain Python deduplication, compatible grouping and recorded event-duration calculation.
-
-[Evidence and complexity](../database/BE_DON_02_VERIFICATION.md).
-
-
-### 2026-12-18 HAVEN BE-DON-06
-
-Implemented actual reference hierarchy/descendant sets, normalized hash token coverage, controlled synonym/labelled extraction, dimension-safe comparisons, partial quantities, mandatory-before-rank and deterministic SQL order. Numerical/unknown/contradiction/accessory/model-title boundaries have executable C# tests. SQL filters candidates; Python groups/deduplicates descriptive cohorts. No invented algorithms or automatic allocation. Exact evidence/limits: [BE-DON-06](../database/BE_DON_06_VERIFICATION.md).

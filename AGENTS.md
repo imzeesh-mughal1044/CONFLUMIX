@@ -281,15 +281,3 @@ The lead explicitly deferred manual organization review, mandatory verification 
 
 Lead-approved migration `20261218054915_haven_organization_profiles` is applied. Organization profile/document API, Studio and applicable DON-12 B.2 Python/React analytics passed real profile persistence, concurrency/isolation, restricted-login RLS, private Storage, responsive browser and actual outage checks. Temporary profiles/files were removed. BE-DON-01 is accepted for this current organization-only scope; need publication/contribution/matching/handover producers remain later groups. See [BE-DON-01 verification](docs/database/BE_DON_01_VERIFICATION.md) for scope, exact SQL, evidence and later-group dependencies.
 
-
-
-## BE-DON-02 resource-need checkpoint (2026-12-18)
-
-Group 2 uses completed active organization profiles, never mandatory manual authenticity approval, for persisted need authoring/management. Applied migrations `20261218080814` and `20261218082939` add private need history/documents, lifecycle/idempotency/quantity guards and current public eligibility. DON-07 B.5 and DON-12 B.2 run authorized SQL→Python→React; received quantities require completed compatible handover evidence. Matching/pledge/contribution/allocation/handover producers remain later groups. Shared payments and Group 1 remain intact. See [Group 2 verification](docs/database/BE_DON_02_VERIFICATION.md) before extending these contracts.
-
-
-## BE-DON-06 authoring and matching checkpoint (2026-12-18)
-
-The lead approved independent TROVE/RELAY need requirements, alternative PKR estimates and deterministic four-stage matching. The complete Blueprints DOCX identifies BE-DON-06 (DON-11/DON-07/USER-05); earlier extraction missed its backend paragraphs. HAVEN modules read existing eligible inventory and reuse the shared notification producer. No TROVE/RELAY/FORGE/payment endpoint or infrastructure rewrite. Coordinate through this file and repository handovers; report any essential shared change to Zeeshan before changing it. Completion-based organization access remains; authenticity is separate.
-
-Migrations 20261218105503, 20261218105846 and 20261218110230 are applied once. Preserve the original three Group 1/2 migrations. Marketplace requirement UUIDs/values remain separate. Matching/interest never donate, reserve, buy or transfer stock. Missing/contradictory specifications stay unconfirmed and cannot generate eligible notices. Reevaluate automatically each minute; persistent fingerprints retain unchanged seller declines. Stale evaluation is unavailable, not zero. See [BE-DON-06 verification](docs/database/BE_DON_06_VERIFICATION.md) for exact scoring, source restrictions, applicable DS, tests and limits.

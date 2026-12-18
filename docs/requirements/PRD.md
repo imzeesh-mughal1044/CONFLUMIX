@@ -1604,8 +1604,3 @@ The global bell badge represents unseen notifications, not all unread history. P
 
 After the publisher accepts submitted work and completes the assigned task, the publisher may pay the immutable final agreed PKR compensation through the shared Safepay Sandbox infrastructure. Only the two assignment participants may read payment/history; only the publisher initiates/resumes. Proposal, selection, submission or redirect success alone is not payment. Persisted provider verification controls paid status; pending/uncertain attempts prevent duplicate setup, terminal unpaid sessions permit a safe retry, and verified payment cannot be paid again. This adds no escrow, wallet, payout, refund or production settlement. Shared FORGE notices link to the existing workroom. [Implementation evidence](../database/FORGE_SHARED_PAYMENT_VERIFICATION.md).
 
-
-
-### Lead-approved BE-DON-02 current-phase clarification — 2026-12-18
-
-Validated active organization profile completion enables draft/published resource needs, editing, pause/resume and close/cancel with history retained. Authenticity verification is separate and manual review/submission is deferred. Requested, compatible reserved and confirmed received quantities remain distinct; matching and pledges do not mean receipt. Supporting evidence stays private. Reuse existing categories/attributes and prepare explicit TROVE/RELAY source/condition contracts without automatic donation, matching execution or payment changes. [Implementation and verification](../database/BE_DON_02_VERIFICATION.md).

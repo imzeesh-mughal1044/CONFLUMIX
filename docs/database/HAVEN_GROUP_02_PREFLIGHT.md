@@ -1,6 +1,6 @@
 # HAVEN Group 2 source inspection — 2026-12-18
 
-Status: historical source inspection. The lead subsequently supplied BE-DON-02 (DON-06/DON-07/DON-12) and approved implementation/migrations. See [current contract and evidence](BE_DON_02_VERIFICATION.md); initial missing-source notes below are historical.
+Status: pre-implementation inspection; exact approved backend-group definition is unavailable. This is not a delivery or acceptance report.
 
 ## Authorization and dependency
 

@@ -206,8 +206,6 @@ app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
 app.MapDatabaseHealth();
 app.MapAuthEndpoints();
 app.MapHavenOrganizationEndpoints();
-app.MapHavenNeedEndpoints();
-app.MapHavenMatchingEndpoints();
 app.MapSellerShopEndpoints();
 app.MapSellerOnboardingEndpoints();
 app.MapSellerCategoryEndpoints();

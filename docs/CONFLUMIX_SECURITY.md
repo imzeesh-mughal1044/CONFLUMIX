@@ -1698,20 +1698,3 @@ The new private RELAY engagement table grants only restricted API insert/read an
 
 Hosted migration `20261217173155` preserves private payment tables/browser denial and restricted runtime privileges. Publisher-only initiation, participant-only reads, persisted compensation, immutable payment snapshots/composite attempt FK, row locks, unresolved-attempt uniqueness and reporter amount/currency/tracker checks protect the new assignment scope. Shared raw-body HMAC receiver and secrets are reused. Redirects and synthetic test events do not prove payment; uncertain setup blocks retry pending reconciliation. No payout/refund/escrow, new charge or Git operation was performed. [Verification and remaining manual provider acceptance](database/FORGE_SHARED_PAYMENT_VERIFICATION.md).
 
-
-
-## BE-DON-02 resource needs (2026-12-18)
-
-Lead-approved Group 2 implements DON-06/DON-07/DON-12 need publication/management under completion-based eligibility, with authenticity separate. Applied migrations `20261218080814` and `20261218082939` retain Group 1 and existing need IDs, add history/private attachments, runtime RLS/current public eligibility and quantity/lifecycle conservation. See [Group 2 contract and evidence](database/BE_DON_02_VERIFICATION.md).
-Need tables/documents have no browser grants or Storage policies. Current public eligibility uses a private, fixed-search-path definer function returning only a boolean; it deliberately crosses profile RLS without exposing rows or changing actor context. Runtime owner/receipt identifiers are not client-updatable. Invoker history and allocation guards enforce history/version/state/unit/conservation; account/organization suspension remains separate from authenticity.
-
-
-## 2026-12-18 — HAVEN BE-DON-06 boundary
-
-Independent requirements retain server-side marketplace/ancestry/definition/operator validation and existing need ownership/version/allocation guards. New opportunity/evaluation tables are private with runtime RLS, no browser/direct analytics grants, no broad role/default-ACL changes. Worker mutation context is server-only; HTTP accepts seller decisions only for their exact current opportunity/fingerprint. Eligible participant notices use existing shared deduplication. Unknown/contradictory evidence cannot trigger eligible notices. Stale evaluation and analytical outage are unavailable, not zero. Original profile/need Storage policies and payment infrastructure remain. [Exact controls, security tests and advisor postflight](database/BE_DON_06_VERIFICATION.md).
-
-
-2026-12-18 DON-06 usability follow-up: contained category search, category-only RELAY and accessible save-error feedback. Frontend-only; existing API authorization, schema/migrations and analytical definitions are unchanged. Controlled browser acceptance and scope are recorded in the latest `workflow.md` entry.
-
-
-2026-12-18 DON-07 presentation follow-up: scoped need-detail layout and responsive/readability changes; existing ownership, lifecycle, schema and analytics contracts retained. Verification and live-record access limitation are in the latest `workflow.md` entry.

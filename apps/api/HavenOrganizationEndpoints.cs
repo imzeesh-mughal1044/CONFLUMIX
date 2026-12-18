@@ -101,7 +101,7 @@ public static class HavenOrganizationEndpoints
         await q.ExecuteNonQueryAsync(ct);await tx.CommitAsync(ct);
         return Results.Ok(new{id,version=version+1,complete=completed||input.Complete});
     }
-    internal static async Task<Guid?> Owned(NpgsqlConnection c,NpgsqlTransaction tx,Guid actor,bool complete,CancellationToken ct)
+    private static async Task<Guid?> Owned(NpgsqlConnection c,NpgsqlTransaction tx,Guid actor,bool complete,CancellationToken ct)
     {
         await using var q=new NpgsqlCommand("""
             SELECT p.organization_id FROM app.haven_organization_profile p JOIN app.organization o ON o.id=p.organization_id
@@ -112,11 +112,11 @@ public static class HavenOrganizationEndpoints
             """,c,tx);q.Parameters.AddWithValue("actor",actor);q.Parameters.AddWithValue("complete",complete);
         return await q.ExecuteScalarAsync(ct) is Guid id?id:null;
     }
-    internal static HttpRequestMessage? Storage(IConfiguration config,HttpMethod method,string path,string bucket=Bucket)
+    private static HttpRequestMessage? Storage(IConfiguration config,HttpMethod method,string path)
     {
         if(!ForgePrivateStorage.ValidObjectPath(path)||!Uri.TryCreate(config["Supabase:Url"],UriKind.Absolute,out var uri)||uri.Scheme!="https")return null;
         var key=config["Supabase:SecretKey"];if(string.IsNullOrWhiteSpace(key))return null;
-        var request=new HttpRequestMessage(method,$"{uri.ToString().TrimEnd('/')}/storage/v1/object/{bucket}/{path}");
+        var request=new HttpRequestMessage(method,$"{uri.ToString().TrimEnd('/')}/storage/v1/object/{Bucket}/{path}");
         request.Headers.Add("apikey",key);if(!key.StartsWith("sb_secret_",StringComparison.Ordinal))request.Headers.Authorization=new AuthenticationHeaderValue("Bearer",key);
         return request;
     }
