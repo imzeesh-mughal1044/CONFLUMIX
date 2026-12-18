@@ -426,3 +426,7 @@ Implemented private participant-scoped sale opportunities, server-context mutati
 
 ## 2026-12-18 HAVEN BE-DON-03/04/05
 Resource owner/public RLS, narrow runtime updates/no DELETE, immutable source identity, server typed validation and publication rules, versioned writes, held-stock guards, private owner-authorized image uploads and current-eligibility public proxy, idempotent request UUIDs, atomic import/bulk, bounded owner export/history and safe public DTOs implemented. Real two-account media/ownership/private draft/withdrawal checks, concurrent stale-write and duplicate tests, restricted-login rollback assertions and ordinary-account publication executed; see [verification](../database/BE_DON_03_04_05_VERIFICATION.md) for final browser/build/cleanup evidence. Shared Saved Items extension is deferred to Faria; no local favorites or new browser business-table grants. No payment operation was initiated.
+
+
+### 2026-12-19 — HAVEN merge verification
+Preserved authentication, ownership, active membership/suspension, private media, transaction-local contexts, versions, immutable history and current-public-eligibility guards from the approved HAVEN implementation. No grants, RLS/Storage policy or payment changes. Live shared checks are reads; controlled browser writes are intercepted, and the final matching SQL evaluation was rolled back. [Exact scope/results](../testing/HAVEN_MERGE_RESOLUTION_20261218.md).

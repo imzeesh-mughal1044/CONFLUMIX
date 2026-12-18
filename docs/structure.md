@@ -325,3 +325,7 @@ Shared changes are limited to HAVEN integration in PublicShell and HAVEN context
 
 ### 2026-12-18 — Donor workspace presentation
 `haven-resources.tsx`/`.css` provide the refined owner listing workspace. `public-shell.tsx` marks HAVEN context for scoped navbar CSS and suppresses duplicate account navigation only on donor routes. `tests/frontend/haven-donor-workspace-ui.mjs` checks responsive geometry, filters, owner actions and failure states with real authentication and controlled business reads. No new routes, database objects or API contracts.
+
+
+## HAVEN resource branch integration (2026-12-19)
+All 33 merge-conflicted file contents were reconciled with the earlier main squash lineage while preserving resource, need, Studio, matching and shared modules. No routes, packages or database objects were added. [Full file inventory, integration fixes and verification](testing/HAVEN_MERGE_RESOLUTION_20261218.md).

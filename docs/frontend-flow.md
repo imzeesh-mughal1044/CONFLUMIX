@@ -445,3 +445,7 @@ Successful Publish now replaces the editor route with `/donations/resources/[res
 
 ### 2026-12-18 — My Donations workspace and HAVEN navbar refinement
 My Donations uses a compact header/management toolbar, primary search/status/sort and secondary filters in a keyboard-operable disclosure. Owner cards distinguish Published/Draft/Archived status and retain view/manage actions; counts reflect the current API filter, not fulfillment or impact. Empty results and service failures remain distinct. The donor account route suppresses the duplicate personal-context navigation; account destinations remain in the account menu. HAVEN-only navbar styling removes duplicated workspace/seller controls from the top row (destinations remain in the account menu and contextual navigation), prevents primary-link overlap and makes contextual links a single horizontally scrollable row on small screens. Other marketplace header styles are unchanged.
+
+
+### 2026-12-19 — HAVEN merge integration
+Current resource/need authoring, optional drafts and immediate photo selection, My Donations, public discovery, import/export and Studio navigation remain. Shared navbar/profile/notifications/Saved Items contracts are retained. The Node FORGE harness now handles imported CSS; Studio browser acceptance follows the current account menu and awaits sign-in completion. [Resolution and verification](testing/HAVEN_MERGE_RESOLUTION_20261218.md).
