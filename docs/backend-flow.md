@@ -348,3 +348,12 @@ Authorized matching source snapshots flow to internal FastAPI `/v1/haven/matchin
 
 
 2026-12-18 DON-07 presentation follow-up: scoped need-detail layout and responsive/readability changes; existing ownership, lifecycle, schema and analytics contracts retained. Verification and live-record access limitation are in the latest `workflow.md` entry.
+
+
+## 2026-12-18 — HAVEN Studio UI integration
+
+No backend endpoint, schema, grant, migration, verification policy, payment or analytical contract changed. Shared-shell HAVEN navigation reads existing GET `/api/haven/organization/me`; the server `eligible` decision drives entry, separate from completeness/authenticity. Overview reads existing authorized need/matching lists. Analytics reuses existing organization/need charts; History filters existing retained need records. Server ownership, active membership/account/organization restrictions continue independently of UI. Two approved accounts passed repeated profile reads and current ineligible-route rejection. [Scope, exact shared changes and verification](testing/HAVEN_STUDIO_UI_20261218.md).
+
+
+## 2026-12-18 HAVEN resource persistence — BE-DON-03/04/05
+Authenticated active identity → HAVEN donor API → transaction-local owner context → taxonomy/locality/typed safety validation → resource lock/version comparison → constrained resource write + immutable event. Eight private photos maximum use the server-only Storage factory and eligibility-checked media proxy. Bulk changes and draft imports revalidate on confirmation, save atomically, and append existing shared operation records within the same transaction; no shared schema change. Public resource SQL/RLS independently exclude drafts, withdrawals, suspension and unavailable quantities. API-authorized public cohorts → `/v1/haven/resource-analysis` → Pandas/NumPy → React charts, with explicit zero/insufficient/failure states. Native matching accepts only genuine explicitly selected category/attribute evidence and never claims/reserves stock. Payments, marketplace inventory and authentication/notification infrastructure remain unchanged. [Exact endpoints and migration history](database/BE_DON_03_04_05_VERIFICATION.md).

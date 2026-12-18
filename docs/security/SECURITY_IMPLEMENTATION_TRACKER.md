@@ -419,3 +419,10 @@ Opening checkout is read only. The server validates the buyer and listing/paymen
 ### 2026-12-18 HAVEN BE-DON-06
 
 Implemented private participant-scoped sale opportunities, server-context mutation policies, narrow runtime grants, independent requirement validation, allocation edit guard and no client-written match scores/receipts. Persistent idempotency prevents notice replay; stale opportunities deactivate. No browser/direct analytics table grants. New code does not modify payment infrastructure or source marketplace authoring. Native matching preserves manual review notes. Restricted-runtime rollback and participant HTTP evidence, exact applied migration versions and unchanged pre-existing advisor findings: [verification](../database/BE_DON_06_VERIFICATION.md).
+
+
+2026-12-18 HAVEN Studio presentation/navigation: current backend eligibility controls organization entry; session-scoped snapshots, aborts and account-keyed content clear stale account UI. Existing authorization, verification policy, private documents, analytical definitions and payments remain; no DB or backend analytical change. Pending workflows have no sidebar links or invented statistics. [Verification and limitations](../testing/HAVEN_STUDIO_UI_20261218.md).
+
+
+## 2026-12-18 HAVEN BE-DON-03/04/05
+Resource owner/public RLS, narrow runtime updates/no DELETE, immutable source identity, server typed validation and publication rules, versioned writes, held-stock guards, private owner-authorized image uploads and current-eligibility public proxy, idempotent request UUIDs, atomic import/bulk, bounded owner export/history and safe public DTOs implemented. Real two-account media/ownership/private draft/withdrawal checks, concurrent stale-write and duplicate tests, restricted-login rollback assertions and ordinary-account publication executed; see [verification](../database/BE_DON_03_04_05_VERIFICATION.md) for final browser/build/cleanup evidence. Shared Saved Items extension is deferred to Faria; no local favorites or new browser business-table grants. No payment operation was initiated.

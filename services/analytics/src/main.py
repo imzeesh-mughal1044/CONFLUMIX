@@ -9,6 +9,7 @@ from .forge_payments import payment_summary
 from .haven import HavenDashboardRequest, dashboard as haven_dashboard
 from .haven_needs import NeedProgressRequest, need_progress
 from .haven_matching import MatchingRequest, matching_analysis
+from .haven_resources import ResourceAnalysisRequest, resource_analysis
 
 from .trove import BrowseRequest, ProductRequest, browse_analytics, product_analytics
 from .seller_dashboard import SellerDashboardRequest, seller_dashboard_analytics
@@ -26,6 +27,10 @@ app = FastAPI(
     version="0.1.0",
     description="Approved FORGE descriptive calculations on API-scoped records.",
 )
+
+@app.post("/v1/haven/resource-analysis")
+def analyze_haven_resources(payload: ResourceAnalysisRequest) -> dict:
+    return resource_analysis(payload)
 
 @app.post("/v1/haven/organization-dashboard")
 def summarize_haven_organization(payload: HavenDashboardRequest) -> dict:

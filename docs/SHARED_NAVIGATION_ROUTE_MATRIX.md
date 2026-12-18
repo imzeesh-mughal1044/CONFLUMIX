@@ -144,3 +144,18 @@ Source inventory of every actual App Router page. Evidence is a source reference
 | `/tasks/new` | new | Authenticated participant; ownership/eligibility per page | `components/public/personal-dashboard-page.tsx`, `components/tasks/forge-landing-actions.tsx`, `components/tasks/forge-profile-page.tsx` | None detected by static reference scan | Global/account/context navigation | Source entry found; runtime coverage sampled |
 | `/terms` | terms | Public | `components/public/public-shell.tsx`, `components/seller/seller-setup-page.tsx`, `app/auth/register/page.tsx` | None detected by static reference scan | Global/account/context navigation | Source entry found; runtime coverage sampled |
 | `/users/[userId]` | Record detail | Public | `components/account/profile-page.tsx`, `components/reuse/reuse-detail-page.tsx` | None detected by static reference scan | Record/card action | Source entry found; runtime coverage sampled |
+
+
+## 2026-12-18 HAVEN Studio navigation update
+
+Existing `/dashboard/donations`, `/dashboard/donations/profile`, `/donations/organization/register`, `/donations/needs/new`, `/dashboard/donations/needs` and children, and `/dashboard/donations/matching` remain. New presentation adapters `/dashboard/donations/analytics` and `/dashboard/donations/history` reuse authorized existing charts/retained needs. PublicShell's HAVEN-only entry now reflects server eligibility, including account/mobile entry and contextual My Dashboard. Claims/allocations and handover prototype routes are retained in source but excluded from implemented Studio navigation. No other marketplace entries changed. [Current complete map and evidence](testing/HAVEN_STUDIO_UI_20261218.md).
+
+
+## 2026-12-18 HAVEN donor entry handover to Faria
+`/account/donations` is the implemented owner management entry for any active donor, linked from existing personal/HAVEN navigation. `/donations/new` and `/donations/{resourceId}/edit` now persist and enforce owner access through the API. Bulk and import/export routes use the personal donor shell, not organization onboarding. `/dashboard/donations/matching?role=seller` is usable by ordinary donors; the default organization view retains Studio. Shared Saved Items needs distinct persistent `haven_need` / `haven_resource` adapters and eligibility-aware hydration from Faria's BE-SHR-02 contract; no conflicting favorite system or shared schema edits were made. [Full handover](database/BE_DON_03_04_05_VERIFICATION.md).
+
+### 2026-12-18 — HAVEN donor account context
+`/account/donations` and its descendants resolve to HAVEN in `marketplaceForPath`, retaining the existing HAVEN contextual links and active My Donations entry. Other marketplace route matching is unchanged. Published donation detail links back to My Donations; owner cards distinguish viewing active donations from management.
+
+### 2026-12-18 — HAVEN navbar presentation
+My Donations renders the HAVEN contextual navigation without the second personal-account link strip. Personal account destinations remain in the account dropdown. HAVEN top-header duplicate organization/shop actions are visually consolidated into existing account/context navigation; Shop Manager/Start Selling and organization eligibility actions remain available there. Small-screen contextual links scroll horizontally with keyboard focus retained. Scope is `data-haven-nav=true`; TROVE, RELAY and FORGE navigation rules are unchanged.

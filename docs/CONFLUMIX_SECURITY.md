@@ -1715,3 +1715,10 @@ Independent requirements retain server-side marketplace/ancestry/definition/oper
 
 
 2026-12-18 DON-07 presentation follow-up: scoped need-detail layout and responsive/readability changes; existing ownership, lifecycle, schema and analytics contracts retained. Verification and live-record access limitation are in the latest `workflow.md` entry.
+
+
+2026-12-18 HAVEN Studio presentation/navigation: current backend eligibility controls organization entry; session-scoped snapshots, aborts and account-keyed content clear stale account UI. Existing authorization, verification policy, private documents, analytical definitions and payments remain; no DB or backend analytical change. Pending workflows have no sidebar links or invented statistics. [Verification and limitations](testing/HAVEN_STUDIO_UI_20261218.md).
+
+
+## 2026-12-18 HAVEN resource publication boundary
+Donor authoring requires an active authenticated immutable account, with owner predicates and transaction-local RLS. Public projections exclude private identity and object paths. Restricted column grants prevent ownership/source reassignment; triggers and versions protect lifecycle/held quantities; no runtime hard deletion. Private image signatures, MIME, size/count limits and owner/version checks guard upload/removal; public media checks current publication eligibility and sends no-store/nosniff. No browser grants or Storage policies were added. Bulk/import are bounded and atomic; requests are parameterized, replay-safe and revalidated. Existing shared operation history is read only by explicit owner+HAVEN predicates. Signature checks do not constitute antivirus or image privacy sanitization. [Executed evidence and limits](database/BE_DON_03_04_05_VERIFICATION.md).

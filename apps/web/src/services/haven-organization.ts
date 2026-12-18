@@ -23,7 +23,7 @@ async function response(path:string,init?:RequestInit){
   return r;
 }
 export async function getHavenOrganization(signal?:AbortSignal):Promise<HavenOrganizationState>{return (await response("/me",{signal})).json();}
-export async function saveHavenOrganization(profile:HavenProfile,version:number,complete:boolean){return (await response("/me",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({profile,version,complete})})).json() as Promise<{id:string;version:number;complete:boolean}>;}
+export async function saveHavenOrganization(profile:HavenProfile,version:number,complete:boolean){const result=await (await response("/me",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({profile,version,complete})})).json() as {id:string;version:number;complete:boolean};if(typeof window!=="undefined")window.dispatchEvent(new Event(havenProfileChanged));return result;}
 export async function uploadHavenDocument(kind:string,file:File){const body=new FormData();body.append("file",file);return (await response(`/documents/${kind}`,{method:"POST",body})).json() as Promise<HavenDocument>;}
 export async function deleteHavenDocument(id:string){await response(`/documents/${encodeURIComponent(id)}`,{method:"DELETE"});}
 export async function downloadHavenDocument(document:HavenDocument){
@@ -31,4 +31,5 @@ export async function downloadHavenDocument(document:HavenDocument){
   const url=URL.createObjectURL(blob),link=window.document.createElement("a");link.href=url;link.download=document.name;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 export async function getHavenDashboard(signal?:AbortSignal):Promise<HavenDashboard>{return (await response("/analytics",{signal})).json();}
+export const havenProfileChanged="conflumix-haven-profile-changed";
 export const emptyHavenProfile:HavenProfile={name:"",organizationType:"",mission:"",description:"",establishmentYear:null,registrationNumber:"",email:"",phone:"",whatsapp:"",address:"",city:"",operationalArea:"",representative:"",designation:"",website:"",socialLinks:[],beneficiaryGroups:[],previousActivities:""};

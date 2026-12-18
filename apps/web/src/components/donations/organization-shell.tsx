@@ -1,11 +1,89 @@
 "use client";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import type { ReactNode } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { PublicShell } from "@/components/public/public-shell";
+import { Icon } from "@/components/public/icons";
+import { ErrorState, PageLoadingState } from "@/components/system/async-state";
+import { useHavenNavigation } from "./haven-navigation-state";
 import "./organization.css";
+import "./organization-workspace.css";
 
-export function OrganizationShell({children}:{children:ReactNode}){
-  const path=usePathname();
-  return <PublicShell><div className="page-container haven-workspace"><aside className="haven-sidebar"><p className="section-kicker">HAVEN</p><h2>Organization Studio</h2><nav aria-label="Organization Studio"><Link href="/dashboard/donations" aria-current={path==="/dashboard/donations"?"page":undefined}>Overview</Link><Link href="/dashboard/donations/profile" aria-current={path.includes("profile")||path.includes("register")?"page":undefined}>Organization profile</Link><Link href="/donations/needs/new" aria-current={path==="/donations/needs/new"?"page":undefined}>Publish need</Link><Link href="/dashboard/donations/needs" aria-current={path.startsWith("/dashboard/donations/needs")?"page":undefined}>Manage needs</Link><Link href="/dashboard/donations/matching" aria-current={path==="/dashboard/donations/matching"?"page":undefined}>Matching opportunities</Link><Link href="/donations/needs">Explore needs</Link><Link href="/donations">HAVEN home</Link></nav><p>One account across CONFLUMIX.</p></aside><div className="haven-main">{children}</div></div></PublicShell>;
+type Entry = { label: string; href?: string; icon: React.ComponentProps<typeof Icon>["name"] };
+export const organizationMenu: { label: string; items: Entry[] }[] = [
+  { label: "Workspace", items: [
+    { label: "Overview", href: "/dashboard/donations", icon: "shop" },
+    { label: "Organization Profile", href: "/dashboard/donations/profile", icon: "user" },
+  ] },
+  { label: "Resource needs", items: [
+    { label: "Publish Need", href: "/donations/needs/new", icon: "plus" },
+    { label: "Manage Needs", href: "/dashboard/donations/needs", icon: "package" },
+    { label: "Matched Listings", href: "/dashboard/donations/matching", icon: "search" },
+  ] },
+  { label: "Contributions and delivery", items: [
+    { label: "Contributions", icon: "heart" },
+    { label: "Claims and Allocation", icon: "package" },
+    { label: "Handover and Delivery", icon: "arrow" },
+  ] },
+  { label: "Insights", items: [
+    { label: "Analytics", href: "/dashboard/donations/analytics", icon: "spark" },
+    { label: "History", href: "/dashboard/donations/history", icon: "bell" },
+  ] },
+];
+
+function WorkspaceContent({ children }: { children: ReactNode }) {
+  const { state, account } = useHavenNavigation();
+  const router = useRouter(), path = usePathname();
+  useEffect(() => {
+    if (state.status === "guest") router.replace(`/auth/login?next=${encodeURIComponent(path)}`);
+  }, [state.status, router, path]);
+  if (!account) return state.status === "guest"
+    ? <ErrorState title="Sign in to Organization Studio" description="Use your organization account to continue." actions={[{ label: "Sign in", href: `/auth/login?next=${encodeURIComponent(path)}` }]} />
+    : <PageLoadingState label="Loading organization workspace" />;
+  // Remount private UI on account changes; API ownership remains authoritative.
+  return <div key={account}>{children}</div>;
+}
+
+export function OrganizationShell({ children }: { children: ReactNode }) {
+  const path = usePathname();
+  const [open, setOpen] = useState(false), [mobile, setMobile] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null), sidebar = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const query = window.matchMedia("(max-width:1100px)");
+    const sync = () => { setMobile(query.matches); if (!query.matches) setOpen(false); };
+    sync(); query.addEventListener("change", sync);
+    return () => query.removeEventListener("change", sync);
+  }, []);
+  useEffect(() => {
+    if (!open || !mobile) return;
+    const previous = document.body.style.overflow, toggleButton = toggle.current;
+    document.body.style.overflow = "hidden";
+    sidebar.current?.querySelector<HTMLButtonElement>("button")?.focus();
+    return () => { document.body.style.overflow = previous; toggleButton?.focus(); };
+  }, [open, mobile]);
+  const selected = (href: string) => href === "/dashboard/donations" ? path === href
+    : href.endsWith("/profile") ? path === href || path === "/donations/organization/register"
+    : path === href || path.startsWith(`${href}/`);
+  return <div className="seller-workspace haven-organization-workspace">
+    <button ref={toggle} className="seller-nav-toggle" type="button" aria-expanded={open} aria-controls="organization-navigation" onClick={() => setOpen(value => !value)}><Icon name={open ? "close" : "menu"}/><span>Organization Studio menu</span></button>
+    {open && mobile && <button className="seller-nav-backdrop" type="button" aria-label="Close Organization Studio menu" onClick={() => setOpen(false)}/>}
+    <aside ref={sidebar} id="organization-navigation" className={`seller-sidebar ${open ? "is-open" : ""}`} aria-label="Organization Studio" role={open && mobile ? "dialog" : undefined} aria-modal={open && mobile ? true : undefined}
+      onKeyDown={event => {
+        if (!open || !mobile) return;
+        if (event.key === "Escape") { event.preventDefault(); setOpen(false); }
+        if (event.key === "Tab") {
+          const focusable = Array.from(sidebar.current?.querySelectorAll<HTMLElement>("a[href],button:not(:disabled)") ?? []);
+          const first = focusable[0], last = focusable.at(-1);
+          if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus(); }
+          if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
+        }
+      }}>
+      <div className="seller-sidebar__identity"><span>HAVEN</span><strong>Organization Studio</strong><button className="haven-studio-close" type="button" aria-label="Close Organization Studio menu" onClick={() => setOpen(false)}><Icon name="close"/></button></div>
+      <nav aria-label="Organization management">{organizationMenu.map(group => <section key={group.label}><h2>{group.label}</h2>{group.items.map(item => item.href
+        ? <Link key={item.label} href={item.href} className={selected(item.href) ? "is-active" : ""} aria-current={selected(item.href) ? "page" : undefined} onClick={() => setOpen(false)}><Icon name={item.icon}/><span>{item.label}</span></Link>
+        : <div key={item.label} className="haven-studio-pending" aria-disabled="true"><Icon name={item.icon}/><span>{item.label}<small>Not yet available</small></span></div>)}</section>)}</nav>
+      <Link className="seller-sidebar__marketplace" href="/donations" onClick={() => setOpen(false)}><Icon name="arrow"/><span>Back to HAVEN</span></Link>
+    </aside>
+    <div className="seller-workspace__content" inert={open && mobile}><PublicShell><div className="page-container haven-main haven-studio-content"><WorkspaceContent>{children}</WorkspaceContent></div></PublicShell></div>
+  </div>;
 }

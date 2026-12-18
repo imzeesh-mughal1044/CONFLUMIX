@@ -207,6 +207,7 @@ app.MapDatabaseHealth();
 app.MapAuthEndpoints();
 app.MapHavenOrganizationEndpoints();
 app.MapHavenNeedEndpoints();
+app.MapHavenResourceEndpoints();
 app.MapHavenMatchingEndpoints();
 app.MapSellerShopEndpoints();
 app.MapSellerOnboardingEndpoints();

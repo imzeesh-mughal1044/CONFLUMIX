@@ -279,3 +279,10 @@ DON-07 B.5 and existing DON-12 B.2 computations/charts are preserved. Python per
 
 
 2026-12-18 DON-07 presentation follow-up: scoped need-detail layout and responsive/readability changes; existing ownership, lifecycle, schema and analytics contracts retained. Verification and live-record access limitation are in the latest `workflow.md` entry.
+
+
+2026-12-18 HAVEN Studio presentation/navigation: current backend eligibility controls organization entry; session-scoped snapshots, aborts and account-keyed content clear stale account UI. Existing authorization, verification policy, private documents, analytical definitions and payments remain; no DB or backend analytical change. Pending workflows have no sidebar links or invented statistics. [Verification and limitations](../testing/HAVEN_STUDIO_UI_20261218.md).
+
+
+## 2026-12-18 HAVEN BE-DON-03/04/05 — DON-02 B.4
+[x] Actual approved Enhancement document cross-referenced for DON-01/02/03/04/05/07/12/13/14. DON-02 available listing frequency, tied most-frequent categories, relative shares, locality counts and conditional heatmap implemented in `haven_resources.py`; deduplicated IDs, finite quantities, normalized labels, unknown localities, category/unit groups. [x] Authorized persisted cohort extracted by C#; React renders existing count-chart structure for loading/zero/outage, separate insufficient-location state. [x] Existing DON-07 B.5 and DON-12 B.2 preserved. [x] Native supply in DON-11 analysis uses explicit eligible match evidence and deduplicates pools, without inferred cross-taxonomy mapping. [x] Numerical tests cover empty/ties/duplicate/malformed/unit/location and linked-pool cases; full Python suite: 160 passed. No invented received quantities, completed donations, value/beneficiary/environmental impact, forecasting or predictive matching. [Evidence/thresholds/dependencies](../database/BE_DON_03_04_05_VERIFICATION.md).

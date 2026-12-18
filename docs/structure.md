@@ -311,3 +311,17 @@ HAVEN adds `HavenMatchingRules`, `HavenRequirementValidation`, `HavenMatchingSou
 
 
 2026-12-18 DON-07 presentation follow-up: scoped need-detail layout and responsive/readability changes; existing ownership, lifecycle, schema and analytics contracts retained. Verification and live-record access limitation are in the latest `workflow.md` entry.
+
+
+## 2026-12-18 — HAVEN Organization Studio standardization
+
+Zeeshan owns HAVEN development; Faria owns shared platform backend groups. Organization Studio reuses the established seller workspace/sidebar geometry, shared icons/buttons/async states, and adds the HAVEN drawer with focus trapping/Escape. The landing, account and contextual My Dashboard entries use the current authenticated organization API eligibility snapshot, with no browser-persisted role flags. Existing profile, needs and matching remain; Analytics/History are adapters over existing charts and retained need records. Contributions, Claims and Allocation, and Handover and Delivery are explicit pending non-links.
+
+Shared changes are limited to HAVEN integration in PublicShell and HAVEN contextual navigation entries. Server authorization, verification policy, notification/payment infrastructure, database schema and analytics contracts remain unchanged. See [complete route/file inventory, evidence, screenshots and limits](testing/HAVEN_STUDIO_UI_20261218.md).
+
+
+## 2026-12-18 HAVEN independent resource publication (BE-DON-03/04/05)
+`apps/api/HavenResource{Rules,Endpoints,Operations,Media}.cs` provide persistent individual-donor authoring, ownership/version checks, private photos, public discovery, bulk/import/export and operation history. Existing taxonomy, media metadata, bulk records and native matching are reused. `services/analytics/src/haven_resources.py` implements DON-02 frequency/locality analysis; matching analysis handles explicitly compatible native pools without duplication. `components/donations/haven-resources*` and `haven-resource-management.tsx`, typed `services/haven-resources.ts`, and `/account/donations` replace fixture-based entry paths. Organization Studio remains separate. [Contracts, routes, migrations, verification and shared dependencies](database/BE_DON_03_04_05_VERIFICATION.md).
+
+### 2026-12-18 — Donor workspace presentation
+`haven-resources.tsx`/`.css` provide the refined owner listing workspace. `public-shell.tsx` marks HAVEN context for scoped navbar CSS and suppresses duplicate account navigation only on donor routes. `tests/frontend/haven-donor-workspace-ui.mjs` checks responsive geometry, filters, owner actions and failure states with real authentication and controlled business reads. No new routes, database objects or API contracts.
