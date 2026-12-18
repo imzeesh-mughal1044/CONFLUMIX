@@ -1,5 +1,9 @@
 # Conflumix Security
 
+## BE-DON-01 security implementation (2026-12-18)
+
+Applied migration `20261218054915` adds private owner-RLS profile/document tables, creator-composite FK and narrowly scoped runtime operations, with no browser grants or organization-bucket policies. Real tests passed cross-account file read/removal denial, private bytes/no-store/nosniff, direct Storage denial, stale-write/concurrent-create controls, suspension restrictions and eight restricted-login RLS/constraint assertions. All temporary rows/files were removed. Existing three unrelated security-advisor findings remain outside this group. [Evidence](database/BE_DON_01_VERIFICATION.md).
+
 ## Shared notification isolation (2026-12-17)
 
 Two authenticated accounts verified recipient-isolated retrieval and updates, other-recipient single-read 404, batch no-op, bounded inputs and retained read history. Client generation guards discard stale account responses; broadcast carries no private payload. Browser roles remain unable to SELECT notifications; private product media is unchanged. [Evidence and limits](database/SHARED_NAVIGATION_NOTIFICATION_VERIFICATION.md).

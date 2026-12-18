@@ -1,5 +1,9 @@
 # DSA implementation checklist
 
+## BE-DON-01 checkpoint (2026-12-18)
+
+[x] Bounded normalization/deduplication, twelve-field scan, dictionary errors, parameterized relational joins and deterministic extraction documented. [x] Twenty-five C# field checks, actual concurrent creation/stale update, eight restricted-login RLS/constraint assertions and eleven populated SQL→Python calculations passed. No artificial ranking or automatic selection/matching claim. [Evidence](../database/BE_DON_01_VERIFICATION.md).
+
 ## BE-SHR-02/shared navigation (2026-12-17)
 
 [x] Explicit ID batch distinct/set membership: average O(k) application time/space for k<=50; PostgreSQL ANY lookup remains indexed/plan-dependent. [x] Recipient/time ordering and bounded offset pagination; deep-page cost grows with skipped rows, not O(1). [x] Existing unique recipient/dedupe B-tree guards repeated event delivery; no duplicate groups in hosted postflight. [x] Route hierarchy uses segment-aware prefix matching and more-specific precedence, O(n² * L) for bounded menu n and path length L. [x] Subscriber Set and account generations prevent stale publication; polling coalesces requests. [x] Tests cover actual state/route behavior; no artificial algorithms. [Evidence](../database/SHARED_NAVIGATION_NOTIFICATION_VERIFICATION.md).

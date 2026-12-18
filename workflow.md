@@ -741,3 +741,30 @@ The final frontend production build passed after status-poll lifecycle refinemen
 
 The new hostname's initial NXDOMAIN condition cleared. Complete active replacement: `https://varied-immediately-imagination-intervention.trycloudflare.com/api/payments/safepay/webhook`. Public webhook GET/unrelated health GET returned 404; unsigned webhook POST returned 401. The lead must update the Safepay dashboard; no dashboard update was performed. Automatic approval review rejected a credential-bearing signed public synthetic replay, which was not executed or bypassed. Safer credential-free public checks plus local signed replay passed; genuine provider callback/card acceptance remains unexecuted. This supersedes the earlier temporary DNS-block status in this dated entry.
 
+
+
+## 2026-12-18 — BE-DON-01 organization implementation, migration approval pending
+
+The lead supplied the backend group baseline and explicitly deferred manual review/verification submission/approval. Implemented shared-account private organization draft/profile/completion, optional evidence storage handlers, owner/version checks and Organization Studio on DON-12. Completion does not set authenticity or require verification. Python/Pandas/NumPy and React implement applicable DON-12 B.2 counts, duration/denominator/compatible-unit summaries and persistent empty/failure chart structures, with later-group operational dependencies explicit. Existing verification and payment infrastructure is unchanged.
+
+API build, frontend typecheck/lint/production build, 25 C# rule checks, 122 Python tests (13 HAVEN), 16 two-account pre-migration HTTP checks and five hosted empty-scope SQL compatibility reads passed. Lint retains four existing warnings; vulnerability-feed access was unavailable and existing Python/httpx deprecation remains. No hosted migration or organization/document/payment write occurred. Profile persistence, RLS/race/isolation and real private Storage acceptance remain pending explicit approval of the concrete additive SQL. [Full contract, evidence, dependencies and manual URLs](docs/database/BE_DON_01_VERIFICATION.md).
+
+Browser contract checks subsequently passed with explicit HAVEN mocks (draft/completion/refresh/sidebar/empty/failure and four responsive widths), plus twelve existing authenticated read endpoints, anonymous notification rejection and all three service health checks. Initial browser attempts hit sandbox Auth connectivity; network-enabled frontend testing resolved it. No real organization persistence/Storage acceptance is claimed before migration approval.
+
+Hosted postflight retained migration 20261217173155, zero organizations/members and no new profile table/bucket. All three temporary task services were stopped after healthy checks; ports 3000/5000/8000 were free. Console signals were attempted first, with targeted termination required for the initial sandbox API and analytics. All changes remain uncommitted; explicit approval of the pending SQL is the next dependency.
+
+
+## 2026-12-18 — BE-DON-01 hosted approval and persisted acceptance
+
+The lead explicitly approved the reviewed migration. Supabase MCP applied `20261218054915_haven_organization_profiles` after a fresh history/constraints/default-ACL/Storage-policy inspection. Canonical migration recorded locally. Real two-account API checks passed (32), actual runtime-login RLS/constraint checks passed (8), actual SQL extraction→FastAPI populated calculations passed inside a rolled-back transaction (11), and real browser profile edits/refresh/Studio/mobile/private metadata plus an actual analytics outage passed. Organization suspension and direct public/authenticated Storage denial also passed. MCP could not SET ROLE; the existing restricted runtime connection verified RLS without a privilege change. No payment/verification infrastructure was modified.
+
+Two labelled organizations, memberships, profiles, document metadata and two private files were removed with exact ID/name/creator guards. Hosted postflight confirmed zero rows/objects; synthetic operational analytical rows were never committed. Structure/flows/security/DS/DSA/database docs and AGENTS were reconciled with applied status. [Current verification and remaining later-group scope](docs/database/BE_DON_01_VERIFICATION.md).
+
+Final post-approval regressions repeated successfully for existing authenticated marketplace reads, anonymous notification denial, both accounts having no retained organization, and all service health endpoints. Task-owned services were stopped afterward; ports 3000/5000/8000 are free. Frontend/API handled console shutdown; analytics needed targeted termination after its graceful signal. Git remained read-only and changes remain uncommitted.
+
+
+## 2026-12-18 — HAVEN organization profile GUI refinement
+
+Refined `/dashboard/donations/profile` with five numbered form sections, a saved-completeness guide, section navigation, clearer private-document controls and responsive styling in `organization-profile.css`. Existing handlers, field IDs, API payloads and authenticity rules are retained. Inline errors are connected to fields. No API, schema, payment or analytical calculation changed.
+
+Frontend typecheck and focused component ESLint passed. The existing mocked HAVEN browser regression passed draft/validation/completion/refresh/sidebar, empty/failure chart states and responsive checks at 1440/1024/768/390 pixels; mocks are not persistence or authorization evidence. Read-only authenticated screenshots confirmed desktop/mobile presentation without horizontal overflow. Existing developer-owned web/API services were reused; no temporary service was started.

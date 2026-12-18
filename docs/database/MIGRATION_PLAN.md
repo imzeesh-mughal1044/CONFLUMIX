@@ -1,5 +1,9 @@
 # Migration Plan
 
+## BE-DON-01 applied migration (2026-12-18)
+
+Lead-approved `20261218054915_haven_organization_profiles` is applied through Supabase MCP. It adds private organization profile/document extensions, creator-composite FK, owner RLS/scoped grants and a private server-only Storage bucket. Canonical SQL is in `supabase/migrations/20261218054915_haven_organization_profiles.sql`; do not replay the historical review candidate. Actual persistence/concurrency/isolation/Storage and controlled analytics verification passed; temporary records/objects were removed. [Evidence](BE_DON_01_VERIFICATION.md). The original baseline planning passages below are historical.
+
 BE-NPM-07 (2026-12-09): no new migration was applied. Discovery reuses the hosted
 BE-NPM-03 listing/category/media schema and BE-NPM-06 promotion schema. Hosted
 migration history through `20261208203339` was inspected before this decision.

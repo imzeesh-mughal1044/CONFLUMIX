@@ -1,5 +1,9 @@
 # Table Specification
 
+## BE-DON-01 private extensions (2026-12-18)
+
+Applied `20261218054915`: `app.haven_organization_profile` has organization PK, unique shared-account owner, creator-composite FK, bounded JSON profile, positive version, completion and update timestamps. `app.haven_organization_document` has document PK, profile FK, constrained kind/path/name/MIME/size, creation and soft-removal timestamps, organization index and one-current-logo uniqueness. Both use owner RLS, runtime-only narrow grants and no browser access. Full column constraints are authoritative in the canonical migration. [Contract/tests](BE_DON_01_VERIFICATION.md).
+
 > **Status: REVIEW DRAFT.** Column-level specification derived from
 > [`schema.sql`](./schema.sql). If this document and the DDL disagree, the DDL
 > is authoritative and this file must be corrected. Types are PostgreSQL types.

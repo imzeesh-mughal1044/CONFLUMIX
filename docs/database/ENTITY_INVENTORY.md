@@ -1,5 +1,9 @@
 # Entity Inventory
 
+## BE-DON-01 persisted organization extensions (2026-12-18)
+
+`haven_organization_profile` extends existing organization/account/member identity; `haven_organization_document` holds private evidence metadata and server-generated Storage references. These are applied private runtime-owned operations, not browser tables or separate authentication entities. Completion and authenticity remain separate; no payment/review entity was added. [Migration and verification](BE_DON_01_VERIFICATION.md).
+
 > **Status: REVIEW DRAFT.** Inventory of every table, view and materialized view
 > defined in [`schema.sql`](./schema.sql). Column-level detail is in
 > [`TABLE_SPECIFICATION.md`](./TABLE_SPECIFICATION.md); relationships are in

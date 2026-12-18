@@ -1,5 +1,9 @@
 # CONFLUMIX Security Implementation Tracker
 
+## BE-DON-01 checkpoint (2026-12-18)
+
+[x] Lead-approved hosted migration `20261218054915`, private RLS tables and private Storage with no browser policy. [x] Active JWT identity, owner/member/status restrictions, version/payload validation, file signature checks and private bytes. [x] Concurrent duplicate rejection, stale save, cross-account document isolation, direct Storage denial and organization suspension tested through actual API. [x] Eight RLS/constraint assertions used the real restricted login without changing roles/grants. [x] Two temporary organizations and all test documents/objects removed. No review/payment infrastructure change. [Evidence](../database/BE_DON_01_VERIFICATION.md).
+
 ## Shared notification integration checkpoint (2026-12-17)
 
 Verified: active account/JWT-derived recipient, parameterized ID-array mutations, safe internal links, 1–50 batch bounds, idempotence, other-account 404/no-op, no browser table grants and no read-without-seen records. Runtime roles/default privileges/Storage policies were not broadened. Existing Supabase advisor warnings remain: mutable search_path on promotion validation, pg_trgm in public and disabled leaked-password protection; these are outside this change. [Verification](../database/SHARED_NAVIGATION_NOTIFICATION_VERIFICATION.md).

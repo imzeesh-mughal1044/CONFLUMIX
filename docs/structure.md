@@ -1,5 +1,9 @@
 # CONFLUMIX - Repository Structure
 
+## BE-DON-01 Organization Studio (2026-12-18)
+
+BE-DON-01 is applied and accepted for the current organization-only scope. `HavenOrganizationEndpoints.cs`, `HavenProfileRules.cs`, `HavenAnalyticsSource.cs`, the organization components/service and `services/analytics/src/haven.py` implement profiles, private documents, Studio and DON-12 B.2. Canonical migration: `supabase/migrations/20261218054915_haven_organization_profiles.sql`. Real API/browser persistence, private file isolation, runtime RLS and controlled analytics tests passed; temporary fixtures were removed. [Contract and evidence](database/BE_DON_01_VERIFICATION.md).
+
 ## Shared notification/navigation integration (2026-12-17)
 
 `NotificationEndpoints.cs` now supports persistent seen/read state and bounded ID-batch acknowledgement. `services/notifications.ts` owns the account-scoped shared snapshot; `services/shared-navigation.ts` owns route/context definitions. PublicShell supplies global, contextual and personal navigation. [Verification](database/SHARED_NAVIGATION_NOTIFICATION_VERIFICATION.md) and [140-route matrix](SHARED_NAVIGATION_ROUTE_MATRIX.md).
@@ -285,3 +289,8 @@ The additional approved RELAY extension reuses the existing `reuse_listing` owne
 
 `apps/api/ForgePaymentEndpoints.cs` adds assignment-scoped payment eligibility, checkout, history and verification using the existing `SafepaySandboxClient`, raw webhook receiver and event worker. `task-payment-panel.tsx` extends the existing workroom; `forge-payment-summary.tsx`, the authenticated task analytics gateway and Python `forge_payments.py` extend participant Studio summaries. Hosted migration `20261217173155` extends private shared payment tables; no merchandise order or separate gateway is created. [Verification](database/FORGE_SHARED_PAYMENT_VERIFICATION.md).
 
+
+
+### HAVEN profile styling (2026-12-18)
+
+`apps/web/src/components/donations/organization-profile.css` scopes the organization profile form, progress guide and private-document presentation to `.haven-profile-page`; `organization-profile.tsx` retains the existing service boundary.

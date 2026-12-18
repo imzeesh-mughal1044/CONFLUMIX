@@ -1,5 +1,9 @@
 # CONFLUMIX Frontend Flow
 
+## BE-DON-01 organization flow (2026-12-18)
+
+HAVEN landing links to organization registration. The existing account saves a draft, completes required operational information and opens Organization Studio at `/dashboard/donations`; editing/private evidence is `/dashboard/donations/profile`. Completion never sets authenticity or starts manual review. Actual browser edit/refresh, sidebar and four-width responsive checks passed against persisted data; a real FastAPI outage displayed unavailable values and retained charts. Future need/contribution pages remain separate groups. [Evidence](database/BE_DON_01_VERIFICATION.md).
+
 ## Shared navigation and notification state (2026-12-17)
 
 The bell counts unseen records; opening acknowledges retrieved IDs without reading them. Reading persists before navigation. Mark All as Read updates the authenticated user’s full existing unread history across pages/modes at an atomic server cutoff, and both buttons use the account-wide unread count. History supports All/Unread/mode filters and bounded pages. One shared snapshot polls on active tabs and broadcasts invalidation. PublicShell renders the shared navigation definitions, RELAY Community exposes My Listings/Post an Item, and HAVEN has only existing contextual destinations. [Contracts and evidence](database/SHARED_NAVIGATION_NOTIFICATION_VERIFICATION.md).
@@ -342,3 +346,8 @@ The existing seller analytics API feeds Recharts area, donut, category-column an
 
 TSM-07/08 → existing TSM-10 workroom → participant-only payment status/history. After publisher acceptance/completion, only the publisher can initiate or resume shared Safepay Sandbox checkout for persisted final compensation. The task return marker requests server verification; browser success parameters cannot mark paid. Polling/focus refresh synchronizes authoritative state, with overlapping polls suppressed. TSM-11/12 execution and shared notification navigation are retained. [Evidence and manual acceptance](database/FORGE_SHARED_PAYMENT_VERIFICATION.md).
 
+
+
+### HAVEN profile presentation (2026-12-18)
+
+`/dashboard/donations/profile` groups the existing fields into five numbered sections, with saved profile progress, desktop section links, mobile stacking and a distinct private-document area. Completion and authenticity remain separate; the existing save, validation and upload API flow is unchanged.

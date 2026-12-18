@@ -1,5 +1,9 @@
 # CONFLUMIX Backend Flow
 
+## BE-DON-01 organization boundary (2026-12-18)
+
+Applied migration `20261218054915` supports owner-scoped `/api/haven/organization/me`, versioned atomic creation/editing and private document handlers. Active identity/member/restriction checks remain separate from completion and authenticity. DON-12 reads five natural-grain datasets and forwards to internal Python. Thirty-two live API checks, eight actual runtime-login RLS/constraint checks and eleven rolled-back populated SQL→FastAPI numerical assertions passed. Existing payment/verification infrastructure is unchanged. [Evidence](database/BE_DON_01_VERIFICATION.md).
+
 ## Shared notification seen/read API (2026-12-17)
 
 Bearer-authenticated recipient-scoped GET list/counts and POST seen/read/read-all reuse `app.notification`. Seen acknowledgement requires 1–50 explicit IDs. Global read-all takes no body and atomically updates all existing unread records for the authenticated recipient across filters/pages, excluding arrivals after its statement snapshot/cutoff. Hosted migration `20261216184408` adds seen_at, historical-read backfill, read-implies-seen constraint and unseen index. No new grant or marketplace producer rewrite. [Verification](database/SHARED_NAVIGATION_NOTIFICATION_VERIFICATION.md).

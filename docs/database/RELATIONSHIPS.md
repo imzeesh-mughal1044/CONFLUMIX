@@ -1,8 +1,8 @@
 # Relationships
 
-> **Status: REVIEW DRAFT.** Foreign-key and cardinality reference for
-> [`schema.sql`](./schema.sql). Diagrams are in [`ERD.md`](./ERD.md); column
-> detail is in [`TABLE_SPECIFICATION.md`](./TABLE_SPECIFICATION.md).
+## BE-DON-01 pending relationships (2026-12-18)
+
+Applied `20261218054915`: existing organization `(id,created_by)` → new profile `(organization_id,owner_user_id)` composite FK; unique profile owner references the shared account. Private document metadata references the organization profile and a server-generated private Storage key. Existing organization membership remains authoritative. No duplicate account identity, seller prerequisite, review/payment entity or self-verification state was added. [Source and evidence](BE_DON_01_VERIFICATION.md).
 
 ## 1. Cardinality notation
 

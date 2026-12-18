@@ -1,5 +1,9 @@
 # FORGE proposal workflow DSA implementation
 
+## BE-DON-01 actual operations (2026-12-18)
+
+`HavenProfileRules.Clean` performs bounded expected-O(n) deduplication/O(n) auxiliary space; `Missing` scans twelve fixed required attributes, and validation uses a field-error dictionary. Atomic account/profile locks and exact versions control concurrency; three simultaneous creates produced one profile and two 409s. SQL uses ownership joins/EXISTS, deterministic ordering and bounded extraction. Twenty-five field checks, eight real restricted-login RLS/constraint checks and eleven populated SQL→Python assertions passed. No artificial matching or ranking algorithm was introduced. [Evidence](database/BE_DON_01_VERIFICATION.md).
+
 ## 2026-12-12 implemented FORGE workflow algorithms
 
 | Source / operation | Actual purpose | Expected time / auxiliary space |
