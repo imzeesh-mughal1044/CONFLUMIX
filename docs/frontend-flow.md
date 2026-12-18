@@ -398,3 +398,30 @@ Both applied skill migrations remain unchanged. The additional view-write restri
 ### FORGE analytical skill normalization ? 16 December 2026
 
 Resolved the previously documented secondary case-split gap: primary demand, heatmaps/multivariate skill rows and discovery summaries now share canonical per-task skill identities, with original representative display labels retained. Discovery forwards existing skillDeclarations internally; no response/schema/taxonomy change. Targeted Python 55 and complete Python 91 tests pass; cumulative frontend suites/typecheck and API build pass. Stored records/Solver UI and legacy analytics.v_forge_skill_demand remain unchanged; that unused view is still predefined-only and lacks its documented publication predicate. No migrations or Git writes. [Current verification and remaining manual acceptance](testing/FORGE_SKILLS_REVIEW_20261216.md), final normalization-correction section.
+
+
+## BE-DON-02 resource needs (2026-12-18)
+
+Lead-approved Group 2 implements DON-06/DON-07/DON-12 need publication/management under completion-based eligibility, with authenticity separate. Applied migrations `20261218080814` and `20261218082939` retain Group 1 and existing need IDs, add history/private attachments, runtime RLS/current public eligibility and quantity/lifecycle conservation. See [Group 2 contract and evidence](database/BE_DON_02_VERIFICATION.md).
+Complete active profile → save need draft → optional private supporting upload → publish → public detail/progress. Studio management supports versioned edit, pause/resume and close/cancel with retained previous records/history. Existing profile and four DON-12 charts remain; six need analytical chart structures live on Manage Needs.
+
+
+## 2026-12-18 — HAVEN need requirements and matching
+
+Publish/Edit Need keeps a reporting category and separate TROVE/RELAY requirement sections: searchable actual parents, dependent actual children, optional operator/specification/preference controls, RELAY conditions and alternative estimated prices. Parent changes affect only their marketplace. Saved values refresh through the existing authenticated service. Actual RELAY has no configured children; do not fabricate them. Legacy null requirements are retained until intentionally edited.
+
+Organization Studio links real `/dashboard/donations/matching`; `?role=seller` opens owned opportunities. DON-07 links matching and displays independently saved specifications/funding alternatives. The page separates eligible, unconfirmed, TROVE, RELAY and native resources, explains scoring and potential stock, and persists seller interest/decline without creating a contribution. Python charts/tables/heatmaps distinguish loading, genuine empty and service failure. Original DON-07/DON-12 charts and navigation remain. [Evidence](database/BE_DON_06_VERIFICATION.md).
+
+
+## 2026-12-18 — HAVEN need authoring usability follow-up
+
+DON-06 uses category menus with search inside the dropdown, including the reporting category and actual TROVE hierarchy. RELAY uses only its root categories; no subcategory control is rendered. Existing saved IDs and independent marketplace rules remain. Form sections/spacing and responsive controls were refined. Failed saves focus and scroll to an accessible error summary, repeat marketplace errors in the appropriate section, and retain a reminder beside the publish actions; minimum-length help explains existing publication rules. Successful saves retain the existing saved-detail navigation.
+
+Verification: frontend typecheck and lint pass (four pre-existing warnings); controlled-response Playwright checks pass for keyboard selection/Escape, search, independent IDs, no RELAY subcategory, API validation focus, successful publish navigation and four widths. Need writes were intercepted: this run does not claim a new hosted publication. No API, database, migration, payment, analytics computation or security-policy changes. See `tests/frontend/haven-authoring-ui.mjs`.
+
+
+## 2026-12-18 — DON-07 need detail presentation
+
+Refined the existing shared need-detail component with a status/title header, organization identity strip, section anchors, four quantity cards, readable requirement rows, distinct TROVE/RELAY cards, document empty state and activity timeline. Existing owner-only controls, confirmations, document visibility, matching links and separate quantity/authenticity meanings remain. Responsive detail styles are scoped to `.haven-need-detail`; no API, schema, migration, payment or analytics computation changes.
+
+Verification: frontend typecheck and focused ESLint pass. `tests/frontend/haven-detail-ui.mjs --fixture` passes at 1440/1024/768/390 widths with zero operational API writes, owner controls, four metrics, section links and retained chart structure during an explicit analytics failure. Screenshots were visually inspected. The real requested record returned a need-request error for the approved test account, so its live-data presentation is not claimed verified. No production build was run for this presentation follow-up; the earlier isolated build stall remains unresolved. Existing web 3000 and API 5000 respond HTTP 200; analytics 8000 is not listening. No services were started or stopped.

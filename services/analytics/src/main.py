@@ -141,3 +141,8 @@ def analyze_trove_returns(payload: ReturnAnalysisRequest) -> dict:
 @app.post("/v1/trove/seller-insights")
 def analyze_trove_seller_insights(payload: SellerInsightsRequest) -> dict:
     return analyze_seller_insights(payload)
+
+
+@app.post("/v1/haven/matching-analysis")
+def analyze_haven_matching(payload: MatchingRequest) -> dict:
+    return matching_analysis(payload)

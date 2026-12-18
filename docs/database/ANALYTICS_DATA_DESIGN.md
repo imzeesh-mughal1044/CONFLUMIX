@@ -284,3 +284,15 @@ Both applied skill migrations remain unchanged. The additional view-write restri
 ### FORGE analytical skill normalization ? 16 December 2026
 
 Resolved the previously documented secondary case-split gap: primary demand, heatmaps/multivariate skill rows and discovery summaries now share canonical per-task skill identities, with original representative display labels retained. Discovery forwards existing skillDeclarations internally; no response/schema/taxonomy change. Targeted Python 55 and complete Python 91 tests pass; cumulative frontend suites/typecheck and API build pass. Stored records/Solver UI and legacy analytics.v_forge_skill_demand remain unchanged; that unused view is still predefined-only and lacks its documented publication predicate. No migrations or Git writes. [Current verification and remaining manual acceptance](../testing/FORGE_SKILLS_REVIEW_20261216.md), final normalization-correction section.
+
+
+## BE-DON-02 need analytical contract (2026-12-18)
+
+DON-07 B.5 uses one safe selected-need row, natural-grain distinct linked completed handovers (maximum 10,000), latest 100 event metadata rows and server snapshot time. Python reconciles compatible completed quantities to authoritative received before safe percentage/remaining calculations; edits do not reset time-in-status. Truncated/invalid state history is qualified or excluded. DON-12 preserves its five natural-grain sources and adds need category/status/urgency/locality/publication cohorts and category/unit-separated quantities. Scope/period/quality/denominators accompany outputs; no private contacts/documents or invented financial/beneficiary impact. [Full formulas](BE_DON_02_VERIFICATION.md).
+
+
+## 2026-12-18 — DON-11 source contract
+
+`GET /api/haven/matching/analytics` validates the active organization owner, current completion/suspension and fresh successful evaluation. It sends scoped active needs (actual requested/received/remaining, reporting category, locality UUID/label, urgency, accepted sources and independent estimates), opportunity evidence and actual active free donation resources to `/v1/haven/matching-analysis`. Private documents, contacts and addresses are excluded. Native suggestions and sale opportunities are distinct.
+
+Pandas deduplicates natural IDs and groups only compatible category/unit/locality references; NumPy computes histogram bins and guarded ratios. Potential commercial supply deduplicates underlying item pools, is not donated supply and is not assigned to every need. Funding scenarios remain alternatives. Locality heatmap counts unmatched needs; locality gaps retain units. No price prediction, allocation producer or invented contribution-conversion/physical fulfilment. Original DON-07 and DON-12 remain. [Full formulas/quality/test evidence](BE_DON_06_VERIFICATION.md).

@@ -1280,3 +1280,11 @@ Indexes status/created, target.
 
 See [`ANALYTICS_DATA_DESIGN.md`](./ANALYTICS_DATA_DESIGN.md) for column lists,
 metric definitions and refresh strategy.
+
+
+## BE-DON-02 (2026-12-18)
+
+`donation_need` retains its identity/FKs/authoritative receipt/version, extending cause/resource/beneficiary-group/delivery/source/condition/request identity fields and explicit current-phase states. `haven_need_event` stores append-only per-version snapshots; `haven_need_document` stores private typed metadata/soft-removal. Narrow runtime authoring grants exclude receipt/owner mutations. [Constraints and relationships](BE_DON_02_VERIFICATION.md).
+
+
+2026-12-18 BE-DON-06 additive tables/fields: nullable bounded object `donation_need.marketplace_requirements` with source keys trove/reuse; `haven_listing_opportunity` need/seller FKs, exactly-one marketplace listing FK, six-decimal score [0,1], positive potential quantity, active/eligible-unconfirmed/decision/fingerprint/evidence and timestamps, unique need/listing partial indexes; private singleton `haven_matching_state.completed_at`; native `donation_match.is_active/evaluated_at`. Original constraints and IDs retained. [Exact reviewed migrations](BE_DON_06_VERIFICATION.md).

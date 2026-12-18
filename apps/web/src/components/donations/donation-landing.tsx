@@ -4,9 +4,9 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { FormEvent, useCallback, useRef, useState } from "react";
 import { PublicShell } from "@/components/public/public-shell";
 import { Icon } from "@/components/public/icons";
-import { donationNeeds, donationOrganizations, donationResources } from "@/data/donations";
+import { donationOrganizations, donationResources } from "@/data/donations";
 import { donationCategories, type DonationResource } from "@/types/donations";
-import { donationCategoryLabel } from "@/services/donations";
+import { HavenNeedTeaser } from "./haven-needs";
 import { DonationNav } from "./donation-nav";
 import { DonationResourceCard } from "./donation-resource-card";
 import { ResourcePreview } from "./resource-preview";
@@ -15,4 +15,3 @@ export function DonationLanding(){const router=useRouter(),params=useSearchParam
 
 function SectionHeading({kicker,title,href}:{kicker:string;title:string;href?:string}){return <div className="donation-section-heading"><div><p className="section-kicker">{kicker}</p><h2>{title}</h2></div>{href&&<Link href={href}>View all <Icon name="arrow"/></Link>}</div>}
 function ResourceSection({kicker,title,resources,view}:{kicker:string;title:string;resources:DonationResource[];view:(resource:DonationResource,trigger:HTMLButtonElement)=>void}){return <section className="donation-section"><div className="page-container"><SectionHeading kicker={kicker} title={title} href="/donations/resources"/><div className="donation-resource-grid">{resources.map(resource=><DonationResourceCard key={resource.id} resource={resource} onView={view}/>)}</div></div></section>}
-function NeedSection({id,kicker,title,needs}:{id?:string;kicker:string;title:string;needs:typeof donationNeeds}){return <section id={id} className="donation-section donation-section--white"><div className="page-container"><SectionHeading kicker={kicker} title={title}/><div className="donation-need-grid">{needs.map(need=><article key={need.id} className={`donation-need-card ${need.urgency==="urgent"?"is-urgent":""}`}><div><span>{need.urgency==="urgent"?"Urgent need":"Community need"}</span><small>{donationCategoryLabel(need.category)}</small></div><h3>{need.title}</h3><dl><div><dt>Quantity needed</dt><dd>{need.quantity} {need.unit}</dd></div><div><dt>Locality</dt><dd>{need.locality}</dd></div><div><dt>Requester</dt><dd>{need.requester}</dd></div><div><dt>Status</dt><dd>{need.status.replace("-"," ")}</dd></div></dl><p>{need.verification==="verified"?"Verified requester":"Verification not confirmed"}</p><Link href={`/donations/needs/${need.id}`}>View Need Details <Icon name="arrow"/></Link></article>)}</div></div></section>}

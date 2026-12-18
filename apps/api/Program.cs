@@ -61,6 +61,7 @@ builder.Services.AddHttpClient<SellerDocumentVerifier>();
 builder.Services.AddHttpClient<SafepaySandboxClient>(client => client.Timeout = TimeSpan.FromSeconds(8));
 builder.Services.AddHostedService<SafepayEventWorker>();
 builder.Services.AddHostedService<ReuseReservationExpiryService>();
+builder.Services.AddHostedService<HavenMatchingWorker>();
 builder.Services.AddHttpClient();
 builder.Services.AddRateLimiter(options =>
 {
