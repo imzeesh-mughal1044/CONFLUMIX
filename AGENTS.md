@@ -264,9 +264,6 @@ Professional RELAY sellers use the shared TROVE shipping, COD and Safepay Sandbo
 The project lead approved Community Listings as the ordinary-account pathway within RELAY, separate from professional shop commerce. Community items use direct owner contact after listing-specific consent; new community cart, structured offers, reservations, payment, shipping, orders and verified reviews are excluded. Existing professional RELAY functionality remains. Owner-reported Sold is a listing state, not verified revenue or a completed transaction. The applied private contact/location/media migration, current routes, authorization tests and limits are in [BE-RUS-10 verification](docs/database/BE_RUS_10_VERIFICATION.md). Earlier BE-RUS-05 descriptions of personal structured negotiations are historical for new community listing creation; preserve legacy record history without creating new personal offers.
 
 
-The project lead approved Community Listings as the ordinary-account pathway within RELAY, separate from professional shop commerce. Community items use direct owner contact after listing-specific consent; new community cart, structured offers, reservations, payment, shipping, orders and verified reviews are excluded. Existing professional RELAY functionality remains. Owner-reported Sold is a listing state, not verified revenue or a completed transaction. The applied private contact/location/media migration, current routes, authorization tests and limits are in [BE-RUS-10 verification](docs/database/BE_RUS_10_VERIFICATION.md). Earlier BE-RUS-05 descriptions of personal structured negotiations are historical for new community listing creation; preserve legacy record history without creating new personal offers.
-
-
 
 
 
@@ -277,4 +274,10 @@ The project lead approved Community Listings as the ordinary-account pathway wit
 ## FORGE shared Sandbox payment checkpoint (2026-12-17)
 
 Hosted migration `20261217173155` adds private assignment-aware shared payment constraints. Completed accepted FORGE assignments use the existing shared Safepay adapter, single signed receiver, worker, reporter, workroom controls, history and explicit notices; no merchandise order, escrow, wallet or payout. Participant Python summaries distinguish contract values from verified Sandbox payment. Technical reporter/concurrency/security and regression tests passed; real FORGE card submission/provider callback remain manual acceptance and must not be claimed. No new payment/refund/Git operation was initiated. See [verification](docs/database/FORGE_SHARED_PAYMENT_VERIFICATION.md).
+
+## BE-DON-01 current-phase organization rule (2026-12-18)
+
+The lead explicitly deferred manual organization review, mandatory verification submission and approval workflows. Collect organization information and private optional supporting evidence for future verification; validated operational profile completion enables Organization Studio. Later need publication and donation receipt must not require manual verification. Completeness measures information availability, not competency or verified authenticity. Preserve ownership, active membership, account/organization suspension and existing verification infrastructure. Do not modify shared payments.
+
+Lead-approved migration `20261218054915_haven_organization_profiles` is applied. Organization profile/document API, Studio and applicable DON-12 B.2 Python/React analytics passed real profile persistence, concurrency/isolation, restricted-login RLS, private Storage, responsive browser and actual outage checks. Temporary profiles/files were removed. BE-DON-01 is accepted for this current organization-only scope; need publication/contribution/matching/handover producers remain later groups. See [BE-DON-01 verification](docs/database/BE_DON_01_VERIFICATION.md) for scope, exact SQL, evidence and later-group dependencies.
 

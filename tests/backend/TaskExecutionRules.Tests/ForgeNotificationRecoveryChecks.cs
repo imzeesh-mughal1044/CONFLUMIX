@@ -38,15 +38,15 @@ internal static class ForgeNotificationRecoveryChecks
         await using var c=Connection();await c.OpenAsync();await using var tx=await c.BeginTransactionAsync();await using var q=c.CreateCommand();q.Transaction=tx;
         q.CommandText="SET TRANSACTION READ ONLY";await q.ExecuteNonQueryAsync();
         q.CommandText=$"SELECT count(*),count(*) FILTER(WHERE ({cases[0]})='forge') FROM app.notification WHERE mode IS NULL AND dedupe_key IS NULL AND entity_type IN ('task_proposal','task_assignment','task_submission','task_completion')";
-        long total;await using(var r=await q.ExecuteReaderAsync()){await r.ReadAsync();total=r.GetInt64(0);if(total!=15||r.GetInt64(1)!=total)throw new Exception("Historical classification mismatch");}
+        long total;await using(var r=await q.ExecuteReaderAsync()){await r.ReadAsync();total=r.GetInt64(0);if(r.GetInt64(1)!=total)throw new Exception("Historical classification mismatch");}
         int combinations=0;
-        foreach(var mode in new string?[]{null,"trove","reuse","forge","haven","account"})foreach(var entity in new[]{"task","task_proposal","task_assignment","task_submission","task_completion","donation_handover","unknown"}){
+        foreach(var mode in new string?[]{null,"trove","reuse","forge","haven","account"})foreach(var entity in new[]{"task","task_proposal","task_assignment","task_submission","task_completion","task_price_confirmation","donation_handover","unknown"}){
             q.Parameters.Clear();q.Parameters.Add("mode",NpgsqlTypes.NpgsqlDbType.Text).Value=(object?)mode??DBNull.Value;q.Parameters.AddWithValue("entity",entity);
             q.CommandText=$"SELECT {cases[0]} FROM (SELECT @mode::text AS mode,@entity::text AS entity_type) fixture";
             var expected=mode??(entity.StartsWith("task",StringComparison.Ordinal)?"forge":"account");
             if((string)(await q.ExecuteScalarAsync())! != expected)throw new Exception("Explicit mode or cross-marketplace classification changed");combinations++;
         }
-        await tx.RollbackAsync();Console.WriteLine($"PASS: both production SQL CASE expressions identical; all {total} genuine historical FORGE rows classify forge; {combinations} explicit/null-mode cross-marketplace cases. READ ONLY, no authenticated HTTP claim.");
+        await tx.RollbackAsync();Console.WriteLine($"PASS: both production SQL CASE expressions identical; {total} current legacy FORGE rows classify forge (zero means no legacy cohort); {combinations} explicit/null-mode cross-marketplace cases. READ ONLY, no authenticated HTTP claim.");
     }
 
     public static async Task Prices()

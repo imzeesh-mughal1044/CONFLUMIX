@@ -1,5 +1,9 @@
 # DSA implementation checklist
 
+## BE-DON-01 checkpoint (2026-12-18)
+
+[x] Bounded normalization/deduplication, twelve-field scan, dictionary errors, parameterized relational joins and deterministic extraction documented. [x] Twenty-five C# field checks, actual concurrent creation/stale update, eight restricted-login RLS/constraint assertions and eleven populated SQL→Python calculations passed. No artificial ranking or automatic selection/matching claim. [Evidence](../database/BE_DON_01_VERIFICATION.md).
+
 ## BE-SHR-02/shared navigation (2026-12-17)
 
 [x] Explicit ID batch distinct/set membership: average O(k) application time/space for k<=50; PostgreSQL ANY lookup remains indexed/plan-dependent. [x] Recipient/time ordering and bounded offset pagination; deep-page cost grows with skipped rows, not O(1). [x] Existing unique recipient/dedupe B-tree guards repeated event delivery; no duplicate groups in hosted postflight. [x] Route hierarchy uses segment-aware prefix matching and more-specific precedence, O(n² * L) for bounded menu n and path length L. [x] Subscriber Set and account generations prevent stale publication; polling coalesces requests. [x] Tests cover actual state/route behavior; no artificial algorithms. [Evidence](../database/SHARED_NAVIGATION_NOTIFICATION_VERIFICATION.md).
@@ -107,3 +111,21 @@ Two independent buyers raced one final unit through concurrent COD checkout. One
 2026-12-15 BE-RUS-09 follow-up: [x] PostgreSQL uniqueness enforces O(log n) indexed daily event conflict checks in the planned private table; the API bounds seller reads at 10,000 rows and groups account-product cohorts in SQL. Python hash sets deduplicate events/transition IDs and counters aggregate at O(n) expected time and O(n) memory. [ ] Hosted index/query-plan evidence awaits migration. [Evidence](../database/BE_RUS_09_VERIFICATION.md).
 
 2026-12-16: [x] Hosted daily uniqueness and cohort grouping tested with repeat buyer actions. [ ] A larger-scale EXPLAIN plan remains unavailable; the current demo cohort is too small for meaningful performance evidence. [Evidence](../database/BE_RUS_09_VERIFICATION.md).
+## BE-RUS-10 community algorithms (2026-12-16)
+
+- [x] `ReuseListingEndpoints.PersonalCategories` reads ordered parent taxonomy and keyed active attributes; returning c categories and a fields costs O(c+a) application time/space after the database query. `ValidateReferences` iterates a supplied attributes and performs keyed DB lookups, O(a) application work; database cost depends on indexes and plan.
+- [x] `ReuseDiscoveryEndpoints.Search` uses indexed eligible listing selection, parameterized filters, deterministic SQL ranking and pagination. The application holds only k returned cards plus bounded analysis input; SQL scan/sort cost is plan dependent. The community location index covers active region/city/date lookup. Related items are bounded to four in the same category and pathway.
+- [x] `ReuseSavedEndpoints` relies on the unique `(user_id,reuse_listing_id)` index for membership and duplicate prevention, with bounded account-only retrieval. Indexed lookup is typically O(log n), subject to planner choice; no custom search algorithm is claimed.
+- [x] `ReuseBenchmarkEndpoints` uses bounded, indexed comparable selection and the existing NumPy/Pandas descriptive algorithms. Personal drafts are actor-scoped; community sold flags are excluded from verified completed-price observations.
+
+[BE-RUS-10 verification](../database/BE_RUS_10_VERIFICATION.md).
+
+## FORGE shared payment algorithms (2026-12-17)
+
+- [x] TSM-07/08/10/12: keyed assignment/tracker lookup, row-locked finite-state reconciliation and deterministic latest-50 attempt ordering; database unique subject/event/unresolved-attempt constraints implement deduplication.
+- [x] Eight overlapping checkout requests tested with in-process simulated provider; one tracker, retained retry history and confirmed-payment rejection.
+- [x] Python assignment-ID deduplication and state grouping on bounded participant records; no fabricated solver ranking.
+- [ ] Meaningful large-cohort EXPLAIN/performance measurements unavailable for the small hosted demo dataset.
+
+[Verification](../database/FORGE_SHARED_PAYMENT_VERIFICATION.md).
+

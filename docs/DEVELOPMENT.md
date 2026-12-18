@@ -1,5 +1,9 @@
 # Local Development Setup
 
+## BE-DON-01 local acceptance (2026-12-18)
+
+Migration `20261218054915_haven_organization_profiles` was explicitly approved and applied; do not replay the historical `BE_DON_01_PENDING.sql`. Use `tests/integration/haven-organization-live.py` only under an authorized bounded-data plan with guarded cleanup, followed by `tests/frontend/haven-organization-live.mjs`. Set `CONFLUMIX_DEMO_DIR` to the existing approved test configuration. `dotnet run --project tests/backend/HavenProfileRules.Tests -- --database` runs restricted-login checks against labelled fixtures; `--analytics-database` tests actual extraction/Python using rolled-back operational rows. Pre-migration tests are historical and intentionally expect absent schema. Keep FastAPI internal and follow port ownership/cleanup rules. [Full contract and manual URLs](database/BE_DON_01_VERIFICATION.md).
+
 ## BE-NPM-10 seller insights verification
 
 With the API and analytics service healthy under the permanent port/ownership checkpoint below, a signed-in TROVE seller may open `/insights/new-products` and apply date, category, product and listing-status filters. The API route is `GET /api/seller/trove/insights`; the internal FastAPI route is `POST /v1/trove/seller-insights`. Anonymous calls to the API must return 401. Compare results with authorized persisted records and the definitions in [BE-NPM-10 verification](database/BE_NPM_10_VERIFICATION.md). Never expose private records by opening FastAPI publicly.

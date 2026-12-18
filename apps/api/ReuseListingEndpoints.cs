@@ -123,6 +123,25 @@ public static class ReuseListingEndpoints
         return Results.Ok(categories);
     }
 
+    private static async Task<IResult> PersonalLocationSuggestion(ClaimsPrincipal principal, ProfileStore profiles,
+        ConflumixDatabase database, CancellationToken ct)
+    {
+        if (database.DataSource is null) return Results.StatusCode(503);
+        var account = await profiles.EnsureAsync(principal, ct);
+        if (account is not { Status: "active" }) return Results.Unauthorized();
+        await using var db = await database.DataSource.OpenConnectionAsync(ct);
+        await using var command = new NpgsqlCommand("""
+            select coalesce(nullif(p.city,''),loc.city),loc.name
+            from app.user_profile p left join ref.locality loc on loc.id=p.locality_id
+            where p.user_id=@owner
+            """, db);
+        command.Parameters.AddWithValue("owner", account.AccountId);
+        await using var row = await command.ExecuteReaderAsync(ct);
+        return await row.ReadAsync(ct)
+            ? Results.Ok(new { city = row.IsDBNull(0) ? null : row.GetString(0), area = row.IsDBNull(1) ? null : row.GetString(1) })
+            : Results.Ok(new { city = (string?)null, area = (string?)null });
+    }
+
     private static async Task<IResult> Management(string? section, string? search, Guid? categoryId, string? condition, decimal? minPrice, decimal? maxPrice, bool? negotiable, string? sort, int? page, int? pageSize, ClaimsPrincipal principal, ProfileStore profiles, ConflumixDatabase database, HttpContext http, CancellationToken ct)
     {
         var auth = await Authorize(principal, profiles, database, http, ct); if (auth.Error is not null) return auth.Error;
@@ -206,7 +225,7 @@ public static class ReuseListingEndpoints
             left join ref.category c on c.id=l.category_id
             left join app.seller_custom_category cc on cc.id=l.custom_category_id
             left join lateral (select count(*) count from app.saved_item s where s.reuse_listing_id=l.id) saves on true
-            left join lateral (select m.id from app.reuse_media m join app.uploaded_asset a on a.id=m.asset_id and a.deleted_at is null and a.bucket='product-media' where m.listing_id=l.id order by m.sort_order,m.id limit 1) cover on true
+            left join lateral (select m.id from app.reuse_media m join app.uploaded_asset a on a.id=m.asset_id and a.deleted_at is null and a.bucket='product-media' and a.mime_type like 'image/%' where m.listing_id=l.id order by m.sort_order,m.id limit 1) cover on true
             where l.seller_profile_id=@seller and (l.status<>'removed' or l.published_at is not null)
             order by l.id limit 10001
             """, db);

@@ -1,5 +1,13 @@
 # Conflumix Security
 
+## BE-DON-01 security implementation (2026-12-18)
+
+Applied migration `20261218054915` adds private owner-RLS profile/document tables, creator-composite FK and narrowly scoped runtime operations, with no browser grants or organization-bucket policies. Real tests passed cross-account file read/removal denial, private bytes/no-store/nosniff, direct Storage denial, stale-write/concurrent-create controls, suspension restrictions and eight restricted-login RLS/constraint assertions. All temporary rows/files were removed. Existing three unrelated security-advisor findings remain outside this group. [Evidence](database/BE_DON_01_VERIFICATION.md).
+
+## Shared notification isolation (2026-12-17)
+
+Two authenticated accounts verified recipient-isolated retrieval and updates, other-recipient single-read 404, batch no-op, bounded inputs and retained read history. Client generation guards discard stale account responses; broadcast carries no private payload. Browser roles remain unable to SELECT notifications; private product media is unchanged. [Evidence and limits](database/SHARED_NAVIGATION_NOTIFICATION_VERIFICATION.md).
+
 ## RELAY non-holding direct checkout (2026-12-14)
 
 Opening a direct quote performs no reservation or stock mutation. Final order submission checks the server-resolved buyer, active professional seller/listing, quantity, destination, shipping version, eligible payment method and exact quoted total inside a serializable database transaction. The internal reservation is created and consumed before commit, retaining existing transaction references and uniqueness constraints. Accepted-offer holds remain separate. No browser role grant or secret exposure changed. [Verification](database/BE_RUS_07_VERIFICATION.md).
@@ -1684,3 +1692,9 @@ RELAY seller analytics remain behind the authenticated, rate-limited seller endp
 The new private RELAY engagement table grants only restricted API insert/read and analytics read; no browser-role grants. Authenticated view writes exclude seller self-views and use rate limiting and daily deduplication. Cart writes are transactional; seller results contain aggregate counts only. Hosted migration and cross-account event acceptance remain unverified because Supabase MCP is unavailable. The login form native fallback is POST to avoid GET query-string credential exposure when hydration fails. See [verification](database/BE_RUS_09_VERIFICATION.md).
 
 2026-12-16: Hosted privileges verified; anon/authenticated cannot SELECT the event table. Approved buyer/seller API tests confirmed daily deduplication and cross-seller analytics isolation. Temporary event rows were removed. The broad Supabase RLS advisory was checked against actual browser-role grants on representative private `app` tables, which denied SELECT; unrelated schema access was not broadened. See [verification](database/BE_RUS_09_VERIFICATION.md).
+2026-12-16 BE-RUS-10: Ordinary active accounts may own a community RELAY listing directly; professional seller authorization remains separate. Community writes use JWT-resolved ownership, optimistic versioning, bound validation, private contact consent and owner-scoped media verification. Public contact is returned only for an active personal listing after explicit consent; authentication email and private profile phone are not copied. Hosted contact-table grants deny browser roles. Bounded two-account tests rejected cross-owner read/sold actions and personal IDs at professional cart, reservation and offer endpoints; report deduplication and saved-item isolation passed. See [verification](database/BE_RUS_10_VERIFICATION.md).
+
+### FORGE payment checkpoint — 2026-12-17
+
+Hosted migration `20261217173155` preserves private payment tables/browser denial and restricted runtime privileges. Publisher-only initiation, participant-only reads, persisted compensation, immutable payment snapshots/composite attempt FK, row locks, unresolved-attempt uniqueness and reporter amount/currency/tracker checks protect the new assignment scope. Shared raw-body HMAC receiver and secrets are reused. Redirects and synthetic test events do not prove payment; uncertain setup blocks retry pending reconciliation. No payout/refund/escrow, new charge or Git operation was performed. [Verification and remaining manual provider acceptance](database/FORGE_SHARED_PAYMENT_VERIFICATION.md).
+

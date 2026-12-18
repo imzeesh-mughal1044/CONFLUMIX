@@ -6,6 +6,7 @@ from .publisher import publisher_summary
 from .discovery import DiscoverySummaryRequest, discovery_summary
 from .forge_insights import insights, proposal_summary
 from .forge_payments import payment_summary
+from .haven import HavenDashboardRequest, dashboard as haven_dashboard
 
 from .trove import BrowseRequest, ProductRequest, browse_analytics, product_analytics
 from .seller_dashboard import SellerDashboardRequest, seller_dashboard_analytics
@@ -24,6 +25,10 @@ app = FastAPI(
     description="Approved FORGE descriptive calculations on API-scoped records.",
 )
 
+@app.post("/v1/haven/organization-dashboard")
+def summarize_haven_organization(payload: HavenDashboardRequest) -> dict:
+    return haven_dashboard(payload)
+
 class ForgePaymentsRequest(BaseModel):
     assignments: list[dict] = Field(default_factory=list, max_length=10000)
 
@@ -31,11 +36,6 @@ class ForgePaymentsRequest(BaseModel):
 @app.post("/forge/payment-summary")
 def summarize_forge_payments(payload: ForgePaymentsRequest) -> dict:
     return payment_summary(payload.assignments)
-
-
-@app.post("/v1/reuse/price-benchmark")
-def reuse_price_benchmark(payload: BenchmarkRequest) -> dict:
-    return analyze_reuse_benchmark(payload)
 
 
 @app.post("/v1/reuse/price-benchmark")

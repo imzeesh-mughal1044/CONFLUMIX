@@ -1,0 +1,133 @@
+.haven-profile-page { --profile-radius: 16px; }
+.haven-profile-header { display:flex; align-items:flex-start; justify-content:space-between; gap:24px; margin-bottom:28px; padding:4px 0 2px; }
+.haven-profile-header .section-kicker { margin:0 0 10px; font-size:11px; letter-spacing:.13em; }
+.haven-profile-header h1 { margin:0 0 10px; font-size:clamp(28px,2.7vw,36px); letter-spacing:-.035em; line-height:1.15; }
+.haven-profile-header p:last-child { margin:0; color:var(--text-secondary); font-size:15px; line-height:1.6; }
+.haven-profile-private { display:inline-flex; align-items:center; gap:7px; flex-shrink:0; margin-top:8px; padding:8px 11px; border:1px solid var(--border); border-radius:100px; font-size:12px; font-weight:500; color:var(--text-secondary); background:var(--surface); }
+.haven-profile-private svg { width:14px; height:14px; }
+.haven-profile-layout { display:grid; grid-template-columns:minmax(0,1fr) 238px; gap:24px; align-items:start; }
+.haven-profile-content { grid-column:1; grid-row:1; }
+.haven-profile-guide { grid-column:2; grid-row:1; position:sticky; top:24px; display:grid; gap:20px; }
+.haven-profile-progress { padding:20px; border:1px solid var(--border); border-radius:var(--profile-radius); background:var(--surface); box-shadow:var(--shadow-sm); }
+.haven-profile-progress-heading { display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:18px; }
+.haven-profile-icon { display:inline-flex; align-items:center; justify-content:center; width:42px; height:42px; flex-shrink:0; border-radius:12px; color:var(--brand); background:var(--brand-light); }
+.haven-profile-status { display:inline-flex; gap:5px; align-items:center; padding:5px 8px; border:1px solid var(--border); background:var(--page); border-radius:100px; color:var(--text-secondary); font-size:11px; font-weight:600; white-space:nowrap; }
+.haven-profile-status::before { content:""; width:5px; height:5px; border-radius:50%; background:var(--text-muted); }
+.haven-profile-status.is-complete { color:var(--success); border-color:var(--success-border); background:var(--success-bg); }
+.haven-profile-status.is-complete::before { background:var(--success); }
+.haven-profile-progress h2 { margin:0 0 7px; font-size:18px; letter-spacing:-.02em; }
+.haven-profile-progress>p { margin:0; color:var(--text-secondary); font-size:13px; line-height:1.65; }
+.haven-profile-progress-count { display:flex; align-items:center; gap:10px; margin:20px 0 10px; }
+.haven-profile-progress-count strong { font-size:28px; line-height:1; letter-spacing:-.04em; }
+.haven-profile-progress-count strong span { font-size:17px; font-weight:400; color:var(--text-muted); }
+.haven-profile-progress-count>span { font-size:11px; line-height:1.45; max-width:65px; color:var(--text-secondary); }
+.haven-profile-page progress { display:block; height:6px; appearance:none; border:none; border-radius:99px; overflow:hidden; background:var(--surface-subtle); }
+.haven-profile-page progress::-webkit-progress-bar { background:var(--surface-subtle); border-radius:99px; }
+.haven-profile-page progress::-webkit-progress-value { background:var(--brand); border-radius:99px; }
+.haven-profile-page progress::-moz-progress-bar { background:var(--brand); border-radius:99px; }
+.haven-profile-progress p.haven-profile-progress-note { margin-top:11px; font-size:11px; line-height:1.6; }
+.haven-profile-progress details { margin:10px 0 0; font-size:12px; }
+.haven-profile-progress summary { color:var(--brand); font-weight:600; }
+.haven-profile-progress details ul { margin:0; padding-left:17px; color:var(--text-secondary); line-height:1.8; }
+.haven-profile-sections { display:grid; padding:0 6px; }
+.haven-profile-sections>p { color:var(--text-muted); font-size:10px; letter-spacing:.12em; font-weight:600; margin:0 0 10px; padding-left:8px; }
+.haven-profile-sections a { display:flex; align-items:center; gap:10px; min-height:44px; border-radius:8px; padding:8px; color:var(--text-secondary); font-size:12px; font-weight:500; text-decoration:none; line-height:1.5; }
+.haven-profile-sections a span { font-size:10px; color:var(--text-muted); }
+.haven-profile-sections a:hover { background:var(--brand-light); color:var(--brand); }
+.haven-profile-trust-note { display:flex; align-items:flex-start; gap:10px; padding:0 12px; color:var(--text-secondary); }
+.haven-profile-trust-note>svg { width:17px; height:17px; flex-shrink:0; margin-top:2px; color:var(--brand); }
+.haven-profile-trust-note strong { display:block; font-size:12px; line-height:1.5; font-weight:600; }
+.haven-profile-trust-note p { margin:7px 0 0; font-size:11px; line-height:1.75; }
+.haven-profile-page .haven-profile-card { min-width:0; margin:0 0 20px; padding:26px; border:1px solid var(--border); border-radius:var(--profile-radius); background:var(--surface); box-shadow:var(--shadow-sm); scroll-margin-top:24px; }
+.haven-profile-section-heading { display:flex; align-items:flex-start; gap:13px; padding-bottom:21px; margin-bottom:23px; border-bottom:1px solid var(--border); }
+.haven-profile-section-number { display:flex; align-items:center; justify-content:center; flex-shrink:0; width:32px; height:32px; border:1px solid var(--border); border-radius:9px; background:var(--page); color:var(--brand); font-size:11px; font-weight:600; }
+.haven-profile-section-heading h2 { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:2px 0 6px; color:var(--text); font-size:18px; font-weight:600; letter-spacing:-.025em; line-height:1.35; }
+.haven-profile-section-heading p { margin:0; color:var(--text-secondary); font-size:12px; line-height:1.7; }
+.haven-profile-optional { border:1px solid var(--border); padding:2px 6px; border-radius:5px; color:var(--text-secondary); font-size:10px; font-weight:400; letter-spacing:0; }
+.haven-profile-page .haven-form-grid { gap:21px 18px; margin:0; }
+.haven-profile-page .haven-form-grid label { gap:8px; }
+.haven-profile-label { display:flex; align-items:baseline; gap:4px; color:var(--text); font-size:12px; font-weight:600; line-height:1.5; }
+.haven-profile-label small { margin-left:auto; font-size:10px; font-weight:400; color:var(--text-muted); }
+.haven-required { color:var(--brand); }
+.haven-profile-page .haven-form-grid :is(input,select,textarea) { border:1px solid var(--border-strong); background:var(--surface); border-radius:8px; padding:11px 12px; min-height:45px; color:var(--text); font-size:14px; line-height:1.6; transition:border-color .15s,box-shadow .15s; }
+.haven-profile-page .haven-form-grid textarea { min-height:94px; }
+.haven-profile-page .haven-form-grid :is(input,textarea)::placeholder { color:var(--text-muted); opacity:.8; }
+.haven-profile-page .haven-form-grid :is(input,select,textarea):focus { border-color:var(--brand); box-shadow:0 0 0 3px var(--brand-light); outline:none; }
+.haven-profile-page .haven-form-grid [aria-invalid=true] { border-color:var(--error); }
+.haven-profile-page .haven-form-grid small { color:var(--text-secondary); font-size:11px; line-height:1.6; }
+.haven-profile-page .haven-form-grid .haven-profile-label small { color:var(--text-muted); font-size:10px; }
+.haven-profile-page .field-error { color:var(--error); font-size:12px; line-height:1.5; }
+.haven-profile-savebar { position:sticky; z-index:2; bottom:14px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; margin:24px 0 28px; padding:18px 20px; border:1px solid var(--border-strong); border-radius:12px; background:var(--surface); box-shadow:var(--shadow-md); }
+.haven-profile-savebar strong { font-size:13px; font-weight:600; }
+.haven-profile-savebar p { margin:4px 0 0; color:var(--text-secondary); font-size:11px; line-height:1.6; }
+.haven-profile-page .button { display:inline-flex; align-items:center; justify-content:center; gap:8px; min-height:44px; font-size:12px; padding:10px 14px; border-radius:8px; }
+.haven-profile-page .button svg { width:16px; height:16px; flex-shrink:0; }
+.haven-profile-page .haven-actions { gap:8px; }
+.haven-profile-document-notice { display:flex; align-items:flex-start; gap:10px; padding:13px 14px; border:1px solid var(--border); background:var(--brand-subtle); border-radius:9px; color:var(--text-secondary); margin-bottom:20px; }
+.haven-profile-document-notice svg { flex-shrink:0; width:16px; height:16px; color:var(--brand); margin-top:2px; }
+.haven-profile-document-notice p { font-size:12px; line-height:1.7; margin:0; }
+.haven-profile-upload-empty { display:flex; flex-direction:column; align-items:center; text-align:center; padding:26px 20px; border:1px dashed var(--border-interactive); border-radius:11px; background:var(--page); }
+.haven-profile-upload-empty h3 { font-size:15px; margin:16px 0 8px; }
+.haven-profile-upload-empty p { max-width:42ch; font-size:12px; color:var(--text-secondary); line-height:1.8; margin:0 0 15px; }
+.haven-profile-upload-empty a { display:inline-flex; align-items:center; gap:6px; min-height:44px; font-size:12px; }
+.haven-profile-upload-empty a svg { width:15px; height:15px; }
+.haven-profile-upload { padding:18px; border:1px dashed var(--border-interactive); border-radius:11px; background:var(--page); }
+.haven-profile-upload .haven-form-grid { grid-template-columns:1fr; gap:16px; }
+.haven-profile-page input[type=file] { padding:7px; font-size:12px; }
+.haven-profile-page input[type=file]::file-selector-button { min-height:32px; border:1px solid var(--border); padding:5px 9px; margin-right:10px; border-radius:5px; color:var(--brand); background:var(--brand-subtle); font:inherit; cursor:pointer; }
+.haven-profile-upload-footer { display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:14px; margin-top:16px; }
+.haven-profile-upload-footer p { color:var(--text-secondary); font-size:11px; line-height:1.8; margin:0; }
+.haven-profile-page .haven-documents { margin:16px 0 0; }
+.haven-profile-page .haven-documents li { flex-wrap:nowrap; gap:11px; padding:16px 0; }
+.haven-profile-page .haven-documents li>span { min-width:0; flex:0 0 34px; height:40px; display:flex; align-items:center; justify-content:center; border:1px solid var(--border); background:var(--page); border-radius:7px; color:var(--brand); }
+.haven-profile-file-info { flex:1; min-width:0; }
+.haven-profile-file-info strong { display:block; font-size:12px; font-weight:500; overflow-wrap:anywhere; }
+.haven-profile-file-info small { display:block; margin-top:4px; color:var(--text-secondary); font-size:11px; text-transform:capitalize; }
+.haven-profile-file-actions { display:flex; align-items:center; gap:8px; }
+.haven-profile-file-actions button { border:0; background:transparent; color:var(--brand); font-size:11px; padding:5px; }
+.haven-profile-file-actions .haven-profile-remove { color:var(--error); }
+.haven-profile-no-files { text-align:center; color:var(--text-secondary); font-size:12px; padding-top:16px; margin:0; }
+.haven-profile-back { display:inline-flex; align-items:center; min-height:44px; font-size:12px; margin-bottom:16px; }
+.haven-profile-page .haven-profile-alert { border-color:var(--error-border); background:var(--error-bg); color:var(--error); }
+.haven-profile-alert strong { font-size:14px; }
+.haven-profile-alert p,.haven-profile-alert li { font-size:13px; }
+.haven-profile-page .haven-profile-success { display:flex; align-items:center; gap:10px; border-color:var(--success-border); background:var(--success-bg); color:var(--success); font-size:13px; }
+.haven-profile-success svg { flex-shrink:0; }
+.haven-profile-loading { display:flex; align-items:center; gap:12px; padding:30px; border:1px solid var(--border); border-radius:var(--profile-radius); background:var(--surface); color:var(--text-secondary); font-size:14px; }
+.haven-profile-loading>span { width:8px; height:8px; border-radius:50%; background:var(--brand); }
+@media(max-width:1200px) {
+  .haven-profile-layout { grid-template-columns:1fr; }
+  .haven-profile-guide { grid-column:1; grid-row:1; position:static; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; }
+  .haven-profile-content { grid-column:1; grid-row:2; }
+  .haven-profile-sections { display:none; }
+  .haven-profile-progress-heading { margin-bottom:12px; }
+  .haven-profile-progress-count { margin-top:14px; }
+  .haven-profile-private { margin-top:4px; }
+}
+@media(max-width:600px) {
+  .haven-workspace:has(.haven-profile-page) .haven-sidebar nav { grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; }
+  .haven-workspace:has(.haven-profile-page) .haven-sidebar nav a { display:flex; align-items:center; padding:8px; font-size:12px; line-height:1.4; }
+  .haven-profile-header { flex-direction:column; gap:12px; margin-bottom:22px; }
+  .haven-profile-header h1 { font-size:28px; }
+  .haven-profile-private { margin-top:0; }
+  .haven-profile-guide { grid-template-columns:1fr; gap:16px; }
+  .haven-profile-progress { display:grid; grid-template-columns:1fr auto; gap:10px 14px; padding:16px; }
+  .haven-profile-progress-heading,.haven-profile-progress>p:not(.haven-profile-progress-note) { display:none; }
+  .haven-profile-progress h2 { align-self:center; margin:0; font-size:16px; }
+  .haven-profile-progress-count { margin:0; gap:7px; }
+  .haven-profile-progress-count strong { font-size:23px; }
+  .haven-profile-progress progress,.haven-profile-progress p.haven-profile-progress-note,.haven-profile-progress details { grid-column:1/-1; margin:0; }
+  .haven-profile-trust-note p { margin-top:4px; }
+  .haven-profile-trust-note { padding:0 4px 2px; }
+  .haven-profile-page .haven-profile-card { padding:20px 16px; }
+  .haven-profile-section-heading { gap:10px; margin-bottom:20px; padding-bottom:18px; }
+  .haven-profile-section-heading h2 { font-size:17px; }
+  .haven-profile-savebar { position:static; padding:18px 16px; }
+  .haven-profile-savebar .haven-actions { width:100%; flex-direction:column; }
+  .haven-profile-savebar .button { width:100%; }
+  .haven-profile-upload { padding:14px; }
+  .haven-profile-file-actions { flex-direction:column; gap:0; }
+  .haven-profile-file-actions button { min-height:44px; }
+  .haven-profile-page .haven-form-grid :is(input,select,textarea) { font-size:16px; }
+}
+@media(prefers-reduced-motion:reduce) { .haven-profile-page .haven-form-grid :is(input,select,textarea) { transition:none; } }

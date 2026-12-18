@@ -76,7 +76,7 @@ export async function toReuseListing(item: ApiReuseListing, config: CategoryConf
   const repairHistory: ReuseRepairDisclosure[] = item.repairs.map((value) => ({ id: value.id, date: value.date, component: value.component, type: value.type === "third_party" ? "Third-party" : value.type === "authorized" ? "Authorized" : "DIY", notes: value.notes ?? "", partsWarranty: value.partsWarranty ?? undefined }));
   const status = ({ draft: "Draft", active: "Active", reserved: "Reserved", sold: "Sold", expired: "Expired", removed: "Removed", transitioned: "Transitioned" } as const)[item.status as "draft" | "active" | "reserved" | "sold" | "expired" | "removed" | "transitioned"] ?? "Removed";
   const availability = ({ available: "Available", temporarily_unavailable: "Temporarily unavailable", unavailable: "Unavailable" } as const)[item.availability as "available" | "temporarily_unavailable" | "unavailable"] ?? "Unavailable";
-  return { id: item.id, title: item.title, description: item.description, category: nameFor(config, categoryId), locality: (item.locality ?? "DHA Phase 6") as Locality, createdAt: item.createdAt, updatedAt: item.updatedAt, askingPrice: item.askingPrice, condition: conditionFromApi[item.condition] ?? "Good", classification: classificationFromApi[item.classification] ?? "Pre-owned", status, availability, sellerType: item.sellerType === "individual" ? "Individual" : "Local Business", sellerName, sellerVerification: "Unverified", image: media[0]?.src, media, negotiable: item.negotiable, brand: item.brand ?? undefined, model: item.model ?? undefined, purchaseDate: item.purchaseDate ?? undefined, usageDuration: item.usageDuration ?? undefined, reasonForSelling: item.reasonForSelling ?? undefined, warrantyStatus: item.warrantyStatus ?? undefined, accessories: item.accessories, defects: item.defects, attributes, sellerNotes: item.sellerNotes ?? undefined, handoverMethods: item.handoverMethods.map((method) => handoverFromApi[method] ?? method), paymentMethods: item.paymentMethods.map((method) => method === "cod" ? "Cash on Delivery" as const : method === "cash_handover" ? "Cash at Handover" as const : "Safepay" as const), repairHistory, priceHistory: item.priceHistory, ownerEmail: sellerEmail, quantity: item.quantity, lifecycle: item.status === "draft" ? "draft" : "published", version: item.version, demo: false };
+  return { id: item.id, title: item.title, description: item.description, category: nameFor(config, categoryId), locality: (item.communityArea ?? item.communityCity ?? item.locality ?? "") as Locality, communityRegion: item.communityRegion ?? undefined, communityCity: item.communityCity ?? undefined, communityArea: item.communityArea ?? undefined, createdAt: item.createdAt, updatedAt: item.updatedAt, askingPrice: item.askingPrice, condition: conditionFromApi[item.condition] ?? "Good", classification: classificationFromApi[item.classification] ?? "Pre-owned", status, availability, sellerType: item.sellerType === "individual" ? "Individual" : "Local Business", sellerPathway: pathway, sellerName, sellerVerification: "Unverified", image: media.find(value => value.type === "image")?.src, media, contact: item.contact, negotiable: item.negotiable, brand: item.brand ?? undefined, model: item.model ?? undefined, purchaseDate: item.purchaseDate ?? undefined, usageDuration: item.usageDuration ?? undefined, reasonForSelling: item.reasonForSelling ?? undefined, warrantyStatus: item.warrantyStatus ?? undefined, accessories: item.accessories, defects: item.defects, attributes, sellerNotes: item.sellerNotes ?? undefined, handoverMethods: item.handoverMethods.map((method) => handoverFromApi[method] ?? method), paymentMethods: item.paymentMethods.map((method) => method === "cod" ? "Cash on Delivery" as const : method === "cash_handover" ? "Cash at Handover" as const : "Safepay" as const), repairHistory, priceHistory: item.priceHistory, ownerEmail: sellerEmail, quantity: item.quantity, lifecycle: item.status === "draft" ? "draft" : "published", version: item.version, demo: false };
 }
 
 export async function listOwnedReuseListings(sellerEmail: string, sellerName: string, pathway: ReusePathway = "professional"): Promise<ReuseListing[]> {
@@ -93,14 +93,14 @@ export async function listManagedReuseListings(filters: ReuseManagementFilters, 
   const query = new URLSearchParams();
   Object.entries(filters).forEach(([key, value]) => { if (value !== undefined && value !== "") query.set(key, String(value)); });
   const [result, config] = await Promise.all([call<{ items: ApiReuseListing[]; total: number; page: number; pageSize: number; counts: ReuseManagementCounts; commercialSetup: { shippingConfigured: boolean; checkoutSetupNeeded: number } }>(`/management?${query}`, {}, pathway), pathway === "personal" ? getPersonalReuseCategories() : getCategoryConfiguration("reuse")]);
-  return { ...result, items: await Promise.all(result.items.map((item) => toReuseListing(item, config, sellerEmail, sellerName))) };
+  return { ...result, items: await Promise.all(result.items.map((item) => toReuseListing(item, config, sellerEmail, sellerName, pathway))) };
 }
 export async function saveReuseCommercialSettings(id: string, version: number, paymentMethods: ("cod" | "safepay")[]) {
   return await call<ApiReuseListing>(`/${encodeURIComponent(id)}/commercial-settings`, {
     method: "PATCH", body: JSON.stringify({ version, paymentMethods }),
   });
 }
-export async function changeReuseListingStatus(id: string, version: number, action: "publish" | "deactivate" | "reactivate", pathway: ReusePathway = "professional") {
+export async function changeReuseListingStatus(id: string, version: number, action: "publish" | "deactivate" | "reactivate" | "sold", pathway: ReusePathway = "professional") {
   return await call<ApiReuseListing>(`/${encodeURIComponent(id)}/${action}`, { method: "POST", body: JSON.stringify({ version }) }, pathway);
 }
 export async function removeReuseDraft(id: string, version: number, pathway: ReusePathway = "professional") {
@@ -108,7 +108,7 @@ export async function removeReuseDraft(id: string, version: number, pathway: Reu
 }
 export async function getOwnedReuseListing(id: string, sellerEmail: string, sellerName: string, pathway: ReusePathway = "professional"): Promise<ReuseListing> {
   const [item, config] = await Promise.all([call<ApiReuseListing>(`/${encodeURIComponent(id)}`, {}, pathway), pathway === "personal" ? getPersonalReuseCategories() : getCategoryConfiguration("reuse")]);
-  return await toReuseListing(item, config, sellerEmail, sellerName);
+  return await toReuseListing(item, config, sellerEmail, sellerName, pathway);
 }
 
 export async function persistReuseListing(listing: ReuseListing, onPersisted?: (item: ReuseListing) => void, onImagePath?: (imageId: string, path: string) => void, pathway: ReusePathway = "professional"): Promise<ReuseListing> {

@@ -1,5 +1,13 @@
 # CONFLUMIX - Repository Structure
 
+## BE-DON-01 Organization Studio (2026-12-18)
+
+BE-DON-01 is applied and accepted for the current organization-only scope. `HavenOrganizationEndpoints.cs`, `HavenProfileRules.cs`, `HavenAnalyticsSource.cs`, the organization components/service and `services/analytics/src/haven.py` implement profiles, private documents, Studio and DON-12 B.2. Canonical migration: `supabase/migrations/20261218054915_haven_organization_profiles.sql`. Real API/browser persistence, private file isolation, runtime RLS and controlled analytics tests passed; temporary fixtures were removed. [Contract and evidence](database/BE_DON_01_VERIFICATION.md).
+
+## Shared notification/navigation integration (2026-12-17)
+
+`NotificationEndpoints.cs` now supports persistent seen/read state and bounded ID-batch acknowledgement. `services/notifications.ts` owns the account-scoped shared snapshot; `services/shared-navigation.ts` owns route/context definitions. PublicShell supplies global, contextual and personal navigation. [Verification](database/SHARED_NAVIGATION_NOTIFICATION_VERIFICATION.md) and [140-route matrix](SHARED_NAVIGATION_ROUTE_MATRIX.md).
+
 ## BE-RUS-09 seller analytics (2026-12-14)
 
 `ReuseListingEndpoints.Analytics` sends bounded seller-owned listing, negotiation, completed transaction, saved-item and recorded-refund observations to `reuse_seller.py` and `reuse_seller_advanced.py`. The detailed Seller Center page renders separate Sales, Inventory, Negotiations, Engagement, Products and Reuse sections. See [verification](database/BE_RUS_09_VERIFICATION.md) for implemented formulas and absent event sources.
@@ -273,3 +281,16 @@ The 2026-12-11 RELAY listing refinement adds `payment_methods` to the private li
 `apps/api/ReuseEngagementEndpoints.cs`, the private prospective `app.reuse_engagement_event` migration, seller analytics API/Python aggregation and React charts now form the RELAY engagement path. Confirmed shared item transitions are read where linked. Hosted migration and event persistence tests remain pending. [Verification](database/BE_RUS_09_VERIFICATION.md).
 
 2026-12-16: The private migration is hosted and authenticated event persistence, deduplication, seller isolation and responsive charts passed. Temporary test rows were removed. [Verification](database/BE_RUS_09_VERIFICATION.md).
+### BE-RUS-10 community pathway (2026-12-16)
+
+The additional approved RELAY extension reuses the existing `reuse_listing` ownership split and shared web components. `/reuse/community` is the separate discovery route; account-level create/edit/manage routes require an ordinary active account. `ReuseListingEndpoints`, `ReuseDiscoveryEndpoints`, `ReusePublicListingEndpoints`, `ReuseSavedEndpoints` and `ReuseBenchmarkEndpoints` retain the modular API boundary. The private contact/location/media migration and actual verification are recorded in [BE-RUS-10](database/BE_RUS_10_VERIFICATION.md). Historical scaffold descriptions earlier in this file do not describe the current implementation.
+
+### FORGE shared payments (2026-12-17)
+
+`apps/api/ForgePaymentEndpoints.cs` adds assignment-scoped payment eligibility, checkout, history and verification using the existing `SafepaySandboxClient`, raw webhook receiver and event worker. `task-payment-panel.tsx` extends the existing workroom; `forge-payment-summary.tsx`, the authenticated task analytics gateway and Python `forge_payments.py` extend participant Studio summaries. Hosted migration `20261217173155` extends private shared payment tables; no merchandise order or separate gateway is created. [Verification](database/FORGE_SHARED_PAYMENT_VERIFICATION.md).
+
+
+
+### HAVEN profile styling (2026-12-18)
+
+`apps/web/src/components/donations/organization-profile.css` scopes the organization profile form, progress guide and private-document presentation to `.haven-profile-page`; `organization-profile.tsx` retains the existing service boundary.

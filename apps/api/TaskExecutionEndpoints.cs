@@ -284,6 +284,8 @@ public static partial class TaskExecutionEndpoints
             }
             if(notificationType is not null)
                 await NotifyExecution(c,tx,recipient,notificationType,eventType,notificationEntityType,entity!.Value,taskId,logger,ct);
+            if(operation=="complete")
+                await ForgePaymentEndpoints.Required(c,tx,taskId,g.AssignmentId,profile.AccountId,ct);
             await tx.CommitAsync(ct);return Results.Ok(new {id=entity??taskId,status=next,version=g.Version+1});
         }
         catch(PostgresException error) when(error.SqlState=="23505")

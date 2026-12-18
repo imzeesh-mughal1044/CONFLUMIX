@@ -1,8 +1,8 @@
 # Security, Authorization and RLS
 
-> **Status: REVIEW DRAFT.** Security design for [`schema.sql`](./schema.sql).
-> This is a proposal. No roles, grants, policies or storage buckets have been
-> created. The ASP.NET Core API does not exist yet.
+## BE-DON-01 private extension proposal (2026-12-18)
+
+Applied `20261218054915` adds owner-RLS profile/document extensions and a private server-only organization-document bucket. Existing browser schema denial remains; no browser/analytics grants or unrelated default privilege change. Eight actual restricted-login assertions verified missing actor denial, owner visibility, foreign profile/document denial, immutable-owner permission, completed-field check and duplicate rejection. MCP could not SET ROLE, so tests used the existing real runtime connection instead of broadening permissions. [Evidence](BE_DON_01_VERIFICATION.md).
 
 ## 1. Security boundary
 

@@ -4,7 +4,7 @@ import type { ReuseListing, ReuseQuery } from "@/types/reuse";
 const base = process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/+$/, "") ?? "";
 type Row = { id:string;title:string;askingPrice:number;condition:string;classification:string;
   status?:string;availability:string;negotiable?:boolean;createdAt:string;category:string;locality:string;
-  sellerName:string;sellerType:string;imageUrl:string|null;previousAskingPrice?:number|null };
+  sellerName:string;sellerType:string;sellerPathway?:"professional"|"personal";imageUrl:string|null;previousAskingPrice?:number|null };
 export type ReuseDiscoveryPage = {items:Row[];total:number;page:number;pageSize:number;
   analysis:{status:string;count?:number;validPriceCount?:number;meanAskingPrice?:number|null;medianAskingPrice?:number|null;currency?:string}};
 export type ReuseCategory = {name:string;count:number};
@@ -27,7 +27,7 @@ export function toReuseListing(row:Row):ReuseListing{
   return {id:row.id,title:row.title,description:"",askingPrice:Number(row.askingPrice),
     previousAskingPrice:row.previousAskingPrice?Number(row.previousAskingPrice):undefined,
     condition,classification,availability,status:({reserved:"Reserved",sold:"Sold"} as Record<string,ReuseListing["status"]>)[row.status??""]??"Active",category:row.category,locality:row.locality as ReuseListing["locality"],
-    sellerName:row.sellerName,sellerType,sellerVerification:"Unverified",image,
+    sellerName:row.sellerName,sellerType,sellerPathway:row.sellerPathway,sellerVerification:"Unverified",image,
     media:image?[{id:row.id,src:image,alt:row.title,type:"image"}]:[],negotiable:row.negotiable??false,
     attributes:[],handoverMethods:[],repairHistory:[],priceHistory:[],createdAt:row.createdAt,demo:false};
 }
@@ -56,14 +56,15 @@ export async function getPublicReuseDetail(id:string):Promise<ReuseListing|null>
     usageDuration:string|null;reasonForSelling:string|null;warrantyStatus:string|null;
     accessories:string[];defects:string[];attributes:{label:string;value:string}[];
     sellerNotes:string|null;quantity:number;negotiable:boolean;handoverMethods:string[];
-    paymentMethods:string[];commercialReady:boolean;sellerVerification:string;updatedAt:string;media:{id:string;url:string}[];
-    sellerPathway?:"professional"|"personal";
+    paymentMethods:string[];commercialReady:boolean;sellerVerification:string;updatedAt:string;media:{id:string;url:string;mimeType:string}[];
+    contact?:ReuseListing["contact"];communityRegion?:string|null;communityCity?:string|null;communityArea?:string|null;
+    sellerPathway?:"professional"|"personal";sellerUserId?:string|null;sellerPhotoUrl?:string|null;
     repairs:{date:string;component:string;type:string;notes:string|null;partsWarranty:string|null}[];
     priceHistory:{id:string;askingPrice:number;changedAt:string}[]};
   const row=await response.json() as Detail;
   const media=row.media.map(entry=>({id:entry.id,src:`${base}${entry.url}`,alt:row.title,type:entry.mimeType==="video/mp4"?"video" as const:"image" as const}));
   const mapped=toReuseListing({...row,imageUrl:row.media[0]?.url??null});
-  return {...mapped,description:row.description,media,image:media[0]?.src,sellerPathway:row.sellerPathway,
+  return {...mapped,description:row.description,media,image:media.find(entry=>entry.type==="image")?.src,sellerPathway:row.sellerPathway,sellerUserId:row.sellerUserId,sellerPhotoUrl:row.sellerPhotoUrl?`${base}${row.sellerPhotoUrl}`:undefined,contact:row.contact,communityRegion:row.communityRegion??undefined,communityCity:row.communityCity??undefined,communityArea:row.communityArea??undefined,
     sellerVerification:({basic_verified_citizen:"Basic Verified Citizen",local_business_verified:"Local Business Verified"} as Record<string,ReuseListing["sellerVerification"]>)[row.sellerVerification]??"Unverified",
     brand:row.brand??undefined,
     model:row.model??undefined,purchaseDate:row.purchaseDate??undefined,usageDuration:row.usageDuration??undefined,
