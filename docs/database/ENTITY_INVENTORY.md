@@ -191,3 +191,11 @@ CRUD), **History** (append-only/immutable), **Junction** (membership/link),
   `DataQualityRecord` and `AnalyticalDatasetDefinition` (documented in
   [`ANALYTICS_DATA_DESIGN.md`](./ANALYTICS_DATA_DESIGN.md) instead). Add them
   only if a measured need appears.
+
+
+## BE-DON-02 (2026-12-18)
+
+Existing `app.donation_need` is the persistent Group 2 entity; `haven_need_event` and `haven_need_document` add audit/private supporting evidence. No duplicate organization, category, payment or contribution entities. [Verified contract](BE_DON_02_VERIFICATION.md).
+
+
+2026-12-18 BE-DON-06: existing `donation_need.marketplace_requirements` stores separate typed TROVE/RELAY requirements; `haven_listing_opportunity` links an exact need to exactly one real product/reuse listing and seller, preserving potential state/decision/evidence; `haven_matching_state` stores the last successful atomic evaluation. Existing `donation_match` remains native donated-resource compatibility with active/evaluated timestamps. No contribution/payment entity introduced. [Contract](BE_DON_06_VERIFICATION.md).

@@ -294,3 +294,20 @@ The additional approved RELAY extension reuses the existing `reuse_listing` owne
 ### HAVEN profile styling (2026-12-18)
 
 `apps/web/src/components/donations/organization-profile.css` scopes the organization profile form, progress guide and private-document presentation to `.haven-profile-page`; `organization-profile.tsx` retains the existing service boundary.
+
+
+## BE-DON-02 resource needs (2026-12-18)
+
+Lead-approved Group 2 implements DON-06/DON-07/DON-12 need publication/management under completion-based eligibility, with authenticity separate. Applied migrations `20261218080814` and `20261218082939` retain Group 1 and existing need IDs, add history/private attachments, runtime RLS/current public eligibility and quantity/lifecycle conservation. See [Group 2 contract and evidence](database/BE_DON_02_VERIFICATION.md).
+`HavenNeedEndpoints.cs` / `HavenNeedRules.cs`, `haven-needs.ts`, `haven-need-form.tsx`, `haven-needs.tsx` / CSS and Python `haven_needs.py` connect the existing authoring/detail/Studio routes plus need management/edit/public browse adapters.
+
+
+## 2026-12-18 — BE-DON-02 refinement / BE-DON-06
+
+HAVEN adds `HavenMatchingRules`, `HavenRequirementValidation`, `HavenMatchingSource`, `HavenMatchingService`/worker, `HavenNativeMatching` and `HavenMatchingEndpoints` in `apps/api`. Independent form controls live in `haven-marketplace-requirements.tsx`; real DON-11 uses `haven-matching.tsx` and `services/haven-matching.ts`. Python `haven_matching.py` computes authorized descriptive analysis. Existing native donation matches remain distinct from private sale-listing opportunities and their evaluation-state row. Three additive matching migrations follow the preserved Group 1/2 migrations. [Contract, inventory and verification](database/BE_DON_06_VERIFICATION.md).
+
+
+2026-12-18 DON-06 usability follow-up: contained category search, category-only RELAY and accessible save-error feedback. Frontend-only; existing API authorization, schema/migrations and analytical definitions are unchanged. Controlled browser acceptance and scope are recorded in the latest `workflow.md` entry.
+
+
+2026-12-18 DON-07 presentation follow-up: scoped need-detail layout and responsive/readability changes; existing ownership, lifecycle, schema and analytics contracts retained. Verification and live-record access limitation are in the latest `workflow.md` entry.

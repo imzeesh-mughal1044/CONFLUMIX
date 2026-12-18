@@ -189,3 +189,11 @@ cancellation by admin) should write both the domain record and an
 - [ ] Audit records written for privileged actions.
 - [ ] Concurrency tests cover allocation, reservation, selection and checkout.
 - [ ] RLS (if enabled) tested with the runtime role, not superuser.
+
+
+## BE-DON-02 (2026-12-18)
+
+Need owner RLS uses server transaction actor; public SELECT requires current eligible completed organization via a private boolean-only definer predicate with fixed search_path and no browser EXECUTE grant. No browser table/schema access is added. History/document policies follow the same need identity, with private snapshot/metadata HTTP boundaries; receipt/owner IDs have no runtime UPDATE grant. [Security and tests](BE_DON_02_VERIFICATION.md).
+
+
+2026-12-18 BE-DON-06: opportunity reads require server matching context, exact listing seller actor or the need owner actor; writes require server matching context after API checks. Evaluation state is runtime-readable and worker-writable. Explicit new-table revocation removes inherited broad defaults before SELECT/INSERT/UPDATE grants; no DELETE grant, browser grants or analytics grants. No existing role membership/default ACL, source-table privilege or private Storage policy broadened. Current completion/suspension and actor/version/receipt guards persist. [Verification](BE_DON_06_VERIFICATION.md).

@@ -221,3 +221,13 @@ history. The legacy plan's out-of-scope section predates this approved work.
 
 ## Hosted BE-NPM-09 post-purchase migrations (2026-12-11)
 Four additive migrations extend the existing shared review, return and notification schema. The local filenames are `20261210204228_be_npm_09_post_purchase.sql`, `20261210204258_be_npm_09_notification_type.sql`, `20261210205503_be_npm_09_review_lifecycle_fix.sql`, and `20261210205731_be_npm_09_order_item_integrity.sql`. They match the four hosted versions assigned by Supabase MCP. Do not reapply these changes. Constraints, grants and postflight evidence: [BE_NPM_09_VERIFICATION.md](BE_NPM_09_VERIFICATION.md).
+
+
+## BE-DON-02 applied (2026-12-18)
+
+Lead authorized routine additive Group 2 migrations. Supabase MCP applied `20261218080814_haven_need_publication_management` and `20261218082939_haven_need_public_eligibility` once; canonical SQL matches hosted versions. Existing Group 1 migration and marketplace/verification/payment rows are preserved. No reset/redeployment. [Impact and evidence](BE_DON_02_VERIFICATION.md).
+
+
+## Applied 2026-12-18 — BE-DON-06
+
+`20261218105503_haven_marketplace_requirements_matching`, `20261218105846_haven_native_matching_lifecycle` and `20261218110230_haven_matching_evaluation_state` are applied and mirrored by reviewed SQL. They add nullable independent requirements, guarded private listing opportunities, native match activity and evaluation freshness. Do not reapply. Group 1 `20261218054915` and Group 2 `20261218080814`/`20261218082939` remain unchanged. [Evidence](BE_DON_06_VERIFICATION.md).

@@ -11,7 +11,7 @@ export const marketplaceLinks: Record<string, NavigationLink[]> = {
   TROVE: [["Discover Products", "/new-products"], ["Browse Categories", "/new-products/browse"], ["Saved Items", "/account/saved"], ["My Orders", "/account/orders"]],
   RELAY: [["Shop Pre-Owned", "/reuse/browse"], ["Community Listings", "/reuse/community"], ["Post an Item", "/account/reuse/listings/new"], ["My Listings", "/account/reuse/listings"], ["My Offers", "/account/reuse/offers"], ["Reservations", "/reuse/reservations"], ["My Orders", "/account/reuse/orders"], ["Saved Items", "/account/saved"]],
   FORGE: [["Explore Tasks", "/tasks/browse"], ["Post a Task", "/tasks/new"], ["My Tasks", "/dashboard/tasks/posted"], ["My Proposals & Workrooms", "/dashboard/tasks/proposals"]],
-  HAVEN: [["Explore Needs", "/donations?section=needs"], ["Explore Donations", "/donations/resources"], ["Publish a Donation", "/donations/new"], ["Post a Need", "/donations/needs/new"], ["My HAVEN Activity", "/dashboard/donations"], ["Claims & Allocations", "/dashboard/donations/claims"], ["Resource Matching", "/dashboard/donations/matching"]],
+  HAVEN: [["Explore Needs", "/donations/needs"], ["Explore Donations", "/donations/resources"], ["Publish a Donation", "/donations/new"], ["Post a Need", "/donations/needs/new"], ["My HAVEN Activity", "/dashboard/donations"], ["Claims & Allocations", "/dashboard/donations/claims"], ["Resource Matching", "/dashboard/donations/matching"]],
 };
 export function withinRoute(pathname: string, prefix: string) { return pathname === prefix || pathname.startsWith(`${prefix}/`); }
 export function marketplaceForPath(pathname: string) {

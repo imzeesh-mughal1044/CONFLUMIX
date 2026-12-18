@@ -1,2 +1,2 @@
-import { DonationNeedForm } from "@/components/donations/donation-need-form";
-export default function PostDonationNeedPage(){return <DonationNeedForm/>}
+import {HavenNeedForm} from "@/components/donations/haven-need-form";
+export default function Page(){return <HavenNeedForm/>;}

@@ -61,6 +61,7 @@ builder.Services.AddHttpClient<SellerDocumentVerifier>();
 builder.Services.AddHttpClient<SafepaySandboxClient>(client => client.Timeout = TimeSpan.FromSeconds(8));
 builder.Services.AddHostedService<SafepayEventWorker>();
 builder.Services.AddHostedService<ReuseReservationExpiryService>();
+builder.Services.AddHostedService<HavenMatchingWorker>();
 builder.Services.AddHttpClient();
 builder.Services.AddRateLimiter(options =>
 {
@@ -205,6 +206,8 @@ app.MapGet("/health", () => Results.Ok(new { status = "ok" }));
 app.MapDatabaseHealth();
 app.MapAuthEndpoints();
 app.MapHavenOrganizationEndpoints();
+app.MapHavenNeedEndpoints();
+app.MapHavenMatchingEndpoints();
 app.MapSellerShopEndpoints();
 app.MapSellerOnboardingEndpoints();
 app.MapSellerCategoryEndpoints();

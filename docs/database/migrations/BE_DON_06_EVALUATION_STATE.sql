@@ -1,0 +1,10 @@
+BEGIN;
+CREATE TABLE app.haven_matching_state (singleton boolean PRIMARY KEY DEFAULT true CHECK(singleton), completed_at timestamptz NOT NULL);
+ALTER TABLE app.haven_matching_state ENABLE ROW LEVEL SECURITY;
+REVOKE ALL ON app.haven_matching_state FROM PUBLIC,anon,authenticated,conflumix_analytics,conflumix_app;
+GRANT SELECT,INSERT,UPDATE ON app.haven_matching_state TO conflumix_app;
+CREATE POLICY haven_matching_state_read ON app.haven_matching_state FOR SELECT TO conflumix_app USING(true);
+CREATE POLICY haven_matching_state_insert ON app.haven_matching_state FOR INSERT TO conflumix_app WITH CHECK(current_setting('app.haven_matching',true)='on');
+CREATE POLICY haven_matching_state_update ON app.haven_matching_state FOR UPDATE TO conflumix_app USING(current_setting('app.haven_matching',true)='on') WITH CHECK(current_setting('app.haven_matching',true)='on');
+COMMENT ON TABLE app.haven_matching_state IS 'One successful atomic evaluation timestamp; missing/stale evaluation is unavailable, never zero matches.';
+COMMIT;

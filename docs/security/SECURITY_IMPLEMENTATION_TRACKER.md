@@ -402,3 +402,20 @@ Opening checkout is read only. The server validates the buyer and listing/paymen
 
 [Evidence](../database/FORGE_SHARED_PAYMENT_VERIFICATION.md).
 
+
+
+## BE-DON-02 (2026-12-18)
+
+- [x] Applied private need/history/document RLS and private bucket, no browser table grants/Storage policies.
+- [x] Active owner/membership/profile eligibility and current public predicate; authenticity remains separate.
+- [x] Parameterized queries, immutable client owner/receipt fields, idempotent request identity, version/history/transition checks.
+- [x] MIME/signature/size/count/private download controls and safe public whitelist.
+- [x] Actual two-account HTTP and restricted-login rollback tests; exact cleanup/postflight recorded in report.
+- [ ] Independent malware scanning and automated retention remain unavailable.
+
+[Evidence](../database/BE_DON_02_VERIFICATION.md).
+
+
+### 2026-12-18 HAVEN BE-DON-06
+
+Implemented private participant-scoped sale opportunities, server-context mutation policies, narrow runtime grants, independent requirement validation, allocation edit guard and no client-written match scores/receipts. Persistent idempotency prevents notice replay; stale opportunities deactivate. No browser/direct analytics table grants. New code does not modify payment infrastructure or source marketplace authoring. Native matching preserves manual review notes. Restricted-runtime rollback and participant HTTP evidence, exact applied migration versions and unchanged pre-existing advisor findings: [verification](../database/BE_DON_06_VERIFICATION.md).

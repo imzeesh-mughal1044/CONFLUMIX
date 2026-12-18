@@ -307,3 +307,11 @@ The schema cannot express these without triggers; they are contract rules:
 7. A reservation's holder must be the buyer who made the accepted offer.
 8. Only the task owner may accept exactly one proposal; only the assigned solver
    may submit work.
+
+
+## BE-DON-02 (2026-12-18)
+
+Existing organization→need and need→allocation→handover references are reused. Need category/locality reference existing taxonomy; inherited category attributes are keyed by existing definition UUID. New event/document rows reference the same need UUID with restrictive deletion, preserving history. No payment relationship is introduced. [Details](BE_DON_02_VERIFICATION.md).
+
+
+2026-12-18 BE-DON-06: need → sale-listing opportunity → exactly one TROVE product listing or RELAY listing, plus actual seller user; restrictive FKs preserve identities/history. Native need → donation_match → actual donation_resource remains separate. Neither relationship is a pledge/allocation/handover. No fabricated donation_resource proxy for sale inventory. [Contract](BE_DON_06_VERIFICATION.md).

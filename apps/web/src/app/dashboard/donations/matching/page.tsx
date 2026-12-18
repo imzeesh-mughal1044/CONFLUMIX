@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DonationMatchingPage } from "@/components/donations/donation-matching-page";
+import { HavenMatchingPage } from "@/components/donations/haven-matching";
 
 export const metadata:Metadata={title:"HAVEN urgency and cause matching"};
-export default function Page(){return <DonationMatchingPage/>}
+export default async function Page({searchParams}:{searchParams:Promise<{role?:string}>}){const query=await searchParams;return <HavenMatchingPage initialRole={query.role==="seller"?"seller":"organization"}/>}
