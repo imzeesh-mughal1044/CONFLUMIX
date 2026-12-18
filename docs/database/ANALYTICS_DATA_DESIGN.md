@@ -274,3 +274,13 @@ places without a shared definition.
 # RELAY seller listing analytics follow-up (2026-12-12)
 
 The seller dashboard listing slice reads only the current owner's `app.reuse_listing` records through the ASP.NET Core API. Its current snapshot includes listing states and active-listing category/condition/asking-price observations. The period series counts listing creation per Pakistan-local Monday week. Current status and asking-price measures are intentionally independent of the date range because historical state snapshots do not exist. A missing asking-price sample is null, not zero. The API caps source rows at 10,000 and FastAPI returns structured data for interactive React charts. No completed resale, accepted-offer or verified-payment data is available from this slice. See [verification](BE_RUS_03_VERIFICATION.md).
+
+
+### FORGE skill review and approval deviation ? 16 December 2026
+
+Both applied skill migrations remain unchanged. The additional view-write restriction lacked separate lead approval; current lead disposition is to keep it, with the deviation documented for Zeeshan. Solver role/reference hashes and all 50 category inventory records match baseline. Primary custom persistence/coverage and SQL-to-Python demand checks plus cumulative FORGE/86 Python tests pass. Legacy analytics.v_forge_skill_demand has no discovered runtime code or hosted view/function consumers, excludes custom requirements and includes drafts; no correction migration prepared. Active primary demand includes custom keys, but secondary heatmap/discovery group raw case-sensitive labels, so cross-surface normalization remains PARTIAL. Shared /insights is also browser-local. Exact evidence, prose-only proposals and manual acceptance: [review report](../testing/FORGE_SKILLS_REVIEW_20261216.md). No Solver production changes, migration or Git write in this review.
+
+
+### FORGE analytical skill normalization ? 16 December 2026
+
+Resolved the previously documented secondary case-split gap: primary demand, heatmaps/multivariate skill rows and discovery summaries now share canonical per-task skill identities, with original representative display labels retained. Discovery forwards existing skillDeclarations internally; no response/schema/taxonomy change. Targeted Python 55 and complete Python 91 tests pass; cumulative frontend suites/typecheck and API build pass. Stored records/Solver UI and legacy analytics.v_forge_skill_demand remain unchanged; that unused view is still predefined-only and lacks its documented publication predicate. No migrations or Git writes. [Current verification and remaining manual acceptance](../testing/FORGE_SKILLS_REVIEW_20261216.md), final normalization-correction section.

@@ -13,6 +13,12 @@ public static class TaskEndpoints
         var tasks = app.MapGroup("/api/tasks");
         tasks.MapGet("/categories", GetCategories);
         tasks.MapGet("/skills", GetSkills);
+        tasks.MapGet("/skill-entry", async (ConflumixDatabase db, CancellationToken ct) => {
+            if (db.DataSource is null) return Results.StatusCode(503);
+            await using var c = await db.DataSource.OpenConnectionAsync(ct);
+            await using var q = c.CreateCommand(); q.CommandText = "SELECT to_regclass('app.task_custom_skill') IS NOT NULL AND to_regclass('app.task_required_skill') IS NOT NULL";
+            return Results.Ok(new { customSkills = (bool)(await q.ExecuteScalarAsync(ct))! });
+        });
         tasks.MapPost("", Create).RequireAuthorization();
         tasks.MapGet("/{taskId:guid}/edit", GetForEdit).RequireAuthorization();
         tasks.MapPut("/{taskId:guid}", Update).RequireAuthorization();
@@ -98,14 +104,16 @@ public static class TaskEndpoints
         if (profile is null) return Results.Unauthorized();
         if (profile.Status is "suspended" or "deleted") return Results.Forbid();
         if (database.DataSource is null) return Unavailable();
-        var error = Validate(input, true);
-        if (error is not null) return Results.ValidationProblem(error);
+        Dictionary<string, string[]>? error;
         await using var connection = await database.DataSource.OpenConnectionAsync(cancellationToken);
         await using var transaction = await connection.BeginTransactionAsync(cancellationToken);
         try
         {
             var existing = await ReadTask(connection, transaction, taskId, profile.AccountId, cancellationToken, true);
             if (existing is null) return Results.NotFound();
+            input = input with { CustomSkills = input.CustomSkills ?? existing.CustomSkills };
+            error = Validate(input, true);
+            if (error is not null) return Results.ValidationProblem(error);
             await using var assignmentCheck = connection.CreateCommand(); assignmentCheck.Transaction = transaction;
             assignmentCheck.CommandText = "SELECT EXISTS(SELECT 1 FROM app.task_assignment WHERE task_id=@id);";
             assignmentCheck.Parameters.AddWithValue("id",taskId);
@@ -137,7 +145,7 @@ public static class TaskEndpoints
         if (string.IsNullOrWhiteSpace(input.Description) || input.Description.Trim().Length is < 30 or > 8000) Add("description", "Description must be 30 to 8000 characters.");
         if (string.IsNullOrWhiteSpace(input.ExpectedDeliverable) || input.ExpectedDeliverable.Trim().Length is < 10 or > 4000) Add("expectedDeliverable", "Expected deliverable must be 10 to 4000 characters.");
         if (string.IsNullOrWhiteSpace(input.CategoryId)) Add("categoryId", "Choose an approved task category.");
-        if (input.SkillIds is null || input.SkillIds.Length is 0 || input.SkillIds.Length > 12 || input.SkillIds.Distinct(StringComparer.OrdinalIgnoreCase).Count() != input.SkillIds.Length) Add("skillIds", "Provide 1 to 12 distinct approved skills.");
+        if (!ForgeTaskSkills.Valid(input)) Add("skillIds", "Provide 1 to 12 distinct required skills; custom skills must be at most 100 characters.");
         if (!ForgePricingRules.ValidAmount(input.BudgetAmount)) Add("budgetAmount", "Budget must be a positive supported amount.");
         if ((!updating && input.BudgetType != "fixed") || input.BudgetType is not ("fixed" or "hourly")) Add("budgetType", "Budget type must be fixed or hourly.");
         if (!string.Equals(input.Currency, "PKR", StringComparison.OrdinalIgnoreCase)) Add("currency", "PKR is the currently supported currency.");
@@ -159,11 +167,23 @@ public static class TaskEndpoints
         var categoryId = await category.ExecuteScalarAsync(ct) as Guid?;
         if (categoryId is null) return (Guid.Empty, [], new() { ["categoryId"] = ["Category is unavailable."] });
         await using var skills = connection.CreateCommand(); skills.Transaction = transaction;
-        skills.CommandText = "SELECT id FROM ref.skill WHERE is_active AND (id::text = ANY(@values) OR lower(name) = ANY(@lower_values));";
-        skills.Parameters.AddWithValue("values", NpgsqlDbType.Array | NpgsqlDbType.Text, input.SkillIds!);
-        skills.Parameters.AddWithValue("lower_values", NpgsqlDbType.Array | NpgsqlDbType.Text, input.SkillIds!.Select(x => x.Trim().ToLowerInvariant()).ToArray());
-        var ids = new List<Guid>(); await using var reader = await skills.ExecuteReaderAsync(ct); while (await reader.ReadAsync(ct)) ids.Add(reader.GetGuid(0));
-        return ids.Count != input.SkillIds!.Length ? (Guid.Empty, [], new() { ["skillIds"] = ["One or more skills are unavailable."] }) : (categoryId.Value, ids.ToArray(), null);
+        skills.CommandText = "SELECT id, name FROM ref.skill WHERE is_active AND (id::text = ANY(@values) OR lower(regexp_replace(btrim(name), '\\s+', ' ', 'g')) = ANY(@names));";
+        var requested = input.SkillIds ?? [];
+        skills.Parameters.AddWithValue("values", NpgsqlDbType.Array | NpgsqlDbType.Text, requested);
+        skills.Parameters.AddWithValue("names", NpgsqlDbType.Array | NpgsqlDbType.Text, requested.Concat(input.CustomSkills ?? []).Select(ForgeTaskSkills.Normalize).ToArray());
+        var found = new List<(Guid Id, string Name)>();
+        await using (var reader = await skills.ExecuteReaderAsync(ct)) while (await reader.ReadAsync(ct)) found.Add((reader.GetGuid(0), reader.GetString(1)));
+        var keys = new HashSet<string>();
+        foreach (var value in requested) {
+            var matches = found.Where(item => item.Id.ToString().Equals(value.Trim(), StringComparison.OrdinalIgnoreCase) || ForgeTaskSkills.Normalize(item.Name) == ForgeTaskSkills.Normalize(value)).ToArray();
+            if (matches.Length != 1 || !keys.Add("ref:" + matches[0].Id)) return (Guid.Empty, [], new() { ["skillIds"] = ["One or more reference skills are unavailable or duplicated."] });
+        }
+        foreach (var value in input.CustomSkills ?? []) {
+            var matches = found.Where(item => ForgeTaskSkills.Normalize(item.Name) == ForgeTaskSkills.Normalize(value)).ToArray();
+            if (matches.Length > 1 || !keys.Add(matches.Length == 1 ? "ref:" + matches[0].Id : "custom:" + ForgeTaskSkills.Normalize(value)))
+                return (Guid.Empty, [], new() { ["customSkills"] = ["Required skills must be distinct."] });
+        }
+        return (categoryId.Value, found.Select(item => item.Id).Distinct().ToArray(), null);
     }
 
     private static async Task<TaskDto> WriteTask(NpgsqlConnection connection, NpgsqlTransaction transaction, TaskDto? existing, Guid ownerId, string slug, string status, TaskWriteInput input, (Guid CategoryId, Guid[] SkillIds, Dictionary<string,string[]>? Error) refs, CancellationToken ct)
@@ -189,6 +209,11 @@ public static class TaskEndpoints
         await using var replace = connection.CreateCommand(); replace.Transaction = transaction;
         replace.CommandText = "DELETE FROM app.task_skill WHERE task_id = @task; INSERT INTO app.task_skill (task_id, skill_id) SELECT @task, unnest(@skills::uuid[]);";
         replace.Parameters.AddWithValue("task", id); replace.Parameters.AddWithValue("skills", refs.SkillIds); await replace.ExecuteNonQueryAsync(ct);
+        await using var custom = connection.CreateCommand(); custom.Transaction = transaction;
+        custom.CommandText = "DELETE FROM app.task_custom_skill WHERE task_id=@task; INSERT INTO app.task_custom_skill(task_id,name) SELECT @task, value FROM unnest(@names::text[]) value WHERE NOT EXISTS(SELECT 1 FROM ref.skill s WHERE s.is_active AND lower(regexp_replace(btrim(s.name), '\\s+', ' ', 'g'))=lower(value));";
+        custom.Parameters.AddWithValue("task", id);
+        custom.Parameters.AddWithValue("names", NpgsqlDbType.Array | NpgsqlDbType.Text, (input.CustomSkills ?? existing?.CustomSkills ?? []).Select(ForgeTaskSkills.Clean).ToArray());
+        await custom.ExecuteNonQueryAsync(ct);
         return (await ReadTask(connection, transaction, id, ownerId, ct))!;
     }
 
@@ -211,8 +236,12 @@ public static class TaskEndpoints
             };
         }
         await using var skills = connection.CreateCommand(); skills.Transaction = transaction; skills.CommandText = "SELECT s.id, s.name, s.slug FROM app.task_skill ts JOIN ref.skill s ON s.id=ts.skill_id WHERE ts.task_id=@id ORDER BY s.name;"; skills.Parameters.AddWithValue("id", taskId);
-        await using var skillReader = await skills.ExecuteReaderAsync(ct); var values = new List<SkillDto>(); while (await skillReader.ReadAsync(ct)) values.Add(new SkillDto(skillReader.GetGuid(0), skillReader.GetString(1), skillReader.GetString(2)));
-        return value with { Skills = values };
+        var values = new List<SkillDto>();
+        await using (var skillReader = await skills.ExecuteReaderAsync(ct)) while (await skillReader.ReadAsync(ct)) values.Add(new SkillDto(skillReader.GetGuid(0), skillReader.GetString(1), skillReader.GetString(2)));
+        await using var custom = connection.CreateCommand(); custom.Transaction = transaction;
+        custom.CommandText = "SELECT name FROM app.task_custom_skill WHERE task_id=@id ORDER BY normalized_name"; custom.Parameters.AddWithValue("id",taskId);
+        var customNames = new List<string>(); await using (var customReader = await custom.ExecuteReaderAsync(ct)) while (await customReader.ReadAsync(ct)) customNames.Add(customReader.GetString(0));
+        return value with { Skills = values, CustomSkills = customNames.ToArray() };
     }
 
     private static async Task<string> UniqueSlug(NpgsqlConnection connection, NpgsqlTransaction transaction, Guid ownerId, string title, CancellationToken ct)
@@ -232,12 +261,14 @@ public static class TaskEndpoints
 
 public sealed record TaskWriteInput(string? Title, string? CategoryId, string[]? SkillIds, string? Description, string? ExpectedDeliverable, string[]? Requirements, string? SubmissionExpectation, string? BudgetType, decimal? BudgetAmount, string? Currency, DateTimeOffset? Deadline, string? Duration, string? ExperienceLevel, string? Arrangement, string? PublicationState, int? Version)
 {
+    public string[]? CustomSkills { get; init; }
     public Dictionary<string,string>? CategoryFields { get; init; }
     public string? CompensationConditions { get; init; }
 }
 public sealed record SkillDto(Guid Id, string Name, string Slug);
 public sealed record TaskDto(Guid Id, string Slug, string Title, string Description, string? ExpectedDeliverable, string[] Requirements, string? SubmissionExpectation, string BudgetType, decimal? BudgetAmount, string Currency, DateTimeOffset? Deadline, string? Duration, string? ExperienceLevel, string Arrangement, string Status, int Version, DateTimeOffset CreatedAt, DateTimeOffset UpdatedAt, Guid CategoryId, string CategoryName, string CategorySlug, IReadOnlyList<SkillDto> Skills)
 {
+    public string[] CustomSkills { get; init; } = [];
     public Dictionary<string,string> CategoryFields { get; init; } = new();
     public string CompensationConditions { get; init; } = "";
 }

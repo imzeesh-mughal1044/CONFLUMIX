@@ -12,12 +12,12 @@ import { marketplaceForPath, marketplaceLinks, navigationActive, personalLinks }
 import { SearchBar } from "./search-bar";
 import { setNotificationAccount } from "@/services/notifications";
 import { NotificationBell } from "@/components/account/notification-bell";
+import { ForgeNavigationContext, useForgeNavigationState } from "../tasks/forge-navigation-state";
+import { forgeStudioLinks, forgeNavigationIsActive } from "@/services/forge-navigation-policy";
 import { savedItemsEvent } from "@/services/saved-items";
 import { listSavedReuse } from "@/services/public-reuse-api";
 import { getTroveCart, listTroveSavedProducts, troveCartEvent } from "@/services/trove-commerce-api";
 import { getReuseCart } from "@/services/reuse-commerce-api";
-import { forgeNavigationIsActive, forgeStudioLinks } from "@/services/forge-navigation-policy";
-import { ForgeNavigationContext, useForgeNavigationState } from "../tasks/forge-navigation-state";
 
 const nav = [
   ["Marketplace", "/marketplace"], ["TROVE", "/new-products"], ["RELAY", "/reuse"], ["FORGE", "/tasks"], ["HAVEN", "/donations"],

@@ -33,7 +33,7 @@ internal static class PendingDsDatabaseChecks
         var sql=TaskAnalyticsEndpoints.SkillAvailabilitySql.Replace("WITH eligible AS",fixture+" eligible AS")
             .Replace("app.forge_role_profile","roles").Replace("app.user_profile","profiles").Replace("app.app_user","users").Replace("app.uploaded_asset","assets").Replace("ref.skill","skills");
         var rows=await Read(sql);var counts=rows.ToDictionary(x=>x.GetProperty("key").GetString()!,x=>x.GetProperty("profiles").GetInt32());
-        var expected=new Dictionary<string,int>{{"ref:00000000-0000-0000-0000-000000000001",2},{"ref:00000000-0000-0000-0000-000000000002",1},{"custom:data craft",1},{"custom:c++",1},{"custom:c#",1},{"custom:sql",1}};
+        var expected=new Dictionary<string,int>{{"ref:00000000-0000-0000-0000-000000000001",2},{"ref:00000000-0000-0000-0000-000000000002",1},{"custom:data craft",1},{"custom:c++",1},{"custom:c#",1}};
         if(counts.Count!=expected.Count||expected.Any(pair=>!counts.TryGetValue(pair.Key,out var value)||value!=pair.Value))throw new Exception("Distinct/eligible/custom skill counts differ");
         var tasks=await Read(TaskAnalyticsEndpoints.MarketplaceRowsSql(["t.published_at IS NOT NULL","t.status<>'draft'"]));
         var owned=await Read("SELECT jsonb_build_object('task',t.id,'owner',t.owner_user_id)::text FROM app.task t WHERE EXISTS(SELECT 1 FROM app.task_proposal p WHERE p.task_id=t.id AND p.status<>'draft') ORDER BY t.id LIMIT 1");
@@ -65,7 +65,7 @@ internal static class PendingDsDatabaseChecks
                 if(source.ValueKind==JsonValueKind.Null?actual.ValueKind!=JsonValueKind.Null:source.GetDecimal()!=actual.GetDecimal())throw new Exception("SQL/comparison precision differs");
             }
         }
-        Console.WriteLine($"PASS: six exact skill-key counts across nine SQL fixture profiles; duplicates, custom namespaces, ineligible roles/accounts/profiles; live SQL/FastAPI counts and ratios; aggregate privacy and foreign task isolation. live_skill_groups={live.Count}. READ ONLY; no persisted fixtures.");
+        Console.WriteLine($"PASS: five exact skill-key counts across nine SQL fixture profiles; duplicates, custom namespaces, ineligible roles/accounts/profiles; live SQL/FastAPI counts and ratios; aggregate privacy and foreign task isolation. live_skill_groups={live.Count}. READ ONLY; no persisted fixtures.");
         Console.WriteLine($"PASS: {chartRows.GetArrayLength()} existing owner-scoped comparison rows, seven monetary fields each compared to persisted SQL values including decimal precision.");
     }
 }

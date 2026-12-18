@@ -20,8 +20,8 @@ public static class TaskAnalyticsEndpoints
             'completedAt',completion.completed_at,'deadline',t.deadline,'budget',t.budget_amount,
             'budgetType',t.budget_type,'currency',t.currency,'category',c.name,'assignmentId',a.id,
             'proposalCount',(SELECT count(*) FROM app.task_proposal p WHERE p.task_id=t.id AND p.status<>'draft'),
-            'skills',COALESCE((SELECT jsonb_agg(DISTINCT s.name) FROM app.task_skill ts JOIN ref.skill s ON s.id=ts.skill_id WHERE ts.task_id=t.id),'[]'),
-            'skillDeclarations',COALESCE((SELECT jsonb_agg(jsonb_build_object('key','ref:'||s.id::text,'label',s.name)) FROM app.task_skill ts JOIN ref.skill s ON s.id=ts.skill_id WHERE ts.task_id=t.id),'[]'),
+            'skills',COALESCE((SELECT jsonb_agg(DISTINCT s.name) FROM app.task_required_skill s WHERE s.task_id=t.id),'[]'),
+            'skillDeclarations',COALESCE((SELECT jsonb_agg(jsonb_build_object('key',s.skill_key,'label',s.name)) FROM app.task_required_skill s WHERE s.task_id=t.id),'[]'),
             'proposalDates',COALESCE((SELECT jsonb_agg(p.submitted_at) FROM app.task_proposal p WHERE p.task_id=t.id AND p.submitted_at IS NOT NULL),'[]'))::text
         FROM app.task t LEFT JOIN ref.category c ON c.id=t.category_id LEFT JOIN ref.locality l ON l.id=t.locality_id
         LEFT JOIN app.task_assignment a ON a.task_id=t.id
@@ -47,9 +47,12 @@ public static class TaskAnalyticsEndpoints
           SELECT DISTINCT e.user_id,'ref:'||s.id::text AS key,s.name AS label
           FROM eligible e CROSS JOIN LATERAL unnest(e.skill_ids) x(id) JOIN ref.skill s ON s.id=x.id
           UNION
-          SELECT DISTINCT e.user_id,'custom:'||lower(regexp_replace(btrim(x.name),'\s+',' ','g')),
-            lower(regexp_replace(btrim(x.name),'\s+',' ','g'))||' (custom)'
-          FROM eligible e CROSS JOIN LATERAL unnest(e.custom_skills) x(name) WHERE nullif(btrim(x.name),'') IS NOT NULL
+          SELECT DISTINCT e.user_id,
+            COALESCE('ref:'||s.id::text,'custom:'||lower(regexp_replace(btrim(x.name),'\s+',' ','g'))),
+            COALESCE(s.name,lower(regexp_replace(btrim(x.name),'\s+',' ','g'))||' (custom)')
+          FROM eligible e CROSS JOIN LATERAL unnest(e.custom_skills) x(name)
+          LEFT JOIN ref.skill s ON lower(regexp_replace(btrim(s.name),'\s+',' ','g'))=lower(regexp_replace(btrim(x.name),'\s+',' ','g'))
+          WHERE nullif(btrim(x.name),'') IS NOT NULL
         )
         SELECT jsonb_build_object('key',key,'skill',min(label),'profiles',count(DISTINCT user_id))::text
         FROM declarations GROUP BY key ORDER BY key LIMIT 10001;
@@ -77,7 +80,7 @@ public static class TaskAnalyticsEndpoints
         if(from.HasValue){clauses.Add("t.published_at>=@from");q.Parameters.AddWithValue("from",new DateTimeOffset(from.Value.ToDateTime(TimeOnly.MinValue),TimeSpan.Zero));}
         if(to.HasValue){clauses.Add("t.published_at<@to");q.Parameters.AddWithValue("to",new DateTimeOffset(to.Value.AddDays(1).ToDateTime(TimeOnly.MinValue),TimeSpan.Zero));}
         if(!string.IsNullOrEmpty(category)){clauses.Add("(c.slug=@category OR c.id::text=@category OR c.name=@category)");q.Parameters.AddWithValue("category",category);}
-        if(!string.IsNullOrEmpty(skill)){clauses.Add("EXISTS(SELECT 1 FROM app.task_skill ts JOIN ref.skill s ON s.id=ts.skill_id WHERE ts.task_id=t.id AND (s.slug=@skill OR s.id::text=@skill OR s.name=@skill))");q.Parameters.AddWithValue("skill",skill);}
+        if(!string.IsNullOrEmpty(skill)){clauses.Add("EXISTS(SELECT 1 FROM app.task_required_skill s WHERE s.task_id=t.id AND (s.slug=@skill OR s.id::text=@skill OR s.name=@skill))");q.Parameters.AddWithValue("skill",skill);}
         if(!string.IsNullOrEmpty(locality)){clauses.Add("(l.slug=@locality OR l.id::text=@locality OR l.name=@locality)");q.Parameters.AddWithValue("locality",locality);}
         if(!string.IsNullOrEmpty(status)){clauses.Add("t.status=@status");q.Parameters.AddWithValue("status",status);}
         q.CommandText=MarketplaceRowsSql(clauses);

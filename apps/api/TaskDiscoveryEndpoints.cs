@@ -13,7 +13,7 @@ public static class TaskDiscoveryEndpoints
     private const string Projection = """
         jsonb_build_object('id',t.id,'slug',t.slug,'title',t.title,'description',t.description,
         'category',c.name,'categoryId',c.id,'categorySlug',c.slug,'parentCategory',parent.name,
-        'skills',COALESCE((SELECT jsonb_agg(jsonb_build_object('id',s.id,'name',s.name,'slug',s.slug) ORDER BY s.name) FROM app.task_skill ts JOIN ref.skill s ON s.id=ts.skill_id WHERE ts.task_id=t.id),'[]'::jsonb),
+        'skills',COALESCE((SELECT jsonb_agg(jsonb_build_object('id',s.id,'name',s.name,'slug',s.slug) ORDER BY s.name) FROM app.task_required_skill s WHERE s.task_id=t.id),'[]'::jsonb),
         'budget',t.budget_amount,'budgetType',t.budget_type,'currency',t.currency,
         'deadline',t.deadline,'status',t.status,'deadlinePassed',(t.deadline IS NOT NULL AND t.deadline<=now()),'acceptingProposals',
         (t.status IN ('published','receiving_proposals') AND (t.deadline IS NULL OR t.deadline>now()) AND NOT EXISTS(SELECT 1 FROM app.task_assignment aa WHERE aa.task_id=t.id)),
@@ -83,7 +83,7 @@ public static class TaskDiscoveryEndpoints
         await using var connection=await db.DataSource.OpenConnectionAsync(ct);await using var cmd=connection.CreateCommand();
         var filter=BuildFilter(request,cmd);if(filter.Error is not null)return Results.BadRequest(new {error=filter.Error});
         var referenceError=await ValidateReferences(cmd,ct);if(referenceError is not null)return Results.BadRequest(new {error=referenceError});
-        cmd.CommandText="SELECT jsonb_build_object('id',t.id,'budget',t.budget_amount,'budgetType',t.budget_type,'currency',t.currency,'category',c.name,'skills',COALESCE((SELECT jsonb_agg(DISTINCT s.name) FROM app.task_skill ts JOIN ref.skill s ON s.id=ts.skill_id WHERE ts.task_id=t.id),'[]'))::text"+From+" WHERE "+filter.Where+" LIMIT 10001;";
+        cmd.CommandText="SELECT jsonb_build_object('id',t.id,'budget',t.budget_amount,'budgetType',t.budget_type,'currency',t.currency,'category',c.name,'skills',COALESCE((SELECT jsonb_agg(DISTINCT s.name) FROM app.task_required_skill s WHERE s.task_id=t.id),'[]'),'skillDeclarations',COALESCE((SELECT jsonb_agg(jsonb_build_object('key',s.skill_key,'label',s.name)) FROM app.task_required_skill s WHERE s.task_id=t.id),'[]'))::text"+From+" WHERE "+filter.Where+" LIMIT 10001;";
         var rows=await Rows(cmd,ct);if(rows.Count>10000)return Results.Problem(statusCode:503,title:"Refine filters for analytical processing");
         if(!Uri.TryCreate(config["Analytics:BaseUrl"],UriKind.Absolute,out var uri))return Results.Problem(statusCode:503,title:"Discovery analytics is not configured");
         using var http=new HttpClient {Timeout=TimeSpan.FromSeconds(15)};
@@ -115,12 +115,12 @@ public static class TaskDiscoveryEndpoints
         if(q.ContainsKey("page")&&(!int.TryParse(Value("page"),out page)||page<1||page>100000))return Invalid("Invalid page.");
         if(q.ContainsKey("pageSize")&&(!int.TryParse(Value("pageSize"),out size)||size<1||size>48))return Invalid("Page size must be 1 to 48.");
         var search=Value("q");if(search.Length>200)return Invalid("Search is too long.");
-        if(search.Length>0){clauses.Add("(strpos(lower(t.title),@search)>0 OR strpos(lower(t.description),@search)>0 OR strpos(lower(c.name),@search)>0 OR strpos(lower(parent.name),@search)>0 OR EXISTS(SELECT 1 FROM app.task_skill ts JOIN ref.skill s ON s.id=ts.skill_id WHERE ts.task_id=t.id AND strpos(lower(s.name),@search)>0))");cmd.Parameters.AddWithValue("search",search.ToLowerInvariant());}
+        if(search.Length>0){clauses.Add("(strpos(lower(t.title),@search)>0 OR strpos(lower(t.description),@search)>0 OR strpos(lower(c.name),@search)>0 OR strpos(lower(parent.name),@search)>0 OR EXISTS(SELECT 1 FROM app.task_required_skill s WHERE s.task_id=t.id AND strpos(lower(s.name),@search)>0))");cmd.Parameters.AddWithValue("search",search.ToLowerInvariant());}
         var category=Value("category");if(category.Length>100)return Invalid("Invalid category.");
         if(category.Length>0){clauses.Add("(c.id::text=@category OR c.slug=@category OR parent.id::text=@category OR parent.slug=@category)");cmd.Parameters.AddWithValue("category",category);}
         var skills=Value("skills").Split(',',StringSplitOptions.RemoveEmptyEntries|StringSplitOptions.TrimEntries).Distinct().ToArray();
         if(skills.Length>12||skills.Any(s=>s.Length>100))return Invalid("Invalid skill filters.");
-        if(skills.Length>0){clauses.Add("(SELECT count(DISTINCT s.id) FROM app.task_skill ts JOIN ref.skill s ON s.id=ts.skill_id WHERE ts.task_id=t.id AND (s.id::text=ANY(@skills) OR s.slug=ANY(@skills)))=cardinality(@skills)");cmd.Parameters.AddWithValue("skills",skills);}
+        if(skills.Length>0){clauses.Add("(SELECT count(DISTINCT s.id) FROM app.task_required_skill s WHERE s.task_id=t.id AND (s.id::text=ANY(@skills) OR s.slug=ANY(@skills)))=cardinality(@skills)");cmd.Parameters.AddWithValue("skills",skills);}
         decimal? min=null,max=null;
         if(Value("minBudget").Length>0){if(!decimal.TryParse(Value("minBudget"),NumberStyles.Number,CultureInfo.InvariantCulture,out var v)||v<0)return Invalid("Invalid minimum budget.");min=v;}
         if(Value("maxBudget").Length>0){if(!decimal.TryParse(Value("maxBudget"),NumberStyles.Number,CultureInfo.InvariantCulture,out var v)||v<0)return Invalid("Invalid maximum budget.");max=v;}

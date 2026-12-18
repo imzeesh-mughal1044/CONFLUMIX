@@ -6,6 +6,7 @@ export type ForgeTaskWrite = {
   title: string;
   categoryId: string;
   skillIds: string[];
+  customSkills?: string[];
   description: string;
   expectedDeliverable: string;
   requirements: string[];
@@ -35,7 +36,7 @@ export type PersistedForgeTask = ForgeTaskWrite & {
   skills: { id: string; name: string; slug: string }[];
 };
 
-export type ForgeReferenceOption = { id: string; name: string; slug: string; groupName?: string | null };
+export type ForgeReferenceOption = { id: string; name: string; slug: string; groupName?: string | null; parentId?: string | null; sortOrder?: number };
 
 export class TaskApiError extends Error {
   constructor(message: string, readonly status?: number, readonly fields?: Record<string, string[]>) {
@@ -65,6 +66,7 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 export { request as taskRequest };
 
 export function getForgeTaskCategories() { return request<ForgeReferenceOption[]>("/api/tasks/categories"); }
+export function getForgeTaskSkillSupport() { return request<{customSkills:boolean}>("/api/tasks/skill-entry"); }
 export function getForgeSkills() { return request<ForgeReferenceOption[]>("/api/tasks/skills"); }
 export function createForgeTask(input: ForgeTaskWrite) {
   return request<PersistedForgeTask>("/api/tasks", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(input) });

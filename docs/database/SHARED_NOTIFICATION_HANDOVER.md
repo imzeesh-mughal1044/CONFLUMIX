@@ -1,4 +1,12 @@
-# Shared notification infrastructure handover — 2026-12-12
+# Shared notification infrastructure handover â€” 2026-12-12
+
+## Current contract supersedes the historical 2026-12-12 section below (2026-12-17)
+
+See [shared integration verification](SHARED_NAVIGATION_NOTIFICATION_VERIFICATION.md) for the applied `20261216184408_shared_notification_seen_state` migration, seen/read semantics, counts, source audit and Faria handover. `POST /seen` accepts `{ids: UUID[]}` (1â€“50) for the presented batch. **`POST /read-all` takes no body and marks all existing unread notifications for the authenticated recipient as read and seen, across every marketplace and page.** It returns `{updated,cutoff}`. Filters, page numbers, client IDs and recipient identifiers do not constrain or authorize this global operation. Both shared UI actions use the authoritative account-wide unread count, including when the displayed page contains no unread rows. No batch-read action is retained.
+
+The global operation uses one PostgreSQL statement: a materialized `statement_timestamp()` boundary and a recipient-scoped conditional UPDATE over its MVCC snapshot. Only visible unread rows with `created_at <= cutoff` qualify. Notifications inserted or committed after that statement's snapshot remain unread/unseen even if their producer transaction began earlier and their created_at predates the cutoff. Newly read timestamps use the returned server cutoff; prior seen timestamps and already-read rows are preserved. A repeated request with no intervening arrivals updates zero rows. Each later click starts a new operation and can include intervening arrivals.
+
+GET items include seenAt; GET /counts returns unreadCount/unseenCount plus compatibility count. Historical read_at is preserved. Null-mode task submission/completion/price-confirmation records classify as FORGE without overriding explicit modes. Producers leave seen/read null and use a deterministic event-instance key in the existing transaction. No schema migration, privilege expansion or producer change was required for this refinement. Successful mutations refresh the shared snapshot and broadcast invalidation; failed requests retain persisted state and expose retry.
 
 ## Current contract supersedes the historical 2026-12-12 section below (2026-12-17)
 
@@ -16,14 +24,14 @@ GET items include seenAt; GET /counts returns unreadCount/unseenCount plus compa
 
 | Route | Request | Response |
 | --- | --- | --- |
-| `GET /api/notifications` | Optional `page` 1–10000, `pageSize` 1–50, `mode` `trove`, `reuse`, `forge`, `haven`, `account` | `{items,total,page,pageSize}`; each item has `id,mode,type,title,body,entityType,entityId,href,readAt,createdAt` |
+| `GET /api/notifications` | Optional `page` 1â€“10000, `pageSize` 1â€“50, `mode` `trove`, `reuse`, `forge`, `haven`, `account` | `{items,total,page,pageSize}`; each item has `id,mode,type,title,body,entityType,entityId,href,readAt,createdAt` |
 | `GET /api/notifications/unread-count` | None | `{count}` across all modes |
 | `POST /api/notifications/{id}/read` | GUID path ID, no body | 204 for an owned notification, including an already-read one; 404 otherwise |
 | `POST /api/notifications/read-all` | No body | `{updated,cutoff}` all existing unread rows changed for this recipient at the statement snapshot |
 
 The list orders by `(created_at DESC,id DESC)` and uses bounded offset pagination. Query cost depends on PostgreSQL's index plan and offset; the API caps page and size. The unread query uses the partial unread index. Read updates are idempotent; SQL scopes each mutation to `recipient_user_id`.
 
-Historical FORGE events have `mode = NULL` and `entity_type` `task`, `task_proposal` or `task_assignment`. The list derives `forge` for those existing rows, including the `mode=forge` filter, without rewriting the producer or historical table data. Other null modes display as `account`. The API returns only internal relative links and discards unsafe stored destinations. Producers should create approved internal application paths, not arbitrary user supplied URLs.
+Historical FORGE events with `mode = NULL` are classified from `task`, `task_proposal`, `task_assignment`, `task_submission` or `task_completion`. The approved 2026-12-13 correction includes submission/completion in both list projection and `mode=forge` filtering, without updating historical rows. Explicit marketplace modes always take precedence; other null modes display as `account`. Read-only tests of the source SQL classify all 15 saved historical rows correctly and preserve 42 explicit/null-mode combinations. This is controlled SQL evidence, not authenticated retrieval certification. The API returns only internal relative links and discards unsafe stored destinations.
 
 ## Frontend integration
 
@@ -49,3 +57,41 @@ Later arrivals are excluded from the bulk read operation. Their existing indepen
 
 The shared pipeline now accepts explicit FORGE `forge_payment_required`, `forge_payment_verified` and `forge_payment_failed` events. Transactional recipient/event deduplication and existing workroom links are used. Seen/read defaults, account-wide atomic Mark All as Read cutoff, recipient isolation, pagination and cross-tab store are unchanged. Technical payment-test notices were removed; the retained genuine acceptance task has its publisher completion notice. [Payment verification](FORGE_SHARED_PAYMENT_VERIFICATION.md).
 
+
+## Approved FORGE price-event contract and recovery - 2026-12-13
+
+The previous shared fallback/navbar approval blockers were explicitly authorized for correction. `PublicShell` restores its existing FORGE navigation imports and missing completed-role mobile drawer links using the same backend-derived policy. No navigation module, authentication service or notification UI was duplicated. The manifest/lock-declared Recharts 3.11.3 installation was restored; manifests/lockfiles and unrelated user next-env changes are preserved. Separate shared error-page base styling remains outside this approval and was not changed.
+
+Approved price events use the existing shared writer and `mode='forge'`:
+
+| Type | Persisted trigger / recipient | Contextual destination |
+| --- | --- | --- |
+| task_price_proposed | Publisher creates a pending confirmation; recipient is that proposal's solver | `/dashboard/tasks/proposals?status=pending_confirmation` |
+| task_price_confirmed | Solver accepts current confirmation and final assignment exists; recipient is task publisher | `/dashboard/tasks/work/{taskId}` |
+| task_price_declined | Solver declines current confirmation and proposal is withdrawn; recipient is publisher | `/dashboard/tasks/posted/{taskId}/proposals` |
+
+`TaskProposalPricingEndpoints.NotifyPrice` reads the persisted confirmation amount, proposal currency, task, owner and solver inside the domain transaction; it validates the expected confirmation/proposal state. Confirmed notices require the assignment's exact confirmation reference. Bodies show the stored currency and two decimal places. Sources use `entity_type='task_price_confirmation'` and the existing confirmation UUID. Keys are `forge:<event-type>:task_price_confirmation:<confirmation-UUID>` under existing recipient/key uniqueness. Retries preserve one event; a later genuine confirmation identity gets a distinct key. Only successful domain transitions commit notices. A pending offer does not produce an assignment notice. The existing selected-solver assignment notice remains distinct from the new publisher-facing confirmation notice. The existing withdrawal notice on decline is preserved alongside the dedicated price-decline event; no historical notices are replayed.
+
+Database restriction: `app.notification.type_code` has an FK to `ref.notification_type(code)`, not a free-form code field. Restricted-role preflight found all three new codes absent. The minimum additive reference migration is prepared as `20261213000000_forge_price_notification_types.sql`: three `(code,label)` inserts with ON CONFLICT DO NOTHING; no table/enum/constraint/grant/history changes. **The user explicitly instructed not to apply it yet. It has not been applied.** Supabase MCP currently fails OAuth refresh with `Failed to parse server response`; ordinary restricted DB reads remain operational.
+
+The price-event source implementation is therefore **deployment-blocked**, not certified persistent. Until reference deployment, the new hooks fail closed before committing negotiation changes rather than bypassing the FK or silently pretending delivery. The running port-5000 API is intentionally not replaced with this reference-dependent build while deployment is withheld, preserving the existing negotiation runtime. Activate the new API only after migration approval/preflight/apply/postflight. Do not infer new-code live API acceptance from checks of the older running process.
+
+Pure production payload tests, source-SQL classification tests and rollback producer checks are separate from valid-session acceptance. Browser initialization remains blocked by `codex/sandbox-state-meta: missing field sandboxPolicy`; no dedicated FORGE test credentials exist. The full recovery results, manual two-account/read-state checklist and latest readiness are in [FORGE integration report](FORGE_NOTIFICATION_INTEGRATION_20261213.md). No new price event, payment or refund was initiated on genuine hosted records.
+
+
+## Approved deployment checkpoint ? 14 December 2026
+
+Zeeshan Ahmad has now explicitly approved the prepared three-code price-event reference migration, superseding the earlier withheld-approval note. Deployment itself has **not occurred**: both MCP project/history calls return `MCP authentication required. Reconnect to continue using this server.` The existing connection needs reauthentication; no replacement configuration or credentials were used. Hosted history/project identity and local/hosted version alignment remain unverified, so no migration was applied and port-5000 API was not restarted. Restricted read-only preflight confirms the three codes absent and all 15 historical task notification rows/read states retain fingerprint `afc93d105616b109b1dc0f80dcba1a54`. Source classification, 25 payload contracts, 16 rollback producer assertions, API builds and 86 Python tests pass. New negotiated-price persistence/activation remains BLOCKED, not passed. Complete results and the authorized resume sequence are in the latest activation-attempt section of FORGE_NOTIFICATION_INTEGRATION_20261213.md. Retain authorization; resume preflight after reconnect without asking again for migration approval.
+
+
+### Codex restart checkpoint ? 14 December 2026
+
+CLI OAuth registration is visible for the correct project, but this conversation's MCP SQL/project/history calls still require authentication. User will restart Codex; all database deployment/updated API activation is paused until successful read-only MCP connectivity. Existing approval and prepared migration are preserved; no migration/history repair/API restart occurred. Latest restricted read-only check confirms all three codes absent and the 15 historical notifications/read states unchanged. All three services remain healthy. Resume from the restart handover in FORGE_NOTIFICATION_INTEGRATION_20261213.md without repeating approval or applying any unrelated migration.
+
+
+### Restart recheck ? 15 December 2026
+
+This session exposes no Supabase MCP tools, although read-only CLI/config metadata still shows the correct enabled OAuth registration. Current project/SQL/history/migration access is unverified; no current initialization error is available. Approved migration and all implementation work remain preserved, with no database changes or updated API activation. Current 3000/5000/8000 service probes failed and no listeners were found; previous healthy-service evidence is historical. Latest source matches the passing frontend/API candidates. See the restart recheck in FORGE_NOTIFICATION_INTEGRATION_20261213.md for the required /mcp-status next step and unchanged deployment gates.
+
+### FORGE hosted activation — 15 December 2026 (supersedes deployment blockers)
+Approved three-code migration deployed via MCP as 20261215171445_forge_price_notification_types; local SQL renamed to match hosted version, no remote-history rewrite. All codes/defaults verified. Historical 15 notifications remain unread and full-row fingerprint afc93d105616b109b1dc0f80dcba1a54 unchanged after deployment/rollback tests. Price persistence 12, producer 16, payload 25 and classification 42 checks pass; seven frontend suites and 86 Python tests pass. Updated web/API/analytics running on 3000/5000/8000 for manual acceptance; health/database health 200. Anonymous notification routes 401; public marketplace pages 200. Browser sandboxPolicy connection failure and unavailable dedicated FORGE sessions leave signed-in cross-account/read-state/visual acceptance manual. TROVE public script is partial due Windows PowerShell unsupported SkipHttpErrorCheck; discovery/categories and negative-price probes passed separately. No academic completion inferred from manual gaps; analytical source/computation unchanged. Full evidence, current migration path, service PIDs and exact acceptance URLs: [FORGE integration report](FORGE_NOTIFICATION_INTEGRATION_20261213.md), latest approved hosted activation section (resolve from repository root).

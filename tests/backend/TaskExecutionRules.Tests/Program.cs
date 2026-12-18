@@ -1,6 +1,15 @@
 #nullable enable
 using Conflumix.Api;
 
+if(args.Contains("--publisher-skills")){await ForgePublisherSkillsChecks.Run();return;}
+
+if(args.Contains("--categories")){await ForgeCategoryChecks.Run();return;}
+
+if(args.Contains("--notifications")){await ForgeNotificationIntegrationChecks.Run();return;}
+if(args.Contains("--notification-classification")){await ForgeNotificationRecoveryChecks.Classification();return;}
+if(args.Contains("--notification-prices")){await ForgeNotificationRecoveryChecks.Prices();return;}
+if(args.Contains("--price-notification-contract")){ForgeNotificationRecoveryChecks.PriceContract();return;}
+
 if(args.Contains("--pending-ds")){await PendingDsDatabaseChecks.Run();return;}
 
 if(args.Contains("--inspect")){await ExecutionDatabaseInspection.Run();return;}

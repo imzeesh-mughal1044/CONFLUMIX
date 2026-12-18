@@ -170,7 +170,7 @@ Purpose: browser-local demonstration of TROVE->RELAY, TROVE->HAVEN, RELAY->HAVEN
 - Sensitive checks in UI are not security boundaries.
 - `tests/frontend/` contains browser scripts; there is no npm test script in `apps/web/package.json`.
 - Keep new work inside existing route/component/service/type boundaries.
-# BE-NPM-03 — TROVE product authoring
+# BE-NPM-03 â TROVE product authoring
 
 `/new-products/sell/new` uses the existing `ProductListingForm`, but draft saves
 now call the authenticated ASP.NET product API. The service resolves the selected
@@ -257,7 +257,7 @@ presentation changes to the existing public product data contract.
 
 
 ## BE-NPM-08 refinement (2026-12-10)
-TROVE buyers use `/new-products/cart` → `/new-products/checkout` with structured address, saved address choice, delivery quote and policy version → `/new-products/checkout/result` → `/account/orders/[orderId]` tracking. Sellers configure `/dashboard/new-products/shipping`, view actionable order and unread notification badges, and record shipment milestones in order detail. Shared `/account/notifications` reads recipient-scoped persisted events; RELAY/FORGE prototype activity remains browser-local. See [refinement contract](database/BE_NPM_08_REFINEMENT.md).
+TROVE buyers use `/new-products/cart` â `/new-products/checkout` with structured address, saved address choice, delivery quote and policy version â `/new-products/checkout/result` â `/account/orders/[orderId]` tracking. Sellers configure `/dashboard/new-products/shipping`, view actionable order and unread notification badges, and record shipment milestones in order detail. Shared `/account/notifications` reads recipient-scoped persisted events; RELAY/FORGE prototype activity remains browser-local. See [refinement contract](database/BE_NPM_08_REFINEMENT.md).
 
 ## TROVE seller catalogue views (2026-12-11)
 `/dashboard/new-products/products` offers a compact list and a responsive grid over the same owner-scoped product response. The page opens in list view; search, status, availability, sort, stock-alert editing and existing listing links work in either view. This is a frontend presentation change with no new analytical metric or API contract.
@@ -351,3 +351,50 @@ TSM-07/08 → existing TSM-10 workroom → participant-only payment status/histo
 ### HAVEN profile presentation (2026-12-18)
 
 `/dashboard/donations/profile` groups the existing fields into five numbered sections, with saved profile progress, desktop section links, mobile stacking and a distinct private-document area. Completion and authenticity remain separate; the existing save, validation and upload API flow is unchanged.
+
+
+## FORGE notification integration acceptance - 13 December 2026
+
+Shared header/dropdown/page, dashboard and Seller Center use the merged persisted notification client; no shared frontend file changed in this group. Controlled regression verifies one unread poller, hidden pause, stale-account response suppression, logout reset and contextual bell markup (21 assertions). Browser runtime remains blocked by missing sandboxPolicy; user has no dedicated test-account configuration and will perform manual acceptance. Current unrelated PublicShell missing navigation imports and missing local manifest-declared recharts package block full frontend verification; no approval to change shared source was given. Exact URLs/actions/expected two-account read-state outcomes are in `database/FORGE_NOTIFICATION_INTEGRATION_20261213.md`.
+
+## Approved frontend recovery - 13 December 2026
+
+Restored missing PublicShell navigation imports and the mobile drawer's existing backend-role policy links. Updated old regression mocks for merged shared notification dependencies; original 360-case navigation expectations pass. Locked Recharts 3.11.3 dependency restored without source dependency/version changes. Homepage, FORGE landing/browse/detail, TROVE/RELAY/HAVEN public routes and insights return 200; protected Studio/review/workroom/notifications still redirect guests (307). Typecheck/lint/production build PASS; five prior lint warnings remain. Browser initialization still fails missing sandboxPolicy; signed-in/mobile visual acceptance is BLOCKED. Separate system-state/error-page CSS remains unmodified pending its own styling approval. Notification price links target pending My Proposals, accepted workroom or owner review as documented in the updated shared handover; new event runtime deployment is withheld until reference migration approval.
+
+
+## FORGE UI regression recovery
+
+Restored the approved original navbar dropdown/mobile styles, Studio metric/profile forms/photos, compensation panels and scoped FORGE feedback cards from working commit 1ac36fe. Role policy, landing actions, sidebars and workflow components are unchanged. Actual live CSS assets contain restored selectors; 360 navbar cases and role lifecycle tests pass. Browser visual acceptance remains manual due sandboxPolicy initialization failure; full URL checklist is in database/FORGE_NOTIFICATION_INTEGRATION_20261213.md.
+
+### FORGE hosted activation  15 December 2026 (supersedes deployment blockers)
+Approved three-code migration deployed via MCP as 20261215171445_forge_price_notification_types; local SQL renamed to match hosted version, no remote-history rewrite. All codes/defaults verified. Historical 15 notifications remain unread and full-row fingerprint afc93d105616b109b1dc0f80dcba1a54 unchanged after deployment/rollback tests. Price persistence 12, producer 16, payload 25 and classification 42 checks pass; seven frontend suites and 86 Python tests pass. Updated web/API/analytics running on 3000/5000/8000 for manual acceptance; health/database health 200. Anonymous notification routes 401; public marketplace pages 200. Browser sandboxPolicy connection failure and unavailable dedicated FORGE sessions leave signed-in cross-account/read-state/visual acceptance manual. TROVE public script is partial due Windows PowerShell unsupported SkipHttpErrorCheck; discovery/categories and negative-price probes passed separately. No academic completion inferred from manual gaps; analytical source/computation unchanged. Full evidence, current migration path, service PIDs and exact acceptance URLs: [FORGE integration report](database/FORGE_NOTIFICATION_INTEGRATION_20261213.md), latest approved hosted activation section (resolve from repository root).
+
+
+## FORGE category search correction ? 16 December 2026
+
+API-backed search/select now uses existing parent/group metadata, normalized name/group matching and explicit loading/empty/error/retry states. Persisted edit slugs and specialized fields are preserved; Solver search shares the matcher. All 50 active reference records and 40 authored field mappings verified, frontend category/Studio/notification regressions and typecheck/lint pass, and real draft/publish/edit helpers pass rollback-only persistence/owner checks. Existing category UUIDs/skill declarations and DS-04 inputs remain unchanged; no new metric, schema, API contract or migration. Browser/native-popup acceptance remains manual due sandboxPolicy initialization failure. Existing web/API reused on 3000/5000 (healthy); analytics 8000 not running or required. [Implementation, tests, affected files and manual checks](testing/FORGE_CATEGORY_SEARCH_20261216.md).
+
+
+### FORGE dependent category selectors ? 16 December 2026
+
+Supersedes the single grouped picker: Category uses six existing parent groups; Task category is disabled until selection and then shows only its children. Search/clear and native scrolling/keyboard behavior retained. Parent changes clear incompatible selection after the existing attribute-protection confirmation; edits restore parent from saved leaf. Solver uses grouped multi-checkboxes and preserves legacy saved selections. Verified inventory: 50 active records = 6 groups + 40 original task categories + 4 standalone legacy records; no taxonomy/database write. Typecheck, targeted lint, expanded category regression and seven FORGE suites pass. Native popup/signed-in visual acceptance remains manual; current web/API healthy on 3000/5000; analytics 8000 stopped. Existing DS-04 UUID declarations/analytics contracts preserved. [Exact inventory, changes, evidence and acceptance](testing/FORGE_CATEGORY_HIERARCHY_20261216.md).
+
+
+### Dropdown-only presentation ? 16 December 2026
+
+At the lead's request, removed the separate search inputs above Category and Task category. Each labelled field now contains one native dropdown in the former search-box position. Parent/child dependency, saved edit restoration, attribute-change confirmation and Solver hierarchy remain intact. Native keyboard typeahead and scrolling remain available; the earlier separate search controls are superseded. Expanded category regression and frontend typecheck pass.
+
+
+### Publisher-only custom required skills ? 16 December 2026
+
+Task authoring/editing accepts free-text skills with optional verified-label suggestions, Add/Enter, chips, normalized dedupe and neutral pristine validation. Solver UI/client and complete role rows are unchanged. Approved hosted migrations 20261216070011 (private task_custom_skill + unified invoker view) and 20261216070344 (narrow inherited view writes) are aligned locally. Existing UUID/custom declarations feed read-only normalized coverage and DS-04 extraction without taxonomy/profile writes; Python response/formulas unchanged. Frontend/real-helper persistence/coverage/notification checks and 86 Python tests pass; signed-in browser acceptance remains manual. [Changes, fingerprints, security, exact tests and acceptance](testing/FORGE_PUBLISHER_SKILLS_20261216.md).
+
+
+### FORGE skill review and approval deviation ? 16 December 2026
+
+Both applied skill migrations remain unchanged. The additional view-write restriction lacked separate lead approval; current lead disposition is to keep it, with the deviation documented for Zeeshan. Solver role/reference hashes and all 50 category inventory records match baseline. Primary custom persistence/coverage and SQL-to-Python demand checks plus cumulative FORGE/86 Python tests pass. Legacy analytics.v_forge_skill_demand has no discovered runtime code or hosted view/function consumers, excludes custom requirements and includes drafts; no correction migration prepared. Active primary demand includes custom keys, but secondary heatmap/discovery group raw case-sensitive labels, so cross-surface normalization remains PARTIAL. Shared /insights is also browser-local. Exact evidence, prose-only proposals and manual acceptance: [review report](testing/FORGE_SKILLS_REVIEW_20261216.md). No Solver production changes, migration or Git write in this review.
+
+
+### FORGE analytical skill normalization ? 16 December 2026
+
+Resolved the previously documented secondary case-split gap: primary demand, heatmaps/multivariate skill rows and discovery summaries now share canonical per-task skill identities, with original representative display labels retained. Discovery forwards existing skillDeclarations internally; no response/schema/taxonomy change. Targeted Python 55 and complete Python 91 tests pass; cumulative frontend suites/typecheck and API build pass. Stored records/Solver UI and legacy analytics.v_forge_skill_demand remain unchanged; that unused view is still predefined-only and lacks its documented publication predicate. No migrations or Git writes. [Current verification and remaining manual acceptance](testing/FORGE_SKILLS_REVIEW_20261216.md), final normalization-correction section.

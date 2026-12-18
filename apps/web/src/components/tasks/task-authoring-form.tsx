@@ -12,10 +12,13 @@ import {
 import { useRouter } from "next/navigation";
 import { PublicShell } from "@/components/public/public-shell";
 import { TaskCard } from "./task-card";
+import { TaskSkillEntry } from "./task-skill-entry";
+import { forgeSkillSuggestions, partitionForgeSkills } from "@/lib/forge-skills";
+import { TaskCategoryPicker } from "./task-category-picker";
+import { forgeCategoryParentId } from "@/lib/forge-category-search";
 import {
   customTaskCategory,
   taskAuthoringCategories,
-  taskAuthoringGroups,
 } from "@/data/task-authoring";
 import {
   closeAuthoredTask,
@@ -26,7 +29,7 @@ import {
 } from "@/services/task-authoring";
 import { readAuthSession, type AuthSession } from "@/lib/auth";
 import { listTaskAttachments, uploadTaskAttachment, removeTaskAttachment, downloadTaskAttachment, type TaskAttachment } from "@/services/task-api";
-import { createForgeTask, getForgeSkills, getForgeTaskCategories, getForgeTaskForEdit, TaskApiError, updateForgeTask, type PersistedForgeTask, type ForgeReferenceOption } from "@/services/task-api";
+import { createForgeTask, getForgeTaskSkillSupport, getForgeSkills, getForgeTaskCategories, getForgeTaskForEdit, TaskApiError, updateForgeTask, type PersistedForgeTask, type ForgeReferenceOption } from "@/services/task-api";
 import type {
   AuthoredTask,
   TaskAuthoringCategory,
@@ -40,6 +43,7 @@ type FormState = {
   title: string;
   description: string;
   categoryId: string;
+  categoryGroupId: string;
   customCategoryName: string;
   skills: string[];
   expectedDeliverable: string;
@@ -57,6 +61,7 @@ const empty: FormState = {
   title: "",
   description: "",
   categoryId: "",
+  categoryGroupId: "",
   customCategoryName: "",
   skills: [],
   expectedDeliverable: "",
@@ -121,6 +126,7 @@ function initialFromTask(task: TaskDetail): FormState {
       title: authored.title,
       description: authored.description,
       categoryId: authored.authoringCategory,
+      categoryGroupId: "",
       customCategoryName: authored.customCategoryName ?? "",
       skills: authored.skills,
       expectedDeliverable: authored.expectedDeliverable,
@@ -149,10 +155,9 @@ function initialFromTask(task: TaskDetail): FormState {
   };
 }
 function initialFromPersisted(task: PersistedForgeTask): FormState {
-  const category = taskAuthoringCategories.find((item) => item.id === task.categorySlug);
   return {
-    ...empty, title: task.title, description: task.description, categoryId: category?.id ?? "custom",
-    customCategoryName: category ? "" : task.categoryName, skills: task.skills.map((skill) => skill.name),
+    ...empty, title: task.title, description: task.description, categoryId: task.categorySlug,
+    customCategoryName: "", skills: [...task.skills.map((skill) => skill.name), ...(task.customSkills ?? [])],
     expectedDeliverable: task.expectedDeliverable, capability: task.requirements.join("\n"),
     experience: task.experienceLevel === "beginner" ? "Beginner" : task.experienceLevel === "expert" ? "Expert" : "Intermediate",
     submissionExpectation: task.submissionExpectation, deadline: task.deadline.slice(0, 10), duration: task.duration as TaskDuration,
@@ -163,7 +168,7 @@ function initialFromPersisted(task: PersistedForgeTask): FormState {
 function taskDetailFromPersisted(task: PersistedForgeTask, owner: string): TaskDetail {
   return {
     id: task.id, slug: task.slug, title: task.title, description: task.description,
-    category: task.categoryName, skills: task.skills.map((skill) => skill.name), budget: task.budgetAmount ?? 0,
+    category: task.categoryName, skills: [...task.skills.map((skill) => skill.name), ...(task.customSkills ?? [])], budget: task.budgetAmount ?? 0,
     deadline: task.deadline.slice(0, 10), status: ["draft", "published", "receiving_proposals"].includes(task.status) ? "open" : "closed",
     owner, arrangement: "Remote", locality: "Lahore", createdAt: task.createdAt,
     expectedDeliverable: task.expectedDeliverable, requirements: task.requirements,
@@ -195,13 +200,14 @@ export function TaskAuthoringForm({
     [categoryOptions, setCategoryOptions] = useState<ForgeReferenceOption[]>([]),
     [skillOptions, setSkillOptions] = useState<ForgeReferenceOption[]>([]),
     [errors, setErrors] = useState<Record<string, string>>({}),
-    [skillDraft, setSkillDraft] = useState(""),
-    [categorySearch, setCategorySearch] = useState(""),
+    [categoriesLoading, setCategoriesLoading] = useState(true),
+    [categoriesError, setCategoriesError] = useState(""),
     [files, setFiles] = useState<File[]>([]),
     [attachments, setAttachments] = useState<TaskAttachment[]>([]),
     [busy, setBusy] = useState(false),
     [notice, setNotice] = useState(""),
     [pendingCategory, setPendingCategory] = useState(""),
+    [pendingCategoryGroup, setPendingCategoryGroup] = useState<string | null>(null),
     [draftIdentity, setDraftIdentity] = useState<{
       id: string;
       slug: string;
@@ -218,7 +224,7 @@ export function TaskAuthoringForm({
         return;
       }
       if(mode==="create")void getForgeProfile().then(p=>{if(!forgeRoleComplete(p,"publisher"))router.replace("/dashboard/tasks/publisher/profile?next=%2Ftasks%2Fnew");else setProfileReady(true);}).catch(()=>setNotice("Publisher profile could not be checked. Please retry."));
-      void getForgeTaskCategories().then(setCategoryOptions).catch(() => setNotice("Task categories could not be loaded. Try again."));
+      void loadCategories();
       void getForgeSkills().then(setSkillOptions).catch(() => setNotice("Required skills could not be loaded. Try again."));
       if (mode === "edit" && identifier) {
         void getForgeTaskForEdit(identifier).then(async (persisted) => {
@@ -250,18 +256,21 @@ export function TaskAuthoringForm({
       }
     });
   }, [identifier, mode, router]);
+  async function loadCategories() {
+    setCategoriesLoading(true); setCategoriesError("");
+    try { setCategoryOptions(await getForgeTaskCategories()); }
+    catch { setCategoriesError("Task categories could not be loaded. Try again."); }
+    finally { setCategoriesLoading(false); }
+  }
   const category =
     state.categoryId === "custom"
       ? customTaskCategory
-      : taskAuthoringCategories.find((item) => item.id === state.categoryId);
+      : taskAuthoringCategories.find((item) => item.id === state.categoryId) ?? (() => {
+          const option = categoryOptions.find((item) => item.slug === state.categoryId);
+          return option ? { id: option.slug, label: option.name, group: "", fields: [] } : undefined;
+        })();
   const dirty = JSON.stringify(state) !== original;
-  const filtered = taskAuthoringCategories.filter(
-    (item) =>
-      !categorySearch.trim() ||
-      `${item.label} ${item.group}`
-        .toLowerCase()
-        .includes(categorySearch.toLowerCase()),
-  );
+  const categoryGroupId = state.categoryGroupId || forgeCategoryParentId(categoryOptions, state.categoryId);
   const editable =
     mode === "create" ||
     Boolean(
@@ -280,7 +289,7 @@ export function TaskAuthoringForm({
       category:
         state.categoryId === "custom"
           ? state.customCategoryName || "Other"
-          : broadCategory(category),
+          : categoryOptions.find((item) => item.slug === state.categoryId)?.name ?? broadCategory(category),
       skills: state.skills.length ? state.skills : ["Required skill"],
       budget: Number(state.budget) || 0,
       deadline: state.deadline || "2026-12-01",
@@ -302,7 +311,7 @@ export function TaskAuthoringForm({
       submissionExpectation:
         state.submissionExpectation || "Submission expectations",
     }),
-    [category, session, state, task],
+    [category, categoryOptions, session, state, task],
   );
   function set<K extends keyof FormState>(key: K, value: FormState[K]) {
     setState((current) => ({ ...current, [key]: value }));
@@ -347,20 +356,6 @@ export function TaskAuthoringForm({
     }
     return true;
   }
-  function addSkill() {
-    const option = skillOptions.find((skill) => skill.id === skillDraft || skill.name.toLowerCase() === skillDraft.trim().toLowerCase());
-    if (!option) {
-      setErrors((current) => ({ ...current, skills: "Choose an available skill from the suggestions." }));
-      return;
-    }
-    const value = option.name;
-    if (
-      value &&
-      !state.skills.some((skill) => skill.toLowerCase() === value.toLowerCase())
-    )
-      set("skills", [...state.skills, value]);
-    setSkillDraft("");
-  }
   function record(status: "draft" | "open") {
     if (!session) return null;
     const now = new Date().toISOString(),
@@ -396,12 +391,7 @@ export function TaskAuthoringForm({
       setNotice(invalidFile ? `${invalidFile.name}: choose a PDF, PNG, JPEG or WebP between 1 byte and 5 MB.` : "A task supports up to 10 attachments.");
       return;
     }
-    const selectedSkills = state.skills.map((name) => skillOptions.find((skill) => skill.name.toLowerCase() === name.toLowerCase()));
-    if (selectedSkills.some((skill) => !skill)) {
-      setErrors({ skills: "Remove unavailable skills and choose current options." });
-      return;
-    }
-    const skillIds = [...new Set(selectedSkills.map((skill) => skill!.id))];
+    const { skillIds, customSkills } = partitionForgeSkills(state.skills, skillOptions);
     const selectedCategory = categoryOptions.find((item) => item.slug === state.categoryId);
     if (!selectedCategory) {
       setErrors({ categoryId: "This task category is not available in the database yet." });
@@ -418,10 +408,13 @@ export function TaskAuthoringForm({
     setBusy(true);
     setNotice("");
     try {
+      if (customSkills.length && !(await getForgeTaskSkillSupport()).customSkills) {
+        throw new Error("Custom task skills are not enabled on this API yet. Your form has not been saved.");
+      }
       const saved = serverTask;
       const persisted = await (saved
         ? updateForgeTask(saved.id, {
-            title: state.title, categoryId: selectedCategory.id, skillIds, categoryFields: state.categoryFields, compensationConditions: state.compensationConditions,
+            title: state.title, categoryId: selectedCategory.id, skillIds, customSkills, categoryFields: state.categoryFields, compensationConditions: state.compensationConditions,
             description: state.description, expectedDeliverable: state.expectedDeliverable,
             requirements: state.capability.split("\n").map((item) => item.trim()).filter(Boolean),
             submissionExpectation: state.submissionExpectation, budgetType: state.budgetType === "Hourly" ? "hourly" : "fixed",
@@ -430,7 +423,7 @@ export function TaskAuthoringForm({
             arrangement: "remote", publicationState: kind === "draft" ? "draft" : "published", version: saved.version,
           })
         : createForgeTask({
-            title: state.title, categoryId: selectedCategory.id, skillIds, categoryFields: state.categoryFields, compensationConditions: state.compensationConditions,
+            title: state.title, categoryId: selectedCategory.id, skillIds, customSkills, categoryFields: state.categoryFields, compensationConditions: state.compensationConditions,
             description: state.description, expectedDeliverable: state.expectedDeliverable,
             requirements: state.capability.split("\n").map((item) => item.trim()).filter(Boolean),
             submissionExpectation: state.submissionExpectation, budgetType: state.budgetType === "Hourly" ? "hourly" : "fixed",
@@ -467,10 +460,22 @@ export function TaskAuthoringForm({
       router.push(mode === "edit" && task ? `/tasks/${task.slug}` : "/tasks");
   }
   function selectCategory(value: string) {
+    if (value === state.categoryId) return;
+    setPendingCategoryGroup(null);
     if (Object.values(state.categoryFields).some(Boolean)) {
       setPendingCategory(value);
       categoryRef.current?.showModal();
     } else set("categoryId", value);
+  }
+  function selectCategoryGroup(value: string) {
+    if (value === categoryGroupId) return;
+    if (Object.values(state.categoryFields).some(Boolean)) {
+      setPendingCategory(""); setPendingCategoryGroup(value);
+      categoryRef.current?.showModal();
+    } else {
+      setState((current) => ({ ...current, categoryGroupId: value, categoryId: "", categoryFields: {} }));
+      setErrors((current) => { const next = { ...current }; delete next.categoryId; return next; });
+    }
   }
   if (session === undefined || task === undefined || (session && !profileReady))
     return (
@@ -561,43 +566,10 @@ export function TaskAuthoringForm({
                   onChange={(event) => set("title", event.target.value)}
                 />
               </Field>
-              <div className="task-category-picker">
-                <Field id="category-search" label="Find a category">
-                  <input
-                    id="category-search"
-                    value={categorySearch}
-                    onChange={(event) => setCategorySearch(event.target.value)}
-                    placeholder="Search 40 categories"
-                  />
-                </Field>
-                <Field
-                  id="categoryId"
-                  label="Task category"
-                  error={errors.categoryId}
-                >
-                  <select
-                    id="categoryId"
-                    value={state.categoryId}
-                    onChange={(event) => selectCategory(event.target.value)}
-                  >
-                    <option value="">Choose a category</option>
-                    {taskAuthoringGroups.map((group) => (
-                      <optgroup key={group} label={group}>
-                        {filtered
-                          .filter((item) => item.group === group)
-                          .map((item) => (
-                            <option key={item.id} value={item.id} disabled={!categoryOptions.some((option) => option.slug === item.id)}>
-                              {categoryOptions.find((option) => option.slug === item.id)?.name ?? item.label}
-                            </option>
-                          ))}
-                      </optgroup>
-                    ))}
-                    <optgroup label="Other">
-                      <option value="custom">Other / Custom Task</option>
-                    </optgroup>
-                  </select>
-                </Field>
-              </div>
+              <TaskCategoryPicker options={categoryOptions} value={state.categoryId}
+                groupId={categoryGroupId} onGroupChange={selectCategoryGroup}
+                onChange={selectCategory} loading={categoriesLoading}
+                error={categoriesError} onRetry={() => void loadCategories()} validationError={errors.categoryId} />
               {state.categoryId === "custom" && (
                 <Field
                   id="customCategoryName"
@@ -629,52 +601,11 @@ export function TaskAuthoringForm({
             </section>
             <section>
               <h2>Skills and requirements</h2>
-              <Field
-                id="skills"
-                label="Required skills"
-                error={errors.skills}
-                help="Add only skills directly relevant to this task."
-              >
-                <div className="task-skill-entry">
-                  <input
-                    id="skills"
-                    list="forge-skill-options"
-                    value={skillDraft}
-                    onChange={(event) => setSkillDraft(event.target.value)}
-                    onKeyDown={(event) => {
-                      if (event.key === "Enter" || event.key === ",") {
-                        event.preventDefault();
-                        addSkill();
-                      }
-                    }}
-                  />
-                  <datalist id="forge-skill-options">
-                    {skillOptions.map((skill) => <option key={skill.id} value={skill.name} />)}
-                  </datalist>
-                  <button type="button" onClick={addSkill}>
-                    Add skill
-                  </button>
-                </div>
-                <div className="task-author-tags">
-                  {state.skills.map((skill) => (
-                    <span key={skill}>
-                      {skill}
-                      <button
-                        type="button"
-                        aria-label={`Remove ${skill}`}
-                        onClick={() =>
-                          set(
-                            "skills",
-                            state.skills.filter((value) => value !== skill),
-                          )
-                        }
-                      >
-                        ×
-                      </button>
-                    </span>
-                  ))}
-                </div>
-              </Field>
+              <TaskSkillEntry value={state.skills} onChange={(skills) => {
+                set("skills", skills);
+                setErrors((current) => { const next = { ...current }; delete next.skillIds; delete next.customSkills; return next; });
+              }}
+                suggestions={forgeSkillSuggestions(state.categoryId, categoryOptions, skillOptions)} error={errors.skills ?? errors.skillIds ?? errors.customSkills} />
               <Field
                 id="expectedDeliverable"
                 label="Expected output"
@@ -1069,9 +1000,11 @@ export function TaskAuthoringForm({
                   setState((current) => ({
                     ...current,
                     categoryId: pendingCategory,
+                      categoryGroupId: pendingCategoryGroup ?? current.categoryGroupId,
                     categoryFields: {},
                   }));
                   setPendingCategory("");
+                  setPendingCategoryGroup(null);
                   categoryRef.current?.close();
                 }}
               >
