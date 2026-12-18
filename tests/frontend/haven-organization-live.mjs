@@ -7,7 +7,7 @@ const require=createRequire(path.resolve(process.env.PLAYWRIGHT_PACKAGE_ROOT||'.
 const {chromium}=require('playwright');
 const demo=process.env.CONFLUMIX_DEMO_DIR;
 const env=Object.fromEntries(fs.readFileSync(path.join(demo,'.env'),'utf8').split(/\r?\n/).filter(s=>s&&!s.startsWith('#')&&s.includes('=')).map(s=>[s.slice(0,s.indexOf('=')).trim(),s.slice(s.indexOf('=')+1).trim()]));
-const manifest=JSON.parse(fs.readFileSync('.tmp/haven-live-manifest.json','utf8'));
+const manifest=JSON.parse(fs.readFileSync(process.env.HAVEN_TEST_MANIFEST||'.tmp/haven-live-manifest.json','utf8'));
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe'});
 const results=[],errors=[];
 try{

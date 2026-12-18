@@ -1,5 +1,3 @@
-import type { Metadata } from "next";
-import { DonationImportExport } from "@/components/donations/donation-import-export";
-
-export const metadata:Metadata={title:"HAVEN Import and Export"};
-export default function Page(){return <DonationImportExport/>}
+import {requireHavenDonor} from "@/lib/require-haven-donor";
+import {HavenResourceTransfer} from "@/components/donations/haven-resource-management";
+export default async function Page(){await requireHavenDonor("/dashboard/donations/import-export");return <HavenResourceTransfer/>;}

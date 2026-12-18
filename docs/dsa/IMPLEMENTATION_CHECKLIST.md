@@ -129,3 +129,21 @@ Two independent buyers raced one final unit through concurrent COD checkout. One
 
 [Verification](../database/FORGE_SHARED_PAYMENT_VERIFICATION.md).
 
+
+
+## BE-DON-02 (2026-12-18)
+
+- [x] Reference ancestry and keyed attribute validation; dictionary errors; deterministic bounded need filtering/pagination.
+- [x] Explicit lifecycle, request uniqueness, optimistic versions and row-locked allocation conservation.
+- [x] Natural-grain Python deduplication, compatible grouping and recorded event-duration calculation.
+
+[Evidence and complexity](../database/BE_DON_02_VERIFICATION.md).
+
+
+### 2026-12-18 HAVEN BE-DON-06
+
+Implemented actual reference hierarchy/descendant sets, normalized hash token coverage, controlled synonym/labelled extraction, dimension-safe comparisons, partial quantities, mandatory-before-rank and deterministic SQL order. Numerical/unknown/contradiction/accessory/model-title boundaries have executable C# tests. SQL filters candidates; Python groups/deduplicates descriptive cohorts. No invented algorithms or automatic allocation. Exact evidence/limits: [BE-DON-06](../database/BE_DON_06_VERIFICATION.md).
+
+
+## 2026-12-18 HAVEN BE-DON-03/04/05
+[x] Indexed owner/time retrieval; parameterized recursive descendant filtering; deterministic sort with UUID tie-break and bounded offset pagination. PostgreSQL owns index selection/ILIKE/sort plans: indexed lookup is typically O(log n + k), contains search can scan O(nL), sort O(n log n) without a matching index, deep-page cost grows with offset. [x] C# dictionaries/hash sets validate bounded attributes and distinct batch IDs in expected O(a+b) time/space; category-definition membership currently scans bounded definitions per attribute O(a*d). Sorted UUID batch locks cost O(b log b) time and O(b) space; unique owner/request B-tree prevents duplicate inserts. [x] Native engine reuses normalized token sets, dimension-safe numeric comparisons, category descendant sets and mandatory-before-rank; category tree construction is O(c*h) time/space and bounded candidate/spec scans O(r*s*d) worst case. No implicit source taxonomy mapping or automatic stock transfer. [x] Python natural-ID deduplication/grouping expected O(n), mode/count sorting O(g log g), crosstab O(n+l*g) time/space; unlike units never summed. Compatible native pool unions dedupe per need group (bounded O(g*(r+m))) and are availability, not allocation. [x] Actual concurrency, rollback-only RLS/native matching and numerical tests, not artificial algorithms. [Contracts and evidence](../database/BE_DON_03_04_05_VERIFICATION.md).

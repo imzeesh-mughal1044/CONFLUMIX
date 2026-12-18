@@ -1,5 +1,3 @@
-import type { Metadata } from "next";
-import { DonationBulkManagement } from "@/components/donations/donation-bulk-management";
-
-export const metadata:Metadata={title:"Bulk HAVEN Resource Management"};
-export default function Page(){return <DonationBulkManagement/>}
+import {requireHavenDonor} from "@/lib/require-haven-donor";
+import {HavenResourceTransfer} from "@/components/donations/haven-resource-management";
+export default async function Page(){await requireHavenDonor("/dashboard/donations/bulk");return <HavenResourceTransfer bulk/>;}

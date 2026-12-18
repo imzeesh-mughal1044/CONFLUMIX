@@ -45,6 +45,14 @@ def matching_analysis(payload: MatchingRequest) -> dict:
     frame = pd.DataFrame(valid_needs).reindex(columns=needs.columns)
     resources = {str(r.get("id")): r for r in payload.resources if r.get("id")}
     matched_ids = {str(x["needId"]) for x in valid} | {str(x.get("needId")) for x in payload.nativeMatches if x.get("eligibility") == "eligible"}
+    def donation_supply(category, unit, ids, locality=None):
+        # Explicit eligible native evidence may relate a TROVE/RELAY taxonomy resource
+        # to a HAVEN reporting category. Never infer a category mapping; dedupe pools.
+        linked = {str(x.get("resourceId")) for x in payload.nativeMatches
+                  if x.get("eligibility") == "eligible" and str(x.get("needId")) in ids}
+        return sum(quantity(r.get("available")) or 0 for rid, r in resources.items()
+                   if (r.get("category") == category or rid in linked) and r.get("unit") == unit
+                   and (locality is None or r.get("localityId") == locality))
     for (category, unit), group in frame.groupby(["category", "unit"], dropna=False):
         ids = set(group.id.astype(str))
         cohort = [x for x in valid if str(x.get("needId")) in ids]
@@ -53,7 +61,7 @@ def matching_analysis(payload: MatchingRequest) -> dict:
             q = quantity(x.get("availableQuantity"))
             if q is not None:
                 pools[stock_key(x)] = max(pools.get(stock_key(x), 0), q)
-        supply = sum(quantity(r.get("available")) or 0 for r in resources.values() if r.get("category") == category and r.get("unit") == unit)
+        supply = donation_supply(category, unit, ids)
         demand = float(pd.to_numeric(group.remaining).sum())
         requested = float(pd.to_numeric(group.requested).sum())
         groups.append({"category": str(category), "label": str(group.iloc[0].categoryName), "unit": unit, "requested": requested,
@@ -89,7 +97,7 @@ def matching_analysis(payload: MatchingRequest) -> dict:
                 funding.append({"needId": n["id"], "mode": mode, "unitPrice": price, "quantity": n["requested"], "estimatedTotal": round(price*float(n["requested"]), 2)})
     locality_gaps = []
     for (locality, category, unit), group in frame[frame.localityId.notna()].groupby(["localityId", "category", "unit"]):
-        supply = sum(quantity(r.get("available")) or 0 for r in resources.values() if r.get("category") == category and r.get("unit") == unit and r.get("localityId") == locality)
+        supply = donation_supply(category, unit, set(group.id.astype(str)), locality)
         demand = float(pd.to_numeric(group.remaining).sum())
         locality_gaps.append({"locality": str(group.iloc[0].locality), "category": str(group.iloc[0].categoryName), "unit": unit, "supply": supply, "demand": demand, "gap": supply-demand})
     by_mode = [{"mode": mode, "listings": len({x.get("evidence", {}).get("listingId") for x in valid if x.get("mode") == mode}),

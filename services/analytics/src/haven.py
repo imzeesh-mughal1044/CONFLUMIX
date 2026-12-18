@@ -2,6 +2,7 @@
 import numpy as np
 import pandas as pd
 from pydantic import BaseModel, Field
+from .haven_needs import need_summary
 
 
 class HavenDashboardRequest(BaseModel):
@@ -30,7 +31,7 @@ def dashboard(payload: HavenDashboardRequest) -> dict:
     claims = frame(payload.claims, ["id", "status", "createdAt", "decidedAt"])
     handovers = frame(payload.handovers, ["id", "status", "category", "categoryName", "startAt", "completedAt", "createdAt"])
     allocations = frame(payload.allocations, ["id", "resourceId", "quantity", "status"])
-    active_needs = needs[needs.status.isin(["approved", "matched", "allocated"])]
+    active_needs = needs[needs.status.isin(["published", "approved", "matched", "allocated"])]
     available = resources[resources.status.eq("active") & resources.availability.isin(["available", "limited"])]
     eligible = handovers[handovers.status.isin(["pending_scheduling", "time_proposed", "time_confirmed", "ready", "awaiting_confirmation", "completed", "issue_reported"])]
     completed = eligible[eligible.status.eq("completed")]
@@ -89,6 +90,7 @@ def dashboard(payload: HavenDashboardRequest) -> dict:
     contributions = frequency(completed, "categoryName")
     highest = max((r["value"] for r in contributions), default=0)
     return {
+        "needSummary": need_summary(payload.needs),
         "state": "empty" if sum(map(len, [resources, needs, claims, handovers])) == 0 else "ready",
         "resourceCount": len(resources), "availableResourceCount": len(available),
         "activeNeedCount": len(active_needs), "unmatchedNeedCount": int((~active_needs.matched.eq(True)).sum()),
@@ -106,8 +108,8 @@ def dashboard(payload: HavenDashboardRequest) -> dict:
             "completion": "Completed handovers / non-cancelled eligible handovers; claims are excluded from this denominator.",
             "duration": "Elapsed hours from linked claim creation to completed handover; invalid or missing sequences excluded.",
             "allocation": "Reserved / (currently available + reserved) within the same owned-resource category and unit; handed-over quantity shown separately.",
-            "unmatched": "Active approved/matched/allocated needs without a recorded compatible eligible match; no automatic matching is performed here.",
+            "unmatched": "Active needs without an active reviewed native donated-resource match, including confirmed locality/handover compatibility. Potential commercial listing opportunities are shown separately on DON-11; they are not donated stock.",
             "value": "Unavailable: no approved unit-value source or estimation method.",
-            "dependency": "Need publication, matching, contributions, claims, allocations and physical handovers require their later implementation groups."
+            "dependency": "Need publication and BE-DON-06 potential matching are persisted. Contributions, claims, allocation execution and physical handover remain their separate producer groups."
         }
     }

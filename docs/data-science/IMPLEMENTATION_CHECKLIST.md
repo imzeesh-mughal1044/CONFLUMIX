@@ -255,3 +255,38 @@ The bounded COD test produced actual pending, cancelled and completed records wi
 
 [Evidence](../database/FORGE_SHARED_PAYMENT_VERIFICATION.md).
 
+
+
+## BE-DON-02 / DON-07 B.5 and DON-12 B.2 (2026-12-18)
+
+- [x] Read full HAVEN DS section and appended statistic/graph tables; DON-07 includes status duration, two-bar comparison and progress indicator.
+- [x] Persistent selected need + distinct linked completed handovers + compatible category/unit reconciliation → Python requested/fulfilled/unmet/percentage/status duration → React.
+- [x] DON-12 existing four-chart calculation retained; published needs integrated, with six management charts for recorded category/urgency/status/locality/publication and compatible quantities.
+- [x] Zero, invalid denominator, incompatible/missing evidence and service failure remain distinct.
+- [ ] DON-11/DON-02/DON-09/DS-05 and matching/contribution/physical fulfillment producers remain their assigned later groups.
+
+[Evidence](../database/BE_DON_02_VERIFICATION.md).
+
+
+### 2026-12-18 HAVEN BE-DON-02 refinement + BE-DON-06
+
+DON-11 B.1 from the complete DOCX tables is implemented: compatible-unit donated supply/outstanding demand/gap/coverage/unmet percentage, urgency frequency, unmatched counts and locality supply gaps. Grouped supply-demand bars, urgency-category heatmap, unmatched bars and locality-category unmatched heatmap/table use authorized persisted sources. Additional lead-approved descriptive views separately label TROVE/RELAY potential stock, score distributions, selected-attribute evidence coverage and alternative estimated funding scenarios. Item pools and IDs deduplicate; unlike quantities/alternatives are not summed. Actual conversion remains unavailable pending contributions; no matching opportunity becomes a receipt.
+
+DON-07 B.5 and existing DON-12 B.2 computations/charts are preserved. Python performs calculations, C# business matching and authorization, React rendering. No later DON-02/DON-09/DS-05 page completion is claimed. Empty/failure/quality states and exact executed numerical/browser checks are recorded in [BE-DON-06](../database/BE_DON_06_VERIFICATION.md).
+
+
+2026-12-18 DON-06 usability follow-up: contained category search, category-only RELAY and accessible save-error feedback. Frontend-only; existing API authorization, schema/migrations and analytical definitions are unchanged. Controlled browser acceptance and scope are recorded in the latest `workflow.md` entry.
+
+
+2026-12-18 DON-07 presentation follow-up: scoped need-detail layout and responsive/readability changes; existing ownership, lifecycle, schema and analytics contracts retained. Verification and live-record access limitation are in the latest `workflow.md` entry.
+
+
+2026-12-18 HAVEN Studio presentation/navigation: current backend eligibility controls organization entry; session-scoped snapshots, aborts and account-keyed content clear stale account UI. Existing authorization, verification policy, private documents, analytical definitions and payments remain; no DB or backend analytical change. Pending workflows have no sidebar links or invented statistics. [Verification and limitations](../testing/HAVEN_STUDIO_UI_20261218.md).
+
+
+## 2026-12-18 HAVEN BE-DON-03/04/05 — DON-02 B.4
+[x] Actual approved Enhancement document cross-referenced for DON-01/02/03/04/05/07/12/13/14. DON-02 available listing frequency, tied most-frequent categories, relative shares, locality counts and conditional heatmap implemented in `haven_resources.py`; deduplicated IDs, finite quantities, normalized labels, unknown localities, category/unit groups. [x] Authorized persisted cohort extracted by C#; React renders existing count-chart structure for loading/zero/outage, separate insufficient-location state. [x] Existing DON-07 B.5 and DON-12 B.2 preserved. [x] Native supply in DON-11 analysis uses explicit eligible match evidence and deduplicates pools, without inferred cross-taxonomy mapping. [x] Numerical tests cover empty/ties/duplicate/malformed/unit/location and linked-pool cases; full Python suite: 160 passed. No invented received quantities, completed donations, value/beneficiary/environmental impact, forecasting or predictive matching. [Evidence/thresholds/dependencies](../database/BE_DON_03_04_05_VERIFICATION.md).
+
+
+### 2026-12-19 — HAVEN merge verification
+Preserved DON-02 resource frequency/locality, DON-07 need progress, DON-11 matching and DON-12 organization/need summaries, including publication dates, active-match filtering, grouped/stacked chart distinctions and unit-safe native supply deduplication. Python suite: 160 passed. No new analytical metric or group introduced. [Full merge evidence](../testing/HAVEN_MERGE_RESOLUTION_20261218.md).

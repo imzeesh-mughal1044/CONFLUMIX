@@ -281,3 +281,28 @@ The lead explicitly deferred manual organization review, mandatory verification 
 
 Lead-approved migration `20261218054915_haven_organization_profiles` is applied. Organization profile/document API, Studio and applicable DON-12 B.2 Python/React analytics passed real profile persistence, concurrency/isolation, restricted-login RLS, private Storage, responsive browser and actual outage checks. Temporary profiles/files were removed. BE-DON-01 is accepted for this current organization-only scope; need publication/contribution/matching/handover producers remain later groups. See [BE-DON-01 verification](docs/database/BE_DON_01_VERIFICATION.md) for scope, exact SQL, evidence and later-group dependencies.
 
+
+
+## BE-DON-02 resource-need checkpoint (2026-12-18)
+
+Group 2 uses completed active organization profiles, never mandatory manual authenticity approval, for persisted need authoring/management. Applied migrations `20261218080814` and `20261218082939` add private need history/documents, lifecycle/idempotency/quantity guards and current public eligibility. DON-07 B.5 and DON-12 B.2 run authorized SQL→Python→React; received quantities require completed compatible handover evidence. Matching/pledge/contribution/allocation/handover producers remain later groups. Shared payments and Group 1 remain intact. See [Group 2 verification](docs/database/BE_DON_02_VERIFICATION.md) before extending these contracts.
+
+
+## BE-DON-06 authoring and matching checkpoint (2026-12-18)
+
+The lead approved independent TROVE/RELAY need requirements, alternative PKR estimates and deterministic four-stage matching. The complete Blueprints DOCX identifies BE-DON-06 (DON-11/DON-07/USER-05); earlier extraction missed its backend paragraphs. HAVEN modules read existing eligible inventory and reuse the shared notification producer. No TROVE/RELAY/FORGE/payment endpoint or infrastructure rewrite. Coordinate through this file and repository handovers; report any essential shared change to Zeeshan before changing it. Completion-based organization access remains; authenticity is separate.
+
+Migrations 20261218105503, 20261218105846 and 20261218110230 are applied once. Preserve the original three Group 1/2 migrations. Marketplace requirement UUIDs/values remain separate. Matching/interest never donate, reserve, buy or transfer stock. Missing/contradictory specifications stay unconfirmed and cannot generate eligible notices. Reevaluate automatically each minute; persistent fingerprints retain unchanged seller declines. Stale evaluation is unavailable, not zero. See [BE-DON-06 verification](docs/database/BE_DON_06_VERIFICATION.md) for exact scoring, source restrictions, applicable DS, tests and limits.
+
+
+## HAVEN Organization Studio UI checkpoint (2026-12-18)
+
+Zeeshan now owns HAVEN; Faria owns shared platform backend groups. HAVEN reuses seller workspace/sidebar classes and shared icons/async states. Landing, account and contextual My Dashboard actions read existing current organization API eligibility; never infer eligibility from a completed timestamp or localStorage. Keep separate authenticity/suspension restrictions. Analytics and need History routes reuse existing records/charts. Contributions, Claims and Allocation, and Handover and Delivery are pending non-links, not implemented groups. Shared changes are restricted to HAVEN entry integration in PublicShell and the HAVEN context link list; no auth/profile schema/notification/payment/analytics contract change. [Route inventory, tests and limits](docs/testing/HAVEN_STUDIO_UI_20261218.md).
+
+
+## 2026-12-18 HAVEN BE-DON-03/04/05 resource checkpoint
+Independent active accounts can author/private-draft/publish/edit/withdraw physical HAVEN resources and manage them at `/account/donations`, without seller or organization onboarding. Persistent resource/media/version/history, atomic bulk/draft import, owner export/operation receipts and real public discovery are implemented in HAVEN modules. Private resource media uses `haven-resource-media` via server-only API delivery. Applied additive migrations: `20261218153013_haven_resource_publication`, `20261218154723_haven_resource_safety_attributes`, `20261218163752_haven_resource_history_guard`; preserve previous migration history. Native matching requires genuine explicit category/attribute evidence, keeps unknown mandatory specs unconfirmed, and never allocates/claims. DON-02 frequency/locality analysis is Python-backed; existing DON-07/DON-12 and Studio remain. Faria owns the pending persistent Saved Items HAVEN extension; do not add separate favorites. [Verification, dependencies and exact final evidence](docs/database/BE_DON_03_04_05_VERIFICATION.md).
+
+
+## HAVEN resource branch merge checkpoint (2026-12-19)
+Merge-content resolution preserves the latest approved HAVEN resource/need/Studio flows and main shared contracts. Git index resolution remains exclusively with the lead. Do not reapply migrations, restore fixture-based landing pages, remove need/resource/matching endpoint registrations or replace the current Studio sidebar with the early scaffold. See [resolution inventory and verification](docs/testing/HAVEN_MERGE_RESOLUTION_20261218.md).

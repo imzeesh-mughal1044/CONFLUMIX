@@ -1,0 +1,50 @@
+/* HAVEN reuses Seller Center workspace/sidebar geometry and the shared Icon component. */
+.haven-studio-content{padding-block:32px 64px;min-width:0}
+.haven-organization-workspace .seller-sidebar__identity{position:relative}
+.haven-studio-close{display:none}
+.haven-organization-workspace .seller-sidebar a:focus-visible,.haven-organization-workspace .seller-sidebar button:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.haven-studio-pending{display:flex;align-items:flex-start;gap:10px;padding:10px;min-height:44px;color:var(--text-muted);font-size:14px}
+.haven-studio-pending svg{flex-shrink:0;margin-top:2px}
+.haven-studio-pending small{display:block;font-size:11px;margin-top:4px;line-height:1.5;color:var(--text-secondary)}
+.haven-studio-header{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:28px}
+.haven-studio-header h1{margin:8px 0 12px;letter-spacing:-.035em}
+.haven-studio-header p:last-child{color:var(--text-secondary);line-height:1.65;max-width:65ch}
+.haven-studio-header>.button{flex-shrink:0}
+.haven-studio-identity{display:flex;gap:18px;align-items:center;padding:24px;background:var(--surface);border:1px solid var(--border);border-radius:14px;margin-bottom:24px}
+.haven-studio-mark{display:grid;place-items:center;width:56px;height:56px;flex-shrink:0;border-radius:14px;background:var(--brand-light);color:var(--brand)}
+.haven-studio-identity h2{font-size:21px;margin:6px 0 8px;overflow-wrap:anywhere}
+.haven-studio-identity p:last-child{font-size:13px;color:var(--text-secondary);line-height:1.6}
+.haven-studio-identity>a{display:inline-flex;align-items:center;gap:8px;margin-left:auto;min-height:44px;flex-shrink:0;font-size:14px;font-weight:600;color:var(--brand)}
+.haven-studio-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:32px}
+.haven-studio-metrics article{min-width:0;padding:22px;background:var(--surface);border:1px solid var(--border);border-radius:12px}
+.haven-studio-metrics article>div{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--text-secondary);line-height:1.5}
+.haven-studio-metrics svg{color:var(--brand);flex-shrink:0}
+.haven-studio-metrics strong{display:block;font-size:clamp(23px,2.7vw,34px);margin:16px 0 10px;overflow-wrap:anywhere;line-height:1.25}
+.haven-studio-metrics p{font-size:12px;color:var(--text-secondary);line-height:1.7}
+.haven-studio-section-heading{margin-bottom:20px}.haven-studio-section-heading h2{font-size:23px;margin-top:8px}
+.haven-studio-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.haven-studio-shortcuts>a{padding:24px;background:var(--surface);border:1px solid var(--border);border-radius:12px;transition:border-color .15s}
+.haven-studio-shortcuts>a:hover{border-color:var(--brand)}
+.haven-studio-shortcuts>a>svg{color:var(--brand)}
+.haven-studio-shortcuts h3{font-size:18px;margin:16px 0 10px}
+.haven-studio-shortcuts p{font-size:14px;color:var(--text-secondary);line-height:1.7;margin-bottom:18px}
+.haven-studio-shortcuts span{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--brand);font-weight:600}
+.haven-studio-recent{list-style:none;padding:0;margin-top:18px}
+.haven-studio-recent li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 20px;padding:16px 0;border-top:1px solid var(--border);font-size:14px}
+.haven-studio-recent a{font-weight:600;color:var(--brand);overflow-wrap:anywhere;min-height:32px}
+.haven-studio-recent span{text-transform:capitalize;font-size:12px;color:var(--text-secondary)}
+.haven-studio-recent small{grid-column:1/-1;color:var(--text-secondary)}
+.haven-studio-scope{display:flex;align-items:flex-start;gap:12px;font-size:13px;line-height:1.75;color:var(--text-secondary);padding:18px;background:var(--brand-light);border-radius:10px}
+.haven-studio-scope svg{flex-shrink:0;margin-top:2px}
+.haven-entry-action{display:inline-flex;align-items:center;gap:8px}
+.header-haven-dashboard{display:inline-flex;align-items:center;gap:8px;min-height:40px;max-width:240px;padding:8px 12px;border:1px solid var(--border);border-radius:8px;color:var(--brand);background:var(--surface);font:inherit;font-size:12px;font-weight:600;line-height:1.5}
+.header-haven-dashboard svg{flex-shrink:0}
+.header-account__menu .haven-entry-action{display:flex;align-items:center;gap:8px;white-space:normal}
+.haven-landing-entry{min-height:48px;gap:10px}
+@media(max-width:1100px){
+ .haven-organization-workspace .seller-sidebar:not(.is-open){visibility:hidden;pointer-events:none;box-shadow:none}
+ .haven-studio-close{display:grid;place-items:center;position:absolute;right:0;top:0;width:44px;height:44px;border:1px solid var(--border);border-radius:8px;color:var(--brand);background:var(--surface)}
+ .haven-organization-workspace .seller-sidebar__identity{padding-right:44px}
+}
+@media(max-width:767px){.header-haven-dashboard{display:none}.haven-studio-header{flex-direction:column;gap:16px}.haven-studio-identity{align-items:flex-start;flex-wrap:wrap;padding:20px}.haven-studio-identity>div{flex:1;min-width:180px}.haven-studio-identity>a{margin-left:0}.haven-studio-metrics{grid-template-columns:1fr}.haven-studio-shortcuts{grid-template-columns:1fr}.haven-studio-content{padding-block:24px 40px}.haven-studio-metrics article{padding:20px}.haven-studio-shortcuts>a{padding:20px}}
+@media(prefers-reduced-motion:reduce){.haven-studio-shortcuts>a{transition:none}}

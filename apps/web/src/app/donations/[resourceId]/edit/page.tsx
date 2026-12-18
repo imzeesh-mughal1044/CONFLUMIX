@@ -1,4 +1,3 @@
-import { notFound } from "next/navigation";
-import { DonationResourceForm } from "@/components/donations/donation-resource-form";
-import { findDonationResource } from "@/services/donations";
-export default async function EditDonationResourcePage({params}:{params:Promise<{resourceId:string}>}){const resource=findDonationResource((await params).resourceId);if(!resource)notFound();return <DonationResourceForm resource={resource}/>}
+import {requireHavenDonor} from "@/lib/require-haven-donor";
+import {HavenResourceEditor} from "@/components/donations/haven-resources";
+export default async function Page({params}:{params:Promise<{resourceId:string}>}){const {resourceId}=await params;await requireHavenDonor(`/donations/${resourceId}/edit`);return <HavenResourceEditor resourceId={resourceId}/>;}
