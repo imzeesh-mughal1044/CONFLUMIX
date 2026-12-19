@@ -361,3 +361,60 @@ Authenticated active identity → HAVEN donor API → transaction-local owner co
 
 ### 2026-12-19 — HAVEN merge integration
 All existing endpoint families remain registered once (53 unique mapper calls). Private organization Storage helpers retain internal reuse for need/resource media; resource and need discovery/analytics retain their richer current contracts. No SQL migration/payment infrastructure changes. [Resolution and verification](testing/HAVEN_MERGE_RESOLUTION_20261218.md).
+
+## Shared account experience (2026-12-18)
+
+Validated Supabase bearer -> active immutable account -> existing profile/settings/address or account-scoped domain projections -> paginated private JSON. Profile/settings updates lock and compare opaque row-version tokens; profile changes never write seller/organization/permission tables. Public identity/photos enforce active-account and public-profile settings server-side. History consolidates retained events by namespaced source ID, uses parameterized server filters, stable date/ID order and the existing HAVEN actor context. Financial queries join the unique payment subject once, aggregate eligible refunds at order grain and separate agreements/Sandbox/offline records. Python receives account-scoped monthly/distribution aggregates through the existing internal gateway. Address archival is gated on an unapplied additive column; no new grants or hosted writes. [Full definitions and actual evidence](database/SHARED_ACCOUNT_VERIFICATION.md).
+
+## Shared account layout correction (2026-12-19)
+
+Presentation-only correction: no endpoint, authorization, business lifecycle, database or analytics contract changed. The pending address archive migration remains unapplied. See [verification and limitations](testing/SHARED_ACCOUNT_LAYOUT_20261219.md).
+
+## Account analytics recovery (2026-12-19)
+
+Existing authenticated API ? loopback Python account-analysis route restored by starting the missing local analytics service. No endpoint, extraction, database, authorization or numerical contract changed. [Evidence and limitations](testing/ACCOUNT_ANALYTICS_RECOVERY_20261219.md).
+
+
+## Exchange Activity presentation (2026-12-19)
+
+Exchange Activity presentation still uses its existing browser-local service; this change does not replace it with persisted account history or add an API/DB contract. No backend or migration change. [Evidence and limitations](testing/EXCHANGE_ACTIVITY_LAYOUT_20261219.md).
+
+
+## HAVEN matching presentation (2026-12-19)
+
+Matching presentation follow-up makes no API, database, Python, ranking, eligibility, notification, allocation or fulfillment change. Existing authorized matching and analytical contracts remain authoritative. [Evidence and limitations](testing/HAVEN_MATCHING_LAYOUT_20261219.md).
+
+
+## HAVEN-wide layout stabilization (2026-12-19)
+
+HAVEN-wide layout stabilization changes no HTTP/API contract, authorized extraction, schema, backend lifecycle or Python calculation. Existing prototype boundaries for resources/claims/bulk/import/export/handover remain visible; CSS does not establish persistence or fulfillment. [Route coverage and evidence](testing/HAVEN_LAYOUT_AUDIT_20261219.md).
+
+
+## Shared-account follow-up and HAVEN deferral (2026-12-19)
+
+No API or DB change in this shared follow-up. Fresh hosted read-only SQL/financial/privilege checks passed using existing test artifacts; anonymous/private-route checks passed. Real authenticated mutation/isolation acceptance remains unavailable. HAVEN sidebar work is separately deferred to Zeeshan. [Final handover](testing/SHARED_ACCOUNT_HANDOVER_20261219.md).
+
+
+## Shared review relationship correction (2026-12-19)
+
+GET /api/account/reviews now uses AccountReviewReadModels over unchanged eligibility projections, adding assignment-derived roles and authorized display names/title snapshots. No mutation, schema, summary or Python source change. Fresh build and 70 read-only backend checks passed. [Evidence and limitations](testing/SHARED_REVIEW_SEMANTICS_20261219.md).
+
+
+## Approved HAVEN / shared-account integration (2026-12-19)
+
+Combined shared account and current HAVEN startup registrations; existing HAVEN contribution mapper and claim-analysis HTTP contract are now wired. No handler/business-policy/schema change. API build,70 read-only backend checks and live private-route denials passed. [Current evidence and manual checklist](testing/SHARED_HAVEN_INTEGRATION_20261219.md).
+
+
+## Logo/card image recovery (2026-12-19)
+
+HAVEN media requests now permit the existing private haven-resource-media bucket through the restrictive server storage helper. Existing endpoint/ownership checks retained; no storage/schema changes.75 backend checks passed. [Evidence](testing/IMAGE_RECOVERY_20261219.md).
+
+
+## HAVEN analytics/layout recovery (2026-12-19)
+
+No API/SQL/Python computation change in this correction. Analytics8000 was stopped and restored; an actual authorized read-only need snapshot again produces1 active need. Read transport deadlines do not change backend authorization or retry mutations. [Evidence and manual acceptance](testing/HAVEN_ANALYTICS_LAYOUT_RECOVERY_20261219.md).
+
+
+## Complete integration verification (2026-12-19)
+
+Shared activity need_published filter now translates to persisted HAVEN publication kinds/status without rewriting history or weakening owner/date constraints.76 read-only shared checks pass. See [complete regression report](testing/COMPLETE_INTEGRATION_REGRESSION_20261219.md).

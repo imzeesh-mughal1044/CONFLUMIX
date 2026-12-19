@@ -7,9 +7,11 @@ from .discovery import DiscoverySummaryRequest, discovery_summary
 from .forge_insights import insights, proposal_summary
 from .forge_payments import payment_summary
 from .haven import HavenDashboardRequest, dashboard as haven_dashboard
-from .haven_needs import NeedProgressRequest, need_progress
+from .haven_needs import NeedProgressRequest, need_progress, need_summary
 from .haven_matching import MatchingRequest, matching_analysis
 from .haven_resources import ResourceAnalysisRequest, resource_analysis
+from .haven_claims import ClaimAnalysisRequest, claim_analysis
+from .account import AccountAnalysisRequest, analyze_account
 
 from .trove import BrowseRequest, ProductRequest, browse_analytics, product_analytics
 from .seller_dashboard import SellerDashboardRequest, seller_dashboard_analytics
@@ -32,9 +34,24 @@ app = FastAPI(
 def analyze_haven_resources(payload: ResourceAnalysisRequest) -> dict:
     return resource_analysis(payload)
 
+
+@app.post("/v1/haven/claim-analysis")
+def analyze_haven_claims(payload: ClaimAnalysisRequest) -> dict:
+    return claim_analysis(payload)
+
+@app.post("/v1/account/analysis")
+def account_analysis(payload: AccountAnalysisRequest) -> dict:
+    return analyze_account(payload)
+
 @app.post("/v1/haven/organization-dashboard")
 def summarize_haven_organization(payload: HavenDashboardRequest) -> dict:
-    return haven_dashboard(payload)
+    result = haven_dashboard(payload)
+    result["needSummary"] = need_summary(payload.needs)
+    return result
+
+@app.post("/v1/haven/need-progress")
+def summarize_haven_need(payload: NeedProgressRequest) -> dict:
+    return need_progress(payload)
 
 @app.post("/v1/haven/need-progress")
 def summarize_need_progress(payload: NeedProgressRequest) -> dict:

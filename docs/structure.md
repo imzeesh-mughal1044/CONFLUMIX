@@ -329,3 +329,63 @@ Shared changes are limited to HAVEN integration in PublicShell and HAVEN context
 
 ## HAVEN resource branch integration (2026-12-19)
 All 33 merge-conflicted file contents were reconciled with the earlier main squash lineage while preserving resource, need, Studio, matching and shared modules. No routes, packages or database objects were added. [Full file inventory, integration fixes and verification](testing/HAVEN_MERGE_RESOLUTION_20261218.md).
+
+## Shared account experience (2026-12-18)
+
+`AccountProfileEndpoints`, `AccountAddressManagement`, `AccountReadModels` and `AccountHistoryEndpoints` reuse existing private identities/domain tables for profile, public-safe views, addresses, history, summaries and feedback. React account components consume `services/account-api.ts`; internal `services/analytics/src/account.py` provides descriptive calculations. Existing TROVE submission/returns remains at `/account/reviews/trove`. No CSS or new account/payment engine. Address soft removal awaits the unapplied reviewed column. See [implementation and actual verification](database/SHARED_ACCOUNT_VERIFICATION.md).
+
+
+## Shared navigation organization (2026-12-19)
+
+`components/account/account-navigation.tsx` and its scoped stylesheet render common desktop/mobile menu groups. `use-workspace-navigation.ts` reads existing seller and HAVEN eligibility, while the established FORGE policy supplies completed-role access. `services/shared-navigation.ts` retains neutral account definitions and marketplace-specific destinations. No API/schema, analytical calculation, marketplace dashboard or HAVEN layout change. [Evidence](testing/ACCOUNT_NAVIGATION_20261219.md).
+
+## Shared account layout correction (2026-12-19)
+
+Shared account layout: `components/account/shared-account-layout.css` scopes journey-row sizing, settings panels, review tabs and dashboard summary/notification wrapping. Existing global and marketplace stylesheets are untouched. See [verification and limitations](testing/SHARED_ACCOUNT_LAYOUT_20261219.md).
+
+## Account analytics recovery (2026-12-19)
+
+`use-account-data.ts` bounds authenticated account reads to 25 seconds; `account-analytics.tsx` renders single-month payment points and aligns directions by month. Existing private Python service restored on loopback 8000. [Evidence and limitations](testing/ACCOUNT_ANALYTICS_RECOVERY_20261219.md).
+
+
+## Exchange Activity presentation (2026-12-19)
+
+Added account/exchange-activity.css, scoped under .exchange-page, for the existing ExchangeActivityPage. No marketplace or shared global stylesheet changed. [Evidence and limitations](testing/EXCHANGE_ACTIVITY_LAYOUT_20261219.md).
+
+
+## HAVEN matching presentation (2026-12-19)
+
+HAVEN matching now imports page-scoped haven-matching.css. OrganizationShell, organization.css, haven-needs.css and shared chart implementation remain unchanged. [Evidence and limitations](testing/HAVEN_MATCHING_LAYOUT_20261219.md).
+
+
+## HAVEN-wide layout stabilization (2026-12-19)
+
+HavenLayout and haven-layout.css now provide one scoped presentation boundary through route layouts for /donations, /dashboard/donations and /insights/donations. Existing component/service families remain; public/global/FORGE stylesheets are unchanged. [Route coverage and evidence](testing/HAVEN_LAYOUT_AUDIT_20261219.md).
+
+
+## Shared-account follow-up and HAVEN deferral (2026-12-19)
+
+Shared-account follow-up adds real-component interaction coverage and strengthens SharedAvatar account binding/object-URL cleanup. Profile input accessible labels remain stable during validation. HAVEN implementation files are frozen; the inherited sidebar restoration belongs to Zeeshan and is not a shared-group blocker. [Final handover](testing/SHARED_ACCOUNT_HANDOVER_20261219.md).
+
+
+## Shared review relationship correction (2026-12-19)
+
+AccountReviewReadModels.cs separates review presentation metadata from shared activity/analytical projections. AccountReviewCard centralizes relationship-aware review UI; new backend and frontend semantics tests cover its privacy and responsive behavior. [Evidence and limitations](testing/SHARED_REVIEW_SEMANTICS_20261219.md).
+
+
+## Approved HAVEN / shared-account integration (2026-12-19)
+
+Approved OrganizationShell/workspace CSS/navigation state remain unchanged from HEAD840a405. HavenLayout is restricted to legacy public claim/insights screens; dashboard route layout is a pass-through. Working-tree conflicts are resolved without index writes. [Current evidence and manual checklist](testing/SHARED_HAVEN_INTEGRATION_20261219.md).
+
+
+## HAVEN analytics/layout recovery (2026-12-19)
+
+HAVEN read transports use a shared request-deadline utility. Existing management/matching scoped styles now organize needs/matching content, while approved Studio shell/sidebar/CSS/state remain unchanged. [Evidence and manual acceptance](testing/HAVEN_ANALYTICS_LAYOUT_RECOVERY_20261219.md).
+
+
+## Complete integration verification (2026-12-19)
+
+No new routes, layout system or schema. Existing approved HAVEN shell/style/state match integrated HEAD; current source and test scope are recorded. See [complete regression report](testing/COMPLETE_INTEGRATION_REGRESSION_20261219.md).
+
+
+2026-12-19 recurring logo correction: official logos are served directly in all shared shells; no CSS, analytics, business data or security-boundary change. See docs/testing/IMAGE_RECOVERY_20261219.md for evidence and authenticated acceptance limitation.

@@ -11,7 +11,7 @@ function load(file, extra={}) {
 }
 const nav=load('services/shared-navigation.ts');
 for(const [name,expected] of [['/dashboard/seller-center/reuse/categories','RELAY'],['/account/reuse/listings/new','RELAY'],['/dashboard/tasks/work/id','FORGE'],['/stores/id','TROVE'],['/reused',null]])assert.equal(nav.marketplaceForPath(name),expected);
-for(const links of [...Object.values(nav.marketplaceLinks),nav.personalLinks])for(const [,href] of links){const pathname=href.split('?')[0];assert.ok(fs.existsSync(path.join(root,'app',pathname,'page.tsx')),href);}
+for(const links of [...Object.values(nav.marketplaceLinks),nav.personalLinks])for(const [,href] of links){const pathname=href.split(/[?#]/)[0];assert.ok(fs.existsSync(path.join(root,'app',pathname,'page.tsx')),href);}
 assert.ok(!nav.navigationActive('/account/reuse/listings/new','/account/reuse/listings',nav.marketplaceLinks.RELAY));
 assert.ok(nav.navigationActive('/account/reuse/listings/id/edit','/account/reuse/listings',nav.marketplaceLinks.RELAY));
 const window=new EventTarget();window.setInterval=()=>1;window.clearInterval=()=>{};

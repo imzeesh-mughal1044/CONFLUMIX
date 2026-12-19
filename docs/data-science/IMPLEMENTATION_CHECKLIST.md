@@ -290,3 +290,63 @@ DON-07 B.5 and existing DON-12 B.2 computations/charts are preserved. Python per
 
 ### 2026-12-19 — HAVEN merge verification
 Preserved DON-02 resource frequency/locality, DON-07 need progress, DON-11 matching and DON-12 organization/need summaries, including publication dates, active-match filtering, grouped/stacked chart distinctions and unit-safe native supply deduplication. Python suite: 160 passed. No new analytical metric or group introduced. [Full merge evidence](../testing/HAVEN_MERGE_RESOLUTION_20261218.md).
+
+## Shared account functional integration (2026-12-18)
+
+Pages: USER-01/02/03/04/07/08/10. The approved enhancement DOCX was inspected; it assigns no dedicated USER-page analytical module. The lead's revised functional request authorizes applicable shared descriptive summaries without expanding into predictive models. PostgreSQL performs operational lifetime/filter/financial aggregation; Python `account.py` validates authorized monthly payment observations, deduplicates keys, calculates exact Decimal mean/median, NumPy population std and retained-event percentages, preserving marketplace/direction rating distributions. React renders actual chart/table values with distinct loading/empty/failure states. Optional private profile information never reduces the name-completion indicator; it is not verification or competency. Four new account tests and the 160-test cumulative Python suite passed. Genuine authenticated extraction/visual acceptance remains unavailable; read-only SQL planning/reconciliation and controlled UI evidence are separate. [Definitions and limitations](../database/SHARED_ACCOUNT_VERIFICATION.md).
+
+## Shared account layout correction (2026-12-19)
+
+USER-01/02/03/04/07/08/10 presentation follow-up: account chart calculations, observations, denominators and empty/loading/failure semantics are unchanged. Responsive populated layout fixtures verify presentation only; no additional DSA/DS/database computation is claimed. See [verification and limitations](../testing/SHARED_ACCOUNT_LAYOUT_20261219.md).
+
+## Account analytics recovery (2026-12-19)
+
+USER-01/02/03/04/07/08/10 follow-up: existing account analytics service restored; full Python suite 160 passed. Single-month observations render explicit points with month alignment. Controlled HTTP calculations and chart fixtures passed; genuine authenticated extraction is not certified. No numerical definitions changed. [Evidence and limitations](../testing/ACCOUNT_ANALYTICS_RECOVERY_20261219.md).
+
+
+## Exchange Activity presentation (2026-12-19)
+
+Exchange Activity presentation retains existing descriptive counters/filter semantics. No new calculation, prediction or backend academic completion is claimed. Dedicated analytical page ID was not located in the inspected PRD/checklist; none invented. Persisted lifecycle coverage remains separate. [Evidence and limitations](../testing/EXCHANGE_ACTIVITY_LAYOUT_20261219.md).
+
+
+## HAVEN matching presentation (2026-12-19)
+
+DON-11 matching presentation retains existing relative relevance, evidence explanations, six chart structures, heatmaps, quantity definitions and service-failure distinctions. No numerical/DS method or academic completion changed. Controlled responsive/error tests passed; live authenticated cohort acceptance remains unavailable. [Evidence and limitations](../testing/HAVEN_MATCHING_LAYOUT_20261219.md).
+
+
+## HAVEN-wide layout stabilization (2026-12-19)
+
+DON-01 through DON-14 presentation/analytical surfaces retain existing dataset/unit/denominator and loading/empty/failure distinctions. Corrected grouped-versus-stacked chart geometry and visible one-observation lines without altering Python calculations. Chart geometry tests and 110 controlled route/viewport checks passed; no new backend/academic completeness is claimed. [Route coverage and evidence](../testing/HAVEN_LAYOUT_AUDIT_20261219.md).
+
+
+## Shared-account follow-up and HAVEN deferral (2026-12-19)
+
+USER-01/02/03/04/07/08/10 follow-up retains existing analytical contracts/definitions. Python160 cumulative tests passed; account analytics deadline/live controlled calculation checks and35 populated layout cases passed. No DS computation changed; controlled interactions and hosted read-only SQL reconciliation are distinguished from missing authenticated extraction acceptance. [Final handover](../testing/SHARED_ACCOUNT_HANDOVER_20261219.md).
+
+
+## Shared review relationship correction (2026-12-19)
+
+FR-COM-007 / USER-08 review relationship attribution corrected; USER-10 summary/analytics sources and separate product-versus-participant rating definitions remain unchanged. Stars represent actual recorded scores, pending feedback is unrated, and missing metadata is not fabricated. Separate Enhancement document remains unavailable; no new analytical computation/completeness claim. [Evidence and limitations](../testing/SHARED_REVIEW_SEMANTICS_20261219.md).
+
+
+## Approved HAVEN / shared-account integration (2026-12-19)
+
+Existing USER01/02/03/04/07/08/10 and DON03?12 surfaces retain their current contracts and denominators. Existing HAVEN claim/resource and shared analysis endpoints are wired together;172 Python tests pass. Actual existing published need returns1 active need after approved integration; no fabricated observations or new analytical method. Separate named Enhancement document remains unavailable. [Current evidence and manual checklist](../testing/SHARED_HAVEN_INTEGRATION_20261219.md).
+
+
+## Logo/card image recovery (2026-12-19)
+
+Card-image delivery repair changes no record, analytical extraction, denominator, model or statistic. Existing actual product/resource imagery is served rather than replaced with fabricated catalogue data. [Evidence](../testing/IMAGE_RECOVERY_20261219.md).
+
+
+## HAVEN analytics/layout recovery (2026-12-19)
+
+Existing DON need/matching/organization analytical contracts, compatible units, denominators and server-computed values remain unchanged. Restored service processes the existing persisted need as1 active need/one publication group; no observations fabricated.172 Python tests pass. Controlled populated/empty/failure UI verification is distinguished from unverified signed-in acceptance. [Evidence and manual acceptance](../testing/HAVEN_ANALYTICS_LAYOUT_RECOVERY_20261219.md).
+
+
+## Complete integration verification (2026-12-19)
+
+172 Python tests pass; existing actual need remains one active need. Publication activity filtering corrected without changing source events, denominators or analytical computation. Missing separate Enhancement document remains a dependency. See [complete regression report](../testing/COMPLETE_INTEGRATION_REGRESSION_20261219.md).
+
+
+2026-12-19 recurring logo correction: official logos are served directly in all shared shells; no CSS, analytics, business data or security-boundary change. See docs/testing/IMAGE_RECOVERY_20261219.md for evidence and authenticated acceptance limitation.

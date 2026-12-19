@@ -24,15 +24,17 @@ public static class AddressEndpoints
         return profile is {Status:"active"}?(profile.AccountId,null):(null,Results.Unauthorized());
     }
     private static async Task<IResult> List(ClaimsPrincipal principal,ProfileStore profiles,
-        ConflumixDatabase db,CancellationToken ct)
+        ConflumixDatabase db,HttpContext context,CancellationToken ct)
     {
+        context.Response.Headers.CacheControl="private, no-store";
         var user=await User(principal,profiles,db,ct);
         if(user.Error is not null)return user.Error;
         await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
-        await using var command=new NpgsqlCommand("""
+        var archive=await AccountAddressManagement.ArchiveReady(connection,null,ct)?" AND archived_at IS NULL":"";
+        await using var command=new NpgsqlCommand($"""
             SELECT id,label,recipient_name,contact_email,contact_phone,line1,area,city,
-              province,country,postal_code,landmark,delivery_instructions,is_default
-            FROM app.user_address WHERE user_id=@user ORDER BY is_default DESC,updated_at DESC LIMIT 20
+              province,country,postal_code,landmark,delivery_instructions,is_default,xmin::text
+            FROM app.user_address WHERE user_id=@user{archive} ORDER BY is_default DESC,updated_at DESC,id DESC LIMIT 20
             """,connection);
         command.Parameters.AddWithValue("user",user.Id!.Value);
         var items=new List<object>();
@@ -48,7 +50,7 @@ public static class AddressEndpoints
             postalCode=reader.IsDBNull(10)?null:reader.GetString(10),
             landmark=reader.IsDBNull(11)?null:reader.GetString(11),
             deliveryInstructions=reader.IsDBNull(12)?null:reader.GetString(12),
-            isDefault=reader.GetBoolean(13)});
+            isDefault=reader.GetBoolean(13),version=reader.GetString(14)});
         return Results.Ok(new{items});
     }
     private static async Task<IResult> Create(AddressInput input,ClaimsPrincipal principal,
@@ -68,6 +70,12 @@ public static class AddressEndpoints
             return Results.BadRequest(new{error="Provide a complete valid Pakistan address."});
         await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
         await using var tx=await connection.BeginTransactionAsync(ct);
+        await AccountAddressManagement.Lock(connection,tx,user.Id!.Value,ct);
+        var archive=await AccountAddressManagement.ArchiveReady(connection,tx,ct)?" AND archived_at IS NULL":"";
+        await using(var count=new NpgsqlCommand($"SELECT count(*) FROM app.user_address WHERE user_id=@user{archive}",connection,tx)){
+            count.Parameters.AddWithValue("user",user.Id!.Value);
+            if((long)(await count.ExecuteScalarAsync(ct))!>=20)return Results.Conflict(new{error="Keep at most 20 saved addresses."});
+        }
         if(input.IsDefault)
         {
             await using var clear=new NpgsqlCommand("UPDATE app.user_address SET is_default=false WHERE user_id=@user AND is_default",connection,tx);

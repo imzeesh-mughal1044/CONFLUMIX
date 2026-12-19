@@ -3,7 +3,6 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const { createRequire } = require("node:module");
-require.extensions[".css"] = () => {};
 const root = path.resolve(__dirname, "../..");
 const web = path.join(root, "apps/web");
 const installed = createRequire(path.join(web, "package.json"));
@@ -16,6 +15,7 @@ for (const extension of [".ts", ".tsx"]) require.extensions[extension] = (module
   });
   module._compile(compiled.outputText, filename);
 };
+require.extensions[".css"] = () => {};
 const component = name => require(path.join(web, "src/components/tasks", name));
 const { ProposalAnalyticsContent } = component("proposal-analytics-content.tsx");
 const { WorkroomProgressPanel } = component("workroom-progress-panel.tsx");
@@ -130,7 +130,10 @@ Module._load=function(id,parent,isMain){
   if(id==="next/image")return {__esModule:true,default:({priority,unoptimized,...props})=>React.createElement("img",props)};
   if(id==="@/lib/auth")return {authConfigured:false,authSessionEvent:"auth-test"};
   if(id==="@/services/shared-navigation")return require(path.join(web,"src/services/shared-navigation.ts"));
+  if(id==="@/components/account/use-workspace-navigation")return {useWorkspaceNavigation:()=>({links:require(path.join(web,"src/services/shared-navigation.ts")).eligibleWorkspaceLinks({sellerModes:[],publisher:shellRoles.status==="ready"&&shellRoles.publisher,solver:shellRoles.status==="ready"&&shellRoles.solver,organization:false}),loading:shellRoles.status==="loading",error:shellRoles.status==="error",retry:noop})};
   if(id==="@/services/forge-navigation-policy")return require(path.join(web,"src/services/forge-navigation-policy.ts"));
+  if(id==="../donations/haven-navigation-state"&&parent.filename.endsWith("public-shell.tsx"))return {HavenNavigationContext:React.createContext(null),useHavenNavigationState:()=>({state:{status:"guest"},account:null,retry:noop})};
+  if(id==="../donations/haven-entry-action"&&parent.filename.endsWith("public-shell.tsx"))return {HavenEntryAction:()=>null};
   if(id==="../tasks/forge-navigation-state"&&parent.filename.endsWith("public-shell.tsx"))return {ForgeNavigationContext:React.createContext(null),useForgeNavigationState:()=>({state:shellRoles,retry:noop})};
   if(id==="@/data/marketplace")return {localities:["DHA Phase 6"]};
   if(id==="@/services/notifications")return {setNotificationAccount:noop};
@@ -158,12 +161,14 @@ for(const roles of [{status:"ready",publisher:false,solver:false},{status:"ready
   const forge=pathname==="/tasks"||pathname.startsWith("/tasks/")||pathname==="/dashboard/tasks"||pathname.startsWith("/dashboard/tasks/");
   const visible=authenticated&&forge&&roles.status==="ready"&&(roles.publisher||roles.solver);
   assert.equal(html.includes('class="header-forge-dashboard"'),visible,`${pathname}: completed-role desktop boundary`);
-  assert.equal(html.includes('class="mobile-forge-dashboard"'),visible&&drawer,`${pathname}: completed-role drawer boundary`);
+  const workspaceGroups=[...html.matchAll(/<section class="account-navigation__group" aria-label="Your Workspaces">([\s\S]*?)<\/section>/g)];
+  assert.equal(workspaceGroups.length,authenticated?(drawer?2:1):0,`${pathname}: shared workspace groups`);
+  const expectedWorkspaceHrefs=authenticated&&roles.status==='ready'?require(path.join(web,"src/services/forge-navigation-policy.ts")).forgeStudioLinks(roles).map(e=>e[1]):[];
+  for(const group of workspaceGroups)assert.deepEqual([...group[1].matchAll(/href="([^"]+)"/g)].map(m=>m[1]),expectedWorkspaceHrefs);
   if(visible){
     const entries=require(path.join(web,"src/services/forge-navigation-policy.ts")).forgeStudioLinks(roles);
     const desktop=html.match(/<nav aria-label="FORGE dashboards">([\s\S]*?)<\/nav>/)[1];
     assert.deepEqual([...desktop.matchAll(/href="([^"]+)"/g)].map(match=>match[1]),entries.map(entry=>entry[1]));
-    if(drawer){const mobile=html.match(/<div class="mobile-forge-dashboard">([\s\S]*?)<\/div>/)[1];assert.deepEqual([...mobile.matchAll(/href="([^"]+)"/g)].map(match=>match[1]),entries.map(entry=>entry[1]));}
     assert.ok(html.includes("My Dashboard"));
   }else assert.ok(!html.includes("My Dashboard"));
   for(const href of ["/tasks/browse","/tasks/new","/dashboard/tasks/posted","/dashboard/tasks/proposals"])assert.ok(!(html.match(/<nav aria-label="FORGE dashboards">([\s\S]*?)<\/nav>/)?.[1]??"").includes(`href="${href}"`),`${pathname}: marketplace actions/leaf dashboards excluded from Studio dropdown`);

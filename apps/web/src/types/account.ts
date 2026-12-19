@@ -1,4 +1,7 @@
 export type UserProfile = {
+  accountId?: string;
+  version?: string;
+  hasPhoto?: boolean;
   email: string;
   fullName: string;
   displayName: string;

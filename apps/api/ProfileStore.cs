@@ -259,18 +259,7 @@ public sealed class ProfileStore(NpgsqlDataSource? dataSource)
         command.CommandText = """
             INSERT INTO app.user_profile (user_id, full_name, display_name)
             VALUES (@user_id, @full_name, @display_name)
-            ON CONFLICT (user_id) DO UPDATE
-            SET full_name = CASE
-                    WHEN app.user_profile.full_name IS NULL OR btrim(app.user_profile.full_name) = ''
-                    THEN EXCLUDED.full_name
-                    ELSE app.user_profile.full_name
-                END,
-                display_name = CASE
-                    WHEN app.user_profile.display_name IS NULL OR btrim(app.user_profile.display_name) = ''
-                    THEN EXCLUDED.display_name
-                    ELSE app.user_profile.display_name
-                END,
-                updated_at = now();
+            ON CONFLICT (user_id) DO NOTHING;
             INSERT INTO app.user_setting (user_id)
             VALUES (@user_id)
             ON CONFLICT (user_id) DO NOTHING;

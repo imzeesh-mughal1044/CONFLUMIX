@@ -1,39 +1,39 @@
 import type { AuthSession } from "@/lib/auth";
 import type { UserProfile } from "@/types/account";
-import { newProductListingEligibility, readSellerSetup, reuseSetupComplete } from "./seller-setup";
-import { storeIdForName } from "./storefront";
+import { accountRequest, accountResponse, announceAccountChange } from "./account-api";
 
-const key = (email: string) => `conflumix:account-profile:${encodeURIComponent(email.toLowerCase())}:v1`;
-const publicKey=(id:string)=>`conflumix:public-profile:${id}:v1`;
 export const profileEvent = "conflumix-account-profile";
-
-export function publicUserId(email:string){let hash=2166136261;for(const char of email.trim().toLowerCase()){hash^=char.charCodeAt(0);hash=Math.imul(hash,16777619)}return `user-${(hash>>>0).toString(36)}`}
 export function defaultProfile(session: AuthSession): UserProfile {
-  return { email: session.email, fullName: session.fullName, displayName: session.fullName, locality: "", bio: "", phone: "", avatarUrl: "", publicProfileEnabled:false, createdAt: "", updatedAt: "" };
+  return { email: session.email, fullName: session.fullName, displayName: session.fullName,
+    locality: "", bio: "", phone: "", avatarUrl: "", publicProfileEnabled: false, createdAt: "", updatedAt: "" };
 }
-
-export function readUserProfile(session: AuthSession): UserProfile {
-  if (typeof window === "undefined") return defaultProfile(session);
-  try {
-    const saved = JSON.parse(localStorage.getItem(key(session.email)) ?? "null") as Partial<UserProfile> | null;
-    return { ...defaultProfile(session), ...saved, email: session.email };
-  } catch { return defaultProfile(session); }
+// Historical prototype-only consumers receive defaults, never authoritative browser records.
+export const readUserProfile = defaultProfile;
+export function hasSavedProfile(_session: AuthSession) { void _session; return false; }
+export async function getUserProfile(signal?: AbortSignal): Promise<UserProfile> {
+  const profile = await accountRequest<UserProfile>("/api/account/profile", {signal});
+  return {...profile, avatarUrl: ""};
 }
-
-export function saveUserProfile(profile: UserProfile) {
-  const now=new Date().toISOString(),next = { ...profile, createdAt:profile.createdAt||now, updatedAt: now };
-  localStorage.setItem(key(profile.email), JSON.stringify(next));
-  const id=publicUserId(profile.email);
-  if(next.publicProfileEnabled){const setup=readSellerSetup();localStorage.setItem(publicKey(id),JSON.stringify({ownerEmail:next.email,displayName:next.displayName,locality:next.locality,bio:next.bio,avatarUrl:next.avatarUrl,newProductSeller:newProductListingEligibility(setup).eligible,reuseSeller:reuseSetupComplete(setup),storeId:setup.storeName?storeIdForName(setup.storeName):""}))}else localStorage.removeItem(publicKey(id));
-  window.dispatchEvent(new Event(profileEvent));
-  return next;
+export async function saveUserProfile(profile: UserProfile) {
+  await accountResponse("/api/account/profile", {method: "PUT", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({fullName: profile.fullName, displayName: profile.displayName, bio: profile.bio,
+      phone: profile.phone, locality: profile.locality, publicProfileEnabled: profile.publicProfileEnabled, version: profile.version})});
+  announceAccountChange(); return getUserProfile();
 }
-
-export function hasSavedProfile(session:AuthSession){return typeof window!=="undefined"&&Boolean(localStorage.getItem(key(session.email)))}
-export function readPublicUserProfile(id:string){if(typeof window==="undefined")return null;try{return JSON.parse(localStorage.getItem(publicKey(id))??"null") as {ownerEmail:string;displayName:string;locality:string;bio:string;avatarUrl:string;newProductSeller:boolean;reuseSeller:boolean;storeId:string}|null}catch{return null}}
-
+export async function getProfilePhoto(signal?: AbortSignal) {
+  return URL.createObjectURL(await (await accountResponse("/api/account/profile/photo", {signal})).blob());
+}
+export async function uploadProfilePhoto(file: File) {
+  const body = new FormData(); body.append("file", file);
+  await accountResponse("/api/account/profile/photo", {method: "POST", body}); announceAccountChange();
+}
+export async function removeProfilePhoto() {
+  await accountResponse("/api/account/profile/photo", {method: "DELETE"}); announceAccountChange();
+}
 export function profileCompletion(profile: UserProfile) {
-  const fields = [profile.fullName, profile.displayName, profile.locality, profile.bio, profile.avatarUrl];
-  return Math.round((fields.filter((value) => value.trim()).length / fields.length) * 100);
+  // Optional contacts, biography, location, photo and privacy choices never lower this indicator.
+  return Math.round([profile.fullName, profile.displayName].filter(value => value.trim()).length / 2 * 100);
 }
-
+export type PublicProfile = {accountId: string; displayName: string; bio: string; locality: string; hasPhoto: boolean;
+  stores: {id: string; name: string; mode: string}[]; ratings: {mode: string; count: number; average: number}[]};
+export const getPublicUserProfile = (id: string, signal?: AbortSignal) => accountRequest<PublicProfile>(`/api/users/${encodeURIComponent(id)}`, {signal}, false);

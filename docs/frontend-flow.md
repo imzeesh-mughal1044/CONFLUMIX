@@ -449,3 +449,68 @@ My Donations uses a compact header/management toolbar, primary search/status/sor
 
 ### 2026-12-19 — HAVEN merge integration
 Current resource/need authoring, optional drafts and immediate photo selection, My Donations, public discovery, import/export and Studio navigation remain. Shared navbar/profile/notifications/Saved Items contracts are retained. The Node FORGE harness now handles imported CSS; Studio browser acceptance follows the current account menu and awaits sign-in completion. [Resolution and verification](testing/HAVEN_MERGE_RESOLUTION_20261218.md).
+
+## Shared account experience (2026-12-18)
+
+The seven account surfaces now use authenticated ASP.NET profile/history contracts rather than authoritative local profile/activity/order fixtures. `/dashboard` and `/account/orders` share `/api/account/summary`; detail pages use server filters/pagination. `/users/[userId]` consumes a dedicated public opt-in response. The existing profile/settings/account CSS is retained, media uses private authorized blobs/public opt-in proxy, and account changes clear private state. Saved address selection remains in both merchandise checkouts. Explicit community contact reuse preserves consent. The existing TROVE feedback UI is retained at `/account/reviews/trove`; FORGE Studio review routes retain their own policies. Notification read/seen/history synchronization is reused. [Contract, public/controlled visual evidence and unavailable authenticated checks](database/SHARED_ACCOUNT_VERIFICATION.md).
+
+
+## Approved account navigation separation (2026-12-19)
+
+Universal account links are marketplace-neutral and retain direct Exchange Activity access. A shared `AccountNavigation` component supplies desktop/mobile Personal Account, eligible Your Workspaces and Explore groups. RELAY participation links remain in RELAY context. Existing seller/FORGE/HAVEN eligibility APIs and dashboard routes are reused; no HAVEN contextual/sidebar/form changes. My Insights targets existing personal analytics at `/account/orders#account-insights`; `/insights` remains general Marketplace Insights. [Structure, test results and limitations](testing/ACCOUNT_NAVIGATION_20261219.md).
+
+## Shared account layout correction (2026-12-19)
+
+The dashboard groups activity title/description and time/status into two sizing-safe children instead of placing a title in the legacy marker column. Shared settings receive scoped theme styles; review tabs wrap. Populated controlled components were checked on all seven shared pages at 1920/1440/1024/768/390. Genuine authenticated acceptance remains pending. See [verification and limitations](testing/SHARED_ACCOUNT_LAYOUT_20261219.md).
+
+## Account analytics recovery (2026-12-19)
+
+Account charts retain loading/empty/error separation, add visible single-month payment points and shared month positions. Shared reads now bound session lookup plus HTTP with timeout/cancellation and the existing Retry action. [Evidence and limitations](testing/ACCOUNT_ANALYTICS_RECOVERY_20261219.md).
+
+
+## Exchange Activity presentation (2026-12-19)
+
+Exchange Activity retains readExchangeActivity and existing filters/actions. Missing page styles are restored with summary cards, responsive records/timeline and visible source limitations. Controlled five-width/filter acceptance passed; genuine signed-in acceptance is unavailable. [Evidence and limitations](testing/EXCHANGE_ACTIVITY_LAYOUT_20261219.md).
+
+
+## HAVEN matching presentation (2026-12-19)
+
+Resource matching removes the internal HAVEN / DON-11 badge and groups existing controls, availability, marketplace results, empty states and analytical tables using scoped theme rules. Existing service calls, seller decisions and eligibility are unchanged. [Evidence and limitations](testing/HAVEN_MATCHING_LAYOUT_20261219.md).
+
+
+## HAVEN-wide layout stabilization (2026-12-19)
+
+HAVEN-wide presentation now shares typography, responsive workspace/sidebar/form/filter/card/table rules. Resource filters hide when closed, contain keyboard focus and restore it on dismissal; resizing to desktop unlocks scrolling. Standard chart bars are grouped, stacked variants remain distinct and single-observation lines have markers. All original routes/actions remain. [Route coverage and evidence](testing/HAVEN_LAYOUT_AUDIT_20261219.md).
+
+
+## Shared-account follow-up and HAVEN deferral (2026-12-19)
+
+Shared avatar display state is bound to its account, checks profile/current-session identity and rejects stale photo results. Failed/unmounted/superseded object URLs are revoked. Profile field labels no longer absorb inline validation messages. The HAVEN sidebar proposal is deferred to Zeeshan, without blocking shared account/navigation/CSS verification. [Final handover](testing/SHARED_ACCOUNT_HANDOVER_20261219.md).
+
+
+## Shared review relationship correction (2026-12-19)
+
+Review cards now use explicit assignment/order relationships, authorized names, real task/item titles, accessible stars and contextual TROVE management links. Scoped review CSS preserves the existing theme; HAVEN remains frozen. [Evidence and limitations](testing/SHARED_REVIEW_SEMANTICS_20261219.md).
+
+
+## Approved HAVEN / shared-account integration (2026-12-19)
+
+Approved HAVEN provider/expanded sidebar/drawer and neutral shared desktop/mobile AccountNavigation coexist. New Studio/need/resource pages bypass legacy HAVEN overrides. Manage Needs is directly accessible; shared profile/history/review/dropdown behaviors are retained. [Current evidence and manual checklist](testing/SHARED_HAVEN_INTEGRATION_20261219.md).
+
+
+## Logo/card image recovery (2026-12-19)
+
+Logo corruption was confined to two derived Next image-cache files; only invalid cache files were removed and regenerated. Actual browser decoding passed20 responsive logos and11 real card photos. Layout/components unchanged. [Evidence](testing/IMAGE_RECOVERY_20261219.md).
+
+
+## HAVEN analytics/layout recovery (2026-12-19)
+
+Need/organization analytics now have bounded loading, failure clearing, explicit refresh and focus recovery. Existing HAVEN management styles structure filters/cards; matching uses its authored scoped stylesheet. Actual empty responses remain separate from outages. [Evidence and manual acceptance](testing/HAVEN_ANALYTICS_LAYOUT_RECOVERY_20261219.md).
+
+
+## Complete integration verification (2026-12-19)
+
+Current shared/HAVEN and all-four-marketplace controlled/guest regression suites pass at five widths. Authenticated acceptance remains unverified; persisted ownership transfer is not implemented. See [complete regression report](testing/COMPLETE_INTEGRATION_REGRESSION_20261219.md).
+
+
+2026-12-19 recurring logo correction: official logos are served directly in all shared shells; no CSS, analytics, business data or security-boundary change. See docs/testing/IMAGE_RECOVERY_20261219.md for evidence and authenticated acceptance limitation.
