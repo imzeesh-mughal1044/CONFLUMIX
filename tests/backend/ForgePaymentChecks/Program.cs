@@ -48,7 +48,7 @@ if(args.Contains("--adapter-only"))
         Check(returned.AbsolutePath==(mode=="forge"?$"/dashboard/tasks/work/{id}":$"/{(mode=="trove"?"new-products":"reuse")}/checkout/result/{id}"),"Domain return route: "+mode);
         if(mode=="forge")Check(returned.Query=="?verifyPayment=1"&&returned.Fragment=="#payment","FORGE query and fragment are well formed");
     }
-    try{await adapter.ResumeAsync(id,"track_technical","haven",CancellationToken.None);throw new Exception("Unsupported mode accepted");}
+    try{await adapter.ResumeAsync(id,"track_technical","unknown",CancellationToken.None);throw new Exception("Unsupported mode accepted");}
     catch(ArgumentOutOfRangeException){Check(true,"Unapproved marketplace remains excluded");}
     return;
 }

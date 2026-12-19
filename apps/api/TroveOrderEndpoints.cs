@@ -127,6 +127,7 @@ public static class TroveOrderEndpoints
         Guid scope,bool sellerView,IConfiguration configuration,CancellationToken ct)
     {
         await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
+        var privateBeneficiary=!sellerView&&await HavenContributionEndpoints.IsSponsoredOrder(connection,orderId,ct);
         await using var command=new NpgsqlCommand($"""
             SELECT reference,store_name_snapshot,status,payment_method,payment_state,
                    subtotal,discount_total,total,currency,placed_at,completed_at,updated_at,
@@ -152,8 +153,8 @@ public static class TroveOrderEndpoints
                 currency=reader.GetString(8).Trim(),placedAt=reader.GetDateTime(9),
                 completedAt=reader.IsDBNull(10)?(DateTime?)null:reader.GetDateTime(10),
                 updatedAt=reader.GetDateTime(11),version=reader.GetInt32(12),
-                buyerContact=reader.IsDBNull(13)?null:reader.GetString(13),
-                deliveryAddress=reader.IsDBNull(14)?null:reader.GetString(14),
+                buyerContact=privateBeneficiary||reader.IsDBNull(13)?null:reader.GetString(13),
+                deliveryAddress=privateBeneficiary?"Delivery to beneficiary organization (private address)":reader.IsDBNull(14)?null:reader.GetString(14),
                 returnPolicy=reader.IsDBNull(15)?null:reader.GetString(15),
                 offlineSettledAt=reader.IsDBNull(16)?(DateTime?)null:reader.GetDateTime(16),
                 deliveredAt=reader.IsDBNull(17)?(DateTime?)null:reader.GetDateTime(17),

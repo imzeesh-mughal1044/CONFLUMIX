@@ -1,0 +1,26 @@
+"use client";
+import Link from "next/link";
+import {useSearchParams} from "next/navigation";
+import {PublicShell} from "@/components/public/public-shell";
+import {HavenAccountBoundary} from "./haven-account-boundary";
+import {HavenMatchingPage} from "./haven-matching";
+import {HavenClaims} from "./haven-claims";
+import {HavenContribute} from "./haven-contribute";
+import {HavenContributionActivity} from "./haven-contribution-activity";
+import {havenWorkspaceHome,type ContributorWorkspace} from "@/services/haven-workspace";
+import "./haven-contributions.css";
+import "./contributor-workspace.css";
+export function ContributorWorkspace({workspace}:{workspace:ContributorWorkspace}){
+ const params=useSearchParams(),home=havenWorkspaceHome(workspace),forge=workspace.startsWith("forge_"),community=workspace==="community";
+ const tabs=[...(!forge?[["matched","Matched HAVEN Needs"],["physical","Physical Donations"]]:[]),...(!forge&&!community?[["sponsorships","Sponsored Purchases"]]:[]),...(!community?[["financial","Voluntary Financial Contributions"]]:[]),["history","Contribution History"],["contribute","Support a Need"]];
+ const tab=tabs.some(([key])=>key===params.get("tab"))?params.get("tab")!:forge?"financial":"matched";
+ const Shell=PublicShell;
+ const brand=workspace==="trove"?"TROVE":workspace==="reuse"||community?"RELAY":forge?"FORGE":"HAVEN";
+ return <Shell><HavenAccountBoundary><div className="haven-contributor-workspace"><header className="haven-contributor-header"><div><p className="section-kicker">{brand} / {community?"Community listings":forge?workspace==="forge_solver"?"Solver Studio":"Publisher Studio":"Contributor workspace"}</p><h1>HAVEN Contributions</h1><p>Support organization needs and follow contributions from your {brand} activity. Allocation, Sandbox payment and physical receipt remain separate.</p></div>{community&&<Link href="/account/reuse/listings">Return to My Listings</Link>}</header><nav className="haven-contributor-tabs" aria-label="HAVEN contribution sections">{tabs.map(([key,label])=><Link key={key} href={`${home}?tab=${key}`} aria-current={tab===key?"page":undefined}>{label}</Link>)}</nav>
+ <div key={`${workspace}-${tab}-${params.get("needId")??""}`}>
+ {tab==="matched"&&<HavenMatchingPage initialRole="seller" workspace={workspace} embedded/>}
+ {tab==="physical"&&<HavenClaims workspace={workspace}/>}
+ {tab==="contribute"&&<HavenContribute workspace={workspace} embedded initialNeed={params.get("needId")??""} initialMechanism={community?"physical_donation":params.get("mechanism")??undefined}/>}
+ {["sponsorships","financial","history"].includes(tab)&&<>{!community&&<HavenContributionActivity workspace={workspace} embedded view={tab==="sponsorships"?"sponsorships":tab==="financial"||forge?"financial":"all"}/>}{tab==="history"&&!forge&&<HavenClaims workspace={workspace}/>}</>}
+ </div></div></HavenAccountBoundary></Shell>;
+}
