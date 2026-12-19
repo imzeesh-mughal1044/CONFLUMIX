@@ -73,7 +73,7 @@ export function TroveReviewsPage(){
     {error&&<p className="trove-commerce__error" role="alert">{error}</p>}
     <nav className="account-records-tabs" aria-label="Review sections">{(Object.keys(tabs) as Tab[]).map(id=><button key={id}
       type="button" className={tab===id?"is-active":""} aria-current={tab===id?"page":undefined}
-      onClick={()=>router.replace(`/account/reviews?tab=${id}`,{scroll:false})}>{tabs[id]}</button>)}</nav>
+      onClick={()=>router.replace(`/account/reviews/trove?tab=${id}`,{scroll:false})}>{tabs[id]}</button>)}</nav>
     {loading?<p role="status">Loading post-purchase records…</p>:<>
       {tab==="pending"&&<section className="post-purchase-list" aria-label="Review opportunities">
         {opportunities.length===0?<p className="account-record-empty">No purchased items are available yet.</p>:

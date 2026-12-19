@@ -81,7 +81,7 @@ export function DonationClaimsManagement() {
 
   return <PublicShell><div className="donation-admin"><div className="page-container">
     <nav className="donation-admin__nav" aria-label="Donation management"><Link href="/dashboard">Dashboard</Link><Link href="/donations/resources">Donation resources</Link><Link href="/donations/new">Donate a resource</Link><Link href="/dashboard/donations/matching">Matching</Link><span aria-current="page">Claims</span></nav>
-    <header className="donation-admin__header"><div><p className="section-kicker">DON-09 · Donation operations</p><h1>Manage donation claims</h1><p>Review claim context while keeping decisions, reservations, and handovers visibly separate.</p></div><Link className="button button--secondary" href="/donations/resources">View public resources</Link></header>
+    <header className="donation-admin__header"><div><p className="section-kicker">Donation operations</p><h1>Manage donation claims</h1><p>Review claim context while keeping decisions, reservations, and handovers visibly separate.</p></div><Link className="button button--secondary" href="/donations/resources">View public resources</Link></header>
     <div className="donation-admin__boundary"><strong>Demonstration workspace</strong><p>These records are fictional interface examples. Your signed-in identity is not linked to donor ownership or an allocator role, so no production claim data is exposed and no management action can be persisted.</p></div>
     <section className="donation-admin__summary" aria-label="Filter demonstration claims by status">
       <Summary label="Pending claims" value={counts.pending} context="Awaiting review" active={status==="pending"} onClick={()=>setStatus("pending")}/>

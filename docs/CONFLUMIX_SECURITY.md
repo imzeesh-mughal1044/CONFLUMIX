@@ -1722,3 +1722,40 @@ Independent requirements retain server-side marketplace/ancestry/definition/oper
 
 ## 2026-12-18 HAVEN resource publication boundary
 Donor authoring requires an active authenticated immutable account, with owner predicates and transaction-local RLS. Public projections exclude private identity and object paths. Restricted column grants prevent ownership/source reassignment; triggers and versions protect lifecycle/held quantities; no runtime hard deletion. Private image signatures, MIME, size/count limits and owner/version checks guard upload/removal; public media checks current publication eligibility and sends no-store/nosniff. No browser grants or Storage policies were added. Bulk/import are bounded and atomic; requests are parameterized, replay-safe and revalidated. Existing shared operation history is read only by explicit owner+HAVEN predicates. Signature checks do not constitute antivirus or image privacy sanitization. [Executed evidence and limits](database/BE_DON_03_04_05_VERIFICATION.md).
+
+## Shared account boundary (2026-12-18)
+
+Shared private reads/mutations require validated bearer identity and active-account ownership. Public profile/media responses enforce opt-in and omit private contact/address/auth/document data. Profile update fields are explicitly bounded and unknown JSON fields rejected; profile/settings rows lock and compare versions. Address edits/defaults serialize on account ownership; archive removal awaits approval, with no DELETE grant added. Raster-container/MIME/size checks, UUID object paths and the private existing bucket protect photograph handling; old references survive upload failure. Account switching rejects stale fetch responses and clears private views. Hosted read-only checks confirm browser roles cannot SELECT profiles/payments; anonymous HTTP checks pass. Authenticated mutation/isolation/Storage acceptance remains unavailable without the approved demo configuration. No secret, migration or privilege expansion was introduced. [Evidence and limitations](database/SHARED_ACCOUNT_VERIFICATION.md).
+
+
+## HAVEN-wide layout stabilization (2026-12-19)
+
+HAVEN route-level presentation wrappers contain CSS changes within HAVEN. No authorization, private media, document policy, database privilege or operational mutation was changed. Controlled browser layout checks must not be represented as signed-in owner/member/cross-account acceptance. [Route coverage and evidence](testing/HAVEN_LAYOUT_AUDIT_20261219.md).
+
+
+## Shared review relationship correction (2026-12-19)
+
+FORGE review counterpart display names follow the existing private completed-assignment feedback authorization boundary, not public-profile opt-in. Unpublished feedback remains author-only; unrelated/unfinished assignment records stay excluded. TROVE/RELAY buyer privacy remains intact. No private contact/identifier expansion, writes or grants. [Evidence and limitations](testing/SHARED_REVIEW_SEMANTICS_20261219.md).
+
+
+## Approved HAVEN / shared-account integration (2026-12-19)
+
+HAVEN contribution routes retain the existing authenticated/rate-limited mapper and schema guards; no authorization/grant broadening. Approved navigation context and shared account isolation remain. No migrations, business writes, provider calls or credentials disclosed; authenticated automated acceptance explicitly unverified by lead direction. [Current evidence and manual checklist](testing/SHARED_HAVEN_INTEGRATION_20261219.md).
+
+
+## Logo/card image recovery (2026-12-19)
+
+Media recovery keeps the three-bucket HAVEN allowlist, UUID paths and HTTPS/server-only secrets; unknown buckets/traversal remain rejected. Existing private resource bucket stays private. No DB/Storage policies, grants, migrations or original assets modified. [Evidence](testing/IMAGE_RECOVERY_20261219.md).
+
+
+## HAVEN analytics/layout recovery (2026-12-19)
+
+HAVEN read deadlines preserve bearer identity, endpoint eligibility, field errors and no-store behavior. No new deadline/replay for mutation calls; caller cancellation remains. No credentials, policies, grants, records or migrations changed. Authenticated automated acceptance remains unverified per lead. [Evidence and manual acceptance](testing/HAVEN_ANALYTICS_LAYOUT_RECOVERY_20261219.md).
+
+
+## Complete integration verification (2026-12-19)
+
+Anonymous denials and restricted-role read-only checks pass. No migration/privilege/Storage change; no authenticated two-account acceptance claimed. Hosted migration history inspection remains blocked42501. See [complete regression report](testing/COMPLETE_INTEGRATION_REGRESSION_20261219.md).
+
+
+2026-12-19 recurring logo correction: official logos are served directly in all shared shells; no CSS, analytics, business data or security-boundary change. See docs/testing/IMAGE_RECOVERY_20261219.md for evidence and authenticated acceptance limitation.

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { getUserProfile } from "@/services/account-profile";
 import { ChangeEvent, useEffect, useMemo, useRef, useState } from "react";
 import { readAuthProfile, readAuthSession, syncAuthProfile } from "@/lib/auth";
 import { attachSellerDocuments, downloadSellerDocument, getSellerDraft, reopenSellerDraft, saveSellerDraft, submitSellerDraft, uploadSellerDocument } from "@/lib/seller-api";
@@ -46,7 +47,7 @@ export function SellerSetupPage() {
       if (!active) return;
       if (!session) { router.replace("/auth/login?next=%2Fdashboard%2Fseller-center%2Fsetup"); return; }
       try {
-        const [draft, profile] = await Promise.all([getSellerDraft(), readAuthProfile()]);
+        const [draft, profile, personal] = await Promise.all([getSellerDraft(), readAuthProfile(), getUserProfile().catch(()=>null)]);
         if (!active) return;
         if (!draft) { router.replace("/become-a-seller"); return; }
         const selectedMarketplace = draft.intent === "reuse" ? "reuse" : "new-products";
@@ -54,7 +55,7 @@ export function SellerSetupPage() {
         const draftData = Object.fromEntries(
           Object.entries(draft.data ?? {}).filter(([, value]) => value !== null),
         ) as Partial<SellerSetup>;
-        const restoredSetup = { ...emptySellerSetup, ...draftData, sellerName: draftData.sellerName || session.fullName, email: draftData.email || session.email, publicContact: draftData.publicContact || draftData.phone || "", identityDocumentsSubmitted: draft.documentsReceived, submittedAt: draft.submittedAt || undefined };
+        const restoredSetup = { ...emptySellerSetup, ...draftData, sellerName: draftData.sellerName || personal?.fullName || session.fullName, phone: draftData.phone || personal?.phone || "", email: draftData.email || session.email, publicContact: draftData.publicContact || draftData.phone || "", identityDocumentsSubmitted: draft.documentsReceived, submittedAt: draft.submittedAt || undefined };
         setMarketplace(selectedMarketplace);
         setSetup(restoredSetup);
         setDocumentsReceived(draft.documentsReceived);

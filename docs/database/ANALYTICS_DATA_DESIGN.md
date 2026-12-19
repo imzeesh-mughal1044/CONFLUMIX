@@ -296,3 +296,18 @@ DON-07 B.5 uses one safe selected-need row, natural-grain distinct linked comple
 `GET /api/haven/matching/analytics` validates the active organization owner, current completion/suspension and fresh successful evaluation. It sends scoped active needs (actual requested/received/remaining, reporting category, locality UUID/label, urgency, accepted sources and independent estimates), opportunity evidence and actual active free donation resources to `/v1/haven/matching-analysis`. Private documents, contacts and addresses are excluded. Native suggestions and sale opportunities are distinct.
 
 Pandas deduplicates natural IDs and groups only compatible category/unit/locality references; NumPy computes histogram bins and guarded ratios. Potential commercial supply deduplicates underlying item pools, is not donated supply and is not assigned to every need. Funding scenarios remain alternatives. Locality heatmap counts unmatched needs; locality gaps retain units. No price prediction, allocation producer or invented contribution-conversion/physical fulfilment. Original DON-07 and DON-12 remain. [Full formulas/quality/test evidence](BE_DON_06_VERIFICATION.md).
+
+
+## Shared account source boundary (2026-12-18)
+
+`GET /api/account/analytics` extracts only server-resolved account-scoped monthly payment, retained activity and marketplace/direction/rating aggregates in a consistent transaction. Internal `/v1/account/analysis` validates observations and computes descriptive summaries; it does not query business tables or create financial events. Dates use Pakistan months and saved payment-update timestamps, not bank settlement dates. Confirmed Sandbox payments remain tests; recorded incoming FORGE payments are not payouts. Monthly summary statistics use observed months only; refunds and gross values remain separate. No cross-currency or universal reputation average. Missing HAVEN monetary producers remain unavailable, and service failure returns a failure instead of zero. No materialized view, refresh job or database migration was introduced. [Evidence](SHARED_ACCOUNT_VERIFICATION.md).
+
+
+## Shared review relationship correction (2026-12-19)
+
+Review presentation now has assignment-derived author/recipient roles and authorized names/task or purchased-item titles. Existing activity, summary and Python analytics projections remain unchanged; no combined reputation aggregate, data filling or migration introduced. [Evidence and limitations](../testing/SHARED_REVIEW_SEMANTICS_20261219.md).
+
+
+## Approved HAVEN / shared-account integration (2026-12-19)
+
+Startup now retains resource/account analysis and registers the existing HAVEN claim-analysis implementation. Existing extraction, category/unit boundaries and zero/failure distinctions are preserved;172 Python tests pass. No analytical schema or formula change. [Current evidence and manual checklist](../testing/SHARED_HAVEN_INTEGRATION_20261219.md).

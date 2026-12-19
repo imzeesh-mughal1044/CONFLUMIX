@@ -90,7 +90,7 @@ export function DonationResourceClaim({ resource }: { resource: DonationResource
             <Link href="/donations">Donation Network</Link><span aria-hidden="true">/</span><Link href={detailHref}>{resource.title}</Link><span aria-hidden="true">/</span><span aria-current="page">Claim resource</span>
           </nav>
           <header className="donation-claim__header">
-            <p className="section-kicker">DON-08 · Protected request</p>
+            <p className="section-kicker">Protected request</p>
             <h1>Request this resource</h1>
             <p>Review the recorded details, explain the intended use, and confirm a supported handover arrangement.</p>
           </header>

@@ -114,7 +114,7 @@ public static class HavenOrganizationEndpoints
     }
     internal static HttpRequestMessage? Storage(IConfiguration config,HttpMethod method,string path,string bucket=Bucket)
     {
-        if(!ForgePrivateStorage.ValidObjectPath(path)||!Uri.TryCreate(config["Supabase:Url"],UriKind.Absolute,out var uri)||uri.Scheme!="https")return null;
+        if(bucket is not ("haven-organization-documents" or "haven-need-documents" or HavenResourceEndpoints.Bucket)||!ForgePrivateStorage.ValidObjectPath(path)||!Uri.TryCreate(config["Supabase:Url"],UriKind.Absolute,out var uri)||uri.Scheme!="https")return null;
         var key=config["Supabase:SecretKey"];if(string.IsNullOrWhiteSpace(key))return null;
         var request=new HttpRequestMessage(method,$"{uri.ToString().TrimEnd('/')}/storage/v1/object/{bucket}/{path}");
         request.Headers.Add("apikey",key);if(!key.StartsWith("sb_secret_",StringComparison.Ordinal))request.Headers.Authorization=new AuthenticationHeaderValue("Bearer",key);

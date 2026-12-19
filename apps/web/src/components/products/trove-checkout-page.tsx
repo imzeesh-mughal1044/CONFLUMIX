@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
+import { getUserProfile } from "@/services/account-profile";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { PublicShell } from "@/components/public/public-shell";
 import { getTroveCheckoutQuote, listSavedAddresses, placeTroveOrder, saveAddress, type CheckoutQuote, type SavedAddress } from "@/services/trove-commerce-api";
-import { readAuthSession } from "@/lib/auth";
 
 const money = new Intl.NumberFormat("en-PK", { style: "currency", currency: "PKR" });
 
@@ -34,7 +34,7 @@ export function TroveCheckoutPage() {
   const errorRef = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
-    void readAuthSession().then(value => { if (value) { setRecipientName(value.fullName); setContactEmail(value.email); } });
+    void getUserProfile().then(value=>{setRecipientName(current=>current||value.fullName);setContactEmail(current=>current||value.email);setContactPhone(current=>current||value.phone);}).catch(()=>{});
     void listSavedAddresses().then(value=>setSavedAddresses(value.items)).catch(()=>{});
   }, []);
   function chooseAddress(id:string){const address=savedAddresses.find(item=>item.id===id);if(!address)return;

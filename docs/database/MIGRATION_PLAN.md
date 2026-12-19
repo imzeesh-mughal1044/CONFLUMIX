@@ -231,3 +231,8 @@ Lead authorized routine additive Group 2 migrations. Supabase MCP applied `20261
 ## Applied 2026-12-18 — BE-DON-06
 
 `20261218105503_haven_marketplace_requirements_matching`, `20261218105846_haven_native_matching_lifecycle` and `20261218110230_haven_matching_evaluation_state` are applied and mirrored by reviewed SQL. They add nullable independent requirements, guarded private listing opportunities, native match activity and evaluation freshness. Do not reapply. Group 1 `20261218054915` and Group 2 `20261218080814`/`20261218082939` remain unchanged. [Evidence](BE_DON_06_VERIFICATION.md).
+
+
+## Pending shared address archive (2026-12-18)
+
+Candidate: `docs/database/migrations/SHARED_ACCOUNT_ADDRESS_ARCHIVE_PENDING.sql`. Adds nullable `app.user_address.archived_at` and prevents archived defaults, using existing UPDATE privileges without DELETE/table/Storage grants. It preserves historical order snapshots and requires fresh hosted history/constraints/default-ACL/Storage inspection via Supabase MCP. **The lead explicitly instructed not to apply this migration. It is not an applied migration and must not be replayed as one.** Existing address reads/creation/edit/defaults work without it; removal returns an explicit dependency response. [Verification](SHARED_ACCOUNT_VERIFICATION.md).

@@ -1,0 +1,67 @@
+/* Resource matching only. OrganizationShell, sidebar and other HAVEN pages keep their rules. */
+.haven-matching-page { display: grid; gap: 24px; min-width: 0; }
+.haven-matching-page .haven-matching-header h1 { margin: 0 0 12px; font-size: clamp(28px, 3vw, 36px); line-height: 1.2; }
+.haven-matching-page .haven-matching-header p { max-width: 78ch; margin: 0; line-height: 1.65; color: var(--text-secondary); }
+.haven-matching-page .haven-need-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) auto;
+  align-items: end;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.haven-matching-page .haven-need-filters > * { min-width: 0; }
+.haven-matching-page .haven-need-filters label { font-size: .85rem; font-weight: 650; color: var(--text-secondary); }
+.haven-matching-page .haven-need-filters :is(input, select) { border-color: var(--border-strong); color: var(--text); font-weight: 400; min-height: 46px; }
+.haven-matching-page .haven-need-filters > button { height: 46px; min-height: 46px; padding: 10px 16px; font-size: .85rem; white-space: nowrap; }
+.haven-matching-page > p[role] { margin: 0; padding: 16px 18px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); overflow-wrap: anywhere; }
+.haven-matching-page > p[role=alert] { border-color: var(--error-border); background: var(--error-bg); color: var(--error); }
+.haven-matching-page .haven-matching-definition { margin: 0; color: var(--text-secondary); font-size: .85rem; line-height: 1.6; }
+.haven-matching-page .haven-matching-availability { margin: 0; padding: 20px; border: 1px solid var(--border); border-radius: 12px; background: var(--brand-subtle); font-size: .88rem; line-height: 1.65; color: var(--text-secondary); }
+.haven-matching-page .haven-matching-availability strong { display: block; margin-bottom: 6px; color: var(--brand); font-size: 1.12rem; font-weight: 700; }
+.haven-matching-page .haven-matching-need { margin: 0; padding: 16px 20px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); font-size: .85rem; line-height: 1.65; }
+.haven-matching-page .haven-matching-market { padding: 22px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); min-width: 0; }
+.haven-matching-page .haven-matching-market > h2 { margin: 0 0 18px; font-size: 1.25rem; line-height: 1.35; }
+.haven-matching-page .haven-matching-empty { margin: 0; padding: 20px; border: 1px dashed var(--border-strong); border-radius: 10px; background: var(--surface-subtle); color: var(--text-secondary); font-size: .88rem; line-height: 1.65; }
+.haven-matching-page .haven-need-grid { grid-template-columns: minmax(0, 1fr); margin: 0; gap: 16px; }
+.haven-matching-page .haven-panel { margin: 0; padding: 20px; }
+.haven-matching-page .haven-panel + .haven-panel { margin-top: 16px; }
+.haven-matching-page .haven-need-grid > .haven-panel + .haven-panel { margin-top: 0; }
+.haven-matching-page .haven-panel h3 { margin: 8px 0 12px; font-size: 1.08rem; line-height: 1.45; }
+.haven-matching-page .haven-panel p { margin: 10px 0; color: var(--text-secondary); line-height: 1.6; font-size: .88rem; }
+.haven-matching-page .haven-panel > p:first-child { margin-top: 0; }
+.haven-matching-page .haven-panel .haven-match-score { padding: 12px; border-radius: 8px; background: var(--brand-subtle); color: var(--brand); }
+.haven-matching-page details { min-width: 0; margin: 14px 0 0; }
+.haven-matching-page summary { color: var(--brand); font-size: .88rem; font-weight: 650; }
+.haven-matching-page details li { margin-bottom: 8px; line-height: 1.6; font-size: .85rem; }
+.haven-matching-page .haven-need-analytics { min-width: 0; margin: 8px 0 0; padding-top: 24px; border-top: 1px solid var(--border); }
+.haven-matching-page .haven-need-analytics > h2 { margin: 0 0 14px; font-size: 1.45rem; line-height: 1.35; }
+.haven-matching-page .haven-need-analytics > p { margin: 12px 0 20px; color: var(--text-secondary); font-size: .88rem; line-height: 1.65; }
+.haven-matching-page .haven-charts { margin: 20px 0 24px; }
+.haven-matching-page .haven-chart h3 { margin: 0 0 14px; line-height: 1.4; font-size: 1rem; }
+.haven-matching-page .haven-chart .haven-overflow { max-width: 100%; min-width: 0; }
+.haven-matching-page .haven-chart :is(th, td) { min-width: 7rem; overflow-wrap: normal; word-break: normal; line-height: 1.5; font-size: .8rem; }
+.haven-matching-page .haven-match-heatmap { max-width: 100%; min-width: 0; margin: 20px 0; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); overflow-x: auto; }
+.haven-matching-page .haven-match-heatmap.haven-panel { padding: 18px; }
+.haven-matching-page .haven-match-heatmap h3 { margin: 0 0 14px; font-size: 1rem; line-height: 1.4; }
+.haven-matching-page .haven-match-heatmap table { width: 100%; border-collapse: collapse; font-size: .82rem; text-align: left; }
+.haven-matching-page .haven-match-heatmap caption { padding: 14px; text-align: left; font-weight: 650; color: var(--text-secondary); line-height: 1.5; }
+.haven-matching-page .haven-match-heatmap :is(th, td) { padding: 12px; line-height: 1.5; }
+.haven-matching-page .haven-match-heatmap th { background: var(--surface-subtle); font-weight: 650; }
+.haven-matching-page :is(p, h2, h3, li, a) { overflow-wrap: anywhere; word-break: normal; }
+.haven-matching-page a { color: var(--brand); }
+.haven-matching-page .haven-actions { margin-top: 16px; }
+@media (max-width: 1150px) {
+  .haven-matching-page .haven-need-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .haven-matching-page .haven-need-filters > button { grid-column: 1 / -1; justify-self: start; }
+}
+@media (max-width: 600px) {
+  .haven-matching-page { gap: 20px; }
+  .haven-matching-page .haven-need-filters { grid-template-columns: minmax(0, 1fr); padding: 18px 16px; }
+  .haven-matching-page .haven-need-filters > button { justify-self: stretch; width: 100%; }
+  .haven-matching-page .haven-matching-market { padding: 18px 14px; }
+  .haven-matching-page .haven-panel { padding: 16px; }
+  .haven-matching-page .haven-match-heatmap.haven-panel { padding: 14px; }
+}

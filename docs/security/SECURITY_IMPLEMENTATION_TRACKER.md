@@ -430,3 +430,65 @@ Resource owner/public RLS, narrow runtime updates/no DELETE, immutable source id
 
 ### 2026-12-19 — HAVEN merge verification
 Preserved authentication, ownership, active membership/suspension, private media, transaction-local contexts, versions, immutable history and current-public-eligibility guards from the approved HAVEN implementation. No grants, RLS/Storage policy or payment changes. Live shared checks are reads; controlled browser writes are intercepted, and the final matching SQL evaluation was rolled back. [Exact scope/results](../testing/HAVEN_MERGE_RESOLUTION_20261218.md).
+
+## Shared account experience (2026-12-18)
+
+Implemented source controls: immutable active-account owner predicates, strict profile fields, separate opt-in public responses, no private public-contact projection, profile/settings/address concurrency checks, bounded raster uploads/private object delivery and stale-account-response guards. Executed: anonymous private/read/update/upload denial; read-only hosted SQL plans, exact financial SELECT fixtures and browser-role profile/payment denial. **Not executed:** authenticated two-account writes, real profile/media/address persistence or Storage isolation. Address archive migration explicitly left unapplied by the lead. [Detailed contract and acceptance gaps](../database/SHARED_ACCOUNT_VERIFICATION.md).
+
+
+## Navigation-only workspace eligibility (2026-12-19)
+
+Management shortcuts reuse existing seller eligibility plus per-mode participation/store reads, completed FORGE role policy and HAVEN server eligibility. Session/generation guards reject stale snapshots; failure/loading are distinct from no roles, with retry. Controlled browser account-switch/logout/race tests passed; genuine authenticated acceptance remains unavailable without approved test accounts. Backend authorization, grants, onboarding rules and migrations are unchanged. [Verification and limitations](../testing/ACCOUNT_NAVIGATION_20261219.md).
+
+## Shared account layout correction (2026-12-19)
+
+Presentation-only account correction preserves server authorization and privacy boundaries. Layout fixtures mock identity/API reads and perform no real mutations. No privileged data, credentials, grants or migration changes. Populated authenticated acceptance remains unavailable without approved demo configuration. See [verification and limitations](../testing/SHARED_ACCOUNT_LAYOUT_20261219.md).
+
+## Account analytics recovery (2026-12-19)
+
+Account timeout aborts pending HTTP and preserves navigation/stale-response guards. Python remains loopback-only, account route remains anonymous-denied; no grants, credentials, records or migrations changed. Signed-in private extraction acceptance is still unavailable. [Evidence and limitations](../testing/ACCOUNT_ANALYTICS_RECOVERY_20261219.md).
+
+
+## Exchange Activity presentation (2026-12-19)
+
+Exchange page styles/copy do not grant access or change ownership. Browser-local provenance is explicit; controlled fixtures are not signed-in or HAVEN ownership acceptance. No credentials, grants, records or migrations changed. [Evidence and limitations](../testing/EXCHANGE_ACTIVITY_LAYOUT_20261219.md).
+
+
+## HAVEN matching presentation (2026-12-19)
+
+Matching UI correction preserves server authorization/eligibility and the distinction between interest, reservation and donation completion. Browser fixtures mock services/decisions and prove no authenticated or persisted writes. No grants, secrets or migrations changed. [Evidence and limitations](../testing/HAVEN_MATCHING_LAYOUT_20261219.md).
+
+
+## HAVEN-wide layout stabilization (2026-12-19)
+
+HAVEN presentation is isolated under .haven-layout and does not grant roles, expose documents or bypass authorization. Filter focus containment/restoration and scrollable chart regions improve keyboard access. The 22-variant audit uses controlled private responses and blocks operational writes; genuine authenticated isolation remains unverified. [Route coverage and evidence](../testing/HAVEN_LAYOUT_AUDIT_20261219.md).
+
+
+## Shared-account follow-up and HAVEN deferral (2026-12-19)
+
+SharedAvatar now rejects mismatched profile/session identity, hides previous-account photo state immediately and revokes stale object URLs. Eleven controlled interaction groups and41 read-only backend checks passed. These do not replace genuine authenticated two-account server acceptance. No HAVEN-owned implementation or database policy changed; sidebar proposal deferred to Zeeshan. [Final handover](../testing/SHARED_ACCOUNT_HANDOVER_20261219.md).
+
+
+## Shared review relationship correction (2026-12-19)
+
+70 cumulative backend checks now include all four FORGE review directions, private authorized counterpart names, unpublished recipient denial, invalid/unrelated exclusion and retained TROVE/RELAY buyer-name privacy. Read-only virtual fixtures; genuine authenticated account acceptance still unavailable. [Evidence and limitations](../testing/SHARED_REVIEW_SEMANTICS_20261219.md).
+
+
+## Approved HAVEN / shared-account integration (2026-12-19)
+
+Integration passes70 hosted read-only/virtual privacy checks,22 anonymous API checks and three restored HAVEN registration401 checks. No records or policies changed. Controlled private layout tests and live guest checks do not replace signed-in cross-account acceptance. [Current evidence and manual checklist](../testing/SHARED_HAVEN_INTEGRATION_20261219.md).
+
+
+## Logo/card image recovery (2026-12-19)
+
+Added regression evidence for the existing HAVEN resource-media bucket and rejected unknown buckets/traversal.75 cumulative read-only backend checks pass; actual guest image reads pass. Authenticated automated acceptance remains unverified. [Evidence](../testing/IMAGE_RECOVERY_20261219.md).
+
+
+## HAVEN analytics/layout recovery (2026-12-19)
+
+19 controlled request groups cover stalled session/network/body, cancellation,503 versus zero, successful recovery and unchanged mutation timing. These do not replace signed-in cross-account acceptance. Existing Studio navigation/state are preserved. [Evidence and manual acceptance](../testing/HAVEN_ANALYTICS_LAYOUT_RECOVERY_20261219.md).
+
+
+## Complete integration verification (2026-12-19)
+
+Restricted runtime/browser private-table denial verified; read-only test transactions only. Authenticated write/isolation acceptance remains unverified. Existing Git index/stash preserved. See [complete regression report](../testing/COMPLETE_INTEGRATION_REGRESSION_20261219.md).

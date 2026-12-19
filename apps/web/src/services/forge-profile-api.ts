@@ -1,3 +1,4 @@
+import {announceAccountChange} from "./account-api";
 import { taskRequest, type ForgeReferenceOption } from "./task-api";
 import { getAuthClient } from "@/lib/auth";
 export type ForgeRole = "publisher" | "solver";
@@ -7,10 +8,10 @@ export const forgeProfileChanged = "conflumix-forge-profile-changed";
 export const getForgeProfile = (signal?:AbortSignal) => taskRequest<ForgeProfile>("/api/tasks/profiles/me",{signal});
 export const saveForgeProfile = async (role:ForgeRole,input:Record<string,unknown>) => {
   const result=await taskRequest<{complete:boolean}>(`/api/tasks/profiles/${role}`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(input)});
-  if(typeof window!=="undefined")window.dispatchEvent(new Event(forgeProfileChanged));
+  if(typeof window!=="undefined")announceAccountChange();
   return result;
 };
-export const uploadForgePhoto = (file:File) => {const body=new FormData();body.append("file",file);return taskRequest<{hasPhoto:boolean}>("/api/tasks/profiles/photo",{method:"POST",body});};
+export const uploadForgePhoto = async (file:File) => {const body=new FormData();body.append("file",file);const result=await taskRequest<{hasPhoto:boolean}>("/api/tasks/profiles/photo",{method:"POST",body});announceAccountChange();return result;};
 export async function forgePhotoUrl(id:string) {
   const {data}=await getAuthClient().auth.getSession();if(!data.session)throw new Error("Sign in to view this profile photograph.");
   const response=await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/+$/,"")??""}/api/tasks/profiles/${id}/photo`,{headers:{Authorization:`Bearer ${data.session.access_token}`},cache:"no-store"});

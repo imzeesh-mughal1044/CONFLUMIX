@@ -111,7 +111,7 @@ public static class ForgeProfileEndpoints
             if(!(bool)(await refs.ExecuteScalarAsync(ct))!)return Results.BadRequest(new {error="Choose existing active FORGE categories and skills, or enter user-declared custom values."});
         }
         await using var q=c.CreateCommand();q.Transaction=tx;q.CommandText="""
-            UPDATE app.user_profile SET full_name=@name,display_name=left(@name,80),phone=@phone,city=@city,updated_at=now() WHERE user_id=@id;
+            UPDATE app.user_profile SET full_name=@name,phone=@phone,city=@city,updated_at=now() WHERE user_id=@id;
             INSERT INTO app.forge_role_profile(user_id,role,introduction,whatsapp,professional_email,secondary_mobile,secondary_whatsapp,experience,availability,category_ids,skill_ids,custom_categories,custom_skills,portfolio_links,professional_links)
             VALUES(@id,@role,@intro,@whatsapp,@email,@mobile2,@whatsapp2,@experience,@availability,@categories,@skills,@customCategories,@customSkills,@portfolio,@professional)
             ON CONFLICT(user_id,role) DO UPDATE SET introduction=excluded.introduction,whatsapp=excluded.whatsapp,professional_email=excluded.professional_email,
@@ -130,7 +130,7 @@ public static class ForgeProfileEndpoints
         var p=await Identity(user,profiles,ct);if(p is null)return Results.Unauthorized();if(db.DataSource is null)return Results.StatusCode(503);
         if(file.Length is <=0 or >5242880)return Results.BadRequest(new {error="Choose a photograph up to 5 MB."});
         using var buffer=new MemoryStream();await file.CopyToAsync(buffer,ct);var bytes=buffer.ToArray();var mime=TaskAttachmentEndpoints.Signature(bytes);
-        if(mime is not ("image/png" or "image/jpeg" or "image/webp")||mime!=file.ContentType)return Results.BadRequest(new {error="Choose a valid PNG, JPEG or WebP photograph."});
+        if(mime is not ("image/png" or "image/jpeg" or "image/webp")||mime!=file.ContentType||!ProfilePhotoRules.Valid(bytes,mime))return Results.BadRequest(new {error="Choose a valid PNG, JPEG or WebP photograph."});
         var id=Guid.NewGuid();var path=$"{p.AuthUserId:D}/{id:D}";
         using var request=ForgePrivateStorage.CreateRequest(config,HttpMethod.Post,path,context.Request.Headers.Authorization.ToString(),"forge-profile-media");
         if(request is null)return Results.Problem(statusCode:503,title:"Profile storage is not configured");
