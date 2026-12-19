@@ -530,8 +530,3 @@ Current shared/HAVEN and all-four-marketplace controlled/guest regression suites
 ## 2026-12-19 — TROVE / RELAY / HAVEN merge resolution
 
 All 53 conflicted file contents are reconciled with shared-account main changes while preserving completed contributor isolation, consent, allocation, financial, history and analytical contracts. No migration or genuine marketplace record changed; Git staging remains with the lead. [File inventory, verification and acceptance limits](testing/TROVE_RELAY_HAVEN_MERGE_20261219.md).
-
-
-## 2026-12-19 — FORGE–HAVEN Task 3
-
-Existing publisher/solver Studio → HAVEN Contributions → actual completed assignment (or independent direct amount) → searchable public need → authoritative preview → explicit unpaid-intent confirmation → scoped history → existing separate Safepay checkout/verification. Existing workroom payment panel links the actual participant role/assignment. History, confirmation dates and analytical loading/empty/error states remain distinct. [Implementation, verification and manual acceptance](database/FORGE_HAVEN_CONTRIBUTION_REFINEMENT.md).

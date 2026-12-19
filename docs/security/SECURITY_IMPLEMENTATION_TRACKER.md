@@ -506,8 +506,3 @@ Restricted runtime/browser private-table denial verified; read-only test transac
 ## 2026-12-19 — TROVE / RELAY / HAVEN merge resolution
 
 All 53 conflicted file contents are reconciled with shared-account main changes while preserving completed contributor isolation, consent, allocation, financial, history and analytical contracts. No migration or genuine marketplace record changed; Git staging remains with the lead. [File inventory, verification and acceptance limits](../testing/TROVE_RELAY_HAVEN_MERGE_20261219.md).
-
-
-## 2026-12-19 — FORGE–HAVEN Task 3
-
-Task 3: server-side FORGE role/workspace/source checks, immutable authoritative financial snapshots, separate payments, recipient projection whitelist and existing notification/payment idempotency. Authenticated tampering checks and controlled browser states supplement rollback/privileged fixture audits; genuine provider acceptance remains manual. No schema migration or RLS/grant widening. [Implementation, verification and manual acceptance](../database/FORGE_HAVEN_CONTRIBUTION_REFINEMENT.md).

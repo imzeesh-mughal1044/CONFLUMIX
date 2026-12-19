@@ -435,8 +435,3 @@ Shared activity need_published filter now translates to persisted HAVEN publicat
 ## 2026-12-19 — TROVE / RELAY / HAVEN merge resolution
 
 All 53 conflicted file contents are reconciled with shared-account main changes while preserving completed contributor isolation, consent, allocation, financial, history and analytical contracts. No migration or genuine marketplace record changed; Git staging remains with the lead. [File inventory, verification and acceptance limits](testing/TROVE_RELAY_HAVEN_MERGE_20261219.md).
-
-
-## 2026-12-19 — FORGE–HAVEN Task 3
-
-Authenticated /api/haven/forge/{publisher|solver}/activity and /analytics reuse the restricted database and Python gateway. Fixed /contributions aliases enforce role/body/query scope and monetary-only input. Existing approved basis checks, decimal quote/digest, actor-key serialization, shared HAVEN payment engine and notification dedupe are reused. Recipient FORGE financial projections exclude task/workroom/assignment/compensation details. No shared provider or migration change. [Implementation, verification and manual acceptance](database/FORGE_HAVEN_CONTRIBUTION_REFINEMENT.md).

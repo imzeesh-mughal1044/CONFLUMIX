@@ -196,8 +196,3 @@ Professional/community RELAY now have separate listing-specific contributor work
 ## 2026-12-19 — TROVE / RELAY / HAVEN merge resolution
 
 All 53 conflicted file contents are reconciled with shared-account main changes while preserving completed contributor isolation, consent, allocation, financial, history and analytical contracts. No migration or genuine marketplace record changed; Git staging remains with the lead. [File inventory, verification and acceptance limits](testing/TROVE_RELAY_HAVEN_MERGE_20261219.md).
-
-
-## 2026-12-19 — FORGE–HAVEN Task 3
-
-FORGE–HAVEN reuses indexed task owner/proposal solver access and unique assignment joins, contributor/recipient financial indexes and deterministic notification dedupe. Bounded authorized cohorts use parameterized SQL, decimal minor units, actor-row idempotency locks, client linear filtering/date sorting/ten-row history pages, and Python hash deduplication/grouping/set-based conversion. Plan-dependent complexity and the 1,000-record safety bound are documented; no unmeasured performance claim. [Implementation, verification and manual acceptance](database/FORGE_HAVEN_CONTRIBUTION_REFINEMENT.md).

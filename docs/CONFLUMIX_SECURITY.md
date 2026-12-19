@@ -1775,8 +1775,3 @@ Anonymous denials and restricted-role read-only checks pass. No migration/privil
 ## 2026-12-19 — TROVE / RELAY / HAVEN merge resolution
 
 All 53 conflicted file contents are reconciled with shared-account main changes while preserving completed contributor isolation, consent, allocation, financial, history and analytical contracts. No migration or genuine marketplace record changed; Git staging remains with the lead. [File inventory, verification and acceptance limits](testing/TROVE_RELAY_HAVEN_MERGE_20261219.md).
-
-
-## 2026-12-19 — FORGE–HAVEN Task 3
-
-FORGE–HAVEN enforces actual completed owner/solver assignment eligibility and independent fixed marketplace/role predicates. Recipient snapshots redact task/workroom/assignment/compensation references; known participant history remains accessible after later profile edits. Generic and fixed-alias preview/confirmation both enforce role. Fake-provider test intents are bounded and require exact guarded cleanup. No browser grants, private Storage policy changes, credentials or provider-engine edits. [Implementation, verification and manual acceptance](database/FORGE_HAVEN_CONTRIBUTION_REFINEMENT.md).
