@@ -1,0 +1,130 @@
+/* Review presentation stays within the existing shared-account theme. */
+.account-reviews-page .account-review-context,
+.account-reviews-page .account-review-person { display: grid; gap: 4px; margin-top: 14px; }
+.account-reviews-page .account-review-context > span,
+.account-reviews-page .account-review-person > span { font-size: .78rem; color: var(--text-muted); }
+.account-reviews-page .account-review-context > strong,
+.account-reviews-page .account-review-person > strong { font-size: .9rem; line-height: 1.5; color: var(--text); overflow-wrap: anywhere; }
+.account-reviews-page .account-review-rating { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 16px; }
+.account-reviews-page .account-review-rating > span { color: var(--accent); font-size: 1.2rem; letter-spacing: .06em; }
+.account-reviews-page .account-review-rating > strong { color: var(--text); font-size: .88rem; }
+.account-reviews-page .account-review-comment { margin: 14px 0; padding: 12px 14px; border-left: 3px solid var(--border-strong); background: var(--surface-subtle); color: var(--text); font-size: .9rem; line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+.account-reviews-page .account-review-date,
+.account-reviews-page .account-review-unrated,
+.account-reviews-page .account-review-guidance { margin-top: 14px; font-size: .82rem; }
+/* The legacy dashboard feed reserves a marker column. Account journey rows
+   instead contain a content group and metadata; never put their title there. */
+.account-dashboard .dashboard-feed > .account-journey-entry {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 14rem);
+  align-items: start;
+  column-gap: 20px;
+}
+.account-journey-entry__content,
+.account-journey-entry__meta {
+  min-width: 0;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+.account-journey-entry__content > strong {
+  display: block;
+}
+.account-journey-entry__meta {
+  display: grid;
+  gap: 4px;
+  text-align: right;
+}
+.account-dashboard .account-records-summary {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+}
+.account-dashboard .reminder-list > a {
+  align-items: start;
+  flex-wrap: wrap;
+}
+.account-dashboard .reminder-list > a > strong {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+.account-dashboard .reminder-list > a > span {
+  flex: 0 1 auto;
+}
+.account-reviews-page .account-records-tabs {
+  flex-wrap: wrap;
+}
+.settings-page {
+  min-height: 70vh;
+  padding: 34px 0 96px;
+  background: var(--page);
+}
+.settings-page .settings-hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 28px;
+}
+.settings-page h1 { margin: 4px 0 12px; font-size: clamp(28px, 3vw, 38px); }
+.settings-page h2 { margin: 0 0 10px; }
+.settings-page p { color: var(--text-secondary); line-height: 1.55; }
+.settings-page .settings-layout {
+  display: grid;
+  grid-template-columns: 230px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+.settings-page .settings-content { display: grid; gap: 24px; }
+.settings-page .settings-nav,
+.settings-page .settings-panel {
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+.settings-page .settings-nav,
+.settings-page .settings-links { display: grid; gap: 8px; }
+.settings-page a { color: var(--brand); }
+.settings-page .settings-nav a,
+.settings-page .settings-links a { display: flex; align-items: center; min-height: 44px; }
+.settings-page .settings-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; margin: 24px 0; }
+.settings-page dt { color: var(--text-secondary); font-size: .82rem; }
+.settings-page dd { margin: 6px 0 0; font-weight: 650; }
+.settings-page .settings-field { display: grid; gap: 8px; margin: 22px 0; }
+.settings-page .settings-field input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+.settings-page .settings-toggle { display: flex; align-items: start; gap: 12px; margin: 22px 0; }
+.settings-page .settings-toggle input { flex: 0 0 auto; width: 20px; height: 20px; accent-color: var(--brand); }
+.settings-page .settings-toggle span { display: grid; gap: 6px; }
+.settings-page small,
+.settings-page .settings-save > span { color: var(--text-secondary); line-height: 1.5; }
+.settings-page .settings-save { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; }
+.settings-page .settings-message { margin: 16px 0; padding: 16px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); }
+.settings-page :is(.settings-layout, .settings-hero, .settings-details, .settings-toggle) > * { min-width: 0; overflow-wrap: anywhere; }
+.settings-page :is(a, button, input):focus-visible { outline: 2px solid var(--brand); outline-offset: 3px; }
+@media (max-width: 768px) {
+  .account-dashboard .dashboard-feed > .account-journey-entry {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
+  .account-journey-entry__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+    text-align: left;
+  }
+  .settings-page .settings-layout { grid-template-columns: minmax(0, 1fr); }
+  .settings-page .settings-hero { align-items: start; flex-direction: column; }
+  .settings-page .settings-nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+}
+@media (max-width: 450px) {
+  .settings-page { padding-top: 14px; }
+  .settings-page .settings-panel,
+  .settings-page .settings-nav { padding: 18px 16px; }
+  .settings-page .settings-details { grid-template-columns: minmax(0, 1fr); }
+}

@@ -15,7 +15,22 @@ export function DonationBrowser(){
   const [search,setSearch]=useState(params.get("q")??""),[filtersOpen,setFiltersOpen]=useState(false),[visible,setVisible]=useState(8);
   const category=donationCategories.some(item=>item.id===params.get("category"))?params.get("category")??undefined:undefined,condition=donationConditions.find(item=>item===params.get("condition")),availability=availabilities.find(item=>item===params.get("availability")),locality=donationLocalities.find(item=>item.toLowerCase()===params.get("locality")?.toLowerCase()),donorType=donationDonorTypes.find(item=>item===params.get("donorType")),verification=verifications.find(item=>item===params.get("verification")),urgency=urgencies.find(item=>item===params.get("urgency")),sort=sorts.find(item=>item===params.get("sort"))??"newest";
   const query:DonationQuery={q:params.get("q")??undefined,category,condition,availability,locality,donorType,verification,urgency,sort},items=browseDonationResources(query),active=[category,condition,availability,locality,donorType,verification,urgency].filter(Boolean).length+(params.get("q")?.trim()?1:0),returnTo=`${pathname}${params.size?`?${params.toString()}`:""}`;
-  useEffect(()=>{if(!filtersOpen)return;document.body.style.overflow="hidden";closeRef.current?.focus();const key=(event:KeyboardEvent)=>event.key==="Escape"&&setFiltersOpen(false);window.addEventListener("keydown",key);return()=>{document.body.style.overflow="";window.removeEventListener("keydown",key)}},[filtersOpen]);
+  useEffect(()=>{
+    if(!filtersOpen)return;
+    const previous=document.activeElement instanceof HTMLElement?document.activeElement:null,overflow=document.body.style.overflow;
+    document.body.style.overflow="hidden";closeRef.current?.focus();
+    const desktop=window.matchMedia("(min-width:768px)"),resize=()=>{if(desktop.matches)setFiltersOpen(false)};
+    const key=(event:KeyboardEvent)=>{
+      if(event.key==="Escape"){event.preventDefault();setFiltersOpen(false);return}
+      if(event.key!=="Tab")return;
+      const controls=Array.from(closeRef.current?.closest("aside")?.querySelectorAll<HTMLElement>('button:not(:disabled),select:not(:disabled),input:not(:disabled),a[href]')??[]).filter(element=>element.getClientRects().length>0);
+      const first=controls[0],last=controls.at(-1);
+      if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus()}
+      else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus()}
+    };
+    window.addEventListener("keydown",key);desktop.addEventListener("change",resize);
+    return()=>{document.body.style.overflow=overflow;window.removeEventListener("keydown",key);desktop.removeEventListener("change",resize);if(previous?.isConnected)previous.focus()};
+  },[filtersOpen]);
   function update(changes:Record<string,string|undefined>){const next=new URLSearchParams(params.toString());Object.entries(changes).forEach(([key,value])=>value?next.set(key,value):next.delete(key));setVisible(8);router.push(`${pathname}${next.size?`?${next}`:""}`)}
   function submit(event:FormEvent){event.preventDefault();update({q:search.trim()||undefined})}
   function clearAll(){setSearch("");setVisible(8);setFiltersOpen(false);router.push(pathname)}

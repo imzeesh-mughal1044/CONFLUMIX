@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { getUserProfile } from "@/services/account-profile";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { PublicShell } from "@/components/public/public-shell";
-import { readAuthSession } from "@/lib/auth";
 import { listSavedAddresses, saveAddress, type SavedAddress } from "@/services/trove-commerce-api";
 import { getReuseCheckoutQuote, placeReuseOrder, type ReuseQuote } from "@/services/reuse-commerce-api";
 
@@ -30,7 +30,7 @@ export function ReuseCheckoutPage({reservationId,listingId,quantity=1}:{reservat
   const [addresses,setAddresses]=useState<SavedAddress[]>([]);const [saveForLater,setSaveForLater]=useState(false);
   const [now,setNow]=useState(0);
   const key=useRef<string|null>(null);
-  useEffect(()=>{void readAuthSession().then(session=>{if(session){setName(session.fullName);setEmail(session.email);}});
+  useEffect(()=>{void getUserProfile().then(value=>{setName(current=>current||value.fullName);setEmail(current=>current||value.email);setPhone(current=>current||value.phone);}).catch(()=>{});
     void listSavedAddresses().then(value=>setAddresses(value.items)).catch(()=>{});
     const timer=window.setInterval(()=>setNow(Date.now()),1000);return()=>window.clearInterval(timer);
   },[]);

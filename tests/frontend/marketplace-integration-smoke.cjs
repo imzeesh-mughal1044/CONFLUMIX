@@ -1,0 +1,11 @@
+// Genuine public page reads, fresh guest browser. Never authenticated acceptance.
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{createRequire}=require('node:module');
+const root=path.resolve(__dirname,'../..'),dir=path.join(root,'tmp/shared-haven-integration/public');fs.mkdirSync(dir,{recursive:true});
+const {chromium}=createRequire(path.join(root,'tmp/shared-testing/package.json'))('playwright');
+(async()=>{const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});const results=[],errors=[],apiFailures=[];let blockedWrites=0;
+try{const page=await browser.newPage();page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.url().includes('/api/')&&r.status()>=500)apiFailures.push({url:new URL(r.url()).pathname,status:r.status()})});
+await page.route('**/api/**',r=>{if(!['GET','HEAD','OPTIONS'].includes(r.request().method())){blockedWrites++;return r.abort()}return r.continue()});
+for(const route of ['/new-products','/reuse','/tasks','/donations']){const response=await page.goto('http://localhost:3000'+route,{waitUntil:'networkidle',timeout:120000});assert.equal(response.status(),200,route);await page.locator('main h1').first().waitFor();
+for(const width of [1920,1440,1024,768,390]){await page.setViewportSize({width,height:1000});await page.waitForTimeout(100);const metrics=await page.evaluate(()=>({overflow:document.documentElement.scrollWidth>innerWidth,articles:document.querySelectorAll('article').length,heading:document.querySelector('main h1')?.textContent}));assert.equal(metrics.overflow,false,route+' overflow '+width);await page.screenshot({path:path.join(dir,route.slice(1)+'-'+width+'.png'),fullPage:true});results.push({route,width,...metrics})}}
+assert.deepEqual(errors,[]);assert.deepEqual(apiFailures,[]);fs.writeFileSync(path.join(dir,'results.json'),JSON.stringify({boundary:'Actual public pages and public API reads; guest session; writes intercepted; not signed-in acceptance',results,blockedWrites,errors,apiFailures},null,2));console.log('PASS '+results.length+' live guest marketplace route/viewport cases; no API failures or page exceptions; blocked writes: '+blockedWrites);
+}finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});

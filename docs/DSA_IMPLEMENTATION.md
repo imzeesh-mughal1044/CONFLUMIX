@@ -182,6 +182,7 @@ C# uses hash sets for normalized token intersection and allowed IDs, dictionarie
 
 
 ## 2026-12-19 — TROVE-specific HAVEN contribution refinement
+## Shared account consolidation (2026-12-18)
 
 TROVE now uses a six-tab contributor workspace with selected-listing physical offers, explicit seller-sponsored participation, own-product sponsored-sale history, scoped financial contributions and trusted payment return routing. The approved hosted migration is `20261219091415_haven_trove_sponsorship_participation`; no real inventory/payment changed during application or rollback tests. Recipient review, shared commercial/payment engines and RELAY/FORGE separation remain. Source, endpoints, academic/security evidence, manual dataset and exact verification are in [the refinement report](database/TROVE_HAVEN_CONTRIBUTION_REFINEMENT.md). BE-DON-09 receipt/handover remains later.
 
@@ -189,3 +190,9 @@ TROVE now uses a six-tab contributor workspace with selected-listing physical of
 ## 2026-12-19 — RELAY–HAVEN refinement (approved migrations applied)
 
 Professional/community RELAY now have separate listing-specific contributor workspaces, fixed scoped API aliases, condition/ownership consent, history/notification targeting and authorized descriptive analytics. Existing shared commerce/payments and the uncommitted TROVE implementation are preserved. Both separately approved migrations are applied: `20261219145425_haven_relay_sponsorship_participation` and `20261219145940_haven_relay_consent_argument_fix`. Community allocation retains quantity=1; professional/community allocation and sponsorship consent, commercial reservation, simulated funding and exact release passed restricted-runtime rollback tests. The correction qualifies the requested-quantity argument; signatures and permissions are unchanged. No genuine payment, receipt or inventory edit was performed. See [scope, exact SQL, tests and limitations](database/RELAY_HAVEN_CONTRIBUTION_REFINEMENT.md).
+`AccountReadModels` uses existing domain rows and `UNION ALL` with namespaced source IDs; its grains are order, assignment, retained event or review, not payment attempt. Server predicates constrain ownership before page delivery. PostgreSQL sorts `(timestamp DESC, source ID DESC)` and applies bounded offset/limit; total counts remain available for empty/out-of-range pages. Complexity is plan-dependent: filtering/aggregation scans eligible rows, sorting is typically O(N log N) absent an applicable plan/order, and offset paging can scan skipped rows. Existing indexes are reused; no unmeasured performance claim or new index deployment. Correlated order-grain refund aggregates avoid fan-out; NUMERIC/BIGINT minor-unit calculations preserve cents. Python monthly validation uses a set for duplicate keys (expected O(M)), Pandas grouping, sorted Decimal median O(M log M), and NumPy population std on observed months. Read-only SQL fixtures reconcile cancellation, purchase/sale, agreement, Sandbox and refund boundaries. [Evidence](database/SHARED_ACCOUNT_VERIFICATION.md).
+
+
+## 2026-12-19 — TROVE / RELAY / HAVEN merge resolution
+
+All 53 conflicted file contents are reconciled with shared-account main changes while preserving completed contributor isolation, consent, allocation, financial, history and analytical contracts. No migration or genuine marketplace record changed; Git staging remains with the lead. [File inventory, verification and acceptance limits](testing/TROVE_RELAY_HAVEN_MERGE_20261219.md).

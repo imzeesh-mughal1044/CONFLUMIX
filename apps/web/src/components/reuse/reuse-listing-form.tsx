@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import {getUserProfile} from "@/services/account-profile";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -887,7 +888,7 @@ export function ReuseListingForm({
                 <Field id="communityRegion" label="Province or region"><select id="communityRegion" value={data.communityRegion} onChange={event => update("communityRegion", event.target.value)}><option value="">Choose a region</option>{["Punjab","Sindh","Khyber Pakhtunkhwa","Balochistan","Islamabad Capital Territory","Gilgit-Baltistan","Azad Jammu and Kashmir"].map(value=><option key={value}>{value}</option>)}</select></Field>
                 <Field id="communityCity" label="City" error={errors.communityCity}><input id="communityCity" value={data.communityCity} onChange={event => update("communityCity", event.target.value)} maxLength={80} /></Field>
                 <Field id="communityArea" label="Area or locality (optional)"><input id="communityArea" value={data.communityArea} onChange={event => update("communityArea", event.target.value)} maxLength={100} /></Field>
-                <p>Choose only the contact methods you want buyers to use. Your account email and private profile phone are never copied automatically.</p>
+                <p>Choose only the contact methods you want buyers to use. Your account email and private profile phone are never copied automatically.</p><button type="button" className="button button--secondary" onClick={()=>{void getUserProfile().then(profile=>setData(current=>({...current,contact:{...current.contact,phone:current.contact.phone||profile.phone,email:current.contact.email||profile.email}}))).catch(()=>setErrors(current=>({...current,contact:"Profile contact information is unavailable. Enter your preferred contact details."})))}}>Use my profile contact details</button>
                 <Field id="contactPhone" label="Phone number (optional)"><input id="contactPhone" type="tel" inputMode="tel" value={data.contact.phone} onChange={event => update("contact", { ...data.contact, phone: event.target.value })} placeholder="03xx xxxxxxx" /></Field>
                 <Field id="contactWhatsapp" label="WhatsApp number (optional)"><input id="contactWhatsapp" type="tel" inputMode="tel" value={data.contact.whatsapp} onChange={event => update("contact", { ...data.contact, whatsapp: event.target.value })} placeholder="03xx xxxxxxx" /></Field>
                 <Field id="contactEmail" label="Email address (optional)"><input id="contactEmail" type="email" value={data.contact.email} onChange={event => update("contact", { ...data.contact, email: event.target.value })} placeholder="you@example.com" /></Field>

@@ -103,6 +103,19 @@ Root layout imports `globals.css` and `public.css`. Pages generally render compo
 
 ## 8. Design/UI conventions
 
+### Permanent marketplace UI preservation checkpoint (2026-12-18)
+
+Read `docs/UI/UX_brief.md` before every development task. Preserve the approved
+HAVEN page structure, CSS, Organization Studio and persistent sidebar, navigation,
+registration/profile forms, need creation/editing/management, matching, analytics,
+cards, buttons, typography, spacing and responsive behavior. Apply the same
+preservation requirement to TROVE, RELAY and FORGE. Before changing shared
+components, layouts or CSS, inspect their consumers and capture baseline visual
+evidence; after repository updates or shared changes, compare affected pages at
+desktop, tablet and mobile widths. Correct unintended regressions without
+redesigning a marketplace. Report unavailable browser/authenticated coverage
+explicitly; source preservation alone is not visual acceptance.
+
 Existing language: calm teal/white/soft-gray surfaces, orange accents, Neue Montreal-first sans, clear hierarchy, restrained shadows, semantic state colors, responsive workspace/dashboard. Tokens in `src/app/globals.css`: brand `#0B5D63`, hover `#08484D`, active `#063A3E`, light `#E2F0F0`; accent `#FF6B2C`; page `#F3F6F6`; border `#DDE4E5`; text `#14201F`, secondary `#526365`, muted `#718083`; semantic success/warning/error/info values also defined. `public.css` includes extensive authored page/mode CSS. Tailwind 4 exists; do not introduce a parallel theme or replace CSS wholesale.
 
 Brand images are in root and app public area; root layout references `/brand/conflumix-favicon.png`. Follow `docs/UI/UX_brief.md` for logo/accessibility rules but note its old scaffold-era status is stale. Existing patterns: labelled forms/inline validation, explicit confirmations, typed statuses, data tables with mobile alternatives, mode-specific cards, async/empty/error/loading components under `components/system`, responsive sidebar/drawer, inline SVG/local icons, modest CSS transitions, reduced motion. Maintain keyboard focus, labels, mobile layout/touch targets, no horizontal overflow. Reuse components and visual language; no redesign or mode-specific palettes without approval.
@@ -313,3 +326,8 @@ Merge-content resolution preserves the latest approved HAVEN resource/need/Studi
 HAVEN Task 2 BE-DON-07/08 is implemented in persisted APIs/UI/Python with two applied migrations20261218204605 and20261218211037. Preserve consent, completion-versus-authenticity distinction, partial atomic holds/release, private delivery, independent optional percentages and existing shared Safepay path. Do not replay migration preparation SQL. BE-DON-09 receipt remains later. See docs/database/BE_DON_07_08_VERIFICATION.md for exact evidence and operational limits.
 
 [Detailed verification](docs/database/BE_DON_07_08_VERIFICATION.md).
+
+
+## 2026-12-19 — TROVE / RELAY / HAVEN merge resolution
+
+All 53 conflicted file contents are reconciled with shared-account main changes while preserving completed contributor isolation, consent, allocation, financial, history and analytical contracts. No migration or genuine marketplace record changed; Git staging remains with the lead. [File inventory, verification and acceptance limits](docs/testing/TROVE_RELAY_HAVEN_MERGE_20261219.md).

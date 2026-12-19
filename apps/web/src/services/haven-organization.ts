@@ -1,3 +1,4 @@
+import {withRequestDeadline} from "@/lib/request-deadline";
 import { getAuthClient } from "@/lib/auth";
 
 export type HavenProfile = {
@@ -13,15 +14,16 @@ export type HavenDashboard={needSummary?:import("./haven-needs").NeedSummary;sta
 export class HavenApiError extends Error {
   constructor(message:string,readonly status?:number,readonly fields?:Record<string,string[]>){super(message);}
 }
-async function response(path:string,init?:RequestInit){
+async function response(path:string,init?:RequestInit){return withRequestDeadline(async requestSignal=>{
   const base=process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/+$/,"");
   if(!base)throw new HavenApiError("Organization persistence is not configured.");
   const {data,error}=await getAuthClient().auth.getSession();
   if(error||!data.session?.access_token)throw new HavenApiError("Sign in to manage your organization.",401);
-  const r=await fetch(`${base}/api/haven/organization${path}`,{...init,headers:{Authorization:`Bearer ${data.session.access_token}`,...init?.headers},cache:"no-store"});
+  const r=await fetch(`${base}/api/haven/organization${path}`,{...init,signal:requestSignal,headers:{Authorization:`Bearer ${data.session.access_token}`,...init?.headers},cache:"no-store"});
   if(!r.ok){const body=await r.json().catch(()=>({}));throw new HavenApiError(body.detail??body.error??body.title??"Organization request failed. Please retry.",r.status,body.errors);}
   return r;
-}
+},init?.signal??undefined,!init?.method||["GET","HEAD"].includes(init.method.toUpperCase())?25000:0);}
+
 export async function getHavenOrganization(signal?:AbortSignal):Promise<HavenOrganizationState>{return (await response("/me",{signal})).json();}
 export async function saveHavenOrganization(profile:HavenProfile,version:number,complete:boolean){const result=await (await response("/me",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({profile,version,complete})})).json() as {id:string;version:number;complete:boolean};if(typeof window!=="undefined")window.dispatchEvent(new Event(havenProfileChanged));return result;}
 export async function uploadHavenDocument(kind:string,file:File){const body=new FormData();body.append("file",file);return (await response(`/documents/${kind}`,{method:"POST",body})).json() as Promise<HavenDocument>;}
@@ -30,6 +32,6 @@ export async function downloadHavenDocument(document:HavenDocument){
   const blob=await (await response(`/documents/${encodeURIComponent(document.id)}`)).blob();
   const url=URL.createObjectURL(blob),link=window.document.createElement("a");link.href=url;link.download=document.name;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
-export async function getHavenDashboard(signal?:AbortSignal):Promise<HavenDashboard>{return (await response("/analytics",{signal})).json();}
+export async function getHavenDashboard(signal?:AbortSignal):Promise<HavenDashboard>{return withRequestDeadline(async requestSignal=>(await response("/analytics",{signal:requestSignal})).json(),signal);}
 export const havenProfileChanged="conflumix-haven-profile-changed";
 export const emptyHavenProfile:HavenProfile={name:"",organizationType:"",mission:"",description:"",establishmentYear:null,registrationNumber:"",email:"",phone:"",whatsapp:"",address:"",city:"",operationalArea:"",representative:"",designation:"",website:"",socialLinks:[],beneficiaryGroups:[],previousActivities:""};

@@ -18,7 +18,7 @@ export function AuthShell({ eyebrow = "One account · Four marketplaces", brandT
         <div className="brand-orbit brand-orbit--one" />
         <div className="brand-orbit brand-orbit--two" />
         <Link href="/" className="brand-link" aria-label="CONFLUMIX home">
-          <Image src="/CONFLUMIX_nav.png" alt="CONFLUMIX" width={990} height={185} sizes="(max-width: 767px) 152px, 280px" priority />
+          <Image unoptimized src="/CONFLUMIX_nav.png" alt="CONFLUMIX" width={990} height={185} sizes="(max-width: 767px) 152px, 280px" priority />
         </Link>
         <div className="brand-message">
           <p className="eyebrow eyebrow--dark">{eyebrow}</p>
@@ -31,7 +31,7 @@ export function AuthShell({ eyebrow = "One account · Four marketplaces", brandT
       </section>
       <section className="mobile-brand-panel" aria-label="CONFLUMIX account access">
         <Link href="/" className="mobile-brand-link" aria-label="CONFLUMIX home">
-          <Image src="/CONFLUMIX_nav.png" alt="CONFLUMIX" width={990} height={185} sizes="152px" priority />
+          <Image unoptimized src="/CONFLUMIX_nav.png" alt="CONFLUMIX" width={990} height={185} sizes="152px" priority />
         </Link>
         <div>
           <strong>{brandTitle}</strong>

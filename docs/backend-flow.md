@@ -364,25 +364,74 @@ All existing endpoint families remain registered once (53 unique mapper calls). 
 
 ## 2026-12-19 — HAVEN Task 2 historical progress snapshot (superseded below)
 Physical contribution preview/confirmation, participant claims, versioned decisions and authorized Python claim analytics are mapped under /api/haven/contributions. Required new schema is not applied; endpoints fail unavailable on the current baseline. The pending allocation trigger draft locks source and need, reserves exact quantity and releases once. Owner-role transactional rollback checks passed; restricted-role and concurrency acceptance, financial payment subjects and sponsored checkout remain pending. See [evidence](database/BE_DON_07_08_VERIFICATION.md).
+## Shared account experience (2026-12-18)
+
+Validated Supabase bearer -> active immutable account -> existing profile/settings/address or account-scoped domain projections -> paginated private JSON. Profile/settings updates lock and compare opaque row-version tokens; profile changes never write seller/organization/permission tables. Public identity/photos enforce active-account and public-profile settings server-side. History consolidates retained events by namespaced source ID, uses parameterized server filters, stable date/ID order and the existing HAVEN actor context. Financial queries join the unique payment subject once, aggregate eligible refunds at order grain and separate agreements/Sandbox/offline records. Python receives account-scoped monthly/distribution aggregates through the existing internal gateway. Address archival is gated on an unapplied additive column; no new grants or hosted writes. [Full definitions and actual evidence](database/SHARED_ACCOUNT_VERIFICATION.md).
+
+## Shared account layout correction (2026-12-19)
+
+Presentation-only correction: no endpoint, authorization, business lifecycle, database or analytics contract changed. The pending address archive migration remains unapplied. See [verification and limitations](testing/SHARED_ACCOUNT_LAYOUT_20261219.md).
+
+## Account analytics recovery (2026-12-19)
+
+Existing authenticated API ? loopback Python account-analysis route restored by starting the missing local analytics service. No endpoint, extraction, database, authorization or numerical contract changed. [Evidence and limitations](testing/ACCOUNT_ANALYTICS_RECOVERY_20261219.md).
 
 
 ## 2026-12-19 — HAVEN Task 2 implementation checkpoint
+## Exchange Activity presentation (2026-12-19)
 
 Task 2 supersedes the progress note: /api/haven/contributions is live after two additive migrations. Participant RLS and server ownership/state checks govern preview/confirmation/history/review. Stock and outstanding need are locked atomically. Private policy calculates percentages. HAVEN financial subjects use existing Safepay attempts/receiver/worker; sponsored checkout reuses TROVE/RELAY quote/order/shipping/reservations. Receipt and disbursement are not inferred.
 
 [Detailed verification](database/BE_DON_07_08_VERIFICATION.md).
+Exchange Activity presentation still uses its existing browser-local service; this change does not replace it with persisted account history or add an API/DB contract. No backend or migration change. [Evidence and limitations](testing/EXCHANGE_ACTIVITY_LAYOUT_20261219.md).
 
 
 ## 2026-12-19 — BE-DON-07/08 contributor workspace correction
+## HAVEN matching presentation (2026-12-19)
 
 Seller/contributor actions no longer use Organization Studio. Existing shared identity, HAVEN business records, policies, matching/allocation and shared Safepay contracts are reused. Marketplace routes and scoped API/notification contracts are documented in [the acceptance correction](database/BE_DON_07_08_VERIFICATION.md#contributor-workspace-acceptance-correction--2026-12-19).
+Matching presentation follow-up makes no API, database, Python, ranking, eligibility, notification, allocation or fulfillment change. Existing authorized matching and analytical contracts remain authoritative. [Evidence and limitations](testing/HAVEN_MATCHING_LAYOUT_20261219.md).
 
 
 ## 2026-12-19 — TROVE-specific HAVEN contribution refinement
+## HAVEN-wide layout stabilization (2026-12-19)
 
 TROVE now uses a six-tab contributor workspace with selected-listing physical offers, explicit seller-sponsored participation, own-product sponsored-sale history, scoped financial contributions and trusted payment return routing. The approved hosted migration is `20261219091415_haven_trove_sponsorship_participation`; no real inventory/payment changed during application or rollback tests. Recipient review, shared commercial/payment engines and RELAY/FORGE separation remain. Source, endpoints, academic/security evidence, manual dataset and exact verification are in [the refinement report](database/TROVE_HAVEN_CONTRIBUTION_REFINEMENT.md). BE-DON-09 receipt/handover remains later.
+HAVEN-wide layout stabilization changes no HTTP/API contract, authorized extraction, schema, backend lifecycle or Python calculation. Existing prototype boundaries for resources/claims/bulk/import/export/handover remain visible; CSS does not establish persistence or fulfillment. [Route coverage and evidence](testing/HAVEN_LAYOUT_AUDIT_20261219.md).
 
 
 ## 2026-12-19 — RELAY–HAVEN refinement (approved migrations applied)
+## Shared-account follow-up and HAVEN deferral (2026-12-19)
 
 Professional/community RELAY now have separate listing-specific contributor workspaces, fixed scoped API aliases, condition/ownership consent, history/notification targeting and authorized descriptive analytics. Existing shared commerce/payments and the uncommitted TROVE implementation are preserved. Both separately approved migrations are applied: `20261219145425_haven_relay_sponsorship_participation` and `20261219145940_haven_relay_consent_argument_fix`. Community allocation retains quantity=1; professional/community allocation and sponsorship consent, commercial reservation, simulated funding and exact release passed restricted-runtime rollback tests. The correction qualifies the requested-quantity argument; signatures and permissions are unchanged. No genuine payment, receipt or inventory edit was performed. See [scope, exact SQL, tests and limitations](database/RELAY_HAVEN_CONTRIBUTION_REFINEMENT.md).
+No API or DB change in this shared follow-up. Fresh hosted read-only SQL/financial/privilege checks passed using existing test artifacts; anonymous/private-route checks passed. Real authenticated mutation/isolation acceptance remains unavailable. HAVEN sidebar work is separately deferred to Zeeshan. [Final handover](testing/SHARED_ACCOUNT_HANDOVER_20261219.md).
+
+
+## Shared review relationship correction (2026-12-19)
+
+GET /api/account/reviews now uses AccountReviewReadModels over unchanged eligibility projections, adding assignment-derived roles and authorized display names/title snapshots. No mutation, schema, summary or Python source change. Fresh build and 70 read-only backend checks passed. [Evidence and limitations](testing/SHARED_REVIEW_SEMANTICS_20261219.md).
+
+
+## Approved HAVEN / shared-account integration (2026-12-19)
+
+Combined shared account and current HAVEN startup registrations; existing HAVEN contribution mapper and claim-analysis HTTP contract are now wired. No handler/business-policy/schema change. API build,70 read-only backend checks and live private-route denials passed. [Current evidence and manual checklist](testing/SHARED_HAVEN_INTEGRATION_20261219.md).
+
+
+## Logo/card image recovery (2026-12-19)
+
+HAVEN media requests now permit the existing private haven-resource-media bucket through the restrictive server storage helper. Existing endpoint/ownership checks retained; no storage/schema changes.75 backend checks passed. [Evidence](testing/IMAGE_RECOVERY_20261219.md).
+
+
+## HAVEN analytics/layout recovery (2026-12-19)
+
+No API/SQL/Python computation change in this correction. Analytics8000 was stopped and restored; an actual authorized read-only need snapshot again produces1 active need. Read transport deadlines do not change backend authorization or retry mutations. [Evidence and manual acceptance](testing/HAVEN_ANALYTICS_LAYOUT_RECOVERY_20261219.md).
+
+
+## Complete integration verification (2026-12-19)
+
+Shared activity need_published filter now translates to persisted HAVEN publication kinds/status without rewriting history or weakening owner/date constraints.76 read-only shared checks pass. See [complete regression report](testing/COMPLETE_INTEGRATION_REGRESSION_20261219.md).
+
+
+## 2026-12-19 — TROVE / RELAY / HAVEN merge resolution
+
+All 53 conflicted file contents are reconciled with shared-account main changes while preserving completed contributor isolation, consent, allocation, financial, history and analytical contracts. No migration or genuine marketplace record changed; Git staging remains with the lead. [File inventory, verification and acceptance limits](testing/TROVE_RELAY_HAVEN_MERGE_20261219.md).

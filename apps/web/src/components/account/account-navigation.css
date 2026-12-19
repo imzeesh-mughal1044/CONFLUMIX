@@ -1,0 +1,19 @@
+/* Shared account menus only. Marketplace contextual navigation and HAVEN styles remain independent. */
+.header-account__menu.account-menu{width:296px;max-width:calc(100vw - 24px);max-height:min(75dvh,calc(100dvh - 100px));overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--border-strong) var(--surface);}
+.account-navigation{min-width:0;font-family:inherit;color:var(--text);}
+.account-navigation__group{margin:0;padding:4px 0;}
+.account-navigation__group+.account-navigation__group{border-top:1px solid var(--border);margin-top:4px;padding-top:8px;}
+.account-navigation .account-navigation__heading{margin:0;padding:6px 10px;color:var(--text-secondary);font:inherit;font-size:.7rem;font-weight:700;line-height:1.5;letter-spacing:.08em;text-transform:uppercase;}
+.account-navigation a{display:flex;align-items:center;gap:10px;min-height:44px;padding:9px 10px;border-radius:8px;color:var(--text);font:inherit;font-size:.875rem;text-decoration:none;}
+.account-navigation a>svg{flex:0 0 18px;color:var(--brand);}
+.account-navigation a>span{min-width:0;}
+.account-navigation a:hover,.account-navigation a[aria-current=page]{background:var(--brand-subtle);color:var(--brand);}
+.account-navigation a[aria-current=page]{box-shadow:inset 3px 0 var(--accent);font-weight:600;}
+.account-navigation :focus-visible{outline:3px solid var(--accent);outline-offset:-2px;}
+.account-navigation__message{display:block;padding:6px 10px;color:var(--text-muted);font-size:.78rem;line-height:1.5;}
+.account-navigation__message button{color:var(--brand);text-decoration:underline;}
+.header-account__menu.account-menu>button{border-top:1px solid var(--border);border-radius:0 0 8px 8px;margin-top:4px;color:var(--text-secondary);}
+.mobile-drawer .account-navigation{margin-top:12px;border-top:1px solid var(--border);padding-top:8px;}
+.mobile-drawer .account-navigation a{justify-content:flex-start;font-size:.9rem;}
+.mobile-drawer .account-navigation .account-navigation__heading{font-size:.72rem;}
+@media(max-width:600px){.header-account__menu.account-menu{right:12px;top:76px;width:min(296px,calc(100vw - 24px));}}
