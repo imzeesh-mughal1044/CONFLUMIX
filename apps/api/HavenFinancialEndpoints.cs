@@ -13,6 +13,7 @@ public static partial class HavenContributionEndpoints
   var allowed=input.Workspace switch{"trove"=>"trove_seller","reuse"=>"reuse_seller","forge_publisher" or "forge_solver"=>input.Workspace,_=>""};
   if(input.Workspace is not null && input.Mechanism!="direct_money" && input.Mechanism!=allowed)return null;
   var need=await ReadNeed(c,tx,input.NeedId,ct);if(need is null||need.Recipient==actor)return null;
+  if(input.Workspace=="trove"&&input.Mechanism=="direct_money"){await using var match=new NpgsqlCommand("SELECT EXISTS(SELECT 1 FROM app.haven_listing_opportunity WHERE need_id=@need AND seller_user_id=@actor AND mode='trove' AND active AND eligibility='eligible' AND decision<>'declined' AND evaluated_at>now()-interval '2 minutes')",c,tx);match.Parameters.AddWithValue("need",input.NeedId);match.Parameters.AddWithValue("actor",actor);if(await match.ExecuteScalarAsync(ct) is not true)return null;}
   long amount;long? basis=null;decimal? percentage=null;string? policy=null;string definition;
   if(input.Mechanism=="direct_money"){
    if(input.SourceId.HasValue||input.Percentage!=0||!HavenContributionPolicy.ValidMoney(input.Amount))return null;amount=HavenContributionPolicy.Minor(input.Amount);definition="Explicit independent monetary contribution; does not fulfill physical quantity.";

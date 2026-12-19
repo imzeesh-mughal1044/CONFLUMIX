@@ -210,6 +210,8 @@ app.MapHavenNeedEndpoints();
 app.MapHavenResourceEndpoints();
 app.MapHavenMatchingEndpoints();
 app.MapHavenContributionEndpoints();
+app.MapHavenTroveEndpoints();
+app.MapHavenRelayEndpoints();
 app.MapSellerShopEndpoints();
 app.MapSellerOnboardingEndpoints();
 app.MapSellerCategoryEndpoints();

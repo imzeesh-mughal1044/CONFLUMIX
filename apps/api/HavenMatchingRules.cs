@@ -7,7 +7,7 @@ public sealed record HavenSpecification(Guid AttributeId,string Operator="any",s
 public sealed record HavenMarketplaceRequirement(Guid? ParentCategoryId=null,Guid? CategoryId=null,decimal? EstimatedUnitPrice=null,decimal? MaximumUnitPrice=null,string[]? Conditions=null,HavenSpecification[]? Specifications=null);
 public sealed record HavenAttribute(Guid Id,string Key,string Label,string DataType,string? Unit,string[]? Options=null);
 public sealed record HavenEvidence(HavenAttribute Definition,string Value);
-public sealed record HavenMatchCandidate(Guid Id,Guid? ItemId,string Mode,Guid Owner,string Title,string Description,Guid CategoryId,Guid? LocalityId,decimal Quantity,decimal Price,string Condition,HavenEvidence[] Attributes,decimal FullText=0,bool VariantAmbiguity=false,string? LocalityName=null);
+public sealed record HavenMatchCandidate(Guid Id,Guid? ItemId,string Mode,Guid Owner,string Title,string Description,Guid CategoryId,Guid? LocalityId,decimal Quantity,decimal Price,string Condition,HavenEvidence[] Attributes,decimal FullText=0,bool VariantAmbiguity=false,string? LocalityName=null,string? Disclosure=null);
 public sealed record HavenSpecificationResult(Guid AttributeId,string Label,string State,string Evidence,string Rule,bool Mandatory);
 public sealed record HavenMatchResult(string Eligibility,decimal Score,decimal? AttributeScore,decimal TitleScore,decimal DescriptionScore,decimal QuantityScore,decimal? LocationScore,HavenSpecificationResult[] Specifications,string[] Reasons);
 

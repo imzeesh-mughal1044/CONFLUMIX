@@ -11,6 +11,10 @@ foreach(var scope in new[]{"trove","reuse","community","forge_publisher","forge_
  Check(HavenWorkspaceScope.Money(scope).Contains("f.contributor_user_id=@actor"),scope+" contributor predicate");
  Check(HavenWorkspaceScope.Claims(scope).Contains("c.source_owner_user_id=@actor"),scope+" source owner");
 }
+Check(HavenWorkspaceScope.FinancialHome("direct_money","trove",true)=="/dashboard/new-products/haven","TROVE direct payment return");
+Check(HavenWorkspaceScope.FinancialHome("trove_seller",null,true)=="/dashboard/new-products/haven","TROVE percentage payment return");
+Check(HavenWorkspaceScope.FinancialHome("direct_money","https://evil.invalid",true)=="/account/donations/contributions","Payment return rejects arbitrary destination");
+Check(HavenWorkspaceScope.FinancialHome("trove_seller","trove",false)=="/dashboard/donations/contributions","Recipient payment return stays in Studio");
 var http=new DefaultHttpContext();http.Request.QueryString=new("?status=pending&sourceId=11111111-1111-1111-1111-111111111111&mechanism=physical_donation");
 using(var q=new NpgsqlCommand("SELECT * FROM app.donation_claim c WHERE c.source_owner_user_id=@actor ORDER BY c.id")){
  Check(HavenWorkspaceScope.ApplyFilters(q,http,"c.status","c.resource_id","'physical_donation'"),"Typed filters");Check(q.Parameters.Count==3,"All filters parameterized");Check(!q.CommandText.Contains("11111111"),"No interpolated filter values");}
@@ -43,4 +47,16 @@ foreach(var(scope,expected)in new[]{("organization",1),("trove",1)}){
  """+" "+HavenWorkspaceScope.Money(scope);
  await using var q=new NpgsqlCommand(sql,db,tx);q.Parameters.AddWithValue("actor",owner);q.Parameters.AddWithValue("other",Guid.NewGuid());q.Parameters.AddWithValue("org",organization);Check((long)(await q.ExecuteScalarAsync())! ==expected,"Dual-role "+scope+" excludes opposite role and unrelated organization");
 }
-await tx.RollbackAsync();Console.WriteLine($"PASS {count} workspace route, predicate, typed-filter and read-only PostgreSQL classification checks.");
+await tx.RollbackAsync();
+// Verify PostgreSQL source-row lock exclusion using existing records without modifying them.
+await using(var first=await db.BeginTransactionAsync()){
+ Guid listing;await using(var row=new NpgsqlCommand("SELECT id FROM app.reuse_listing WHERE status='active' AND quantity>0 ORDER BY id LIMIT 1 FOR UPDATE NOWAIT",db,first)){listing=(Guid)(await row.ExecuteScalarAsync())!;}
+ await using var secondConnection=new NpgsqlConnection(connection.ConnectionString);await secondConnection.OpenAsync();await using var second=await secondConnection.BeginTransactionAsync();var excluded=false;
+ try{await using var competing=new NpgsqlCommand("SELECT id FROM app.reuse_listing WHERE id=@id FOR UPDATE NOWAIT",secondConnection,second);competing.Parameters.AddWithValue("id",listing);await competing.ExecuteScalarAsync();}catch(PostgresException e)when(e.SqlState=="55P03"){excluded=true;}
+ Check(excluded,"Concurrent source-row lock excluded without data mutation");await second.RollbackAsync();await first.RollbackAsync();
+ await using var released=await secondConnection.BeginTransactionAsync();await using var reacquire=new NpgsqlCommand("SELECT id FROM app.reuse_listing WHERE id=@id FOR UPDATE NOWAIT",secondConnection,released);reacquire.Parameters.AddWithValue("id",listing);Check(await reacquire.ExecuteScalarAsync() is Guid,"Source-row lock released after rollback");await released.RollbackAsync();
+}
+Check(HavenWorkspaceScope.Sponsors("reuse")=="false","Professional seller workspace excludes independent sponsor purchases");
+Check(HavenWorkspaceScope.FinancialHome("reuse_seller",null,true)=="/dashboard/reuse/haven","Professional percentage return");
+Check(HavenWorkspaceScope.FinancialHome("direct_money","reuse",true)=="/dashboard/reuse/haven","Professional direct-money return");
+Console.WriteLine($"PASS {count} workspace route, predicate, typed-filter and read-only PostgreSQL classification checks.");

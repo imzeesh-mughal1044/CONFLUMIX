@@ -157,3 +157,13 @@ Physical preview reuses deterministic category traversal and mandatory-evidence 
 HAVEN BE-DON-07/08: typed C# source selection and deterministic SHA256 consent snapshots, decimal/minor-unit arithmetic, bounded SQL source filtering, versioned state validation and transaction-locked source/need aggregation prevent over-allocation. Pending O(1) lifecycle operations reserve nothing; concurrent partial approval test passed with one success/one conflict; exact release and replay verified. Existing deterministic matching remains.
 
 [Detailed verification](../../docs/database/BE_DON_07_08_VERIFICATION.md).
+
+
+## 2026-12-19 — TROVE-specific HAVEN contribution refinement
+
+TROVE now uses a six-tab contributor workspace with selected-listing physical offers, explicit seller-sponsored participation, own-product sponsored-sale history, scoped financial contributions and trusted payment return routing. The approved hosted migration is `20261219091415_haven_trove_sponsorship_participation`; no real inventory/payment changed during application or rollback tests. Recipient review, shared commercial/payment engines and RELAY/FORGE separation remain. Source, endpoints, academic/security evidence, manual dataset and exact verification are in [the refinement report](../database/TROVE_HAVEN_CONTRIBUTION_REFINEMENT.md). BE-DON-09 receipt/handover remains later.
+
+
+## 2026-12-19 — RELAY–HAVEN refinement (approved migrations applied)
+
+Professional/community RELAY now have separate listing-specific contributor workspaces, fixed scoped API aliases, condition/ownership consent, history/notification targeting and authorized descriptive analytics. Existing shared commerce/payments and the uncommitted TROVE implementation are preserved. Both separately approved migrations are applied: `20261219145425_haven_relay_sponsorship_participation` and `20261219145940_haven_relay_consent_argument_fix`. Community allocation retains quantity=1; professional/community allocation and sponsorship consent, commercial reservation, simulated funding and exact release passed restricted-runtime rollback tests. The correction qualifies the requested-quantity argument; signatures and permissions are unchanged. No genuine payment, receipt or inventory edit was performed. See [scope, exact SQL, tests and limitations](../database/RELAY_HAVEN_CONTRIBUTION_REFINEMENT.md).

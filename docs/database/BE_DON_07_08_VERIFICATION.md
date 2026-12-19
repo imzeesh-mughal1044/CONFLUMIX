@@ -284,3 +284,13 @@ No Git operation, migration, durable fixture, new Sandbox payment, refund or dem
 
 
 Final service delivery: web3000, API5000 (final contributor build) and analytics8000 are left available for manual acceptance; temporary API5001 is stopped. Root/web/API database/analytics health returned HTTP200 during final acceptance. Existing Next startup security advisory and multiple-lockfile warning remain separate maintenance items; no dependency or Git change was attempted.
+
+
+## 2026-12-19 — TROVE-specific HAVEN contribution refinement
+
+TROVE now uses a six-tab contributor workspace with selected-listing physical offers, explicit seller-sponsored participation, own-product sponsored-sale history, scoped financial contributions and trusted payment return routing. The approved hosted migration is `20261219091415_haven_trove_sponsorship_participation`; no real inventory/payment changed during application or rollback tests. Recipient review, shared commercial/payment engines and RELAY/FORGE separation remain. Source, endpoints, academic/security evidence, manual dataset and exact verification are in [the refinement report](TROVE_HAVEN_CONTRIBUTION_REFINEMENT.md). BE-DON-09 receipt/handover remains later.
+
+
+## 2026-12-19 — RELAY–HAVEN refinement (approved migrations applied)
+
+Professional/community RELAY now have separate listing-specific contributor workspaces, fixed scoped API aliases, condition/ownership consent, history/notification targeting and authorized descriptive analytics. Existing shared commerce/payments and the uncommitted TROVE implementation are preserved. Both separately approved migrations are applied: `20261219145425_haven_relay_sponsorship_participation` and `20261219145940_haven_relay_consent_argument_fix`. Community allocation retains quantity=1; professional/community allocation and sponsorship consent, commercial reservation, simulated funding and exact release passed restricted-runtime rollback tests. The correction qualifies the requested-quantity argument; signatures and permissions are unchanged. No genuine payment, receipt or inventory edit was performed. See [scope, exact SQL, tests and limitations](RELAY_HAVEN_CONTRIBUTION_REFINEMENT.md).

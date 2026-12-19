@@ -1,4 +1,4 @@
 import {Suspense} from "react";
-import {ContributorWorkspace} from "@/components/donations/contributor-workspace";
+import {RelayHavenWorkspace} from "@/components/donations/relay-haven-workspace";
 export const metadata={title:"HAVEN contributions"};
-export default function Page(){return <Suspense fallback={<p role="status">Loading contribution workspace…</p>}><ContributorWorkspace workspace="community"/></Suspense>;}
+export default function Page(){return <Suspense fallback={<p role="status">Loading contribution workspace…</p>}><RelayHavenWorkspace workspace="community"/></Suspense>;}

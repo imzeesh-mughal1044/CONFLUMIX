@@ -73,3 +73,37 @@ def test_trends_count_distinct_requests_without_inferred_payment_or_dates():
     assert result['monthlyTrends']==[{'month':'2026-12','mechanism':'direct_money','count':1},{'month':'2026-12','mechanism':'physical_donation','count':1}]
     assert result['confirmedAmountGroups']==[]
     assert result['quality']['invalidContributionDates']==1
+
+
+def test_physical_trends_separate_units_and_never_infer_receipt():
+    rows = [
+        {'id':'a','category':'c','unit':'items','requestedQuantity':5,'approvedQuantity':3,'allocatedQuantity':3,'receivedQuantity':None,'createdAt':'2026-12-19T00:00:00Z'},
+        {'id':'b','category':'c','unit':'kg','requestedQuantity':2,'allocatedQuantity':0,'createdAt':'2026-12-19T00:00:00Z'},
+        {'id':'a','category':'c','unit':'items','requestedQuantity':5,'approvedQuantity':3,'allocatedQuantity':3,'receivedQuantity':None,'createdAt':'2026-12-19T00:00:00Z'},
+    ]
+    result = claim_analysis(ClaimAnalysisRequest(claims=rows))
+    assert result['allocationGroups'] == [
+        {'category':'c','unit':'items','offered':5.0,'approved':3.0,'allocated':3.0,'received':None},
+        {'category':'c','unit':'kg','offered':2.0,'approved':0.0,'allocated':0.0,'received':None},
+    ]
+    assert result['physicalQuantityTrends'][0] == {'month':'2026-12','category':'c','unit':'items','offered':5.0}
+def test_relay_conversion_counts_distinct_current_opportunities_and_not_receipts():
+    from src.haven_claims import ClaimAnalysisRequest, claim_analysis
+    result = claim_analysis(ClaimAnalysisRequest(
+        matchingFresh=True, opportunities=[{"id": "a"}, {"id": "b"}],
+        claims=[{"id": "1", "summary": {"opportunityId": "a", "condition": "good"}, "createdAt": "2026-12-19T12:00:00Z", "categoryName": "Laptops"},
+                {"id": "2", "summary": {"opportunityId": "a", "condition": "good"}, "status": "cancelled", "createdAt": "2026-12-20T12:00:00Z", "categoryName": "Laptops"}]))
+    assert result["matchingConversion"]["percentage"] == 50
+    assert result["conditionCounts"] == [{"label": "good", "value": 2}]
+    assert result["categoryCounts"] == [{"label": "Laptops", "value": 2}]
+    assert result["weeklyPhysicalOffers"] == [{"label": "2026-12-14", "value": 2}]
+    assert result["allocationGroups"] == []
+
+
+def test_relay_stale_matching_is_unavailable_not_zero():
+    from src.haven_claims import ClaimAnalysisRequest, claim_analysis
+    result = claim_analysis(ClaimAnalysisRequest(matchingFresh=False, opportunities=[{"id": "a"}]))
+    assert result["matchingConversion"]["state"] == "unavailable"
+    assert result["matchingConversion"]["eligibleOpportunities"] is None
+    assert result["matchingConversion"]["percentage"] is None
+
