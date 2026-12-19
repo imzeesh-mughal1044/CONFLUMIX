@@ -1021,3 +1021,20 @@ Final service probe: web3000 PID10488, API5000 PID17456 and analytics8000 PID202
 Implemented FORGE Task 3 within HAVEN plus minimal existing FORGE navigation/workroom/legend integration. Existing policies, completed-assignment eligibility and shared payment infrastructure were reused without migrations. Publisher/solver studios now provide searchable needs, explicit independent financial procedures, scoped histories and descriptive Python analytics, with recipient compensation privacy and responsive visual acceptance. Full evidence and limitations are recorded in the refinement report. [Implementation, verification and manual acceptance](docs/database/FORGE_HAVEN_CONTRIBUTION_REFINEMENT.md).
 
 Task3 final acceptance: API build0 warnings/errors; frontend typecheck/build118 pages passed; lint0 errors/same4 warnings; Python180; policy63; fake-provider21; workspace36; account27; recipient/privacy29 and recovered persistence audit4 passed. Responsive browser coverage completed across both studios and five widths, plus19 final older-history notification-link assertions. All temporary financial fixtures removed; no migrations or genuine payments. Final web3000 PID17204, API5000 PID12068 and analytics8000 PID13896 remain available; all four final health probes including database returned200. Intermittent hosted transport blocked an uninterrupted full live rerun; genuine provider acceptance remains the lead manual test. See the refinement report for precise evidence and limits.
+
+
+## 2026-12-20 - HAVEN BE-DON-09/10 implementation checkpoint
+
+Participant-scoped handover, partial receipt, net stock release and descriptive impact analytics now use persisted SQL/API/Python/UI contracts. Receipt is recipient-confirmed and separate from dispatch, allocation, sponsorship funding and Sandbox money. Preserve source ownership, professional/community isolation, private arrangements, exact idempotent quantities and the existing shared payment/shipping engines. Approved migrations 20261219190903 and 20261219192431 are applied; do not replay preparation SQL. The latter protects the meaning of earlier receipts after partial cancellation.
+
+[Implementation, schema, formulas, tests and limits](docs/database/BE_DON_09_10_VERIFICATION.md). [Final manual acceptance reference](docs/testing/HAVEN_FINAL_ACCEPTANCE_CHECKLIST.md).
+
+
+### 2026-12-20 - BE-DON-09/10 final resumed checks
+
+191 Python tests passed; combined browser123 and additional donor/public48 assertions passed, including all five widths. Final API build and frontend typecheck/lint/production build passed (four existing lint warnings; installed Next.js security advisory remains). Unauthenticated private reads denied401 and public impact field allowlist passed. All six existing demo needs remain published/readable. All services healthy3000/5000/8000. No Git operations. Supabase administrative tools unavailable: exact bounded fixture cleanup and subsequent empty-organization acceptance remain pending; do not declare full live acceptance or treat temporary receipts as real impact. See docs/testing/HAVEN_FINAL_ACCEPTANCE_CHECKLIST.md.
+
+
+### 2026-12-20 - BE-DON-09/10 cleanup accepted
+
+Supabase MCP connectivity restored and verified. Exact two test needs/resources, dependent claims/allocations/handovers, two receipt events, six native matches, test history/notices and one temporary organization/profile/membership removed after rollback rehearsals. All non-fixture rows across111 app tables matched before/after each committed transaction; six skill.learn1603 demonstration needs remain published. Full-schema fixture-reference scan zero; inventory/allocation checks zero violations; public receipt impact counts zero. Genuine empty/populated API states and104 post-cleanup responsive browser assertions passed. First supplemental browser GET timed out on existing Npgsql transport; full bounded GET-only rerun passed. RLS/private grants unchanged. Services healthy3000/5000/8000 at01:23PKT; no migration/payment/Git operations. No cleanup blockers. See docs/testing/HAVEN_FINAL_ACCEPTANCE_CHECKLIST.md.

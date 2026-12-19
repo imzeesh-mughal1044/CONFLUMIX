@@ -12,6 +12,7 @@ from .haven_matching import MatchingRequest, matching_analysis
 from .haven_resources import ResourceAnalysisRequest, resource_analysis
 from .haven_claims import ClaimAnalysisRequest, claim_analysis
 from .haven_forge import ForgeContributionRequest, forge_contributions
+from .haven_impact import ImpactRequest, impact_analysis
 from .account import AccountAnalysisRequest, analyze_account
 
 from .trove import BrowseRequest, ProductRequest, browse_analytics, product_analytics
@@ -30,6 +31,10 @@ app = FastAPI(
     version="0.1.0",
     description="Approved FORGE descriptive calculations on API-scoped records.",
 )
+
+@app.post("/v1/haven/impact-analysis")
+def analyze_haven_impact(payload: ImpactRequest) -> dict:
+    return impact_analysis(payload)
 
 @app.post("/v1/haven/resource-analysis")
 def analyze_haven_resources(payload: ResourceAnalysisRequest) -> dict:

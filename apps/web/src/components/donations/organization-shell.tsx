@@ -23,7 +23,7 @@ export const organizationMenu: { label: string; items: Entry[] }[] = [
   { label: "Contributions and delivery", items: [
     { label: "Contributions", href:"/dashboard/donations/contributions", icon: "heart" },
     { label: "Claims and Allocation", href:"/dashboard/donations/claims", icon: "package" },
-    { label: "Handover and Delivery", icon: "arrow" },
+    { label: "Handover and Delivery", href:"/dashboard/donations/handovers", icon: "arrow" },
   ] },
   { label: "Insights", items: [
     { label: "Analytics", href: "/dashboard/donations/analytics", icon: "spark" },
@@ -61,7 +61,7 @@ export function OrganizationShell({ children }: { children: ReactNode }) {
     sidebar.current?.querySelector<HTMLButtonElement>("button")?.focus();
     return () => { document.body.style.overflow = previous; toggleButton?.focus(); };
   }, [open, mobile]);
-  const selected = (href: string) => href === "/dashboard/donations" ? path === href
+  const selected = (href: string) => href.endsWith("/handovers") ? path.startsWith("/dashboard/donations/handover") : href === "/dashboard/donations" ? path === href
     : href.endsWith("/profile") ? path === href || path === "/donations/organization/register"
     : path === href || path.startsWith(`${href}/`);
   return <div className="seller-workspace haven-organization-workspace">

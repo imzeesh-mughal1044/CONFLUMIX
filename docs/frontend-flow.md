@@ -535,3 +535,10 @@ All 53 conflicted file contents are reconciled with shared-account main changes 
 ## 2026-12-19 — FORGE–HAVEN Task 3
 
 Existing publisher/solver Studio → HAVEN Contributions → actual completed assignment (or independent direct amount) → searchable public need → authoritative preview → explicit unpaid-intent confirmation → scoped history → existing separate Safepay checkout/verification. Existing workroom payment panel links the actual participant role/assignment. History, confirmation dates and analytical loading/empty/error states remain distinct. [Implementation, verification and manual acceptance](database/FORGE_HAVEN_CONTRIBUTION_REFINEMENT.md).
+
+
+## 2026-12-20 - HAVEN BE-DON-09/10 implementation checkpoint
+
+Participant-scoped handover, partial receipt, net stock release and descriptive impact analytics now use persisted SQL/API/Python/UI contracts. Receipt is recipient-confirmed and separate from dispatch, allocation, sponsorship funding and Sandbox money. Preserve source ownership, professional/community isolation, private arrangements, exact idempotent quantities and the existing shared payment/shipping engines. Approved migrations 20261219190903 and 20261219192431 are applied; do not replay preparation SQL. The latter protects the meaning of earlier receipts after partial cancellation.
+
+[Implementation, schema, formulas, tests and limits](../docs/database/BE_DON_09_10_VERIFICATION.md). [Final manual acceptance reference](../docs/testing/HAVEN_FINAL_ACCEPTANCE_CHECKLIST.md).

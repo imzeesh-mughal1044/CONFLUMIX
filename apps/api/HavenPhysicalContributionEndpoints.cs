@@ -79,7 +79,7 @@ public static partial class HavenContributionEndpoints
   'requestedQuantity',c.requested_quantity,'approvedQuantity',c.approved_quantity,'unit',c.unit,'category',c.category_id,'categoryName',(SELECT name FROM ref.category WHERE id=c.category_id),
   'intendedUse',c.intended_use,'message',c.supporting_information,'instructions',c.handover_notes,
   'status',c.status,'reviewOutcome',c.review_outcome,'decisionReason',c.decision_reason,'version',c.version,
-  'allocatedQuantity',coalesce((SELECT sum(a.quantity) FROM app.donation_allocation a WHERE a.claim_id=c.id AND a.released_at IS NULL),0),'receivedQuantity',NULL,'createdAt',c.created_at,'decidedAt',c.decided_at,'summary',c.consent_snapshot)
+  'allocatedQuantity',coalesce((SELECT sum(CASE WHEN a.released_at IS NULL THEN a.quantity ELSE coalesce((to_jsonb(a)->>'received_quantity')::numeric,0) END) FROM app.donation_allocation a WHERE a.claim_id=c.id),0),'receivedQuantity',(SELECT sum((to_jsonb(a)->>'received_quantity')::numeric) FROM app.donation_allocation a WHERE a.claim_id=c.id),'createdAt',c.created_at,'decidedAt',c.decided_at,'summary',c.consent_snapshot)
   """;
  static async Task<IResult> ListClaims(string? workspace,ClaimsPrincipal user,ProfileStore profiles,ConflumixDatabase db,HttpContext http,CancellationToken ct){
   if(!HavenWorkspaceScope.Valid(workspace))return Results.BadRequest(new{error="Invalid contribution workspace."});
