@@ -299,15 +299,3 @@ Professional/community RELAY now have separate listing-specific contributor work
 ## 2026-12-19 — TROVE / RELAY / HAVEN merge resolution
 
 All 53 conflicted file contents are reconciled with shared-account main changes while preserving completed contributor isolation, consent, allocation, financial, history and analytical contracts. No migration or genuine marketplace record changed; Git staging remains with the lead. [File inventory, verification and acceptance limits](../testing/TROVE_RELAY_HAVEN_MERGE_20261219.md).
-
-
-## 2026-12-19 — FORGE–HAVEN Task 3
-
-FORGE Task 3 completes separate voluntary publisher/solver/direct monetary procedures, searchable needs, actual completed compensation references, detailed role histories, recipient privacy, contextual notification/payment returns and Python analytics. Reuses all approved contribution migrations and shared payment infrastructure. BE-DON-09/10 remain later. [Implementation, verification and manual acceptance](FORGE_HAVEN_CONTRIBUTION_REFINEMENT.md).
-
-
-## 2026-12-20 - HAVEN BE-DON-09/10 implementation checkpoint
-
-Participant-scoped handover, partial receipt, net stock release and descriptive impact analytics now use persisted SQL/API/Python/UI contracts. Receipt is recipient-confirmed and separate from dispatch, allocation, sponsorship funding and Sandbox money. Preserve source ownership, professional/community isolation, private arrangements, exact idempotent quantities and the existing shared payment/shipping engines. Approved migrations 20261219190903 and 20261219192431 are applied; do not replay preparation SQL. The latter protects the meaning of earlier receipts after partial cancellation.
-
-[Implementation, schema, formulas, tests and limits](../../docs/database/BE_DON_09_10_VERIFICATION.md). [Final manual acceptance reference](../../docs/testing/HAVEN_FINAL_ACCEPTANCE_CHECKLIST.md).

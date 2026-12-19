@@ -50,7 +50,7 @@ function StudioOverview(){
       {label:"History",description:"Review retained previous needs and their individual update histories.",href:"/dashboard/donations/history",icon:"bell" as const},
     ].map(item=><Link href={item.href} key={item.href}><Icon name={item.icon} size={24}/><h3>{item.label}</h3><p>{item.description}</p><span>Open <Icon name="arrow" size={16}/></span></Link>)}</div></section>
     <section className="haven-panel"><h2>Recent needs</h2>{needError?<p>Saved needs could not be loaded. Use Retry activity above.</p>:!needs?<p role="status">Loading saved needs…</p>:needs.length?<ul className="haven-studio-recent">{needs.slice(0,5).map(n=><li key={n.id}><Link href={`/dashboard/donations/needs/${n.id}`}>{n.title}</Link><span>{n.status.replaceAll("_"," ")}</span><small>{n.remaining.toLocaleString()} {n.unit} outstanding</small></li>)}</ul>:<EmptyState title="No saved needs yet" description="Publish your first resource need or save a draft to return to later." actions={[{label:"Publish Need",href:"/donations/needs/new",variant:"primary"}]}/>}</section>
-    <p className="haven-studio-scope"><Icon name="heart"/>Review contributions and claims from the Studio sidebar. Manage allocated resources and actual receipts in Handover and Delivery. Matching alone never reserves, purchases or donates a product.</p>
+    <p className="haven-studio-scope"><Icon name="heart"/>Review contributions and claims from the Studio sidebar. Handover and delivery confirmation remain a later workflow. Matching alone never reserves, purchases or donates a product.</p>
   </OrganizationGate></div>;
 }
 

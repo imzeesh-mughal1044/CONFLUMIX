@@ -22,7 +22,7 @@ internal static class HavenNotificationDestinations {
     FROM notices n JOIN app.donation_match m ON n.entity_type='donation_match' AND m.id=n.entity_id JOIN app.donation_need d ON d.id=m.need_id JOIN app.donation_resource r ON r.id=m.resource_id WHERE d.requester_user_id=@actor OR r.donor_user_id=@actor
    """,c,tx);q.Parameters.AddWithValue("actor",actor);q.Parameters.AddWithValue("ids",ids);await using var reader=await q.ExecuteReaderAsync(ct);while(await reader.ReadAsync(ct)){
    var scope=reader.GetString(1);var tab=reader.GetString(2);var home=scope=="organization"&&tab=="physical"?"/dashboard/donations/claims":scope=="organization"&&tab=="matched"?"/dashboard/donations/matching":HavenWorkspaceScope.Home(scope);
-   var target=home+(scope=="organization"?"":"?tab="+tab);if(scope is "trove" or "reuse" or "community" &&tab=="physical")target+="&claimId="+reader.GetGuid(3);if(scope is "trove" or "reuse" or "forge_publisher" or "forge_solver" &&tab=="history")target+="&contributionId="+reader.GetGuid(3)+"#contribution-"+reader.GetGuid(3);if(scope is "reuse" or "community"&&tab=="matched")target+="&opportunity="+reader.GetGuid(3)+"#opportunity-"+reader.GetGuid(3);result[reader.GetGuid(0)]=target;
+   var target=home+(scope=="organization"?"":"?tab="+tab);if(scope is "trove" or "reuse" or "community" &&tab=="physical")target+="&claimId="+reader.GetGuid(3);if(scope is "trove" or "reuse" &&tab=="history")target+="&contributionId="+reader.GetGuid(3)+"#contribution-"+reader.GetGuid(3);if(scope is "reuse" or "community"&&tab=="matched")target+="&opportunity="+reader.GetGuid(3)+"#opportunity-"+reader.GetGuid(3);result[reader.GetGuid(0)]=target;
   }return result;
  }
 }
