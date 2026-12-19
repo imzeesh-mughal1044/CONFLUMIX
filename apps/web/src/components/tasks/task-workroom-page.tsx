@@ -226,7 +226,7 @@ export function TaskWorkroomPage({ identifier }: { identifier: string }) {
           {error && <p className="field-error" role="alert">{error}</p>}
           <div className="workroom-layout">
             <main className="workroom-main">
-              <TaskPaymentPanel taskId={task.id}/>
+              <TaskPaymentPanel taskId={task.id} contributorRole={context.role==="owner"?"publisher":context.role==="solver"?"solver":undefined}/>
               <WorkroomProgressPanel activity={room.activity} canPost={permissions?.canPostProgress ?? false} busy={busy} value={progress} onChange={setProgress}
                 onStart={permissions?.canStartWork ? async () => { setBusy(true); setError(""); const result=await changeWorkroom(task.id,"start",context.version); if(!result.ok)setError(result.message); setBusy(false); } : undefined}
                 onSave={async () => { if(busy)return; setBusy(true); setError(""); setNotice(""); const result=await changeWorkroom(task.id,"note",context.version,{message:progress}); if(result.ok){setProgress("");setNotice("Progress update saved. Both assignment participants can view it in the task timeline.");}else setError(result.message); setBusy(false); }}/>

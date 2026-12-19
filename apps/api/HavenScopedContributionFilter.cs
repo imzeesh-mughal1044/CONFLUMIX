@@ -7,6 +7,10 @@ internal static class HavenScopedContributionFilter {
    var http=invocation.HttpContext;var requested=http.Request.Query["workspace"].ToString();var fixedScope=trove?"trove":forced;var scope=fixedScope??(requested.Length==0?null:requested);
    if(!HavenWorkspaceScope.Valid(scope)||fixedScope is not null&&requested.Length>0&&requested!=fixedScope)return Results.BadRequest(new{error="Invalid contribution workspace."});
    if(scope is null)return await next(invocation);
+   if(HavenContributionEndpoints.ForgeScope(scope)){
+    var fp=http.RequestServices.GetRequiredService<ProfileStore>();var fa=await fp.EnsureAsync(http.User,http.RequestAborted);if(fa is not{Status:"active"})return Results.Unauthorized();var fd=http.RequestServices.GetRequiredService<ConflumixDatabase>();if(fd.DataSource is null)return Results.StatusCode(503);await using var fc=await fd.DataSource.OpenConnectionAsync(http.RequestAborted);await using var ft=await fc.BeginTransactionAsync(http.RequestAborted);await HavenOrganizationEndpoints.Actor(fc,ft,fa.AccountId,http.RequestAborted);if(!await HavenContributionEndpoints.ForgeAccess(fc,ft,fa.AccountId,scope!,http.RequestAborted))return Results.Forbid();
+    foreach(var value in invocation.Arguments){if(value is HavenPhysicalInput or HavenSponsorInput)return Results.BadRequest(new{error="FORGE contributions are independent monetary support."});if(value is HavenFinancialInput fm&&(fm.Workspace!=scope||fm.Mechanism!="direct_money"&&fm.Mechanism!=scope))return Results.BadRequest(new{error="FORGE contributor role does not match the financial context."});}
+   }
    var parameters=factory.MethodInfo.GetParameters();for(var i=0;i<parameters.Length;i++)if(parameters[i].Name=="workspace")invocation.Arguments[i]=scope;
    http.Items["haven.workspace"]=scope;
    foreach(var value in invocation.Arguments){

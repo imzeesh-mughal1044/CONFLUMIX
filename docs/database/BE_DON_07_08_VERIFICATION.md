@@ -299,3 +299,8 @@ Professional/community RELAY now have separate listing-specific contributor work
 ## 2026-12-19 — TROVE / RELAY / HAVEN merge resolution
 
 All 53 conflicted file contents are reconciled with shared-account main changes while preserving completed contributor isolation, consent, allocation, financial, history and analytical contracts. No migration or genuine marketplace record changed; Git staging remains with the lead. [File inventory, verification and acceptance limits](../testing/TROVE_RELAY_HAVEN_MERGE_20261219.md).
+
+
+## 2026-12-19 — FORGE–HAVEN Task 3
+
+FORGE Task 3 completes separate voluntary publisher/solver/direct monetary procedures, searchable needs, actual completed compensation references, detailed role histories, recipient privacy, contextual notification/payment returns and Python analytics. Reuses all approved contribution migrations and shared payment infrastructure. BE-DON-09/10 remain later. [Implementation, verification and manual acceptance](FORGE_HAVEN_CONTRIBUTION_REFINEMENT.md).

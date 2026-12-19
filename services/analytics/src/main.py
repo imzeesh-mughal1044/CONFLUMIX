@@ -11,6 +11,7 @@ from .haven_needs import NeedProgressRequest, need_progress, need_summary
 from .haven_matching import MatchingRequest, matching_analysis
 from .haven_resources import ResourceAnalysisRequest, resource_analysis
 from .haven_claims import ClaimAnalysisRequest, claim_analysis
+from .haven_forge import ForgeContributionRequest, forge_contributions
 from .account import AccountAnalysisRequest, analyze_account
 
 from .trove import BrowseRequest, ProductRequest, browse_analytics, product_analytics
@@ -171,3 +172,8 @@ def analyze_trove_seller_insights(payload: SellerInsightsRequest) -> dict:
 @app.post("/v1/haven/matching-analysis")
 def analyze_haven_matching(payload: MatchingRequest) -> dict:
     return matching_analysis(payload)
+
+
+@app.post("/v1/haven/forge-analysis")
+def analyze_forge_contributions(payload: ForgeContributionRequest) -> dict:
+    return forge_contributions(payload)

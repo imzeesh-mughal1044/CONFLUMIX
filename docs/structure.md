@@ -407,3 +407,8 @@ No new routes, layout system or schema. Existing approved HAVEN shell/style/stat
 ## 2026-12-19 — TROVE / RELAY / HAVEN merge resolution
 
 All 53 conflicted file contents are reconciled with shared-account main changes while preserving completed contributor isolation, consent, allocation, financial, history and analytical contracts. No migration or genuine marketplace record changed; Git staging remains with the lead. [File inventory, verification and acceptance limits](testing/TROVE_RELAY_HAVEN_MERGE_20261219.md).
+
+
+## 2026-12-19 — FORGE–HAVEN Task 3
+
+FORGE–HAVEN adds HavenForgeEndpoints.cs; role-specific forge-haven workspace/form/CSS and haven-forge.ts; Python haven_forge.py; and dedicated backend/API/browser tests. Existing FORGE studios, contribution/payment tables and migrations are reused. [Implementation, verification and manual acceptance](database/FORGE_HAVEN_CONTRIBUTION_REFINEMENT.md).

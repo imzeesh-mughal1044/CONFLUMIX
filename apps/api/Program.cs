@@ -211,6 +211,7 @@ app.MapHavenResourceEndpoints();
 app.MapHavenContributionEndpoints();
 app.MapHavenTroveEndpoints();
 app.MapHavenRelayEndpoints();
+app.MapHavenForgeEndpoints();
 app.MapHavenMatchingEndpoints();
 app.MapSellerShopEndpoints();
 app.MapSellerOnboardingEndpoints();

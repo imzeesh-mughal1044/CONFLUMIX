@@ -15,6 +15,7 @@ public static partial class HavenContributionEndpoints
   MapContributionRoutes(app.MapGroup("/api/haven/trove/contributions").RequireAuthorization().RequireRateLimiting("seller").WithHavenScope(true));
   MapContributionRoutes(app.MapGroup("/api/haven/relay/contributions").RequireAuthorization().RequireRateLimiting("seller").WithHavenScope(forced:"reuse"));
   MapContributionRoutes(app.MapGroup("/api/haven/community/contributions").RequireAuthorization().RequireRateLimiting("seller").WithHavenScope(forced:"community"));
+  foreach(var role in new[]{"publisher","solver"})MapContributionRoutes(app.MapGroup("/api/haven/forge/"+role+"/contributions").RequireAuthorization().RequireRateLimiting("seller").WithHavenScope(forced:"forge_"+role));
  }
  static void MapContributionRoutes(RouteGroupBuilder routes){
   routes.MapPost("/physical/preview",PreviewPhysical);
