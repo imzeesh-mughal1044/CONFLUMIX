@@ -1,22 +1,22 @@
 # CONFLUMIX Frontend Workflow
 
-## 2026-12-17 — Account-wide Mark All as Read refinement
+## 2026-12-17 â€” Account-wide Mark All as Read refinement
 
-The bodyless shared read-all endpoint now atomically marks the authenticated recipient’s full existing unread history as read/seen, independent of marketplace/page. A database statement snapshot plus server cutoff excludes later commits, including older producer transactions. Both UI buttons use the global unread count. Authenticated three-page, two-account and concurrent-arrival checks plus filtered-history/bell/two-tab browser checks passed. All 69 technical fixtures were removed. No Git operation, payment, schema or unrelated navigation change was made. [Evidence](docs/database/SHARED_NAVIGATION_NOTIFICATION_VERIFICATION.md).
+The bodyless shared read-all endpoint now atomically marks the authenticated recipientâ€™s full existing unread history as read/seen, independent of marketplace/page. A database statement snapshot plus server cutoff excludes later commits, including older producer transactions. Both UI buttons use the global unread count. Authenticated three-page, two-account and concurrent-arrival checks plus filtered-history/bell/two-tab browser checks passed. All 69 technical fixtures were removed. No Git operation, payment, schema or unrelated navigation change was made. [Evidence](docs/database/SHARED_NAVIGATION_NOTIFICATION_VERIFICATION.md).
 
 ## Unified notifications and navigation (2026-12-17)
 
 Implemented persistent seen/read distinction, explicit retrieved-batch acknowledgement, single shared polling/broadcast state, safe persisted read-before-navigation, Unread/history filters and contextual/account navigation. Applied hosted migration 20261216184408 with grants/constraints/default-privilege/Storage preflight. Two-account API acceptance, frontend state/route tests, existing FORGE rule/render tests and 107 Python tests passed; API and production web build passed. Protected browser testing required restarting task-owned services with authorized outbound network access. See [verification](docs/database/SHARED_NAVIGATION_NOTIFICATION_VERIFICATION.md) for final browser/cleanup/service evidence and remaining HAVEN dependencies. No Git mutation, payment or refund performed.
 
-## 2026-12-13 — Professional RELAY checkout eligibility correction
+## 2026-12-13 â€” Professional RELAY checkout eligibility correction
 
 The project lead set a project-wide rule that professional RELAY uses shared TROVE-style seller delivery, COD and Safepay Sandbox for direct and negotiated checkout. Publication, new direct holds, accepted-offer commitment and checkout now require applicable seller settings. Older active/reserved listings retain their reservation and agreed price while the seller repairs commercial options through an authorized version-checked action. The LaptopZ demo store was configured through the genuine seller API with test-only nationwide free seller delivery, one processing day and two to three transit days; its held Lenovo listing now declares delivery, COD and Safepay. The approved buyer quote returned both methods at the unchanged Rs 12,000 price with no order or payment initiated. [Detailed evidence](docs/database/BE_RUS_06_VERIFICATION.md).
 
-## 2026-12-12 — Shared persistent notifications
+## 2026-12-12 â€” Shared persistent notifications
 
 Existing `app.notification` and API routes were reused. The shared header, account page, personal dashboard and Seller Center now read persisted notifications; browser-local activity no longer supplies unread counts. Historical FORGE null-mode rows are classified as FORGE on read. API isolated build and authenticated demo list/count/validation/anonymous/idempotent-read probes passed. The old port 5000 API was replaced with the new build after process verification; port 5001 test instance was stopped. Desktop/mobile browser checks found 7 persisted rows, unread badge 3, 5 recent dropdown records and no horizontal overflow. Full two-account and FORGE recipient acceptance remain outstanding. [Detailed handover](docs/database/SHARED_NOTIFICATION_HANDOVER.md).
 
-## 2026-12-11 — TROVE operational refinement acceptance
+## 2026-12-11 â€” TROVE operational refinement acceptance
 
 Hosted migration `20261211062513_trove_operational_refinement` was applied and its private objects/grants inspected. The current branch remains uncommitted. The new API adds pre-dispatch buyer/seller cancellation, seller archive/restore, a centrally configured seven-day delivered return window, approval/instructions, manual return tracking, physical receipt/disposition, single-use restocking, offline COD refund evidence and pending provider-refund obligations. Seller product/order sections and genuine published review summaries are wired into the web UI. The retained paid Safepay orders were not altered, and no new payment or refund was initiated.
 
@@ -24,7 +24,7 @@ Final checks: API build passed with zero warnings/errors; web lint passed with t
 
 Remaining verification: exact expired-window boundary, damaged-item receipt, paid COD offline refund, provider refund reconciliation, eligible draft deletion, authenticated responsive browser review, and genuine provider-originated webhook delivery. See `docs/database/TROVE_OPERATIONAL_REFINEMENT.md` for contracts and manual review URLs.
 
-## 2026-12-09 — BE-NPM-08 purchase implementation checkpoint
+## 2026-12-09 â€” BE-NPM-08 purchase implementation checkpoint
 
 The current branch is `feature/trove-purchase-payments`; all changes remain
 uncommitted under the lead's permanent Git/GitHub restriction. The approved
@@ -65,7 +65,7 @@ Read-only hosted inspection verified one accepted proposal, its active assignmen
 
 ## Purpose and current status
 
-## 2026-12-10 — BE-NPM-08 live payment and cleanup
+## 2026-12-10 â€” BE-NPM-08 live payment and cleanup
 
 The project lead completed one genuine Safepay Sandbox test-card checkout.
 Safepay's reporter returned `TRACKER_ENDED` for the exact tracker and PKR
@@ -102,7 +102,7 @@ stale status writes returned 409, the seller advanced three fulfillment states,
 and one offline cash record was accepted only after completion. A repeated
 settlement returned 409. Buyer/seller order reads agreed. Guarded cleanup
 deleted the exact audit order, payment and account, restored one stock unit
-(49 → 50), and removed the Auth user. Supabase readback showed no audit rows.
+(49 â†’ 50), and removed the Auth user. Supabase readback showed no audit rows.
 The current public route-only tunnel returned 404 for `/health` and 401 for an
 unsigned webhook POST. A genuine provider webhook was still absent from the
 Safepay log and database; its delivery cause cannot be proven from local data.
@@ -115,7 +115,7 @@ Faria without enabling other modes. No second Sandbox payment was initiated.
 
 2026-12-08 BE-TSM-03 replaces fixtures in FORGE landing/browse/public details with ASP.NET/PostgreSQL discovery, bounded URL pagination, active reference filters and backend availability. Public owner flags reuse JWT identity; draft/privacy restrictions remain server-side. Browse descriptive statistics and charts use FastAPI/Pandas/NumPy over all filtered rows. Public solver attachment access remains undefined and owner-only storage is preserved. See docs/database/BE_TSM_03_VERIFICATION.md for definitions, actual tests and pending live acceptance.
 
-2026-12-07 BE-TSM-02: My Posted Tasks now retrieves owner-scoped PostgreSQL tasks through ASP.NET, calculates seven lifecycle cards from persisted status, displays real proposal/assignment metadata, and closes eligible unassigned tasks with locking/version checks and retained history. Publisher UUID detail links resolve through the owner-scoped task read boundary. FastAPI/Pandas/NumPy implement DS report §B.2 metrics and four visible charts. User confirmed all three saved tasks appear; their reported one-day deadline shift was traced to PKT formatting of 23:59 UTC and corrected with UTC calendar-date rendering. API/lifecycle/Python tests pass; authenticated closure, isolation and full regression acceptance remain pending. See docs/database/BE_TSM_02_VERIFICATION.md for exact contracts, data locations and limitations.
+2026-12-07 BE-TSM-02: My Posted Tasks now retrieves owner-scoped PostgreSQL tasks through ASP.NET, calculates seven lifecycle cards from persisted status, displays real proposal/assignment metadata, and closes eligible unassigned tasks with locking/version checks and retained history. Publisher UUID detail links resolve through the owner-scoped task read boundary. FastAPI/Pandas/NumPy implement DS report Â§B.2 metrics and four visible charts. User confirmed all three saved tasks appear; their reported one-day deadline shift was traced to PKT formatting of 23:59 UTC and corrected with UTC calendar-date rendering. API/lifecycle/Python tests pass; authenticated closure, isolation and full regression acceptance remain pending. See docs/database/BE_TSM_02_VERIFICATION.md for exact contracts, data locations and limitations.
 
 This document records the frontend routes, shared navigation, URL state, and cross-page workflows that are currently implemented. Group 01 authentication and Group 02 public discovery exist in the Next.js frontend. Group 02 uses deterministic local demonstration data; marketplace transactions, live notifications, GPS, and backend persistence remain pending.
 
@@ -149,13 +149,13 @@ The brand names govern user-facing presentation. This workflow retains functiona
 
 ## Global navigation map
 
-- Logo → `/`.
-- Marketplace → `/marketplace`.
-- TROVE → `/marketplace?mode=new-products`.
-- RELAY → `/reuse`; the dedicated browse workflow is `/reuse/browse`.
-- FORGE → `/marketplace?mode=tasks`.
-- HAVEN → `/marketplace?mode=donations`.
-- Header and hero search → `/search?q=<normalized input>` with locality when supplied.
+- Logo â†’ `/`.
+- Marketplace â†’ `/marketplace`.
+- TROVE â†’ `/marketplace?mode=new-products`.
+- RELAY â†’ `/reuse`; the dedicated browse workflow is `/reuse/browse`.
+- FORGE â†’ `/marketplace?mode=tasks`.
+- HAVEN â†’ `/marketplace?mode=donations`.
+- Header and hero search â†’ `/search?q=<normalized input>` with locality when supplied.
 - Header locality selector updates `/discover` immediately when already on local discovery; other pages retain a local header selection for subsequent search.
 - Sign in and account CTAs use `/auth/login` and `/auth/register`.
 - Footer links point to implemented public, authentication, privacy, terms, and guarded support destinations.
@@ -165,14 +165,14 @@ The brand names govern user-facing presentation. This workflow retains functiona
 
 ### Homepage
 
-- `Explore marketplace` → `/marketplace`.
-- `Explore all modes` → `#marketplace-modes`.
-- Each mode card → `/marketplace?mode=<mode>`.
-- Search submission → `/search?q=<query>&location=<locality>`.
+- `Explore marketplace` â†’ `/marketplace`.
+- `Explore all modes` â†’ `#marketplace-modes`.
+- Each mode card â†’ `/marketplace?mode=<mode>`.
+- Search submission â†’ `/search?q=<query>&location=<locality>`.
 - Locality and mode selection update the local preview from the mock dataset.
-- `Explore <locality>` → `/discover?location=<slug>[&mode=<mode>]`.
+- `Explore <locality>` â†’ `/discover?location=<slug>[&mode=<mode>]`.
 - Featured cards open the shared frontend detail panel.
-- Account CTA → `/auth/register`.
+- Account CTA â†’ `/auth/register`.
 
 ### Marketplace Explorer
 
@@ -262,51 +262,51 @@ Updated 2026-10-24.
 - ESLint: `npx eslint src` passed after correcting the initial hook findings.
 - Production build: `npm run build` passed; Next.js produced all 14 routes. The environment used the WASM SWC fallback because its installed native Windows binary was invalid.
 - Browser routes checked after the marketplace-first redesign: `/`, `/marketplace`, `/search?q=desk`, and `/discover`.
-- Responsive browser checks passed at 360 × 740, 390 × 844, 768 × 1024, 1024 × 900, and 1440 × 900 with document scroll width equal to the viewport client width.
+- Responsive browser checks passed at 360 Ã— 740, 390 Ã— 844, 768 Ã— 1024, 1024 Ã— 900, and 1440 Ã— 900 with document scroll width equal to the viewport client width.
 - The mobile explorer now exposes a labeled Filters trigger and dismissible filter drawer; the mobile menu remains available from shared chrome.
 - Mode-filter check: `/marketplace?mode=reuse` rendered four cards and every rendered entity label was `Reuse`.
 - Group 03 validation (2026-10-25): `/new-products`, `/new-products/browse`, matching and no-match `q` URLs, category/sort URLs, and out-of-stock URLs returned HTTP 200.
 - Group 03 desktop browser captures confirmed five product columns on the browse page alongside the filter rail. The phone capture confirmed the mandatory two-column grid and visible Filters control.
 - Group 03 `npm run lint`, `npm run typecheck`, and `npm run build` passed. The production build generated 16 routes using the environment's WASM SWC fallback.
 
-## Group 04 — Product Details Workflows
+## Group 04 â€” Product Details Workflows
 
-1. Browse New Products → select a product card → open `/new-products/[productId]` for that fixture-backed product.
-2. Product Details → select a gallery thumbnail → update the main image; selecting the main image opens an Escape-dismissible enlarged viewer.
-3. Product Details → select an available variant → update the displayed price and supported stock; unavailable variants remain disabled.
-4. Product Details → decrease or increase quantity → keep the quantity between one and the selected variant or product stock maximum.
-5. Product Details → Add to prototype cart → validate stock and quantity → update the page-local cart indicator and show a local confirmation. No inventory is reserved.
-6. Product Details → select category-specific requirements → Check compatibility → show Match, Mismatch, or Unknown results derived from the selected product's structured attributes.
-7. Requirement results → compare deterministic in-stock alternatives from the same category → select an alternative → open that product's own detail route.
-8. Product Details → select a related product → open that product's own detail route.
-9. Product Details → use the category breadcrumb → return to `/new-products/browse` with the category query preserved.
-10. Unknown or malformed product identifier → show a product-not-found state → return to Browse New Products.
+1. Browse New Products â†’ select a product card â†’ open `/new-products/[productId]` for that fixture-backed product.
+2. Product Details â†’ select a gallery thumbnail â†’ update the main image; selecting the main image opens an Escape-dismissible enlarged viewer.
+3. Product Details â†’ select an available variant â†’ update the displayed price and supported stock; unavailable variants remain disabled.
+4. Product Details â†’ decrease or increase quantity â†’ keep the quantity between one and the selected variant or product stock maximum.
+5. Product Details â†’ Add to prototype cart â†’ validate stock and quantity â†’ update the page-local cart indicator and show a local confirmation. No inventory is reserved.
+6. Product Details â†’ select category-specific requirements â†’ Check compatibility â†’ show Match, Mismatch, or Unknown results derived from the selected product's structured attributes.
+7. Requirement results â†’ compare deterministic in-stock alternatives from the same category â†’ select an alternative â†’ open that product's own detail route.
+8. Product Details â†’ select a related product â†’ open that product's own detail route.
+9. Product Details â†’ use the category breadcrumb â†’ return to `/new-products/browse` with the category query preserved.
+10. Unknown or malformed product identifier â†’ show a product-not-found state â†’ return to Browse New Products.
 
 The Purchase Confidence Summary reports listing completeness, fixture-backed seller verification, stock-timestamp availability, and supplied purchase terms. It does not use a percentage, safety score, inferred rating, or guarantee. Reviews are explicitly unavailable because the current fixtures do not provide review data. Store pages, persistent/shared cart state, checkout, payments, real stock updates, real seller verification, server-backed recommendations, and server-backed reviews remain backend or future frontend work.
 
 - Group 04 validation (2026-10-25): `npm run typecheck`, `npm run lint`, and `npm run build` passed. The production build generated the dynamic `/new-products/[productId]` route using the environment's WASM SWC fallback.
 - Runtime HTTP checks returned 200 for two distinct product slugs, the browse route, and the intentional product-not-found experience. Automated viewport screenshots were not available because no browser automation package is installed in this environment; responsive rules were reviewed for the required 360 px, 390 px, tablet, 1024 px, and desktop breakpoints.
 
-## Group 05 — Seller Listing Workflows
+## Group 05 â€” Seller Listing Workflows
 
-1. `/new-products/sell/new` → enter partial listing data → Save draft → store a development-only draft in browser storage. Reloading restores supported text, pricing, attributes, variants, and policy data; selected local image files must be chosen again.
-2. Create Listing → Preview listing → inspect the current unsaved form state in an accessible modal → close and continue editing without losing values.
-3. Create Listing → Publish demo listing → validate required fields, image presence, category attributes, price, quantity, and variants → store a browser-local `published-demo` record and show an explicitly local confirmation.
-4. Invalid publication → show a focusable error summary plus field-level messages → preserve all entered values for correction.
-5. `/new-products/sell/[productId]/edit` → resolve a fixture ID/slug or locally stored ID → prepopulate the same shared form → save changes without changing the identifier.
-6. Create/Edit → change category → remove incompatible structured attributes and render the fields used by the Group 04 requirement checker.
-7. Create/Edit → select valid JPEG, PNG, or WebP files up to 5 MB each and five images total → preview locally → change the primary image or remove an image. Files are not uploaded and object URLs are not persisted.
-8. Create/Edit with unsaved changes → Cancel or close/reload → receive discard confirmation; saved drafts are not erased by cancellation.
-9. Unknown edit identifier → show a useful listing-not-found state → return to New Product browsing.
+1. `/new-products/sell/new` â†’ enter partial listing data â†’ Save draft â†’ store a development-only draft in browser storage. Reloading restores supported text, pricing, attributes, variants, and policy data; selected local image files must be chosen again.
+2. Create Listing â†’ Preview listing â†’ inspect the current unsaved form state in an accessible modal â†’ close and continue editing without losing values.
+3. Create Listing â†’ Publish demo listing â†’ validate required fields, image presence, category attributes, price, quantity, and variants â†’ store a browser-local `published-demo` record and show an explicitly local confirmation.
+4. Invalid publication â†’ show a focusable error summary plus field-level messages â†’ preserve all entered values for correction.
+5. `/new-products/sell/[productId]/edit` â†’ resolve a fixture ID/slug or locally stored ID â†’ prepopulate the same shared form â†’ save changes without changing the identifier.
+6. Create/Edit â†’ change category â†’ remove incompatible structured attributes and render the fields used by the Group 04 requirement checker.
+7. Create/Edit â†’ select valid JPEG, PNG, or WebP files up to 5 MB each and five images total â†’ preview locally â†’ change the primary image or remove an image. Files are not uploaded and object URLs are not persisted.
+8. Create/Edit with unsaved changes â†’ Cancel or close/reload â†’ receive discard confirmation; saved drafts are not erased by cancellation.
+9. Unknown edit identifier â†’ show a useful listing-not-found state â†’ return to New Product browsing.
 
 The prototype seller identity is fixed and read-only because authentication and seller eligibility are not implemented. Browser storage is a development aid, not a security or persistence boundary. Locally saved listings do not mutate the server-rendered Group 03 catalogue or Group 04 product-detail data; authenticated ownership checks, permanent uploads, catalogue publication, lifecycle transitions, and backend validation remain future ASP.NET Core responsibilities. Archive/deactivation is omitted because no approved listing lifecycle currently defines that transition.
 
 - Group 05 validation (2026-10-25): `npm run typecheck`, `npm run lint`, and `npm run build` passed. The build generated `/new-products/sell/new` and `/new-products/sell/[productId]/edit`.
 - Runtime checks returned HTTP 200 for create, fixture-backed edit, and invalid-edit URLs. Chrome captures verified the desktop form layout and the responsive seller layout; the CSS provides explicit 360 px and 390 px width containment, single-column fields, touch-sized controls, and non-sticky mobile actions.
 
-## Shared Personal Dashboard — USER-01
+## Shared Personal Dashboard â€” USER-01
 
-## Group 06 — Product Listing Quality Check
+## Group 06 â€” Product Listing Quality Check
 
 1. Open an existing listing editor and select Quality check to open `/new-products/sell/[productId]/quality`.
 2. The page resolves a browser-local listing first, then a fixture-backed product. `/new-products/sell/demo-quality/quality` supplies the intentionally incomplete mixed-state demonstration listing.
@@ -317,31 +317,31 @@ The prototype seller identity is fixed and read-only because authentication and 
 
 The desktop summary is sticky beside the checklist. At phone widths the summary becomes static and is placed before the checklist, while attribute rows collapse without horizontal document scrolling.
 
-1. Open `/dashboard` → review the shared-account welcome, locality, and account status without fabricated backend counts.
-2. Select Explore marketplace → continue to the shared four-mode marketplace.
-3. Select Add a new product → continue to the existing browser-local New Product listing prototype.
-4. Review task and donation actions → see that they are unavailable because those workflows are not implemented, not because Seller Center is incomplete.
-5. Review Seller Center → see separate Not started / Not configured states and disabled future setup, category, and storefront controls with an explanation.
+1. Open `/dashboard` â†’ review the shared-account welcome, locality, and account status without fabricated backend counts.
+2. Select Explore marketplace â†’ continue to the shared four-mode marketplace.
+3. Select Add a new product â†’ continue to the existing browser-local New Product listing prototype.
+4. Review task and donation actions â†’ see that they are unavailable because those workflows are not implemented, not because Seller Center is incomplete.
+5. Review Seller Center â†’ see separate Not started / Not configured states and disabled future setup, category, and storefront controls with an explanation.
 
 Seller Center setup is implemented at `/dashboard/seller-center/setup`, and New Product category configuration is implemented at `/dashboard/seller-center/new-products/categories`. The future Reuse configuration route `/dashboard/seller-center/reuse/categories` remains deliberately unimplemented. The approved public New Product taxonomy remains separate from seller-specific category enablement.
 
 ### Group 05 Seller Center workflow
 
-1. `/dashboard` → NPM-04A Seller Profile Setup → authenticate through the frontend test session and complete the four-step New Product seller profile.
-2. Personal and contact information → choose Individual or Company / Business and enter the applicable owner, email, phone, and conditional business details. Email verification will integrate with backend authentication later; there is no separate email or phone verification step in this workflow.
-3. Private identity → enter a format-checked CNIC and stage separate front/back images in memory. CNIC values, file names, previews, and object URLs are not persisted. A successful submission stores only the non-sensitive fact that the profile was completed.
-4. Store, delivery, returns, payment, and agreements → enter the public store details and preferences required for the New Product selling experience.
-5. Review → the frontend validates the applicable fields, saves only non-sensitive prototype state, displays successful profile completion, and enables Continue to Category Setup. It does not claim official identity verification or a backend database write.
-6. NPM-04B Category Configuration → enable at least one of the 23 New Product parent categories and configure optional subcategories and attributes. No category controls are duplicated in NPM-04A.
-7. NPM-04 Create Listing → require both a completed seller profile and at least one configured category; route to the specific missing setup step when either requirement is absent.
-8. NPM-05 Edit Listing → use the same eligibility rule while preserving the existing listing and its saved category data.
+1. `/dashboard` â†’ NPM-04A Seller Profile Setup â†’ authenticate through the frontend test session and complete the four-step New Product seller profile.
+2. Personal and contact information â†’ choose Individual or Company / Business and enter the applicable owner, email, phone, and conditional business details. Email verification will integrate with backend authentication later; there is no separate email or phone verification step in this workflow.
+3. Private identity â†’ enter a format-checked CNIC and stage separate front/back images in memory. CNIC values, file names, previews, and object URLs are not persisted. A successful submission stores only the non-sensitive fact that the profile was completed.
+4. Store, delivery, returns, payment, and agreements â†’ enter the public store details and preferences required for the New Product selling experience.
+5. Review â†’ the frontend validates the applicable fields, saves only non-sensitive prototype state, displays successful profile completion, and enables Continue to Category Setup. It does not claim official identity verification or a backend database write.
+6. NPM-04B Category Configuration â†’ enable at least one of the 23 New Product parent categories and configure optional subcategories and attributes. No category controls are duplicated in NPM-04A.
+7. NPM-04 Create Listing â†’ require both a completed seller profile and at least one configured category; route to the specific missing setup step when either requirement is absent.
+8. NPM-05 Edit Listing â†’ use the same eligibility rule while preserving the existing listing and its saved category data.
 9. Reuse seller setup remains outside this workflow, and Task & Soft Skills actions remain independent from Seller Center eligibility.
 
 Seller setup uses browser local storage for non-sensitive prototype state and is not backend persistence. Branding previews, full CNIC numbers, and CNIC documents are memory-only. The current session and route checks are frontend testing aids, not server authorization; authenticated ownership, email verification, and private object storage must be enforced by the ASP.NET Core/Supabase boundary when implemented.
 
 - Group 05 seller-foundation validation (2026-10-25): `npm run typecheck`, `npm run lint`, and `npm run build` passed. The production build generated both Seller Center routes plus the existing create/edit routes.
 - Runtime HTTP checks returned 200 for `/dashboard`, both Seller Center routes, create listing, fixture-backed edit listing, New Product landing/browse, and login.
-- Automated browser interaction and screenshots were not run in this pass. Local-storage setup, category selection, and form validation require final interactive review at 360 × 740, 390 × 844, tablet, and desktop widths.
+- Automated browser interaction and screenshots were not run in this pass. Local-storage setup, category selection, and form validation require final interactive review at 360 Ã— 740, 390 Ã— 844, tablet, and desktop widths.
 
 ### Category configuration interaction refinements
 
@@ -350,38 +350,38 @@ Seller setup uses browser local storage for non-sensitive prototype state and is
 - Selecting a predefined or custom subcategory adds its associated fields automatically; these use the orange subcategory state and remain individually removable.
 - Custom parent categories persist into the category rail and can be deleted with confirmation. Custom subcategories and reusable custom attributes are supported through the same browser-local seller configuration.
 - Attribute preview controls are inferred from field meaning, including date, numeric, yes/no, general text, and a 30-option colour selector with `Other`.
-- Create/Edit Listing reads the seller's configured parent fields, selected optional fields, configured subcategories, and a maximum of 20 comma-separated search keywords. Keyword validation requires 1–20 characters, an alphanumeric first character, and rejects decimal-only values.
+- Create/Edit Listing reads the seller's configured parent fields, selected optional fields, configured subcategories, and a maximum of 20 comma-separated search keywords. Keyword validation requires 1â€“20 characters, an alphanumeric first character, and rejects decimal-only values.
 
 - Alignment validation (2026-10-25): `npm run typecheck`, `npm run lint`, and `npm run build` passed; the production build generated `/dashboard` and preserved all existing auth, public, and New Product routes.
 - Runtime HTTP checks returned 200 for `/dashboard`, `/new-products`, an approved empty-category browse query, a product detail route, `/auth/login`, `/marketplace`, and `/discover`.
-- Automated Chrome captures were attempted at 360 × 740, 390 × 844, and desktop widths, but this environment's Chrome GPU process exited before producing images. The dashboard includes explicit single-column phone rules, shrinkable grid children, bounded content, and touch-sized controls; a final interactive browser inspection remains recommended.
+- Automated Chrome captures were attempted at 360 Ã— 740, 390 Ã— 844, and desktop widths, but this environment's Chrome GPU process exited before producing images. The dashboard includes explicit single-column phone rules, shrinkable grid children, bounded content, and touch-sized controls; a final interactive browser inspection remains recommended.
 # Group 07 seller workflows
 
-Public discovery follows `Product Discovery → Seller Storefront (/stores/[storeId]) → Store Products → Product Details (/new-products/[productId])`. Storefront categories come only from that store's visible products. The public view uses a safe mapping that excludes identity documents and private verification data.
+Public discovery follows `Product Discovery â†’ Seller Storefront (/stores/[storeId]) â†’ Store Products â†’ Product Details (/new-products/[productId])`. Storefront categories come only from that store's visible products. The public view uses a safe mapping that excludes identity documents and private verification data.
 
-Seller operations follow `Personal Dashboard (/dashboard) → New Product Seller Dashboard (/dashboard/new-products) → Relevant Seller Action`. Profile setup remains at `/dashboard/seller-center/setup`; New Product category configuration remains at `/dashboard/seller-center/new-products/categories`; listing creation remains at `/new-products/sell/new`; product management, import/export, activity history, and promotion management are available from their approved dashboard routes. Orders and analytics remain disabled until their approved pages exist.
+Seller operations follow `Personal Dashboard (/dashboard) â†’ New Product Seller Dashboard (/dashboard/new-products) â†’ Relevant Seller Action`. Profile setup remains at `/dashboard/seller-center/setup`; New Product category configuration remains at `/dashboard/seller-center/new-products/categories`; listing creation remains at `/new-products/sell/new`; product management, import/export, activity history, and promotion management are available from their approved dashboard routes. Orders and analytics remain disabled until their approved pages exist.
 
-Listing management follows `Seller Dashboard → Manage Products (/dashboard/new-products/products) → Search/filter/sort → Select current-page records → Dedicated NPM-10 preview → Explicit confirmation → Local result`. Sellers can edit and quality-check records through the existing listing routes, view only publicly active products, set price or quantity, deactivate or archive eligible active listings, and export selected non-sensitive product fields to CSV. Product activity history, duplication, configured batch rules, NPM-11 history/rollback, and full NPM-12 import/export remain unavailable.
+Listing management follows `Seller Dashboard â†’ Manage Products (/dashboard/new-products/products) â†’ Search/filter/sort â†’ Select current-page records â†’ Dedicated NPM-10 preview â†’ Explicit confirmation â†’ Local result`. Sellers can edit and quality-check records through the existing listing routes, view only publicly active products, set price or quantity, deactivate or archive eligible active listings, and export selected non-sensitive product fields to CSV. Product activity history, duplication, configured batch rules, NPM-11 history/rollback, and full NPM-12 import/export remain unavailable.
 
-The dedicated safe-operation workflow is `NPM-09 Selection → Operation Configuration → NPM-10 Preview (/dashboard/new-products/bulk-preview) → Current-state Validation → Final Confirmation → Local Execution → Result Feedback`. Pending operations use seller-bound session storage rather than URL snapshots. NPM-10 recalculates eligibility from current records, identifies stale previews, requires refresh and a new review, preserves excluded records unchanged, prevents duplicate local execution by operation ID, and records completed results for NPM-11. Cancellation clears the pending operation without modifying listings.
+The dedicated safe-operation workflow is `NPM-09 Selection â†’ Operation Configuration â†’ NPM-10 Preview (/dashboard/new-products/bulk-preview) â†’ Current-state Validation â†’ Final Confirmation â†’ Local Execution â†’ Result Feedback`. Pending operations use seller-bound session storage rather than URL snapshots. NPM-10 recalculates eligibility from current records, identifies stale previews, requires refresh and a new review, preserves excluded records unchanged, prevents duplicate local execution by operation ID, and records completed results for NPM-11. Cancellation clears the pending operation without modifying listings.
 
-Operation history and rollback follows `NPM-09 Product Selection → NPM-10 Preview → Final Confirmation → Bulk Operation Execution → NPM-11 Operation History (/dashboard/new-products/activity) → View Details → Rollback Assessment → Rollback Preview → Confirmation → Restoration → Rollback Result`. NPM-10 records field-level before/after values for successful mutations. NPM-11 restores only an affected field whose current value still matches the recorded after-state; newer affected-field changes, missing products, original skips, exports, and already-restored changes are excluded. Partial rollbacks remain explicit, the original record stays intact, and each rollback creates a linked history entry.
+Operation history and rollback follows `NPM-09 Product Selection â†’ NPM-10 Preview â†’ Final Confirmation â†’ Bulk Operation Execution â†’ NPM-11 Operation History (/dashboard/new-products/activity) â†’ View Details â†’ Rollback Assessment â†’ Rollback Preview â†’ Confirmation â†’ Restoration â†’ Rollback Result`. NPM-10 records field-level before/after values for successful mutations. NPM-11 restores only an affected field whose current value still matches the recorded after-state; newer affected-field changes, missing products, original skips, exports, and already-restored changes are excluded. Partial rollbacks remain explicit, the original record stays intact, and each rollback creates a linked history entry.
 
-Product import follows `Select CSV/XLSX File → Parse File → Map Columns → Validate Data → Review Row Errors → Preview Import → Confirm Import → Create Draft Listings → Import Result`. Files are limited to 5 MB and 500 data rows. Required listing fields reuse the manual listing validator; seller-enabled categories, configured subcategories and selected category attributes are checked separately. Existing and in-file SKU conflicts are excluded, invalid rows are never created, and imported records enter the normal listing service as drafts without automatic publication.
+Product import follows `Select CSV/XLSX File â†’ Parse File â†’ Map Columns â†’ Validate Data â†’ Review Row Errors â†’ Preview Import â†’ Confirm Import â†’ Create Draft Listings â†’ Import Result`. Files are limited to 5 MB and 500 data rows. Required listing fields reuse the manual listing validator; seller-enabled categories, configured subcategories and selected category attributes are checked separately. Existing and in-file SKU conflicts are excluded, invalid rows are never created, and imported records enter the normal listing service as drafts without automatic publication.
 
-Product export follows `Choose Filters → Select CSV/XLSX → Review Record Count → Generate File → Download`. Exports are limited to the current seller's managed listings and include product fields only. Spreadsheet-formula prefixes are escaped, and seller identity, authentication, verification, payment, and buyer data are excluded.
+Product export follows `Choose Filters â†’ Select CSV/XLSX â†’ Review Record Count â†’ Generate File â†’ Download`. Exports are limited to the current seller's managed listings and include product fields only. Spreadsheet-formula prefixes are escaped, and seller identity, authentication, verification, payment, and buyer data are excluded.
 
-Promotion management follows `Create Promotion → Configure Discount → Select Products/Categories → Set Dates → Preview → Conflict Check → Resolve Conflicts → Save → Active or Scheduled`. Editing repeats validation, price preview, and conflict checking. Deactivation requires confirmation, preserves the record, and immediately returns eligible displays to their original prices.
+Promotion management follows `Create Promotion â†’ Configure Discount â†’ Select Products/Categories â†’ Set Dates â†’ Preview â†’ Conflict Check â†’ Resolve Conflicts â†’ Save â†’ Active or Scheduled`. Editing repeats validation, price preview, and conflict checking. Deactivation requires confirmation, preserves the record, and immediately returns eligible displays to their original prices.
 
 Disabled takes precedence over the date-derived status; future promotions are scheduled, promotions inside the inclusive start/end days are active, and passed end dates are expired. Product and category selections use inclusive OR applicability. Conflicts require both a shared eligible product and overlapping effective dates, covering product/product, category/category, and product/category cases. Enabled conflicts cannot be saved or applied. Percentage and fixed discounts share one rounded-PKR calculation across NPM-13, NPM-09, and NPM-07, while the managed listing price remains unchanged.
 
-The NPM-14 seller flow is `Demo Checkout Order Record → Seller Orders List → Order Details → Supported Status Update → Completion`. The shared order service accepts checkout-created records, preserves product names, images, categories, quantities, unit prices, promotion information, totals, policy text, and buyer references as immutable purchase-time snapshots, then scopes reads by the current seller name and store-bound order identifier. The current application has no checkout route, persistent cart, or buyer order page, so it creates no seed orders; the seller page displays an honest empty state until checkout calls the shared creation boundary.
+The NPM-14 seller flow is `Demo Checkout Order Record â†’ Seller Orders List â†’ Order Details â†’ Supported Status Update â†’ Completion`. The shared order service accepts checkout-created records, preserves product names, images, categories, quantities, unit prices, promotion information, totals, policy text, and buyer references as immutable purchase-time snapshots, then scopes reads by the current seller name and store-bound order identifier. The current application has no checkout route, persistent cart, or buyer order page, so it creates no seed orders; the seller page displays an honest empty state until checkout calls the shared creation boundary.
 
-Supported seller transitions are `Pending → Confirmed → Processing → Completed`, with cancellation from Pending or Confirmed. Cancellation preserves the order and history and explicitly records that inventory was not restored because checkout never reserved stock. Existing buyer-submitted return records can transition `Return Requested → Return Approved / Return Rejected`, and approved returns can be recorded as Returned. Rejection requires a seller decision reason. The seller cannot submit a return pretending to be the buyer; buyer-side return creation remains unavailable until an authorized buyer order surface exists.
+Supported seller transitions are `Pending â†’ Confirmed â†’ Processing â†’ Completed`, with cancellation from Pending or Confirmed. Cancellation preserves the order and history and explicitly records that inventory was not restored because checkout never reserved stock. Existing buyer-submitted return records can transition `Return Requested â†’ Return Approved / Return Rejected`, and approved returns can be recorded as Returned. Rejection requires a seller decision reason. The seller cannot submit a return pretending to be the buyer; buyer-side return creation remains unavailable until an authorized buyer order surface exists.
 
-Every successful state change appends an actor, timestamp, previous status, new status, and optional note. Important updates require confirmation and revalidate the expected current state to avoid silently overwriting a newer browser-local change. Completed means a manual demo workflow state, not carrier-confirmed delivery. Payment state remains “no real payment collected”; refunds, banking, shipment tracking, inventory reservation, and inventory restoration are not implemented.
+Every successful state change appends an actor, timestamp, previous status, new status, and optional note. Important updates require confirmation and revalidate the expected current state to avoid silently overwriting a newer browser-local change. Completed means a manual demo workflow state, not carrier-confirmed delivery. Payment state remains â€œno real payment collectedâ€; refunds, banking, shipment tracking, inventory reservation, and inventory restoration are not implemented.
 
-Return insights follow `NPM-14 Return Request → Structured Reason Recording → Seller Return Review → NPM-15 Return Insights`. Approved reasons are Wrong Size, Compatibility Issue, Description Mismatch, Wrong Product, Damaged Product, Quality Issue, Missing Feature, Changed Mind, and Other. Unknown or legacy values remain visible as Unclassified and are excluded from the categorized-reason percentage denominator.
+Return insights follow `NPM-14 Return Request â†’ Structured Reason Recording â†’ Seller Return Review â†’ NPM-15 Return Insights`. Approved reasons are Wrong Size, Compatibility Issue, Description Mismatch, Wrong Product, Damaged Product, Quality Issue, Missing Feature, Changed Mind, and Other. Unknown or legacy values remain visible as Unclassified and are excluded from the categorized-reason percentage denominator.
 
 NPM-15 reads distinct seller-owned return requests from the shared order store and uses return-request timestamps for 7-, 30-, 90-day, current-year, and all-time filters. Reason share is `requests for reason / categorized requests`; request counts and requested quantities remain separately labeled. Product and category aggregation uses historical order-item snapshots, so current listing edits do not rewrite evidence. Comparable purchase cohorts and completed return windows are unavailable, so the page does not publish return rates.
 
@@ -391,55 +391,55 @@ Purchase failures remain separate from returns. Because the application records 
 
 ## TROVE (New Product Marketplace) frontend integration verification
 
-## Group 24 — Task landing and browsing
+## Group 24 â€” Task landing and browsing
 
 TSM-01 is available at `/tasks` and TSM-02 at `/tasks/browse`. The landing page uses the shared public shell and routes task-specific search into Browse Tasks. Category links use normalized URL state, recent ordering uses fixture timestamps, open opportunities exclude closed and expired records, and locality is explicitly described as owner context rather than an on-site requirement.
 
 Browse Tasks supports shareable `q`, `category`, `skills`, `status`, `budget`, `deadline`, `arrangement`, `locality`, and `sort` parameters. Unsupported values fall back safely. Search covers task title, description, category, skills, and owner display name; filtering and sorting are deterministic and reset Load More pagination. Mobile filters use a dismissible sheet with a scrim, close control, Escape handling, focus placement, Clear, and Apply actions. Typed frontend fixtures and published browser-local authored tasks supply the catalogue; no API, rating, verification, or recommendation data is implied.
 
-Every task card preserves the `/tasks/[taskId]` TSM-03 contract. Post a Task routes authenticated frontend sessions to `/tasks/new`; proposals, server authorization, file storage, and remote persistent task data remain future dependencies. Responsive browser smoke verification covers 360 × 740, 390 × 844, and 1280 × 900.
+Every task card preserves the `/tasks/[taskId]` TSM-03 contract. Post a Task routes authenticated frontend sessions to `/tasks/new`; proposals, server authorization, file storage, and remote persistent task data remain future dependencies. Responsive browser smoke verification covers 360 Ã— 740, 390 Ã— 844, and 1280 Ã— 900.
 
 TSM-03 is implemented at `/tasks/[taskId]` and resolves both stable fixture IDs and slugs. Group 24 View Task actions open a full opportunity brief containing publication context, description, skills, expected deliverable, requirements, submission expectations, compensation, deadline, remote arrangement, and permitted owner identity/locality. Open tasks expose the protected `/tasks/[taskId]/propose` workflow; reviewing, in-progress, closed, and expired tasks explain why ordinary proposals are unavailable. Browser-local submitted proposal counts are derived when records exist; ratings, reviews, verification, and unsupported activity metrics remain omitted.
 
-The frontend session identifies a fixture owner only when its display name exactly matches the task owner. Invalid identifiers render a recoverable Task unavailable page, and route loading reserves the two-column layout. Browser verification covers open, closed, expired, invalid-ID, mobile overflow, and ID/slug resolution at 360 × 740, 390 × 844, and 1280 × 900. Proposal submission/management, backend ownership enforcement, workroom, and deliverable submission remain future work.
+The frontend session identifies a fixture owner only when its display name exactly matches the task owner. Invalid identifiers render a recoverable Task unavailable page, and route loading reserves the two-column layout. Browser verification covers open, closed, expired, invalid-ID, mobile overflow, and ID/slug resolution at 360 Ã— 740, 390 Ã— 844, and 1280 Ã— 900. Proposal submission/management, backend ownership enforcement, workroom, and deliverable submission remain future work.
 
-## Group 26 — Task creation and editing
+## Group 26 â€” Task creation and editing
 
-TSM-04 is implemented at `/tasks/new` and TSM-05 at `/tasks/[taskId]/edit` through one shared authoring form. The category catalogue contains 40 grouped task types and renders only the selected category’s structured fields; changing a populated category requires confirmation before those specialized values are cleared. A custom-category path remains available. Common fields cover description, skill tags, deliverable, capability, experience, deadline, duration, submission expectations, fixed/hourly PKR compensation, and conditions.
+TSM-04 is implemented at `/tasks/new` and TSM-05 at `/tasks/[taskId]/edit` through one shared authoring form. The category catalogue contains 40 grouped task types and renders only the selected categoryâ€™s structured fields; changing a populated category requires confirmation before those specialized values are cleared. A custom-category path remains available. Common fields cover description, skill tags, deliverable, capability, experience, deadline, duration, submission expectations, fixed/hourly PKR compensation, and conditions.
 
-Create mode supports browser-local drafts, automatic restoration of the latest account-owned draft, reusable task-card and full-detail preview, validation summary links, and inline errors. Published local tasks join task browsing and task-detail resolution without appearing while still in draft. Edit mode requires an exact frontend-session owner match and an open lifecycle state, preserves stable IDs and slugs, and provides Save Changes, Preview, Cancel, and confirmed Close Task actions. Supporting files are page-memory-only and are explicitly not uploaded or persisted. Server authorization, remote persistence, object storage, and irreversible production lifecycle enforcement remain backend work. Browser verification covers authoring at 360 × 740, 390 × 844, and 1280 × 900, including draft restoration, preview, publish, owner edit access, and closure.
+Create mode supports browser-local drafts, automatic restoration of the latest account-owned draft, reusable task-card and full-detail preview, validation summary links, and inline errors. Published local tasks join task browsing and task-detail resolution without appearing while still in draft. Edit mode requires an exact frontend-session owner match and an open lifecycle state, preserves stable IDs and slugs, and provides Save Changes, Preview, Cancel, and confirmed Close Task actions. Supporting files are page-memory-only and are explicitly not uploaded or persisted. Server authorization, remote persistence, object storage, and irreversible production lifecycle enforcement remain backend work. Browser verification covers authoring at 360 Ã— 740, 390 Ã— 844, and 1280 Ã— 900, including draft restoration, preview, publish, owner edit access, and closure.
 
-## Group 27 — Task proposals and personal task lists
+## Group 27 â€” Task proposals and personal task lists
 
 TSM-06 is implemented at `/tasks/[taskId]/propose`. One normalized proposal record references the related task ID and stores solver identity, approach, optional experience/examples, proposed completion date, optional PKR compensation, timestamps, status, and latest deterministic update. Supported statuses are Draft, Pending, Accepted, Rejected, Withdrawn, and Completed. The frontend currently creates Draft and Pending records and can transition Pending to Withdrawn; later owner-review and work groups own acceptance, rejection, selection, and completion transitions.
 
 Eligibility is centralized in the proposal service: the user must be signed in, the task must exist and remain open before its deadline, the user cannot own the task, and a submitted proposal for the same solver/task prevents a duplicate. Drafts are browser-local, restored on return, excluded from submitted counts and My Proposals, and become the submitted record without changing identity. Valid submission requires a meaningful approach, a future completion date no later than the task deadline, and positive PKR compensation. Successful submission routes to `/dashboard/tasks/proposals` with honest success feedback.
 
-TSM-07 is implemented at `/dashboard/tasks/posted`. It resolves tasks from the current frontend account, derives Draft, Published, Receiving Proposals, Under Review, In Progress, Completed, and Closed/Expired summary counts, and derives proposal counts from submitted proposal records. Desktop uses a semantic comparison table and mobile uses management cards. Selected solver remains “Not selected” unless an accepted proposal record genuinely exists. Review Proposals and View Work Progress use future route contracts only when relevant; their workflows are not implemented here.
+TSM-07 is implemented at `/dashboard/tasks/posted`. It resolves tasks from the current frontend account, derives Draft, Published, Receiving Proposals, Under Review, In Progress, Completed, and Closed/Expired summary counts, and derives proposal counts from submitted proposal records. Desktop uses a semantic comparison table and mobile uses management cards. Selected solver remains â€œNot selectedâ€ unless an accepted proposal record genuinely exists. Review Proposals and View Work Progress use future route contracts only when relevant; their workflows are not implemented here.
 
-TSM-08 is implemented at `/dashboard/tasks/proposals` with optional `status=pending|accepted|rejected|withdrawn|historical`. It shows only the current solver’s submitted records, resolves title and owner from the related task, and displays the actual submission date, proposed completion, proposed compensation, status, and latest supported update. A read-only dialog exposes the submitted content. Only Pending proposals can be withdrawn, using an accessible confirmation; withdrawal does not change the task. Review/selection, workroom, messaging, submission, revision, and completion remain future groups.
+TSM-08 is implemented at `/dashboard/tasks/proposals` with optional `status=pending|accepted|rejected|withdrawn|historical`. It shows only the current solverâ€™s submitted records, resolves title and owner from the related task, and displays the actual submission date, proposed completion, proposed compensation, status, and latest supported update. A read-only dialog exposes the submitted content. Only Pending proposals can be withdrawn, using an accessible confirmation; withdrawal does not change the task. Review/selection, workroom, messaging, submission, revision, and completion remain future groups.
 
-All Group 27 writes use browser local storage and frontend-session authorization. No API, database transaction, server constraint, payment, or remote file storage is claimed. Browser verification covers 360 × 740, 390 × 844, 768 × 900, 1280 × 800, and 1440 × 900 across all three routes, including draft restoration, submit, duplicate/owner/closed/expired blocking, current-user scoping, proposal counts, filters, proposal inspection, withdrawal, and horizontal-overflow checks.
+All Group 27 writes use browser local storage and frontend-session authorization. No API, database transaction, server constraint, payment, or remote file storage is claimed. Browser verification covers 360 Ã— 740, 390 Ã— 844, 768 Ã— 900, 1280 Ã— 800, and 1440 Ã— 900 across all three routes, including draft restoration, submit, duplicate/owner/closed/expired blocking, current-user scoping, proposal counts, filters, proposal inspection, withdrawal, and horizontal-overflow checks.
 
-## Group 28 — Proposal review and solver selection
+## Group 28 â€” Proposal review and solver selection
 
 TSM-09 is implemented at `/dashboard/tasks/posted/[taskId]/proposals`. The route resolves the current frontend session before loading private proposal records and permits access only to the exact task owner. Submitted proposals can be filtered and inspected without scores, recommendations, or automatic ranking. The owner can manually reject a pending proposal or confirm one solver; selection accepts exactly one proposal, rejects the remaining pending proposals, records the selected proposal, solver, and time on the browser-local task override, and moves the task to Solver Selected. Revalidation prevents a stale or repeated selection from replacing an existing solver.
 
 The selected task exposes `View Work Progress` into TSM-10. Group 28 uses deterministic browser-local services and frontend-session identity only; it is not a server transaction or production authorization boundary.
 
-## Group 29 — Task workroom and execution
+## Group 29 â€” Task workroom and execution
 
 TSM-10 is implemented at `/dashboard/tasks/work/[taskId]`. Direct route access is limited to the exact task owner or the accepted proposal's solver. Unknown tasks, unrelated accounts, and tasks without a selected solver receive distinct safe states; private scope and submission information is not rendered to unrelated accounts. The same account can be an owner on one task and a solver on another because the role is derived relative to the requested task.
 
 The workroom combines the original task brief and requirements with the accepted proposal's approach, completion date, experience, and proposed compensation. It displays the actual deadline, expected deliverable, a compact lifecycle view, chronological submission history, revision history, and meaningful stored activity events. It does not add chat, fake progress percentages, time tracking, project boards, meetings, payments, or invented activity.
 
-Lifecycle permissions are centralized in `task-workroom.ts`. The selected solver receives a TSM-11 route link for Submit Work while the task is Solver Selected, In Progress, or Revision; the detailed submission form is intentionally not implemented in Group 29. For a stored Submitted record, the owner can request a specific revision (`Submitted → Revision`) or accept the submission (`Submitted → Completed`). Acceptance and completion are one authoritative prototype transition because the current approved lifecycle defines no separate accepted-task state. The owner can cancel active selected/in-progress/revision work after confirmation (`→ Cancelled`); existing agreement, submissions, revisions, and activity remain readable. Completed, cancelled, and closed workrooms are read-only. No payment action is implied.
+Lifecycle permissions are centralized in `task-workroom.ts`. The selected solver receives a TSM-11 route link for Submit Work while the task is Solver Selected, In Progress, or Revision; the detailed submission form is intentionally not implemented in Group 29. For a stored Submitted record, the owner can request a specific revision (`Submitted â†’ Revision`) or accept the submission (`Submitted â†’ Completed`). Acceptance and completion are one authoritative prototype transition because the current approved lifecycle defines no separate accepted-task state. The owner can cancel active selected/in-progress/revision work after confirmation (`â†’ Cancelled`); existing agreement, submissions, revisions, and activity remain readable. Completed, cancelled, and closed workrooms are read-only. No payment action is implied.
 
 Workroom records use typed browser-local storage with one service-level transition writing the task lifecycle and execution record. The current frontend cannot provide database transactions, server concurrency constraints, permanent file storage, or real authorization; those remain ASP.NET Core/Supabase dependencies. My Posted Tasks, My Proposals, Review Proposals, and Task Details use the expanded lifecycle and link to the canonical workroom route where eligible.
 
-Group 29 verification (2026-11-04): `npm run typecheck`, `npm run lint`, and `npm run build` passed. The production build used Next's WASM SWC fallback because the local native Windows binary could not load. Chrome browser checks passed for owner, selected solver, unrelated account, no-solver and invalid-task states, revision, acceptance/completion, role action separation, dialog fit, and horizontal overflow at 360 × 740, 390 × 844, 768 × 900, 1280 × 800, and 1440 × 900.
+Group 29 verification (2026-11-04): `npm run typecheck`, `npm run lint`, and `npm run build` passed. The production build used Next's WASM SWC fallback because the local native Windows binary could not load. Chrome browser checks passed for owner, selected solver, unrelated account, no-solver and invalid-task states, revision, acceptance/completion, role action separation, dialog fit, and horizontal overflow at 360 Ã— 740, 390 Ã— 844, 768 Ã— 900, 1280 Ã— 800, and 1440 Ã— 900.
 
-## Group 30 — Work submission and task history
+## Group 30 â€” Work submission and task history
 
 TSM-11 is implemented at `/dashboard/tasks/work/[taskId]/submit`. Direct access resolves the authenticated account against the accepted proposal and renders the active form only for the selected solver while the shared workroom is Solver Selected, In Progress, or Revision. Owners and unrelated accounts cannot submit through the route. Submitted, Completed, Cancelled, and Closed tasks show lifecycle-specific read-only guidance instead of an active form.
 
@@ -451,15 +451,15 @@ TSM-12 is implemented at `/dashboard/tasks/work/[taskId]/history`. It applies th
 
 TSM-10 now links to Submit Work and View Full History and reads the shared Group 30 submission/history components. TSM-07, TSM-08, TSM-09, and TSM-03 continue to derive lifecycle state from the same authored task and accepted proposal records, while private deliverable contents remain restricted to execution routes.
 
-Group 30 verification (2026-11-05): `npm run typecheck`, `npm run lint`, and `npm run build` passed. Chrome checks covered first submission, required-field and HTTPS validation, rapid duplicate activation, owner/third-party access denial, revision context and version-two resubmission, revision resolution, history consistency, submission detail, completed read-only history, and horizontal overflow at 360 × 740, 390 × 844, 768 × 900, 1280 × 800, and 1440 × 900.
+Group 30 verification (2026-11-05): `npm run typecheck`, `npm run lint`, and `npm run build` passed. Chrome checks covered first submission, required-field and HTTPS validation, rapid duplicate activation, owner/third-party access denial, revision context and version-two resubmission, revision resolution, history consistency, submission detail, completed read-only history, and horizontal overflow at 360 Ã— 740, 390 Ã— 844, 768 Ã— 900, 1280 Ã— 800, and 1440 Ã— 900.
 
 Published browser-local listings now flow through seller management, the public store, catalogue search, and product detail without duplicating fixture state. Drafts stay private, edits propagate to public discovery, active promotions affect public prices, and store branding survives reloads. A development-only route at `/dashboard/new-products/test-data` loads or resets a clearly labelled deterministic dataset; it is not included in production navigation.
 
-Run `npm run test:e2e` from `apps/web` while the local development server is available at `127.0.0.1:3000`. The Chrome journey covers registration and login, controlled seller data, dashboard and listing management, draft exclusion from the storefront, public search and detail navigation, edit propagation, unauthenticated seller-route protection, and horizontal-overflow assertions at 360 × 740 and 390 × 844.
+Run `npm run test:e2e` from `apps/web` while the local development server is available at `127.0.0.1:3000`. The Chrome journey covers registration and login, controlled seller data, dashboard and listing management, draft exclusion from the storefront, public search and detail navigation, edit propagation, unauthenticated seller-route protection, and horizontal-overflow assertions at 360 Ã— 740 and 390 Ã— 844.
 
 ## Buyer-to-seller entry workflow
 
-Registration and login create a normal buyer account only. The personal dashboard and mobile account drawer show `Become a Seller` when no seller intent exists; they never infer seller access from authentication alone. The flow is `Personal Dashboard → Become a Seller (/become-a-seller) → Marketplace Selection`.
+Registration and login create a normal buyer account only. The personal dashboard and mobile account drawer show `Become a Seller` when no seller intent exists; they never infer seller access from authentication alone. The flow is `Personal Dashboard â†’ Become a Seller (/become-a-seller) â†’ Marketplace Selection`.
 
 - New Products records New Product intent, starts NPM-04A, continues through NPM-04B, and unlocks listing creation and the New Product Seller Center only after profile and category completion.
 - Reuse records account-specific interest and shows an honest coming-soon state. It creates no New Product profile and unlocks no seller management route.
@@ -469,7 +469,7 @@ Returning users receive a continuation action computed from their actual seller 
 
 ## TROVE Seller Center navigation
 
-The completed seller journey is `Profile Setup → Category & Attribute Settings → Seller Dashboard`. Category settings save before routing to `/dashboard/new-products`; product creation is intentionally available from the shared Seller Center navigation and dashboard context instead of the category page.
+The completed seller journey is `Profile Setup â†’ Category & Attribute Settings â†’ Seller Dashboard`. Category settings save before routing to `/dashboard/new-products`; product creation is intentionally available from the shared Seller Center navigation and dashboard context instead of the category page.
 
 The workspace sidebar groups Overview; Create, Manage, and Import/Export listings; Orders and Returns; Promotions; Bulk Preview and History; Storefront, Profile, and Category settings; and Add Another Marketplace. The expansion link returns to the existing seller marketplace selection without changing the completed New Product profile. Dashboard-wide quick-action duplication has been removed; the dashboard retains only contextual actions and evidence-backed operational summaries.
 
@@ -496,7 +496,7 @@ RUS-07 displays the related listing and keeps offer, reservation, transaction, a
 
 RUS-08 reserves `/reuse/handover/[transactionId]` for the private inspection and handover workflow. The route requires an authenticated frontend session, but the current prototype has no accepted-offer transition, reservation, Reuse transaction, category checklist template service, checklist instance, evidence upload, schedule, or handover confirmation service. It therefore renders a nondisclosing unavailable state and does not fabricate a transaction, checklist responses, evidence, completion percentage, or handover action. The documented future workflow must resolve and authorize the transaction, load its listing category and checklist instance, preserve Pass/Issue/Not Applicable responses and notes, keep checklist completion separate from handover confirmation, and use the authoritative backend transition for any completion.
 
-RUS-09 is implemented at `/reuse/[itemId]/price-benchmark` and is linked from RUS-03. It resolves the exact published listing and keeps its seller asking price separate from benchmark evidence. A typed frontend service boundary supports available and insufficient results, while the page separately handles listing-not-found and service-failure states. The current service returns insufficient evidence because `apps/api` and `services/analytics` are unscaffolded and the repository contains no completed Reuse transaction dataset. No range, sample count, chart, percentage judgment, confidence score, or comparable record is fabricated. The available-result presentation is reserved for a future backend-authoritative aggregate containing PKR bounds, valid comparable count, comparison dimensions, optional coverage period, method metadata, and limitations. The intended method is the 25th–75th percentile range over valid comparable completed transactions; DEC-005 leaves the minimum evidence threshold unresolved.
+RUS-09 is implemented at `/reuse/[itemId]/price-benchmark` and is linked from RUS-03. It resolves the exact published listing and keeps its seller asking price separate from benchmark evidence. A typed frontend service boundary supports available and insufficient results, while the page separately handles listing-not-found and service-failure states. The current service returns insufficient evidence because `apps/api` and `services/analytics` are unscaffolded and the repository contains no completed Reuse transaction dataset. No range, sample count, chart, percentage judgment, confidence score, or comparable record is fabricated. The available-result presentation is reserved for a future backend-authoritative aggregate containing PKR bounds, valid comparable count, comparison dimensions, optional coverage period, method metadata, and limitations. The intended method is the 25thâ€“75th percentile range over valid comparable completed transactions; DEC-005 leaves the minimum evidence threshold unresolved.
 
 RUS-10 is implemented at `/dashboard/reuse` using the existing frontend session, shared seller-onboarding record, shared seller setup, Reuse listings, and Reuse offers. Access requires the account-owned `reuseInterestSavedAt` permission; no seller ID is accepted from the route or query. Active, draft, and reserved listing counts are derived separately from seller-owned records, and pending offers are scoped by the stored seller email. Completed transactions, average days listed, listing issues, expiry alerts, and reservation/handover activity remain unavailable because their authoritative records, expiry rules, event services, or definitions do not exist. Listing summaries link to RUS-11 filters, and the analytics panel links to RUS-12 while preserving its unavailable metric boundaries. Recent listing records use actual stored listing timestamps and do not claim to be a transaction event feed. The dashboard listens to the shared local listing and offer events so supported counts update from the same prototype sources.
 
@@ -504,14 +504,14 @@ RUS-11 is implemented at `/dashboard/reuse/listings` and connected to RUS-10 sum
 
 RUS-12 is implemented at `/dashboard/reuse/analytics` with the same account-owned Reuse permission and exact owner-email scope as RUS-10 and RUS-11. Its local service derives only traceable evidence from the complete seller-owned browser-local listing set: lifecycle counts, listing-record volume by category, and individual reductions where a later asking-price history entry is lower than the immediately previous entry. These are explicitly not sales, buyer demand, or market benchmark values. Listing edits now append an asking-price history entry when the asking price changes, allowing RUS-03 and RUS-12 to read the same evidence source. Average days listed, offer conversion, completed transactions, category demand, unsold inventory, aggregate price-reduction performance, sample thresholds, reporting periods, and export remain unavailable because their authoritative data or approved definitions do not exist. The ASP.NET API and Python analytics service are unscaffolded, so no backend analytics integration is claimed.
 
-## Supabase SSR authentication integration — 2026-11-26
+## Supabase SSR authentication integration â€” 2026-11-26
 
 - `TRD-DEC-02` frontend choice is Option C: `@supabase/ssr` browser/server cookie sessions use `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`. The localStorage account/session fallback and hardcoded demo seller login were removed; buyer-first registration and existing auth layouts were preserved.
 - `apps/web/src/proxy.ts` refreshes cookie sessions and applies optimistic redirects for account, dashboard, admin, selling, task-authoring, and donation-authoring routes. `apps/web/src/app/auth/callback/route.ts` exchanges Supabase codes, forwards verification/reset errors, and applies safe return paths.
 - Verification: `npm run lint` passed with one pre-existing warning in `src/components/donations/resource-preview.tsx`; `npm run typecheck` passed; `npm run build` passed with the environment's existing Win32 SWC fallback warnings.
 - Limitations: no Supabase credentials were committed or used in this pass; live sign-up, login, verification, reset, and callback journeys still require configured environment values and browser verification. ASP.NET Core token validation and backend authorization remain absent. Legacy frontend scripts that seed `conflumix.frontend.session` must be migrated before those journeys can run again.
 
-## Portability and service scaffolding — 2026-11-28
+## Portability and service scaffolding â€” 2026-11-28
 
 - Objective: preserve cross-platform development. WSL remains optional OpenCode tooling; Windows PowerShell is a supported environment for running and developing every service, and hosted Supabase is the shared database.
 - Added `.gitattributes` to normalize line endings and keep Windows-native scripts CRLF. Expanded `.gitignore` for Supabase CLI machine-local state (`supabase/.temp/`, `supabase/.branches/`, `supabase/.env`), Python/tool caches, and local .NET settings.
@@ -521,7 +521,7 @@ RUS-12 is implemented at `/dashboard/reuse/analytics` with the same account-owne
 - Added portable Supabase CLI configuration (`supabase/config.jsonc`), a version-controlled migrations directory with a pending-approval note, a placeholder seed, and CLI setup documentation. CLI authentication/link metadata stays outside Git.
 - Verification (2026-11-28): `npm run lint` passed with the same pre-existing `resource-preview.tsx` warning; `npm run typecheck` passed; `npm run build` passed with the environment's known SWC Win32/WASM fallback warnings. `dotnet restore` and `dotnet build` succeeded for `Conflumix.Api.csproj`; `GET /health` returned `{"status":"ok"}` when started through PowerShell 7. Analytics dependencies installed into a local `.venv`; `python -m pytest -q` passed (one Starlette/httpx deprecation warning) and `GET /health` returned `{"status":"ok"}` when started through PowerShell 7. PowerShell 7 also reported Node v24.19.0 and npm 12.2.0 on the Windows path. Supabase CLI 3.4.0 was available through `npx supabase@latest`; no CLI was installed globally and no link/login was performed.
 - Limitations: API and analytics are scaffolds only; no domain endpoints, database connection, JWT validation, applied migrations, or hosted-Supabase integration was tested. No Linux/PowerShell cross-machine matrix or CI exists. Frontend feature code was not changed; existing uncommitted work was preserved. The new `.gitattributes` normalizes line endings so pre-existing CRLF-only diffs no longer appear as content changes; any future checkout uses LF for source files.
-# 2026-12-07 — BE-NPM-03 product authoring integration
+# 2026-12-07 â€” BE-NPM-03 product authoring integration
 
 - Reused the existing TROVE product, media, uploaded-asset, seller, store and
   category entities; deployed hosted migration `20261207042923` for custom-category
@@ -541,7 +541,7 @@ RUS-12 is implemented at `/dashboard/reuse/analytics` with the same account-owne
   incompatible multi-statement prepared command with separate parameterized attribute
   and media reads. Media attachment now uses a collision-free temporary sequence before
   the final exact ordering transaction.
-## 2026-12-07 — BE-NPM-03 product publishing replacement verification
+## 2026-12-07 â€” BE-NPM-03 product publishing replacement verification
 
 - Replaced the product write endpoint with owner-scoped draft/read/update/quality,
   publish and media operations using parameterized Npgsql transactions.
@@ -555,7 +555,7 @@ RUS-12 is implemented at `/dashboard/reuse/analytics` with the same account-owne
 - Browser automation was stopped at project-lead request. Authenticated creation,
   upload, refresh/readback and publication remain for manual acceptance testing.
 
-## 2026-12-07 — BE-NPM-03 actual publication 500 diagnosis
+## 2026-12-07 â€” BE-NPM-03 actual publication 500 diagnosis
 
 - Matched the screenshot's request reference to the Windows API event log. ASP.NET
   JSON binding failed at `$.sectionId`: the listing form sent a browser-local
@@ -568,7 +568,7 @@ RUS-12 is implemented at `/dashboard/reuse/analytics` with the same account-owne
   production build and API build passed. Authenticated browser publication and
   persisted readback remain pending project-lead manual verification.
 
-## 2026-12-07 — BE-NPM-03 media attachment readback correction
+## 2026-12-07 â€” BE-NPM-03 media attachment readback correction
 
 - A user-reported client error occurred after upload: the listing service discarded
   each successful attachment response, then failed to match the new object path in
@@ -580,12 +580,12 @@ RUS-12 is implemented at `/dashboard/reuse/analytics` with the same account-owne
 - Frontend type-check, targeted lint and production build passed. Live authenticated
   publication and refresh/readback are not verified because browser access was
   excluded by the project lead.
-## BE-NPM-06 promotion integration — 2026-12-09
+## BE-NPM-06 promotion integration â€” 2026-12-09
 
 NPM-13 now uses authenticated, store-scoped promotion API endpoints rather than browser-local authority. Server preview/confirmation applies decimal-safe percentage or fixed discounts, disallows overlapping enabled schedules and preserves listing base prices. Hosted migrations `20261208203250` and `20261208203339` add composite scope ownership, event history and a narrow audit grant correction. Public catalogue/detail/storefront reads derive the effective price on Asia/Karachi dates. Python computes current-price and schedule descriptions; React renders five charts. The API and database health returned HTTP 200; anonymous promotion access returned 401. Authenticated demo tests created one active percentage and one subsequently disabled fixed promotion, verified replay/conflict/stale preview/edit/cancel guards, persisted rows, unchanged base prices and public catalogue/detail/storefront pricing. Full frontend typecheck and production build passed; lint had 0 errors and 3 pre-existing warnings; API build passed; Python suite passed 13 tests. Browser visual acceptance and a second-account authorization test remain pending; no browser-control capability or second authorized account was available.
 
 A third tagged demonstration promotion was created by simultaneous confirmation attempts on one demo product: one succeeded, the other received HTTP 409. The winner was deactivated and all three promotion IDs were written to the isolated demo manifest. A category-scope read-only preview covered five published products and correctly exposed the existing overlap.
-# 2026-12-09 — BE-NPM-07 public discovery implementation
+# 2026-12-09 â€” BE-NPM-07 public discovery implementation
 
 The public TROVE landing, browse, detail and storefront paths now consume persisted
 published listings through a bounded discovery API. Search, category descendants,
@@ -604,7 +604,7 @@ proxy returned 503 because the local API user-secrets lack the server-only key;
 image delivery and visual browser acceptance remain pending. No migration, test
 record, commit or deployment was made.
 
-## 2026-12-09 — TROVE product detail presentation
+## 2026-12-09 â€” TROVE product detail presentation
 
 The detail gallery now uses contain sizing in its initial frame and thumbnails,
 with previous/next buttons and an image counter. The detail summary now shows up
@@ -612,36 +612,36 @@ to four structured attributes and a short description preview; the complete
 description and specification list remain below the overview. This changed only
 frontend presentation. TypeScript validation passed. Browser visual acceptance
 remains pending.
-### 2026-12-10 — TROVE order page layout
+### 2026-12-10 â€” TROVE order page layout
 
 Styled both `/account/orders` and `/dashboard/new-products/orders` using the existing CONFLUMIX palette and page patterns. The shared account orders component previously had no CSS for its `account-records-*` structure. The added styles give its header, summary, tabs, filters, saved order cards and empty states a responsive layout. The seller orders page now has clearer summary, analysis, filter, table and mobile card spacing. This is presentation only; order and payment behavior is unchanged. The stylesheet parsed successfully with the installed Lightning CSS parser.
 
-### 2026-12-10 — BE-NPM-08 purchase refinement
+### 2026-12-10 â€” BE-NPM-08 purchase refinement
 Added private shipping policy, delivery snapshots, shipment events, saved addresses, persistent notifications and persisted TROVE saved-product endpoints. Checkout rechecks policy version, coverage, charge and stock; COD shipment is created at placement, digital shipment only after provider confirmation. Seller fulfillment is a guarded state machine with manual events, delay revision and buyer timeline. Hosted migration applied and private role grants verified; API build and frontend typecheck passed, and new authenticated read routes returned 200. No new digital payment was initiated. COD end-to-end, visual and two-buyer concurrency checks remain to be recorded before marking acceptance complete. See `docs/database/BE_NPM_08_REFINEMENT.md`.
 
-### 2026-12-10 — BE-NPM-08 refinement COD acceptance
+### 2026-12-10 â€” BE-NPM-08 refinement COD acceptance
 A temporary buyer and temporary shipping policy exercised two one-unit COD orders. Reservation, idempotent replay, cancellation restoration, saved address/product, seller milestone and delay history, buyer tracking, offline settlement idempotency and notification read persistence passed. The first seller update exposed an ambiguous SQL `status` reference; the qualified query was rebuilt and the same order completed. Guarded SQL and Auth cleanup removed all test records, restored stock to one and removed the temporary policy. No new digital payment. Two-buyer race and visual browser review remain open.
 
-### 2026-12-10 — two-buyer last-unit race
+### 2026-12-10 â€” two-buyer last-unit race
 Two temporary buyers concurrently placed COD orders for the same final unit. One succeeded (201), one conflicted (409), and stock reached zero once. The losing buyer could not read winner tracking; the buyer could not write seller fulfillment. Cancellation restored one unit. Guarded database/Auth cleanup removed exact test records and temporary policy; hosted postflight showed zero test rows and stock one.
 
-### 2026-12-11 — TROVE seller listings presentation
+### 2026-12-11 â€” TROVE seller listings presentation
 
 The seller products page now switches between a compact list and responsive card grid, opening in list view. Both use the existing owner-scoped listing API and retain filters, low-stock alert editing and product actions. TypeScript validation passed; no API, database or analytics contract changed. Authenticated visual browser review is pending.
 
-### 2026-12-11 — checkout delivery-state and list layout correction
+### 2026-12-11 â€” checkout delivery-state and list layout correction
 
 The screenshot exposed a broad input CSS selector that enlarged the save-address checkbox and a disabled payment action that still looked active. Checkout now shows a specific seller-delivery setup state, invalidates old quotes when the city changes, and renders disabled actions clearly. The seller list status badge and columns no longer stretch across adjacent fields. Seller delivery coverage and charge remain required before order placement or Safepay; no payment was initiated and no shipping policy was fabricated. Frontend typecheck and CSS parsing passed; authenticated visual review remains pending.
 
-### 2026-12-11 — seller order detail form layout
+### 2026-12-11 â€” seller order detail form layout
 
 The seller fulfillment panel now presents courier fields and revised delivery dates in a responsive grid, with readable notes and a separate delivery-delay section. Fulfillment and delay notes use separate state so text from one action is never submitted in the other. No API or database change; authenticated visual review remains pending.
 
-### 2026-12-11 — shared buyer actions in global navbar
+### 2026-12-11 â€” shared buyer actions in global navbar
 
 Expanded PublicShell without replacing its brand layout. Added saved, cart, orders and account actions. Cart count sums persisted cart quantities; saved count combines persisted TROVE records and account-scoped prototype saves; notification count retains persisted plus prototype unread sources. Counts refresh on mutations, focus and a short polling interval. Seller access still comes from the backend profile. No API, database or analytics change; visual review remains pending.
 
-### 2026-12-11 — BE-NPM-09 TROVE post-purchase implementation
+### 2026-12-11 â€” BE-NPM-09 TROVE post-purchase implementation
 
 Added verified order-item reviews, public rating distribution/review pagination, buyer review opportunities/history, seller-scoped feedback, delivered-item return requests and seller approve/reject decisions, all through the existing ASP.NET, Supabase Auth, PostgreSQL and notification boundaries. Four narrow hosted migrations were applied; the uncommitted local filenames were aligned to the MCP-assigned versions listed in [BE-NPM-09 verification](docs/database/BE_NPM_09_VERIFICATION.md). Added NPM-15 Python return analysis and React seller charts. No Safepay payment or refund was started. Conservative decisions: one review and one return request per eligible purchased item; no buyer edit/deletion or financial/physical return completion without an approved policy.
 
@@ -649,27 +649,27 @@ Checks: `dotnet build apps/api --no-restore -o .tmp/be-npm-09-api` passed with z
 2026-12-11 TROVE operational refinement: Applied hosted migration `20261211062513_trove_operational_refinement.sql` for seller archive, return receipt/disposition and refund obligations. Added pre-dispatch buyer/seller cancellation, seven-day return deadline, manual return courier evidence, seller receipt and offline COD refund record, seller order/product sections, and public rating summaries. API build and web typecheck passed; public rating/anonymous guard probes passed. Authenticated write-path acceptance remains outstanding due Supabase Auth connectivity from the test harness. No payment/refund initiated and no temporary records created. Details: `docs/database/TROVE_OPERATIONAL_REFINEMENT.md`.
 
 
-## 2026-12-10 — FORGE integration restoration
+## 2026-12-10 â€” FORGE integration restoration
 
 PR #16 integration omitted all existing FORGE endpoint registrations from `apps/api/Program.cs`; public discovery consequently returned 404 and FORGE pages displayed their established error states. Restored the five FORGE endpoint mappers, the missing login `useRouter` initialization, and persisted task-slug mapping. Database health, public discovery/references and unauthenticated protected-route boundaries were verified locally; API build and frontend typecheck passed. No FORGE stylesheet was removed: CSS imports remain intact. Authenticated browser acceptance remains pending.
 
-## 2026-12-10 â€” BE-TSM-04/05 persistent proposal reconnection
+## 2026-12-10 Ã¢â‚¬â€ BE-TSM-04/05 persistent proposal reconnection
 
 The existing proposal pages still called the legacy browser-local `task-proposals` service. Persisted task UUIDs therefore could not complete the intended proposal workflow despite proposal endpoint code being present. Submit, tracking, review, withdrawal, rejection, and selection now use the authenticated task API. The form uses persisted slugs for links, UUIDs for writes, the server availability/ownership response, persisted duplicate checks, and a dynamic current-date constraint.
 
 Verification: isolated API build completed with zero warnings/errors; frontend typecheck completed; lint completed with zero errors and four unrelated existing warnings; `/health` and `/health/db` returned HTTP 200; discovery/references returned HTTP 200; anonymous proposal-list and proposal-submit requests returned HTTP 401. Browser automation could not connect in this environment, so visual CSS/layout and authenticated publisher/solver acceptance remain manual. No migration was applied. The notification-type migration must be confirmed deployed before withdrawal/rejection notification writes can be marked verified.
 
-## 2026-12-10 â€” BE-TSM-04/05 functional correction follow-up
+## 2026-12-10 Ã¢â‚¬â€ BE-TSM-04/05 functional correction follow-up
 
 - Restored the My Posted Tasks review action: positive persisted proposal counts now link to the task UUID-based owner proposal-review route rather than displaying a stale pending-integration label.
 - Registered `POST /forge/publisher-summary` in FastAPI with the API-scoped `{ tasks }` input contract already used by ASP.NET. This restores the missing service route without giving the browser or analytics service database access.
 - Made proposal notification writes conditional on the matching controlled reference type so an unapplied notification-type reference migration cannot roll back a valid locked withdrawal/rejection transaction. The migration remains unapplied; notification delivery is still pending authorized deployment.
 - Python publisher calculations passed 3/3, analytics source compiled, and targeted FORGE ESLint completed without output. The API build is blocked by local NuGet connectivity; FastAPI HTTP startup is blocked because FastAPI is absent from the active Python environment. Authenticated two-account browser/database acceptance remains pending.
-# BE-RUS-01 source and hosted schema checkpoint — 2026-12-11
+# BE-RUS-01 source and hosted schema checkpoint â€” 2026-12-11
 
 The existing seller draft, verified-document storage, shared seller profile, per-mode participation/store and TROVE category editor/API were reused. RELAY category setup now calls the shared mode-aware API and persisted configuration; the approved RUS-04A blueprint explicitly has one category per listing and no subcategory system. Existing TROVE sellers can explicitly activate RELAY through a new mode-specific store form, and RELAY sellers can add TROVE without repeating identity documents. The private configuration mode check was widened by hosted migration `20261211123446_be_rus_01_category_configuration.sql`; hosted history and constraint were inspected. .NET isolated build, frontend typecheck, production build and changed-file lint passed. Full lint still fails in the unrelated TROVE insights page. The updated API rejected anonymous seller requests with 401 and `/health/db` returned 200 after approved network access. Authenticated cross-account acceptance remains pending because no approved test seller login was configured and scoped Auth admin creation returned 401 before creating an account. Updated web/API builds are available on ports 3000/5000; analytics remains available on 8000. See [BE-RUS-01 verification](docs/database/BE_RUS_01_VERIFICATION.md) for API, security, Data Science, DSA and later-group boundaries.
 
-# BE-RUS-02 implementation checkpoint — 2026-12-11
+# BE-RUS-02 implementation checkpoint â€” 2026-12-11
 
 RELAY authoring now persists through owner-scoped API draft/create/edit/publish/media routes and two hosted non-destructive migrations. The existing RELAY form and Seller Center layout are reused; owner management and limited seller summaries read persisted listings. Active persisted UUID detail and images use a server-only media proxy. Browse/search, offers and transactions remain later work. TROVE editing source inspection found that update SQL reset published products to drafts; the update now preserves publication state and revalidates changes. .NET build, frontend typecheck and production build passed; anonymous and missing-ID route probes plus database health passed. Authenticated write-path and TROVE edit acceptance await the manually supplied test seller login. See [BE-RUS-02 verification](docs/database/BE_RUS_02_VERIFICATION.md).
 
@@ -681,7 +681,7 @@ The RELAY overview shop form had a successful API save message but no next-step 
 2026-12-12 RELAY photo-grid refinement: simplified the image tiles to drag ordering, a cover badge on the first image, and a delete icon shown on hover or keyboard focus (always available on touch). Removed the visible move and cover buttons that expanded each tile. No API or database change.
 
 2026-12-12 RELAY seller navigation correction: publish and Back on the create/edit listing form now land on `/dashboard/reuse/listings`, preserving the Seller Center context. The manager keeps a separate View listing action for the public buyer page. No API or database change.
-# 2026-12-12 — BE-RUS-03 seller listing management
+# 2026-12-12 â€” BE-RUS-03 seller listing management
 
 The RELAY management API now returns bounded seller-owned pages, server-side search/filter/sort, filtered totals and genuine lifecycle counts. The existing seller page uses TROVE-style section pills and list/grid switching with edit, publish, deactivate, reactivate and guarded unused-draft removal. The RELAY overview reads persisted counts. Existing owner/updated-time index is used; no schema/grant change. The API configuration issue was caused by a non-Development launch that skipped existing .NET User Secrets; the correct environment restored the existing issuer, JWKS, database and CORS settings. Authenticated API and desktop/mobile browser acceptance passed for RELAY filters, lifecycle actions, version conflicts, owner isolation, image display and dashboard counts. Four bounded test listings and three private media objects were cleaned up; the approved demo account was enabled for RELAY through genuine onboarding APIs and its existing TROVE listings were preserved. API build, web typecheck/lint/production build and a relevant frontend automated test passed. TROVE management loaded; a TROVE edit browser attempt returned a missing-listing state despite an authenticated API read returning 200, so that regression is still open. See `docs/database/BE_RUS_03_VERIFICATION.md`. Reserved/sold continue to depend on BE-RUS-06/07.
 
@@ -689,18 +689,18 @@ The RELAY management API now returns bounded seller-owned pages, server-side sea
 
 2026-12-12 RELAY graph correction: Replaced the initial hand-drawn area and repetitive horizontal bars with Recharts area, donut, vertical columns and radial condition shares. Kept the four server-approved datasets and date-filter meaning unchanged. The sidebar now distinguishes the overview route from its Store Settings fragment. Browser-only sparse fixtures and the genuine empty seller account were inspected without database writes; five viewport widths passed no-overflow and chart-presence checks. See docs/database/BE_RUS_03_VERIFICATION.md for exact evidence and limits.
 
-## 2026-12-12 — BE-RUS-04 public RELAY discovery
+## 2026-12-12 â€” BE-RUS-04 public RELAY discovery
 
 Landing, browse and detail now use eligible persisted RELAY listings instead of fixtures for public content. ASP.NET performs bounded search/filter/sort/pagination, parent-category and observed attribute facets, related lookup and private media proxy; existing saved-item rows now support authenticated RELAY save/list/remove. Python calculates approved full-filtered-result mean and median asking prices. Browser acceptance passed at 1920/1440/1024/768/390 px without document overflow; API/database and authenticated demo integration passed with one eligible hosted listing. See [verification](docs/database/BE_RUS_04_VERIFICATION.md) for exact checks and limits. No BE-RUS-05 workflow or database migration was introduced.
 ## 2026-12-12 RELAY public detail layout follow-up
 
 The public RELAY detail page now keeps the image gallery and purchase summary together, adds selectable image thumbnails, TROVE-style over-image navigation arrows and an expanded image viewer, and places long seller descriptions in a full-width section before structured specifications. Existing listing data, seller disclosures, status and action rules are unchanged. Focused TypeScript and ESLint checks passed. Headless Chrome rendered the persisted Lenovo listing at 1440, 1024, 768 and 390 px with five thumbnails and no document horizontal overflow; screenshots after image load confirmed the gallery. Arrow navigation, expanded viewer and Escape-to-close passed at 1440 and 390 px. This was a frontend layout change with no API, database or analytics change.
 
-## 2026-12-12 — BE-RUS-05 personal selling and negotiation
+## 2026-12-12 â€” BE-RUS-05 personal selling and negotiation
 
 The approved personal path now uses ordinary account ownership in the existing RELAY listing table and UI, while shop selling remains separately authorized. A hosted private migration adds direct ownership and ordered negotiation events. The shared offer API enforces participants, turns, version checks and transactional 24-hour reservation; a server worker releases expired holds. Shared notifications and Python offer analysis use persisted records. Two approved demo accounts passed authenticated cross-owner, self-offer, submit/counter/reject, stale-version, personal publish, accept/agreed-price and automatic expiry checks. All temporary rows, notifications and Storage objects were removed. Chrome checked the personal form and management at desktop/mobile sizes. See [BE-RUS-05 verification](docs/database/BE_RUS_05_VERIFICATION.md) for exact results and later transaction dependencies.
 
-## 2026-12-13 — BE-RUS-06/07 professional RELAY commerce
+## 2026-12-13 â€” BE-RUS-06/07 professional RELAY commerce
 
 Two hosted private migrations add mode-aware cart, professional reservation/checkout/order snapshots, payment scope, shipment, handover, return/refund and review records. Shared TROVE infrastructure remains isolated by mode. Approved policy: 24-hour hold, one buyer 24-hour renewal, seven-calendar-day normal return request window. Buyer and Seller Center pages now use authenticated API data for cart, checkout, reservations, orders, delivery tracking, local inspection, returns and reviews. Python seller analytics computes completed-order indicators from authorized persisted records; no new graph was added. Authenticated two-account live tests passed direct and negotiated checkout, cancellation/restock, local handover/review/return and COD delivery milestones; payment stayed uncollected. The API build, frontend typecheck/lint and 37 Python tests passed. Test listings, transactions, notifications, media and temporary shipping policy were removed with hosted zero-count postflight. Safepay charge/refund and real courier settlement were not exercised. See [purchase verification](docs/database/BE_RUS_06_VERIFICATION.md) and [post-purchase verification](docs/database/BE_RUS_07_VERIFICATION.md).
 
@@ -713,29 +713,29 @@ The seller dashboard was then connected to professional persisted negotiation, r
 
 Corrected the direct Buy Now/cart path to open a read-only checkout quote. Explicit Reserve for 24 hours remains the exclusive hold action; price negotiation remains a separate offer route. Direct confirmation atomically validates and records the order with an internal completed reservation. The RELAY seller order list now uses TROVE-style sections, table and mobile cards with persisted order counts. Delivery already promotes the order to completed; no draft commercial order state exists. Removed the public detail benchmark action. API build, frontend typecheck/lint/production build passed. Authenticated quote and wrong-total rejection checks passed without changing reservations. Browser smoke was blocked by a missing local Playwright package; see `docs/database/BE_RUS_07_VERIFICATION.md`.
 
-## 2026-12-15 — BE-RUS-09 RELAY seller analytics
+## 2026-12-15 â€” BE-RUS-09 RELAY seller analytics
 
 Extended the authenticated seller-scoped analytics path with completed settled merchandise, delivery, refunds, publication-based inventory age, negotiation cohorts, completed-sale durations, original-ask differences and current saved-item counts. The detailed Seller Center page adds tabbed charts, product ranking, cover thumbnails and seller-owned category/condition/status/product filters; an equal-length earlier period is compared only with explicit date bounds. The LaptopZ authenticated API returned 13 listings, one settled completion, a five-listing category subset and one-listing product subset. Python numerical tests passed; see [BE-RUS-09 verification](docs/database/BE_RUS_09_VERIFICATION.md) for checks and unavailable event/lifecycle sources. A fresh headless-browser login redirected to sign-in, so the latest responsive UI is not claimed as verified.
 
 2026-12-15 BE-RUS-09 follow-up: Added prospective private RELAY engagement source/producer and event/conversion visualizations, confirmed-transition reads, and native POST login fallback. API build and Python numerical tests pass; hosted migration/event acceptance pending unavailable Supabase MCP. See [verification](docs/database/BE_RUS_09_VERIFICATION.md).
 
 2026-12-16 BE-RUS-09 completion: Supabase MCP applied the private engagement migration; authenticated buyer view/cart/eligible-quote events persisted, deduplicated and appeared in LaptopZ seller analytics while cross-seller listing data remained isolated. Temporary event rows and cart line were removed. API build, frontend typecheck/lint/build, 56 Python tests and five-width seven-tab browser check passed. The current event and shared-lifecycle datasets are empty after cleanup. See [verification](docs/database/BE_RUS_09_VERIFICATION.md).
-## 2026-12-16 — BE-RUS-10 community listing extension
+## 2026-12-16 â€” BE-RUS-10 community listing extension
 
 The approved tenth RELAY extension separates professional shop discovery from ordinary-account Community Listings. Existing direct personal ownership is reused with private consented contact, public Pakistan city/region, restricted short MP4 support, shared categories/attributes, Saved Items, report records and the existing benchmark engine. New community posts have no structured offers, reservation, checkout or payment route. The professional RELAY path remains unchanged. Hosted migration history includes a recorded no-op version `20261215215933` and the actual schema version `20261215220029`; do not replay either. Two-account authenticated API checks passed and bounded records/media were removed. Responsive Chrome checks passed on four routes at five widths. See [BE-RUS-10 verification](docs/database/BE_RUS_10_VERIFICATION.md) for exact evidence and limits.
-## 2026-12-17 — FORGE shared Safepay Sandbox implementation and acceptance preparation
+## 2026-12-17 â€” FORGE shared Safepay Sandbox implementation and acceptance preparation
 
 The lead confirmed Faria's earlier implementation was absent and authorized completing FORGE using the integrated shared gateway. Applied private migration `20261217173155` through Supabase MCP after hosted history, constraints, privileges and Storage inspection. Assignment-bound payment/attempt records now enforce exact persisted final PKR compensation, completed/accepted eligibility, immutable snapshots, composite attempt identity and one unresolved attempt. Existing TROVE/RELAY paths and the single shared receiver/configuration remain.
 
-Added authenticated participant payment/history reads, publisher-only checkout/resume, reporter reconciliation, shared worker dispatch and transactionally deduplicated FORGE completion/verified/terminal-unpaid notices. React workroom controls replace the old no-payment message. Studio payment summaries use private bounded API→Python Pandas/NumPy computation and distinguish agreed completed value from verified Sandbox value and payouts. No new global navigation or merchandise order was created. Structure, frontend/backend flows, PRD/TRD, security, DSA/DS checklists and shared payment/notification handovers were synchronized. Full contract, file responsibilities, academic TSM/DS mappings and manual acceptance are in [FORGE verification](docs/database/FORGE_SHARED_PAYMENT_VERIFICATION.md).
+Added authenticated participant payment/history reads, publisher-only checkout/resume, reporter reconciliation, shared worker dispatch and transactionally deduplicated FORGE completion/verified/terminal-unpaid notices. React workroom controls replace the old no-payment message. Studio payment summaries use private bounded APIâ†’Python Pandas/NumPy computation and distinguish agreed completed value from verified Sandbox value and payouts. No new global navigation or merchandise order was created. Structure, frontend/backend flows, PRD/TRD, security, DSA/DS checklists and shared payment/notification handovers were synchronized. Full contract, file responsibilities, academic TSM/DS mappings and manual acceptance are in [FORGE verification](docs/database/FORGE_SHARED_PAYMENT_VERIFICATION.md).
 
 Executed API build (zero warnings/errors), frontend typecheck/lint/production build, 109 Python tests, shared 140-route audit, notification/navigation regression and FORGE lifecycle/feedback/download/navigation checks. Technical reporter cases covered pending/terminal/mismatched/verified/stale results and exactly-once notices; DB constraints rejected immutable-amount/composite-FK tampering. Eight concurrent isolated-loopback simulated checkouts created one tracker, resumed pending checkout, allowed terminal retry and prevented repeat verified payment. Provider HTTP was simulated; no genuine Safepay setup/charge was initiated. Actual authenticated HTTP checks passed participant isolation, solver/body/query rejection, ineligible/cancelled/third-party rejection, persistence and existing merchandise reads. Both roles' technical verified browser state, mobile layout and refresh passed. Final unpaid HTTP rerun passed 13 checks; later browser reruns experienced intermittent login/database/request timeouts and are not silently counted as passes.
 
 The genuine demo task `76594c09-7e9a-40fb-ac44-d9ac8a151c7b` was created through publish/propose/manual-select/start/submit/accept endpoints, final agreement PKR 100. It remains completed and eligible with no payment; its required notice and test profiles remain for lead acceptance. All technical payment/attempt/event/notices and the separate ineligible-test task were removed by exact guarded identifiers. Hosted postflight found zero technical attempts/events, zero acceptance payments, one required notice and no read-without-seen notifications.
 
-Restarted existing webhook-only proxy 5001 → API 5000. Invalid signatures returned 401 and signed synthetic replay through the proxy passed using the existing secret, with its one event subsequently cleaned. Cloudflare allocation initially timed out; standard provisioning later allocated `https://varied-immediately-imagination-intervention.trycloudflare.com/api/payments/safepay/webhook` and registered a connector. Independent DNS still returned NXDOMAIN, so public callback readiness and genuine provider-originated FORGE delivery remain blocked/unverified. No dashboard update is claimed. Earlier diagnostic tunnel connectors were stopped. Web 3000, API 5000, analytics 8000 and restricted proxy 5001 were healthy locally and retained for manual acceptance. The latest tunnel connector remains running for DNS recovery. No new payment submission, refund, Git operation or deployment occurred.
+Restarted existing webhook-only proxy 5001 â†’ API 5000. Invalid signatures returned 401 and signed synthetic replay through the proxy passed using the existing secret, with its one event subsequently cleaned. Cloudflare allocation initially timed out; standard provisioning later allocated `https://varied-immediately-imagination-intervention.trycloudflare.com/api/payments/safepay/webhook` and registered a connector. Independent DNS still returned NXDOMAIN, so public callback readiness and genuine provider-originated FORGE delivery remain blocked/unverified. No dashboard update is claimed. Earlier diagnostic tunnel connectors were stopped. Web 3000, API 5000, analytics 8000 and restricted proxy 5001 were healthy locally and retained for manual acceptance. The latest tunnel connector remains running for DNS recovery. No new payment submission, refund, Git operation or deployment occurred.
 
-### Final tunnel recovery and build completion — 2026-12-17
+### Final tunnel recovery and build completion â€” 2026-12-17
 
 The final frontend production build passed after status-poll lifecycle refinements; lint has zero errors and four pre-existing unrelated warnings. Frontend dev service was restored on 3000. API/database and analytics health checks passed; restricted proxy remains on 5001 and only the latest task-owned Cloudflare connector remains running.
 
@@ -743,7 +743,7 @@ The new hostname's initial NXDOMAIN condition cleared. Complete active replaceme
 
 
 
-## 2026-12-18 — BE-DON-01 organization implementation, migration approval pending
+## 2026-12-18 â€” BE-DON-01 organization implementation, migration approval pending
 
 The lead supplied the backend group baseline and explicitly deferred manual review/verification submission/approval. Implemented shared-account private organization draft/profile/completion, optional evidence storage handlers, owner/version checks and Organization Studio on DON-12. Completion does not set authenticity or require verification. Python/Pandas/NumPy and React implement applicable DON-12 B.2 counts, duration/denominator/compatible-unit summaries and persistent empty/failure chart structures, with later-group operational dependencies explicit. Existing verification and payment infrastructure is unchanged.
 
@@ -754,35 +754,35 @@ Browser contract checks subsequently passed with explicit HAVEN mocks (draft/com
 Hosted postflight retained migration 20261217173155, zero organizations/members and no new profile table/bucket. All three temporary task services were stopped after healthy checks; ports 3000/5000/8000 were free. Console signals were attempted first, with targeted termination required for the initial sandbox API and analytics. All changes remain uncommitted; explicit approval of the pending SQL is the next dependency.
 
 
-## 2026-12-18 — BE-DON-01 hosted approval and persisted acceptance
+## 2026-12-18 â€” BE-DON-01 hosted approval and persisted acceptance
 
-The lead explicitly approved the reviewed migration. Supabase MCP applied `20261218054915_haven_organization_profiles` after a fresh history/constraints/default-ACL/Storage-policy inspection. Canonical migration recorded locally. Real two-account API checks passed (32), actual runtime-login RLS/constraint checks passed (8), actual SQL extraction→FastAPI populated calculations passed inside a rolled-back transaction (11), and real browser profile edits/refresh/Studio/mobile/private metadata plus an actual analytics outage passed. Organization suspension and direct public/authenticated Storage denial also passed. MCP could not SET ROLE; the existing restricted runtime connection verified RLS without a privilege change. No payment/verification infrastructure was modified.
+The lead explicitly approved the reviewed migration. Supabase MCP applied `20261218054915_haven_organization_profiles` after a fresh history/constraints/default-ACL/Storage-policy inspection. Canonical migration recorded locally. Real two-account API checks passed (32), actual runtime-login RLS/constraint checks passed (8), actual SQL extractionâ†’FastAPI populated calculations passed inside a rolled-back transaction (11), and real browser profile edits/refresh/Studio/mobile/private metadata plus an actual analytics outage passed. Organization suspension and direct public/authenticated Storage denial also passed. MCP could not SET ROLE; the existing restricted runtime connection verified RLS without a privilege change. No payment/verification infrastructure was modified.
 
 Two labelled organizations, memberships, profiles, document metadata and two private files were removed with exact ID/name/creator guards. Hosted postflight confirmed zero rows/objects; synthetic operational analytical rows were never committed. Structure/flows/security/DS/DSA/database docs and AGENTS were reconciled with applied status. [Current verification and remaining later-group scope](docs/database/BE_DON_01_VERIFICATION.md).
 
 Final post-approval regressions repeated successfully for existing authenticated marketplace reads, anonymous notification denial, both accounts having no retained organization, and all service health endpoints. Task-owned services were stopped afterward; ports 3000/5000/8000 are free. Frontend/API handled console shutdown; analytics needed targeted termination after its graceful signal. Git remained read-only and changes remain uncommitted.
 
 
-## 2026-12-18 — HAVEN organization profile GUI refinement
+## 2026-12-18 â€” HAVEN organization profile GUI refinement
 
 Refined `/dashboard/donations/profile` with five numbered form sections, a saved-completeness guide, section navigation, clearer private-document controls and responsive styling in `organization-profile.css`. Existing handlers, field IDs, API payloads and authenticity rules are retained. Inline errors are connected to fields. No API, schema, payment or analytical calculation changed.
 
 Frontend typecheck and focused component ESLint passed. The existing mocked HAVEN browser regression passed draft/validation/completion/refresh/sidebar, empty/failure chart states and responsive checks at 1440/1024/768/390 pixels; mocks are not persistence or authorization evidence. Read-only authenticated screenshots confirmed desktop/mobile presentation without horizontal overflow. Existing developer-owned web/API services were reused; no temporary service was started.
 
 
-## 2026-12-18 — HAVEN Group 1 merge-content resolution
+## 2026-12-18 â€” HAVEN Group 1 merge-content resolution
 
 Resolved contents in 25 conflicted paths against local origin/main b7c1754 using all three index stages. Preserved accepted HAVEN files/migration and later RELAY/shared behavior; integrated main FORGE skills and deduplicated execution notices while retaining the existing payment-required hook. Removed duplicate imports/benchmark registration, recovered missing approved historical FORGE CSS and aligned stale regression assumptions. API/typecheck/lint/production builds, 127 Python tests, HAVEN mocked browser, FORGE controlled suites, read-only marketplace/payment checks and responsive community/shared navigation passed. RELAY seller commerce browser acceptance remains blocked by repeated onboarding/marketplace 429 responses even in isolation; full push readiness is not declared. No hosted fixtures/migrations/payments, Group 2 implementation or Git mutation. Original unmerged index remains for lead staging. Temporary services stopped; ports 3000/5000/8000 free. [Complete file inventory, history analysis, evidence and blocker](docs/testing/HAVEN_GROUP_01_MERGE_20261218.md).
 
 
-## 2026-12-18 — HAVEN BE-DON-02 completed
+## 2026-12-18 â€” HAVEN BE-DON-02 completed
 
-Implemented persistent organization-owned resource needs for DON-06/DON-07/DON-12: validated draft/publication/edit/lifecycle, safe public reads, private supporting documents, optimistic concurrency and transactional history. Completed active profiles enable publication while authenticity stays separate; existing suspension/ownership rules and Group 1 remain intact. DON-07 and DON-12 use actual authorized SQL→Python→React descriptive analysis, including current/previous need progress and honest empty/unavailable states. No shared payment change.
+Implemented persistent organization-owned resource needs for DON-06/DON-07/DON-12: validated draft/publication/edit/lifecycle, safe public reads, private supporting documents, optimistic concurrency and transactional history. Completed active profiles enable publication while authenticity stays separate; existing suspension/ownership rules and Group 1 remain intact. DON-07 and DON-12 use actual authorized SQLâ†’Pythonâ†’React descriptive analysis, including current/previous need progress and honest empty/unavailable states. No shared payment change.
 
 Lead-authorized migrations `20261218080814` and `20261218082939` are applied; Group 1 migration preserved. API/frontend builds, typecheck/lint, 145 Python tests, 70 need rules, 15 database assertions, Group 1 rules/RLS/numerical tests, bounded authenticated Group 2 and cross-platform regressions, final responsive browser and actual outage checks passed. See [BE-DON-02 verification](docs/database/BE_DON_02_VERIFICATION.md) for precise counts, warnings, limits, routes and changed files. All labelled test needs/files/organizations removed; hosted baseline restored to zero needs and one genuine profile. Task-owned services stopped, ports 3000/5000/8000 free. Changes remain unstaged/uncommitted; no Git repository-state operation performed. Later matching/contribution/physical handover producers remain outside Group 2.
 
 
-## 2026-12-18 — HAVEN authoring refinement and BE-DON-06 completed
+## 2026-12-18 â€” HAVEN authoring refinement and BE-DON-06 completed
 
 Read the complete original Blueprints DOCX backend section: matching is BE-DON-06 (DON-11/DON-07/USER-05), alongside the explicit lead-approved matching methodology. Refined Group 2 with independent actual TROVE/RELAY category/attribute/condition/PKR estimate sections and optional meaningful specifications. Added bounded deterministic C#/PostgreSQL matching, native resource compatibility, persistent opportunity decisions/deduplicated shared notices, stale deactivation/freshness and applicable DON-11 Python/React measures/charts/tables. Preserved Group 1/2, original DON-07/DON-12 semantics, source marketplaces and shared payments. Coordination stayed in AGENTS/handover docs per lead direction.
 
@@ -791,7 +791,7 @@ Applied additive versions 20261218105503, 20261218105846 and 20261218110230; ori
 All exact six need/three file/five listing/five item/two organization fixtures and their notices/history were removed through guarded cleanup. Original inventory restored to 40 TROVE/14 RELAY and one genuine profile; captured original listing values unchanged. Generated/validated the requested 54-listing Microsoft Word reference in the existing external CONFLUMIX-DEMO directory, exact path and hash in the verification report. Temporary services stopped, final ports 3000/5000/8000 free. No staging, commit, push or repository-state operation.
 
 
-## 2026-12-18 — HAVEN need authoring usability follow-up
+## 2026-12-18 â€” HAVEN need authoring usability follow-up
 
 DON-06 uses category menus with search inside the dropdown, including the reporting category and actual TROVE hierarchy. RELAY uses only its root categories; no subcategory control is rendered. Existing saved IDs and independent marketplace rules remain. Form sections/spacing and responsive controls were refined. Failed saves focus and scroll to an accessible error summary, repeat marketplace errors in the appropriate section, and retain a reminder beside the publish actions; minimum-length help explains existing publication rules. Successful saves retain the existing saved-detail navigation.
 
@@ -800,14 +800,14 @@ Verification: frontend typecheck and lint pass (four pre-existing warnings); con
 Production build limitation for the DON-06 follow-up: isolated-copy webpack builds stalled during compile both with and without the build worker; no compiler error was produced and the task-owned attempts were stopped. A production build pass is not claimed. Final existing services: web 3000 HTTP 200 and API 5000 health HTTP 200; analytics 8000 not listening. Existing services were preserved; no task-owned server was started.
 
 
-## 2026-12-18 — DON-07 need detail presentation
+## 2026-12-18 â€” DON-07 need detail presentation
 
 Refined the existing shared need-detail component with a status/title header, organization identity strip, section anchors, four quantity cards, readable requirement rows, distinct TROVE/RELAY cards, document empty state and activity timeline. Existing owner-only controls, confirmations, document visibility, matching links and separate quantity/authenticity meanings remain. Responsive detail styles are scoped to `.haven-need-detail`; no API, schema, migration, payment or analytics computation changes.
 
 Verification: frontend typecheck and focused ESLint pass. `tests/frontend/haven-detail-ui.mjs --fixture` passes at 1440/1024/768/390 widths with zero operational API writes, owner controls, four metrics, section links and retained chart structure during an explicit analytics failure. Screenshots were visually inspected. The real requested record returned a need-request error for the approved test account, so its live-data presentation is not claimed verified. No production build was run for this presentation follow-up; the earlier isolated build stall remains unresolved. Existing web 3000 and API 5000 respond HTTP 200; analytics 8000 is not listening. No services were started or stopped.
 
 
-## 2026-12-18 — HAVEN Organization Studio standardization
+## 2026-12-18 â€” HAVEN Organization Studio standardization
 
 Zeeshan owns HAVEN development; Faria owns shared platform backend groups. Organization Studio reuses the established seller workspace/sidebar geometry, shared icons/buttons/async states, and adds the HAVEN drawer with focus trapping/Escape. The landing, account and contextual My Dashboard entries use the current authenticated organization API eligibility snapshot, with no browser-persisted role flags. Existing profile, needs and matching remain; Analytics/History are adapters over existing charts and retained need records. Contributions, Claims and Allocation, and Handover and Delivery are explicit pending non-links.
 
@@ -820,13 +820,13 @@ Final HAVEN Studio build outcome: both isolated builds compiled/typechecked/prer
 Expanded final browser acceptance also passed every implemented HAVEN Studio destination at all five widths (1920/1440/1024/768/390). Real two-account login switching and no-stale-organization action passed again. Existing web 3000/API 5000 remain; analytics 8000 is not running. No task-owned service remains. Screenshots and exact route/file inventory are retained in docs/testing/HAVEN_STUDIO_UI_20261218.md. Production build remains nonzero only on the installed Next.js security advisory after successful compilation/TypeScript/108-page generation.
 
 
-## 2026-12-18 — HAVEN Task 1: BE-DON-03/04/05 completed
+## 2026-12-18 â€” HAVEN Task 1: BE-DON-03/04/05 completed
 
 Implemented independent authenticated donor resource drafts/publication/editing/withdrawal, private owner photos, owner management, real public resource discovery/details, additional public need filters, bulk preview/atomic confirmation, CSV/XLSX private-draft imports, owner export and retained shared operation receipts. Existing organization onboarding/Studio/completion-based access, independent TROVE/RELAY matching requirements, notifications, privacy and payment boundaries remain. Native matching accepts real selected taxonomy/attribute evidence, preserves unknown mandatory evidence and partial quantities, and never reserves/claims/fulfills. DON-02 Python frequency/locality/relative-share analysis and explicit native-pool deduplication are implemented; DON-07/DON-12 analytics preserved. Shared Saved Items HAVEN adapters remain Faria's documented BE-SHR-02 handover, with no independent local favorites.
 
 Applied additive migrations via approved Supabase MCP: `20261218153013_haven_resource_publication`, `20261218154723_haven_resource_safety_attributes`, `20261218163752_haven_resource_history_guard`. No earlier migration reapplied, shared grant/default-privilege broadening or payment infrastructure edit. Exact contracts, scope, security/DSA/DS evidence and remaining dependencies: [BE-DON-03/04/05 verification](docs/database/BE_DON_03_04_05_VERIFICATION.md).
 
-Verification: API build 0 warnings/errors; typecheck and production build passed (109 routes; 464 source files byte-equal to isolated build snapshot); lint 0 errors/4 existing warnings; Python 160 passed; 51 real resource/API/media checks; ordinary account without seller/org draft→publish→withdraw; final 18 concurrency/idempotency/safety/atomic checks; 26 restricted-role/native matching/history assertions rolled back; existing HAVEN 25/70/41 checks; FORGE lifecycle/private Storage/compensation checks and 11 adapter-only payment assertions; 22 live read-only shared/marketplace/auth/notification checks. Real HAVEN production-browser actions passed including media removal/import/export/bulk withdrawal; nine routes at five widths (45 checks), plus fully loaded controlled persisted-response layouts for four routes at five widths (20 checks). Existing Studio regression passed all nine scenario groups, real two-account auth and zero genuine business writes. Browser/header snapshot boundaries and earlier environmental 503 attempts are explicitly distinguished in the report.
+Verification: API build 0 warnings/errors; typecheck and production build passed (109 routes; 464 source files byte-equal to isolated build snapshot); lint 0 errors/4 existing warnings; Python 160 passed; 51 real resource/API/media checks; ordinary account without seller/org draftâ†’publishâ†’withdraw; final 18 concurrency/idempotency/safety/atomic checks; 26 restricted-role/native matching/history assertions rolled back; existing HAVEN 25/70/41 checks; FORGE lifecycle/private Storage/compensation checks and 11 adapter-only payment assertions; 22 live read-only shared/marketplace/auth/notification checks. Real HAVEN production-browser actions passed including media removal/import/export/bulk withdrawal; nine routes at five widths (45 checks), plus fully loaded controlled persisted-response layouts for four routes at five widths (20 checks). Existing Studio regression passed all nine scenario groups, real two-account auth and zero genuine business writes. Browser/header snapshot boundaries and earlier environmental 503 attempts are explicitly distinguished in the report.
 
 Guarded cleanup removed eight exact prefixed resource fixtures, associated events/media/two operation receipts, two exact Storage objects and one temporary ordinary app/Auth account. Four direct browser-role Storage privacy checks denied access; object and Auth-account absence verified. Hosted postflight: 0 resources, 0 fixture assets/operations/accounts, 0 objects in the resource bucket; existing genuine need count stays 1. Subsequent public browse and Python analysis returned actual 0/`zero_observations` with 200 health, not a substituted failure value.
 
@@ -834,23 +834,23 @@ Service handoff: temporary isolated 3001/5001 instances stopped. The standard de
 
 No unresolved conflict markers or diff whitespace errors. All changes remain unstaged/uncommitted on `feature/haven-need-management-and-matching`; no prohibited Git/GitHub operation, deployment, payment or refund was performed.
 
-### 2026-12-18 — HAVEN resource creation GUI refinement
+### 2026-12-18 â€” HAVEN resource creation GUI refinement
 - Refined `/donations/new` and the shared resource editor with distinct resource/handover sections, concise guidance, status chip, styled searchable category dropdown, clear draft/publish actions and photograph guidance.
 - Retained existing API handlers, ownership checks, category hierarchy, private photographs, optimistic versions and publication lifecycle. No schema, payment or hosted-record changes.
 - Verification: frontend typecheck passed; authenticated browser checked 1920, 1440, 1024, 768 and 390 px without horizontal overflow, plus field editing and preview. Options used an authorized captured fixture; business writes were blocked during this UI-only check.
 
-### 2026-12-18 — Correct resource photo authoring and header
+### 2026-12-18 â€” Correct resource photo authoring and header
 - Removed the draft-first photo restriction: users select multiple photos immediately, preview/remove them, and choose optional Save or direct Publish. Files stay in browser memory until submission. Existing private media endpoints, ownership and version checks remain. New-resource publication follows successful uploads; failed uploads retain pending files and block publication.
 - Simplified the page title to Donate a resource and replaced fragile header positioning with a responsive title/status grid.
 - Verification: typecheck and focused ESLint pass. `tests/frontend/haven-resource-photo-ui.mjs` uses real sign-in and intercepted business requests to check selection without a draft/write, preview/removal, invalid-file rejection, upload-failure retention, retry ordering and five viewport widths. No hosted business writes, migrations or payment changes. Existing web 3000/API 5000 remain running; analytics 8000 is not listening. No services started/stopped.
 
-### 2026-12-18 — Publish destination and My Donations access
+### 2026-12-18 â€” Publish destination and My Donations access
 - Successful resource publication redirects to the published donation detail after selected photos upload; failed uploads/publication remain in the editor. Optional Save draft stays in the editor. History is retained in a collapsed disclosure.
 - Public donation detail provides prominent My Donations/Post another donation actions. Owner cards provide View donation and Manage donation. `/account/donations` retains HAVEN contextual navigation, including its active My Donations entry.
 - Verification: frontend typecheck and focused ESLint passed. Authenticated controlled browser regression passed photo selection/removal/validation, upload failure/retry, publish redirect, My Donations listing, view/manage links, collapsed history and five responsive widths. Existing HAVEN navigation policy/account isolation suite passed. Business API writes were intercepted; no hosted records, schema or payment changes. No production build run for this focused change.
 - Services left unchanged: web 3000 (PID 17596), API 5000 (PID 17552) listening; analytics 8000 not listening. No processes started/stopped.
 
-### 2026-12-18 — My Donations premium workspace and navbar
+### 2026-12-18 â€” My Donations premium workspace and navbar
 - Replaced repeated link strips with a compact hero/management toolbar, primary search/status/sort and More filters disclosure. Refined owner cards, status badges, photograph placeholders, view/manage actions and truthful filtered counts.
 - Removed duplicate personal-account navigation on donor routes while keeping account-menu destinations. HAVEN-only header geometry consolidates duplicate workspace/shop controls and keeps contextual links in a single scrollable mobile row. Other marketplace header styling is unaffected.
 - Verification: frontend typecheck, targeted ESLint and HAVEN navigation/account-isolation checks passed. Authenticated controlled workspace browser test passed five widths (1920/1440/1024/768/390), explicit primary-header overlap checks, no duplicate navigation, active/draft/archived actions, filter submission/reset, empty state and service failure/retry. Screenshots in `.tmp/haven-my-donations-*.png` were visually inspected. An initial browser harness missed an already-completed response; its response wait was corrected and the rerun passed. Business reads used fixtures and no hosted writes occurred. No production build run for this presentation change.
@@ -858,7 +858,7 @@ No unresolved conflict markers or diff whitespace errors. All changes remain uns
 - Follow-up publication/photo/navigation regression passed on rerun, including published-detail redirect and reopening Manage donation. The first run timed out waiting for editor history after navigation; no product change was made for that transient timeout.
 
 
-### 2026-12-19 — HAVEN resource branch/main merge-content resolution
+### 2026-12-19 â€” HAVEN resource branch/main merge-content resolution
 - Read AGENTS/structure and relevant context/flow/security/verification notes; inspected all 33 unmerged paths against stages 1/2/3 and the b7c1754 ancestor. Main PR #34/#35 squash versions explain repeated add/add conflicts; later compatible branch behavior supersedes earlier HAVEN copies. All main shared contracts remain. [Complete 33-file decisions and evidence](docs/testing/HAVEN_MERGE_RESOLUTION_20261218.md).
 - Retained complete organization/need/Studio, resource/photo/My Donations/discovery/bulk/CSV-XLSX/matching/analytics flows, private data/ownership/suspension controls, all migrations and shared TROVE/RELAY/FORGE/notification/Saved Items/Safepay behavior. No new product functionality or payment/database schema change. Test-only fixes reconcile CSS/ExcelJS module loading and the current account-menu/sign-in browser flow.
 - Passed: API build (0 warnings/errors), frontend typecheck/full lint (4 existing warnings)/production build (109 routes, 464 identical source files), Python 160, HAVEN profile25/need70/matching41/resource11, FORGE publisher/execution/private-storage rules, 11 stubbed payment-adapter assertions, shared 360-navbar/context and notification/account-isolation suites, 45 price checks, 9 CSV/XLSX format checks, five-width donor/photo browser tests and all9 two-account Studio browser scenario groups. Final shared authenticated read-only suite:26 assertions, no unavailable endpoint. Real public resource/need discovery and resource/need analytics return200; two existing ineligible organizations return409 while donor/seller matching returns200. Newly built matching SQL evaluated existing data successfully in a rolled-back transaction.
@@ -866,7 +866,7 @@ No unresolved conflict markers or diff whitespace errors. All changes remain uns
 - Final services: existing web3000 PID17596, API5000 PID17552 and database health200. The initially absent analytics service was temporarily started for verification and gracefully stopped with its own stop signal;8000 free. No unrelated process stopped/restarted.
 - No markers remain and git diff --check passes. All33 original UU/AA index entries intentionally remain unstaged for the lead; no Git write, stage/commit/push, migration application or payment initiation. Ready for manual content review/staging/merge finalization, with analytical service restart needed for manual analytics acceptance.
 
-## 2026-12-19 — HAVEN Task 2 resumed, incomplete
+## 2026-12-19 â€” HAVEN Task 2 resumed, incomplete
 Supabase MCP recovered. Continued physical claims/approval/allocation/API/UI and DON-09 analytics, preserving the existing marketplace/payment implementations. Isolated API build, 60 pure policy assertions and 166 analytics tests passed. Pending schema and bounded cloned-fixture checks ran entirely inside a rolled-back transaction; no durable migration or payment was initiated. MCP cannot assume conflumix_app, so runtime RLS acceptance remains pending. No Git state mutations or new service processes. See docs/database/BE_DON_07_08_VERIFICATION.md for exact remaining scope.
 ## 2026-12-18 ? Shared account functional integration
 
@@ -887,7 +887,7 @@ The lead explicitly instructed that `docs/database/migrations/SHARED_ACCOUNT_ADD
 Final service lifecycle: all temporary web/API/analytics processes started for this task were stopped. Final `netstat` inspection found no listeners on 3000, 5000 or 8000. Public/API/database/analytics health/read checks passed before shutdown. Full source/contracts, metric definitions, manual acceptance and remaining dependencies: [shared account verification](docs/database/SHARED_ACCOUNT_VERIFICATION.md). [Changed-file inventory](docs/testing/SHARED_ACCOUNT_CHANGED_FILES.md).
 
 
-## 2026-12-19 — HAVEN Task 2 implementation checkpoint
+## 2026-12-19 â€” HAVEN Task 2 implementation checkpoint
 ## 2026-12-18?19 ? Approved three-layer account navigation
 
 HAVEN Task 2 delivered physical claims/offers, independent direct/percentage financial intents, recipient-approved sponsored existing commercial checkout, participant history/activity and descriptive Python charts. Two migrations applied through MCP; earlier history retained. API build, frontend typecheck/lint/production build, Python168, two-account API51, restricted-role rollback, fake-payment17 and sponsorship/cancel5+5 checks passed. Shared authenticated read-only26 and existing frontend regressions passed. Browser/cleanup/final health evidence is recorded in the linked verification document. No Git write or genuine new payment/refund.
@@ -903,13 +903,13 @@ Build/environment limitations: an isolated frontend build reached the route tabl
 
 Final lifecycle: no application service was started/stopped by this navigation task. Original web PID 14448 on 3000 and API PID 7300 on 5000 remain listening and returned HTTP 200 (`/privacy`, `/health`). Port 8000 has no listener. Browser fixtures closed their own Chrome instances; no additional application listener remains. Full file list, final structure and manual acceptance: [navigation verification](docs/testing/ACCOUNT_NAVIGATION_20261219.md).
 
-## 2026-12-19 � Shared account populated layout correction
+## 2026-12-19 — Shared account populated layout correction
 
 Read UX brief, current shared components/theme, operational flow/security documents and installed Next CSS guide. Reproduced the reported title wrapping with controlled populated real components: legacy dashboard feed grid reserves a 14px marker column (12px phone), but new markup put the title there. Grouped content and metadata and added scoped responsive tracks; short row changed 399px to 80px at desktop and 539px to 101px at phone. Corrected missing settings presentation, cramped dashboard financial columns, notification wrapping and mobile review tabs with account-only selectors. Global/FORGE/HAVEN marketplace styles and business rules unchanged; approved three-layer navigation retained.
 
 35 populated controlled page/width checks plus five profile-edit captures passed at 1920/1440/1024/768/390, with screenshots and sizing/clipping/overlap checks. These are explicitly mocked identity/services/shell, not authenticated acceptance. Navigation 576 assertions and 12 real-shell controlled browser checks passed again; shared notifications and cumulative FORGE render/contract checks passed. Account render 13 cases passed. Fresh live public five-marketplace/needs route smoke checks at five widths passed HTTP/headings/document-overflow; asynchronous records/media and protected workflows remain uncertified. Typecheck passed; lint zero errors/four existing warnings. No production build rerun: earlier disk-space limitation remains. No approved demo account configuration, no real business writes or migrations. Existing developer web 3000 PID14448 and API5000 PID7300 HTTP200; 8000 unoccupied. No application service started/stopped; browsers closed. Git operations strictly read-only. Address archive remains unapplied. [Changed files, visual evidence and limitations](docs/testing/SHARED_ACCOUNT_LAYOUT_20261219.md).
 
-## 2026-12-19 � Account analytics live-service recovery
+## 2026-12-19 — Account analytics live-service recovery
 
 Confirmed missing analytics listener (ECONNREFUSED on 8000) while developer-owned web14448/API7300 remained healthy. Started the existing Python virtual environment privately on127.0.0.1:8000, server PID15364 (launcher11868), left running for the requested manual acceptance. No dependencies/configuration, Git mutations, database records, migrations or HAVEN layouts changed. Account read helper now bounds session+HTTP to25seconds with visible failure/retry and abort/stale guards. Payment chart now renders point markers for one-month observations and aligns both directions by unique month; labels/tooltips preserved in existing theme.
 
@@ -917,7 +917,7 @@ New recovery suite passed deadline/session stall/request stall/cancellation/fail
 Final recovery checks: lint zero errors/four existing warnings; all 22 anonymous/read-only integration checks passed, including database health and existing public marketplace routes.
 
 
-### 2026-12-19 — HAVEN needs and matching workspace GUI
+### 2026-12-19 â€” HAVEN needs and matching workspace GUI
 ## 2026-12-19 - Exchange Activity missing-style correction
 
 Refined `/dashboard/donations/needs` and `/dashboard/donations/matching` using the existing Organization Studio shell and teal/white tokens. Added responsive workspace headers, record-count summaries, compact labelled filters, clear-filter action, structured need cards with receipt progress and separate reservation quantities, marketplace opportunity cards, and expandable matching context/evidence. Retained need editing/private-document links, publication navigation, seller decisions, contribution links, native resource claim links, and all descriptive analytics. Counts use authorized loaded records; unavailable need counts render a dash. Profile completion remains separate from authenticity, and potential sale stock remains separate from allocation/receipt. No API, database, migration, payment, authentication or shared navigation contract changes.
@@ -927,7 +927,7 @@ Verification: frontend typecheck passed; lint passed with four existing warnings
 Five controlled populated widths (1920/1440/1024/768/390) and mode/lifecycle/timeline/reset/empty/invalid-date/action assertions passed with before/after screenshots. Seven shared account layouts (35 combinations plus profile edit), navigation576, shared notifications and cumulative FORGE render/contract cases passed. Typecheck passed; lint zero errors/four existing warnings. No production build (prior disk limit remains), no genuine authenticated acceptance without approved demo configuration. No service started/stopped; web3000 PID14448/API5000 PID7300/analytics8000 PID15364 all HTTP200 and remain available. [Changed files and evidence](docs/testing/EXCHANGE_ACTIVITY_LAYOUT_20261219.md).
 
 
-### 2026-12-19 — Matching analytics graphs and lower sections
+### 2026-12-19 â€” Matching analytics graphs and lower sections
 ## 2026-12-19 - HAVEN Resource matching presentation correction
 
 Replaced the matching page's shrinking SVG charts with a matching-only responsive bar presentation (`matching-chart.tsx`, `matching-analytics.css`). Labels, colored legends and exact values remain readable at mobile widths; expandable recorded-value tables preserve accessible data. Existing Organization Studio charts outside matching remain unchanged. Grouped the two heatmaps, added bounded keyboard-focusable scrolling to analytical tables, explicit empty category rows, funding estimate cards and a structured data-quality disclosure. Preserved all analytical series, ratios, definitions and alternatives, without altering API calculations or conflating sale stock, donations and receipts.
@@ -939,7 +939,7 @@ Matching analytics GUI production verification: npm run build completed successf
 New controlled real-page/OrganizationShell/HavenChart fixture suite passed five widths 1920/1440/1024/768/390 plus deduplication/search/refresh/seller-action/empty/API-error/analytics-failure cases; before/after captures saved. Calls and outer shell are mocked, no genuine authenticated acceptance without approved demo config. Navigation576 and cumulative FORGE render/contracts passed; typecheck passed, lint zero errors/four existing warnings. Prior production-build disk limit remains. No services started/stopped by this task. Latest web3000 PID1916/API5000 PID19084/analytics8000 PID15364 all HTTP200; web/API PIDs changed externally. [Changed files and evidence](docs/testing/HAVEN_MATCHING_LAYOUT_20261219.md).
 
 
-### 2026-12-19 — BE-DON-07/08 contributor acceptance correction
+### 2026-12-19 â€” BE-DON-07/08 contributor acceptance correction
 ## 2026-12-19 - HAVEN-wide layout and structure stabilization
 
 Corrected generic Studio redirects, added marketplace-specific contributor adapters/sidebar entries and server-scoped sources/lists/analytics, and resolved historical notification destinations from participant/source facts. Kept one account and authoritative HAVEN records, existing consent/allocation/payment/percentage contracts, all six demonstration needs and existing marketplace inventory. No migration or Git operation. API154 plus final19 read-only checks, contribution60, runtime rollback, Python168, authenticated five-workspace responsive browser and shared navigation regressions passed; detailed file/route inventory and limitations are in `docs/database/BE_DON_07_08_VERIFICATION.md`. Initial stopped local services were restored; temporary API5001 was removed. Final build/health evidence follows below.
@@ -958,7 +958,7 @@ Fixed shared avatar account-switch photo persistence: account-bound display stat
 An isolated current-source production build was started after disk space rose to1.56GiB. It uses tmp/shared-account-final-build-20261219 with only webpack caching disabled; actual app configuration/live .next and HAVEN sources are untouched. Final result follows in a separate entry. No Git mutation, DB migration or application service restart. Address archive remains prepared/unapplied. Authenticated persisted acceptance remains unavailable without approved demo configuration. [Handover and boundaries](docs/testing/SHARED_ACCOUNT_HANDOVER_20261219.md).
 
 
-## 2026-12-19 — TROVE-specific HAVEN contribution refinement
+## 2026-12-19 â€” TROVE-specific HAVEN contribution refinement
 ### Shared-account final build and preservation result (2026-12-19)
 
 TROVE now uses a six-tab contributor workspace with selected-listing physical offers, explicit seller-sponsored participation, own-product sponsored-sale history, scoped financial contributions and trusted payment return routing. The approved hosted migration is `20261219091415_haven_trove_sponsorship_participation`; no real inventory/payment changed during application or rollback tests. Recipient review, shared commercial/payment engines and RELAY/FORGE separation remain. Source, endpoints, academic/security evidence, manual dataset and exact verification are in [the refinement report](docs/database/TROVE_HAVEN_CONTRIBUTION_REFINEMENT.md). BE-DON-09 receipt/handover remains later.
@@ -968,7 +968,7 @@ Final refinement verification: API Release build zero errors/warnings; frontend 
 Final typecheck/changed-file ESLint passed; full lint zero errors/four existing warnings; diff check passed. HAVEN83-file source hash remains exactly1cbe647bd6c0d42a3e0540274dffa34da699d36b1dbcb0a4ca4e8137140cc529. Sidebar untouched, deferred to Zeeshan for approval/implementation, not blocking shared development. No Git mutations or database/migration writes. Web3000 PID1916/API5000 PID19084/analytics8000 PID15364 each returnedHTTP200. All test browsers/build workers finished, no additional application listener. [Final shared-account handover](docs/testing/SHARED_ACCOUNT_HANDOVER_20261219.md).
 
 
-## 2026-12-19 — RELAY–HAVEN refinement (approved migrations applied)
+## 2026-12-19 â€” RELAYâ€“HAVEN refinement (approved migrations applied)
 ## Shared review relationship correction (2026-12-19)
 
 Professional/community RELAY now have separate listing-specific contributor workspaces, fixed scoped API aliases, condition/ownership consent, history/notification targeting and authorized descriptive analytics. Existing shared commerce/payments and the uncommitted TROVE implementation are preserved. Both separately approved migrations are applied: `20261219145425_haven_relay_sponsorship_participation` and `20261219145940_haven_relay_consent_argument_fix`. Community allocation retains quantity=1; professional/community allocation and sponsorship consent, commercial reservation, simulated funding and exact release passed restricted-runtime rollback tests. The correction qualifies the requested-quantity argument; signatures and permissions are unchanged. No genuine payment, receipt or inventory edit was performed. See [scope, exact SQL, tests and limitations](docs/database/RELAY_HAVEN_CONTRIBUTION_REFINEMENT.md).
@@ -1007,7 +1007,7 @@ Confirmed and fixed shared My Activity publication-filter mismatch using persist
 A restored frontend had been launched inside the tool network sandbox. Direct Node Supabase JWKS fetch failed EACCES there and returned200 outside it. Therefore healthy local web/API endpoints did not establish signed-in page availability. The protected-route503 correctly refused to bypass failed identity verification. Identified frontend7328 was restarted outside the sandbox with approval; no auth code, cookies, secrets or permissions were changed. PowerShell Stop-Process failed; the checked process was stopped via taskkill. An initial replacement detected the existing server and exited; final replacement listens on3000. Guest HAVEN now redirects307 to login as expected, without retryable fetch error; API5000 and analytics8000 remain200. Authenticated user reload is still required and unverified here. Future frontend restores requiring external auth must use the approved network-capable process context.
 
 
-## 2026-12-19 — TROVE / RELAY / HAVEN merge resolution
+## 2026-12-19 â€” TROVE / RELAY / HAVEN merge resolution
 
 All 53 conflicted file contents are reconciled with shared-account main changes while preserving completed contributor isolation, consent, allocation, financial, history and analytical contracts. No migration or genuine marketplace record changed; Git staging remains with the lead. [File inventory, verification and acceptance limits](docs/testing/TROVE_RELAY_HAVEN_MERGE_20261219.md).
 

@@ -1,6 +1,6 @@
 "use client";
 
-export function ForgeCountChart({title,x,y,rows,kind="bar",emptyMessage="No chart data available"}:{title:string;x:string;y:string;rows:{label:string;value:number;second?:number}[];kind?:"bar"|"line"|"donut";emptyMessage?:string}) {
+export function ForgeCountChart({title,x,y,rows,kind="bar",emptyMessage="No chart data available",seriesLabel}:{title:string;x:string;y:string;rows:{label:string;value:number;second?:number}[];kind?:"bar"|"line"|"donut";emptyMessage?:string;seriesLabel?:string}) {
   const max=Math.max(1,...rows.flatMap((row)=>[row.value,row.second??0]));
   const total=rows.reduce((sum,row)=>sum+row.value,0);
   const colors=["#0B5D63","#FF6B2C","#526365","#718083","#08484D","#C87931","#6A8A89","#B0C7C7"];
@@ -12,6 +12,6 @@ export function ForgeCountChart({title,x,y,rows,kind="bar",emptyMessage="No char
     kind==="line" ? <>{[false,...(rows.some(row=>row.second!==undefined)?[true]:[])].map((second)=><g key={String(second)}><polyline fill="none" stroke={second?"#FF6B2C":"#0B5D63"} strokeWidth="3" points={rows.map((row,i)=>`${70+i*520/Math.max(1,rows.length-1)},${210-(second?row.second??0:row.value)/max*180}`).join(" ")}/>{rows.map((row,i)=><circle key={row.label} cx={70+i*520/Math.max(1,rows.length-1)} cy={210-(second?row.second??0:row.value)/max*180} r="4" fill={second?"#FF6B2C":"#0B5D63"}/>)}</g>)}</> :
     rows.map((row,i)=><rect key={row.label} x={60+i*550/Math.max(1,rows.length)} y={210-row.value/max*180} width={Math.max(2,500/Math.max(1,rows.length))} height={row.value/max*180} fill="#0B5D63"><title>{`${row.label}: ${row.value}`}</title></rect>)}
     {!rows.length&&<text x="160" y="125" fontSize="14">{emptyMessage}</text>}
-  </svg>{kind==="line"&&<p>{rows.some(row=>row.second!==undefined)?"Teal: published; orange: completed.":"Teal: recorded count."}</p>}
+  </svg>{kind==="line"&&<p>{rows.some(row=>row.second!==undefined)?"Teal: published; orange: completed.":seriesLabel?`Teal: ${seriesLabel}.`:"Teal: recorded count."}</p>}
   <ul>{rows.map((row)=><li key={row.label}>{row.label}: {row.value}{row.second!==undefined?` published, ${row.second} completed`:""}</li>)}</ul></figure>;
 }

@@ -1,4 +1,4 @@
 import {Suspense} from "react";
-import {ContributorWorkspace} from "@/components/donations/contributor-workspace";
+import {ForgeHavenWorkspace} from "@/components/donations/forge-haven-workspace";
 export const metadata={title:"HAVEN contributions"};
-export default function Page(){return <Suspense fallback={<p role="status">Loading contribution workspace…</p>}><ContributorWorkspace workspace="forge_solver"/></Suspense>;}
+export default function Page(){return <Suspense fallback={<p role="status">Loading contribution workspace…</p>}><ForgeHavenWorkspace role="solver"/></Suspense>;}
