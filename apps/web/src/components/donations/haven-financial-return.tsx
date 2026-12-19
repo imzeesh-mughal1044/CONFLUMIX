@@ -1,0 +1,9 @@
+"use client";
+import {useEffect,useState,type ReactNode} from "react";
+import {useRouter,useSearchParams} from "next/navigation";
+import {contributionRequest} from "@/services/haven-contributions";
+import {HavenAccountBoundary} from "./haven-account-boundary";
+
+const destinations=new Set(["/dashboard/new-products/haven","/dashboard/reuse/haven","/dashboard/tasks/publisher/haven","/dashboard/tasks/solver/haven","/dashboard/donations/contributions","/account/donations/contributions"]);
+export function HavenFinancialReturn({children}:{children:ReactNode}){const params=useSearchParams();return params.has("verifyPayment")?<HavenAccountBoundary><ReturnToContribution id={params.get("verifyPayment")??""}/></HavenAccountBoundary>:children;}
+function ReturnToContribution({id}:{id:string}){const router=useRouter(),[error,setError]=useState("");const invalid=!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(id);useEffect(()=>{let active=true;if(invalid)return;void contributionRequest<{returnPath:string}>(`/financial/${encodeURIComponent(id)}`).then(record=>{if(!destinations.has(record.returnPath))throw new Error("Contribution destination unavailable.");if(active)router.replace(`${record.returnPath}?tab=history&contributionId=${encodeURIComponent(id)}#contribution-${encodeURIComponent(id)}`);}).catch(e=>{if(active)setError(e instanceof Error?e.message:"Contribution unavailable.");});return()=>{active=false;};},[id,router,invalid]);return <main className="page-container haven-panel"><h1>Return to your contribution</h1>{invalid||error?<p role="alert">{invalid?"Invalid contribution reference.":error}</p>:<p role="status">Finding your authorized contribution workspace…</p>}<p>Returning from checkout does not confirm payment. Use Verify payment status in your contribution history.</p></main>;}

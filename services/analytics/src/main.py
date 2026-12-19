@@ -53,10 +53,6 @@ def summarize_haven_organization(payload: HavenDashboardRequest) -> dict:
 def summarize_haven_need(payload: NeedProgressRequest) -> dict:
     return need_progress(payload)
 
-@app.post("/v1/haven/need-progress")
-def summarize_need_progress(payload: NeedProgressRequest) -> dict:
-    return need_progress(payload)
-
 
 class ForgePaymentsRequest(BaseModel):
     assignments: list[dict] = Field(default_factory=list, max_length=10000)

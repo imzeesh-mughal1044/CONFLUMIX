@@ -450,15 +450,20 @@ My Donations uses a compact header/management toolbar, primary search/status/sor
 ### 2026-12-19 — HAVEN merge integration
 Current resource/need authoring, optional drafts and immediate photo selection, My Donations, public discovery, import/export and Studio navigation remain. Shared navbar/profile/notifications/Saved Items contracts are retained. The Node FORGE harness now handles imported CSS; Studio browser acceptance follows the current account menu and awaits sign-in completion. [Resolution and verification](testing/HAVEN_MERGE_RESOLUTION_20261218.md).
 
+## 2026-12-19 — HAVEN Task 2 historical progress snapshot (superseded below)
+Existing resource claim and Studio claim-management routes now use schema-gated API adapters, server preview and explicit confirmation, participant reads and versioned review actions. Hosted schema/payment/sponsorship integration and authenticated acceptance remain incomplete. See [current evidence](database/BE_DON_07_08_VERIFICATION.md).
 ## Shared account experience (2026-12-18)
 
 The seven account surfaces now use authenticated ASP.NET profile/history contracts rather than authoritative local profile/activity/order fixtures. `/dashboard` and `/account/orders` share `/api/account/summary`; detail pages use server filters/pagination. `/users/[userId]` consumes a dedicated public opt-in response. The existing profile/settings/account CSS is retained, media uses private authorized blobs/public opt-in proxy, and account changes clear private state. Saved address selection remains in both merchandise checkouts. Explicit community contact reuse preserves consent. The existing TROVE feedback UI is retained at `/account/reviews/trove`; FORGE Studio review routes retain their own policies. Notification read/seen/history synchronization is reused. [Contract, public/controlled visual evidence and unavailable authenticated checks](database/SHARED_ACCOUNT_VERIFICATION.md).
 
 
+## 2026-12-19 — HAVEN Task 2 implementation checkpoint
 ## Approved account navigation separation (2026-12-19)
 
+Task 2 supersedes the progress note: need detail -> Support a need -> authoritative preview -> explicit consent -> persisted claim/financial intent/sponsorship. My Donations and Studio link contribution activity and claims. Recipient approves delivery before sponsor reviews the existing commercial quote. Payment redirects use the existing Sandbox origin. Account identity boundaries clear private state. Claims allow versioned partial review, history and cancellation; charts distinguish unavailable from zero.
 Universal account links are marketplace-neutral and retain direct Exchange Activity access. A shared `AccountNavigation` component supplies desktop/mobile Personal Account, eligible Your Workspaces and Explore groups. RELAY participation links remain in RELAY context. Existing seller/FORGE/HAVEN eligibility APIs and dashboard routes are reused; no HAVEN contextual/sidebar/form changes. My Insights targets existing personal analytics at `/account/orders#account-insights`; `/insights` remains general Marketplace Insights. [Structure, test results and limitations](testing/ACCOUNT_NAVIGATION_20261219.md).
 
+[Detailed verification](database/BE_DON_07_08_VERIFICATION.md).
 ## Shared account layout correction (2026-12-19)
 
 The dashboard groups activity title/description and time/status into two sizing-safe children instead of placing a title in the legacy marker column. Shared settings receive scoped theme styles; review tabs wrap. Populated controlled components were checked on all seven shared pages at 1920/1440/1024/768/390. Genuine authenticated acceptance remains pending. See [verification and limitations](testing/SHARED_ACCOUNT_LAYOUT_20261219.md).
@@ -468,18 +473,24 @@ The dashboard groups activity title/description and time/status into two sizing-
 Account charts retain loading/empty/error separation, add visible single-month payment points and shared month positions. Shared reads now bound session lookup plus HTTP with timeout/cancellation and the existing Retry action. [Evidence and limitations](testing/ACCOUNT_ANALYTICS_RECOVERY_20261219.md).
 
 
+## 2026-12-19 — BE-DON-07/08 contributor workspace correction
 ## Exchange Activity presentation (2026-12-19)
 
+Seller/contributor actions no longer use Organization Studio. Existing shared identity, HAVEN business records, policies, matching/allocation and shared Safepay contracts are reused. Marketplace routes and scoped API/notification contracts are documented in [the acceptance correction](database/BE_DON_07_08_VERIFICATION.md#contributor-workspace-acceptance-correction--2026-12-19).
 Exchange Activity retains readExchangeActivity and existing filters/actions. Missing page styles are restored with summary cards, responsive records/timeline and visible source limitations. Controlled five-width/filter acceptance passed; genuine signed-in acceptance is unavailable. [Evidence and limitations](testing/EXCHANGE_ACTIVITY_LAYOUT_20261219.md).
 
 
+## 2026-12-19 — TROVE-specific HAVEN contribution refinement
 ## HAVEN matching presentation (2026-12-19)
 
+TROVE now uses a six-tab contributor workspace with selected-listing physical offers, explicit seller-sponsored participation, own-product sponsored-sale history, scoped financial contributions and trusted payment return routing. The approved hosted migration is `20261219091415_haven_trove_sponsorship_participation`; no real inventory/payment changed during application or rollback tests. Recipient review, shared commercial/payment engines and RELAY/FORGE separation remain. Source, endpoints, academic/security evidence, manual dataset and exact verification are in [the refinement report](database/TROVE_HAVEN_CONTRIBUTION_REFINEMENT.md). BE-DON-09 receipt/handover remains later.
 Resource matching removes the internal HAVEN / DON-11 badge and groups existing controls, availability, marketplace results, empty states and analytical tables using scoped theme rules. Existing service calls, seller decisions and eligibility are unchanged. [Evidence and limitations](testing/HAVEN_MATCHING_LAYOUT_20261219.md).
 
 
+## 2026-12-19 — RELAY–HAVEN refinement (approved migrations applied)
 ## HAVEN-wide layout stabilization (2026-12-19)
 
+Professional/community RELAY now have separate listing-specific contributor workspaces, fixed scoped API aliases, condition/ownership consent, history/notification targeting and authorized descriptive analytics. Existing shared commerce/payments and the uncommitted TROVE implementation are preserved. Both separately approved migrations are applied: `20261219145425_haven_relay_sponsorship_participation` and `20261219145940_haven_relay_consent_argument_fix`. Community allocation retains quantity=1; professional/community allocation and sponsorship consent, commercial reservation, simulated funding and exact release passed restricted-runtime rollback tests. The correction qualifies the requested-quantity argument; signatures and permissions are unchanged. No genuine payment, receipt or inventory edit was performed. See [scope, exact SQL, tests and limitations](database/RELAY_HAVEN_CONTRIBUTION_REFINEMENT.md).
 HAVEN-wide presentation now shares typography, responsive workspace/sidebar/form/filter/card/table rules. Resource filters hide when closed, contain keyboard focus and restore it on dismissal; resizing to desktop unlocks scrolling. Standard chart bars are grouped, stacked variants remain distinct and single-observation lines have markers. All original routes/actions remain. [Route coverage and evidence](testing/HAVEN_LAYOUT_AUDIT_20261219.md).
 
 
@@ -514,3 +525,8 @@ Current shared/HAVEN and all-four-marketplace controlled/guest regression suites
 
 
 2026-12-19 recurring logo correction: official logos are served directly in all shared shells; no CSS, analytics, business data or security-boundary change. See docs/testing/IMAGE_RECOVERY_20261219.md for evidence and authenticated acceptance limitation.
+
+
+## 2026-12-19 — TROVE / RELAY / HAVEN merge resolution
+
+All 53 conflicted file contents are reconciled with shared-account main changes while preserving completed contributor isolation, consent, allocation, financial, history and analytical contracts. No migration or genuine marketplace record changed; Git staging remains with the lead. [File inventory, verification and acceptance limits](testing/TROVE_RELAY_HAVEN_MERGE_20261219.md).

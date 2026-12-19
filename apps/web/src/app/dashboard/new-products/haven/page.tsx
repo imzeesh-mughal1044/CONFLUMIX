@@ -1,4 +1,4 @@
 import {Suspense} from "react";
-import {ContributorWorkspace} from "@/components/donations/contributor-workspace";
-export const metadata={title:"HAVEN contributions"};
-export default function Page(){return <Suspense fallback={<p role="status">Loading contribution workspace…</p>}><ContributorWorkspace workspace="trove"/></Suspense>;}
+import {TroveHavenWorkspace} from "@/components/donations/trove-haven-workspace";
+export const metadata={title:"TROVE HAVEN contributions"};
+export default function Page(){return <Suspense fallback={<p role="status">Loading TROVE contributions…</p>}><TroveHavenWorkspace/></Suspense>;}

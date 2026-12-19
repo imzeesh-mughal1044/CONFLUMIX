@@ -291,6 +291,8 @@ DON-07 B.5 and existing DON-12 B.2 computations/charts are preserved. Python per
 ### 2026-12-19 — HAVEN merge verification
 Preserved DON-02 resource frequency/locality, DON-07 need progress, DON-11 matching and DON-12 organization/need summaries, including publication dates, active-match filtering, grouped/stacked chart distinctions and unit-safe native supply deduplication. Python suite: 160 passed. No new analytical metric or group introduced. [Full merge evidence](../testing/HAVEN_MERGE_RESOLUTION_20261218.md).
 
+## 2026-12-19 HAVEN BE-DON-07/08 — in progress
+DON-09 B.6 descriptive module and private-service route are implemented: deduplicated claim statuses, approval/rejection among decided records, partial approvals, comparable category/unit quantity distributions and valid processing durations. Mechanism-specific Sandbox amounts and percentage summaries retain limitations. API participant extraction is schema-gated; final React charts and authenticated persisted acceptance remain pending. This group is not complete. See [evidence](../database/BE_DON_07_08_VERIFICATION.md).
 ## Shared account functional integration (2026-12-18)
 
 Pages: USER-01/02/03/04/07/08/10. The approved enhancement DOCX was inspected; it assigns no dedicated USER-page analytical module. The lead's revised functional request authorizes applicable shared descriptive summaries without expanding into predictive models. PostgreSQL performs operational lifetime/filter/financial aggregation; Python `account.py` validates authorized monthly payment observations, deduplicates keys, calculates exact Decimal mean/median, NumPy population std and retained-event percentages, preserving marketplace/direction rating distributions. React renders actual chart/table values with distinct loading/empty/failure states. Optional private profile information never reduces the name-completion indicator; it is not verification or competency. Four new account tests and the 160-test cumulative Python suite passed. Genuine authenticated extraction/visual acceptance remains unavailable; read-only SQL planning/reconciliation and controlled UI evidence are separate. [Definitions and limitations](../database/SHARED_ACCOUNT_VERIFICATION.md).
@@ -304,23 +306,33 @@ USER-01/02/03/04/07/08/10 presentation follow-up: account chart calculations, ob
 USER-01/02/03/04/07/08/10 follow-up: existing account analytics service restored; full Python suite 160 passed. Single-month observations render explicit points with month alignment. Controlled HTTP calculations and chart fixtures passed; genuine authenticated extraction is not certified. No numerical definitions changed. [Evidence and limitations](../testing/ACCOUNT_ANALYTICS_RECOVERY_20261219.md).
 
 
+## 2026-12-19 — HAVEN Task 2 implementation checkpoint
 ## Exchange Activity presentation (2026-12-19)
 
+HAVEN DON-08/DON-09 and contribution/DON-12: authorized persisted claim/contribution extraction -> Python haven_claims.py -> React charts. Natural-grain financial/physical/sponsorship observations avoid duplicated amounts. Category/unit quantity histograms, status/mechanism distributions, actual processing, monthly trends, percentage summary thresholds and separate Sandbox figures implemented; zero/insufficient/outage distinct. Incoming allocation excluded from owned resource inventory before receipt. Full analytics suite168 passed.
+
+[Detailed verification](../../docs/database/BE_DON_07_08_VERIFICATION.md).
 Exchange Activity presentation retains existing descriptive counters/filter semantics. No new calculation, prediction or backend academic completion is claimed. Dedicated analytical page ID was not located in the inspected PRD/checklist; none invented. Persisted lifecycle coverage remains separate. [Evidence and limitations](../testing/EXCHANGE_ACTIVITY_LAYOUT_20261219.md).
 
 
+## 2026-12-19 — Contributor workspace separation
 ## HAVEN matching presentation (2026-12-19)
 
+HAVEN DON-08/DON-09/DON-12 existing contribution analytics now receive server-scoped contributor/recipient cohorts. TROVE, professional/community RELAY and FORGE publisher/solver role mechanisms remain separate. Unclassified historical direct money stays independent; no guessed financial attribution. Existing Python calculations, denominators, Sandbox-versus-disbursement and allocation-versus-receipt definitions remain. Full Python suite168 passed; read-only API and browser scope checks are recorded in the BE-DON-07/08 correction.
 DON-11 matching presentation retains existing relative relevance, evidence explanations, six chart structures, heatmaps, quantity definitions and service-failure distinctions. No numerical/DS method or academic completion changed. Controlled responsive/error tests passed; live authenticated cohort acceptance remains unavailable. [Evidence and limitations](../testing/HAVEN_MATCHING_LAYOUT_20261219.md).
 
 
+## 2026-12-19 — TROVE-specific HAVEN contribution refinement
 ## HAVEN-wide layout stabilization (2026-12-19)
 
+TROVE now uses a six-tab contributor workspace with selected-listing physical offers, explicit seller-sponsored participation, own-product sponsored-sale history, scoped financial contributions and trusted payment return routing. The approved hosted migration is `20261219091415_haven_trove_sponsorship_participation`; no real inventory/payment changed during application or rollback tests. Recipient review, shared commercial/payment engines and RELAY/FORGE separation remain. Source, endpoints, academic/security evidence, manual dataset and exact verification are in [the refinement report](../database/TROVE_HAVEN_CONTRIBUTION_REFINEMENT.md). BE-DON-09 receipt/handover remains later.
 DON-01 through DON-14 presentation/analytical surfaces retain existing dataset/unit/denominator and loading/empty/failure distinctions. Corrected grouped-versus-stacked chart geometry and visible one-observation lines without altering Python calculations. Chart geometry tests and 110 controlled route/viewport checks passed; no new backend/academic completeness is claimed. [Route coverage and evidence](../testing/HAVEN_LAYOUT_AUDIT_20261219.md).
 
 
+## 2026-12-19 — RELAY–HAVEN refinement (approved migrations applied)
 ## Shared-account follow-up and HAVEN deferral (2026-12-19)
 
+Professional/community RELAY now have separate listing-specific contributor workspaces, fixed scoped API aliases, condition/ownership consent, history/notification targeting and authorized descriptive analytics. Existing shared commerce/payments and the uncommitted TROVE implementation are preserved. Both separately approved migrations are applied: `20261219145425_haven_relay_sponsorship_participation` and `20261219145940_haven_relay_consent_argument_fix`. Community allocation retains quantity=1; professional/community allocation and sponsorship consent, commercial reservation, simulated funding and exact release passed restricted-runtime rollback tests. The correction qualifies the requested-quantity argument; signatures and permissions are unchanged. No genuine payment, receipt or inventory edit was performed. See [scope, exact SQL, tests and limitations](../database/RELAY_HAVEN_CONTRIBUTION_REFINEMENT.md).
 USER-01/02/03/04/07/08/10 follow-up retains existing analytical contracts/definitions. Python160 cumulative tests passed; account analytics deadline/live controlled calculation checks and35 populated layout cases passed. No DS computation changed; controlled interactions and hosted read-only SQL reconciliation are distinguished from missing authenticated extraction acceptance. [Final handover](../testing/SHARED_ACCOUNT_HANDOVER_20261219.md).
 
 
@@ -350,3 +362,8 @@ Existing DON need/matching/organization analytical contracts, compatible units, 
 
 
 2026-12-19 recurring logo correction: official logos are served directly in all shared shells; no CSS, analytics, business data or security-boundary change. See docs/testing/IMAGE_RECOVERY_20261219.md for evidence and authenticated acceptance limitation.
+
+
+## 2026-12-19 — TROVE / RELAY / HAVEN merge resolution
+
+All 53 conflicted file contents are reconciled with shared-account main changes while preserving completed contributor isolation, consent, allocation, financial, history and analytical contracts. No migration or genuine marketplace record changed; Git staging remains with the lead. [File inventory, verification and acceptance limits](../testing/TROVE_RELAY_HAVEN_MERGE_20261219.md).

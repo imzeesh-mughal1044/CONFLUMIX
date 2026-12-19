@@ -6,6 +6,8 @@ foreach(var (mechanism,rate) in policies){
  foreach(var value in new[]{-.01m,rate.Minimum-.01m,rate.Maximum+.01m,rate.Minimum+.001m})Check(!HavenContributionPolicy.ValidPercentage(rate,value),mechanism+" invalid rate");
  var zero=HavenContributionPolicy.Calculate(mechanism,rate,500000,0,"Proposed voluntary basis; no deduction");Check(zero.AmountMinor==0&&zero.BasisMinor==500000,"Zero changes no compensation");
 }
+Check(HavenContributionPolicy.ValidPercentage(policies["trove_seller"],2.25m),"TROVE decimal percentage accepted");
+Check(HavenContributionPolicy.Calculate("trove_seller",policies["trove_seller"],500000,2.25m,"Independent completed reference").AmountMinor==11250,"TROVE decimal reference amount is exact");
 var publisher=HavenContributionPolicy.Calculate("forge_publisher",policies["forge_publisher"],500000,4,"Final agreed compensation; separate voluntary payment");Check(publisher.AmountMinor==20000&&publisher.BasisMinor==500000,"5000 plus independent 200; compensation unchanged");
 Check(HavenContributionPolicy.Calculate("reuse_seller",policies["reuse_seller"],101,.5m,"Proposed net merchandise basis").AmountMinor==1,"Half-paisa rounds away from zero");
 Check(HavenContributionPolicy.Minor(1.01m)==101,"Exact minor units");

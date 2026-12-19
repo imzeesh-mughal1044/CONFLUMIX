@@ -3,6 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const { createRequire } = require("node:module");
+require.extensions[".css"] = () => {};
 const root = path.resolve(__dirname, "../..");
 const web = path.join(root, "apps/web");
 const installed = createRequire(path.join(web, "package.json"));
@@ -138,6 +139,8 @@ Module._load=function(id,parent,isMain){
   if(id==="@/data/marketplace")return {localities:["DHA Phase 6"]};
   if(id==="@/services/notifications")return {setNotificationAccount:noop};
   if(id==="@/components/account/notification-bell")return {NotificationBell:()=>null};
+  // Explicit TSX prevents Node's registered .css loader selecting the sibling stylesheet.
+  if(id==="@/components/account/account-navigation")return loadModule.call(this,path.join(web,"src/components/account/account-navigation.tsx"),parent,isMain);
   if(id==="@/services/saved-items")return {savedItemsEvent:"saved-test"};
   if(id==="@/services/public-reuse-api")return {listSavedReuse:async()=>({items:[]})};
   if(id==="@/services/trove-commerce-api")return {getTroveCart:async()=>({items:[]}),listTroveSavedProducts:async()=>({items:[]}),troveCartEvent:"cart-test"};
