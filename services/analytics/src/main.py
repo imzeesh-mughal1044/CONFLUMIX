@@ -31,6 +31,10 @@ app = FastAPI(
     description="Approved FORGE descriptive calculations on API-scoped records.",
 )
 
+@app.post("/v1/haven/impact-analysis")
+def analyze_haven_impact(payload: ImpactRequest) -> dict:
+    return impact_analysis(payload)
+
 @app.post("/v1/haven/resource-analysis")
 def analyze_haven_resources(payload: ResourceAnalysisRequest) -> dict:
     return resource_analysis(payload)

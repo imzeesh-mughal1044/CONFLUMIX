@@ -54,7 +54,7 @@ def need_progress(payload: NeedProgressRequest) -> dict:
             "fulfilmentPercentage": float(completed/requested*100) if reliable else None,
             "completedHandoverCount": int(len(rows[compatible & valid])), "statusDurations": durations,
             "quality": quality,
-            "definition": "Distinct linked completed handovers only, same category/unit; reconciled to authoritative received quantity. Matched, pledged, approved and scheduled resources are not receipts.",
+            "definition": "Distinct confirmed receipt events (or legacy completed handovers), same category/unit; reconciled to authoritative received quantity. Matched, pledged, approved and scheduled resources are not receipts.",
             "durationDefinition": "Hours between actual status changes; edits do not reset duration. Current status is measured to the API snapshot time. Invalid dates excluded; history may be bounded to 100 events."}
 
 

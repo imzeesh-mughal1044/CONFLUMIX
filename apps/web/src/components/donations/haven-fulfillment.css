@@ -1,0 +1,45 @@
+.haven-fulfillment{min-width:0;color:var(--text-primary,#14201f)}
+.haven-fulfillment__filters{display:grid;grid-template-columns:minmax(180px,2fr) repeat(2,minmax(130px,1fr));gap:16px;margin:24px 0}
+.haven-fulfillment label{display:grid;gap:8px;font-size:14px;font-weight:600;min-width:0}
+.haven-fulfillment input,.haven-fulfillment select,.haven-fulfillment textarea{width:100%;min-width:0;min-height:44px;padding:10px 12px;border:1px solid #c9d4d5;border-radius:8px;background:#fff;color:#14201f;font:inherit;font-weight:400}
+.haven-fulfillment button,.haven-fulfillment summary{min-height:44px;cursor:pointer}
+.haven-fulfillment__records{display:grid;gap:20px}
+.haven-fulfillment__records>.haven-panel{margin:0}
+.haven-fulfillment__record{min-width:0;padding:24px;border:1px solid #dde4e5;border-radius:12px;background:#fff}
+.haven-fulfillment__record>header{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.haven-fulfillment__record h2{font-size:22px;line-height:1.3;margin:4px 0 8px;overflow-wrap:anywhere}
+.haven-fulfillment__record p{font-size:15px;line-height:1.6;color:#526365}
+.haven-fulfillment__status{padding:6px 10px;background:#e2f0f0;color:#0b5d63;border-radius:6px;font-size:13px;text-transform:capitalize;flex-shrink:0;max-width:220px}
+.haven-fulfillment__facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding:20px 0;margin:16px 0;border-block:1px solid #dde4e5}
+.haven-fulfillment dt{font-size:13px;color:#526365;margin-bottom:6px}
+.haven-fulfillment dd{margin:0;font-size:16px;overflow-wrap:anywhere}
+.haven-fulfillment dd small{display:block;color:#526365;margin-top:4px;font-size:13px}
+.haven-fulfillment__details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0}
+.haven-fulfillment pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;background:#f3f6f6;padding:16px;border-radius:8px}
+.haven-fulfillment__timeline{display:grid;gap:12px;margin:20px 0;padding-left:20px}
+.haven-fulfillment__timeline li>time{display:block;font-size:13px;color:#526365}
+.haven-fulfillment__record .haven-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.haven-fulfillment__dialog{position:fixed;inset:0;margin:auto;width:min(600px,calc(100vw - 32px));max-height:90dvh;overflow:auto;border:1px solid #dde4e5;border-radius:12px;padding:28px;color:#14201f}
+.haven-fulfillment__dialog::backdrop{background:rgb(20 32 31 / .48)}
+.haven-fulfillment__dialog form{display:grid;gap:18px}
+.haven-fulfillment__dialog h2{font-size:24px;margin:0;text-transform:capitalize}
+.haven-fulfillment__dialog .haven-actions{display:flex;gap:12px;justify-content:flex-end}
+.haven-fulfillment .haven-fulfillment__consent{display:flex;align-items:flex-start;font-size:14px;font-weight:400;line-height:1.6}
+.haven-fulfillment__consent input{width:22px;min-height:22px;flex-shrink:0;margin-top:2px;accent-color:#0b5d63}
+.haven-fulfillment :focus-visible{outline:3px solid #176b87;outline-offset:3px}
+.haven-impact__tabs{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0;border-bottom:1px solid #dde4e5;padding-bottom:16px}
+.haven-impact__tabs button{min-height:44px;padding:10px 16px;border:1px solid #dde4e5;background:#fff;border-radius:8px;color:#0b5d63;font-weight:600}
+.haven-impact__tabs button[aria-pressed=true]{background:#e2f0f0;border-color:#0b5d63}
+.haven-impact__filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:20px 0}
+.haven-impact__table{overflow:auto;border:1px solid #dde4e5;border-radius:8px}
+.haven-impact__table table{width:100%;font-size:14px;border-collapse:collapse}
+.haven-impact__table th,.haven-impact__table td{padding:12px;text-align:left;border-bottom:1px solid #dde4e5}
+@media(max-width:1100px){.haven-fulfillment__facts{grid-template-columns:repeat(2,minmax(0,1fr))}.haven-fulfillment__filters{grid-template-columns:1fr 1fr}.haven-fulfillment__filters>label:first-child{grid-column:1/-1}}
+@media(max-width:600px){.haven-fulfillment__filters,.haven-impact__filters,.haven-fulfillment__details{grid-template-columns:1fr}.haven-fulfillment__record{padding:18px}.haven-fulfillment__record>header{display:grid}.haven-fulfillment__status{max-width:100%;justify-self:start}.haven-fulfillment__dialog{padding:20px}.haven-fulfillment__record .haven-actions>.button{width:100%}.haven-fulfillment__facts{gap:16px 12px}}
+
+.haven-impact>.haven-analytics-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:24px}
+.haven-impact>.haven-analytics-heading h2{font-size:24px;line-height:1.3;margin-bottom:10px}
+.haven-impact>.haven-analytics-heading p{max-width:65ch;line-height:1.6;color:#526365}
+.haven-impact>.haven-analytics-heading>.button{flex-shrink:0}
+.haven-impact summary{font-weight:500}
+@media(max-width:700px){.haven-impact>.haven-analytics-heading{display:grid;gap:12px}.haven-impact>.haven-analytics-heading>.button{justify-self:start}}

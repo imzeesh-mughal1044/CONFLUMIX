@@ -1,4 +1,5 @@
 "use client";
+import {HavenImpactAnalytics} from "./haven-impact-analytics";
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import { Icon } from "@/components/public/icons";
@@ -10,7 +11,7 @@ import { OrganizationAnalytics } from "./organization-analytics";
 import { NeedSummaryCharts } from "./haven-needs";
 import { useHavenNavigation } from "./haven-navigation-state";
 
-function OrganizationGate({children}:{children:ReactNode}){
+export function OrganizationGate({children}:{children:ReactNode}){
   const {state,retry}=useHavenNavigation();
   if(state.status==="loading"||state.status==="guest")return <PageLoadingState label="Loading your organization"/>;
   if(state.status==="error")return <ErrorState title="Organization access unavailable" description="We could not load your current organization profile. Try again before continuing." onRetry={retry}/>;
@@ -54,5 +55,5 @@ function StudioOverview(){
 }
 
 export function OrganizationStudio(){return <OrganizationShell><StudioOverview/></OrganizationShell>;}
-function StudioAnalytics(){return <><header className="haven-studio-header"><div><p className="section-kicker">HAVEN / Organization Studio</p><h1>Analytics</h1><p>Descriptive analysis of your authorized persisted records. Service failure is distinct from zero activity.</p></div></header><OrganizationGate><OrganizationAnalytics/><NeedSummaryCharts/><Link className="button button--secondary" href="/dashboard/donations/matching">View matching analysis</Link></OrganizationGate></>;}
+function StudioAnalytics(){return <><header className="haven-studio-header"><div><p className="section-kicker">HAVEN / Organization Studio</p><h1>Analytics</h1><p>Descriptive analysis of your authorized persisted records. Service failure is distinct from zero activity.</p></div></header><OrganizationGate><HavenImpactAnalytics/><details><summary>Organization profile and need summaries</summary><OrganizationAnalytics/><NeedSummaryCharts/></details><Link className="button button--secondary" href="/dashboard/donations/matching">View matching analysis</Link></OrganizationGate></>;}
 export function OrganizationAnalyticsPage(){return <OrganizationShell><StudioAnalytics/></OrganizationShell>;}
