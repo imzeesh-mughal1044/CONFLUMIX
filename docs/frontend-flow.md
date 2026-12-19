@@ -449,18 +449,3 @@ My Donations uses a compact header/management toolbar, primary search/status/sor
 
 ### 2026-12-19 — HAVEN merge integration
 Current resource/need authoring, optional drafts and immediate photo selection, My Donations, public discovery, import/export and Studio navigation remain. Shared navbar/profile/notifications/Saved Items contracts are retained. The Node FORGE harness now handles imported CSS; Studio browser acceptance follows the current account menu and awaits sign-in completion. [Resolution and verification](testing/HAVEN_MERGE_RESOLUTION_20261218.md).
-
-## 2026-12-19 — HAVEN Task 2 historical progress snapshot (superseded below)
-Existing resource claim and Studio claim-management routes now use schema-gated API adapters, server preview and explicit confirmation, participant reads and versioned review actions. Hosted schema/payment/sponsorship integration and authenticated acceptance remain incomplete. See [current evidence](database/BE_DON_07_08_VERIFICATION.md).
-
-
-## 2026-12-19 — HAVEN Task 2 implementation checkpoint
-
-Task 2 supersedes the progress note: need detail -> Support a need -> authoritative preview -> explicit consent -> persisted claim/financial intent/sponsorship. My Donations and Studio link contribution activity and claims. Recipient approves delivery before sponsor reviews the existing commercial quote. Payment redirects use the existing Sandbox origin. Account identity boundaries clear private state. Claims allow versioned partial review, history and cancellation; charts distinguish unavailable from zero.
-
-[Detailed verification](database/BE_DON_07_08_VERIFICATION.md).
-
-
-## 2026-12-19 — BE-DON-07/08 contributor workspace correction
-
-Seller/contributor actions no longer use Organization Studio. Existing shared identity, HAVEN business records, policies, matching/allocation and shared Safepay contracts are reused. Marketplace routes and scoped API/notification contracts are documented in [the acceptance correction](database/BE_DON_07_08_VERIFICATION.md#contributor-workspace-acceptance-correction--2026-12-19).

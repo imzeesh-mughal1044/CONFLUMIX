@@ -21,8 +21,8 @@ export const organizationMenu: { label: string; items: Entry[] }[] = [
     { label: "Matched Listings", href: "/dashboard/donations/matching", icon: "search" },
   ] },
   { label: "Contributions and delivery", items: [
-    { label: "Contributions", href:"/dashboard/donations/contributions", icon: "heart" },
-    { label: "Claims and Allocation", href:"/dashboard/donations/claims", icon: "package" },
+    { label: "Contributions", icon: "heart" },
+    { label: "Claims and Allocation", icon: "package" },
     { label: "Handover and Delivery", icon: "arrow" },
   ] },
   { label: "Insights", items: [

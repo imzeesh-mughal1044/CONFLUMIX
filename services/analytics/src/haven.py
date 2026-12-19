@@ -110,6 +110,6 @@ def dashboard(payload: HavenDashboardRequest) -> dict:
             "allocation": "Reserved / (currently available + reserved) within the same owned-resource category and unit; handed-over quantity shown separately.",
             "unmatched": "Active needs without an active reviewed native donated-resource match, including confirmed locality/handover compatibility. Potential commercial listing opportunities are shown separately on DON-11; they are not donated stock.",
             "value": "Unavailable: no approved unit-value source or estimation method.",
-            "dependency": "Need publication, deterministic matching, contributions and reviewed allocations are persisted. Allocation is not receipt; physical handover and final ownership remain their separate later producer contracts."
+            "dependency": "Need publication and BE-DON-06 potential matching are persisted. Contributions, claims, allocation execution and physical handover remain their separate producer groups."
         }
     }

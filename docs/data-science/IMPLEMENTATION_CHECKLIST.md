@@ -290,18 +290,3 @@ DON-07 B.5 and existing DON-12 B.2 computations/charts are preserved. Python per
 
 ### 2026-12-19 — HAVEN merge verification
 Preserved DON-02 resource frequency/locality, DON-07 need progress, DON-11 matching and DON-12 organization/need summaries, including publication dates, active-match filtering, grouped/stacked chart distinctions and unit-safe native supply deduplication. Python suite: 160 passed. No new analytical metric or group introduced. [Full merge evidence](../testing/HAVEN_MERGE_RESOLUTION_20261218.md).
-
-## 2026-12-19 HAVEN BE-DON-07/08 — in progress
-DON-09 B.6 descriptive module and private-service route are implemented: deduplicated claim statuses, approval/rejection among decided records, partial approvals, comparable category/unit quantity distributions and valid processing durations. Mechanism-specific Sandbox amounts and percentage summaries retain limitations. API participant extraction is schema-gated; final React charts and authenticated persisted acceptance remain pending. This group is not complete. See [evidence](../database/BE_DON_07_08_VERIFICATION.md).
-
-
-## 2026-12-19 — HAVEN Task 2 implementation checkpoint
-
-HAVEN DON-08/DON-09 and contribution/DON-12: authorized persisted claim/contribution extraction -> Python haven_claims.py -> React charts. Natural-grain financial/physical/sponsorship observations avoid duplicated amounts. Category/unit quantity histograms, status/mechanism distributions, actual processing, monthly trends, percentage summary thresholds and separate Sandbox figures implemented; zero/insufficient/outage distinct. Incoming allocation excluded from owned resource inventory before receipt. Full analytics suite168 passed.
-
-[Detailed verification](../../docs/database/BE_DON_07_08_VERIFICATION.md).
-
-
-## 2026-12-19 — Contributor workspace separation
-
-HAVEN DON-08/DON-09/DON-12 existing contribution analytics now receive server-scoped contributor/recipient cohorts. TROVE, professional/community RELAY and FORGE publisher/solver role mechanisms remain separate. Unclassified historical direct money stays independent; no guessed financial attribution. Existing Python calculations, denominators, Sandbox-versus-disbursement and allocation-versus-receipt definitions remain. Full Python suite168 passed; read-only API and browser scope checks are recorded in the BE-DON-07/08 correction.

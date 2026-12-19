@@ -1609,10 +1609,3 @@ After the publisher accepts submitted work and completes the assigned task, the 
 ### Lead-approved BE-DON-02 current-phase clarification — 2026-12-18
 
 Validated active organization profile completion enables draft/published resource needs, editing, pause/resume and close/cancel with history retained. Authenticity verification is separate and manual review/submission is deferred. Requested, compatible reserved and confirmed received quantities remain distinct; matching and pledges do not mean receipt. Supporting evidence stays private. Reuse existing categories/attributes and prepare explicit TROVE/RELAY source/condition contracts without automatic donation, matching execution or payment changes. [Implementation and verification](../database/BE_DON_02_VERIFICATION.md).
-
-
-## 2026-12-19 — HAVEN Task 2 implementation checkpoint
-
-Approved HAVEN Task 2 implementation: physical requests/offers; direct monetary support; sponsored commercial purchases with recipient delivery consent; voluntary seller and FORGE role contributions. Completion enables eligible organizations independently of authenticity. Private policy ranges TROVE1/2/3%, RELAY0.5/1/2%, publisher1/4/5%, solver1/3/5%; zero optional/default, recommendation not selected. Financial intent, Sandbox confirmation, allocation and physical receipt remain distinct. BE-DON-09 and shared ownership/Saved Items dependencies remain separate.
-
-[Detailed verification](../../docs/database/BE_DON_07_08_VERIFICATION.md).

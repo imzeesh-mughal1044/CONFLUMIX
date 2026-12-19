@@ -1722,15 +1722,3 @@ Independent requirements retain server-side marketplace/ancestry/definition/oper
 
 ## 2026-12-18 HAVEN resource publication boundary
 Donor authoring requires an active authenticated immutable account, with owner predicates and transaction-local RLS. Public projections exclude private identity and object paths. Restricted column grants prevent ownership/source reassignment; triggers and versions protect lifecycle/held quantities; no runtime hard deletion. Private image signatures, MIME, size/count limits and owner/version checks guard upload/removal; public media checks current publication eligibility and sends no-store/nosniff. No browser grants or Storage policies were added. Bulk/import are bounded and atomic; requests are parameterized, replay-safe and revalidated. Existing shared operation history is read only by explicit owner+HAVEN predicates. Signature checks do not constitute antivirus or image privacy sanitization. [Executed evidence and limits](database/BE_DON_03_04_05_VERIFICATION.md).
-
-
-## 2026-12-19 — HAVEN Task 2 implementation checkpoint
-
-HAVEN Task 2: private participant RLS, explicit immutable consent, exact payment contributor/amount/currency foreign keys, actor-scoped replay keys, versioned source/need allocation, narrow column grants and recipient-approved delivery snapshots. Sponsor buyer reads redact beneficiary address/contact. Runtime-role outsider isolation and concurrent approvals passed. No browser grants, runtime role membership or Storage policy broadening; no genuine new payment/refund.
-
-[Detailed verification](database/BE_DON_07_08_VERIFICATION.md).
-
-
-## 2026-12-19 — Contributor workspace separation
-
-Contributor API cohort selectors are allowlisted and supplement immutable authenticated ownership and existing RLS. Professional/community source classification uses persisted listing ownership. Recipient lists require completed active organization owner membership. Exact source/status/mechanism filters are parameterized. Notification destination resolution reads recipient-owned notices and participant-authorized domain records; it does not change read/seen state. No grants, policies, migrations or payment infrastructure changed.

@@ -361,18 +361,3 @@ Authenticated active identity → HAVEN donor API → transaction-local owner co
 
 ### 2026-12-19 — HAVEN merge integration
 All existing endpoint families remain registered once (53 unique mapper calls). Private organization Storage helpers retain internal reuse for need/resource media; resource and need discovery/analytics retain their richer current contracts. No SQL migration/payment infrastructure changes. [Resolution and verification](testing/HAVEN_MERGE_RESOLUTION_20261218.md).
-
-## 2026-12-19 — HAVEN Task 2 historical progress snapshot (superseded below)
-Physical contribution preview/confirmation, participant claims, versioned decisions and authorized Python claim analytics are mapped under /api/haven/contributions. Required new schema is not applied; endpoints fail unavailable on the current baseline. The pending allocation trigger draft locks source and need, reserves exact quantity and releases once. Owner-role transactional rollback checks passed; restricted-role and concurrency acceptance, financial payment subjects and sponsored checkout remain pending. See [evidence](database/BE_DON_07_08_VERIFICATION.md).
-
-
-## 2026-12-19 — HAVEN Task 2 implementation checkpoint
-
-Task 2 supersedes the progress note: /api/haven/contributions is live after two additive migrations. Participant RLS and server ownership/state checks govern preview/confirmation/history/review. Stock and outstanding need are locked atomically. Private policy calculates percentages. HAVEN financial subjects use existing Safepay attempts/receiver/worker; sponsored checkout reuses TROVE/RELAY quote/order/shipping/reservations. Receipt and disbursement are not inferred.
-
-[Detailed verification](database/BE_DON_07_08_VERIFICATION.md).
-
-
-## 2026-12-19 — BE-DON-07/08 contributor workspace correction
-
-Seller/contributor actions no longer use Organization Studio. Existing shared identity, HAVEN business records, policies, matching/allocation and shared Safepay contracts are reused. Marketplace routes and scoped API/notification contracts are documented in [the acceptance correction](database/BE_DON_07_08_VERIFICATION.md#contributor-workspace-acceptance-correction--2026-12-19).

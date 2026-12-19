@@ -147,13 +147,3 @@ Implemented actual reference hierarchy/descendant sets, normalized hash token co
 
 ## 2026-12-18 HAVEN BE-DON-03/04/05
 [x] Indexed owner/time retrieval; parameterized recursive descendant filtering; deterministic sort with UUID tie-break and bounded offset pagination. PostgreSQL owns index selection/ILIKE/sort plans: indexed lookup is typically O(log n + k), contains search can scan O(nL), sort O(n log n) without a matching index, deep-page cost grows with offset. [x] C# dictionaries/hash sets validate bounded attributes and distinct batch IDs in expected O(a+b) time/space; category-definition membership currently scans bounded definitions per attribute O(a*d). Sorted UUID batch locks cost O(b log b) time and O(b) space; unique owner/request B-tree prevents duplicate inserts. [x] Native engine reuses normalized token sets, dimension-safe numeric comparisons, category descendant sets and mandatory-before-rank; category tree construction is O(c*h) time/space and bounded candidate/spec scans O(r*s*d) worst case. No implicit source taxonomy mapping or automatic stock transfer. [x] Python natural-ID deduplication/grouping expected O(n), mode/count sorting O(g log g), crosstab O(n+l*g) time/space; unlike units never summed. Compatible native pool unions dedupe per need group (bounded O(g*(r+m))) and are availability, not allocation. [x] Actual concurrency, rollback-only RLS/native matching and numerical tests, not artificial algorithms. [Contracts and evidence](../database/BE_DON_03_04_05_VERIFICATION.md).
-
-## 2026-12-19 HAVEN Task 2 — in progress
-Physical preview reuses deterministic category traversal and mandatory-evidence matching; allocation draft serializes source and need locks and computes remaining requirement. Claim views filter participant-scoped bounded records; Python groups only comparable units/categories. Pure quantity/state/percentage tests pass; concurrent allocation and hosted runtime-role acceptance remain outstanding. No completed academic criterion is claimed from draft SQL alone. [Evidence](../database/BE_DON_07_08_VERIFICATION.md).
-
-
-## 2026-12-19 — HAVEN Task 2 implementation checkpoint
-
-HAVEN BE-DON-07/08: typed C# source selection and deterministic SHA256 consent snapshots, decimal/minor-unit arithmetic, bounded SQL source filtering, versioned state validation and transaction-locked source/need aggregation prevent over-allocation. Pending O(1) lifecycle operations reserve nothing; concurrent partial approval test passed with one success/one conflict; exact release and replay verified. Existing deterministic matching remains.
-
-[Detailed verification](../../docs/database/BE_DON_07_08_VERIFICATION.md).
