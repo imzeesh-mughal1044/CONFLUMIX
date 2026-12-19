@@ -430,3 +430,13 @@ Resource owner/public RLS, narrow runtime updates/no DELETE, immutable source id
 
 ### 2026-12-19 — HAVEN merge verification
 Preserved authentication, ownership, active membership/suspension, private media, transaction-local contexts, versions, immutable history and current-public-eligibility guards from the approved HAVEN implementation. No grants, RLS/Storage policy or payment changes. Live shared checks are reads; controlled browser writes are intercepted, and the final matching SQL evaluation was rolled back. [Exact scope/results](../testing/HAVEN_MERGE_RESOLUTION_20261218.md).
+
+## 2026-12-19 HAVEN Task 2 — pending acceptance
+Physical APIs require active immutable identity, current ownership/need eligibility, explicit authoritative consent digest, actor-scoped request keys and versioned reviewer authorization. Draft SQL preserves legacy claims read-only, narrows mutation grants, adds participant RLS and exact inventory conservation. Owner-role rollback checks passed; MCP SET ROLE conflumix_app was denied, so runtime RLS/concurrency verification is outstanding. Schema remains unapplied; payment/sponsorship controls remain incomplete. No broader role membership or browser grants. [Evidence](../database/BE_DON_07_08_VERIFICATION.md).
+
+
+## 2026-12-19 — HAVEN Task 2 implementation checkpoint
+
+HAVEN Task 2: hosted private claim/financial/sponsorship contracts applied and restricted-role/outsider/concurrent review checks passed. Fake transport exercised exact amount and immutable confirmation, shared commercial privacy and single cancellation release. Existing three Supabase advisories remain; installed Next16.4.2 startup security advisory requires separate dependency remediation. See verification for diagnostic session exposure handling and final acceptance limits.
+
+[Detailed verification](../../docs/database/BE_DON_07_08_VERIFICATION.md).

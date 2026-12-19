@@ -13,7 +13,7 @@ public static class ReuseCheckoutEndpoints
         string Fulfillment,string PaymentMethod,int ShippingVersion,string RecipientName,
         string ContactEmail,string ContactPhone,string? AddressLine1,string? Area,
         string? City,string? Province,string? Country,string? PostalCode,
-        string? Landmark,string? DeliveryInstructions);
+        string? Landmark,string? DeliveryInstructions,Guid? HavenSponsorshipId=null);
     private sealed record Item(Guid ReservationId,Guid ListingId,Guid BuyerId,Guid SellerId,
         Guid StoreId,string Title,string Condition,string Status,string Availability,
         decimal Price,decimal OriginalPrice,int Quantity,int Stock,DateTime ExpiresAt,
@@ -202,6 +202,11 @@ public static class ReuseCheckoutEndpoints
     private static async Task<IResult> Create(PlaceOrder request,ClaimsPrincipal principal,
         ProfileStore profiles,ConflumixDatabase database,SafepaySandboxClient safepay,CancellationToken ct)
     {
+        var sponsored=request.HavenSponsorshipId is Guid sid?await HavenContributionEndpoints.PrepareSponsorship(sid,principal,profiles,database,ct):null;
+        if(request.HavenSponsorshipId.HasValue){
+            if(sponsored is null||sponsored.Mode!="reuse"||request.PaymentMethod!="safepay_sandbox"||request.ReservationId!=Guid.Empty)return Results.Conflict(new{error="Approved recipient sponsorship consent is required."});
+            request=request with{ListingId=sponsored.ListingId,Quantity=sponsored.Quantity,Fulfillment="delivery",RecipientName=sponsored.Value("recipientName"),ContactEmail=sponsored.Value("email"),ContactPhone=sponsored.Value("phone"),AddressLine1=sponsored.Value("line1"),Area=sponsored.Value("area"),City=sponsored.Value("city"),Province=sponsored.Value("province"),Country=sponsored.Value("country"),PostalCode=sponsored.Value("postalCode"),Landmark=sponsored.Value("landmark"),DeliveryInstructions=sponsored.Value("instructions")};
+        }
         if(request.CheckoutKey==Guid.Empty||(request.ReservationId==Guid.Empty)==(request.ListingId==Guid.Empty)||
             (request.ListingId!=Guid.Empty&&request.Quantity is < 1 or > 100)||
             request.Fulfillment!="delivery"||
@@ -238,6 +243,7 @@ public static class ReuseCheckoutEndpoints
                 await Load(db,tx,request.ReservationId,buyerId,true,ct);
             if(item is null||!(direct?DirectEligible(item):Eligible(item)))
                 return Results.Conflict(new{error="The item or reservation became unavailable."});
+            if(sponsored is not null&&!await HavenContributionEndpoints.ValidateSponsorship(db,tx,sponsored,buyerId,ct))return Results.Conflict(new{error="Sponsorship requirements changed. Review the current quote."});
             var shipping=await Shipping(db,tx,item,request.Fulfillment,request.City?.Trim(),ct);
             if(shipping.Error is not null)return Results.Conflict(new{error=shipping.Error});
             if(request.Fulfillment=="delivery"&&shipping.Shipping?.Version!=request.ShippingVersion)
@@ -391,6 +397,7 @@ public static class ReuseCheckoutEndpoints
                 "RELAY order placed",$"Order {reference} was recorded. Payment and fulfillment are separate.",
                 "reuse_transaction",orderId,$"/account/reuse/orders/{orderId}",
                 $"reuse-order:{orderId}:buyer:placed",ct);
+            if(sponsored is null){
             await using(var cart=new NpgsqlCommand("""
                 DELETE FROM app.cart_item ci USING app.cart c
                 WHERE ci.cart_id=c.id AND c.buyer_user_id=@buyer AND c.status='active'
@@ -398,6 +405,8 @@ public static class ReuseCheckoutEndpoints
                 """,db,tx))
             {cart.Parameters.AddWithValue("buyer",buyerId);cart.Parameters.AddWithValue("listing",item.ListingId);
                 await cart.ExecuteNonQueryAsync(ct);}
+            }
+            if(sponsored is not null)await HavenContributionEndpoints.AttachSponsorship(db,tx,sponsored,buyerId,orderId,ct);
             await tx.CommitAsync(ct);
             if(digital)
             {
@@ -436,10 +445,15 @@ public static class ReuseCheckoutEndpoints
             return Results.Created($"/api/reuse/orders/{orderId}",new{orderId,reference,total,
                 paymentMethod=request.PaymentMethod,paymentState="not_collected"});
         }
-        catch(PostgresException error) when(error.SqlState is "40001" or "23505" or "40P01")
+        catch(PostgresException error) when(error.SqlState is "40001" or "23505" or "40P01" or "23514" or "42501")
         {
             return Results.Conflict(new{error="Checkout changed or was submitted concurrently. Refresh your orders."});
         }
+    }
+
+    internal static async Task<object?> SponsorQuote(NpgsqlConnection c,NpgsqlTransaction tx,HavenCheckoutContext sponsor,Guid buyer,CancellationToken ct){
+        var item=await LoadDirect(c,tx,sponsor.ListingId,buyer,sponsor.Quantity,false,ct);if(item is null||!DirectEligible(item)||!PaymentMethods(item,"delivery",true).Contains("safepay_sandbox"))return null;var shipping=await Shipping(c,tx,item,"delivery",sponsor.Value("city"),ct);if(shipping.Error is not null||shipping.Shipping is null)return null;
+        return new{sponsorshipId=sponsor.Id,mode="reuse",listingId=item.ListingId,quantity=item.Quantity,title=item.Title,merchandise=item.Price*item.Quantity,deliveryCharge=shipping.Shipping.Charge,total=item.Price*item.Quantity+shipping.Shipping.Charge,shippingVersion=shipping.Shipping.Version,city=sponsor.Value("city"),currency="PKR",beneficiary="recipient organization",terms="Existing professional RELAY checkout. The organization is beneficiary; no personal ownership transfer or receipt is recorded."};
     }
 
     internal static async Task CreateShipment(NpgsqlConnection db,NpgsqlTransaction tx,Guid orderId,

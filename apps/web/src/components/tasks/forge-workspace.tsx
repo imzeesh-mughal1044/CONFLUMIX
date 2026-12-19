@@ -9,11 +9,13 @@ export function forgeStudioGroups(role:ForgeRole){return role==="publisher"?[
   {label:"Workspace",items:[["Overview","/dashboard/tasks/publisher"],["Publisher Profile","/dashboard/tasks/publisher/profile"]]},
   {label:"Task management",items:[["Post a Task","/tasks/new"],["Manage Tasks","/dashboard/tasks/posted"],["Received Proposals","/dashboard/tasks/posted?view=proposals"]]},
   {label:"Execution",items:[["Active Assignments","/dashboard/tasks/posted?view=active"],["Task History","/dashboard/tasks/posted?status=completed"]]},
+  {label:"HAVEN Contributions",items:[["Voluntary Contributions","/dashboard/tasks/publisher/haven"]]},
   {label:"Performance",items:[["Analytics","/dashboard/tasks/posted#publisher-analytics"],["Reviews and Feedback","/dashboard/tasks/publisher/reviews"]]},
 ]:[
   {label:"Workspace",items:[["Overview","/dashboard/tasks/solver"],["Solver Profile","/dashboard/tasks/solver/profile"],["Skills and Portfolio","/dashboard/tasks/solver/profile#professional-details"]]},
   {label:"Opportunities",items:[["Browse Tasks","/tasks/browse"],["My Proposals","/dashboard/tasks/proposals"],["Pending Price Confirmations","/dashboard/tasks/proposals?status=pending_confirmation"]]},
   {label:"Execution",items:[["Active Work","/dashboard/tasks/proposals?status=accepted"],["Work History","/dashboard/tasks/proposals?status=completed"]]},
+  {label:"HAVEN Contributions",items:[["Voluntary Contributions","/dashboard/tasks/solver/haven"]]},
   {label:"Performance",items:[["Analytics","/dashboard/tasks/proposals#proposal-analytics"],["My Reputation","/dashboard/tasks/solver/reviews"]]},
 ];}
 export function ForgeWorkspace({children}:{children:React.ReactNode}){

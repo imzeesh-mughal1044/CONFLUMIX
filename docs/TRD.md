@@ -2433,3 +2433,10 @@ The current recipient-scoped `/api/notifications` contract, hosted seen-state mi
 
 Migration `20261217173155_forge_shared_payments.sql` extends shared private payments with assignment references, exact immutable amount snapshots, composite attempt FK and unresolved-attempt uniqueness. The authenticated ASP.NET assignment payment routes use row-locked persisted completion eligibility and the existing shared Safepay adapter/receiver/worker. React workroom controls and participant Python summaries use these APIs. Redirect parameters cannot confirm payment. No separate gateway, browser DB grants, merchandise orders, payout or escrow were introduced. [Detailed contract and verification](database/FORGE_SHARED_PAYMENT_VERIFICATION.md).
 
+
+
+## 2026-12-19 — HAVEN Task 2 implementation checkpoint
+
+HAVEN Task 2 technical checkpoint: additive private claim/allocation/financial-policy/financial-intent/sponsorship/event schema applied via MCP in migrations20261218204605 and20261218211037. Existing shared payment/attempt exact-amount FKs accept HAVEN subjects. One existing adapter/receiver/worker handles domain dispatch. Sponsorship passes optional server-hydrated beneficiary context through existing commercial checkout. No gateway replacement, wallet or automatic split/deduction. Detailed source/API/security/test inventory is in BE_DON_07_08_VERIFICATION.
+
+[Detailed verification](database/BE_DON_07_08_VERIFICATION.md).

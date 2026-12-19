@@ -25,7 +25,7 @@ public static class HavenNeedEndpoints {
  jsonb_build_object('id',n.id,'organizationId',o.id,'organizationName',o.name,'verificationStatus',o.verification_status,
  'title',n.title,'categoryId',n.category_id,'categoryName',cat.name,'categoryMode',cat.mode,'localityId',n.locality_id,'locality',loc.name,
  'quantity',n.quantity_required,'received',n.quantity_fulfilled,'remaining',greatest(0,n.quantity_required-n.quantity_fulfilled),'unit',n.unit,
- 'matchedAvailable',NULL,'pledged',NULL,'reserved',coalesce((SELECT sum(a.quantity) FROM app.donation_allocation a JOIN app.donation_resource r ON r.id=a.resource_id WHERE a.need_id=n.id AND a.status='reserved' AND r.category_id=n.category_id AND r.unit=n.unit),0),
+ 'matchedAvailable',NULL,'pledged',NULL,'reserved',app.haven_reserved_need_quantity(n.id),
  'description',n.description,'intendedUse',n.intended_use,'cause',n.cause,'resourceName',n.resource_name,'beneficiaries',n.beneficiaries,
  'deliveryArea',n.delivery_area,'urgency',n.urgency,'neededBy',n.needed_by,'urgencyContext',n.urgency_context,'handoverRequirement',n.handover_requirement,'handlingConstraints',n.handling_constraints,
  'marketplaceRequirements',n.marketplace_requirements,'acceptedModes',n.accepted_modes,'acceptableConditions',n.acceptable_conditions,'attributes',n.attributes,'status',n.status,'version',n.version,'createdAt',n.created_at,'publishedAt',n.published_at,'updatedAt',n.updated_at)

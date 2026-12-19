@@ -80,3 +80,11 @@ cannot be downgraded or initiated again. Completion and verification notificatio
 use the shared FORGE channel. See [FORGE verification](FORGE_SHARED_PAYMENT_VERIFICATION.md)
 for APIs, applied migration, technical tests, retained PKR 100 acceptance task
 and the current tunnel/provider acceptance limitations.
+
+## 2026-12-19 — HAVEN Task 2 additive integration
+
+The existing Safepay Sandbox adapter, signed receiver, attempt/event tables and worker now accept `haven_contribution` subjects. Exact contributor/amount/currency composite keys bind financial intents to shared payment evidence. Checkout commits initializing before external HTTP, resumes one attempt, and treats ambiguous setup as reconciliation-required. Reporter confirmation must match tracker, amount and PKR; confirmation cannot downgrade. Existing TROVE/RELAY/FORGE returns remain unchanged. HAVEN returns to `/account/donations/contributions?verifyPayment={id}`; return alone is not proof.
+
+Sponsored TROVE/professional RELAY purchases retain existing commercial subjects, quote/order/reservation/stock/shipping/payment. Optional sponsorship context adds recipient-approved private delivery and one need hold, not another gateway/order or split settlement. Sponsors see city and redacted buyer responses; authorized sellers retain delivery details. Commercial cancellation releases only its own allocation without claiming a refund. Existing webhook destination and merchant dashboard configuration were not changed; no new tunnel was required or started.
+
+Fake transport only: HAVEN17, sponsor confirmation/privacy5, cancellation/audit5, existing adapter-only10 passed. No genuine new Sandbox payment/refund or provider-origin webhook acceptance was performed. All technical fixtures were cleaned. [Full evidence and boundaries](BE_DON_07_08_VERIFICATION.md).

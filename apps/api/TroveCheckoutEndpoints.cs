@@ -10,7 +10,7 @@ public static class TroveCheckoutEndpoints
     private sealed record PlaceOrder(Guid CheckoutKey, decimal ExpectedTotal, string PaymentMethod,int ShippingVersion,
         string RecipientName,string ContactEmail,string ContactPhone,string AddressLine1,
         string Area,string City,string Province,string Country,string? PostalCode,
-        string? Landmark,string? DeliveryInstructions);
+        string? Landmark,string? DeliveryInstructions,Guid? HavenSponsorshipId=null);
     private sealed record Line(Guid CartItemId, Guid ListingId, Guid? VariantId, Guid StoreId,
         Guid SellerProfileId, string StoreName, string Title, string? Sku, string Category,
         Guid? ImageAssetId, int Quantity, int Stock, decimal BasePrice, decimal Price,
@@ -43,6 +43,11 @@ public static class TroveCheckoutEndpoints
     private static async Task<IResult> Create(PlaceOrder request, ClaimsPrincipal principal,
         ProfileStore profiles, ConflumixDatabase db, SafepaySandboxClient safepay, CancellationToken ct)
     {
+        var sponsored=request.HavenSponsorshipId is Guid sid?await HavenContributionEndpoints.PrepareSponsorship(sid,principal,profiles,db,ct):null;
+        if(request.HavenSponsorshipId.HasValue){
+            if(sponsored is null||sponsored.Mode!="trove"||request.PaymentMethod!="safepay_sandbox")return Results.Conflict(new{error="Approved recipient sponsorship consent is required."});
+            request=request with{RecipientName=sponsored.Value("recipientName"),ContactEmail=sponsored.Value("email"),ContactPhone=sponsored.Value("phone"),AddressLine1=sponsored.Value("line1"),Area=sponsored.Value("area"),City=sponsored.Value("city"),Province=sponsored.Value("province"),Country=sponsored.Value("country"),PostalCode=sponsored.Value("postalCode"),Landmark=sponsored.Value("landmark"),DeliveryInstructions=sponsored.Value("instructions")};
+        }
         if (request.CheckoutKey==Guid.Empty || request.ExpectedTotal<=0 ||
             request.ExpectedTotal>long.MaxValue/100m ||
             request.ExpectedTotal*100m!=decimal.Truncate(request.ExpectedTotal*100m) ||
@@ -59,7 +64,7 @@ public static class TroveCheckoutEndpoints
                 ExpectedAmountMinor=decimal.ToInt64(request.ExpectedTotal*100m),request.PaymentMethod,request.ShippingVersion,
                 request.RecipientName,request.ContactEmail,request.ContactPhone,
                 request.AddressLine1,request.Area,request.City,request.Province,
-                request.Country,request.PostalCode,request.Landmark,request.DeliveryInstructions
+                request.Country,request.PostalCode,request.Landmark,request.DeliveryInstructions,request.HavenSponsorshipId
             })))).ToLowerInvariant();
         await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
         await using var tx=await connection.BeginTransactionAsync(System.Data.IsolationLevel.Serializable,ct);
@@ -81,8 +86,9 @@ public static class TroveCheckoutEndpoints
                         paymentMethod=reader.GetString(2),alreadyCreated=true });
                 }
             }
-            var lines=await LoadLines(connection,tx,buyerId,true,ct);
-            var cartCount=await CountCartItems(connection,tx,buyerId,ct);
+            var lines=await LoadLines(connection,tx,buyerId,true,ct,sponsored);
+            var cartCount=sponsored is null?await CountCartItems(connection,tx,buyerId,ct):1;
+            if(sponsored is not null&&!await HavenContributionEndpoints.ValidateSponsorship(connection,tx,sponsored,buyerId,ct))return Results.Conflict(new{error="Sponsorship requirements or availability changed. Review the current quote."});
             if (cartCount!=lines.Count)
                 return Results.Conflict(new { error="A product in your cart is unavailable. Review your cart." });
             if (lines.Count==0) return Results.Conflict(new { error="Your cart is empty." });
@@ -296,6 +302,7 @@ public static class TroveCheckoutEndpoints
             }
             // A shared cart may also hold RELAY items. Preserve those lines in the
             // active cart while recording this TROVE cart as converted.
+            if(sponsored is null){
             await using (var converted=new NpgsqlCommand("""
                 UPDATE app.cart SET status='converted',updated_at=now()
                 WHERE buyer_user_id=@buyer AND status='active'
@@ -322,6 +329,8 @@ public static class TroveCheckoutEndpoints
                 carry.Parameters.AddWithValue("buyer",buyerId);
                 await carry.ExecuteNonQueryAsync(ct);
             }
+            }
+            if(sponsored is not null)await HavenContributionEndpoints.AttachSponsorship(connection,tx,sponsored,buyerId,orderId,ct);
             await tx.CommitAsync(ct);
             if (request.PaymentMethod=="safepay_sandbox")
             {
@@ -375,7 +384,7 @@ public static class TroveCheckoutEndpoints
                 orderId,reference,total,currency="PKR",paymentMethod="cod",
                 paymentState="not_collected",status="pending" });
         }
-        catch (PostgresException error) when (error.SqlState is "40001" or "23505")
+        catch (PostgresException error) when (error.SqlState is "40001" or "23505" or "23514" or "42501" or "40P01")
         {
             await using var retry=await db.DataSource!.OpenConnectionAsync(ct);
             await using var existing=new NpgsqlCommand("""
@@ -451,9 +460,10 @@ public static class TroveCheckoutEndpoints
     }
 
     private static async Task<List<Line>> LoadLines(NpgsqlConnection connection,NpgsqlTransaction? tx,
-        Guid buyer,bool lockStock,CancellationToken ct)
+        Guid buyer,bool lockStock,CancellationToken ct,HavenCheckoutContext? sponsored=null)
     {
-        var lockClause=lockStock ? "FOR UPDATE OF c,ci,p" : "";
+        var lockClause=lockStock ? sponsored is null?"FOR UPDATE OF c,ci,p":"FOR UPDATE OF p" : "";
+        var source=sponsored is null?"app.cart c JOIN app.cart_item ci ON ci.cart_id=c.id":"(SELECT @buyer::uuid buyer_user_id,'active'::text status) c CROSS JOIN (SELECT @selection::uuid id,@selection::uuid listing_id,@variant::uuid variant_id,@quantity::integer quantity) ci";
         await using var command=new NpgsqlCommand($"""
             SELECT ci.id,p.id,ci.variant_id,p.store_id,p.seller_profile_id,s.name,p.title,
                    COALESCE(v.sku,p.sku),COALESCE(category.name,custom.name,'Uncategorized'),
@@ -461,7 +471,7 @@ public static class TroveCheckoutEndpoints
                    CASE WHEN ci.variant_id IS NULL THEN p.stock_quantity ELSE COALESCE(v.stock_quantity,0) END,
                    COALESCE(v.price,p.price),COALESCE(offer.price,v.price,p.price),
                    offer.name,p.return_terms
-            FROM app.cart c JOIN app.cart_item ci ON ci.cart_id=c.id
+            FROM {source}
             JOIN app.product_listing p ON p.id=ci.listing_id AND p.status='published'
             JOIN app.store s ON s.id=p.store_id AND s.status='active' AND s.mode='trove'
             JOIN app.seller_participation sp ON sp.seller_profile_id=p.seller_profile_id
@@ -495,6 +505,7 @@ public static class TroveCheckoutEndpoints
             ORDER BY p.id,ci.id {lockClause}
             """,connection,tx);
         command.Parameters.AddWithValue("buyer",buyer);
+        if(sponsored is not null){command.Parameters.AddWithValue("selection",sponsored.ListingId);command.Parameters.Add("variant",NpgsqlTypes.NpgsqlDbType.Uuid).Value=(object?)sponsored.VariantId??DBNull.Value;command.Parameters.AddWithValue("quantity",sponsored.Quantity);}
         var lines=new List<Line>();
         await using var reader=await command.ExecuteReaderAsync(ct);
         while (await reader.ReadAsync(ct))
@@ -505,6 +516,11 @@ public static class TroveCheckoutEndpoints
                 reader.GetDecimal(12),reader.GetDecimal(13),reader.IsDBNull(14)?null:reader.GetString(14),
                 reader.IsDBNull(15)?null:reader.GetString(15)));
         return lines;
+    }
+
+    internal static async Task<object?> SponsorQuote(NpgsqlConnection c,NpgsqlTransaction tx,HavenCheckoutContext sponsor,Guid buyer,CancellationToken ct){
+        var lines=await LoadLines(c,tx,buyer,false,ct,sponsor);if(lines.Count!=1||lines[0].Quantity>lines[0].Stock)return null;var line=lines[0];var shipping=await TroveShippingCalculator.ForStore(c,tx,line.StoreId,sponsor.Value("city"),ct);if(shipping is null||!shipping.DestinationSupported)return null;
+        return new{sponsorshipId=sponsor.Id,mode="trove",listingId=line.ListingId,variantId=line.VariantId,quantity=line.Quantity,title=line.Title,merchandise=line.Price*line.Quantity,deliveryCharge=shipping.Charge,total=line.Price*line.Quantity+shipping.Charge,shippingVersion=shipping.Version,city=sponsor.Value("city"),currency="PKR",beneficiary="recipient organization",terms="Existing commercial checkout; sponsor pays, organization is beneficiary. No personal ownership transfer or physical receipt is recorded."};
     }
 
     private static async Task<int> CountCartItems(NpgsqlConnection connection,NpgsqlTransaction? tx,

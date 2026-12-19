@@ -118,7 +118,7 @@ export function ManageReuseListings({ pathway = "professional" }: { pathway?: Re
       <main className="reuse-management page-container">
         <header className="reuse-management__header">
           <div><p className="section-kicker">{personal ? "Your account · RELAY" : "Reuse Seller Center"}</p><h1>{personal ? "My Listings" : "Manage Reuse Listings"}</h1><p>Search and review only the RELAY listings owned by this {personal ? "account" : "shop"}.</p></div>
-          <div className="reuse-management__header-actions">{!personal && <Link className="button button--secondary" href="/dashboard/reuse/offers">Incoming offers</Link>}{personal && <Link className="button button--secondary" href="/reuse/community">Explore Community</Link>}<Link className="button button--primary" href={createHref}>{personal ? "Post an Item" : "Create Reuse listing"}</Link></div>
+          <div className="reuse-management__header-actions">{!personal && <Link className="button button--secondary" href="/dashboard/reuse/offers">Incoming offers</Link>}{personal && <><Link className="button button--secondary" href="/account/reuse/listings/haven">HAVEN Contributions</Link><Link className="button button--secondary" href="/reuse/community">Explore Community</Link></>}<Link className="button button--primary" href={createHref}>{personal ? "Post an Item" : "Create Reuse listing"}</Link></div>
         </header>
         {notice && <p className="management-result" role="status">{notice}</p>}
         {!personal && commercialSetup && (!commercialSetup.shippingConfigured || commercialSetup.checkoutSetupNeeded > 0) &&

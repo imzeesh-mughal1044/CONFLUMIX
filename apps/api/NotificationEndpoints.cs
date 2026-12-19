@@ -70,21 +70,19 @@ public static class NotificationEndpoints
         command.Parameters.AddWithValue("unread",unread=="true");
         command.Parameters.AddWithValue("size",size);
         command.Parameters.AddWithValue("offset",(page-1)*size);
-        var items=new List<object>();long total=0;
+        var items=new List<NotificationItem>();long total=0;
         await using var reader=await command.ExecuteReaderAsync(ct);
         while(await reader.ReadAsync(ct))
         {
             total=reader.GetInt64(10);
-            items.Add(new{id=reader.GetGuid(0),mode=reader.GetString(1),
-                type=reader.GetString(2),title=reader.GetString(3),body=reader.IsDBNull(4)?null:reader.GetString(4),
-                entityType=reader.IsDBNull(5)?null:reader.GetString(5),
-                entityId=reader.IsDBNull(6)?(Guid?)null:reader.GetGuid(6),
-                href=reader.IsDBNull(7)?null:SafeInternalLink(reader.GetString(7)),
-                readAt=reader.IsDBNull(8)?(DateTime?)null:reader.GetDateTime(8),
-                createdAt=reader.GetDateTime(9),seenAt=reader.IsDBNull(11)?(DateTime?)null:reader.GetDateTime(11)});
+            items.Add(new NotificationItem(reader.GetGuid(0),reader.GetString(1),reader.GetString(2),reader.GetString(3),reader.IsDBNull(4)?null:reader.GetString(4),reader.IsDBNull(5)?null:reader.GetString(5),reader.IsDBNull(6)?null:reader.GetGuid(6),reader.IsDBNull(7)?null:SafeInternalLink(reader.GetString(7)),reader.IsDBNull(8)?null:reader.GetDateTime(8),reader.GetDateTime(9),reader.IsDBNull(11)?null:reader.GetDateTime(11)));
         }
+        await reader.DisposeAsync();
+        var destinations=await HavenNotificationDestinations.Resolve(connection,resolved.User.Value,items.Where(i=>i.mode=="haven" || i.entityType is "donation_claim" or "donation_match" or "haven_listing_opportunity" or "haven_contribution" or "haven_financial_contribution" or "haven_sponsorship").Select(i=>i.id).ToArray(),ct);
+        items=items.Select(i=>destinations.TryGetValue(i.id,out var href)?i with{href=href}:i).ToList();
         return Results.Ok(new{items,total,page,pageSize=size});
     }
+    private sealed record NotificationItem(Guid id,string mode,string type,string title,string? body,string? entityType,Guid? entityId,string? href,DateTime? readAt,DateTime createdAt,DateTime? seenAt);
     private static string? SafeInternalLink(string value)
     {
         if (!value.StartsWith('/') || value.StartsWith("//") || value.Contains('\\') ||

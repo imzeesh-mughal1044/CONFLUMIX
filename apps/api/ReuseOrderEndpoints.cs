@@ -93,6 +93,7 @@ public static class ReuseOrderEndpoints
         if(actor.Error is not null)return actor.Error;
         await using var db=await database.DataSource!.OpenConnectionAsync(ct);
         var column=sellerView?"seller_user_id":"buyer_user_id";
+        var privateBeneficiary=!sellerView&&await HavenContributionEndpoints.IsSponsoredOrder(db,id,ct);
         await using var cmd=new NpgsqlCommand($"""
             SELECT t.id,t.reference,t.listing_id,t.reservation_id,t.offer_id,t.title_snapshot,
               t.condition_snapshot,t.status,t.payment_state,t.payment_method,t.delivery_method,
@@ -119,10 +120,10 @@ public static class ReuseOrderEndpoints
                 originalAskingPrice=row.IsDBNull(11)?null:(decimal?)row.GetDecimal(11),
                 agreedPrice=row.GetDecimal(12),quantity=row.GetInt32(13),deliveryCharge=row.GetDecimal(14),
                 total=row.IsDBNull(15)?row.GetDecimal(12):row.GetDecimal(15),
-                address=row.IsDBNull(16)?null:row.GetString(16),
-                recipientName=row.IsDBNull(17)?null:row.GetString(17),
-                contactEmail=row.IsDBNull(18)?null:row.GetString(18),
-                contactPhone=row.IsDBNull(19)?null:row.GetString(19),
+                address=privateBeneficiary||row.IsDBNull(16)?null:row.GetString(16),
+                recipientName=privateBeneficiary?"Beneficiary organization":row.IsDBNull(17)?null:row.GetString(17),
+                contactEmail=privateBeneficiary||row.IsDBNull(18)?null:row.GetString(18),
+                contactPhone=privateBeneficiary||row.IsDBNull(19)?null:row.GetString(19),
                 createdAt=row.GetDateTime(20),updatedAt=row.GetDateTime(21),
                 completedAt=row.IsDBNull(22)?null:(DateTime?)row.GetDateTime(22),
                 version=row.GetInt32(23),cancellationReason=row.IsDBNull(24)?null:row.GetString(24),

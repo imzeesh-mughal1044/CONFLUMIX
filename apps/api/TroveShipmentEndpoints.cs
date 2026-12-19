@@ -48,6 +48,7 @@ public static class TroveShipmentEndpoints
         }
         var column=sellerView?"o.store_id":"o.buyer_user_id";
         await using var connection=await db.DataSource.OpenConnectionAsync(ct);
+        var privateBeneficiary=!sellerView&&await HavenContributionEndpoints.IsSponsoredOrder(connection,orderId,ct);
         await using var command=new NpgsqlCommand($"""
             SELECT o.reference,o.status,o.payment_state,o.delivery_method_snapshot,
               o.original_delivery_from,o.original_delivery_to,o.address_snapshot,
@@ -68,7 +69,7 @@ public static class TroveShipmentEndpoints
                 paymentState=reader.GetString(2),method=reader.IsDBNull(3)?null:reader.GetString(3),
                 originalFrom=reader.IsDBNull(4)?(DateOnly?)null:reader.GetFieldValue<DateOnly>(4),
                 originalTo=reader.IsDBNull(5)?(DateOnly?)null:reader.GetFieldValue<DateOnly>(5),
-                destination=reader.IsDBNull(6)?null:System.Text.Json.JsonSerializer.Deserialize<object>(reader.GetString(6)),
+                destination=privateBeneficiary||reader.IsDBNull(6)?null:System.Text.Json.JsonSerializer.Deserialize<object>(reader.GetString(6)),
                 shipmentId,trackingReference=reader.IsDBNull(8)?null:reader.GetString(8),
                 status=reader.IsDBNull(9)?null:reader.GetString(9),
                 revisedFrom=reader.IsDBNull(10)?(DateOnly?)null:reader.GetFieldValue<DateOnly>(10),
@@ -79,9 +80,9 @@ public static class TroveShipmentEndpoints
                 dispatchedAt=reader.IsDBNull(15)?(DateTime?)null:reader.GetDateTime(15),
                 deliveredAt=reader.IsDBNull(16)?(DateTime?)null:reader.GetDateTime(16),
                 version=reader.IsDBNull(17)?(int?)null:reader.GetInt32(17),
-                recipientName=reader.IsDBNull(18)?null:reader.GetString(18),
-                contactEmail=reader.IsDBNull(19)?null:reader.GetString(19),
-                contactPhone=reader.IsDBNull(20)?null:reader.GetString(20)};
+                recipientName=privateBeneficiary?"Beneficiary organization":reader.IsDBNull(18)?null:reader.GetString(18),
+                contactEmail=privateBeneficiary||reader.IsDBNull(19)?null:reader.GetString(19),
+                contactPhone=privateBeneficiary||reader.IsDBNull(20)?null:reader.GetString(20)};
         }
         var events=new List<object>();
         if(shipmentId is Guid id)

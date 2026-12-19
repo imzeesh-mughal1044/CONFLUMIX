@@ -329,3 +329,23 @@ Shared changes are limited to HAVEN integration in PublicShell and HAVEN context
 
 ## HAVEN resource branch integration (2026-12-19)
 All 33 merge-conflicted file contents were reconciled with the earlier main squash lineage while preserving resource, need, Studio, matching and shared modules. No routes, packages or database objects were added. [Full file inventory, integration fixes and verification](testing/HAVEN_MERGE_RESOLUTION_20261218.md).
+
+## HAVEN Task 2 historical progress snapshot (superseded below)
+`HavenContributionPolicy`, `HavenContributionSource` and `HavenPhysicalContributionEndpoints` add schema-gated physical contribution/review contracts. `haven-contributions.ts`, `haven-claims.tsx` and `haven-resource-claim.tsx` adapt the existing claims routes to real API boundaries. `haven_claims.py` supplies descriptive DON-09 calculations. The pending SQL is **not applied** and this is not complete payment/sponsorship delivery. [Current implementation evidence and blockers](database/BE_DON_07_08_VERIFICATION.md).
+
+
+## 2026-12-19 — HAVEN Task 2 implementation checkpoint
+
+Production Task 2 modules: apps/api/HavenContribution*.cs, HavenPhysicalContributionEndpoints.cs, HavenFinancialEndpoints.cs, HavenPaymentLifecycle.cs and HavenSponsorshipEndpoints.cs; web contribution/activity/claim/history/analytics components and three contribution routes; Python haven_claims.py; two applied 20261218204605/20261218211037 migrations; policy/runtime/fake-payment/sponsorship/browser integration tests.
+
+[Detailed verification](database/BE_DON_07_08_VERIFICATION.md).
+
+
+## HAVEN matching analytical presentation (2026-12-19)
+
+`haven-matching.tsx` retains the matching and analytical service contracts. `matching-chart.tsx` renders matching-only responsive bars and accessible recorded-value tables; `matching-analytics.css` scopes chart, heatmap, analytical table, funding estimate and quality layouts. Other organization charts retain `organization-analytics.tsx`. Controlled authenticated responsive acceptance: `tests/frontend/haven-matching-analytics-ui.mjs`; dated results in `workflow.md`.
+
+
+## 2026-12-19 — BE-DON-07/08 contributor workspace correction
+
+Seller/contributor actions no longer use Organization Studio. Existing shared identity, HAVEN business records, policies, matching/allocation and shared Safepay contracts are reused. Marketplace routes and scoped API/notification contracts are documented in [the acceptance correction](database/BE_DON_07_08_VERIFICATION.md#contributor-workspace-acceptance-correction--2026-12-19).

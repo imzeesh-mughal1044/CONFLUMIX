@@ -1,20 +1,10 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { DonationResourceClaim } from "@/components/donations/donation-resource-claim";
-import { findDonationResource } from "@/services/donations";
+import { HavenResourceClaim } from "@/components/donations/haven-resource-claim";
 
 type PageProps = { params: Promise<{ resourceId: string }> };
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const resource = findDonationResource((await params).resourceId);
-  return {
-    title: resource ? `Claim ${resource.title}` : "Donation resource not found",
-    description: resource ? `Request ${resource.title} through the CONFLUMIX Donation Network.` : undefined,
-  };
-}
+export const metadata:Metadata={title:"Request a HAVEN resource"};
 
 export default async function DonationResourceClaimPage({ params }: PageProps) {
-  const resource = findDonationResource((await params).resourceId);
-  if (!resource) notFound();
-  return <DonationResourceClaim resource={resource} />;
+  return <HavenResourceClaim resourceId={(await params).resourceId} />;
 }

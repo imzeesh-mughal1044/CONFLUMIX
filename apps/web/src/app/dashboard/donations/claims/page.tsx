@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { DonationClaimsManagement } from "@/components/donations/donation-claims-management";
+import { HavenClaims } from "@/components/donations/haven-claims";
+import { OrganizationShell } from "@/components/donations/organization-shell";
 
 export const metadata: Metadata = { title: "Manage HAVEN Claims" };
 
 export default function Page() {
-  return <DonationClaimsManagement />;
+  return <OrganizationShell><HavenClaims /></OrganizationShell>;
 }

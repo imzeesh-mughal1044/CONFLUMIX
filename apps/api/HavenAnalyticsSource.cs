@@ -25,7 +25,7 @@ internal static class HavenAnalyticsSource
                 """,
             ["claims"]="""
                 SELECT jsonb_build_object('id',cl.id,'status',cl.status,'createdAt',cl.created_at,'decidedAt',cl.decided_at)::text
-                FROM app.donation_claim cl JOIN app.donation_resource r ON r.id=cl.resource_id
+                FROM app.donation_claim cl LEFT JOIN app.donation_resource r ON r.id=cl.resource_id
                 WHERE cl.organization_id=@org OR r.donor_organization_id=@org ORDER BY cl.id LIMIT 10001
                 """,
             ["handovers"]="""
@@ -37,7 +37,7 @@ internal static class HavenAnalyticsSource
                 """,
             ["allocations"]="""
                 SELECT jsonb_build_object('id',a.id,'resourceId',a.resource_id,'quantity',a.quantity,'status',a.status)::text
-                FROM app.donation_allocation a JOIN app.donation_resource r ON r.id=a.resource_id
+                FROM app.donation_allocation a LEFT JOIN app.donation_resource r ON r.id=a.resource_id
                 WHERE r.donor_organization_id=@org ORDER BY a.id LIMIT 10001
                 """
         };
