@@ -7,30 +7,41 @@ type ListingBase = {
   title: string;
   description: string;
   category: string;
-  locality: Locality;
+  locality: string;
   createdAt: string;
-  status: "available" | "limited" | "open" | "fulfilled";
+  status: string;
   featured?: boolean;
   visual: string;
+  href?: string;
+  image?: string | null;
+  sellerLogo?: string | null;
+  hasVariants?: boolean;
+  variantPriceFrom?: number | null;
+  publisher?: string | null;
+  deadline?: string | null;
+  sellerHref?: string | null;
+  availableQuantity?: number | null;
+  ratingCount?: number | null;
+  ratingAverage?: number | null;
 };
 
 export type NewProductListing = ListingBase & {
   mode: "new-products";
-  price: number;
+  price: number | null;
   seller: string;
   stock: string;
 };
 
 export type ReuseListing = ListingBase & {
   mode: "reuse";
-  price: number;
+  price: number | null;
   seller: string;
   condition: "Like new" | "Good" | "Fair";
 };
 
 export type TaskListing = ListingBase & {
   mode: "tasks";
-  budget: number;
+  budget: number | null;
   skill: string;
   workStyle: "Remote" | "Local" | "Hybrid";
 };
@@ -50,18 +61,24 @@ export type SortOption = "recommended" | "newest" | "price-low" | "price-high" |
 export type DiscoveryQuery = {
   query?: string;
   mode?: MarketplaceMode | "all";
-  locality?: Locality;
+  locality?: string;
   category?: string;
   status?: string;
   condition?: string;
   donationKind?: "offer" | "need";
   sort?: SortOption;
   limit?: number;
+  page?: number;
+  min?: number;
+  max?: number;
 };
 
 export type DiscoveryResult = {
   items: MarketplaceListing[];
   total: number;
   categories: string[];
+  localities?: string[];
+  page?: number;
+  pageSize?: number;
 };
 

@@ -181,18 +181,31 @@ C# dictionary errors and hash-set attribute membership, SQL parent-category trav
 C# uses hash sets for normalized token intersection and allowed IDs, dictionaries for category ancestry and unit dimensions, bounded mandatory comparisons and explicit finite opportunity decisions. PostgreSQL filters real marketplace/category descendants and active stock; full-text rank supplements C# token relevance. Rank weights are A=.40/T=.25/D=.15/Q=.10/L=.10, renormalized for absent A/L; mandatory failures never enter eligible ranking. SQL ties use marketplace/listing/need UUIDs. Item pools deduplicate potential quantity. Expected per-candidate token/hash work plus selected-check × evidence work; full bounded evaluation approximately O(needs × eligible category candidates × selected checks), results O(matches log matches), database work query-plan dependent. No artificial custom sort, ML or recipient auto-allocation. [Exact formulas and tests](database/BE_DON_06_VERIFICATION.md).
 
 
+## Shared account consolidation (2026-12-18)
+
+`AccountReadModels` uses existing domain rows and `UNION ALL` with namespaced source IDs; its grains are order, assignment, retained event or review, not payment attempt. Server predicates constrain ownership before page delivery. PostgreSQL sorts `(timestamp DESC, source ID DESC)` and applies bounded offset/limit; total counts remain available for empty/out-of-range pages. Complexity is plan-dependent: filtering/aggregation scans eligible rows, sorting is typically O(N log N) absent an applicable plan/order, and offset paging can scan skipped rows. Existing indexes are reused; no unmeasured performance claim or new index deployment. Correlated order-grain refund aggregates avoid fan-out; NUMERIC/BIGINT minor-unit calculations preserve cents. Python monthly validation uses a set for duplicate keys (expected O(M)), Pandas grouping, sorted Decimal median O(M log M), and NumPy population std on observed months. Read-only SQL fixtures reconcile cancellation, purchase/sale, agreement, Sandbox and refund boundaries. [Evidence](database/SHARED_ACCOUNT_VERIFICATION.md).
+
+## BE-SHR-04/05 checkpoint (2026-12-19, incomplete)
+
+Persisted unified discovery/acquisition integration is in source; not final acceptance. Hosted lifecycle preflight stopped on42501 migration-history permission denial; Supabase MCP unavailable. Approved SQL remains unapplied, transition write flag disabled. No privilege or record changes. Backend compile and frontend type/lint pass; cumulative/browser/security/concurrency acceptance remains outstanding. [Exact changes, risks and continuation](testing/SHARED_PLATFORM_IMPLEMENTATION_CHECKPOINT_20261219.md).
+
+Server federation reuses parameterized PostgreSQL source readers, then bounded deduplication and deterministic sorting/paging: expected O(N log N) time/O(N) space for at most4000 collected records. This is descriptive deterministic discovery, not AI ranking. Database advisory-lock/quantity guards are proposed SQL, not verified applied algorithms.
+
 ## 2026-12-19 — TROVE-specific HAVEN contribution refinement
 ## Shared account consolidation (2026-12-18)
 
 TROVE now uses a six-tab contributor workspace with selected-listing physical offers, explicit seller-sponsored participation, own-product sponsored-sale history, scoped financial contributions and trusted payment return routing. The approved hosted migration is `20261219091415_haven_trove_sponsorship_participation`; no real inventory/payment changed during application or rollback tests. Recipient review, shared commercial/payment engines and RELAY/FORGE separation remain. Source, endpoints, academic/security evidence, manual dataset and exact verification are in [the refinement report](database/TROVE_HAVEN_CONTRIBUTION_REFINEMENT.md). BE-DON-09 receipt/handover remains later.
-
 
 ## 2026-12-19 — RELAY–HAVEN refinement (approved migrations applied)
 
 Professional/community RELAY now have separate listing-specific contributor workspaces, fixed scoped API aliases, condition/ownership consent, history/notification targeting and authorized descriptive analytics. Existing shared commerce/payments and the uncommitted TROVE implementation are preserved. Both separately approved migrations are applied: `20261219145425_haven_relay_sponsorship_participation` and `20261219145940_haven_relay_consent_argument_fix`. Community allocation retains quantity=1; professional/community allocation and sponsorship consent, commercial reservation, simulated funding and exact release passed restricted-runtime rollback tests. The correction qualifies the requested-quantity argument; signatures and permissions are unchanged. No genuine payment, receipt or inventory edit was performed. See [scope, exact SQL, tests and limitations](database/RELAY_HAVEN_CONTRIBUTION_REFINEMENT.md).
 `AccountReadModels` uses existing domain rows and `UNION ALL` with namespaced source IDs; its grains are order, assignment, retained event or review, not payment attempt. Server predicates constrain ownership before page delivery. PostgreSQL sorts `(timestamp DESC, source ID DESC)` and applies bounded offset/limit; total counts remain available for empty/out-of-range pages. Complexity is plan-dependent: filtering/aggregation scans eligible rows, sorting is typically O(N log N) absent an applicable plan/order, and offset paging can scan skipped rows. Existing indexes are reused; no unmeasured performance claim or new index deployment. Correlated order-grain refund aggregates avoid fan-out; NUMERIC/BIGINT minor-unit calculations preserve cents. Python monthly validation uses a set for duplicate keys (expected O(M)), Pandas grouping, sorted Decimal median O(M log M), and NumPy population std on observed months. Read-only SQL fixtures reconcile cancellation, purchase/sale, agreement, Sandbox and refund boundaries. [Evidence](database/SHARED_ACCOUNT_VERIFICATION.md).
 
-
 ## 2026-12-19 — TROVE / RELAY / HAVEN merge resolution
 
 All 53 conflicted file contents are reconciled with shared-account main changes while preserving completed contributor isolation, consent, allocation, financial, history and analytical contracts. No migration or genuine marketplace record changed; Git staging remains with the lead. [File inventory, verification and acceptance limits](testing/TROVE_RELAY_HAVEN_MERGE_20261219.md).
+
+
+## Shared/HAVEN content reconciliation - 2026-12-20
+
+Both branch histories are preserved above. Later applied-migration evidence supersedes historical pending notes. Lifecycle mutations remain disabled; authenticated mutation acceptance is still pending. Current reconciliation and exact verification: [merge verification](testing/SHARED_HAVEN_MERGE_RESOLUTION_20261220.md).

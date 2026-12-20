@@ -1,7 +1,10 @@
-type IconProps = { name: "search" | "pin" | "menu" | "close" | "arrow" | "user" | "chevron" | "heart" | "bell" | "package" | "cart" | "spark" | "plus" | "shop" | "logout"; size?: number };
+import type {ReactNode} from "react";
+export type CategoryIconName=keyof typeof categoryPaths;
+type IconProps = { name: CategoryIconName | "search" | "pin" | "menu" | "close" | "arrow" | "user" | "chevron" | "heart" | "bell" | "package" | "cart" | "spark" | "plus" | "shop" | "logout"; size?: number; className?:string; "data-category-icon"?:string };
 
-export function Icon({ name, size = 20 }: IconProps) {
-  const paths = {
+export function Icon({ name, size = 20, ...props }: IconProps) {
+  const paths:Record<string,ReactNode> = {
+    ...Object.fromEntries(Object.entries(categoryPaths).map(([key,d])=>[key,<path key={key} d={d}/>])),
     search: <><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></>,
     pin: <><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></>,
     menu: <><path d="M4 7h16M4 12h16M4 17h16"/></>,
@@ -18,6 +21,76 @@ export function Icon({ name, size = 20 }: IconProps) {
     shop: <><path d="M4 10v10h16V10M3 10l2-6h14l2 6"/><path d="M8 20v-6h8v6M3 10c0 2 3 2 4.5 0 1.5 2 3.5 2 4.5 0 1 2 3 2 4.5 0 1.5 2 4.5 2 4.5 0"/></>,
     logout: <><path d="M10 5H5v14h5M14 8l4 4-4 4M8 12h10"/></>,
   };
-  return <svg aria-hidden="true" viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{paths[name]}</svg>;
+  return <svg {...props} focusable="false" aria-hidden="true" viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{paths[name]}</svg>;
 }
 
+
+export const categoryPaths={
+ tablet:"M5 2h14v20H5Zm6 17h2",
+ monitor:"M2 3h20v14H2Zm10 14v5m-5 0h10",
+ keyboard:"M2 6h20v13H2Zm3 3h.01m4 0h.01m4 0h.01m4 0h.01M5 13h.01m4 0h.01m4 0h.01m4 0h.01M6 16h12",
+ cpu:"M6 6h12v12H6Zm4 4h4v4h-4M9 2v4m6-4v4M9 18v4m6-4v4M2 9h4m-4 6h4m12-6h4m-4 6h4",
+ shoe:"M3 4h6v7l5 3 7 2v5H3Zm0 13h18M9 11l-3 3",
+ guitar:"m15 3 6 6m-4-4-7 7c-8-3-11 8-4 9 5 1 8-3 6-7l7-7M5 16h.01",
+ motorcycle:"M9 17a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm14 0a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM5 17l5-7h6l3 7M9 10l-3-2h6m3-5h3l2 7M10 10v7h5",
+ house:"m2 11 10-9 10 9M5 9v13h14V9M9 22v-8h6v8",
+ factory:"M3 21V9l6 4V9l6 4V3h4l2 18ZM6 17h2m3 0h2m3 0h2",
+ cog:"m10 2 4 0 1 4 4-1 2 4-3 3 3 3-2 4-4-1-1 4h-4l-1-4-4 1-2-4 3-3-3-3 2-4 4 1Zm6 10a4 4 0 1 1-8 0 4 4 0 0 1 8 0",
+ bed:"M2 4v18m20-10v10M2 18h20M2 9h7v5H2Zm7 3h13v6",
+ bath:"M3 12h18v4a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Zm2 8v2m14-2v2M5 12V5c0-4 6-4 6 0",
+ snowflake:"M12 2v20M3 7l18 10M3 17 21 7M8 4l4 4 4-4M8 20l4-4 4 4M3 11l5-1-1-5m10 0-1 5 5 1M3 13l5 1-1 5m10 0-1-5 5-1",
+ sparkle:"m12 3 2 6 6 3-6 2-2 7-2-7-7-2 7-3ZM20 2v4m-2-2h4",
+ brush:"m14 3 7 7-9 9-7-7Zm-9 9-3 3v6h6l4-2",
+ bottle:"M9 2h6v4l3 3v12H6V9l3-3Zm-3 11h12",
+ tent:"m12 3 11 18H1Zm0 0v18m0-9 6 9",
+ graduation:"m1 8 11-6 11 6-11 6Zm4 3v6c5 4 9 4 14 0v-6m4-3v10",
+ clipboard:"M8 5H4v17h16V5h-4M8 2h8v6H8Zm0 12h8m-8 4h5",
+ table:"M3 3h18v18H3Zm0 6h18M3 15h18M9 3v18",
+ megaphone:"M3 9h5l13-6v18L8 15H3Zm5 6 2 7H6l-1-7",
+ users:"M9 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm12 0a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM1 21v-4c0-5 10-5 10 0v4m2 0v-4c0-5 10-5 10 0v4",
+ search:"M16 10a6 6 0 1 1-12 0 6 6 0 0 1 12 0Zm-1 5 7 7",
+ calendar:"M3 5h18v17H3Zm0 6h18M7 2v6m10-6v6",
+ globe:"M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM2 12h20M12 2c-6 6-6 14 0 20 6-6 6-14 0-20",
+ plug:"M8 2v6m8-6v6M5 8h14v4a7 7 0 0 1-14 0Zm7 11v3",
+ bug:"M8 6h8v12c-2 4-6 4-8 0Zm1 0L6 2m9 4 3-4M3 9h5m8 0h5M2 15h6m8 0h6M4 21l4-3m8 0 4 3",
+ layout:"M3 3h18v18H3Zm0 6h18M9 9v12",
+ languages:"M2 5h12M8 2v3m3 0c0 7-4 11-9 13m2-10c1 4 4 7 8 9m1 5 5-13 5 13m-8-4h6",
+ cube:"m12 2 10 5v10l-10 5-10-5V7Zm0 10v10M2 7l10 5 10-5",
+ toy:"M9 5V2h6v3M4 5h16v15H4Zm4 5h.01m8 0h.01M8 15h8M1 9v7m22-7v7",
+ drum:"M3 7c0-4 18-4 18 0v12c0 4-18 4-18 0Zm0 0c0 4 18 4 18 0M3 10l6 9 6-9 6 9M3 2l18 7M21 2 3 9",
+
+ code:"m8 7-5 5 5 5m8-10 5 5-5 5m-3-14-2 18",
+ shield:"M12 3 4 6v6c0 5 8 9 8 9s8-4 8-9V6Zm-4 9 3 3 5-6",
+ network:"M9 3h6v5H9ZM3 16h6v5H3Zm12 0h6v5h-6ZM12 8v4M6 16v-4h12v4",
+ database:"M20 6c0 2-16 2-16 0s16-2 16 0v12c0 3-16 3-16 0V6m0 6c0 3 16 3 16 0",
+ palette:"M12 3a9 9 0 1 0 0 18h2a2 2 0 0 0 0-4h-1a2 2 0 0 1 0-4h4c6 0 3-10-5-10ZM7 8h.01M12 6h.01M6 13h.01M17 8h.01",
+ film:"M4 4h16v16H4Zm0 4h16M4 16h16M8 4v16m8-16v16",
+ pen:"m14 4 6 6M4 20l5-1L21 7l-5-5L4 14Zm0 0h16",
+ chart:"M4 3v18h17M8 17v-5m5 5V7m5 10V4",
+ briefcase:"M3 7h18v13H3Zm5 0V3h8v4M3 12h18m-11 0v3h4v-3",
+ phone:"M7 2h10v20H7Zm4 17h2M10 5h4",
+ laptop:"M4 3h16v13H4ZM2 20h20l-2-4H4Z",
+ camera:"M3 7h5l2-3h4l2 3h5v13H3Zm13 6a4 4 0 1 1-8 0 4 4 0 0 1 8 0",
+ headphones:"M4 14v-3a8 8 0 0 1 16 0v3M4 12h3v8H3v-8Zm13 0h4v8h-4Z",
+ game:"M7 7h10c5 0 7 14 3 14l-4-5H8l-4 5C0 21 2 7 7 7Zm-1 4v6m-3-3h6m7-2h.01m3 3h.01",
+ tv:"M3 6h18v13H3Zm5-4 4 4 4-4M8 22h8",
+ shirt:"m8 3-6 5 4 4 2-2v11h8V10l2 2 4-4-6-5c0 5-8 5-8 0Z",
+ bag:"M5 7h14l2 14H3Zm4 0V5a3 3 0 0 1 6 0v2",
+ watch:"M8 6V2h8v4m-8 12v4h8v-4M5 7h14v10H5Zm7 2v4l3 1",
+ book:"M12 6C9 3 4 3 2 4v15c4-1 7-1 10 2 3-3 6-3 10-2V4c-2-1-7-1-10 2Zm0 0v15",
+ baby:"M5 8a8 8 0 0 1 14 0c5 0 5 6 1 6a8 8 0 0 1-16 0c-4 0-4-6 1-6Zm4 3h.01m6 0h.01m-6 5c2 2 4 2 6 0M12 3c-3 0-3 4 0 4",
+ sofa:"M5 11V5h14v6M2 11h4v5h12v-5h4v9H2Zm3 9v2m14-2v2",
+ lamp:"M8 2h8l4 12H4Zm4 12v7m-5 1h10",
+ utensils:"M5 2v8m-3-8v5c0 4 6 4 6 0V2M5 10v12M20 2c-5 1-5 7-5 10h5m0-10v20",
+ appliance:"M5 2h14v20H5Zm0 5h14M9 4h.01m2 0h.01m6 10a5 5 0 1 1-10 0 5 5 0 0 1 10 0",
+ car:"m3 9 3-6h12l3 6v11h-3v-3H6v3H3Zm0 0h18M6 13h2m8 0h2",
+ bike:"M10 17a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm12 0a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM6 17l5-10 7 10M8 7h6m2-4h3l2 3",
+ tool:"m14 6 4 4 4-4c1 6-3 9-7 7L7 21l-4-4 8-8c-2-4 1-8 7-7Z",
+ leaf:"M21 3C6 1-1 12 7 19S23 15 21 3ZM3 22 17 8",
+ activity:"M3 12h4l3-8 4 16 3-8h4",
+ medical:"M8 3h8v5h5v8h-5v5H8v-5H3V8h5Z",
+ food:"M3 9h18l-3 12H6Zm3 0 3-6m9 6-3-6M9 12v6m6-6v6",
+ paw:"M8 14c-7 7 0 9 4 6 4 3 11 1 4-6-3-3-5-3-8 0ZM3 7c-3 0-2 6 1 5S6 7 3 7Zm5-5C5 2 5 8 8 8s3-6 0-6Zm8 0c-3 0-3 6 0 6s3-6 0-6Zm5 5c-3 0-4 4-1 5s4-5 1-5",
+ archive:"M3 3h18v5H3Zm2 5v13h14V8m-10 4h6",
+ package:"m12 3 9 5v9l-9 5-9-5V8Zm0 10v9M3 8l9 5 9-5M8 5l9 5"
+} as const;

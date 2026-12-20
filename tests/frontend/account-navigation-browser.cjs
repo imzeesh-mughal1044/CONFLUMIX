@@ -1,6 +1,6 @@
 // Isolated real PublicShell browser harness. Identity/APIs are explicitly mocked; no real login or business writes.
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{createRequire}=require('node:module');
-const root=path.resolve(__dirname,'../..'),web=path.join(root,'apps/web'),dir=path.join(root,'tmp/navigation-review');fs.mkdirSync(dir,{recursive:true});
+const root=path.resolve(__dirname,'../..'),web=path.join(root,'apps/web'),commerce=process.argv.includes('--commerce'),dir=path.join(root,commerce?'tmp/header-commerce-review':'tmp/navigation-review');fs.mkdirSync(dir,{recursive:true});
 const installed=createRequire(path.join(web,'package.json')),webpack=installed('next/dist/compiled/webpack/webpack.js').webpack;
 const write=(name,value)=>{const p=path.join(dir,name);fs.writeFileSync(p,value);return p};
 write('loader.cjs',`const ts=require(${JSON.stringify(require.resolve('../../apps/web/node_modules/typescript'))});module.exports=function(s){return ts.transpileModule(s,{fileName:this.resourcePath,compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2020,jsx:ts.JsxEmit.ReactJSX}}).outputText}`);
@@ -12,17 +12,30 @@ const all={email:'multi@example.invalid',fullName:'Multi-role participant',selle
 const state={account:ordinary,path:'/dashboard',failure:false,delay:0};window.navFixture=state;
 state.setAccount=(value)=>{state.account=value==='all'?all:value==='guest'?null:ordinary;for(const f of observers)f(state.account?'SIGNED_IN':'SIGNED_OUT');window.dispatchEvent(new Event('fixture-auth'))};
 state.setFailure=value=>{state.failure=value;window.dispatchEvent(new Event('fixture-account'))};
-export const authConfigured=true,authSessionEvent='fixture-auth',accountChanged='fixture-account',savedItemsEvent='fixture-saved',troveCartEvent='fixture-cart',forgeProfileChanged='fixture-forge';
+export const authConfigured=true,authSessionEvent='fixture-auth',accountChanged='fixture-account',savedItemsEvent='conflumix-saved-items',troveCartEvent='conflumix-trove-cart',forgeProfileChanged='fixture-forge';
 export const localities=['DHA Phase 6'];
 export async function readAuthSession(){return state.account}
 export async function readAuthProfile(){const a=state.account;return a?{email:a.email,fullName:a.fullName,displayName:a.fullName,status:'active',sellerAccess:{hasSellerWorkspace:a.sellerModes.length>0,primaryMode:a.sellerModes[0]}}:null}
-export function getAuthClient(){return {auth:{onAuthStateChange(callback){observers.add(callback);return {data:{subscription:{unsubscribe(){observers.delete(callback)}}}}}}}}
+export const getActiveAuthSession=()=>state.account;
+export function getAuthClient(){return {auth:{getSession:async()=>({data:{session:state.account?{access_token:'controlled-fixture'}:null},error:null}),onAuthStateChange(callback){observers.add(callback);return {data:{subscription:{unsubscribe(){observers.delete(callback)}}}}}}}}
 export function signOutAccount(){state.setAccount('guest');return Promise.resolve()}
 export async function getActiveSellerMarketplaces(){const a=state.account,delay=state.delay;await new Promise(r=>setTimeout(r,delay));if(state.failure)throw Error('Controlled seller outage');return a?.sellerModes??[]}
 export async function getHavenOrganization(){const a=state.account,delay=state.delay;await new Promise(r=>setTimeout(r,delay));if(state.failure)throw Error('Controlled HAVEN outage');return {eligible:a?.organization===true,organization:a?.organization?{completedAt:'2026-12-18',verificationStatus:'unverified'}:null}}
 export const getUserProfile=async()=>({email:state.account?.email,displayName:state.account?.fullName});
-export const SharedAvatar=()=>React.createElement('span',null,'P'),NotificationBell=()=>null,SearchBar=()=>null;
+export const SharedAvatar=()=>React.createElement('span',null,'P'),NotificationBell=()=>React.createElement('button',{className:'header-icon-action',type:'button','aria-label':'Notifications'},'N'),SearchBar=()=>null;
 export const setNotificationAccount=()=>{},listSavedReuse=async()=>({items:[]}),listTroveSavedProducts=async()=>({items:[]}),getTroveCart=async()=>({items:[]}),getReuseCart=async()=>({items:[]});
+
+state.records={};state.requests=[];state.commerceDelay=0;state.failCart=false;
+window.fetch=async(url,init={})=>{
+ const endpoint=new URL(url,location.href).pathname,method=init.method??'GET',account=state.account?.email??'guest';
+ const records=state.records[account]??=( {troveCart:[],reuseCart:[],troveSaved:[],reuseSaved:[]} );
+ const key=endpoint.includes('saved-products')?'troveSaved':endpoint.includes('saved-listings')?'reuseSaved':endpoint.includes('/trove/cart')?'troveCart':'reuseCart';
+ state.requests.push({endpoint,method,body:init.body?JSON.parse(init.body):null});
+ if(method==='GET'){const result=JSON.parse(JSON.stringify(records[key])),fail=state.failCart&&key==='reuseCart',delay=state.commerceDelay;await new Promise(r=>setTimeout(r,delay));return new Response(JSON.stringify(fail?{error:'Controlled cart outage'}:{items:result}),{status:fail?503:200,headers:{'Content-Type':'application/json'}})}
+ if(method==='POST'){const value=JSON.parse(init.body);records[key].push({id:'controlled-'+records[key].length,...value});return new Response(JSON.stringify({itemId:'controlled'}),{status:200,headers:{'Content-Type':'application/json'}})}
+ const id=endpoint.split('/').at(-1);if(method==='PUT'&&!records[key].some(r=>r.id===id))records[key].push({id});if(method==='DELETE')records[key]=records[key].filter(r=>r.id!==id);
+ return new Response(null,{status:204});
+};
 export const ForgeNavigationContext=React.createContext(null);
 export function useForgeNavigationState(session){return {state:{status:'ready',publisher:!!(session&&session.email===state.account?.email&&state.account.publisher),solver:!!(session&&session.email===state.account?.email&&state.account.solver)},retry(){}}}
 export const forgeRoleComplete=(profile,role)=>!!profile.roles?.[role];
@@ -33,16 +46,48 @@ export function Link({href,children,onClick,...props}){return React.createElemen
 export function Image({unoptimized,priority,...props}){return React.createElement('img',props)}
 `);
 const link=write('link.js',`export {Link as default} from './mocks.js'`),image=write('image.js',`export {Image as default} from './mocks.js'`);
-const entry=write('entry.js',`import React from 'react';import{createRoot}from'react-dom/client';import{PublicShell}from ${JSON.stringify(path.join(web,'src/components/public/public-shell.tsx'))};createRoot(document.getElementById('fixture')).render(React.createElement(PublicShell,null,React.createElement('h1',null,'Controlled account navigation')));`);
+const entry=write('entry.js',`import React from 'react';import{createRoot}from'react-dom/client';import{PublicShell}from ${JSON.stringify(path.join(web,'src/components/public/public-shell.tsx'))};${commerce?`import{SaveItemButton}from'@/components/account/save-item-button';import{addTroveCartItem}from'@/services/trove-commerce-api';import{addReuseCartItem}from'@/services/reuse-commerce-api';window.commerceServices={addTroveCartItem,addReuseCartItem};`:''}createRoot(document.getElementById('fixture')).render(React.createElement(PublicShell,null,React.createElement('h1',null,'Controlled account navigation')${commerce?`,React.createElement('section',{'aria-label':'Controlled TROVE listing'},React.createElement(SaveItemButton,{mode:'new-products',itemId:'trove-controlled',returnPath:'/new-products/trove-controlled'})),React.createElement('section',{'aria-label':'Controlled RELAY listing'},React.createElement(SaveItemButton,{mode:'reuse',itemId:'reuse-controlled',returnPath:'/reuse/reuse-controlled'}))`:''}));`);
 const mocked=['@/lib/auth','@/lib/seller-api','@/services/haven-organization','@/services/account-api','@/services/account-profile','@/components/account/shared-avatar','@/components/account/notification-bell','@/data/marketplace','@/services/notifications','@/services/saved-items','@/services/public-reuse-api','@/services/trove-commerce-api','@/services/reuse-commerce-api','@/services/forge-profile-api'];
+if(commerce)for(const name of ['@/services/trove-commerce-api','@/services/reuse-commerce-api','@/services/public-reuse-api'])mocked.splice(mocked.indexOf(name),1);
 const aliases=Object.fromEntries(mocked.map(n=>[n+'$',mocks]));aliases['next/link$']=link;aliases['next/image$']=image;aliases['next/navigation$']=mocks;aliases['@']=path.join(web,'src');
 const config={mode:'development',devtool:false,entry,output:{path:dir,filename:'fixture.js'},resolve:{extensions:['.tsx','.ts','.js'],alias:aliases,modules:[path.join(web,'node_modules'),'node_modules']},module:{rules:[{test:/\.tsx?$/,exclude:/node_modules/,use:path.join(dir,'loader.cjs')},{test:/\.css$/,type:'asset/source'}]},plugins:[new webpack.DefinePlugin({'process.env.NEXT_PUBLIC_API_BASE_URL':JSON.stringify('http://fixture.invalid')}),new webpack.NormalModuleReplacementPlugin(/forge-navigation-state$/,mocks),new webpack.NormalModuleReplacementPlugin(/\/search-bar$/,mocks)]};
 const bundle=()=>new Promise((resolve,reject)=>webpack(config,(error,stats)=>error?reject(error):stats.hasErrors()?reject(Error(stats.toString({all:false,errors:true}))):resolve()));
 (async()=>{await bundle();const{chromium}=createRequire(path.join(root,'tmp/shared-testing/package.json'))('playwright');const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe'});const checks=[];try{const page=await browser.newPage({viewport:{width:1440,height:1000}});const errors=[];page.on('pageerror',error=>{errors.push(error.message);console.error('Browser fixture:',error.message)});
  await page.route('http://navigation.fixture/**',r=>r.fulfill({contentType:'text/html',body:'<html><body></body></html>'}));await page.goto('http://navigation.fixture/');
- const css=['src/app/globals.css','src/app/public.css'].map(p=>fs.readFileSync(path.join(web,p),'utf8').replace(/@import[^;]+;/g,'')).join('\n');
- const scoped=fs.readFileSync(path.join(web,'src/components/account/account-navigation.css'),'utf8');
+ const css=['src/app/globals.css','src/app/public.css','src/app/forge.css'].map(p=>fs.readFileSync(path.join(web,p),'utf8').replace(/@import[^;]+;/g,'')).join('\n');
+ const scoped=['src/components/account/account-navigation.css','src/components/public/header-commerce.css'].map(p=>fs.readFileSync(path.join(web,p),'utf8')).join('\n');
  await page.setContent('<html><head><style>'+css+'\n'+scoped+'</style></head><body><div id="fixture"></div></body></html>');await page.addScriptTag({path:path.join(dir,'fixture.js')});await page.getByRole('heading',{name:'Controlled account navigation'}).waitFor();
+
+ if(commerce){
+  await page.waitForFunction(()=>document.querySelector('.header-cart')?.getAttribute('aria-label')==='Shopping cart, 0 items');
+  for(const route of ['/','/new-products','/reuse','/tasks','/donations'])for(const width of[1920,1440,1024,768,390]){
+   await page.evaluate(path=>{window.navFixture.path=path;window.dispatchEvent(new Event('fixture-path'))},route);await page.setViewportSize({width,height:1000});
+   for(const [selector,href,title]of[['.header-saved','/account/saved','Saved items'],['.header-cart','/cart','Shopping cart']]){
+    const icon=page.locator(selector);assert.equal(await icon.isVisible(),true,route+' '+width+' '+selector);assert.equal(await icon.getAttribute('href'),href);assert.equal(await icon.getAttribute('title'),title);assert.match(await icon.innerText(),/^(?:\d+|99\+)?$/);const box=await icon.boundingBox();assert.equal(box.width,44);assert.equal(box.height,44);assert.equal(await icon.locator('svg').count(),1);await icon.focus();assert.equal(await icon.evaluate(e=>e===document.activeElement),true);
+   }
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,route+' '+width+' header overflow');await page.screenshot({path:path.join(dir,(route.slice(1)||'home')+'-'+width+'.png')});checks.push(route+' '+width+' icon-only accessible navbar');
+  }
+
+  for(const role of['all','guest']){
+   await page.evaluate(role=>window.navFixture.setAccount(role),role);await page.waitForFunction(role=>Boolean(document.querySelector('.header-account'))===(role==='all'),role);
+   for(const route of['/','/new-products','/reuse','/tasks','/donations'])for(const width of[1920,1440,1024,768,390]){
+    await page.evaluate(path=>{window.navFixture.path=path;window.dispatchEvent(new Event('fixture-path'))},route);await page.setViewportSize({width,height:1000});await page.waitForTimeout(30);
+    assert.equal(await page.locator('.header-saved').isVisible(),true);assert.equal(await page.locator('.header-cart').isVisible(),true);assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false,role+' '+route+' '+width+' header overflow');await page.screenshot({path:path.join(dir,role+'-'+(route.slice(1)||'home')+'-'+width+'.png')});checks.push(role+' '+route+' '+width+' navbar');
+   }
+  }
+  await page.evaluate(()=>window.navFixture.setAccount('ordinary'));await page.waitForFunction(()=>Boolean(document.querySelector('.header-account')));
+  await page.locator('.header-saved').click();assert.equal(new URL(page.url()).pathname,'/account/saved');await page.locator('.header-cart').click();assert.equal(new URL(page.url()).pathname,'/cart');checks.push('Heart and cart click destinations');
+  await page.getByRole('region',{name:'Controlled TROVE listing'}).getByRole('button',{name:'Save Item',exact:true}).click();await page.waitForFunction(()=>document.querySelector('.header-saved')?.getAttribute('aria-label')==='Saved items, 1 item');
+  await page.getByRole('region',{name:'Controlled RELAY listing'}).getByRole('button',{name:'Save Item',exact:true}).click();await page.waitForFunction(()=>document.querySelector('.header-saved')?.getAttribute('aria-label')==='Saved items, 2 items');
+  await page.getByRole('region',{name:'Controlled TROVE listing'}).getByRole('button',{name:'Saved',exact:true}).click();await page.waitForFunction(()=>document.querySelector('.header-saved')?.getAttribute('aria-label')==='Saved items, 1 item');checks.push('Real SaveItemButton PUT/DELETE and current combined counter');
+  await page.evaluate(async()=>{await window.commerceServices.addTroveCartItem('trove-controlled',2,'variant-controlled');await window.commerceServices.addReuseCartItem('reuse-controlled',3)});await page.waitForFunction(()=>document.querySelector('.header-cart')?.getAttribute('aria-label')==='Shopping cart, 5 items');
+  const calls=await page.evaluate(()=>window.navFixture.requests.filter(r=>r.method==='POST'));assert.deepEqual(calls.map(c=>c.endpoint),['/api/trove/cart/items','/api/reuse/cart/items']);assert.equal(calls[0].body.variantId,'variant-controlled');checks.push('Actual commerce services preserve variant/quantity POSTs and dispatch counter events');
+  await page.evaluate(()=>{window.navFixture.failCart=true;window.dispatchEvent(new Event('conflumix-trove-cart'))});await page.waitForFunction(()=>document.querySelector('.header-cart')?.getAttribute('aria-label')==='Shopping cart');assert.equal(await page.locator('.header-cart span').count(),0);await page.evaluate(()=>{window.navFixture.failCart=false;window.dispatchEvent(new Event('conflumix-trove-cart'))});await page.waitForFunction(()=>document.querySelector('.header-cart')?.getAttribute('aria-label')==='Shopping cart, 5 items');checks.push('Partial source failure does not fabricate a total');
+  await page.evaluate(async()=>{window.navFixture.commerceDelay=300;window.dispatchEvent(new Event('focus'));window.navFixture.commerceDelay=0;await window.commerceServices.addTroveCartItem('trove-controlled',2)});await page.waitForFunction(()=>document.querySelector('.header-cart')?.getAttribute('aria-label')==='Shopping cart, 7 items');await page.waitForTimeout(400);assert.equal(await page.locator('.header-cart').getAttribute('aria-label'),'Shopping cart, 7 items');checks.push('Delayed reads cannot overwrite a newer cart total');
+  await page.evaluate(()=>{window.navFixture.commerceDelay=300;window.dispatchEvent(new Event('focus'));window.navFixture.commerceDelay=0;window.navFixture.setAccount('all')});await page.waitForFunction(()=>document.querySelector('.header-cart')?.getAttribute('aria-label')==='Shopping cart, 0 items');await page.waitForTimeout(400);assert.equal(await page.locator('.header-saved span').count(),0);assert.equal(await page.locator('.header-cart span').count(),0);checks.push('Account switching clears previous counters and ignores delayed responses');
+  await page.evaluate(()=>window.navFixture.setAccount('guest'));await page.waitForFunction(()=>document.querySelectorAll('.header-account').length===0);assert.equal(await page.locator('.header-cart').isVisible(),true);assert.equal(await page.locator('.header-saved').isVisible(),true);assert.equal(await page.locator('.header-cart span').count(),0);assert.deepEqual(errors,[]);
+  fs.writeFileSync(path.join(dir,'browser-results.json'),JSON.stringify({boundary:'Controlled identities and HTTP transport; real PublicShell, SaveItemButton and commerce services. Not hosted authenticated persistence.',checks},null,2));console.log('PASS '+checks.length+' header commerce presentation/interaction checks');return;
+ }
  const dropdown=page.locator('.header-account__menu');await page.getByLabel('User account menu',{exact:true}).click();await dropdown.getByText('No activated workspaces.',{exact:false}).waitFor();assert.equal(await dropdown.getByRole('link',{name:/Seller Center|FORGE .*Studio|HAVEN Organization Studio/}).count(),0);checks.push('Ordinary account has universal links without workspace grants');
  await page.evaluate(()=>window.navFixture.setAccount('all'));await dropdown.getByRole('link',{name:'HAVEN Organization Studio',exact:true}).waitFor();assert.equal(await dropdown.getByRole('link',{name:/Seller Center|FORGE .*Studio|HAVEN Organization Studio/}).count(),5);checks.push('All five eligible workspaces coexist');
  for(const width of [1920,1440,1024,768,390]){await page.setViewportSize({width,height:900});if(!await dropdown.isVisible())await page.getByLabel('User account menu',{exact:true}).click();await dropdown.evaluate(el=>el.scrollTop=0);assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));const box=await dropdown.boundingBox();assert.ok(box.x>=0&&box.x+box.width<=width&&box.y+box.height<=900);await page.screenshot({path:path.join(dir,'dropdown-'+width+'.png')});}checks.push('Dropdown positioning, scrolling and five viewport widths');

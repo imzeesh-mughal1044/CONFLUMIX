@@ -1,0 +1,26 @@
+/* Presentation belongs to this component, not the Studio shell or global theme. */
+.haven-organization-analytics{min-width:0;max-width:100%;display:grid;gap:20px}
+.haven-organization-analytics>.haven-analytics-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.haven-organization-analytics .haven-analytics-heading h2{font-size:22px;line-height:1.35;margin:0}
+.haven-organization-analytics>p{font-size:14px;color:var(--text-secondary);line-height:1.7;margin:0;max-width:85ch}
+.haven-organization-analytics .haven-metrics{margin:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+.haven-organization-analytics .haven-metrics article{min-width:0;overflow-wrap:anywhere}
+.haven-organization-analytics .haven-metrics span,.haven-organization-analytics .haven-metrics small{font-size:13px;line-height:1.6;color:var(--text-secondary)}
+.haven-organization-analytics .haven-metrics small{display:block;margin-top:8px}
+.haven-organization-analytics .haven-charts{align-items:start;min-width:0}
+.haven-organization-analytics .haven-chart>p{display:flex;flex-wrap:wrap;gap:8px 12px;font-size:12px;line-height:1.6;color:var(--text-secondary);margin-block:12px}
+.haven-organization-analytics .haven-overflow{max-width:100%;overflow-x:auto}
+.haven-organization-analytics .haven-chart :is(th,td){min-width:7rem;overflow-wrap:normal;line-height:1.6}
+.haven-organization-analytics>.haven-panel{margin:0}
+.haven-organization-analytics>.haven-panel p{font-size:14px;line-height:1.7;color:var(--text-secondary)}
+.haven-organization-analytics>.haven-panel h3:not(:first-child){margin-top:20px}
+.haven-analytics-methodology{max-width:100%;min-width:0;border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:4px 20px}
+.haven-analytics-methodology>summary{color:var(--brand);font-size:14px;font-weight:600;line-height:1.5;min-height:44px;cursor:pointer;padding-block:12px}
+.haven-analytics-methodology dl{display:grid;gap:0;margin:0}
+.haven-analytics-methodology dl>div{display:grid;grid-template-columns:minmax(120px,170px) minmax(0,1fr);gap:12px 24px;padding-block:16px;border-top:1px solid var(--border)}
+.haven-main .haven-analytics-methodology dt{font-size:13px;font-weight:600;line-height:1.65}
+.haven-main .haven-analytics-methodology dd{font-size:13px;line-height:1.75;color:var(--text-secondary);margin:0;min-width:0;white-space:normal;overflow-wrap:anywhere}
+.haven-analytics-quality{list-style:none;padding:16px 0;margin:0;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:8px}
+.haven-analytics-quality li{font-size:12px;line-height:1.6;padding:6px 10px;border-radius:7px;background:var(--page-bg,#F3F6F6);color:var(--text-secondary);overflow-wrap:anywhere}
+.haven-analytics-methodology>summary:focus-visible,.haven-organization-analytics .haven-overflow:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+@media(max-width:700px){.haven-organization-analytics .haven-charts{grid-template-columns:minmax(0,1fr)}.haven-analytics-methodology{padding-inline:16px}.haven-analytics-methodology dl>div{grid-template-columns:minmax(0,1fr);gap:6px}.haven-organization-analytics .haven-analytics-heading h2{font-size:20px}}

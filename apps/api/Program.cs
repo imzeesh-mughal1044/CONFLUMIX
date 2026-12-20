@@ -102,7 +102,8 @@ builder.Services.AddSingleton<ConflumixDatabase>(provider =>
 
     try
     {
-        return new ConflumixDatabase(new NpgsqlDataSourceBuilder(connectionString).Build());
+        var options=DatabaseConnectionPolicy.Options(connectionString,builder.Configuration.GetValue("Database:MaxPoolSize",4),builder.Configuration.GetValue<bool>("Database:UseTransactionPool"));
+        return new ConflumixDatabase(new NpgsqlDataSourceBuilder(options.ConnectionString).Build());
     }
     catch (Exception error)
     {
@@ -142,6 +143,12 @@ app.UseExceptionHandler(exceptionApp =>
         var reference = Activity.Current?.Id ?? context.TraceIdentifier;
         var logger = context.RequestServices.GetRequiredService<ILoggerFactory>()
             .CreateLogger("Conflumix.Api.UnhandledException");
+        if(context.RequestAborted.IsCancellationRequested)
+        {
+            logger.LogDebug("Client cancelled {Method} {Path}, reference {Reference}.",context.Request.Method,context.Request.Path,reference);
+            context.Response.StatusCode=499;
+            return;
+        }
         if (exception is BadHttpRequestException badRequest)
         {
             logger.LogWarning(exception,
@@ -167,10 +174,11 @@ app.UseExceptionHandler(exceptionApp =>
             return;
         }
 
-        if (exception is NpgsqlException { IsTransient: true })
+        if (DatabaseConnectionPolicy.CapacityFailure(exception)||DatabaseConnectionPolicy.TransportFailure(exception))
         {
             logger.LogWarning("Transient database transport failure for {Method} {Path}, reference {Reference}.",
                 context.Request.Method, context.Request.Path, reference);
+            context.Response.Headers.RetryAfter="5";
             await Results.Json(new
             {
                 error = "The database connection is temporarily unavailable. Please retry shortly.",
@@ -211,6 +219,8 @@ app.MapHavenResourceEndpoints();
 app.MapHavenContributionEndpoints();
 app.MapHavenTroveEndpoints();
 app.MapHavenRelayEndpoints();
+app.MapHavenForgeEndpoints();
+app.MapHavenFulfillmentEndpoints();
 app.MapHavenMatchingEndpoints();
 app.MapSellerShopEndpoints();
 app.MapSellerOnboardingEndpoints();
@@ -235,6 +245,10 @@ app.MapTrovePromotionEndpoints();
 app.MapTroveTransferEndpoints();
 app.MapTrovePublicProductEndpoints();
 app.MapTroveDiscoveryEndpoints();
+app.MapUnifiedDiscoveryEndpoints();
+app.MapPublicModeInsightsEndpoints();
+app.MapPublicStoreMediaEndpoints();
+app.MapOwnedItemEndpoints();
 app.MapSellerReviewEndpoints();
 app.MapTroveAnalyticsEndpoints();
 app.MapTroveSellerInsightsEndpoints();

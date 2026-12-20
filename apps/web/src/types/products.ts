@@ -30,6 +30,8 @@ export type Product = {
   ratingCount?: number;
   ratingAverage?: number | null;
   stock: number;
+  hasVariants?: boolean;
+  variantPriceFrom?: number | null;
   createdAt: string;
   locality: Locality;
   featured?: boolean;

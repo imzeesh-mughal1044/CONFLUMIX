@@ -119,10 +119,14 @@ public static class AccountReadModels
         FROM app.donation_claim cl JOIN app.donation_resource r ON r.id=cl.resource_id
         WHERE cl.claimant_user_id=@actor OR r.donor_user_id=@actor
         UNION ALL
-        SELECT 'haven-handover:'||e.id,'haven','handover_status',r.title,e.occurred_at,e.to_status,
-          '/dashboard/donations/handover/'||h.id,'Recorded physical handover status: '||e.to_status
-        FROM app.donation_handover_event e JOIN app.donation_handover h ON h.id=e.handover_id
-        JOIN app.donation_resource r ON r.id=h.resource_id WHERE h.donor_user_id=@actor OR h.receiver_user_id=@actor
+        SELECT 'haven-handover:'||(e.value->>'id'),'haven','handover_status',h.record->>'title',
+          (e.value->>'at')::timestamptz,e.value->>'status',
+          '/dashboard/donations/handover/'||(h.record->>'id'),'Recorded physical handover status: '||(e.value->>'status')
+        FROM (
+          SELECT DISTINCT data.record FROM (VALUES('donor'),('organization'),('trove'),('reuse'),('community')) scope(name)
+          CROSS JOIN LATERAL app.haven_handover_records(scope.name) data(record)
+        ) h CROSS JOIN LATERAL jsonb_array_elements(coalesce(h.record->'events','[]'::jsonb)) e(value)
+        WHERE h.record->>'donorId'=@actor::text OR h.record->>'recipientId'=@actor::text
         UNION ALL
         SELECT 'reuse-reservation:'||e.id,'reuse','reservation_'||e.action,l.title,e.occurred_at,e.action,
           '/reuse/reservations/'||r.id,'Reservation event: '||e.action||'; reservation is not purchase or payment'

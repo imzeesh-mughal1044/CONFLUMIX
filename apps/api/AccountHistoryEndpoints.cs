@@ -12,8 +12,13 @@ public static class AccountHistoryEndpoints
     public static void MapAccountHistoryEndpoints(this IEndpointRouteBuilder app)
     {
         var g=app.MapGroup("/api/account").RequireAuthorization().RequireRateLimiting("seller");
-        g.MapGet("/activity",Activity);g.MapGet("/transactions",Transactions);
+        g.MapGet("/activity",Activity);g.MapGet("/exchanges",Exchanges);g.MapGet("/transactions",Transactions);
         g.MapGet("/reviews",Reviews);g.MapGet("/summary",Summary);g.MapGet("/analytics",Analytics);
+    }
+    private static Task<IResult> Exchanges(HttpRequest request,ClaimsPrincipal user,ProfileStore profiles,ConflumixDatabase db,HttpContext context,CancellationToken ct)
+    {
+        var filters=Parse(request.Query);
+        return filters is null?Task.FromResult<IResult>(Results.BadRequest()):Page(AccountReadModels.Activity,"AND mode IN ('trove','reuse','forge','haven')",filters,user,profiles,db,context,ct);
     }
     public sealed record Filters(int Page,int PageSize,string Mode,string Status,string Kind,string Direction,
         DateTime? From,DateTime? Until,string Tab);
@@ -48,18 +53,25 @@ public static class AccountHistoryEndpoints
     }
     internal static async Task<string?> ReadJson(NpgsqlConnection c,NpgsqlTransaction tx,string sql,Guid actor,Filters f,CancellationToken ct)
     {await using var q=new NpgsqlCommand(sql,c,tx);Parameters(q,actor,f);return (string?)await q.ExecuteScalarAsync(ct);}
+    public const string TransitionActivity=" UNION ALL SELECT 'acquisition-transition:'||id,source_mode,'item_transition','Acquisition transition to '||CASE WHEN target_mode='haven' THEN 'HAVEN' ELSE 'RELAY' END,created_at,state,'/account/items/'||source_id||'/lifecycle',quantity::text||' units; destination draft linkage is not fulfillment' FROM app.acquisition_transition WHERE owner_user_id=@actor";
+    // Sources and extra clauses are authored SQL, never values supplied by an HTTP caller.
+    public static string HistorySql(string source,string extra)=>$$"""
+        WITH source AS ({{source}}), filtered AS (SELECT * FROM source WHERE {{Filter}} {{extra}}),
+        page AS (SELECT * FROM filtered ORDER BY occurred_at DESC NULLS LAST,id DESC LIMIT @size OFFSET @offset)
+        SELECT jsonb_build_object('items',coalesce((SELECT jsonb_agg(to_jsonb(page) ORDER BY occurred_at DESC NULLS LAST,id DESC) FROM page),'[]'::jsonb),
+          'total',(SELECT count(*) FROM filtered),'page',@offset/@size+1,'pageSize',@size)::text
+        """;
     static async Task<IResult> Page(string source,string extra,Filters f,ClaimsPrincipal user,ProfileStore profiles,ConflumixDatabase db,HttpContext context,CancellationToken ct)
     {
         if(db.DataSource is null)return Results.StatusCode(503);var actor=await AccountProfileEndpoints.Identity(user,profiles,ct);if(actor is null)return Results.Unauthorized();
         context.Response.Headers.CacheControl="private, no-store";
         await using var c=await db.DataSource.OpenConnectionAsync(ct);await using var tx=await c.BeginTransactionAsync(IsolationLevel.RepeatableRead,ct);
         await HavenOrganizationEndpoints.Actor(c,tx,actor.AccountId,ct);
-        var sql=$$"""
-            WITH source AS ({{source}}), filtered AS (SELECT * FROM source WHERE {{Filter}} {{extra}}),
-            page AS (SELECT * FROM filtered ORDER BY occurred_at DESC NULLS LAST,id DESC LIMIT @size OFFSET @offset)
-            SELECT jsonb_build_object('items',coalesce((SELECT jsonb_agg(to_jsonb(page) ORDER BY occurred_at DESC NULLS LAST,id DESC) FROM page),'[]'::jsonb),
-              'total',(SELECT count(*) FROM filtered),'page',@offset/@size+1,'pageSize',@size)::text
-            """;
+        if(source==AccountReadModels.Activity&&await OwnedItemEndpoints.Ready(c,tx,ct)){
+            await OwnedItemEndpoints.Actor(c,tx,actor.AccountId,ct);
+            source+=TransitionActivity;
+        }
+        var sql=HistorySql(source,extra);
         var json=await ReadJson(c,tx,sql,actor.AccountId,f,ct);await tx.CommitAsync(ct);return AccountProfileEndpoints.Json(json);
     }
     // Need publication is persisted as creation-in-published or a status change to published.
@@ -123,12 +135,7 @@ public static class AccountHistoryEndpoints
         result["roles"]!["solver"]=await ForgeProfileEndpoints.Complete(c,null,actor.AccountId,"solver",ct);
         return Results.Content(result.ToJsonString(),"application/json");
     }
-    static async Task<IResult> Analytics(ClaimsPrincipal user,ProfileStore profiles,ConflumixDatabase db,HttpContext context,IHttpClientFactory clients,IConfiguration config,CancellationToken ct)
-    {
-        if(db.DataSource is null)return Results.StatusCode(503);var actor=await AccountProfileEndpoints.Identity(user,profiles,ct);if(actor is null)return Results.Unauthorized();
-        context.Response.Headers.CacheControl="private, no-store";await using var c=await db.DataSource.OpenConnectionAsync(ct);
-        await using var tx=await c.BeginTransactionAsync(IsolationLevel.RepeatableRead,ct);await HavenOrganizationEndpoints.Actor(c,tx,actor.AccountId,ct);
-        var sql=$$"""
+    public static readonly string AnalyticsSql=$$"""
             WITH transactions AS ({{AccountReadModels.Transactions}}), activity AS ({{AccountReadModels.Activity}}), reviews AS ({{AccountReadModels.Reviews}})
             SELECT jsonb_build_object('months',coalesce((SELECT jsonb_agg(x) FROM (SELECT
               to_char(coalesce(payment_at,occurred_at) AT TIME ZONE 'Asia/Karachi','YYYY-MM') AS month,currency,direction,
@@ -139,7 +146,12 @@ public static class AccountHistoryEndpoints
               'ratings',coalesce((SELECT jsonb_agg(x) FROM (SELECT mode,direction,rating,count(*) AS count FROM reviews
                 WHERE rating IS NOT NULL GROUP BY mode,direction,rating) x),'[]'::jsonb))::text
             """;
-        var json=await ReadJson(c,tx,sql,actor.AccountId,new(1,20,"","","","",null,null,"received"),ct);await tx.CommitAsync(ct);
+    static async Task<IResult> Analytics(ClaimsPrincipal user,ProfileStore profiles,ConflumixDatabase db,HttpContext context,IHttpClientFactory clients,IConfiguration config,CancellationToken ct)
+    {
+        if(db.DataSource is null)return Results.StatusCode(503);var actor=await AccountProfileEndpoints.Identity(user,profiles,ct);if(actor is null)return Results.Unauthorized();
+        context.Response.Headers.CacheControl="private, no-store";await using var c=await db.DataSource.OpenConnectionAsync(ct);
+        await using var tx=await c.BeginTransactionAsync(IsolationLevel.RepeatableRead,ct);await HavenOrganizationEndpoints.Actor(c,tx,actor.AccountId,ct);
+        var json=await ReadJson(c,tx,AnalyticsSql,actor.AccountId,new(1,20,"","","","",null,null,"received"),ct);await tx.CommitAsync(ct);
         return await TroveAnalyticsEndpoints.ForwardAsync(clients,config,"/v1/account/analysis",JsonSerializer.Deserialize<JsonElement>(json!),ct);
     }
 }

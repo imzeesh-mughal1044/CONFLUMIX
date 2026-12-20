@@ -1,0 +1,44 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect, useId, useRef, useState } from "react";
+import { Icon } from "@/components/public/icons";
+import { acknowledgePersistedNotifications, markAllPersistedNotificationsRead, markPersistedNotificationRead, type PersistedNotification } from "@/services/trove-commerce-api";
+import { notificationSnapshot, notificationStateChanged, refreshNotifications, useNotificationSnapshot } from "@/services/notifications";
+
+const noNotifications: PersistedNotification[] = [];
+export const notificationModes: Record<string, string> = { trove: "TROVE", reuse: "RELAY", forge: "FORGE", haven: "HAVEN", account: "Account / System" };
+export function safeNotificationHref(href: string | null) {
+  return href?.startsWith("/") && !href.startsWith("//") && !/[\\\u0000-\u001f]/.test(href) && !/%(?:2f|5c)/i.test(href) ? href : null;
+}
+function relativeTime(value: string) {
+  const minutes = Math.max(0, Math.floor((Date.now() - new Date(value).getTime()) / 60000));
+  return minutes < 1 ? "Just now" : minutes < 60 ? `${minutes}m ago` : minutes < 1440 ? `${Math.floor(minutes / 60)}h ago` : `${Math.floor(minutes / 1440)}d ago`;
+}
+export function NotificationBell({ expectedAccount }: { expectedAccount: string }) {
+  const snapshot = useNotificationSnapshot();
+  const valid = snapshot.account === expectedAccount.toLowerCase();
+  const { account, unseenCount, error } = snapshot;
+  const items = valid ? snapshot.items : noNotifications;
+  const [open, setOpen] = useState(false);
+  const [actionError, setActionError] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [retry, setRetry] = useState(0);
+  const ref = useRef<HTMLDivElement>(null);
+  const acknowledging = useRef(false);
+  const menuId = useId();
+  const router = useRouter();
+  useEffect(() => {
+    if (!open || !valid || !account || document.hidden || acknowledging.current) return;
+    const ids = items.filter(item => !item.seenAt).map(item => item.id);
+    if (!ids.length) return;
+    acknowledging.current = true;
+    // Runs after the retrieved batch has rendered. Only these IDs are acknowledged.
+    void acknowledgePersistedNotifications(ids).then(async () => {
+      if (notificationSnapshot().account === account) { setActionError(""); await notificationStateChanged(); setRetry(value => value + 1); }
+    }).catch(cause => { if (notificationSnapshot().account === account) setActionError(cause instanceof Error ? cause.message : "Could not acknowledge notifications. Retry below."); })
+      .finally(() => { acknowledging.current = false; });
+  }, [open, valid, account, items, retry]);
+  useEffect(() => {
+    if 

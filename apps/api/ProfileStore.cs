@@ -98,7 +98,10 @@ public sealed class ProfileStore(NpgsqlDataSource? dataSource)
         }
         catch
         {
-            await transaction.RollbackAsync(cancellationToken);
+            // Broken/cancelled connections can already have disposed their transaction.
+            // Cleanup must not replace the original database error with ObjectDisposedException.
+            try { await transaction.RollbackAsync(CancellationToken.None); }
+            catch (Exception cleanup) when (cleanup is NpgsqlException or InvalidOperationException or OperationCanceledException) { }
             throw;
         }
     }

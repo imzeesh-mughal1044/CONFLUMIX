@@ -32,12 +32,12 @@ public static class ReuseDiscoveryEndpoints
         left join lateral (select h.asking_price from app.reuse_price_history h
             where h.listing_id=l.id and h.asking_price>l.asking_price
             order by h.changed_at desc,h.id desc limit 1) previous on true
-        where l.status='active' and (personal.id is not null or
-          (seller.id is not null and participation.id is not null and store.id is not null))
+        where l.status='active' AND l.published_at IS NOT NULL and (personal.id is not null or
+          (seller.id is not null and participation.id is not null and store.id is not null AND EXISTS(SELECT 1 FROM app.app_user seller_account WHERE seller_account.id=seller.user_id AND seller_account.status='active')))
           and (category.id is not null or custom.id is not null)
         """;
 
-    private static async Task<IResult> Search(HttpRequest request, ConflumixDatabase db,
+    internal static async Task<IResult> Search(HttpRequest request, ConflumixDatabase db,
         IHttpClientFactory clients, IConfiguration config, CancellationToken ct)
     {
         var query=request.Query;
@@ -86,7 +86,9 @@ public static class ReuseDiscoveryEndpoints
                      case when personal.id is not null then 'individual' else seller.seller_type end as seller_type,
                      case when personal.id is not null then 'personal' else 'professional' end as seller_pathway,
                      media.id as media_id,
-                     previous.asking_price as previous_price
+                     previous.asking_price as previous_price,l.description,l.quantity,store.id as store_id,
+                     CASE WHEN settings.public_profile_enabled THEN personal.id END AS public_seller,
+                     settings.public_profile_enabled AND EXISTS(SELECT 1 FROM app.uploaded_asset avatar WHERE avatar.id=profile.avatar_asset_id AND avatar.owner_user_id=personal.id AND avatar.bucket='forge-profile-media' AND avatar.purpose='profile_avatar' AND avatar.deleted_at IS NULL) AS public_photo
             """+"\n"+Eligible+"\n"+"""
               and (@q is null or l.title ilike @pattern or l.description ilike @pattern
                 or store.name ilike @pattern or category.name ilike @pattern or custom.name ilike @pattern
@@ -120,7 +122,7 @@ public static class ReuseDiscoveryEndpoints
               published_at desc nulls last,id desc) as row_number from eligible)
             select totals.total,totals.ids,totals.prices,r.id,r.title,r.asking_price,r.condition,r.classification,
               r.availability,r.negotiable,r.created_at,r.category,r.locality,r.seller_name,r.seller_type,
-              r.media_id,r.previous_price,r.seller_pathway from totals left join ranked r
+              r.media_id,r.previous_price,r.seller_pathway,r.description,r.quantity,r.store_id,r.public_seller,r.public_photo,r.published_at from totals left join ranked r
               on r.row_number>@offset and r.row_number<=@offset+@size order by r.row_number;
             """;
         await using var connection=await db.DataSource.OpenConnectionAsync(ct);
@@ -156,7 +158,7 @@ public static class ReuseDiscoveryEndpoints
                     locality=reader.IsDBNull(12)?"":reader.GetString(12),sellerName=reader.GetString(13),
                     sellerType=reader.GetString(14),imageUrl=reader.IsDBNull(15)?null:$"/api/reuse/listings/{id}/images/{reader.GetGuid(15)}",
                     previousAskingPrice=reader.IsDBNull(16)?(decimal?)null:reader.GetDecimal(16),
-                    sellerPathway=reader.GetString(17)});
+                    sellerPathway=reader.GetString(17),description=reader.GetString(18),quantity=reader.GetString(8)=="available"?reader.GetInt32(19):0,storeId=reader.IsDBNull(20)?(Guid?)null:reader.GetGuid(20),sellerUserId=reader.IsDBNull(21)?(Guid?)null:reader.GetGuid(21),sellerPhotoUrl=!reader.IsDBNull(21)&&!reader.IsDBNull(22)&&reader.GetBoolean(22)?$"/api/reuse/personal-sellers/{reader.GetGuid(21)}/photo":null,publishedAt=reader.GetDateTime(23)});
             }
         object analysis=new{status="service_unavailable"};
         if(total==0)analysis=new{status="no_data"};
@@ -253,7 +255,7 @@ public static class ReuseDiscoveryEndpoints
             left join lateral(select rm.id from app.reuse_media rm join app.uploaded_asset a on a.id=rm.asset_id
               and a.deleted_at is null and a.bucket='product-media' and a.mime_type like 'image/%' where rm.listing_id=l.id
               order by rm.is_primary desc,rm.sort_order,rm.id limit 1)m on true
-            where l.status='active' and (personal.id is not null or (p.id is not null and s.id is not null))
+            where l.status='active' AND l.published_at IS NOT NULL and (personal.id is not null or (p.id is not null and s.id is not null))
               and l.id<>@id and l.category_id=(select category_id from app.reuse_listing
               where id=@id and status='active')
               and (l.owner_user_id is not null)=(select owner_user_id is not null from app.reuse_listing where id=@id)

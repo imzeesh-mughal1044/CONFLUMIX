@@ -2,6 +2,7 @@
 import numpy as np
 import pandas as pd
 from pydantic import BaseModel, Field
+from typing import Literal
 
 
 class NeedProgressRequest(BaseModel):
@@ -9,6 +10,7 @@ class NeedProgressRequest(BaseModel):
     handovers: list[dict] = Field(default_factory=list, max_length=10000)
     history: list[dict] = Field(default_factory=list, max_length=100)
     asOf: str
+    evidenceKind: Literal["completed_handovers", "physical_receipts"] = "completed_handovers"
 
 
 def need_progress(payload: NeedProgressRequest) -> dict:
@@ -52,9 +54,11 @@ def need_progress(payload: NeedProgressRequest) -> dict:
             "requested": float(requested) if np.isfinite(requested) and requested > 0 else None,
             "fulfilled": completed if reliable else None, "unmet": float(requested-completed) if reliable else None,
             "fulfilmentPercentage": float(completed/requested*100) if reliable else None,
-            "completedHandoverCount": int(len(rows[compatible & valid])), "statusDurations": durations,
+            "completedHandoverCount": int(len(rows[compatible & valid])) if payload.evidenceKind == "completed_handovers" else None,
+            "receiptCount": int(len(rows[compatible & valid])) if payload.evidenceKind == "physical_receipts" else None,
+            "statusDurations": durations,
             "quality": quality,
-            "definition": "Distinct confirmed receipt events (or legacy completed handovers), same category/unit; reconciled to authoritative received quantity. Matched, pledged, approved and scheduled resources are not receipts.",
+            "definition": ("Distinct authorized physical receipts, including partial receipts" if payload.evidenceKind == "physical_receipts" else "Distinct linked completed handovers only") + ", same category/unit; reconciled to authoritative received quantity. Matched, pledged, approved and scheduled resources are not receipts.",
             "durationDefinition": "Hours between actual status changes; edits do not reset duration. Current status is measured to the API snapshot time. Invalid dates excluded; history may be bounded to 100 events."}
 
 

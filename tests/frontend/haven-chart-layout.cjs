@@ -1,4 +1,5 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),Module=require('node:module');
+require.extensions['.css']=()=>{};
 const web=path.resolve(__dirname,'../../apps/web'),installed=Module.createRequire(path.join(web,'package.json')),ts=installed('typescript'),React=installed('react'),{renderToStaticMarkup:render}=installed('react-dom/server');
 for(const ext of ['.ts','.tsx'])require.extensions[ext]=(m,file)=>m._compile(ts.transpileModule(fs.readFileSync(file,'utf8'),{fileName:file,compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX}}).outputText,file);
 const load=Module._load;Module._load=function(id,parent,main){if(id==='@/services/haven-organization')return{};return load.call(this,id,parent,main)};

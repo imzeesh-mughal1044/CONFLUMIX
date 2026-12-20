@@ -34,7 +34,7 @@ export function TaskCard({
         </span>
       </div>
       <div className="task-card__content">
-        <h3>{task.title}</h3>
+        <h3><Link href={`/tasks/${task.slug}`}>{task.title}</Link></h3>
         <p>{task.description}</p>
         <div className="task-skills" aria-label="Required skills">
           {task.skills.map((skill) => (
@@ -70,9 +70,7 @@ export function TaskCard({
           <strong>{task.owner}</strong>
           <small>Owner locality: {task.locality}</small>
         </div>
-        <Link className="button button--secondary" href={`/tasks/${task.slug}`}>
-          View Task
-        </Link>
+
       </div>
       {unavailable && (
         <p className="task-availability-note">

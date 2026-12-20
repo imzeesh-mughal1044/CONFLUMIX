@@ -7,7 +7,7 @@ namespace Conflumix.Api;
 
 public static class TaskDiscoveryEndpoints
 {
-    private const string PublicWhere = "t.published_at IS NOT NULL AND t.status IN ('published','receiving_proposals','under_review','solver_selected','in_progress','submitted','revision','completed','closed','expired')";
+    private const string PublicWhere = "EXISTS(SELECT 1 FROM app.app_user task_publisher WHERE task_publisher.id=t.owner_user_id AND task_publisher.status='active') AND t.published_at IS NOT NULL AND t.status IN ('published','receiving_proposals','under_review','solver_selected','in_progress','submitted','revision','completed','closed','expired')";
     private const string Available = "t.status IN ('published','receiving_proposals') AND (t.deadline IS NULL OR t.deadline>now()) AND NOT EXISTS(SELECT 1 FROM app.task_assignment aa WHERE aa.task_id=t.id)";
     private const string From = " FROM app.task t LEFT JOIN ref.category c ON c.id=t.category_id LEFT JOIN ref.category parent ON parent.id=c.parent_id LEFT JOIN app.user_profile profile ON profile.user_id=t.owner_user_id LEFT JOIN ref.locality locality ON locality.id=t.locality_id ";
     private const string Projection = """
@@ -60,7 +60,7 @@ public static class TaskDiscoveryEndpoints
         var rows=await Rows(cmd,ct);return rows.Count==1?Results.Ok(rows[0]):Results.NotFound();
     }
 
-    private static async Task<IResult> Browse(HttpRequest request,ClaimsPrincipal user,ConflumixDatabase db,CancellationToken ct)
+    internal static async Task<IResult> Browse(HttpRequest request,ClaimsPrincipal user,ConflumixDatabase db,CancellationToken ct)
     {
         request.HttpContext.Response.Headers.CacheControl="private, no-store";
         if(db.DataSource is null)return Results.StatusCode(503);

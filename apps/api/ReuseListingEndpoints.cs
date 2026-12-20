@@ -457,6 +457,10 @@ public static class ReuseListingEndpoints
         { return Results.Conflict(new { error = "This listing identifier was already used. Open the existing draft before retrying." }); }
         await ReplaceRepairs(db, tx, request.ClientId, request.Repairs, auth.Value.Value, ct);
         if (auth.Value.Value.Personal) await SaveCommunityContact(db, tx, request.ClientId, request.Contact, ct);
+        if(request.TransitionId.HasValue){
+            if(!auth.Value.Value.Personal||!await OwnedItemEndpoints.Attach(db,tx,auth.Value.Value.UserId,request.TransitionId.Value,"reuse",request.ClientId,request.Quantity,ct))
+                return Results.Conflict(new{error="The pending acquisition transition cannot be linked. Reload its requirements."});
+        }
         await tx.CommitAsync(ct);
         return Results.Created($"/api/seller/reuse/listings/{request.ClientId}", await Read(db, null, auth.Value.Value, request.ClientId, false, ct));
     }
@@ -931,7 +935,7 @@ public static class ReuseListingEndpoints
     private static void Nullable(NpgsqlCommand cmd, string name, NpgsqlDbType type, object? value) { var p = cmd.Parameters.Add(name, type); p.Value = value ?? DBNull.Value; }
     private static IResult Bad(string message) => Results.BadRequest(new { error = message });
     private readonly record struct Context(Guid SellerId, Guid UserId, string SellerType, Guid StoreId, bool Personal);
-    public sealed record ListingWrite(Guid ClientId, int Version, Guid? CategoryId, Guid? CustomCategoryId, string Title, string Description, decimal AskingPrice, string Condition, string Classification, string? Brand, string? Model, string? PurchaseDate, string? UsageDuration, string? ReasonForSelling, string? WarrantyStatus, string[] Accessories, string[] Defects, Dictionary<string, JsonElement> Attributes, string? SellerNotes, int Quantity, bool Negotiable, string[] HandoverMethods, string[] PaymentMethods, string? Locality, RepairInput[] Repairs, CommunityContactInput? Contact = null, string? CommunityRegion = null, string? CommunityCity = null, string? CommunityArea = null);
+    public sealed record ListingWrite(Guid ClientId, int Version, Guid? CategoryId, Guid? CustomCategoryId, string Title, string Description, decimal AskingPrice, string Condition, string Classification, string? Brand, string? Model, string? PurchaseDate, string? UsageDuration, string? ReasonForSelling, string? WarrantyStatus, string[] Accessories, string[] Defects, Dictionary<string, JsonElement> Attributes, string? SellerNotes, int Quantity, bool Negotiable, string[] HandoverMethods, string[] PaymentMethods, string? Locality, RepairInput[] Repairs, CommunityContactInput? Contact = null, string? CommunityRegion = null, string? CommunityCity = null, string? CommunityArea = null, Guid? TransitionId = null);
     public sealed record CommunityContactInput(string? Phone, string? Whatsapp, string? Email, bool Consent);
     public sealed record RepairInput(Guid? Id, string Date, string Component, string Type, string? Notes, string? PartsWarranty);
     public sealed record VersionRequest(int Version);

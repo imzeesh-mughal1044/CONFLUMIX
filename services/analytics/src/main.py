@@ -12,6 +12,7 @@ from .haven_matching import MatchingRequest, matching_analysis
 from .haven_resources import ResourceAnalysisRequest, resource_analysis
 from .haven_claims import ClaimAnalysisRequest, claim_analysis
 from .haven_forge import ForgeContributionRequest, forge_contributions
+from .haven_impact import ImpactRequest, impact_analysis
 from .account import AccountAnalysisRequest, analyze_account
 
 from .trove import BrowseRequest, ProductRequest, browse_analytics, product_analytics
@@ -57,7 +58,6 @@ def summarize_haven_organization(payload: HavenDashboardRequest) -> dict:
 @app.post("/v1/haven/need-progress")
 def summarize_haven_need(payload: NeedProgressRequest) -> dict:
     return need_progress(payload)
-
 
 class ForgePaymentsRequest(BaseModel):
     assignments: list[dict] = Field(default_factory=list, max_length=10000)
@@ -178,6 +178,11 @@ def analyze_haven_matching(payload: MatchingRequest) -> dict:
     return matching_analysis(payload)
 
 
+from .public_mode_insights import PublicInsightsRequest, public_insights
+
+@app.post("/v1/public/mode-insights")
+def summarize_public_mode(payload: PublicInsightsRequest) -> dict:
+    return public_insights(payload)
 @app.post("/v1/haven/forge-analysis")
 def analyze_forge_contributions(payload: ForgeContributionRequest) -> dict:
     return forge_contributions(payload)

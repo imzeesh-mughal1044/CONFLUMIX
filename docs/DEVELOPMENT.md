@@ -265,7 +265,7 @@ cloudflared tunnel --url http://127.0.0.1:5001
 ```
 
 Copy the printed `https://<random>.trycloudflare.com` hostname. In Safepay
-**Sandbox → Developer → Endpoints → Add an endpoint**, enter
+**Sandbox â†’ Developer â†’ Endpoints â†’ Add an endpoint**, enter
 `https://<random>.trycloudflare.com/api/payments/safepay/webhook`. Select the
 version 2.0.0 `payment.succeeded` and `payment.failed` events. After endpoint
 creation, open its details, reveal the genuine shared webhook secret, and set
@@ -357,7 +357,7 @@ Use `http://127.0.0.1:3000/dashboard/new-products/shipping` to set genuine selle
 Use `http://127.0.0.1:3000/account/reviews?tab=pending` for buyer-owned delivered purchase review and return actions, `http://127.0.0.1:3000/dashboard/new-products/reviews` for owned-store customer feedback and return decisions, `http://127.0.0.1:3000/dashboard/new-products/returns` for NPM-15 descriptive insights, and `/new-products/{publishedProductId}` for published-only product reviews. A completed, delivered order from a distinct buyer is required for positive submission. No Safepay payment or refund is needed. Check port owners before starting or restarting services and stop only temporary processes you started. See [BE-NPM-09 verification](database/BE_NPM_09_VERIFICATION.md).
 ### TROVE operational refinement
 
-Set `Trove:ReturnWindowDays` on the ASP.NET API to override the approved seven-day return request window (accepted range 1–90). The API stores UTC delivery timestamps and calculates `delivered_at + configured days`; the web formats deadlines in `Asia/Karachi`. Do not place this setting or any server secret in a `NEXT_PUBLIC_*` variable. Use [operational verification](database/TROVE_OPERATIONAL_REFINEMENT.md) for endpoints, manual checks and limits. Follow the port ownership and temporary-service lifecycle rules above before integration testing.
+Set `Trove:ReturnWindowDays` on the ASP.NET API to override the approved seven-day return request window (accepted range 1â€“90). The API stores UTC delivery timestamps and calculates `delivered_at + configured days`; the web formats deadlines in `Asia/Karachi`. Do not place this setting or any server secret in a `NEXT_PUBLIC_*` variable. Use [operational verification](database/TROVE_OPERATIONAL_REFINEMENT.md) for endpoints, manual checks and limits. Follow the port ownership and temporary-service lifecycle rules above before integration testing.
 
 ## Approved FORGE recovery checkpoint - 13 December 2026
 
@@ -365,7 +365,7 @@ Recharts is declared/locked at 3.11.3. A missing local install was restored with
 
 New FORGE price-event source depends on three absent ref.notification_type codes. Proposed `20261213000000_forge_price_notification_types.sql` is not applied: user explicitly withheld migration deployment. Do not run blanket db push, substitute credentials/roles or restart the running 5000 API into the new reference-dependent build before approval/preflight/apply/postflight. The newer build was health/auth-gate tested temporarily on 5001, then stopped; existing web/API/analytics remain for normal work. Browser auth acceptance is still manual due missing sandboxPolicy. Full recovery/deployment/manual checklist in `database/FORGE_NOTIFICATION_INTEGRATION_20261213.md`.
 
-### FORGE hosted activation � 15 December 2026 (supersedes deployment blockers)
+### FORGE hosted activation — 15 December 2026 (supersedes deployment blockers)
 Approved three-code migration deployed via MCP as 20261215171445_forge_price_notification_types; local SQL renamed to match hosted version, no remote-history rewrite. All codes/defaults verified. Historical 15 notifications remain unread and full-row fingerprint afc93d105616b109b1dc0f80dcba1a54 unchanged after deployment/rollback tests. Price persistence 12, producer 16, payload 25 and classification 42 checks pass; seven frontend suites and 86 Python tests pass. Updated web/API/analytics running on 3000/5000/8000 for manual acceptance; health/database health 200. Anonymous notification routes 401; public marketplace pages 200. Browser sandboxPolicy connection failure and unavailable dedicated FORGE sessions leave signed-in cross-account/read-state/visual acceptance manual. TROVE public script is partial due Windows PowerShell unsupported SkipHttpErrorCheck; discovery/categories and negative-price probes passed separately. No academic completion inferred from manual gaps; analytical source/computation unchanged. Full evidence, current migration path, service PIDs and exact acceptance URLs: [FORGE integration report](database/FORGE_NOTIFICATION_INTEGRATION_20261213.md), latest approved hosted activation section (resolve from repository root).
 
 
@@ -394,3 +394,18 @@ On the current approved branch, run `dotnet run --project tests/backend/SharedAc
 ## HAVEN analytics/layout recovery (2026-12-19)
 
 If HAVEN charts remain loading, check both API5000/health and analytics8000/health. Existing root npm run dev starts all three services when ports are free; never duplicate healthy listeners. Read errors now time out explicitly and offer retry/refresh; empty values are not an outage fallback. [Evidence and manual acceptance](testing/HAVEN_ANALYTICS_LAYOUT_RECOVERY_20261219.md).
+
+
+## Shared account authenticated-defect corrections (2026-12-20)
+
+Both approved migrations remain applied; no replay or new migration. Restricted-role lifecycle tests now pass47 assertions including8 competing-writer schedules, with verified fixture cleanup. Manual account failures exposed unauthorized direct handover-event SELECT in the shared read UNION; use the existing participant-scoped HAVEN reader, without changing grants or HAVEN functions. Actual acquisition errors were EMAXCONNSESSION at connection opening. API Database:MaxPoolSize now defaults8 (respects lower existing limits) against observed hosted15-session budget; specific capacity failures return503/Retry-After5, never zero data. Coordinate budgets across developer processes; no hosted quota increase. Read-model queries pass18 cases and Python returns real ready data. Scoped account CSS fixes marker-column text wrapping, controls, modal address confirmation and shared pagination;50 controlled screenshots now assert body/title width and card height. Not authenticated browser acceptance: photo/address persistence and lifecycle HTTP acceptance remain manual gates. Writes disabled; commit NOT READY. Full results/files/evidence: docs/testing/SHARED_ACCOUNT_DEFECT_CORRECTIONS_20261220.md. Original root concurrently -k links child lifetimes; do not restart one child without accounting for sibling cleanup, and do not duplicate current standalone listeners.
+
+
+## HAVEN matching connection/chart recovery â€” 20 December 2026
+
+Latest evidence: docs/testing/HAVEN_MATCHING_RECOVERY_20261220.md. Session-pool exhaustion and the Npgsql transaction-pool client-reset-batch incompatibility were reproduced separately. Current API uses the same restricted credentials through transaction pooling, cap4, prepared statements/multiplexing off and NoResetOnClose=true only in transaction mode. Actor settings remain transaction-local;8 pooled identity resets and31 rollback plus2 locking checks pass. No TLS/RLS/grant change or migration. Matching releases its DB lease before Python and uses existing matching-specific charts/scoped CSS with Retry. The lead manually confirms Matched Listings charts load. Remaining account/lifecycle authenticated acceptance stays pending; writes disabled.
+
+
+## Shared/HAVEN content reconciliation - 2026-12-20
+
+Both branch histories are preserved above. Later applied-migration evidence supersedes historical pending notes. Lifecycle mutations remain disabled; authenticated mutation acceptance is still pending. Current reconciliation and exact verification: [merge verification](testing/SHARED_HAVEN_MERGE_RESOLUTION_20261220.md).

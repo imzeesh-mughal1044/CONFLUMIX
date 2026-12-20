@@ -29,5 +29,22 @@ public static class HavenMatchingEndpoints {
   var consentReset=await HavenContributionEndpoints.TroveParticipationReady(c,ct)&&input.Decision=="declined"?", sponsorship_enabled=false":"";
   await using var q=new NpgsqlCommand("UPDATE app.haven_listing_opportunity o SET decision=@decision"+consentReset+" WHERE o.id=@id AND o.seller_user_id=@actor AND (/*decisionScope*/) AND o.evaluated_at>now()-interval '2 minutes' AND o.active AND o.fingerprint=@fingerprint AND EXISTS(SELECT 1 FROM app.donation_need n WHERE n.id=o.need_id AND n.status IN ('published','approved','matched','allocated') AND app.haven_public_organization_eligible(n.organization_id))".Replace("/*decisionScope*/",workspace is null?"true":HavenWorkspaceScope.Listing(workspace,"o.mode","o.reuse_listing_id")),c,tx);q.Parameters.AddWithValue("decision",input.Decision);q.Parameters.AddWithValue("id",id);q.Parameters.AddWithValue("actor",a.AccountId);q.Parameters.AddWithValue("fingerprint",input.Fingerprint);if(await q.ExecuteNonQueryAsync(ct)!=1)return Results.NotFound();await tx.CommitAsync(ct);return Results.Ok(new{decision=input.Decision,definition="Interest is not a pledge or reservation."});
  }
- static async Task<IResult> Analytics(Guid? needId,ClaimsPrincipal user,ProfileStore profiles,ConflumixDatabase db,IConfiguration config,IHttpClientFactory clients,CancellationToken ct){var a=await profiles.EnsureAsync(user,ct);if(a is not{Status:"active"})return Results.Unauthorized();if(db.DataSource is null)return Results.StatusCode(503);await using var c=await db.DataSource.OpenConnectionAsync(ct);if(!await HavenMatchingService.Ready(c,ct)||!await Fresh(c,ct))return Results.Problem(statusCode:503,title:"Matching evaluation unavailable or stale.");await using var tx=await c.BeginTransactionAsync(System.Data.IsolationLevel.RepeatableRead,ct);var payload=await Payload(c,tx,a.AccountId,"organization",needId,ct);if(payload is null)return Results.StatusCode(409);await tx.CommitAsync(ct);if(!Uri.TryCreate(config["Analytics:BaseUrl"],UriKind.Absolute,out var uri))return Results.StatusCode(503);try{using var http=clients.CreateClient();http.Timeout=TimeSpan.FromSeconds(12);using var response=await http.PostAsJsonAsync(new Uri(uri,"/v1/haven/matching-analysis"),payload,ct);return response.IsSuccessStatusCode?Results.Ok(await response.Content.ReadFromJsonAsync<JsonElement>(ct)):Results.StatusCode(503);}catch(Exception e)when(e is HttpRequestException or JsonException||e is TaskCanceledException&&!ct.IsCancellationRequested){return Results.Problem(statusCode:503,title:"Matching analytics unavailable; this is not zero activity.");}}
+ static async Task<IResult> Analytics(Guid? needId,ClaimsPrincipal user,ProfileStore profiles,ConflumixDatabase db,IConfiguration config,IHttpClientFactory clients,HttpContext context,CancellationToken ct){
+  context.Response.Headers.CacheControl="private,no-store";
+  var a=await profiles.EnsureAsync(user,ct);if(a is not{Status:"active"})return Results.Unauthorized();
+  if(db.DataSource is null)return AnalysisUnavailable();
+  object? payload;
+  await using(var c=await db.DataSource.OpenConnectionAsync(ct)){
+   if(!await HavenMatchingService.Ready(c,ct)||!await Fresh(c,ct))return Results.Problem(statusCode:503,title:"Matching evaluation unavailable or stale.",detail:"Choose Reevaluate matching, then retry analysis. Stale results are not zero activity.");
+   await using var tx=await c.BeginTransactionAsync(System.Data.IsolationLevel.RepeatableRead,ct);
+   payload=await Payload(c,tx,a.AccountId,"organization",needId,ct);
+   if(payload is null)return Results.Problem(statusCode:409,title:"Complete your active organization profile first.");
+   await tx.CommitAsync(ct);
+  }
+  // Return the database lease before waiting on the analytical HTTP service.
+  if(!Uri.TryCreate(config["Analytics:BaseUrl"],UriKind.Absolute,out var uri))return AnalysisUnavailable();
+  try{using var http=clients.CreateClient();http.Timeout=TimeSpan.FromSeconds(12);using var response=await http.PostAsJsonAsync(new Uri(uri,"/v1/haven/matching-analysis"),payload,ct);return response.IsSuccessStatusCode?Results.Ok(await response.Content.ReadFromJsonAsync<JsonElement>(ct)):AnalysisUnavailable();}
+  catch(Exception e)when(e is HttpRequestException or JsonException||e is TaskCanceledException&&!ct.IsCancellationRequested){return AnalysisUnavailable();}
+ }
+ static IResult AnalysisUnavailable()=>Results.Problem(statusCode:503,title:"Matching analytics unavailable",detail:"The analytical service could not complete this request. This is not zero activity; retry analysis.");
 }
