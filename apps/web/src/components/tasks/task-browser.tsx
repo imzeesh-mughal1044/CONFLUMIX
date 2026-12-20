@@ -1,4 +1,6 @@
 "use client";
+import {UrlLocationSelector} from "@/components/system/location-selector";
+import {ThemeSelect} from "@/components/system/theme-select";
 import "./task-discovery.css";
 import { FormEvent, useEffect, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
@@ -115,7 +117,7 @@ export function TaskBrowser() {
             </p>
             <label>
               Sort by
-              <select
+              <ThemeSelect
                 value={sort}
                 onChange={(event) =>
                   update({
@@ -130,7 +132,7 @@ export function TaskBrowser() {
                 <option value="deadline">Deadline</option>
                 <option value="budget-high">Budget: High to Low</option>
                 <option value="budget-low">Budget: Low to High</option>
-              </select>
+              </ThemeSelect>
             </label>
           </div>
           <TaskDiscoveryInsights query={queryString}/>
@@ -209,7 +211,7 @@ export function TaskBrowser() {
               </div>
               <label>
                 Category
-                <select
+                <ThemeSelect
                   value={category ?? ""}
                   onChange={(event) =>
                     update({ category: event.target.value || undefined })
@@ -224,7 +226,7 @@ export function TaskBrowser() {
                       {value.parentId ? "— " : ""}{value.name}
                     </option>
                   ))}
-                </select>
+                </ThemeSelect>
               </label>
               <fieldset>
                 <legend>Required skills</legend>
@@ -243,7 +245,7 @@ export function TaskBrowser() {
               </fieldset>
               <label>
                 Task status
-                <select
+                <ThemeSelect
                   value={status ?? ""}
                   onChange={(event) =>
                     update({ status: event.target.value || undefined })
@@ -255,11 +257,11 @@ export function TaskBrowser() {
                   <option value="in-progress">In progress</option>
                   <option value="closed">Closed</option>
                   <option value="expired">Expired</option>
-                </select>
+                </ThemeSelect>
               </label>
               <label>
                 Budget range
-                <select
+                <ThemeSelect
                   value={budget ?? ""}
                   onChange={(event) =>
                     update({ budget: event.target.value || undefined })
@@ -269,7 +271,7 @@ export function TaskBrowser() {
                   <option value="under-5000">Under PKR 5,000</option>
                   <option value="5000-10000">PKR 5,000–10,000</option>
                   <option value="over-10000">Over PKR 10,000</option>
-                </select>
+                </ThemeSelect>
               </label>
               <label>Minimum budget (PKR)
                 <input key={`min-${queryString}`} type="number" min="0" step="0.01" defaultValue={params.get("minBudget")??""} onBlur={event=>{if(event.target.value!==(params.get("minBudget")??""))update({minBudget:event.target.value||undefined});}}/>
@@ -280,7 +282,7 @@ export function TaskBrowser() {
               <label>
                 Deadline
                 <span className="sr-only">Filter by deadline range</span>
-                <select
+                <ThemeSelect
                   value={deadline ?? ""}
                   onChange={(event) =>
                     update({ deadline: event.target.value || undefined })
@@ -290,11 +292,11 @@ export function TaskBrowser() {
                   <option value="7-days">Within 7 days</option>
                   <option value="30-days">Within 30 days</option>
                   <option value="later">Later than 30 days</option>
-                </select>
+                </ThemeSelect>
               </label>
               <label>
                 Work arrangement
-                <select
+                <ThemeSelect
                   value={arrangement ?? ""}
                   onChange={(event) =>
                     update({ arrangement: event.target.value || undefined })
@@ -302,24 +304,9 @@ export function TaskBrowser() {
                 >
                   <option value="">All arrangements</option>
                   <option value="remote">Remote</option><option value="local">Local</option><option value="hybrid">Hybrid</option>
-                </select>
+                </ThemeSelect>
               </label>
-              <label>
-                Owner locality
-                <select
-                  value={locality ?? ""}
-                  onChange={(event) =>
-                    update({
-                      locality: event.target.value.toLowerCase() || undefined,
-                    })
-                  }
-                >
-                  <option value="">All localities</option>
-                  {references.localities.map((value) => (
-                    <option key={value.id} value={value.slug}>{value.name}</option>
-                  ))}
-                </select>
-              </label>
+              <div><span>Location</span><UrlLocationSelector/>{locality&&<small>Legacy locality: {locality}. Choose a geographic area to replace it.</small>}</div>
               <div className="task-filter-actions">
                 <button
                   className="button button--secondary"

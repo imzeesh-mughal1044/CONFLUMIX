@@ -64,7 +64,7 @@ public static partial class HavenContributionEndpoints
         var observations=new List<JsonElement>();await using(var tx=await c.BeginTransactionAsync(System.Data.IsolationLevel.RepeatableRead,ct)){
             await Context(c,tx,actor.AccountId,ct);
             if(ForgeScope(workspace)&&!await ForgeAccess(c,tx,actor.AccountId,workspace,ct))return Results.Forbid();
-            await using var q=new NpgsqlCommand("SELECT value::text FROM app.haven_impact_observations(@scope) value",c,tx);q.Parameters.AddWithValue("scope",workspace);
+            await using var q=new NpgsqlCommand("SELECT (value||coalesce((SELECT jsonb_build_object('locationId',n.location_id,'localityId',n.locality_id,'locationContext',(SELECT p.name FROM ref.geo_location g JOIN ref.geo_location p ON p.id=g.admin_parent_id WHERE g.id=n.location_id),'locality',coalesce((SELECT name FROM ref.geo_location WHERE id=n.location_id),value->>'locality')) FROM app.donation_need n WHERE n.id=(value->>'needId')::uuid),'{}'::jsonb))::text FROM app.haven_impact_observations(@scope) value",c,tx);q.Parameters.AddWithValue("scope",workspace);
             await using(var r=await q.ExecuteReaderAsync(ct))while(await r.ReadAsync(ct))observations.Add(JsonSerializer.Deserialize<JsonElement>(r.GetString(0)));
             if(observations.Count>10000)return Results.Problem(statusCode:503,title:"Impact analytics exceeds supported cohort limit");await tx.CommitAsync(ct);
         }

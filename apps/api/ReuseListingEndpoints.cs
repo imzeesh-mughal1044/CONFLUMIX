@@ -99,7 +99,7 @@ public static class ReuseListingEndpoints
         if (profile is not { Status: "active" }) return Results.Forbid();
         await using var db = await database.DataSource.OpenConnectionAsync(ct);
         await using var cmd = new NpgsqlCommand("""
-            select c.id,c.name,d.id,d.label,d.data_type,d.is_required,d.allowed_values::text,d.sort_order
+            select c.id,c.name,d.id,d.label,d.data_type,d.is_required,d.allowed_values::text,d.sort_order,d.unit,d.validation::text
             from ref.category c
             left join ref.category_attribute_definition d on d.category_id=c.id and d.is_active
             where c.mode='reuse' and c.is_active and c.parent_id is null
@@ -117,7 +117,7 @@ public static class ReuseListingEndpoints
                 if (current.HasValue) categories.Add(new { id = current.Value, name, attributes = fields.ToArray() });
                 current = id; name = rows.GetString(1); fields = [];
             }
-            if (!rows.IsDBNull(2)) fields.Add(new { id = rows.GetGuid(2), label = rows.GetString(3), dataType = rows.GetString(4), required = rows.GetBoolean(5), allowedValues = rows.IsDBNull(6) ? Array.Empty<string>() : JsonSerializer.Deserialize<string[]>(rows.GetString(6)) ?? [], sortOrder = rows.GetInt32(7) });
+            if (!rows.IsDBNull(2)) fields.Add(new { id = rows.GetGuid(2), label = rows.GetString(3), dataType = rows.GetString(4), required = rows.GetBoolean(5), allowedValues = rows.IsDBNull(6) ? Array.Empty<string>() : JsonSerializer.Deserialize<string[]>(rows.GetString(6)) ?? [], sortOrder = rows.GetInt32(7), unit=rows.IsDBNull(8)?null:rows.GetString(8), validation=rows.IsDBNull(9)?(JsonElement?)null:JsonSerializer.Deserialize<JsonElement>(rows.GetString(9)) });
         }
         if (current.HasValue) categories.Add(new { id = current.Value, name, attributes = fields.ToArray() });
         return Results.Ok(categories);
@@ -448,8 +448,8 @@ public static class ReuseListingEndpoints
         if (await Read(db, tx, auth.Value!.Value, request.ClientId, false, ct) is { } previous) { await tx.CommitAsync(ct); return Results.Ok(previous); }
         if (await ValidateReferences(db, tx, auth.Value.Value, request, ct) is { } reference) return Bad(reference);
         await using var cmd = new NpgsqlCommand("""
-            insert into app.reuse_listing(id,seller_profile_id,owner_user_id,category_id,custom_category_id,title,slug,description,asking_price,condition,classification,seller_type,brand,model,purchase_date,usage_duration,reason_for_selling,warranty_status,accessories,defects,attributes,seller_notes,quantity,negotiable,handover_methods,payment_methods,locality_id,community_region,community_city,community_area)
-            values(@id,@seller_profile,@owner_user,@category,@custom,@title,@slug,@description,@price,@condition,@classification,@seller_type,@brand,@model,@purchase,@usage,@reason,@warranty,@accessories,@defects,@attributes,@notes,@quantity,@negotiable,@handover,@payment,(select id from ref.locality where name=@locality limit 1),@region,@city,@area)
+            insert into app.reuse_listing(id,seller_profile_id,owner_user_id,category_id,custom_category_id,title,slug,description,asking_price,condition,classification,seller_type,brand,model,purchase_date,usage_duration,reason_for_selling,warranty_status,accessories,defects,attributes,seller_notes,quantity,negotiable,handover_methods,payment_methods,locality_id,community_region,community_city,community_area,location_id)
+            values(@id,@seller_profile,@owner_user,@category,@custom,@title,@slug,@description,@price,@condition,@classification,@seller_type,@brand,@model,@purchase,@usage,@reason,@warranty,@accessories,@defects,@attributes,@notes,@quantity,@negotiable,@handover,@payment,(select id from ref.locality where name=@locality limit 1),@region,@city,@area,@geography)
             """, db, tx);
         BindWrite(cmd, request, auth.Value.Value);
         try { await cmd.ExecuteNonQueryAsync(ct); }
@@ -480,9 +480,9 @@ public static class ReuseListingEndpoints
         if (before is null) return Results.NotFound();
         if (before.Status is not ("draft" or "active")) return Results.Conflict(new { error = "This listing state cannot be edited." });
         if (before.Version != request.Version) return Results.Conflict(new { error = "This listing changed. Refresh before saving." });
-        if (await ValidateReferences(db, tx, auth.Value.Value, request, ct) is { } reference) return Bad(reference);
+        if (await ValidateReferences(db, tx, auth.Value.Value, request, ct,before) is { } reference) return Bad(reference);
         await using var cmd = new NpgsqlCommand("""
-            update app.reuse_listing set category_id=@category,custom_category_id=@custom,title=@title,slug=@slug,description=@description,asking_price=@price,condition=@condition,classification=@classification,brand=@brand,model=@model,purchase_date=@purchase,usage_duration=@usage,reason_for_selling=@reason,warranty_status=@warranty,accessories=@accessories,defects=@defects,attributes=@attributes,seller_notes=@notes,quantity=@quantity,negotiable=@negotiable,handover_methods=@handover,payment_methods=@payment,locality_id=(select id from ref.locality where name=@locality limit 1),community_region=@region,community_city=@city,community_area=@area,version=version+1,updated_at=now()
+            update app.reuse_listing set location_id=CASE WHEN @changeGeography THEN @geography ELSE location_id END,category_id=@category,custom_category_id=@custom,title=@title,slug=@slug,description=@description,asking_price=@price,condition=@condition,classification=@classification,brand=@brand,model=@model,purchase_date=@purchase,usage_duration=@usage,reason_for_selling=@reason,warranty_status=@warranty,accessories=@accessories,defects=@defects,attributes=@attributes,seller_notes=@notes,quantity=@quantity,negotiable=@negotiable,handover_methods=@handover,payment_methods=@payment,locality_id=(select id from ref.locality where name=@locality limit 1),community_region=@region,community_city=@city,community_area=@area,version=version+1,updated_at=now()
             where id=@id and ((not @personal and seller_profile_id=@seller) or (@personal and owner_user_id=@seller)) and version=@version
             """, db, tx);
         BindWrite(cmd, request, auth.Value.Value, id);
@@ -650,7 +650,7 @@ public static class ReuseListingEndpoints
         if (x.HandoverMethods is null || x.HandoverMethods.Length > 3 || x.HandoverMethods.Any(v => !HandoverOptions.Contains(v)) || x.HandoverMethods.Distinct().Count() != x.HandoverMethods.Length) return "Choose valid handover methods.";
         if (x.PaymentMethods is null || x.PaymentMethods.Length > 3 || x.PaymentMethods.Any(v => !PaymentOptions.Contains(v)) || x.PaymentMethods.Distinct().Count() != x.PaymentMethods.Length) return "Choose valid payment methods.";
         if (x.Attributes is null || x.Attributes.Count > 100 || x.Repairs is null || x.Repairs.Length > 30 || x.Accessories is null || x.Accessories.Length > 30 || x.Defects is null || x.Defects.Length > 30) return "Too many attributes or disclosures were supplied.";
-        if (x.Attributes.Any(v => !Guid.TryParse(v.Key, out _) || v.Value.ValueKind is JsonValueKind.Object or JsonValueKind.Array or JsonValueKind.Null or JsonValueKind.Undefined)) return "An attribute value is invalid.";
+        if (x.Attributes.Any(v => !Guid.TryParse(v.Key, out _) || v.Value.ValueKind==JsonValueKind.Undefined || v.Value.GetRawText().Length>4000)) return "An attribute value is invalid.";
         if (new[] { x.Brand, x.Model, x.UsageDuration, x.ReasonForSelling, x.WarrantyStatus, x.SellerNotes }.Any(v => v?.Length > 1000) || x.Accessories.Concat(x.Defects).Any(v => v.Length > 200)) return "A disclosure field is too long.";
         if (x.Repairs.Any(v => v.Component?.Length > 120 || v.Notes?.Length > 1000 || v.PartsWarranty?.Length > 200 || v.Type is not ("diy" or "third_party" or "authorized") || !DateOnly.TryParse(v.Date, out _))) return "A repair record is invalid.";
         return null;
@@ -709,8 +709,18 @@ public static class ReuseListingEndpoints
         await command.ExecuteNonQueryAsync(ct);
     }
 
-    private static async Task<string?> ValidateReferences(NpgsqlConnection db, NpgsqlTransaction tx, Context seller, ListingWrite x, CancellationToken ct)
+    private static async Task<string?> ValidateReferences(NpgsqlConnection db, NpgsqlTransaction tx, Context seller, ListingWrite x, CancellationToken ct,ListingResponse? previous=null)
     {
+        foreach(var key in x.Attributes.Where(pair=>JsonAttributeValues.Missing(pair.Value)).Select(pair=>pair.Key).ToArray())x.Attributes.Remove(key);
+        string? ValidateValue(string key,JsonElement value,string type,string? options,string? metadata){
+            if(previous is not null&&previous.CategoryId==x.CategoryId&&previous.CustomCategoryId==x.CustomCategoryId&&previous.Attributes.TryGetProperty(key,out var old)&&JsonAttributeValues.Equivalent(old,value)){x.Attributes[key]=old.Clone();return null;}
+            try{
+                var contract=AttributeContract.TryRead(key,metadata,out var typed)?typed!:new TypedAttributes.Definition(key,type=="dimension"?"text":type,Options:options is null?null:JsonSerializer.Deserialize<string[]>(options));
+                var error=TypedAttributes.Validate(contract,value);if(error is not null)return error;
+                x.Attributes[key]=TypedAttributes.CanonicalValue(contract,value);return null;
+            }catch(Exception error)when(error is JsonException or InvalidOperationException){return "This attribute definition is unavailable. Retry after its configuration is corrected.";}
+        }
+        if(await GeographicSelection.Validate(db,tx,x.LocationId,ct) is {} geographyError)return geographyError;
         if (x.CategoryId.HasValue && x.CustomCategoryId.HasValue) return "Choose one category.";
         if (seller.Personal)
         {
@@ -721,18 +731,15 @@ public static class ReuseListingEndpoints
                 category.Parameters.AddWithValue("category", x.CategoryId.Value);
                 if (await category.ExecuteScalarAsync(ct) is not true) return "Choose an active RELAY category.";
             }
-            foreach (var (key, value) in x.Attributes)
+            foreach (var (key, value) in x.Attributes.ToArray())
             {
-                await using var field = new NpgsqlCommand("select data_type,allowed_values::text from ref.category_attribute_definition where id=@id and category_id=@category and is_active", db, tx);
+                await using var field = new NpgsqlCommand("select data_type,allowed_values::text,validation::text from ref.category_attribute_definition where id=@id and category_id=@category and is_active", db, tx);
                 field.Parameters.AddWithValue("id", Guid.Parse(key));
                 Nullable(field, "category", NpgsqlDbType.Uuid, x.CategoryId);
                 await using var row = await field.ExecuteReaderAsync(ct);
                 if (!await row.ReadAsync(ct)) return "An attribute does not belong to this category.";
-                var type = row.GetString(0);
-                if (type == "number" && value.ValueKind != JsonValueKind.Number || type == "boolean" && value.ValueKind is not (JsonValueKind.True or JsonValueKind.False) || type is "text" or "single_choice" or "multi_choice" or "date" or "dimension" && value.ValueKind != JsonValueKind.String)
-                    return "An attribute value has the wrong type.";
-                if (type == "single_choice" && !row.IsDBNull(1) && !(JsonSerializer.Deserialize<string[]>(row.GetString(1)) ?? []).Contains(value.GetString()))
-                    return "Choose an allowed attribute value.";
+                var error=ValidateValue(key,value,row.GetString(0),row.IsDBNull(1)?null:row.GetString(1),row.IsDBNull(2)?null:row.GetString(2));
+                if(error is not null)return error;
             }
             return null;
         }
@@ -746,15 +753,15 @@ public static class ReuseListingEndpoints
             Nullable(cmd, "category", NpgsqlDbType.Uuid, x.CategoryId); Nullable(cmd, "custom", NpgsqlDbType.Uuid, x.CustomCategoryId);
             if (await cmd.ExecuteScalarAsync(ct) is not true) return "The category is not enabled for this RELAY store.";
         }
-        foreach (var (key, value) in x.Attributes)
+        foreach (var (key, value) in x.Attributes.ToArray())
         {
             await using var cmd = new NpgsqlCommand("""
-                select d.data_type,d.allowed_values from ref.category_attribute_definition d
+                select d.data_type,d.allowed_values::text,d.validation::text from ref.category_attribute_definition d
                 join app.seller_category_configuration c on c.mode='reuse' and c.seller_profile_id=@seller and c.store_id=@store
                 join app.seller_attribute_selection s on s.configuration_id=c.id and s.attribute_id=d.id
                 where d.id=@id and d.category_id=@category and d.is_active
                 union all
-                select d.data_type,d.allowed_values from app.seller_custom_attribute_definition d
+                select d.data_type,d.allowed_values::text,d.validation::text from app.seller_custom_attribute_definition d
                 join app.seller_category_configuration c on c.id=d.configuration_id and c.mode='reuse' and c.seller_profile_id=@seller and c.store_id=@store
                 where d.id=@id and d.is_active and ((d.category_id=@category and @custom is null) or (d.custom_category_id=@custom and @category is null))
                 """, db, tx);
@@ -762,13 +769,8 @@ public static class ReuseListingEndpoints
             Nullable(cmd, "category", NpgsqlDbType.Uuid, x.CategoryId); Nullable(cmd, "custom", NpgsqlDbType.Uuid, x.CustomCategoryId);
             await using var row = await cmd.ExecuteReaderAsync(ct);
             if (!await row.ReadAsync(ct)) return "An attribute is not configured for this category.";
-            var type = row.GetString(0);
-            if (type == "number" && value.ValueKind != JsonValueKind.Number || type == "boolean" && value.ValueKind is not (JsonValueKind.True or JsonValueKind.False) || type is "text" or "single_choice" or "multi_choice" or "date" or "dimension" && value.ValueKind != JsonValueKind.String) return "An attribute value has the wrong type.";
-            if (type == "single_choice" && !row.IsDBNull(1))
-            {
-                var allowed = JsonSerializer.Deserialize<string[]>(row.GetString(1)) ?? [];
-                if (!allowed.Contains(value.GetString())) return "Choose an allowed attribute value.";
-            }
+            var error=ValidateValue(key,value,row.GetString(0),row.IsDBNull(1)?null:row.GetString(1),row.IsDBNull(2)?null:row.GetString(2));
+            if(error is not null)return error;
         }
         return null;
     }
@@ -804,12 +806,12 @@ public static class ReuseListingEndpoints
         if (item.Media.Count(m => m.IsPrimary && m.MimeType != "video/mp4") != 1) return "Choose one photo as the cover image.";
         if (seller.Personal)
         {
-            if ((item.CommunityRegion is null || item.CommunityCity is null) && item.Locality is null)
+            if (item.LocationId is null && (item.CommunityRegion is null || item.CommunityCity is null) && item.Locality is null)
                 return "Choose a Pakistan region and city before publishing.";
             await using var category = new NpgsqlCommand("select exists(select 1 from ref.category where id=@category and mode='reuse' and is_active and parent_id is null)", db, tx);
             category.Parameters.AddWithValue("category", item.CategoryId!.Value);
             if (await category.ExecuteScalarAsync(ct) is not true) return "This RELAY category is no longer available.";
-            await using var required = new NpgsqlCommand("select count(*) from ref.category_attribute_definition where category_id=@category and is_active and is_required and not jsonb_exists(@attributes,id::text)", db, tx);
+            await using var required = new NpgsqlCommand("""select count(*) from ref.category_attribute_definition where category_id=@category and is_active and is_required and (not jsonb_exists(@attributes,id::text) OR @attributes->id::text IN ('null'::jsonb,'""'::jsonb,'[]'::jsonb))""", db, tx);
             required.Parameters.AddWithValue("category", item.CategoryId.Value);
             required.Parameters.AddWithValue("attributes", NpgsqlDbType.Jsonb, item.Attributes.GetRawText());
             return Convert.ToInt32(await required.ExecuteScalarAsync(ct)) > 0 ? "Complete the required category attributes before publishing." : null;
@@ -828,7 +830,7 @@ public static class ReuseListingEndpoints
               select d.id from ref.category_attribute_definition d join app.seller_category_configuration c on c.seller_profile_id=@seller and c.store_id=@store and c.mode='reuse' join app.seller_attribute_selection s on s.configuration_id=c.id and s.attribute_id=d.id where d.category_id=@category and d.is_active and d.is_required
               union all
               select d.id from app.seller_custom_attribute_definition d join app.seller_category_configuration c on c.id=d.configuration_id where c.seller_profile_id=@seller and c.store_id=@store and c.mode='reuse' and d.is_active and d.is_required and ((d.category_id=@category and @custom is null) or (d.custom_category_id=@custom and @category is null))
-            ) required where not jsonb_exists(@attributes, required.id::text)
+            ) required where (not jsonb_exists(@attributes, required.id::text) OR @attributes->required.id::text IN ('null'::jsonb,'""'::jsonb,'[]'::jsonb))
             """, db, tx);
         cmd.Parameters.AddWithValue("seller", seller.SellerId); cmd.Parameters.AddWithValue("store", seller.StoreId);
         Nullable(cmd, "category", NpgsqlDbType.Uuid, item.CategoryId); Nullable(cmd, "custom", NpgsqlDbType.Uuid, item.CustomCategoryId);
@@ -855,6 +857,7 @@ public static class ReuseListingEndpoints
         Nullable(cmd, "notes", NpgsqlDbType.Text, x.SellerNotes); cmd.Parameters.AddWithValue("quantity", x.Quantity);
         cmd.Parameters.AddWithValue("negotiable", x.Negotiable); cmd.Parameters.AddWithValue("handover", x.HandoverMethods);
         cmd.Parameters.AddWithValue("payment", x.PaymentMethods);
+        GeographicSelection.Bind(cmd,x.LocationId,x.ClearLocation);
         cmd.Parameters.AddWithValue("locality", x.Locality ?? ""); if (id.HasValue) cmd.Parameters.AddWithValue("version", x.Version);
         Nullable(cmd, "region", NpgsqlDbType.Text, seller.Personal && !string.IsNullOrWhiteSpace(x.CommunityRegion) ? x.CommunityRegion.Trim() : null);
         Nullable(cmd, "city", NpgsqlDbType.Text, seller.Personal && !string.IsNullOrWhiteSpace(x.CommunityCity) ? x.CommunityCity.Trim() : null);
@@ -889,7 +892,7 @@ public static class ReuseListingEndpoints
     {
         ListingResponse item;
         await using (var cmd = new NpgsqlCommand($"""
-            select l.id,l.category_id,l.custom_category_id,l.title,l.description,l.asking_price,l.condition,l.classification,l.status,l.availability,l.brand,l.model,l.purchase_date,l.usage_duration,l.reason_for_selling,l.warranty_status,l.accessories,l.defects,l.attributes::text,l.seller_notes,l.quantity,l.negotiable,l.handover_methods,loc.name,l.version,l.created_at,l.updated_at,l.payment_methods,l.community_region,l.community_city,l.community_area
+            select l.id,l.category_id,l.custom_category_id,l.title,l.description,l.asking_price,l.condition,l.classification,l.status,l.availability,l.brand,l.model,l.purchase_date,l.usage_duration,l.reason_for_selling,l.warranty_status,l.accessories,l.defects,l.attributes::text,l.seller_notes,l.quantity,l.negotiable,l.handover_methods,loc.name,l.version,l.created_at,l.updated_at,l.payment_methods,l.community_region,l.community_city,l.community_area,l.location_id
             from app.reuse_listing l left join ref.locality loc on loc.id=l.locality_id
             where l.id=@id and ((not @personal and l.seller_profile_id=@seller) or (@personal and l.owner_user_id=@seller)) {(lockRow ? "for update of l" : "")}
             """, db, tx))
@@ -897,7 +900,7 @@ public static class ReuseListingEndpoints
             cmd.Parameters.AddWithValue("id", id); cmd.Parameters.AddWithValue("seller", seller.SellerId);
             cmd.Parameters.AddWithValue("personal", seller.Personal);
             await using var row = await cmd.ExecuteReaderAsync(ct); if (!await row.ReadAsync(ct)) return null;
-            item = new ListingResponse(row.GetGuid(0), row.IsDBNull(1) ? null : row.GetGuid(1), row.IsDBNull(2) ? null : row.GetGuid(2), row.GetString(3), row.GetString(4), row.GetDecimal(5), row.GetString(6), row.GetString(7), row.GetString(8), row.GetString(9), row.IsDBNull(10) ? null : row.GetString(10), row.IsDBNull(11) ? null : row.GetString(11), row.IsDBNull(12) ? null : row.GetDateTime(12).ToString("yyyy-MM-dd"), row.IsDBNull(13) ? null : row.GetString(13), row.IsDBNull(14) ? null : row.GetString(14), row.IsDBNull(15) ? null : row.GetString(15), row.GetFieldValue<string[]>(16), row.GetFieldValue<string[]>(17), JsonDocument.Parse(row.GetString(18)).RootElement.Clone(), row.IsDBNull(19) ? null : row.GetString(19), row.GetInt32(20), row.GetBoolean(21), row.GetFieldValue<string[]>(22), row.IsDBNull(23) ? null : row.GetString(23), row.GetInt32(24), row.GetDateTime(25), row.GetDateTime(26), [], []) { PaymentMethods = row.GetFieldValue<string[]>(27), CommunityRegion = row.IsDBNull(28) ? null : row.GetString(28), CommunityCity = row.IsDBNull(29) ? null : row.GetString(29), CommunityArea = row.IsDBNull(30) ? null : row.GetString(30) };
+            item = new ListingResponse(row.GetGuid(0), row.IsDBNull(1) ? null : row.GetGuid(1), row.IsDBNull(2) ? null : row.GetGuid(2), row.GetString(3), row.GetString(4), row.GetDecimal(5), row.GetString(6), row.GetString(7), row.GetString(8), row.GetString(9), row.IsDBNull(10) ? null : row.GetString(10), row.IsDBNull(11) ? null : row.GetString(11), row.IsDBNull(12) ? null : row.GetDateTime(12).ToString("yyyy-MM-dd"), row.IsDBNull(13) ? null : row.GetString(13), row.IsDBNull(14) ? null : row.GetString(14), row.IsDBNull(15) ? null : row.GetString(15), row.GetFieldValue<string[]>(16), row.GetFieldValue<string[]>(17), JsonDocument.Parse(row.GetString(18)).RootElement.Clone(), row.IsDBNull(19) ? null : row.GetString(19), row.GetInt32(20), row.GetBoolean(21), row.GetFieldValue<string[]>(22), row.IsDBNull(23) ? null : row.GetString(23), row.GetInt32(24), row.GetDateTime(25), row.GetDateTime(26), [], []) { PaymentMethods = row.GetFieldValue<string[]>(27), CommunityRegion = row.IsDBNull(28) ? null : row.GetString(28), CommunityCity = row.IsDBNull(29) ? null : row.GetString(29), CommunityArea = row.IsDBNull(30) ? null : row.GetString(30),LocationId=row.IsDBNull(31)?null:row.GetGuid(31) };
         }
         var media = new List<MediaResponse>();
         await using (var cmd = new NpgsqlCommand("select m.id,a.object_path,a.original_filename,m.sort_order,m.is_primary,a.mime_type from app.reuse_media m join app.uploaded_asset a on a.id=m.asset_id and a.deleted_at is null where m.listing_id=@id order by m.sort_order,m.id", db, tx))
@@ -935,7 +938,7 @@ public static class ReuseListingEndpoints
     private static void Nullable(NpgsqlCommand cmd, string name, NpgsqlDbType type, object? value) { var p = cmd.Parameters.Add(name, type); p.Value = value ?? DBNull.Value; }
     private static IResult Bad(string message) => Results.BadRequest(new { error = message });
     private readonly record struct Context(Guid SellerId, Guid UserId, string SellerType, Guid StoreId, bool Personal);
-    public sealed record ListingWrite(Guid ClientId, int Version, Guid? CategoryId, Guid? CustomCategoryId, string Title, string Description, decimal AskingPrice, string Condition, string Classification, string? Brand, string? Model, string? PurchaseDate, string? UsageDuration, string? ReasonForSelling, string? WarrantyStatus, string[] Accessories, string[] Defects, Dictionary<string, JsonElement> Attributes, string? SellerNotes, int Quantity, bool Negotiable, string[] HandoverMethods, string[] PaymentMethods, string? Locality, RepairInput[] Repairs, CommunityContactInput? Contact = null, string? CommunityRegion = null, string? CommunityCity = null, string? CommunityArea = null, Guid? TransitionId = null);
+    public sealed record ListingWrite(Guid ClientId, int Version, Guid? CategoryId, Guid? CustomCategoryId, string Title, string Description, decimal AskingPrice, string Condition, string Classification, string? Brand, string? Model, string? PurchaseDate, string? UsageDuration, string? ReasonForSelling, string? WarrantyStatus, string[] Accessories, string[] Defects, Dictionary<string, JsonElement> Attributes, string? SellerNotes, int Quantity, bool Negotiable, string[] HandoverMethods, string[] PaymentMethods, string? Locality, RepairInput[] Repairs, CommunityContactInput? Contact = null, string? CommunityRegion = null, string? CommunityCity = null, string? CommunityArea = null, Guid? TransitionId = null,Guid? LocationId = null,bool ClearLocation = false);
     public sealed record CommunityContactInput(string? Phone, string? Whatsapp, string? Email, bool Consent);
     public sealed record RepairInput(Guid? Id, string Date, string Component, string Type, string? Notes, string? PartsWarranty);
     public sealed record VersionRequest(int Version);
@@ -944,8 +947,9 @@ public static class ReuseListingEndpoints
     public sealed record MediaResponse(Guid Id, string ObjectPath, string? OriginalFilename, int SortOrder, bool IsPrimary, string MimeType);
     public sealed record RepairResponse(Guid Id, string Date, string Component, string Type, string? Notes, string? PartsWarranty);
     public sealed record PriceResponse(Guid Id, DateTime ChangedAt, decimal AskingPrice);
-    public sealed record ListingResponse(Guid Id, Guid? CategoryId, Guid? CustomCategoryId, string Title, string Description, decimal AskingPrice, string Condition, string Classification, string Status, string Availability, string? Brand, string? Model, string? PurchaseDate, string? UsageDuration, string? ReasonForSelling, string? WarrantyStatus, string[] Accessories, string[] Defects, JsonElement Attributes, string? SellerNotes, int Quantity, bool Negotiable, string[] HandoverMethods, string? Locality, int Version, DateTime CreatedAt, DateTime UpdatedAt, MediaResponse[] Media, RepairResponse[] Repairs)
+    public sealed record ListingResponse(Guid Id, Guid? CategoryId, Guid? CustomCategoryId, string Title, string Description, decimal AskingPrice, string Condition, string Classification, string Status, string Availability, string? Brand, string? Model, string? PurchaseDate, string? UsageDuration, string? ReasonForSelling, string? WarrantyStatus, string[] Accessories, string[] Defects, [property:System.Text.Json.Serialization.JsonConverter(typeof(PreciseAttributeJsonConverter))] JsonElement Attributes, string? SellerNotes, int Quantity, bool Negotiable, string[] HandoverMethods, string? Locality, int Version, DateTime CreatedAt, DateTime UpdatedAt, MediaResponse[] Media, RepairResponse[] Repairs)
     {
+        public Guid? LocationId {get;init;}
         public CommunityContactInput? Contact { get; init; }
         public string? CommunityRegion { get; init; }
         public string? CommunityCity { get; init; }

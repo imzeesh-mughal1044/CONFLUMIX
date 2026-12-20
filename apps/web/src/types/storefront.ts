@@ -1,4 +1,4 @@
-import type { Product, ProductCategory } from "./products";
+import type { Product } from "./products";
 
 export type PublicStore = {
   id: string;
@@ -21,5 +21,5 @@ export type PublicStore = {
   reviewCount: number;
 };
 
-export type StorefrontRecord = PublicStore & { products: Product[]; categories: ProductCategory[] };
+export type StorefrontRecord = PublicStore & { products: Product[]; categories: string[] };
 export type SellerActivity = { id: string; title: string; detail: string; at: string };

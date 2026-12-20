@@ -33,6 +33,7 @@ export function ListingCard({ item }: { item: MarketplaceListing; onOpen?: (item
 
    {item.ratingCount!=null&&<p>{item.ratingCount?`? ${item.ratingAverage} (${item.ratingCount} reviews)`:"No reviews yet"}</p>}
    {(item.mode==="new-products"||item.mode==="reuse")&&<SaveItemButton mode={item.mode} itemId={item.id} returnPath={href}/>}
+   {item.distanceKm!=null&&<p className="listing-location-distance" title="Approximate straight-line distance between recorded settlement points, not addresses or travel routes.">Approx. {item.distanceKm.toLocaleString("en-PK",{maximumFractionDigits:1})} km between location points</p>}
    <div className="listing-footer"><span><Icon name="pin" size={15}/>{item.locality||"Location not specified"}</span></div>
   </div>
  </article>;

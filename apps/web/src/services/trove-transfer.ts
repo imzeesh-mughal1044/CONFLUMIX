@@ -1,3 +1,4 @@
+import {importedAttributeValue} from "./attribute-contract";
 import * as XLSX from "xlsx";
 import { getAuthClient } from "@/lib/auth";
 import { getCategoryConfiguration } from "@/services/category-configuration";
@@ -50,10 +51,10 @@ export async function prepareTransferImport(validation: ImportValidation, mappin
     if (categoryName && !category) throw new Error(`Category "${categoryName}" is not enabled for this store.`);
     const family = category ? [category, ...categories.filter(item => item.id === category.parentId)] : [];
     const definitions = [...family.flatMap(item => item.attributes.map(definition => ({
-      id: definition.id, label: definition.label, dataType: definition.dataType, source: definition.source,
+      ...definition, source: definition.source,
     }))), ...config.configuration.customAttributes.filter(definition =>
       family.some(item => item.id === definition.categoryId)).map(definition => ({
-      id: definition.id, label: definition.label, dataType: definition.dataType, source: "seller" as const,
+      ...definition, source: "seller" as const,
     }))];
     const attributes = Object.entries(mapping).flatMap(([header, field]) => {
       const raw = row.source[header]?.trim();
@@ -61,7 +62,7 @@ export async function prepareTransferImport(validation: ImportValidation, mappin
       const definition = field === "brand" ? definitions.find(item => item.label.toLowerCase() === "brand") :
         definitions.find(item => item.id === field.slice("attribute:".length));
       if (!definition) return []; // This optional field does not apply to this row's category.
-      const value: unknown = definition.dataType === "number" ? Number.isFinite(Number(raw)) ? Number(raw) : raw :
+      const value: unknown = definition.validation?.typed?importedAttributeValue(definition,raw):definition.dataType === "number" ? Number.isFinite(Number(raw)) ? Number(raw) : raw :
         definition.dataType === "boolean" ? raw.toLowerCase() === "true" ? true : raw.toLowerCase() === "false" ? false : raw :
           definition.dataType === "multi_choice" ? raw.split(",").map(part => part.trim()).filter(Boolean) : raw;
       return [{ standardAttributeId: definition.source === "seller" ? null : definition.id,

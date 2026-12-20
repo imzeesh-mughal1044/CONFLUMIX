@@ -1,8 +1,13 @@
+from .geography import geographic_labels
 """BE-DON-02: DON-07 B.5, including the DOCX status-duration and graph tables."""
 import numpy as np
 import pandas as pd
 from pydantic import BaseModel, Field
 from typing import Literal
+
+
+class NeedSummaryRequest(BaseModel):
+    needs: list[dict] = Field(default_factory=list, max_length=1000)
 
 
 class NeedProgressRequest(BaseModel):
@@ -63,8 +68,9 @@ def need_progress(payload: NeedProgressRequest) -> dict:
 
 
 def need_summary(rows: list[dict]) -> dict:
-    frame = pd.DataFrame(rows).reindex(columns=["id", "categoryName", "unit", "required", "fulfilled", "status", "urgency", "locality", "publishedAt"])
+    frame = pd.DataFrame(rows).reindex(columns=["id", "categoryName", "unit", "required", "fulfilled", "status", "urgency", "locality", "locationId", "localityId", "locationContext", "publishedAt"])
     frame = frame[frame.id.notna()].drop_duplicates("id")
+    frame["locality"] = geographic_labels(frame)
     def counts(column):
         return [{"label": str(k), "value": int(v)} for k, v in frame[column].astype("object").fillna("Unknown").value_counts().sort_index().items()]
     dates = pd.to_datetime(frame.publishedAt, utc=True, errors="coerce", format="mixed").dropna()

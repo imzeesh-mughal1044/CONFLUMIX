@@ -1,4 +1,4 @@
-import Link from "next/link";
+import {GeographicLink as Link} from "@/components/system/geographic-link";
 import {Icon} from "./icons";
 import {categoryIconName,type CategoryMode} from "./category-icon-map";
 import "./category-card.css";

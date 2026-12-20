@@ -68,7 +68,7 @@ public static class TaskAnalyticsEndpoints
         ORDER BY p.submitted_at,p.id LIMIT 10001;
         """;
 
-    private static async Task<IResult> Marketplace(DateOnly? from,DateOnly? to,string? category,string? skill,string? status,string? locality,ClaimsPrincipal user,ProfileStore profiles,ConflumixDatabase db,IConfiguration config,IHttpClientFactory clients,CancellationToken ct)
+    private static async Task<IResult> Marketplace(HttpRequest request,DateOnly? from,DateOnly? to,string? category,string? skill,string? status,string? locality,ClaimsPrincipal user,ProfileStore profiles,ConflumixDatabase db,IConfiguration config,IHttpClientFactory clients,CancellationToken ct)
     {
         var profile=await profiles.EnsureAsync(user,ct);if(profile is null)return Results.Unauthorized();if(profile.Status is "suspended" or "deleted")return Results.Forbid();
         if(db.DataSource is null)return Unavailable();
@@ -76,6 +76,7 @@ public static class TaskAnalyticsEndpoints
         if((category?.Length??0)>100||(skill?.Length??0)>100||(locality?.Length??0)>100)return Results.BadRequest(new {error="Analytical filters must be at most 100 characters."});
         if(status is not (null or "" or "published" or "receiving_proposals" or "under_review" or "solver_selected" or "in_progress" or "submitted" or "revision" or "completed" or "closed" or "expired"))return Results.BadRequest(new {error="Unsupported analytical task status."});
         await using var c=await db.DataSource.OpenConnectionAsync(ct);await using var q=c.CreateCommand();
+        if(!GeographicScope.Bind(request.Query,q))return Results.BadRequest(new{error="Invalid geographic filter."});if(!await GeographicScope.Valid(q,ct))return Results.BadRequest(new{error="Unknown or retired location."});
         var clauses=new List<string>{"t.published_at IS NOT NULL","t.status IN ('published','receiving_proposals','under_review','solver_selected','in_progress','submitted','revision','completed','closed','expired')"};
         if(from.HasValue){clauses.Add("t.published_at>=@from");q.Parameters.AddWithValue("from",new DateTimeOffset(from.Value.ToDateTime(TimeOnly.MinValue),TimeSpan.Zero));}
         if(to.HasValue){clauses.Add("t.published_at<@to");q.Parameters.AddWithValue("to",new DateTimeOffset(to.Value.AddDays(1).ToDateTime(TimeOnly.MinValue),TimeSpan.Zero));}
@@ -83,9 +84,10 @@ public static class TaskAnalyticsEndpoints
         if(!string.IsNullOrEmpty(skill)){clauses.Add("EXISTS(SELECT 1 FROM app.task_required_skill s WHERE s.task_id=t.id AND (s.slug=@skill OR s.id::text=@skill OR s.name=@skill))");q.Parameters.AddWithValue("skill",skill);}
         if(!string.IsNullOrEmpty(locality)){clauses.Add("(l.slug=@locality OR l.id::text=@locality OR l.name=@locality)");q.Parameters.AddWithValue("locality",locality);}
         if(!string.IsNullOrEmpty(status)){clauses.Add("t.status=@status");q.Parameters.AddWithValue("status",status);}
+        clauses.Add(GeographicScope.Predicate("t",true));
         q.CommandText=MarketplaceRowsSql(clauses);
         var rows=await Rows(q,ct);if(rows.Count>10000)return Results.Problem(statusCode:503,title:"Refine the analytical date range or filters");
-        q.Parameters.Clear();q.CommandText=SkillAvailabilitySql;
+        q.Parameters.Clear();GeographicScope.Bind(request.Query,q);q.CommandText=SkillAvailabilitySql.Replace("WHERE f.role='solver'","WHERE (@geo IS NULL OR f.location_id IN(SELECT id FROM ref.geo_descendants(@geo))) AND f.role='solver'",StringComparison.Ordinal);
         var availability=await Rows(q,ct);
         if(availability.Count>10000)return Results.Problem(statusCode:503,title:"Skill analytical dataset exceeds the supported bound");
         return await Forward("/forge/insights",new {tasks=rows,availability},config,clients,ct);

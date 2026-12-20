@@ -1,5 +1,6 @@
 export type MarketplaceMode = "new-products" | "reuse" | "tasks" | "donations";
-export type Locality = "DHA Phase 6" | "Gulberg" | "Johar Town" | "Model Town" | "Wapda Town";
+/** Legacy display label. Stable geographic identity is a separate locationId. */
+export type Locality = string;
 
 type ListingBase = {
   id: string;
@@ -8,6 +9,7 @@ type ListingBase = {
   description: string;
   category: string;
   locality: string;
+  distanceKm?:number|null;
   createdAt: string;
   status: string;
   featured?: boolean;
@@ -56,9 +58,10 @@ export type DonationListing = ListingBase & {
 };
 
 export type MarketplaceListing = NewProductListing | ReuseListing | TaskListing | DonationListing;
-export type SortOption = "recommended" | "newest" | "price-low" | "price-high" | "alphabetical" | "urgency";
+export type SortOption = "recommended" | "newest" | "price-low" | "price-high" | "alphabetical" | "urgency" | "distance";
 
 export type DiscoveryQuery = {
+  locationId?: string;
   query?: string;
   mode?: MarketplaceMode | "all";
   locality?: string;

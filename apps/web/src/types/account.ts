@@ -1,4 +1,6 @@
 export type UserProfile = {
+  locationId?:string|null;
+  clearLocation?:boolean;
   accountId?: string;
   version?: string;
   hasPhoto?: boolean;

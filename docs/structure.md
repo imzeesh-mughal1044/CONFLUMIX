@@ -473,3 +473,37 @@ All 53 conflicted file contents are reconciled with shared-account main changes 
 ## Shared/HAVEN content reconciliation - 2026-12-20
 
 Both branch histories are preserved above. Later applied-migration evidence supersedes historical pending notes. Lifecycle mutations remain disabled; authenticated mutation acceptance is still pending. Current reconciliation and exact verification: [merge verification](testing/SHARED_HAVEN_MERGE_RESOLUTION_20261220.md).
+
+
+## Shared geography / typed attributes implementation checkpoint — 21 December 2026
+
+Work remains in progress on `feature/shared-location-attributes-ui`; no Git write. See
+`docs/testing/LOCATION_ATTRIBUTES_CHECKPOINT_20261220.md` for completion boundaries.
+Applied additive geography catalogue/index migrations20261220181825 and20261220191137;
+149,680 validated places,249,693 aliases,149,680 provenance records,zero orphans,
+seven regions. Two unresolved candidates quarantined;7,761 ambiguous-name groups not merged.
+New reference structures deny direct browser-role access; restricted runtime reads public
+catalogue metadata and existing owner/version transactions validate new location references.
+No existing address/lifecycle migration replay. Lifecycle writes remain disabled.
+
+Public URL scope uses `locationId`; SQL descendants and reviewed memberships filter before
+pagination. Remote FORGE discovery remains eligible. Profile/need/resource/task/TROVE/RELAY
+and saved-address geographic writes are being integrated into their existing handlers;
+old clients preserve stored geographic IDs unless they explicitly replace/clear them.
+Legacy text/IDs and order snapshots are retained, never automatically mapped from names.
+
+Actual evidence:25 live restricted-runtime geographic/public-reader/analytics HTTP checks;
+44 offline geography/unit/type checks; frontend typecheck; API build. Guest landing sizing
+and category checks at five widths passed after waiting for real category data; screenshots
+in ignored `tmp/geography-visual` include actual persisted public content. Authenticated
+authoring/persistence and workspace visual acceptance have not been run for this change.
+Latest source edits require fresh targeted checks; a passing earlier build is not final acceptance.
+
+Typed metadata/persistence across all modes, matching normalization, remaining profile/store/
+analytics consumers and comprehensive regression are unfinished. Report compiler maps all
+23 TROVE/35 RELAY/40 FORGE headings to existing taxonomy, preserves aliases (`TVs`, `Research`)
+and excludes common protected fields/schema recommendations.1,477 mapped category rows
+include1,148 exact existing active definitions; two fabric measurements lack an unambiguous
+existing child assignment. No typed-attribute metadata migration has yet been applied.
+Choice sets are absent in existing1,272 hosted definitions; they must be implemented deliberately,
+not falsely claimed as already constrained dropdowns. No readiness claim.

@@ -222,6 +222,7 @@ app.MapHavenRelayEndpoints();
 app.MapHavenForgeEndpoints();
 app.MapHavenFulfillmentEndpoints();
 app.MapHavenMatchingEndpoints();
+app.MapLocationEndpoints();
 app.MapSellerShopEndpoints();
 app.MapSellerOnboardingEndpoints();
 app.MapSellerCategoryEndpoints();

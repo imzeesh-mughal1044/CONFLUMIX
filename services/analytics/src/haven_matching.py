@@ -1,3 +1,4 @@
+from .geography import geographic_labels
 """DON-11 B.1: descriptive availability, never an allocation or matching decision."""
 import numpy as np
 import pandas as pd
@@ -13,7 +14,12 @@ class MatchingRequest(BaseModel):
 
 def matching_analysis(payload: MatchingRequest) -> dict:
     quality = {"duplicateNeeds": 0, "duplicateOpportunities": 0, "invalidQuantities": 0, "unknownUnits": 0}
-    needs = pd.DataFrame(payload.needs).reindex(columns=["id", "category", "categoryName", "unit", "requested", "received", "remaining", "urgency", "locality", "localityId", "requirements", "acceptedModes"])
+    needs = pd.DataFrame(payload.needs).reindex(columns=["id", "category", "categoryName", "unit", "requested", "received", "remaining", "urgency", "locality", "localityId", "locationId", "locationContext", "requirements", "acceptedModes"])
+    needs["locality"] = geographic_labels(needs)
+    def geographic_identity(row):
+        geo, legacy = row.get("locationId"), row.get("localityId")
+        return "geo:"+str(geo) if geo is not None and not pd.isna(geo) and str(geo) else "legacy:"+str(legacy) if legacy is not None and not pd.isna(legacy) and str(legacy) else None
+    needs["geographicKey"] = needs.apply(geographic_identity,axis=1) if len(needs) else pd.Series(dtype="object")
     quality["duplicateNeeds"] = int(needs.id.duplicated().sum())
     needs = needs[needs.id.notna()].drop_duplicates("id")
     opportunities = {str(x.get("id")): x for x in payload.items if x.get("id")}
@@ -50,9 +56,12 @@ def matching_analysis(payload: MatchingRequest) -> dict:
         # to a HAVEN reporting category. Never infer a category mapping; dedupe pools.
         linked = {str(x.get("resourceId")) for x in payload.nativeMatches
                   if x.get("eligibility") == "eligible" and str(x.get("needId")) in ids}
+        geographic_linked = {str(x.get("resourceId")) for x in payload.nativeMatches
+                             if x.get("eligibility") == "eligible" and str(x.get("needId")) in ids
+                             and x.get("locality") == "compatible"}
         return sum(quantity(r.get("available")) or 0 for rid, r in resources.items()
                    if (r.get("category") == category or rid in linked) and r.get("unit") == unit
-                   and (locality is None or r.get("localityId") == locality))
+                   and (locality is None or geographic_identity(r) == locality or rid in geographic_linked))
     for (category, unit), group in frame.groupby(["category", "unit"], dropna=False):
         ids = set(group.id.astype(str))
         cohort = [x for x in valid if str(x.get("needId")) in ids]
@@ -96,7 +105,7 @@ def matching_analysis(payload: MatchingRequest) -> dict:
             if price is not None:
                 funding.append({"needId": n["id"], "mode": mode, "unitPrice": price, "quantity": n["requested"], "estimatedTotal": round(price*float(n["requested"]), 2)})
     locality_gaps = []
-    for (locality, category, unit), group in frame[frame.localityId.notna()].groupby(["localityId", "category", "unit"]):
+    for (locality, category, unit), group in frame[frame.geographicKey.notna()].groupby(["geographicKey", "category", "unit"]):
         supply = donation_supply(category, unit, set(group.id.astype(str)), locality)
         demand = float(pd.to_numeric(group.remaining).sum())
         locality_gaps.append({"locality": str(group.iloc[0].locality), "category": str(group.iloc[0].categoryName), "unit": unit, "supply": supply, "demand": demand, "gap": supply-demand})

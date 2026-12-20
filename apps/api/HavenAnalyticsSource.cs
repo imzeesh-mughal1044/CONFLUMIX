@@ -20,7 +20,7 @@ internal static class HavenAnalyticsSource
                 """,
             ["needs"]="""
                 SELECT jsonb_build_object('id',n.id,'category',n.category_id,'categoryName',cat.name,'unit',n.unit,
-                  'required',n.quantity_required,'fulfilled',n.quantity_fulfilled,'status',n.status,'createdAt',n.created_at,'publishedAt',n.published_at,'urgency',n.urgency,'locality',(SELECT name FROM ref.locality WHERE id=n.locality_id),
+                  'required',n.quantity_required,'fulfilled',n.quantity_fulfilled,'status',n.status,'createdAt',n.created_at,'publishedAt',n.published_at,'urgency',n.urgency,'locationId',n.location_id,'locationContext',(SELECT parent.name FROM ref.geo_location g JOIN ref.geo_location parent ON parent.id=g.admin_parent_id WHERE g.id=n.location_id),'localityId',n.locality_id,'locality',coalesce((SELECT name FROM ref.geo_location WHERE id=n.location_id),(SELECT name FROM ref.locality WHERE id=n.locality_id)),
                   'matched',EXISTS(SELECT 1 FROM app.donation_match m JOIN app.donation_resource r ON r.id=m.resource_id
                     WHERE m.need_id=n.id AND m.is_active AND m.category_compatibility='compatible' AND m.locality_compatibility='compatible'
                     AND m.handover_compatibility='compatible' AND m.quantity_coverage IN ('full','partial')

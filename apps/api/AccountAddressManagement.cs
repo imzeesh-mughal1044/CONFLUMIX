@@ -7,7 +7,7 @@ public static class AccountAddressManagement
 {
     public sealed record AddressInput(string? Label,string? RecipientName,string? ContactEmail,string? ContactPhone,
         string? Line1,string? Area,string? City,string? Province,string? Country,string? PostalCode,string? Landmark,
-        string? DeliveryInstructions,bool IsDefault,string? Version);
+        string? DeliveryInstructions,bool IsDefault,string? Version,Guid? LocationId=null,bool ClearLocation=false);
     public static void MapAccountAddressManagement(this IEndpointRouteBuilder app)
     {
         var g=app.MapGroup("/api/account/addresses").RequireAuthorization().RequireRateLimiting("seller");
@@ -27,6 +27,7 @@ public static class AccountAddressManagement
         if(!Valid(input))return Results.BadRequest(new{error="Provide a complete valid address and reload before editing."});
         if(db.DataSource is null)return Results.StatusCode(503);var actor=await AccountProfileEndpoints.Identity(user,profiles,ct);if(actor is null)return Results.Unauthorized();
         await using var c=await db.DataSource.OpenConnectionAsync(ct);await using var tx=await c.BeginTransactionAsync(ct);
+        if(await GeographicSelection.Validate(c,tx,input.LocationId,ct) is {} geographyError)return Results.BadRequest(new{error=geographyError});
         var archived=await ArchiveReady(c,tx,ct)?" AND archived_at IS NULL":"";
         await Lock(c,tx,actor.AccountId,ct);
         await using(var gate=new NpgsqlCommand($"SELECT xmin::text FROM app.user_address WHERE id=@id AND user_id=@actor{archived} FOR UPDATE",c,tx)){
@@ -38,10 +39,11 @@ public static class AccountAddressManagement
         await using var q=new NpgsqlCommand("""
             UPDATE app.user_address SET label=@label,recipient_name=@recipient,contact_email=@email,contact_phone=@phone,
               line1=@line,area=@area,city=@city,province=@province,postal_code=@postal,landmark=@landmark,
-              delivery_instructions=@instructions,is_default=@default,updated_at=now() WHERE id=@id AND user_id=@actor
+              delivery_instructions=@instructions,is_default=@default,location_id=CASE WHEN @changeGeography THEN @geography ELSE location_id END,updated_at=now() WHERE id=@id AND user_id=@actor
             """,c,tx);
         q.Parameters.AddWithValue("id",id);q.Parameters.AddWithValue("actor",actor.AccountId);
         foreach(var (name,value) in new[]{("label",input.Label),("recipient",input.RecipientName),("email",input.ContactEmail),("phone",input.ContactPhone),("line",input.Line1),("area",input.Area),("city",input.City),("province",input.Province),("postal",input.PostalCode),("landmark",input.Landmark),("instructions",input.DeliveryInstructions)})q.Parameters.AddWithValue(name,value?.Trim()??"");
+        GeographicSelection.Bind(q,input.LocationId,input.ClearLocation);
         q.Parameters.AddWithValue("default",input.IsDefault);await q.ExecuteNonQueryAsync(ct);await tx.CommitAsync(ct);return Results.NoContent();
     }
     internal static async Task Lock(NpgsqlConnection c,NpgsqlTransaction tx,Guid actor,CancellationToken ct)

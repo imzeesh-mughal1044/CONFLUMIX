@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Npgsql;
 using System.Net.Http.Headers;
 
@@ -133,7 +134,7 @@ public static class TrovePublicProductEndpoints
               and asset.deleted_at is null and asset.bucket='product-media'
             where m.listing_id=@id and m.kind='image'
             union all
-            select 'attribute', v.definition_label, v.value #>> '{}', 0
+            select 'attribute', v.definition_label, v.value::text, 0
             from app.product_attribute_value v where v.listing_id=@id
             order by kind desc, position, key;
             """;
@@ -144,8 +145,9 @@ public static class TrovePublicProductEndpoints
         while (await detailReader.ReadAsync(ct))
         {
             if (detailReader.GetString(0) == "image") images.Add($"/api/trove/products/{id}/images/{detailReader.GetString(1)}");
-            else if (!detailReader.IsDBNull(2)) attributes.Add(new { label=detailReader.GetString(1), value=detailReader.GetString(2) });
+            else if (!detailReader.IsDBNull(2)) attributes.Add(new { label=detailReader.GetString(1), value=JsonAttributeValues.Caption(JsonSerializer.Deserialize<JsonElement>(detailReader.GetString(2))) });
         }
+        foreach(var field in await ListingSpecifications.Read(connection,null,id,ct))if(!JsonAttributeValues.Missing(field.Value))attributes.Add(new{label=field.Label,value=JsonAttributeValues.Caption(field.Value)});
         var variants=new List<object>();
         await using(var options=new NpgsqlCommand("SELECT id,label,price,stock_quantity FROM app.listing_variant WHERE listing_id=@id AND is_active ORDER BY label,id",connection)){
             options.Parameters.AddWithValue("id",id);await using var r=await options.ExecuteReaderAsync(ct);

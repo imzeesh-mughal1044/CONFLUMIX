@@ -1,4 +1,6 @@
 "use client";
+import {attributeCaption} from "@/services/attribute-contract";
+import {confirmAction} from "@/components/system/feedback-provider";
 import { forgeMoney as money } from "@/lib/forge-pricing";
 import "./task-discovery.css";
 import Link from "next/link";
@@ -92,7 +94,7 @@ export function TaskDetailPage({ task, record }: { task: TaskDetail; record?: Pu
                 <p>{task.submissionExpectation}</p>
                 {record?.duration&&<><h3>Estimated duration</h3><p>{record.duration}</p></>}
                 {record?.compensationConditions&&<><h3>Compensation conditions</h3><p>{record.compensationConditions}</p></>}
-                {record&&Object.keys(record.categoryFields).length>0&&<><h3>Category-specific details</h3><dl>{Object.entries(record.categoryFields).map(([key,value])=><div key={key}><dt>{taskAuthoringCategories.find(category=>category.id===record.categorySlug)?.fields.find(field=>field.id===key)?.label??key}</dt><dd>{value}</dd></div>)}</dl></>}
+                {record&&Object.keys(record.categoryFields).length>0&&<><h3>Category-specific details</h3><dl>{Object.entries(record.categoryFields).map(([key,value])=><div key={key}><dt>{taskAuthoringCategories.find(category=>category.id===record.categorySlug)?.fields.find(field=>field.id===key)?.label??record.categoryFieldLabels?.[key]??"Additional specification"}</dt><dd>{attributeCaption(value)}</dd></div>)}</dl></>}
                 <p className="task-detail__boundary">
                   This page communicates the brief only. Deliverable submission
                   becomes available in the later task-work workflow.
@@ -193,7 +195,7 @@ export function TaskDetailPage({ task, record }: { task: TaskDetail; record?: Pu
                     >
                       Edit Task
                     </Link>}
-                    {record?.canClose&&<button className="button button--secondary" type="button" disabled={closing} onClick={()=>{if(!window.confirm("Close this task? Existing records will be retained."))return;setClosing(true);void closePublisherTask({id:task.id,version:record.version}).then(()=>window.location.reload()).catch((cause:unknown)=>setCloseError(cause instanceof Error?cause.message:"Closure failed.")).finally(()=>setClosing(false));}}>Close Task</button>}
+                    {record?.canClose&&<button className="button button--secondary" type="button" disabled={closing} onClick={async ()=>{if(!await confirmAction("Close this task? Existing records will be retained."))return;setClosing(true);void closePublisherTask({id:task.id,version:record.version}).then(()=>window.location.reload()).catch((cause:unknown)=>setCloseError(cause instanceof Error?cause.message:"Closure failed.")).finally(()=>setClosing(false));}}>Close Task</button>}
                     {closeError&&<p role="alert">{closeError}</p>}
                     <Link
                       className="button button--secondary"

@@ -1,3 +1,6 @@
+import {authoringCategories,categoryAncestry,resolveAuthoringCategory} from "./trove-authoring-categories";
+import {attributePayload,attributeSpec,attributeCaption} from "./attribute-contract";
+import type {TypedValue} from "@/components/system/dynamic-attribute-fields";
 import { getAuthClient } from "@/lib/auth";
 import { getCategoryConfiguration } from "@/services/category-configuration";
 import type { CategoryAttribute, TaxonomyCategory } from "@/types/category-configuration";
@@ -6,7 +9,7 @@ import type { ListingFormData, ListingImage } from "@/types/product-listing";
 const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/+$/, "") ?? "";
 type ApiAttribute = { standardAttributeId: string | null; customAttributeId: string | null; value: unknown; label: string };
 type ApiMedia = { id: string; objectPath: string; originalFilename: string | null; mimeType: string; sortOrder: number; isPrimary: boolean };
-export type ApiProduct = { id: string; title: string; description: string; price: number | null; quantity: number | null; sku: string | null; sectionId: string | null; standardCategoryId: string | null; customCategoryId: string | null; status: "draft" | "published" | "deactivated" | "archived" | "sold_out"; version: number; delivery: string | null; cancellation: string | null; returns: string | null; attributes: ApiAttribute[]; media: ApiMedia[] };
+export type ApiProduct = {listingSpecs?:import("@/components/products/listing-specifications-editor").ListingSpecification[];variants?:import("@/types/products").ProductVariant[];locationId?:string|null; id: string; title: string; description: string; price: number | null; quantity: number | null; sku: string | null; sectionId: string | null; standardCategoryId: string | null; customCategoryId: string | null; status: "draft" | "published" | "deactivated" | "archived" | "sold_out"; version: number; delivery: string | null; cancellation: string | null; returns: string | null; attributes: ApiAttribute[]; media: ApiMedia[] };
 export type ProductQuality = { score: number; canPublish: boolean; blockingErrors: string[]; imageCount: number; requiredAttributeCount: number; completedRequiredAttributeCount: number };
 export type BulkPreviewItem = { productId: string; title: string; before: number | string; after: number | string; version: number; status: string };
 export type BulkPreviewResponse = { operation: string; selected: number; eligible: number; excluded: number; items: BulkPreviewItem[]; readOnly: boolean };
@@ -64,13 +67,11 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
   return response.status === 204 ? undefined as T : await response.json() as T;
 }
 
-function flatten(categories: TaxonomyCategory[]): TaxonomyCategory[] { return categories.flatMap((item) => [item, ...flatten(item.children)]); }
 async function resolve(data: ListingFormData) {
   const response = await getCategoryConfiguration();
-  const all = flatten(response.taxonomy);
-  const category = all.find((item) => item.name === (data.subcategory || data.category));
+  const category = resolveAuthoringCategory(response,data.category,data.subcategory,data.selectedCategoryId);
   if (!category && !data.category && !data.subcategory) return { standardCategoryId: null, customCategoryId: null, attributes: [] };
-  if (!category || !response.configuration.categoryIds.includes(category.id)) throw new Error("Choose a category enabled for this TROVE store.");
+  if (!category || !category.custom&&!response.configuration.categoryIds.includes(category.id)) throw new Error("Choose a category enabled for this TROVE store.");
   let definitions: CategoryAttribute[] = [];
   const { data: session } = await getAuthClient().auth.getSession();
   let result: Response;
@@ -88,13 +89,15 @@ async function resolve(data: ListingFormData) {
   const attributes = definitions.flatMap((definition) => {
     const raw = data.attributes[definition.label];
     if (raw === undefined || raw.trim() === "") return [];
-    const value: unknown = definition.dataType === "number" ? Number(raw) : definition.dataType === "boolean" ? raw === "true" : definition.dataType === "multi_choice" ? raw.split(",").map((v) => v.trim()).filter(Boolean) : raw;
+    const changed=Object.hasOwn(data.typedAttributes??{},definition.label);
+    const original=Object.hasOwn(data.persistedAttributeValues??{},definition.label);
+    const value:unknown=changed&&definition.validation?.typed?attributePayload(attributeSpec(definition),data.typedAttributes![definition.label]):!changed&&original?(definition.dataType==="number"&&!definition.validation?.typed?Number(raw):data.persistedAttributeValues![definition.label]):definition.dataType === "number" ? Number(raw) : definition.dataType === "boolean" ? raw === "true" : definition.dataType === "multi_choice" ? (changed?data.typedAttributes![definition.label]:raw.split(",").map((v) => v.trim()).filter(Boolean)) : raw;
     return [{ standardAttributeId: definition.source === "standard" ? definition.id : null, customAttributeId: definition.source === "seller" ? definition.id : null, value }];
   });
-  return { standardCategoryId: category.id, customCategoryId: null, attributes };
+  return { standardCategoryId: category.custom?null:category.id, customCategoryId: category.custom?category.id:null, attributes };
 }
 
-function payload(data: ListingFormData, resolved: Awaited<ReturnType<typeof resolve>>, clientId: string) { return { clientId,title:data.title,description:data.description,price:data.price.trim()===""?null:Number(data.price),quantity:data.quantity.trim()===""?null:Number(data.quantity),sku:data.sku||null,sectionId:data.sectionId||null,...resolved,delivery:data.delivery||null,cancellation:data.cancellation||null,returns:data.returns||null,version:data.version??1 }; }
+function payload(data: ListingFormData, resolved: Awaited<ReturnType<typeof resolve>>, clientId: string) { return { locationId:data.locationId,clearLocation:data.clearLocation,clientId,listingSpecs:data.listingSpecs??[],variants:data.variants,title:data.title,description:data.description,price:data.price.trim()===""?null:Number(data.price),quantity:data.quantity.trim()===""?null:Number(data.quantity),sku:data.sku||null,sectionId:data.sectionId||null,...resolved,delivery:data.delivery||null,cancellation:data.cancellation||null,returns:data.returns||null,version:data.version??1 }; }
 
 export type SaveProductHooks = { onPersisted?: (product: ApiProduct) => void; onMediaPersisted?: (imageId: string, media: ApiMedia) => void; onImagePath?: (imageId: string, path: string | undefined) => void };
 export async function saveProduct(data: ListingFormData, hooks: SaveProductHooks = {}): Promise<ApiProduct> {
@@ -179,4 +182,4 @@ async function uploadProductImage(id:string,image:ListingImage,onPath?:(path:str
   }
 }
 
-export async function productToListing(product:ApiProduct, taxonomy?:TaxonomyCategory[]):Promise<ListingFormData>{const categories=taxonomy??flatten((await getCategoryConfiguration()).taxonomy);const selected=categories.find((x)=>x.id===product.standardCategoryId);const parent=selected?.parentId?categories.find((x)=>x.id===selected.parentId):selected;const client=getAuthClient();const images=await Promise.all(product.media.map(async(media)=>{const signed=await client.storage.from("product-media").createSignedUrl(media.objectPath,3600);return{id:media.id,src:signed.data?.signedUrl??"",name:media.originalFilename??"Product image",local:false};}));return{id:product.id,version:product.version,title:product.title,category:(parent?.name??"") as ListingFormData["category"],subcategory:selected?.parentId?selected.name:"",description:product.description,price:product.price===null?"":String(product.price),quantity:product.quantity===null?"":String(product.quantity),sku:product.sku??"",sectionId:product.sectionId??undefined,tags:[],images,attributes:Object.fromEntries(product.attributes.map((a)=>[a.label,Array.isArray(a.value)?a.value.join(", "):String(a.value)])),variants:[],delivery:product.delivery??"",cancellation:product.cancellation??"",returns:product.returns??"",status:product.status};}
+export async function productToListing(product:ApiProduct, taxonomy?:TaxonomyCategory[]):Promise<ListingFormData>{const config=await getCategoryConfiguration();const categories=authoringCategories(config);const selected=categories.find(x=>x.id===(product.standardCategoryId??product.customCategoryId));const parent=selected?categoryAncestry(categories,selected.id).at(-1):undefined;void taxonomy;const client=getAuthClient();const images=await Promise.all(product.media.map(async(media)=>{const signed=await client.storage.from("product-media").createSignedUrl(media.objectPath,3600);return{id:media.id,src:signed.data?.signedUrl??"",name:media.originalFilename??"Product image",local:false};}));return{listingSpecs:product.listingSpecs??[],selectedCategoryId:selected?.id,locationId:product.locationId,id:product.id,version:product.version,title:product.title,category:(parent?.name??"") as ListingFormData["category"],subcategory:selected?.parentId?selected.name:"",description:product.description,price:product.price===null?"":String(product.price),quantity:product.quantity===null?"":String(product.quantity),sku:product.sku??"",sectionId:product.sectionId??undefined,tags:[],images,persistedAttributeValues:Object.fromEntries(product.attributes.map(a=>[a.label,a.value])),attributes:Object.fromEntries(product.attributes.map(a=>[a.label,attributeCaption(a.value as TypedValue)])),variants:product.variants??[],delivery:product.delivery??"",cancellation:product.cancellation??"",returns:product.returns??"",status:product.status};}

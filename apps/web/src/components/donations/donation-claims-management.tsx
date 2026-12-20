@@ -1,4 +1,5 @@
 "use client";
+import {ThemeSelect} from "@/components/system/theme-select";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -92,11 +93,11 @@ export function DonationClaimsManagement() {
     </section>
     <section className="donation-admin__controls" aria-label="Claim search and filters">
       <label className="donation-admin__search"><span>Search claims</span><input type="search" value={query} onChange={event=>{setQuery(event.target.value);setLimit(5)}} placeholder="Resource, requester, reference, or intended use"/></label>
-      <label><span>Status</span><select value={status} onChange={event=>{setStatus(event.target.value as StatusFilter);setLimit(5)}}>{statusOptions.map(([value,label])=><option key={value} value={value}>{label}</option>)}</select></label>
-      <label><span>Requester</span><select value={requesterType} onChange={event=>setRequesterType(event.target.value)}><option value="all">All requester types</option><option>Individual</option><option>Organization</option></select></label>
-      <label><span>Reservation</span><select value={reservation} onChange={event=>setReservation(event.target.value)}><option value="all">All reservation states</option><option value="not-reserved">Not reserved</option><option value="reserved">Reserved</option></select></label>
-      <label><span>Handover</span><select value={handover} onChange={event=>setHandover(event.target.value)}><option value="all">All handover states</option><option value="not-scheduled">Not scheduled</option><option value="scheduled">Scheduled</option><option value="completed">Completed</option></select></label>
-      <label><span>Sort</span><select value={sort} onChange={event=>setSort(event.target.value)}><option value="newest">Newest claims</option><option value="oldest">Oldest claims</option><option value="quantity">Requested quantity</option><option value="status">Status</option></select></label>
+      <label><span>Status</span><ThemeSelect value={status} onChange={event=>{setStatus(event.target.value as StatusFilter);setLimit(5)}}>{statusOptions.map(([value,label])=><option key={value} value={value}>{label}</option>)}</ThemeSelect></label>
+      <label><span>Requester</span><ThemeSelect value={requesterType} onChange={event=>setRequesterType(event.target.value)}><option value="all">All requester types</option><option>Individual</option><option>Organization</option></ThemeSelect></label>
+      <label><span>Reservation</span><ThemeSelect value={reservation} onChange={event=>setReservation(event.target.value)}><option value="all">All reservation states</option><option value="not-reserved">Not reserved</option><option value="reserved">Reserved</option></ThemeSelect></label>
+      <label><span>Handover</span><ThemeSelect value={handover} onChange={event=>setHandover(event.target.value)}><option value="all">All handover states</option><option value="not-scheduled">Not scheduled</option><option value="scheduled">Scheduled</option><option value="completed">Completed</option></ThemeSelect></label>
+      <label><span>Sort</span><ThemeSelect value={sort} onChange={event=>setSort(event.target.value)}><option value="newest">Newest claims</option><option value="oldest">Oldest claims</option><option value="quantity">Requested quantity</option><option value="status">Status</option></ThemeSelect></label>
       {activeFilters&&<button className="button button--quiet" type="button" onClick={clearFilters}>Clear filters</button>}
     </section>
     <div className="donation-admin__result"><p><strong>{filtered.length}</strong> of {donationClaimDemonstrations.length} demonstration claims</p><span>Showing {Math.min(limit,filtered.length)}</span></div>

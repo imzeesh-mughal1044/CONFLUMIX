@@ -1,3 +1,4 @@
+import {publicGeographicParams} from "./geographic-query";
 import {taskRequest,type PublisherAnalytics} from "./task-api";
 import {readProposalAnalytics} from "./proposal-analytics-contract";
 export type Frequency={label:string;value:number;percentage?:number|null};
@@ -11,4 +12,4 @@ export type MarketplaceAnalytics={cohortSize:number;publisherSummary:PublisherAn
   skills:(Frequency&{key?:string;profiles:number|null;demandToProfileRatio:number|null})[];skillAvailabilityState:string;skillHeatmap:Matrix;categoryOutcomes:Matrix;proposalActivity:Frequency[];
   correlations:{label:string;variables:string[];matrix:(number|null)[][];pairCounts:number[][]}[];multivariate:{title:string;matrix:Matrix}[];dataQuality:{missingBudgets:number;validDurationCount:number};definitions:Record<string,string>};
 export const getProposalAnalytics=async(taskId?:string,signal?:AbortSignal)=>readProposalAnalytics(await taskRequest<unknown>(`/api/tasks/analytics/proposals${taskId?`?taskId=${encodeURIComponent(taskId)}`:""}`,{signal}));
-export const getMarketplaceAnalytics=(query:URLSearchParams)=>taskRequest<MarketplaceAnalytics>(`/api/tasks/analytics/marketplace?${query}`);
+export const getMarketplaceAnalytics=(query:URLSearchParams)=>taskRequest<MarketplaceAnalytics>(`/api/tasks/analytics/marketplace?${publicGeographicParams(query)}`);

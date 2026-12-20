@@ -1,4 +1,5 @@
 "use client";
+import {ThemeSelect} from "@/components/system/theme-select";
 import { forgeMoney as money } from "@/lib/forge-pricing";
 
 import Link from "next/link";
@@ -232,7 +233,7 @@ export function TaskWorkroomPage({ identifier }: { identifier: string }) {
                 onSave={async () => { if(busy)return; setBusy(true); setError(""); setNotice(""); const result=await changeWorkroom(task.id,"note",context.version,{message:progress}); if(result.ok){setProgress("");setNotice("Progress update saved. Both assignment participants can view it in the task timeline.");}else setError(result.message); setBusy(false); }}/>
               <div id="workroom-files"><TaskExecutionFiles taskId={task.id} editable={permissions?.canManageFiles ?? false}/></div>
               {room.status==="completed"&&<TaskFeedbackPanel reviews={context.reviews} pendingReceivedCount={context.receivedPendingFeedbackCount}>
-                <label htmlFor="forge-feedback-rating">Rating<select id="forge-feedback-rating" value={rating} disabled={busy} onChange={event=>setRating(Number(event.target.value))}><option value={0}>No rating (optional for solver)</option>{[1,2,3,4,5].map(value=><option key={value} value={value}>{value}</option>)}</select></label>
+                <label htmlFor="forge-feedback-rating">Rating<ThemeSelect id="forge-feedback-rating" value={rating} disabled={busy} onChange={event=>setRating(Number(event.target.value))}><option value={0}>No rating (optional for solver)</option>{[1,2,3,4,5].map(value=><option key={value} value={value}>{value}</option>)}</ThemeSelect></label>
                 <label htmlFor="forge-feedback-comment">Your feedback<textarea id="forge-feedback-comment" value={feedback} maxLength={2000} disabled={busy} onChange={event=>setFeedback(event.target.value)}/></label>
                 <button className="button button--secondary" disabled={busy||(!rating&&!feedback.trim())} onClick={async()=>{if(busy)return;setBusy(true);setError("");setNotice("");const result=await changeWorkroom(task.id,"review",context.version,{...(rating?{rating}:{}),message:feedback});if(result.ok){setFeedback("");setNotice("Feedback published. Both participants can view it now.");}else setError(result.message);setBusy(false);}}>{busy?"Saving feedback...":"Submit feedback"}</button>
               </TaskFeedbackPanel>}
@@ -479,7 +480,7 @@ export function TaskWorkroomPage({ identifier }: { identifier: string }) {
             className="task-confirm-dialog"
             onClose={() => setError("")}
           >
-            <h2>Accept this submission?</h2><label>Publisher rating *<select value={completionRating} onChange={e=>setCompletionRating(Number(e.target.value))}><option value={0}>Choose a rating</option>{[1,2,3,4,5].map(v=><option value={v} key={v}>{v} stars</option>)}</select></label><label>Written feedback (optional)<textarea maxLength={2000} value={completionFeedback} onChange={e=>setCompletionFeedback(e.target.value)}/></label>
+            <h2>Accept this submission?</h2><label>Publisher rating *<ThemeSelect value={completionRating} onChange={e=>setCompletionRating(Number(e.target.value))}><option value={0}>Choose a rating</option>{[1,2,3,4,5].map(v=><option value={v} key={v}>{v} stars</option>)}</ThemeSelect></label><label>Written feedback (optional)<textarea maxLength={2000} value={completionFeedback} onChange={e=>setCompletionFeedback(e.target.value)}/></label>
             <p>
               This confirms the deliverable meets the agreed scope and completes
               the task. You can then pay the agreed compensation through Safepay Sandbox in this workroom.

@@ -103,8 +103,8 @@ public static class ReusePublicListingEndpoints
         }
         var attributes=new List<object>();
         await using(var fields=new NpgsqlCommand("""
-            select coalesce(reference.label,custom.label),field_value.value
-            from app.reuse_listing listing, jsonb_each_text(listing.attributes) field_value
+            select coalesce(reference.label,custom.label),field_value.value::text
+            from app.reuse_listing listing, jsonb_each(listing.attributes) field_value
             left join ref.category_attribute_definition reference on reference.id::text=field_value.key
             left join app.seller_custom_attribute_definition custom on custom.id::text=field_value.key
             where listing.id=@id and coalesce(reference.label,custom.label) is not null
@@ -112,7 +112,7 @@ public static class ReusePublicListingEndpoints
             """,connection))
         {
             fields.Parameters.AddWithValue("id",id);await using var row=await fields.ExecuteReaderAsync(ct);
-            while(await row.ReadAsync(ct))attributes.Add(new{label=row.GetString(0),value=row.GetString(1)});
+            while(await row.ReadAsync(ct))attributes.Add(new{label=row.GetString(0),value=JsonAttributeValues.Caption(JsonSerializer.Deserialize<JsonElement>(row.GetString(1)))});
         }
         var media=new List<object>();
         await using (var images=new NpgsqlCommand("select m.id,m.sort_order,a.mime_type from app.reuse_media m join app.uploaded_asset a on a.id=m.asset_id and a.deleted_at is null and a.bucket='product-media' where m.listing_id=@id order by m.sort_order,m.id",connection))

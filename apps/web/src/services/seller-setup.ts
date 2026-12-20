@@ -8,7 +8,7 @@ export const sellerDeclaration = "I declare that the information I have provided
 export const cnicPattern = /^\d{5}-\d{7}-\d$/;
 export const phonePattern = /^(?:\+92|0)?3\d{9}$/;
 export const emptySellerSetup: SellerSetup = {
-  sellerType: "individual", sellerName: "", email: "", emailVerification: "unverified", phone: "", phoneVerification: "unverified", storeName: "", description: "", publicContact: "", storeAddress: "", city: "", locality: "DHA Phase 6", businessName: "", businessType: "", representativePosition: "", businessEmail: "", businessPhone: "", businessAddress: "", businessRegistration: "", deliveryOptions: [], returnPolicy: "", paymentMethod: "", termsAccepted: false, declarationAccepted: false, identityDocumentsSubmitted: false, identityStatus: "not-submitted", sellerVerification: "pending", accountCreatedAt: "2026-10-01T00:00:00.000Z", sellerRating: null, totalReviews: 0, newProductsEnabled: false, reuseEnabled: false, productCategories: [], productSubcategories: {}, selectedAttributes: {}, categoryCustomAttributes: {}, reuseCategories: [], customCategories: [], customSubcategories: [],
+  sellerType: "individual", sellerName: "", email: "", emailVerification: "unverified", phone: "", phoneVerification: "unverified", storeName: "", description: "", publicContact: "", storeAddress: "", city: "", locality: "", businessName: "", businessType: "", representativePosition: "", businessEmail: "", businessPhone: "", businessAddress: "", businessRegistration: "", deliveryOptions: [], returnPolicy: "", paymentMethod: "", termsAccepted: false, declarationAccepted: false, identityDocumentsSubmitted: false, identityStatus: "not-submitted", sellerVerification: "pending", accountCreatedAt: "2026-10-01T00:00:00.000Z", sellerRating: null, totalReviews: 0, newProductsEnabled: false, reuseEnabled: false, productCategories: [], productSubcategories: {}, selectedAttributes: {}, categoryCustomAttributes: {}, reuseCategories: [], customCategories: [], customSubcategories: [],
 };
 
 export function sellerSetupKeyFor(email:string){return `${sellerSetupKey}:${encodeURIComponent(email.trim().toLowerCase())}`}
@@ -30,8 +30,8 @@ export function calculateSellerCompletion(setup: SellerSetup, identityReady = se
   require(identityReady, "identityDocuments", "CNIC number and both document images", 0);
   require(setup.storeName.trim(), "storeName", "Store name", 1);
   require(setup.storeAddress.trim(), "storeAddress", "Store address", 1);
-  require(setup.city.trim(), "city", "City", 1);
-  require(setup.locality.trim(), "locality", "Area", 1);
+  require(setup.locationId || setup.city.trim(), "city", "City", 1);
+  require(setup.locationId || setup.locality.trim(), "locality", "Area", 1);
   require(setup.publicContact.trim(), "publicContact", "Support number", 1);
   if (setup.sellerType === "business") {
     require(setup.businessName.trim(), "businessName", "Company or business name", 1);

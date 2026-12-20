@@ -1,4 +1,5 @@
 "use client";
+import {ThemeSelect} from "@/components/system/theme-select";
 import { forgeMoney as money, proposalPricingError } from "@/lib/forge-pricing";
 
 import Link from "next/link";
@@ -311,7 +312,7 @@ export function ProposalFormPage({ identifier }: { identifier: string }) {
                   </span>
                 )}
 
-                <fieldset><legend>Proposal pricing</legend><label htmlFor="proposal-pricing-mode">Price agreement</label><select id="proposal-pricing-mode" value={pricingMode} onChange={e=>setPricingMode(e.target.value as "offered"|"range")}><option value="offered">Accept offered price: PKR {task.budget.toLocaleString("en-PK")}</option><option value="range">Negotiate a price range</option></select>{pricingMode==="range"&&<><label>Minimum acceptable price (PKR)<input type="number" min="0.01" step="0.01" value={minimum} required onChange={e=>setMinimum(e.target.value)}/></label><label>Maximum acceptable price (PKR)<input type="number" min={minimum||"0.01"} step="0.01" value={maximum} required onChange={e=>setMaximum(e.target.value)}/></label><p>The publisher can propose a final amount within your range. You must confirm it before an assignment is created.</p></>}</fieldset><div className="proposal-form-row">
+                <fieldset><legend>Proposal pricing</legend><label htmlFor="proposal-pricing-mode">Price agreement</label><ThemeSelect id="proposal-pricing-mode" value={pricingMode} onChange={e=>setPricingMode(e.target.value as "offered"|"range")}><option value="offered">Accept offered price: PKR {task.budget.toLocaleString("en-PK")}</option><option value="range">Negotiate a price range</option></ThemeSelect>{pricingMode==="range"&&<><label>Minimum acceptable price (PKR)<input type="number" min="0.01" step="0.01" value={minimum} required onChange={e=>setMinimum(e.target.value)}/></label><label>Maximum acceptable price (PKR)<input type="number" min={minimum||"0.01"} step="0.01" value={maximum} required onChange={e=>setMaximum(e.target.value)}/></label><p>The publisher can propose a final amount within your range. You must confirm it before an assignment is created.</p></>}</fieldset><div className="proposal-form-row">
                   <div>
                     <label htmlFor="completionDate">
                       Proposed completion date <span aria-hidden="true">*</span>

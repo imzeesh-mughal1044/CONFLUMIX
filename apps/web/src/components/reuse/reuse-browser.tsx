@@ -1,4 +1,9 @@
 "use client";
+import {useLocationId} from "@/services/geographic-navigation";
+
+import {UrlLocationSelector} from "@/components/system/location-selector";
+import {SpecificationRangeFilter} from "@/components/system/specification-range-filter";
+import {ThemeSelect} from "@/components/system/theme-select";
 
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
@@ -9,7 +14,6 @@ import {EmptyState, ErrorState, SkeletonGrid} from "@/components/system/async-st
 import { localities } from "@/data/marketplace";
 import { discoverReuse, listReuseCategories, listReuseAttributeFacets, toReuseListing, type ReuseAttributeFacet, type ReuseCategory, type ReuseDiscoveryPage } from "@/services/public-reuse-api";
 import type { ReuseListing } from "@/types/reuse";
-import type { Locality } from "@/types/marketplace";
 import {
   reuseClassifications,
   reuseConditions,
@@ -32,6 +36,7 @@ const validPrice = (value: string | null) =>
     : undefined;
 
 export function ReuseBrowser({ pathway = "professional" }: { pathway?: "professional" | "personal" }) {
+ const locationId=useLocationId();
   const router = useRouter();
   const params = useSearchParams();
   const closeButton = useRef<HTMLButtonElement>(null);
@@ -60,9 +65,7 @@ export function ReuseBrowser({ pathway = "professional" }: { pathway?: "professi
   )
     ? (params.get("sellerType") as ReuseSellerType)
     : undefined;
-  const locality = localities.includes(params.get("locality") as Locality)
-    ? (params.get("locality") as Locality)
-    : undefined;
+  const locality=params.get("locality")?.trim()||undefined;
   const availability = (
     ["Available", "Temporarily unavailable", "Unavailable"] as ReuseAvailability[]
   ).includes(params.get("availability") as ReuseAvailability)
@@ -75,6 +78,7 @@ export function ReuseBrowser({ pathway = "professional" }: { pathway?: "professi
     : "newest";
   const min = validPrice(params.get("min"));
   const max = validPrice(params.get("max"));
+  const specificationId=params.get("specificationId")??undefined,specificationMin=params.get("specificationMin")??undefined,specificationMax=params.get("specificationMax")??undefined,specificationUnit=params.get("specificationUnit")??undefined;
   const [search, setSearch] = useState(q);
   const [brandDraft,setBrandDraft]=useState(brand??"");
   const [modelDraft,setModelDraft]=useState(model??"");
@@ -93,6 +97,7 @@ export function ReuseBrowser({ pathway = "professional" }: { pathway?: "professi
   const [filtersOpen, setFiltersOpen] = useState(false);
   const query = useMemo<ReuseQuery & {attributeId?:string;attributeValue?:string;brand?:string;model?:string;negotiable?:string;pathway?:"professional"|"personal";region?:string;city?:string}>(
     () => ({
+      specificationId,specificationMin,specificationMax,specificationUnit,
       q,
       category,
       attributeId,attributeValue,brand,model,negotiable,pathway,region,city,
@@ -106,6 +111,7 @@ export function ReuseBrowser({ pathway = "professional" }: { pathway?: "professi
       sort,
     }),
     [
+      specificationId,specificationMin,specificationMax,specificationUnit,
       q,
       category,
       attributeId,attributeValue,brand,model,negotiable,pathway,region,city,
@@ -130,11 +136,11 @@ export function ReuseBrowser({ pathway = "professional" }: { pathway?: "professi
     return () => {
       active = false;
     };
-  }, [query, page, reload]);
-  useEffect(()=>{let active=true;listReuseCategories(pathway).then(value=>{if(active)setCategories(value)}).catch(()=>{});return()=>{active=false}},[pathway]);
+  }, [query, page, reload, locationId]);
+  useEffect(()=>{let active=true;listReuseCategories(pathway).then(value=>{if(active)setCategories(value)}).catch(()=>{});return()=>{active=false}},[pathway,locationId]);
   useEffect(()=>{let active=true;if(!category){queueMicrotask(()=>setAttributeFacets([]));return()=>{active=false}}
     listReuseAttributeFacets(category,pathway).then(value=>{if(active)setAttributeFacets(value)}).catch(()=>{if(active)setAttributeFacets([])});
-    return()=>{active=false}},[category,pathway]);
+    return()=>{active=false}},[category,pathway,locationId]);
   useEffect(() => {
     if (filtersOpen) {
       closeButton.current?.focus();
@@ -146,6 +152,7 @@ export function ReuseBrowser({ pathway = "professional" }: { pathway?: "professi
   }, [filtersOpen]);
   const update = (changes: Record<string, string | undefined>) => {
     const next = new URLSearchParams(params.toString());
+    if('category' in changes)for(const key of ['specificationId','specificationMin','specificationMax','specificationUnit'])next.delete(key);
     if(!Object.prototype.hasOwnProperty.call(changes,"page"))next.delete("page");
     Object.entries(changes).forEach(([key, value]) =>
       value ? next.set(key, value) : next.delete(key),
@@ -286,7 +293,7 @@ export function ReuseBrowser({ pathway = "professional" }: { pathway?: "professi
             {!loading && !loadError && <p className="reuse-browse__summary" aria-live="polite">{analysis.status==="available" ? `Mean asking price: PKR ${analysis.meanAskingPrice?.toLocaleString("en-PK")} · Median: PKR ${analysis.medianAskingPrice?.toLocaleString("en-PK")} (${analysis.validPriceCount} priced listings)` : analysis.status==="no_data" ? "No matching prices to summarize." : analysis.status==="insufficient_data" ? "Matching listings have no valid PKR asking prices to summarize." : "Asking-price summary is temporarily unavailable."}</p>}
             <label>
               Sort
-              <select
+              <ThemeSelect
                 value={sort}
                 onChange={(event) =>
                   update({
@@ -301,7 +308,7 @@ export function ReuseBrowser({ pathway = "professional" }: { pathway?: "professi
                 <option value="price-low">Price: low to high</option>
                 <option value="price-high">Price: high to low</option>
                 <option value="price-reduced">Recent price reductions</option>
-              </select>
+              </ThemeSelect>
             </label>
           </div>
           {chips.length > 0 && (
@@ -340,7 +347,7 @@ export function ReuseBrowser({ pathway = "professional" }: { pathway?: "professi
               </div>
               <label>
                 Category
-                <select
+                <ThemeSelect
                   value={category ?? ""}
                   onChange={(event) =>
                     update({ category: event.target.value || undefined,attributeId:undefined,attributeValue:undefined })
@@ -350,29 +357,29 @@ export function ReuseBrowser({ pathway = "professional" }: { pathway?: "professi
                   {categories.map((item) => (
                     <option key={item.name} value={item.name}>{item.name} ({item.count})</option>
                   ))}
-                </select>
+                </ThemeSelect>
               </label>
               {category && attributeFacets.length>0 && <label>Category attribute
-                <select value={attributeId&&attributeValue?`${attributeId}|${attributeValue}`:""}
+                <ThemeSelect value={attributeId&&attributeValue?`${attributeId}|${attributeValue}`:""}
                   onChange={event=>{const [id,...rest]=event.target.value.split("|");update({attributeId:id||undefined,attributeValue:rest.join("|")||undefined})}}>
                   <option value="">Any attribute</option>
                   {attributeFacets.map(facet=><option key={`${facet.id}:${facet.value}`} value={`${facet.id}|${facet.value}`}>
-                    {facet.label}: {facet.type==="boolean"?(facet.value==="true"?"Yes":"No"):facet.value}
+                    {facet.label}: {facet.displayValue??(facet.type==="boolean"?(facet.value==="true"?"Yes":"No"):facet.value)}
                   </option>)}
-                </select>
+                </ThemeSelect>
               </label>}
               <label>Brand<input value={brandDraft} onChange={event=>setBrandDraft(event.target.value)} placeholder="Any brand" maxLength={120} /></label>
               <label>Model<input value={modelDraft} onChange={event=>setModelDraft(event.target.value)} placeholder="Any model" maxLength={120} /></label>
               {pathway === "personal" && <>
-                <label>Province or region<select value={region??""} onChange={event=>update({region:event.target.value||undefined})}>
+                <label>Province or region<ThemeSelect value={region??""} onChange={event=>update({region:event.target.value||undefined})}>
                   <option value="">All regions</option>{["Punjab","Sindh","Khyber Pakhtunkhwa","Balochistan","Islamabad Capital Territory","Gilgit-Baltistan","Azad Jammu and Kashmir"].map(value=><option key={value}>{value}</option>)}
-                </select></label>
+                </ThemeSelect></label>
                 <label>City<input defaultValue={city??""} key={city??""} maxLength={80} onBlur={event=>update({city:event.target.value.trim()||undefined})} placeholder="Any city" /></label>
               </>}
               <button type="button" className="button button--secondary" onClick={()=>update({brand:brandDraft.trim()||undefined,model:modelDraft.trim()||undefined})}>Apply brand and model</button>
-              <label>Negotiability<select value={negotiable??""} onChange={event=>update({negotiable:event.target.value||undefined})}>
+              <label>Negotiability<ThemeSelect value={negotiable??""} onChange={event=>update({negotiable:event.target.value||undefined})}>
                 <option value="">Any</option><option value="true">Negotiable</option><option value="false">Fixed price</option>
-              </select></label>
+              </ThemeSelect></label>
               <fieldset>
                 <legend>Asking price</legend>
                 <div className="reuse-price">
@@ -428,12 +435,8 @@ export function ReuseBrowser({ pathway = "professional" }: { pathway?: "professi
                 values={reuseSellerTypes}
                 onChange={(value) => update({ sellerType: value })}
               />}
-              {pathway === "professional" && <Select
-                label="Locality"
-                value={locality}
-                values={localities}
-                onChange={(value) => update({ locality: value })}
-              />}
+              <SpecificationRangeFilter facets={attributeFacets}/>
+              <div><span>Location</span><UrlLocationSelector/>{locality&&<small>Legacy locality: {locality}. Choose a geographic area to replace it.</small>}</div>
               <Select
                 label="Availability"
                 value={availability}
@@ -491,7 +494,7 @@ function Select({
   return (
     <label>
       {label}
-      <select
+      <ThemeSelect
         value={value ?? ""}
         onChange={(event) => onChange(event.target.value || undefined)}
       >
@@ -499,7 +502,7 @@ function Select({
         {values.map((item) => (
           <option key={item}>{item}</option>
         ))}
-      </select>
+      </ThemeSelect>
     </label>
   );
 }

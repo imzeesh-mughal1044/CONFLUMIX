@@ -1,0 +1,240 @@
+[
+  {
+    "file": "apps/web/src/components/account/trove-reviews-page.tsx",
+    "methods": [
+      "promptAction"
+    ],
+    "newAsyncFunctions": []
+  },
+  {
+    "file": "apps/web/src/components/account/trove-tracking-page.tsx",
+    "methods": [
+      "confirmAction"
+    ],
+    "newAsyncFunctions": []
+  },
+  {
+    "file": "apps/web/src/components/donations/donation-need-form.tsx",
+    "methods": [
+      "confirmAction"
+    ],
+    "newAsyncFunctions": [
+      "cancel"
+    ]
+  },
+  {
+    "file": "apps/web/src/components/donations/donation-resource-form.tsx",
+    "methods": [
+      "confirmAction"
+    ],
+    "newAsyncFunctions": [
+      "cancel"
+    ]
+  },
+  {
+    "file": "apps/web/src/components/donations/haven-contribution-activity.tsx",
+    "methods": [
+      "confirmAction"
+    ],
+    "newAsyncFunctions": [
+      "inline handler",
+      "inline handler"
+    ]
+  },
+  {
+    "file": "apps/web/src/components/donations/haven-need-form.tsx",
+    "methods": [
+      "confirmAction"
+    ],
+    "newAsyncFunctions": []
+  },
+  {
+    "file": "apps/web/src/components/donations/haven-needs.tsx",
+    "methods": [
+      "confirmAction"
+    ],
+    "newAsyncFunctions": []
+  },
+  {
+    "file": "apps/web/src/components/donations/organization-profile.tsx",
+    "methods": [
+      "confirmAction"
+    ],
+    "newAsyncFunctions": [
+      "inline handler"
+    ]
+  },
+  {
+    "file": "apps/web/src/components/donations/relay-haven-workspace.tsx",
+    "methods": [
+      "confirmAction"
+    ],
+    "newAsyncFunctions": [
+      "inline handler"
+    ]
+  },
+  {
+    "file": "apps/web/src/components/donations/trove-haven-workspace.tsx",
+    "methods": [
+      "confirmAction"
+    ],
+    "newAsyncFunctions": []
+  },
+  {
+    "file": "apps/web/src/components/products/product-listing-form.tsx",
+    "methods": [
+      "confirmAction"
+    ],
+    "newAsyncFunctions": [
+      "cancel"
+    ]
+  },
+  {
+    "file": "apps/web/src/components/products/trove-order-result-page.tsx",
+    "methods": [
+      "confirmAction"
+    ],
+    "newAsyncFunctions": []
+  },
+  {
+    "file": "apps/web/src/components/reuse/manage-reuse-listings.tsx",
+    "methods": [
+      "confirmAction"
+    ],
+    "newAsyncFunctions": []
+  },
+  {
+    "file": "apps/web/src/components/reuse/reuse-listing-form.tsx",
+    "methods": [
+      "confirmAction"
+    ],
+    "newAsyncFunctions": [
+      "cancel",
+      "inline handler"
+    ]
+  },
+  {
+    "file": "apps/web/src/components/reuse/reuse-orders-page.tsx",
+    "methods": [
+      "confirmAction"
+    ],
+    "newAsyncFunctions": []
+  },
+  {
+    "file": "apps/web/src/components/reuse/reuse-reservations-page.tsx",
+    "methods": [
+      "confirmAction"
+    ],
+    "newAsyncFunctions": []
+  },
+  {
+    "file": "apps/web/src/components/reuse/reuse-shipment-panel.tsx",
+    "methods": [
+      "confirmAction"
+    ],
+    "newAsyncFunctions": []
+  },
+  {
+    "file": "apps/web/src/components/seller/bulk-preview-page.tsx",
+    "methods": [
+      "showMessage",
+      "confirmAction"
+    ],
+    "newAsyncFunctions": [
+      "cancel"
+    ]
+  },
+  {
+    "file": "apps/web/src/components/seller/category-configuration-page.tsx",
+    "methods": [
+      "confirmAction"
+    ],
+    "newAsyncFunctions": [
+      "removeCustomAttribute",
+      "removeCustomCategory"
+    ]
+  },
+  {
+    "file": "apps/web/src/components/seller/frontend-test-data-page.tsx",
+    "methods": [
+      "confirmAction"
+    ],
+    "newAsyncFunctions": [
+      "inline handler"
+    ]
+  },
+  {
+    "file": "apps/web/src/components/seller/persisted-order-details-page.tsx",
+    "methods": [
+      "confirmAction",
+      "promptAction"
+    ],
+    "newAsyncFunctions": [
+      "inline handler"
+    ]
+  },
+  {
+    "file": "apps/web/src/components/seller/promotion-management-page.tsx",
+    "methods": [
+      "confirmAction"
+    ],
+    "newAsyncFunctions": []
+  },
+  {
+    "file": "apps/web/src/components/seller/seller-products-live.tsx",
+    "methods": [
+      "promptAction",
+      "confirmAction"
+    ],
+    "newAsyncFunctions": []
+  },
+  {
+    "file": "apps/web/src/components/seller/trove-feedback-page.tsx",
+    "methods": [
+      "promptAction",
+      "confirmAction"
+    ],
+    "newAsyncFunctions": []
+  },
+  {
+    "file": "apps/web/src/components/tasks/my-proposals-page.tsx",
+    "methods": [
+      "confirmAction"
+    ],
+    "newAsyncFunctions": []
+  },
+  {
+    "file": "apps/web/src/components/tasks/proposal-review-page.tsx",
+    "methods": [
+      "confirmAction"
+    ],
+    "newAsyncFunctions": []
+  },
+  {
+    "file": "apps/web/src/components/tasks/task-authoring-form.tsx",
+    "methods": [
+      "confirmAction"
+    ],
+    "newAsyncFunctions": [
+      "inline handler"
+    ]
+  },
+  {
+    "file": "apps/web/src/components/tasks/task-detail-page.tsx",
+    "methods": [
+      "confirmAction"
+    ],
+    "newAsyncFunctions": [
+      "inline handler"
+    ]
+  },
+  {
+    "file": "apps/web/src/components/tasks/task-execution-files.tsx",
+    "methods": [
+      "confirmAction"
+    ],
+    "newAsyncFunctions": [
+      "inline handler"
+    ]
+  }
+]

@@ -1,4 +1,5 @@
 "use client";
+import {ThemeSelect} from "@/components/system/theme-select";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -321,7 +322,7 @@ export function ReuseDetailPage({ itemId }: { itemId: string }) {
                 {item.sellerPathway === "personal" && <button type="button" className="button button--secondary" onClick={() => void readAuthSession().then(session => session ? setReportOpen(true) : router.push(`/auth/login?next=${encodeURIComponent(`/reuse/${item.id}`)}`))}>Report Listing</button>}
               </div>
               {reportOpen && item.sellerPathway === "personal" && <form className="reuse-community-report" onSubmit={event => {event.preventDefault();setReportBusy(true);setReportNotice("");void reportCommunityListing(item.id,reportReason,reportDetails).then(()=>{setReportNotice("Report received for review.");setReportOpen(false)}).catch(error=>setReportNotice(error instanceof Error?error.message:"Report failed.")).finally(()=>setReportBusy(false))}}>
-                <label>Reason<select value={reportReason} onChange={event=>setReportReason(event.target.value as typeof reportReason)}><option value="fraud">Fraud or scam</option><option value="misleading">Misleading information</option><option value="inappropriate">Inappropriate content</option><option value="other">Other concern</option></select></label>
+                <label>Reason<ThemeSelect value={reportReason} onChange={event=>setReportReason(event.target.value as typeof reportReason)}><option value="fraud">Fraud or scam</option><option value="misleading">Misleading information</option><option value="inappropriate">Inappropriate content</option><option value="other">Other concern</option></ThemeSelect></label>
                 <label>Details (optional)<textarea maxLength={400} value={reportDetails} onChange={event=>setReportDetails(event.target.value)} /></label>
                 <div><button type="submit" className="button button--primary" disabled={reportBusy}>{reportBusy?"Submitting…":"Submit report"}</button><button type="button" className="button button--secondary" onClick={()=>setReportOpen(false)}>Cancel</button></div>
               </form>}

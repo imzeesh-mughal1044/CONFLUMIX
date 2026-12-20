@@ -21,7 +21,7 @@ public static class UnifiedDiscoveryEndpoints
         decimal? Price,string? Seller,string? SellerHref,decimal? Quantity,string? Condition,
         decimal? Budget,string? Skill,string? WorkStyle,string? Organization,string? Unit,
         decimal? Received,decimal? Required,int Urgency,long? RatingCount,decimal? RatingAverage,
-        string? SellerLogo,bool HasVariants,decimal? VariantPriceFrom,string? Publisher,string? Deadline);
+        string? SellerLogo,bool HasVariants,decimal? VariantPriceFrom,string? Publisher,string? Deadline,Guid? LocationId=null,double? DistanceKm=null);
 
     private static async Task<IResult> References(ConflumixDatabase db,CancellationToken ct)
     {
@@ -82,11 +82,11 @@ public static class UnifiedDiscoveryEndpoints
     {
         var q=request.Query;
         string Value(string key)=>q[key].ToString().Trim();
-        var allowed=new HashSet<string>{"q","mode","category","locality","status","condition","kind","sort","min","max","page","pageSize"};
+        var allowed=new HashSet<string>{"q","mode","category","locality","locationId","status","condition","kind","sort","min","max","page","pageSize"};
         var mode=Value("mode");var sort=Value("sort");
         if(q.Any(x=>!allowed.Contains(x.Key)||x.Value.Count!=1)||q.Any(x=>x.Value.ToString().Length>120)||
             mode is not ("" or "all")&&!Modes.Contains(mode)||
-            sort is not ("" or "recommended" or "newest" or "alphabetical" or "price-low" or "price-high" or "urgency")||
+            sort is not ("" or "recommended" or "newest" or "alphabetical" or "price-low" or "price-high" or "urgency" or "distance")||
             Value("kind") is not ("" or "need"))return Results.BadRequest(new{error="Invalid discovery filters. Resource offers are available in HAVEN resource discovery."});
         int page=1,size=24;
         if(q.ContainsKey("page")&&(!int.TryParse(Value("page"),out page)||page<1||page>10000)||
@@ -95,6 +95,14 @@ public static class UnifiedDiscoveryEndpoints
         if(q.ContainsKey("min")){if(!decimal.TryParse(Value("min"),NumberStyles.Number,CultureInfo.InvariantCulture,out var n)||n<0)return Results.BadRequest();min=n;}
         if(q.ContainsKey("max")){if(!decimal.TryParse(Value("max"),NumberStyles.Number,CultureInfo.InvariantCulture,out var n)||n<0)return Results.BadRequest();max=n;}
         if(min>max)return Results.BadRequest();
+        if(q.ContainsKey("locationId")){
+            if(db.DataSource is null)return Results.Problem(statusCode:503,title:"Location service unavailable");
+            await using var geoConnection=await db.DataSource.OpenConnectionAsync(ct);
+            await using var geoCommand=new NpgsqlCommand("SELECT 1",geoConnection);
+            if(!GeographicScope.Bind(q,geoCommand))return Results.BadRequest(new{error="Invalid location identifier."});
+            if(!await GeographicScope.Valid(geoCommand,ct))return Results.NotFound(new{error="Unknown or retired location."});
+        }
+        if(sort=="distance"&&!q.ContainsKey("locationId"))return Results.BadRequest(new{error="Choose a city, town or village before ordering by approximate distance."});
         request.HttpContext.Response.Headers.CacheControl="no-store";
         try
         {
@@ -107,6 +115,7 @@ public static class UnifiedDiscoveryEndpoints
                     var context=new DefaultHttpContext{RequestServices=request.HttpContext.RequestServices};
                     var query=new Dictionary<string,string?>{{"page",p.ToString()},{"pageSize","24"}};
                     if(Value("q").Length>0)query[source=="donations"?"search":"q"]=Value("q");
+                    if(Value("locationId").Length>0)query["locationId"]=Value("locationId");
                     if(source=="tasks")query["status"]="open";
                     context.Request.QueryString=QueryString.Create(query);
                     IResult result=source switch {
@@ -125,6 +134,12 @@ public static class UnifiedDiscoveryEndpoints
                     if(rows.Length==0||p==42)throw new InvalidOperationException("Discovery changed while loading. Retry the search.");
                 }
             }
+            if(sort=="distance"){
+                await using var distanceConnection=await db.DataSource!.OpenConnectionAsync(ct);
+                var points=await GeographicDistance.Orderable(distanceConnection,Guid.Parse(Value("locationId")),all,ct);
+                if(points is null)return Results.BadRequest(new{error="Choose a city, town or village with published coordinates for approximate straight-line ordering. Broad administrative scopes still support normal filtering."});
+                all=points.ToList();
+            }
             var categories=all.Select(x=>x.Category).Where(x=>x.Length>0).Distinct().Order(StringComparer.OrdinalIgnoreCase).ToArray();
             var localities=all.Select(x=>x.Locality).Where(x=>x.Length>0).Distinct().Order(StringComparer.OrdinalIgnoreCase).ToArray();
             var rowsFiltered=all.Where(x=>(Value("category")==""||x.Category==Value("category"))&&
@@ -134,6 +149,7 @@ public static class UnifiedDiscoveryEndpoints
                 (Value("kind")==""||x.Mode=="donations")&&
                 (!min.HasValue||(x.Price??x.Budget)>=min)&&(!max.HasValue||(x.Price??x.Budget)<=max));
             var sorted=sort switch {
+                "distance"=>rowsFiltered.OrderBy(x=>x.DistanceKm??double.PositiveInfinity),
                 "alphabetical"=>rowsFiltered.OrderBy(x=>x.Title,StringComparer.OrdinalIgnoreCase),
                 "price-low"=>rowsFiltered.OrderBy(x=>x.Price??x.Budget??decimal.MaxValue),
                 "price-high"=>rowsFiltered.OrderByDescending(x=>x.Price??x.Budget??decimal.MinValue),
@@ -141,6 +157,7 @@ public static class UnifiedDiscoveryEndpoints
                 _=>rowsFiltered.OrderByDescending(x=>x.CreatedAt)};
             var ordered=sorted.ThenBy(x=>x.Mode,StringComparer.Ordinal).ThenBy(x=>x.Id,StringComparer.Ordinal).ToArray();
             return Results.Ok(new{items=ordered.Skip((page-1)*size).Take(size),total=ordered.Length,categories,localities,page,pageSize=size,
+                distanceDefinition=sort=="distance"?"Approximate straight-line distance between recorded settlement points, not travel or address distance. Broad, missing and remote locations are unranked.":null,
                 scope="Public TROVE products, RELAY listings, open FORGE tasks and HAVEN needs. Resource offers use HAVEN resource discovery."});
         }
         catch(InvalidOperationException error){return Results.Problem(statusCode:503,title:"Unified discovery unavailable",detail:error.Message);}

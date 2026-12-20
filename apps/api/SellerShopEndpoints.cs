@@ -279,10 +279,11 @@ public static class SellerShopEndpoints
         if (database.DataSource is null) return Unavailable();
         if (!ValidStoreUpdate(input)) return Results.BadRequest(new { error = "Invalid store information." });
         await using var connection = await database.DataSource.OpenConnectionAsync(cancellationToken);
+        if(await GeographicSelection.Validate(connection,null,input.LocationId,cancellationToken) is {} geoError)return Results.BadRequest(new{error=geoError});
         await using var command = connection.CreateCommand();
         command.CommandText = """
             UPDATE app.store AS store
-            SET name = @name, description = @description, public_contact = @public_contact,
+            SET location_id=CASE WHEN @changeGeography THEN @geography ELSE store.location_id END,name = @name, description = @description, public_contact = @public_contact,
                 store_address = @store_address, return_policy = @return_policy,
                 delivery_options = @delivery_options, payment_method = @payment_method,
                 updated_at = now()
@@ -297,6 +298,7 @@ public static class SellerShopEndpoints
             """;
         command.Parameters.AddWithValue("user_id", profile.AccountId);
         command.Parameters.AddWithValue("mode", mode);
+        GeographicSelection.Bind(command,input.LocationId,input.ClearLocation);
         command.Parameters.AddWithValue("name", input.Name.Trim());
         command.Parameters.AddWithValue("description", (object?)input.Description?.Trim() ?? DBNull.Value);
         command.Parameters.AddWithValue("public_contact", (object?)input.PublicContact?.Trim() ?? DBNull.Value);
@@ -520,7 +522,7 @@ public static class SellerShopEndpoints
             SELECT store.id, store.name, store.slug, store.description,
                    store.public_contact, store.store_address, store.delivery_options,
                    store.payment_method, store.return_policy, store.status,
-                   store.created_at, store.updated_at, logo.object_path, banner.object_path
+                   store.created_at, store.updated_at, logo.object_path, banner.object_path,store.location_id
             FROM app.store AS store
             JOIN app.seller_profile AS seller ON seller.id = store.seller_profile_id
             LEFT JOIN app.uploaded_asset AS logo ON logo.id = store.logo_asset_id
@@ -543,7 +545,7 @@ public static class SellerShopEndpoints
             reader.IsDBNull(8) ? null : reader.GetString(8), reader.GetString(9),
             reader.GetDateTime(10), reader.GetDateTime(11),
             reader.IsDBNull(12) ? null : reader.GetString(12),
-            reader.IsDBNull(13) ? null : reader.GetString(13));
+            reader.IsDBNull(13) ? null : reader.GetString(13),reader.IsDBNull(14)?null:reader.GetGuid(14));
     }
 
     private static async Task<Guid?> LockOwnStore(NpgsqlConnection connection, NpgsqlTransaction transaction,
@@ -598,13 +600,13 @@ public static class SellerShopEndpoints
 }
 
 public sealed record StoreUpdate(string Name, string? Description, string? PublicContact,
-    string? StoreAddress, string[]? DeliveryOptions, string? PaymentMethod, string? ReturnPolicy);
+    string? StoreAddress, string[]? DeliveryOptions, string? PaymentMethod, string? ReturnPolicy,Guid? LocationId=null,bool ClearLocation=false);
 public sealed record SectionNameInput(string? Name);
 public sealed record StoreMediaInput(string Kind, string ObjectPath);
 public sealed record SectionOrderInput(Guid[]? OrderedIds);
 public sealed record StoreDto(Guid Id, string Name, string Slug, string? Description,
     string? PublicContact, string? StoreAddress, string[] DeliveryOptions,
     string? PaymentMethod, string? ReturnPolicy, string Status,
-    DateTime CreatedAt, DateTime UpdatedAt, string? LogoPath, string? BannerPath);
+    DateTime CreatedAt, DateTime UpdatedAt, string? LogoPath, string? BannerPath,Guid? LocationId=null);
 public sealed record ShopSectionDto(Guid Id, Guid StoreId, string Name, int Order,
     DateTime CreatedAt, DateTime UpdatedAt);

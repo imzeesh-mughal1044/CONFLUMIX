@@ -1,3 +1,4 @@
+from .geography import geographic_labels
 """DON-02: available listing frequency, never donations delivered or impact."""
 import numpy as np
 import pandas as pd
@@ -25,6 +26,7 @@ def resource_analysis(payload: ResourceAnalysisRequest) -> dict:
         frame = frame.drop_duplicates("id")
     for key, fallback in [("category", "Uncategorized"), ("locality", "Unknown"), ("unit", "unknown"), ("condition", "unknown")]:
         frame[key] = frame[key].fillna("").astype(str).str.strip().str.replace(r"\s+", " ", regex=True).replace("", fallback)
+    frame["locality"] = geographic_labels(frame)
     quality["unknownLocalities"] = int(frame["locality"].eq("Unknown").sum())
     total = len(frame)
     # Normalize casing for grouping, while preserving the first recorded display label.
