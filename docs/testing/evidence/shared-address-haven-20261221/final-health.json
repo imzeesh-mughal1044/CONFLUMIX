@@ -1,0 +1,32 @@
+[
+  {
+    "url": "http://localhost:3000/account/settings",
+    "status": 200,
+    "seconds": 0.35
+  },
+  {
+    "url": "http://localhost:5000/health",
+    "status": 200,
+    "seconds": 0.094
+  },
+  {
+    "url": "http://localhost:8000/health",
+    "status": 200,
+    "seconds": 2.199
+  },
+  {
+    "url": "http://localhost:5000/health/db",
+    "status": 200,
+    "seconds": 0.167
+  },
+  {
+    "url": "http://localhost:5000/health/db",
+    "status": 200,
+    "seconds": 0.136
+  },
+  {
+    "url": "http://localhost:5000/health/db",
+    "status": 200,
+    "seconds": 0.121
+  }
+]

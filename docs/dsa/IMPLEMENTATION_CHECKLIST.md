@@ -184,3 +184,7 @@ Task 3 implements actual role/assignment validation, existing indexed task/propo
 Participant-scoped handover, partial receipt, net stock release and descriptive impact analytics now use persisted SQL/API/Python/UI contracts. Receipt is recipient-confirmed and separate from dispatch, allocation, sponsorship funding and Sandbox money. Preserve source ownership, professional/community isolation, private arrangements, exact idempotent quantities and the existing shared payment/shipping engines. Approved migrations 20261219190903 and 20261219192431 are applied; do not replay preparation SQL. The latter protects the meaning of earlier receipts after partial cancellation.
 
 [Implementation, schema, formulas, tests and limits](../../docs/database/BE_DON_09_10_VERIFICATION.md). [Final manual acceptance reference](../../docs/testing/HAVEN_FINAL_ACCEPTANCE_CHECKLIST.md).
+
+## 2026-12-20 — HAVEN final acceptance regression
+
+Deterministic opportunity ownership/workspace isolation, available1 against remaining8, over-request rejection and unchanged genuine match eligibility passed. All36 workspace/predicate/filter checks,63 contribution policy assertions and165 authenticated contributor checks passed; no ranking weight, score or algorithm changed. Readable presentation resolves existing public metadata rather than hardcoded ID maps. See [final evidence](../testing/HAVEN_AUTONOMOUS_FINAL_ACCEPTANCE.md).

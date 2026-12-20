@@ -1,0 +1,25 @@
+{
+  "checks": [
+    "One page heading",
+    "Duplicate analytics removed from history",
+    "actual no overflow 1920",
+    "actual no overflow 1440",
+    "actual no overflow 1024",
+    "actual no overflow 768",
+    "actual no overflow 390",
+    "controlled-populated no overflow 1920",
+    "controlled-populated no overflow 1440",
+    "controlled-populated no overflow 1024",
+    "controlled-populated no overflow 768",
+    "controlled-populated no overflow 390",
+    "Search filters financial history",
+    "Status filter preserves matching record",
+    "Empty state contains no fabricated records",
+    "Unavailable state offers recovery",
+    "Unavailable activity is not shown as zero summary",
+    "Loading state remains distinct",
+    "No browser runtime errors"
+  ],
+  "errors": [],
+  "controlledStatesPersisted": false
+}

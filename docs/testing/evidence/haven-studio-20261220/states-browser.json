@@ -1,0 +1,126 @@
+{
+  "checks": [
+    {
+      "state": "error",
+      "route": "claims",
+      "width": 1920,
+      "overflow": false
+    },
+    {
+      "state": "error",
+      "route": "claims",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "state": "error",
+      "route": "claims",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "state": "error",
+      "route": "claims",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "state": "error",
+      "route": "claims",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "state": "error",
+      "route": "contributions",
+      "width": 1920,
+      "overflow": false
+    },
+    {
+      "state": "error",
+      "route": "contributions",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "state": "error",
+      "route": "contributions",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "state": "error",
+      "route": "contributions",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "state": "error",
+      "route": "contributions",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "state": "loading",
+      "route": "claims",
+      "width": 1920,
+      "overflow": false
+    },
+    {
+      "state": "loading",
+      "route": "claims",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "state": "loading",
+      "route": "claims",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "state": "loading",
+      "route": "claims",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "state": "loading",
+      "route": "claims",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "state": "loading",
+      "route": "contributions",
+      "width": 1920,
+      "overflow": false
+    },
+    {
+      "state": "loading",
+      "route": "contributions",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "state": "loading",
+      "route": "contributions",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "state": "loading",
+      "route": "contributions",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "state": "loading",
+      "route": "contributions",
+      "width": 390,
+      "overflow": false
+    }
+  ],
+  "errors": [],
+  "coverage": "Browser response fixtures only; no persisted records."
+}

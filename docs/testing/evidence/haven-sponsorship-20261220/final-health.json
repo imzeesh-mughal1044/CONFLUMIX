@@ -1,0 +1,32 @@
+[
+  {
+    "url": "http://localhost:3000/auth/login",
+    "status": 200,
+    "seconds": 0.437
+  },
+  {
+    "url": "http://localhost:5000/health",
+    "status": 200,
+    "seconds": 0.037
+  },
+  {
+    "url": "http://localhost:8000/health",
+    "status": 200,
+    "seconds": 2.236
+  },
+  {
+    "url": "http://localhost:5000/health/db",
+    "status": 200,
+    "seconds": 0.762
+  },
+  {
+    "url": "http://localhost:5000/health/db",
+    "status": 200,
+    "seconds": 0.103
+  },
+  {
+    "url": "http://localhost:5000/health/db",
+    "status": 200,
+    "seconds": 0.121
+  }
+]

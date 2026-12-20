@@ -188,3 +188,8 @@ The lead subsequently approved independent TROVE/RELAY category/specification/co
 
 
 2026-12-18 DON-07 presentation follow-up: scoped need-detail layout and responsive/readability changes; existing ownership, lifecycle, schema and analytics contracts retained. Verification and live-record access limitation are in the latest `workflow.md` entry.
+
+
+## 2026-12-20 - HAVEN need UI refinement
+
+Authoring no longer requires an explicit draft before choosing supporting documents. Existing direct-publication and private-document APIs are reused; no schema, policy, migration or genuine record changed. [Verification and coverage limits](../testing/HAVEN_NEED_UI_REFINEMENT_20261220.md).

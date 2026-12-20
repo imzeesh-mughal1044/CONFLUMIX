@@ -111,3 +111,8 @@ valid-token `200`. Supply tokens at runtime; do not commit them.
 
 Use Windows PowerShell, macOS, or Linux with the .NET 10 SDK. Do not add WSL-only
 paths, shell scripts, or machine-specific configuration.
+
+
+### 2026-12-21 - Confirmed Safepay metadata initialization fix
+
+The provider initialization cause is now confirmed and corrected: unsupported metadata keys. Real corrected setup returned 201 and an unpaid hosted URL. Existing unresolved contributions were not reset. [Follow-up evidence](../../docs/testing/HAVEN_FINANCIAL_PROVIDER_METADATA_FIX_20261221.md).

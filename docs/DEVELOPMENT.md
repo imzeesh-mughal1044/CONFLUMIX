@@ -1,5 +1,10 @@
 # Local Development Setup
 
+## Database startup stabilization (20 December 2026)
+
+On the next normal startup, `npm run dev` uses the bounded foreground API launcher. Reuse healthy listeners; do not start duplicates. API-only startup: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Start-ConflumixApi.ps1`; add `-ValidateOnly` for non-secret settings. The existing session5432 endpoint, restricted login and TLS are retained, with maximum4 connections, minimum0 and idle lifetime30s. User Secrets and hosted configuration are unchanged. Ad-hoc `dotnet run` bypasses this bound unless equivalent approved configuration is supplied. Coordinate all API instance budgets with Faria/lead before deployment. [Root cause and verification](testing/DATABASE_CONNECTIVITY_STABILIZATION_20261220.md).
+
+
 ## BE-DON-01 local acceptance (2026-12-18)
 
 Migration `20261218054915_haven_organization_profiles` was explicitly approved and applied; do not replay the historical `BE_DON_01_PENDING.sql`. Use `tests/integration/haven-organization-live.py` only under an authorized bounded-data plan with guarded cleanup, followed by `tests/frontend/haven-organization-live.mjs`. Set `CONFLUMIX_DEMO_DIR` to the existing approved test configuration. `dotnet run --project tests/backend/HavenProfileRules.Tests -- --database` runs restricted-login checks against labelled fixtures; `--analytics-database` tests actual extraction/Python using rolled-back operational rows. Pre-migration tests are historical and intentionally expect absent schema. Keep FastAPI internal and follow port ownership/cleanup rules. [Full contract and manual URLs](database/BE_DON_01_VERIFICATION.md).

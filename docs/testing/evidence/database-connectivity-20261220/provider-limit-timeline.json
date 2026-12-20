@@ -1,0 +1,29 @@
+{
+  "result": [
+    {
+      "minute": "2026-12-20T13:20:00",
+      "mode": "proxy",
+      "rejected_connections": 10
+    },
+    {
+      "minute": "2026-12-20T13:20:00",
+      "mode": "session",
+      "rejected_connections": 25
+    },
+    {
+      "minute": "2026-12-20T13:21:00",
+      "mode": "session",
+      "rejected_connections": 1
+    },
+    {
+      "minute": "2026-12-20T13:33:00",
+      "mode": "session",
+      "rejected_connections": 6
+    },
+    {
+      "minute": "2026-12-20T13:33:00",
+      "mode": "proxy",
+      "rejected_connections": 3
+    }
+  ]
+}

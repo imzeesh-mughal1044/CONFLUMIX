@@ -1,0 +1,73 @@
+PASS direct_money uncommitted fixture
+PASS direct_money foreign checkout denied
+PASS direct_money authorized checkout preparation
+PASS direct_money concurrent initializing attempt cannot duplicate
+PASS direct_money authoritative provider minor amount
+PASS direct_money checkout resumes persisted tracker
+PASS direct_money hosted checkout URL
+PASS direct_money simulated reporter amount/currency
+PASS trove_seller uncommitted fixture
+PASS trove_seller foreign checkout denied
+PASS trove_seller authorized checkout preparation
+PASS trove_seller concurrent initializing attempt cannot duplicate
+PASS trove_seller authoritative provider minor amount
+PASS trove_seller checkout resumes persisted tracker
+PASS trove_seller hosted checkout URL
+PASS trove_seller simulated reporter amount/currency
+DEPENDENCY: no eligible existing reuse_seller source for rollback checkout; policy/transport covered.
+PASS forge_publisher uncommitted fixture
+PASS forge_publisher foreign checkout denied
+PASS forge_publisher authorized checkout preparation
+PASS forge_publisher concurrent initializing attempt cannot duplicate
+PASS forge_publisher authoritative provider minor amount
+PASS forge_publisher checkout resumes persisted tracker
+PASS forge_publisher hosted checkout URL
+PASS forge_publisher simulated reporter amount/currency
+DEPENDENCY: no eligible existing forge_solver source for rollback checkout; policy/transport covered.
+PASS direct_money reporter outcome: TRACKER_ENDED
+PASS direct_money reporter outcome: TRACKER_STARTED
+PASS direct_money reporter outcome: TRACKER_CANCELLED
+PASS direct_money reporter outcome: TRACKER_EXPIRED
+PASS direct_money reporter outcome: TRACKER_VOIDED
+PASS direct_money reporter outcome: UNKNOWN
+PASS direct_money interrupted known tracker can recover pending
+PASS direct_money amount/currency/reference mismatch quarantined
+PASS direct_money late successful old tracker quarantined
+PASS trove_seller reporter outcome: TRACKER_ENDED
+PASS trove_seller reporter outcome: TRACKER_STARTED
+PASS trove_seller reporter outcome: TRACKER_CANCELLED
+PASS trove_seller reporter outcome: TRACKER_EXPIRED
+PASS trove_seller reporter outcome: TRACKER_VOIDED
+PASS trove_seller reporter outcome: UNKNOWN
+PASS trove_seller interrupted known tracker can recover pending
+PASS trove_seller amount/currency/reference mismatch quarantined
+PASS trove_seller late successful old tracker quarantined
+PASS reuse_seller reporter outcome: TRACKER_ENDED
+PASS reuse_seller reporter outcome: TRACKER_STARTED
+PASS reuse_seller reporter outcome: TRACKER_CANCELLED
+PASS reuse_seller reporter outcome: TRACKER_EXPIRED
+PASS reuse_seller reporter outcome: TRACKER_VOIDED
+PASS reuse_seller reporter outcome: UNKNOWN
+PASS reuse_seller interrupted known tracker can recover pending
+PASS reuse_seller amount/currency/reference mismatch quarantined
+PASS reuse_seller late successful old tracker quarantined
+PASS forge_publisher reporter outcome: TRACKER_ENDED
+PASS forge_publisher reporter outcome: TRACKER_STARTED
+PASS forge_publisher reporter outcome: TRACKER_CANCELLED
+PASS forge_publisher reporter outcome: TRACKER_EXPIRED
+PASS forge_publisher reporter outcome: TRACKER_VOIDED
+PASS forge_publisher reporter outcome: UNKNOWN
+PASS forge_publisher interrupted known tracker can recover pending
+PASS forge_publisher amount/currency/reference mismatch quarantined
+PASS forge_publisher late successful old tracker quarantined
+PASS forge_solver reporter outcome: TRACKER_ENDED
+PASS forge_solver reporter outcome: TRACKER_STARTED
+PASS forge_solver reporter outcome: TRACKER_CANCELLED
+PASS forge_solver reporter outcome: TRACKER_EXPIRED
+PASS forge_solver reporter outcome: TRACKER_VOIDED
+PASS forge_solver reporter outcome: UNKNOWN
+PASS forge_solver interrupted known tracker can recover pending
+PASS forge_solver amount/currency/reference mismatch quarantined
+PASS forge_solver late successful old tracker quarantined
+PASS simulated provider initialization failure propagates
+PASS 70 financial stabilization checks. All database fixtures rolled back; all provider requests simulated.

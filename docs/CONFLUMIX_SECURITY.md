@@ -1787,3 +1787,65 @@ FORGE–HAVEN enforces actual completed owner/solver assignment eligibility and 
 Participant-scoped handover, partial receipt, net stock release and descriptive impact analytics now use persisted SQL/API/Python/UI contracts. Receipt is recipient-confirmed and separate from dispatch, allocation, sponsorship funding and Sandbox money. Preserve source ownership, professional/community isolation, private arrangements, exact idempotent quantities and the existing shared payment/shipping engines. Approved migrations 20261219190903 and 20261219192431 are applied; do not replay preparation SQL. The latter protects the meaning of earlier receipts after partial cancellation.
 
 [Implementation, schema, formulas, tests and limits](../docs/database/BE_DON_09_10_VERIFICATION.md). [Final manual acceptance reference](../docs/testing/HAVEN_FINAL_ACCEPTANCE_CHECKLIST.md).
+
+
+## 2026-12-20 - HAVEN need UI refinement
+
+Queued need documents remain browser File objects until explicit save/publication. Existing owner authentication, MIME/signature/size/count validation and private Storage authorization remain authoritative. Controlled browser writes are intercepted; no genuine records, permissions or payments changed. [Verification and coverage limits](testing/HAVEN_NEED_UI_REFINEMENT_20261220.md).
+
+
+## 2026-12-20 - TROVE matched HAVEN needs UI
+
+Matched-page presentation preserves actor/mode isolation, server media URLs, eligibility/freshness/decision gates and explicit sponsorship consent. Browser mutation checks are intercepted; no genuine consent, contribution, inventory or payment writes. [Verification and limits](testing/TROVE_HAVEN_MATCHED_UI_20261220.md).
+
+
+## 2026-12-20 - Community RELAY HAVEN acceptance
+
+Community acceptance retained direct owner authorization, private product-media delivery and professional/community workspace isolation. The additive HAVEN sellingMode read field exposes no owner identifier. No grants, migrations or payment changes; demonstration media was uploaded using the owner session, never privileged insertion. [Evidence and coverage limits](testing/HAVEN_COMMUNITY_DEMO_ACCEPTANCE_20261220.md).
+
+
+## 2026-12-20 - Contributor-safe HAVEN matching navigation
+
+Community My Listings now provides View Matched HAVEN Needs for active/available personal listings. Public need details preserve an allowlisted contributor workspace/listing/opportunity and return to community, professional RELAY, TROVE or donor matching; organization management remains protected. API ownership/mode guards, notifications, matching scores, analytical formulas, records and payments are unchanged. [Root cause, changed files and verification](testing/HAVEN_COMMUNITY_MATCHING_NAVIGATION_20261220.md).
+
+
+## 2026-12-20 — HAVEN premium presentation refinement
+
+HAVEN presentation uses labelled public catalogue metadata, not seller-private metadata or direct business-table reads. Public-only display caches contain no account/organization-private responses. Contributor ownership/workspace and organization-management authorization remain server-enforced. No application writes, migrations or payments were authorized for this UI pass. Evidence/limits: `testing/HAVEN_PREMIUM_UI_UX_REFINEMENT.md`.
+
+## 2026-12-20 — HAVEN final local acceptance checkpoint
+
+All165 authenticated contributor isolation checks and15 final read/preview-only checks passed, including absent FORGE role403, own community opportunity, quantity1 maximum, wrong owner/workspace denial and protected organization management after cleanup. Exact synthetic receipts/intent/organization and related notices were removed without permission/trigger changes; protected-row fingerprints matched. No payment, migration or Git operation was performed. Production dependency audit reports11 affected dependencies (8 moderate/3 high); framework upgrade remains unapproved, deployment relevance and official advisories are recorded in [the final report](testing/HAVEN_AUTONOMOUS_FINAL_ACCEPTANCE.md). Local successful health is not uninterrupted production acceptance.
+
+### 2026-12-20 — requested HAVEN acceptance continuation
+
+Continuation: actual ordinary-account browser access confirmed an omitted Studio gate on Organization Contributions. Recipient content now mounts inside existing OrganizationShell/OrganizationGate; backend ownership restrictions were already enforced and remain unchanged. Controlled recipient tests explicitly supply an eligible organization, rather than relying on ungated UI.
+
+
+### 2026-12-20 — Organization Studio analytical and interface correction
+
+Claims presentation now uses the existing completion/eligibility gate. Actual ordinary-account browser checks and scoped authenticated isolation reads preserve ownership/role controls; no permissions or records changed. [Evidence and screenshots](testing/ORG_STUDIO_ANALYTICS_UI_CORRECTION_20261220.md).
+
+
+### 2026-12-20 — Database connectivity stabilization
+
+Connectivity correction preserves restricted login, TLS, reset-on-close and transaction-local actor context. Three cancellation/disposal probes cleared context; no owner connection, permission change, session termination, migration, payment or frontend change. Sanitized evidence only. [Evidence and shared-owner handover](testing/DATABASE_CONNECTIVITY_STABILIZATION_20261220.md).
+
+### 2026-12-20 — Sponsorship participation button correction
+
+Participation correction moves an existing transaction-local server context before row locking; it changes no roles, grants or RLS policies. Authenticated ownership, mode isolation, explicit consent, fingerprint, RELAY version and current supply/delivery checks remain. Genuine demonstration consent was not submitted; only bounded copies were used. See [targeted evidence](testing/HAVEN_SPONSORSHIP_PARTICIPATION_FIX_20261220.md).
+
+
+### 2026-12-21 - Shared address / HAVEN delivery consent correction
+
+Address return links accept only the canonical local HAVEN contributions path with a valid sponsorship UUID and delivery-consent marker. No automatic address selection or recipient consent. Existing owner-only address operations remain enforced; archived addresses cannot be newly approved for sponsorship delivery. Foreign-address denial and archival tests passed; temporary rows removed. See [evidence and limitations](testing/SHARED_ADDRESS_HAVEN_FIX_20261221.md).
+
+
+### 2026-12-21 - HAVEN financial payment correction
+
+Financial payment correction retains ownership/workspace checks, explicit consent snapshots, authoritative amount/currency, immutable database guards and no duplicate tracker setup during initialization. Unknown/mismatched outcomes remain unresolved. Logs record contribution ID/failure type/HTTP status without secrets or payment payloads. Temporary test financial rows rolled back. [Verification](testing/HAVEN_FINANCIAL_PAYMENT_FINAL_CORRECTION.md).
+
+
+### 2026-12-21 - Confirmed Safepay metadata initialization fix
+
+Real lead-approved diagnostic isolated HTTP 500 `unsupported meta key contribution_id`. SafepaySandboxClient now sends only source=hosted and order_id=<subject UUID> for all modes, preserving domain identity and tracker-based dispatch. One explicitly approved corrected request returned real setup 201, checkout authentication 200 and reporter TRACKER_STARTED for PKR 100; no card entry/payment. All three original contributions remain unchanged/unresolved, and Phase B remains confirmed. [Root cause, evidence and recovery boundary](testing/HAVEN_FINANCIAL_PROVIDER_METADATA_FIX_20261221.md).

@@ -1,0 +1,64 @@
+{
+  "checks": [
+    {
+      "route": "needs",
+      "width": 1920,
+      "friendlyError": true
+    },
+    {
+      "route": "needs",
+      "width": 1440,
+      "friendlyError": true
+    },
+    {
+      "route": "needs",
+      "width": 1024,
+      "friendlyError": true
+    },
+    {
+      "route": "needs",
+      "width": 768,
+      "friendlyError": true
+    },
+    {
+      "route": "needs",
+      "width": 390,
+      "friendlyError": true
+    },
+    {
+      "route": "needs",
+      "retryRecovery": true
+    },
+    {
+      "route": "matching",
+      "width": 1920,
+      "friendlyError": true
+    },
+    {
+      "route": "matching",
+      "width": 1440,
+      "friendlyError": true
+    },
+    {
+      "route": "matching",
+      "width": 1024,
+      "friendlyError": true
+    },
+    {
+      "route": "matching",
+      "width": 768,
+      "friendlyError": true
+    },
+    {
+      "route": "matching",
+      "width": 390,
+      "friendlyError": true
+    },
+    {
+      "route": "matching",
+      "retryRecovery": true
+    }
+  ],
+  "errors": [],
+  "coverage": "Controlled analytical error/retry responses only."
+}

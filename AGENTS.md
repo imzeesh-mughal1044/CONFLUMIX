@@ -343,3 +343,8 @@ Participant-scoped handover, partial receipt, net stock release and descriptive 
 ## 2026-12-20 - HAVEN final cleanup acceptance
 
 BE-DON-09/10 temporary acceptance fixtures are removed and their manifest marked cleaned. Preserve all six published skill.learn1603 demonstration needs and genuine marketplace/payment records. Do not replay the completed live fixture session. Both exact approved receipt migrations remain applied; no replay or permission change occurred. Genuine empty/populated analytics, source isolation and104 post-cleanup browser assertions passed. [Final evidence](docs/testing/HAVEN_FINAL_ACCEPTANCE_CHECKLIST.md). Existing broader platform advisories remain documented separately.
+
+
+### 2026-12-20 — Database connectivity stabilization
+
+Normal Windows `npm run dev` now routes only the API through scripts/Start-ConflumixApi.ps1 -Foreground. The launcher explicitly serializes the existing restricted session5432 connection with a four-connection local pool, minimum0 and idle expiry30s. Stored secrets/hosted limits/roles are unchanged. The old claimed6543 override was ineffective because of the PowerShell IDictionary property adapter. Do not restore raw unbounded API startup or silently switch topology; coordinate replica budgets with Faria/lead. [Evidence and shared-owner handover](docs/testing/DATABASE_CONNECTIVITY_STABILIZATION_20261220.md).

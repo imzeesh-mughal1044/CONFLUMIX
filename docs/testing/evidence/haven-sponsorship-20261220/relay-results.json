@@ -1,0 +1,62 @@
+{
+  "checks": [
+    "relay explicit unchecked consent",
+    "relay page no overflow 1920",
+    "relay dialog no overflow 1920",
+    "relay page no overflow 1440",
+    "relay dialog no overflow 1440",
+    "relay page no overflow 1024",
+    "relay dialog no overflow 1024",
+    "relay page no overflow 768",
+    "relay dialog no overflow 768",
+    "relay page no overflow 390",
+    "relay dialog no overflow 390",
+    "relay loading locks navigation",
+    "relay failed request visible inside dialog",
+    "relay repeated submit sends one request",
+    "relay actual fixture success feedback",
+    "relay actual fixture consent persists on browser refresh 0",
+    "relay actual fixture success feedback",
+    "relay actual fixture consent persists on browser refresh 1",
+    "No browser runtime errors"
+  ],
+  "requests": [
+    {
+      "mode": "relay",
+      "path": "/api/haven/relay/opportunities/b9826169-a0f8-4d10-b6ca-8c794e57742d/sponsorship",
+      "controlled": true,
+      "body": {
+        "enabled": true,
+        "quantity": 1,
+        "fingerprint": "a4a01be66b0f9677c38a51506e7eec33aca9761232e0b0eec3edd96fd63a3925",
+        "listingVersion": 2,
+        "consent": true
+      }
+    },
+    {
+      "mode": "relay",
+      "path": "/api/haven/relay/opportunities/b9826169-a0f8-4d10-b6ca-8c794e57742d/sponsorship",
+      "controlled": false,
+      "body": {
+        "enabled": true,
+        "quantity": 1,
+        "fingerprint": "a4a01be66b0f9677c38a51506e7eec33aca9761232e0b0eec3edd96fd63a3925",
+        "listingVersion": 2,
+        "consent": true
+      }
+    },
+    {
+      "mode": "relay",
+      "path": "/api/haven/relay/opportunities/b9826169-a0f8-4d10-b6ca-8c794e57742d/sponsorship",
+      "controlled": false,
+      "body": {
+        "enabled": false,
+        "quantity": 1,
+        "fingerprint": "a4a01be66b0f9677c38a51506e7eec33aca9761232e0b0eec3edd96fd63a3925",
+        "listingVersion": 2,
+        "consent": true
+      }
+    }
+  ],
+  "errors": []
+}

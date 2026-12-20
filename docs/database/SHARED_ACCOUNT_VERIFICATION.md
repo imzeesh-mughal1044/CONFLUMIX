@@ -113,3 +113,13 @@ HAVEN analytics recovery introduces no SQL or migration. Read-only tracing of th
 ## Complete integration verification (2026-12-19)
 
 76 read-only shared checks pass, including publication-filter fixture and existing need match. Relevant visible-scope duplicate groups are zero. Archive column absent; prepared migration remains unapplied. See [complete regression report](../testing/COMPLETE_INTEGRATION_REGRESSION_20261219.md).
+
+
+### 2026-12-21 - Shared address / HAVEN delivery consent correction
+
+Targeted shared-address verification passed ownership, stale-version, input validation, sole-default and archive checks. Existing hosted archive support was reused; no migration applied. Two bounded temporary addresses were archived and removed through guarded exact-ID cleanup. Genuine sponsorship A7609F56 remains Requested/version 1 with no delivery snapshot and no recipient address configured. See [verification](../testing/SHARED_ADDRESS_HAVEN_FIX_20261221.md).
+
+
+### 2026-12-21 - HAVEN financial payment correction
+
+HAVEN payment runtime correction adds no schema, grants, policies or migration. Restricted-runtime rollback fixtures tested payment preparation, same-tracker resume and duplicate initializing denial; original financial snapshots remain unchanged. Shared address and archive contracts retained. [Verification](../testing/HAVEN_FINANCIAL_PAYMENT_FINAL_CORRECTION.md).

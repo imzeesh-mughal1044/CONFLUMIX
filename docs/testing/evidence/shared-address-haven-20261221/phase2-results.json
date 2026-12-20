@@ -1,0 +1,29 @@
+{
+  "checks": [
+    "Address and explicit default persist after refresh",
+    "Edit persists after refresh",
+    "Return reopens same request without selecting an address",
+    "Return requires fresh explicit recipient consent",
+    "Selecting address alone does not consent",
+    "Address plus consent prepares confirmation; never submitted",
+    "ready-consent no page overflow 1440",
+    "ready-consent no content overflow 1440",
+    "ready-consent no page overflow 1024",
+    "ready-consent no content overflow 1024",
+    "ready-consent no page overflow 768",
+    "ready-consent no content overflow 768",
+    "ready-consent no page overflow 390",
+    "ready-consent no content overflow 390",
+    "Saved edited/default address persists after fresh sign-in"
+  ],
+  "errors": [],
+  "writes": [
+    {
+      "path": "/api/account/addresses/a2ee86fe-eb95-4850-baba-c851c36a13a1",
+      "method": "PUT"
+    }
+  ],
+  "controlledRecipient": true,
+  "controlledCheckoutQuotes": true,
+  "genuineConsentSubmitted": false
+}

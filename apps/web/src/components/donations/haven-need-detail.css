@@ -1,0 +1,95 @@
+/* Public need detail only. Keep Studio, discovery and chart geometry unchanged. */
+.haven-need-detail--public { max-width: 1280px; margin-inline: auto; }
+.haven-need-detail--public > p:first-child { margin: 0 0 20px; font-size: 14px; }
+.haven-need-detail--public > p:first-child a { display: inline-flex; align-items: center; min-height: 44px; }
+.haven-need-detail--public .haven-detail-header { padding: 28px 32px; border-radius: 12px 12px 0 0; border-bottom: 0; }
+.haven-need-detail--public .haven-detail-header .section-kicker { margin-top: 20px; }
+.haven-need-detail--public .haven-detail-header h1 { max-width: 38ch; font-size: clamp(28px, 2.7vw, 38px); line-height: 1.22; letter-spacing: -.025em; margin: 10px 0 12px; text-wrap: balance; }
+.haven-need-detail--public .haven-detail-subtitle { margin: 0; font-size: 15px; }
+.haven-need-detail--public .haven-need-labels span { border-radius: 6px; padding: 6px 10px; font-weight: 500; }
+.haven-need-detail--public .haven-detail-organization { padding: 20px 32px; background: var(--surface, #fff); border: 1px solid var(--border, #DDE4E5); border-top: 0; border-radius: 0 0 12px 12px; gap: 24px; }
+.haven-need-detail--public .haven-detail-organization h2 { font-size: 18px; margin: 6px 0 0; }
+.haven-need-detail--public .haven-detail-organization > div:last-child { border-left: 1px solid var(--border, #DDE4E5); padding-left: 24px; }
+.haven-need-detail--public .haven-detail-organization p { margin: 5px 0 0; font-size: 13px; }
+.haven-need-detail--public .haven-authenticity { font-size: 13px; }
+.haven-need-detail--public .haven-detail-nav { gap: 8px; margin: 20px 0; }
+.haven-need-detail--public .haven-detail-nav a { font-weight: 500; border-color: transparent; background: transparent; }
+.haven-need-detail--public .haven-detail-nav a:hover { background: var(--brand-light, #E2F0F0); }
+.haven-need-detail--public .haven-metrics { gap: 14px; margin: 0; }
+.haven-need-detail--public .haven-metrics article { padding: 18px 20px; border-radius: 10px; box-shadow: none; }
+.haven-need-detail--public .haven-metrics span { min-height: 0; margin-bottom: 8px; }
+.haven-need-detail--public .haven-metrics strong { font-size: 26px; font-variant-numeric: tabular-nums; }
+.haven-need-detail--public .haven-detail-note { margin: 16px 0 24px; padding: 14px 18px; border-radius: 0 8px 8px 0; font-size: 13px; line-height: 1.65; }
+.haven-need-detail--public .haven-detail-columns { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.haven-need-detail--public .haven-detail-columns > *,
+.haven-need-detail--public .haven-detail-sidebar > * { min-width: 0; }
+.haven-need-detail--public .haven-detail-sidebar { display: grid; gap: 24px; }
+.haven-need-detail--public .haven-panel,
+.haven-need-detail--public .haven-detail-progress { margin: 0; padding: 24px; border-radius: 12px; box-shadow: 0 2px 4px rgb(20 32 31 / 2%); }
+.haven-need-detail--public h2 { font-size: 21px; margin: 0 0 12px; letter-spacing: -.015em; }
+.haven-need-detail--public .section-kicker { font-size: 11px; letter-spacing: .12em; margin: 0 0 8px; }
+.haven-need-detail--public .haven-detail-facts { gap: 0 24px; }
+.haven-need-detail--public .haven-detail-facts > div { padding-block: 14px; }
+.haven-need-detail--public .haven-detail-facts dt { font-size: 12px; }
+.haven-need-detail--public .haven-detail-facts dd { font-size: 14px; line-height: 1.7; margin-top: 5px; }
+.haven-need-detail--public .haven-detail-marketplace { padding: 20px; margin-top: 24px; }
+.haven-need-detail--public .haven-detail-marketplace h3 { font-size: 17px; margin: 0 0 8px; }
+.haven-need-detail--public .haven-detail-marketplace p { font-size: 13px; }
+.haven-need-detail--public .haven-record-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-block: 16px; }
+.haven-need-detail--public .haven-record-summary dt { font-size: 12px; color: var(--text-secondary); }
+.haven-need-detail--public .haven-record-summary dd { margin: 4px 0 0; font-size: 16px; font-weight: 600; }
+.haven-need-detail--public .haven-need-requirements { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+.haven-need-detail--public .haven-need-requirement { padding: 14px; background: var(--surface, #fff); min-width: 0; }
+.haven-need-detail--public .haven-need-requirement h4 { margin: 0; font-size: 13px; }
+.haven-need-detail--public .haven-need-requirement p { margin: 8px 0; line-height: 1.6; }
+.haven-need-detail--public .haven-need-requirement small { font-size: 11px; color: var(--text-secondary); }
+.haven-need-detail--public .haven-detail-matching { border-top: 3px solid var(--brand); }
+.haven-need-detail--public .haven-detail-matching .haven-actions { gap: 10px; display: grid; grid-template-columns: minmax(0, 1fr); }
+.haven-need-detail--public .haven-detail-matching .button { min-height: 44px; width: 100%; font-size: 14px; text-align: center; white-space: normal; }
+.haven-need-detail--public .haven-detail-matching .haven-actions > a:not(.button) { min-height: 44px; display: flex; align-items: center; justify-content: center; font-size: 13px; }
+.haven-need-detail--public .haven-detail-matching > p:not(.section-kicker) { font-size: 13px; margin-block: 16px; line-height: 1.7; }
+.haven-need-detail--public .haven-detail-progress > p { font-size: 13px; margin-block: 12px 16px; }
+.haven-need-detail--public .haven-detail-progress .haven-chart { padding: 16px; margin-top: 20px; }
+.haven-need-detail--public .haven-detail-progress .haven-chart h3 { min-height: 0; font-size: 15px; margin: 0 0 12px; }
+.haven-need-detail--public .haven-detail-progress .haven-chart table { min-width: 0; font-size: 11px; }
+.haven-need-detail--public .haven-detail-progress .haven-chart :is(th, td) { padding: 9px 6px; }
+.haven-need-detail--public .haven-detail-progress .haven-chart :is(th, td):first-child { min-width: 0; }
+.haven-need-detail--public .haven-detail-progress > progress { max-width: none; border: 0; height: 8px; border-radius: 8px; overflow: hidden; background: var(--border); }
+.haven-need-detail--public progress::-webkit-progress-bar { background: var(--border); border-radius: 8px; }
+.haven-need-detail--public progress::-webkit-progress-value { background: var(--brand); border-radius: 8px; }
+.haven-need-detail--public progress::-moz-progress-bar { background: var(--brand); border-radius: 8px; }
+.haven-need-detail--public .haven-detail-history > p { font-size: 13px; }
+.haven-need-detail--public .haven-detail-timeline { margin-top: 18px; }
+.haven-need-detail--public .haven-detail-timeline strong { font-size: 14px; }
+.haven-need-detail--public .haven-detail-sponsorships { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 24px; }
+.haven-need-detail--public .haven-detail-sponsorships h2 { font-size: 18px; }
+.haven-need-detail--public .haven-detail-sponsorships p { font-size: 13px; }
+.haven-need-detail--public .haven-detail-sponsorships article { padding-top: 16px; border-top: 1px solid var(--border); margin-top: 20px; }
+.haven-need-detail--public :is(a, button):focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+@media (max-width: 1050px) {
+  .haven-need-detail--public .haven-detail-columns { grid-template-columns: minmax(0, 1fr); }
+  .haven-need-detail--public .haven-detail-sidebar { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .haven-need-detail--public .haven-detail-progress { grid-column: 2; grid-row: span 2; }
+}
+@media (max-width: 700px) {
+  .haven-need-detail--public .haven-detail-header { padding: 22px 20px; }
+  .haven-need-detail--public .haven-detail-header h1 { font-size: 28px; max-width: none; }
+  .haven-need-detail--public .haven-detail-organization { padding: 18px 20px; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .haven-need-detail--public .haven-detail-organization > div:last-child { padding: 14px 0 0; border-left: 0; border-top: 1px solid var(--border); }
+  .haven-need-detail--public .haven-detail-sidebar,
+  .haven-need-detail--public .haven-detail-sponsorships { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .haven-need-detail--public .haven-detail-sidebar { display: contents; }
+  .haven-need-detail--public .haven-detail-matching { order: -1; }
+  .haven-need-detail--public .haven-detail-progress { grid-column: auto; grid-row: auto; }
+  .haven-need-detail--public .haven-panel,
+  .haven-need-detail--public .haven-detail-progress { padding: 20px; }
+  .haven-need-detail--public .haven-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .haven-need-detail--public .haven-metrics article { padding: 16px; }
+  .haven-need-detail--public .haven-metrics span { font-size: 12px; }
+  .haven-need-detail--public .haven-metrics strong { font-size: 22px; }
+  .haven-need-detail--public .haven-detail-nav { gap: 4px; }
+  .haven-need-detail--public .haven-detail-nav a { font-size: 12px; padding-inline: 8px; flex: 1 1 auto; }
+  .haven-need-detail--public .haven-detail-facts { grid-template-columns: minmax(0, 1fr); }
+  .haven-need-detail--public .haven-detail-marketplace { padding: 16px; }
+  .haven-need-detail--public .haven-detail-note { font-size: 12px; }
+}

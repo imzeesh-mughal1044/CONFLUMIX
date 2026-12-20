@@ -13,6 +13,8 @@ try{for(const[role,creds]of[['publisher',env],['solver',other]].filter(([r])=>!p
  await page.route('**/api/**',async route=>{const req=route.request(),u=new URL(req.url()),p=u.pathname;
   if(!['GET','HEAD','OPTIONS'].includes(req.method())&&!p.startsWith('/api/auth/')&&!p.endsWith('/financial/preview')){blockedWrites++;return route.abort();}
   const json=body=>route.fulfill({json:body});
+  // Controlled recipient rendering needs an eligible organization fixture; real contributor reads stay untouched.
+  if(state!=='real'&&p==='/api/haven/organization/me'&&new URL(page.url()).pathname.startsWith('/dashboard/donations'))return json({eligible:true,organization:{id:fixtureId,profile:{name:'Organization display fixture',city:'Lahore'},version:1,completedAt:'2026-12-19T10:00:00Z',verificationStatus:'unverified',documents:[]}});
   if(req.method()==='GET'&&p.startsWith('/api/haven/needs')&&state!=='real'){if(publicCache.has(u.href))return json(publicCache.get(u.href));const response=await route.fetch({timeout:60000});if(response.ok()){const body=await response.json();publicCache.set(u.href,body);return json(body);}return route.fulfill({response});}
 
   if(state!=='real'&&p===`/api/haven/forge/${role}/activity`){if(state==='error')return route.fulfill({status:503,json:{title:'Controlled service failure'}});if(state==='loading')await new Promise(r=>setTimeout(r,10000));return json({...snapshot,activity:state==='empty'?[]:snapshot.activity,contributions:state==='empty'?[]:rows});}
@@ -54,7 +56,7 @@ try{for(const[role,creds]of[['publisher',env],['solver',other]].filter(([r])=>!p
  state='error';await go(`http://localhost:3000/dashboard/tasks/${role}/haven`);await page.getByRole('heading',{name:'Contribution activity unavailable'}).waitFor();await capture('activity-error');
  state='loading';await page.getByRole('button',{name:'Retry contribution activity'}).click();await page.getByText(`Loading your authorized ${role} activity…`).waitFor();await capture('loading');
  state='populated';await go(`http://localhost:3000/account/donations/contributions?verifyPayment=${fixtureId}`);await page.waitForURL(u=>u.pathname===`/dashboard/tasks/${role}/haven`&&u.searchParams.get('contributionId')===fixtureId);check(true,role+' payment return preserves role and record');
- 
+
  state='real';await go('http://localhost:3000/dashboard/tasks/work/76594c09-7e9a-40fb-ac44-d9ac8a151c7b');await page.getByRole('link',{name:'Optional HAVEN contribution',exact:true}).waitFor();check((await page.getByRole('link',{name:'Optional HAVEN contribution',exact:true}).getAttribute('href')).includes('/'+role+'/haven?tab=financial&assignmentId='),role+' workroom links to actual role contribution');await capture('workroom-payment');}
  state='populated';rows=rows.map(r=>({...r,contributor_user_id:'other-visual-donor',source_id:null,basis_minor:null,percentage:null,consent_snapshot:{workspace:'forge_'+role,contributorRole:role,needTitle:r.consent_snapshot.needTitle,recipientOrganization:'Organization display fixture',basisDefinition:'Independent FORGE contribution; task details remain private.'}}));await go('http://localhost:3000/dashboard/donations/contributions');await page.locator('.haven-contributions .haven-panel').first().waitFor();check(!(await page.locator('main.haven-contributions').innerText()).includes('Agreed compensation'),role+' organization view omits task compensation');await capture('organization-incoming');
  check(pageErrors.length===0,role+' no browser runtime errors');await page.close();

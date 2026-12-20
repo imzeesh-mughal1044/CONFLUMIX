@@ -1,0 +1,10 @@
+{
+  "windowStart": "2026-12-20T13:40:00Z",
+  "windowEnd": "2026-12-20T13:53:30Z",
+  "result": [
+    {
+      "error_events": 0,
+      "session_limit_rejections": 0
+    }
+  ]
+}

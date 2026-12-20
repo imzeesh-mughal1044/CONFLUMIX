@@ -542,3 +542,70 @@ Existing publisher/solver Studio → HAVEN Contributions → actual completed as
 Participant-scoped handover, partial receipt, net stock release and descriptive impact analytics now use persisted SQL/API/Python/UI contracts. Receipt is recipient-confirmed and separate from dispatch, allocation, sponsorship funding and Sandbox money. Preserve source ownership, professional/community isolation, private arrangements, exact idempotent quantities and the existing shared payment/shipping engines. Approved migrations 20261219190903 and 20261219192431 are applied; do not replay preparation SQL. The latter protects the meaning of earlier receipts after partial cancellation.
 
 [Implementation, schema, formulas, tests and limits](../docs/database/BE_DON_09_10_VERIFICATION.md). [Final manual acceptance reference](../docs/testing/HAVEN_FINAL_ACCEPTANCE_CHECKLIST.md).
+
+
+## 2026-12-20 - HAVEN need UI refinement
+
+Need authoring now queues optional private documents before any save. Explicit Publish saves directly; optional Save draft remains separate. Partial upload retry retains the saved ID and remaining files. Need discovery, detail and dashboard presentation is scoped to existing HAVEN components. [Verification and coverage limits](testing/HAVEN_NEED_UI_REFINEMENT_20261220.md).
+
+
+## 2026-12-20 - TROVE matched HAVEN needs UI
+
+The TROVE Matched Needs tab has scoped card/filter/action presentation and independent matching/activity loading. Existing selected-opportunity, public need, product and contribution links are preserved. [Verification and limits](testing/TROVE_HAVEN_MATCHED_UI_20261220.md).
+
+
+## 2026-12-20 - Community RELAY HAVEN acceptance
+
+RELAY matched HAVEN needs now reuse the approved TROVE card/filter layout. Personal My Listings → HAVEN Contributions → Matched HAVEN Needs stays separate from professional Seller Center. Community organization cards open the listing; professional sponsorship actions remain available. [Evidence and coverage limits](testing/HAVEN_COMMUNITY_DEMO_ACCEPTANCE_20261220.md).
+
+
+## 2026-12-20 - Contributor-safe HAVEN matching navigation
+
+Community My Listings now provides View Matched HAVEN Needs for active/available personal listings. Public need details preserve an allowlisted contributor workspace/listing/opportunity and return to community, professional RELAY, TROVE or donor matching; organization management remains protected. API ownership/mode guards, notifications, matching scores, analytical formulas, records and payments are unchanged. [Root cause, changed files and verification](testing/HAVEN_COMMUNITY_MATCHING_NAVIGATION_20261220.md).
+
+
+## 2026-12-20 — HAVEN premium presentation refinement
+
+HAVEN matching cards resolve public catalogue metadata, retain server-owned relevance/eligibility and show structured requirement/quantity evidence. Contributor View Need/Donate Item workspace routing is preserved. Need progress distinguishes received and reserved quantities. See `testing/HAVEN_PREMIUM_UI_UX_REFINEMENT.md`.
+
+## 2026-12-20 — final HAVEN acceptance
+
+Completed donations are now selectable in the existing claim status filter. Handovers use readable branded labels and compact labelled references; impact filters/charts show RELAY while retaining `reuse` contracts and original geometry. Actual donor offer14 → recipient approval12 → receipt8, remainder cancellation and second receipt12 passed; five-width actual populated/empty analytics and contributor isolation were checked. See [the final evidence and coverage boundaries](testing/HAVEN_AUTONOMOUS_FINAL_ACCEPTANCE.md). Genuine sponsored/provider checkout remains a documented lead action.
+
+### 2026-12-20 — requested HAVEN acceptance continuation
+
+Continuation: Organization Contributions now mounts recipient content only after the existing OrganizationGate accepts a completed active profile. Ordinary donor/TROVE/RELAY/FORGE workspaces remain outside this gate. Sponsorship dialogs use labelled44px address controls, accessible titles and aligned quote totals; financial display labels retain original enum values.
+
+
+### 2026-12-20 — Organization Studio analytical and interface correction
+
+Organization Claims now mounts inside OrganizationGate; Claims/Contributions share KPI/filter/chart presentation. Need/matching analytical errors use friendly recovery messages; matching retry remains a read. [Evidence and screenshots](testing/ORG_STUDIO_ANALYTICS_UI_CORRECTION_20261220.md).
+
+### 2026-12-20 — Sponsorship participation button correction
+
+TROVE and professional RELAY sponsorship confirmation share HavenParticipationDialog, with quantity validation, fresh explicit consent, visible in-dialog failures, saving feedback and synchronous duplicate prevention. Successful saves reload persisted opportunities. See [targeted evidence](testing/HAVEN_SPONSORSHIP_PARTICIPATION_FIX_20261220.md).
+
+
+### 2026-12-20 — Personal contribution history presentation
+
+Personal donor history now groups financial, sponsored and physical records with scoped filters/cards and one heading. Duplicate history analytics were removed; existing analytical destinations remain. No API/payment flow changed. [Evidence](testing/HAVEN_PERSONAL_HISTORY_UI_20261220.md).
+
+
+### 2026-12-20 — Organization sponsorship card presentation
+
+Organization sponsorship cards now group status, quantity/delivery, history and styled actions. Existing delivery consent and cancellation handlers remain unchanged. [Evidence](testing/HAVEN_ORGANIZATION_SPONSOR_CARD_UI_20261220.md).
+
+
+### 2026-12-21 - Shared address / HAVEN delivery consent correction
+
+HAVEN recipient flow: Contributions > Review delivery consent > Add Delivery Address > Account Settings / Saved addresses > Save address > Return to delivery consent. The same sponsorship reopens; the recipient must select an eligible saved address and explicitly consent. Settings retains a separate preferences form. See [coverage and screenshots](testing/SHARED_ADDRESS_HAVEN_FIX_20261221.md).
+
+
+### 2026-12-21 - Public HAVEN need detail presentation
+
+Public need details retain Requirements / Fulfilment progress / Update history anchors and existing contributor-context routes. Contribution actions sit beside requirements on desktop and ahead of them on phone layouts. Styles are scoped to the public detail view. [Verification](testing/HAVEN_PUBLIC_NEED_UI_20261221.md).
+
+
+### 2026-12-21 - HAVEN financial payment correction
+
+Financial history distinguishes Awaiting payment / Payment pending / Payment verification required. The existing payment button displays Preparing checkout, prevents rapid duplicate submissions and shows row-specific errors. Unknown original outcomes cannot start another checkout; provider-return navigation still resolves the authorized contribution workspace. [Evidence](testing/HAVEN_FINANCIAL_PAYMENT_FINAL_CORRECTION.md).

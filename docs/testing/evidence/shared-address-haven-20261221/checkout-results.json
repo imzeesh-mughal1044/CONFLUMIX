@@ -1,0 +1,13 @@
+{
+  "checks": [
+    "TROVE checkout consumes edited shared address",
+    "TROVE checkout consumes shared city",
+    "RELAY checkout consumes edited shared address",
+    "RELAY checkout consumes shared city",
+    "No checkout or address mutation during compatibility checks",
+    "No browser runtime errors"
+  ],
+  "errors": [],
+  "controlledQuotes": true,
+  "writes": []
+}

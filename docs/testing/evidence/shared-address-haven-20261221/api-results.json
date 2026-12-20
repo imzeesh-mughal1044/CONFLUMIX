@@ -1,0 +1,110 @@
+[
+  {
+    "path": "/api/account/addresses",
+    "method": "GET",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "path": "/api/account/addresses",
+    "method": "GET",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "path": "/api/account/addresses/a2ee86fe-eb95-4850-baba-c851c36a13a1",
+    "method": "PUT",
+    "status": 404,
+    "expected": 404
+  },
+  {
+    "path": "/api/account/addresses/a2ee86fe-eb95-4850-baba-c851c36a13a1",
+    "method": "DELETE",
+    "status": 409,
+    "expected": 409
+  },
+  {
+    "path": "/api/account/addresses/a2ee86fe-eb95-4850-baba-c851c36a13a1",
+    "method": "PUT",
+    "status": 409,
+    "expected": 409
+  },
+  {
+    "path": "/api/account/addresses/a2ee86fe-eb95-4850-baba-c851c36a13a1",
+    "method": "PUT",
+    "status": 400,
+    "expected": 400
+  },
+  {
+    "path": "/api/haven/contributions/sponsorships/00000000-0000-0000-0000-000000000000/approve",
+    "method": "POST",
+    "status": 400,
+    "expected": 400
+  },
+  {
+    "path": "/api/haven/contributions/sponsorships/00000000-0000-0000-0000-000000000000/approve",
+    "method": "POST",
+    "status": 409,
+    "expected": 409
+  },
+  {
+    "path": "/api/account/addresses",
+    "method": "POST",
+    "status": 201,
+    "expected": 201
+  },
+  {
+    "path": "/api/account/addresses",
+    "method": "GET",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "path": "/api/account/addresses/cfcd2145-50bc-4074-abac-2a431a9e77fa",
+    "method": "DELETE",
+    "status": 409,
+    "expected": 409
+  },
+  {
+    "path": "/api/account/addresses/cfcd2145-50bc-4074-abac-2a431a9e77fa",
+    "method": "DELETE",
+    "status": 204,
+    "expected": 204
+  },
+  {
+    "path": "/api/haven/contributions/sponsorships/00000000-0000-0000-0000-000000000000/approve",
+    "method": "POST",
+    "status": 404,
+    "expected": 404
+  },
+  {
+    "path": "/api/account/addresses/cfcd2145-50bc-4074-abac-2a431a9e77fa",
+    "method": "PUT",
+    "status": 404,
+    "expected": 404
+  },
+  {
+    "path": "/api/account/addresses",
+    "method": "GET",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "path": "/api/account/addresses/a2ee86fe-eb95-4850-baba-c851c36a13a1",
+    "method": "DELETE",
+    "status": 204,
+    "expected": 204
+  },
+  {
+    "path": "/api/account/addresses",
+    "method": "GET",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "path": "/api/account/addresses",
+    "method": "GET",
+    "status": 200,
+    "expected": 200
+  }
+]

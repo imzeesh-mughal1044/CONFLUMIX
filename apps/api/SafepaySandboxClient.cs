@@ -26,9 +26,10 @@ public sealed class SafepaySandboxClient(HttpClient http, IConfiguration configu
         var apiKey=configuration["Safepay:ApiKey"]!;
         using var setup=await SendAsync(HttpMethod.Post,"/order/payments/v3/",new {
             merchant_api_key=apiKey,intent="CYBERSOURCE",mode="payment",entry_mode="raw",
-            currency="PKR",amount=amountMinor,metadata=marketplace=="forge"
-                ? (object)new { assignment_id=subjectId.ToString(),marketplace="forge" }
-                : marketplace=="haven" ? (object)new { contribution_id=subjectId.ToString(),marketplace="haven" } : new { order_id=subjectId.ToString() },
+            // Safepay rejects arbitrary metadata keys (including contribution_id).
+            // order_id is the provider reference for any subject; domain identity
+            // and marketplace isolation remain in our payment/attempt records.
+            currency="PKR",amount=amountMinor,metadata=new { source="hosted",order_id=subjectId.ToString() },
             include_fees=false
         },ct);
         var tracker=setup.RootElement.GetProperty("data").GetProperty("tracker")

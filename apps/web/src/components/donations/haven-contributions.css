@@ -1,1 +1,17 @@
 .haven-contributions{max-width:1120px;padding-block:32px 64px}.haven-contributions header{margin-block:28px}.haven-contributions h1{font-size:clamp(28px,4vw,42px);letter-spacing:-.035em}.haven-contributions .haven-panel{overflow-wrap:anywhere}.haven-contributions .haven-consent{display:flex;gap:12px;align-items:flex-start;margin-block:24px}.haven-contributions input[type=checkbox]{flex:0 0 20px;width:20px;height:20px;accent-color:var(--color-brand,#0b5d63)}.haven-contributions button{min-height:44px}.haven-contributions .haven-actions{margin-block:18px}.haven-contributions dl>div{padding-block:10px;border-bottom:1px solid var(--color-border,#dde4e5)}.haven-contributions dd{margin:8px 0;line-height:1.6}.haven-contributions .haven-activity{display:grid;gap:12px}.haven-contributions .haven-charts{align-items:start}.haven-contributions dialog{max-width:min(640px,calc(100vw - 32px));border:1px solid var(--color-border,#dde4e5);border-radius:14px;padding:24px}.haven-contributions dialog::backdrop{background:rgb(20 32 31 / 45%)}@media(max-width:600px){.haven-contributions{padding-block:24px 40px}.haven-contributions .haven-actions>.button{width:100%}}
+
+/* Keep sponsored quotes and recipient consent aligned with existing HAVEN forms. */
+.haven-contributions dialog{max-height:calc(100dvh - 32px);overflow:auto}
+.haven-contributions dialog form{display:grid;gap:20px;min-width:0}
+.haven-contributions dialog h2{margin:0;font-size:24px;line-height:1.25;letter-spacing:-.025em}
+.haven-contributions dialog p{margin:0;line-height:1.6}
+.haven-contributions dialog label:not(.haven-consent){display:grid;gap:8px;font-weight:600;min-width:0}
+.haven-contributions dialog select{display:block;width:100%;min-width:0;min-height:44px;padding:10px 12px;border:1px solid var(--color-border,#dde4e5);border-radius:10px;background:var(--color-surface,#fff);color:inherit;font:inherit;font-weight:400}
+.haven-contributions dialog dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 16px;margin:0}
+.haven-contributions dialog dt{font-weight:600}
+.haven-contributions dialog dd{margin:0;text-align:right;line-height:1.6}
+.haven-contributions dialog .haven-consent{margin:0;line-height:1.6}
+.haven-contributions dialog .haven-actions{margin:0;gap:12px}
+
+/* Missing saved delivery address: reuse shared Settings, then return to this request. */
+.haven-contributions dialog .haven-address-empty{padding:18px;border:1px solid var(--border,#DDE4E5);border-radius:10px;background:var(--page,#F3F6F6);display:grid;gap:12px}.haven-contributions dialog .haven-address-empty h3{font-size:19px;line-height:1.35;margin:0}.haven-contributions dialog .haven-address-empty .button{justify-self:start;min-height:44px}

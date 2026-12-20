@@ -1,0 +1,98 @@
+[
+  {
+    "mode": "tls-only",
+    "iteration": 8,
+    "ok": true,
+    "ms": 229
+  },
+  {
+    "mode": "default",
+    "iteration": 8,
+    "ok": true,
+    "ms": 198
+  },
+  {
+    "mode": "tls-only",
+    "iteration": 7,
+    "ok": true,
+    "ms": 229
+  },
+  {
+    "mode": "default",
+    "iteration": 7,
+    "ok": true,
+    "ms": 195
+  },
+  {
+    "mode": "tls-only",
+    "iteration": 6,
+    "ok": true,
+    "ms": 226
+  },
+  {
+    "mode": "default",
+    "iteration": 6,
+    "ok": true,
+    "ms": 195
+  },
+  {
+    "mode": "tls-only",
+    "iteration": 5,
+    "ok": true,
+    "ms": 225
+  },
+  {
+    "mode": "default",
+    "iteration": 5,
+    "ok": true,
+    "ms": 200
+  },
+  {
+    "mode": "tls-only",
+    "iteration": 4,
+    "ok": true,
+    "ms": 229
+  },
+  {
+    "mode": "default",
+    "iteration": 4,
+    "ok": true,
+    "ms": 197
+  },
+  {
+    "mode": "tls-only",
+    "iteration": 3,
+    "ok": true,
+    "ms": 229
+  },
+  {
+    "mode": "default",
+    "iteration": 3,
+    "ok": true,
+    "ms": 198
+  },
+  {
+    "mode": "tls-only",
+    "iteration": 2,
+    "ok": true,
+    "ms": 226
+  },
+  {
+    "mode": "default",
+    "iteration": 2,
+    "ok": true,
+    "ms": 200
+  },
+  {
+    "mode": "tls-only",
+    "iteration": 1,
+    "ok": true,
+    "ms": 1700
+  },
+  {
+    "mode": "default",
+    "iteration": 1,
+    "ok": true,
+    "ms": 1759
+  }
+]
