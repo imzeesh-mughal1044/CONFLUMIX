@@ -84,6 +84,7 @@ export type ReuseListing = {
   availability: ReuseAvailability;
   sellerType: ReuseSellerType;
   sellerName: string;
+  storeId?: string;
   sellerPathway?: "professional" | "personal";
   sellerUserId?: string | null;
   sellerPhotoUrl?: string | null;

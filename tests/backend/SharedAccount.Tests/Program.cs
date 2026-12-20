@@ -5,8 +5,32 @@ using Microsoft.Extensions.Primitives;
 using Npgsql;
 using NpgsqlTypes;
 
+if(args.Contains("--read-database")){await AccountReadAcceptance.Run();return;}
+if(args.Contains("--connection-mode-probe")){await ConnectionModeProbe.Run();return;}
+if(args.Contains("--pool-reuse-probe")){await TransactionReuseProbe.Run(args.Contains("--skip-client-reset"));return;}
+if(args.Contains("--analytics-system")){await SystemAnalyticsAcceptance.Run(args.Contains("--matching-only"));return;}
+
 var checks=0;
 void Check(bool condition,string label){if(!condition)throw new Exception(label);checks++;Console.WriteLine("PASS "+label);}
+var pool=DatabaseConnectionPolicy.Options("Host=example.invalid;Username=runtime;Password=placeholder");
+Check(pool.MaxPoolSize==4,"Default API pool stays below hosted15-session budget");
+Check(DatabaseConnectionPolicy.Options("Host=example.invalid;MaxPoolSize=2").MaxPoolSize==2,"Explicit lower pool limit preserved");
+Check(DatabaseConnectionPolicy.Options("Host=example.invalid;Minimum Pool Size=20").MinPoolSize==4,"Minimum cannot reserve beyond process budget");
+Check(DatabaseConnectionPolicy.CapacityFailure(new PostgresException("EMAXCONNSESSION","FATAL","FATAL","XX000")),"Hosted session exhaustion is a service failure");
+Check(!DatabaseConnectionPolicy.CapacityFailure(new PostgresException("Different database error","ERROR","ERROR","XX000")),"Unrelated database errors are not hidden as capacity failures");
+Check(DatabaseConnectionPolicy.TransportFailure(new NpgsqlException("Connection handshake deadline",new TaskCanceledException())),"Wrapped handshake deadline is unavailable, not an unexpected server error");
+Check(DatabaseConnectionPolicy.TransportFailure(new NpgsqlException("Connection reset",new IOException())),"Transport reset remains a transient failure");
+Check(!DatabaseConnectionPolicy.TransportFailure(new PostgresException("Permission denied","ERROR","ERROR","42501")),"Permission failure is not hidden as a transient connection issue");
+Check(!DatabaseConnectionPolicy.TransportFailure(new NpgsqlException("Certificate validation failed",new System.Security.Authentication.AuthenticationException())),"Certificate validation is never bypassed or blindly retried");
+Check(PublicModeInsightsEndpoints.Valid("reuse",new QueryCollection()),"Public Insights accepts default scope");
+var transactionPool=DatabaseConnectionPolicy.Options("Host=aws-0.example.pooler.supabase.com;Port=5432;SSL Mode=VerifyFull;Max Auto Prepare=10;No Reset On Close=true",4,true);
+Check(transactionPool.Port==6543&&transactionPool.MaxPoolSize==4,"Transaction pool retains bounded client budget");
+Check(transactionPool.SslMode==SslMode.VerifyFull,"Transaction pool preserves TLS verification mode");
+Check(transactionPool.MaxAutoPrepare==0&&!transactionPool.Multiplexing&&transactionPool.NoResetOnClose,"Transaction compatibility omits unsupported driver session-reset batch");
+try{DatabaseConnectionPolicy.Options("Host=localhost",4,true);throw new Exception("Unexpected host redirected");}catch(ArgumentException){Check(true,"Transaction mode refuses unrelated database hosts");}
+Check(!PublicModeInsightsEndpoints.Valid("donations",new QueryCollection(new Dictionary<string,StringValues>{{"range","custom"},{"start","2026-12-20"},{"end","2026-12-19"}})),"Public Insights rejects reversed dates");
+Check(!PublicModeInsightsEndpoints.Valid("reuse",new QueryCollection(new Dictionary<string,StringValues>{{"minPrice","10"},{"maxPrice","1"}})),"Public Insights rejects inverted price bounds");
+Check(!PublicModeInsightsEndpoints.Valid("donations",new QueryCollection(new Dictionary<string,StringValues>{{"actor","other-user"}})),"Public Insights cannot request an actor or private scope");
 AccountHistoryEndpoints.Filters? Parse(params (string,string)[] entries)=>AccountHistoryEndpoints.Parse(new QueryCollection(entries.ToDictionary(x=>x.Item1,x=>new StringValues(x.Item2))));
 Check(Parse() is {Page:1,PageSize:20,From:null,Until:null},"Lifetime defaults have no date cutoff");
 foreach(var (key,value) in new[]{("page","0"),("page","10001"),("pageSize","51"),("pageSize","garbage"),("mode","other"),("direction","balance"),("tab","arbitrary"),("from","2026-02-30"),("unknown","x")})

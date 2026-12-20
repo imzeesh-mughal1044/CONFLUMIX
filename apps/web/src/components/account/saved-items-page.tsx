@@ -10,6 +10,7 @@ import { savedItemsEvent } from "@/services/saved-items";
 import { listTroveSavedProducts, removeTroveSavedProduct, type PersistedSavedProduct } from "@/services/trove-commerce-api";
 import { listSavedReuse, removePublicReuse, type SavedReuseListing } from "@/services/public-reuse-api";
 import { PublicShell } from "@/components/public/public-shell";
+import {useAccountIdentityGuard} from "./use-account-identity-guard";
 
 type Entry = { key:string;id:string;mode:"new-products"|"reuse";title:string;
   savedAt:string;detail:string;status:string;image:string;href?:string;listingType?:"professional"|"personal" };
@@ -24,6 +25,7 @@ export function SavedItemsPage(){
   const [listingType,setListingType]=useState<"all"|"professional"|"personal">("all");
   const [sort,setSort]=useState<"recent"|"oldest">("recent");
   const [notice,setNotice]=useState("");
+  useAccountIdentityGuard(()=>{setTrove([]);setReuse([]);setReady(false);setNotice("")});
   const load=useCallback(async()=>{
     const [products,listings]=await Promise.allSettled([listTroveSavedProducts(),listSavedReuse()]);
     if(products.status==="fulfilled")setTrove(products.value.items);

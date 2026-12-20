@@ -175,3 +175,10 @@ def analyze_trove_seller_insights(payload: SellerInsightsRequest) -> dict:
 @app.post("/v1/haven/matching-analysis")
 def analyze_haven_matching(payload: MatchingRequest) -> dict:
     return matching_analysis(payload)
+
+
+from .public_mode_insights import PublicInsightsRequest, public_insights
+
+@app.post("/v1/public/mode-insights")
+def summarize_public_mode(payload: PublicInsightsRequest) -> dict:
+    return public_insights(payload)

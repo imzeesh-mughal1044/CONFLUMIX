@@ -981,3 +981,58 @@ Confirmed and fixed shared My Activity publication-filter mismatch using persist
 ## 2026-12-19 frontend Supabase network-context correction
 
 A restored frontend had been launched inside the tool network sandbox. Direct Node Supabase JWKS fetch failed EACCES there and returned200 outside it. Therefore healthy local web/API endpoints did not establish signed-in page availability. The protected-route503 correctly refused to bypass failed identity verification. Identified frontend7328 was restarted outside the sandbox with approval; no auth code, cookies, secrets or permissions were changed. PowerShell Stop-Process failed; the checked process was stopped via taskkill. An initial replacement detected the existing server and exited; final replacement listens on3000. Guest HAVEN now redirects307 to login as expected, without retryable fetch error; API5000 and analytics8000 remain200. Authenticated user reload is still required and unverified here. Future frontend restores requiring external auth must use the approved network-capable process context.
+
+
+## 2026-12-19 BE-SHR-04/05 implementation paused at hosted preflight
+
+Approved lifecycle SQL was NOT applied. Read-only hosted preflight failed42501 on supabase_migrations and Supabase MCP is unavailable. No privileges/records changed; lifecycle flag remains disabled. Source contains persisted discovery/acquisition and conditional destination integration; not final acceptance. Current build/type/lint pass; new cumulative/browser/concurrency checks remain outstanding. [Checkpoint and required continuation](docs/testing/SHARED_PLATFORM_IMPLEMENTATION_CHECKPOINT_20261219.md).
+
+
+## 2026-12-20 Supabase restored; address archive applied, lifecycle preflight blocked
+
+Approved project MCP/history access restored. Applied only address archive migration20261219195149; nullable column/validated constraint/browser denial/runtime UPDATE postflight pass. No genuine address archived. Lifecycle approved hash unchanged, table absent, write flag disabled: destination quantity edits, concurrent return/refund coordination and linked cancellation require corrected reviewed design. No Git write or role/Storage broadening. [Evidence and limitations](docs/testing/SHARED_MIGRATION_PREFLIGHT_20261220.md).
+
+
+## 2026-12-20 Unified public category cards
+
+Inspected232 actual active categories, reused inline outline SVG conventions and added shared themed cards across four public landings. Counts use existing public APIs; failures never become zero. HAVEN public category links now initialize the existing filter; approved Studio shell/CSS/state preserved.20 controlled matrices and20 live geometry cases recorded, plus existing navigation regressions; authenticated acceptance not claimed. [Detailed evidence](docs/testing/CATEGORY_CARD_REFINEMENT_20261220.md).
+
+
+## Resumed shared-platform verification (2026-12-20)
+
+Production build passes after the four RELAY editor route adapters gained the required Suspense boundary. No HAVEN workspace or analytical computation change. Additional controlled account/review layouts pass; live category acceptance remains incomplete after a final navigation timeout. Analytics8000 is healthy. Supabase MCP tools are absent; unchanged approved revised lifecycle SQL remains unapplied, address archival remains recorded applied, and authenticated lifecycle quantity/security/concurrency acceptance is unverified. No Git writes, role changes or migration replay. Evidence: docs/testing/SHARED_PLATFORM_FINAL_VERIFICATION_20261220.md.
+
+
+## Hosted lifecycle application checkpoint (2026-12-20)
+
+Supabase MCP restored to the approved project. Unchanged revised lifecycle SQL applied as20261220090634; canonical migration retained byte-for-byte. Address archive20261219195149 preserved/reverified. Catalog grants/RLS/constraints/triggers postflight passes; no runtime or Storage permission broadening. Runtime matrix blocked by MCP SET ROLE42501 and sandbox NU1301; outside-sandbox test execution was rejected, without workaround. Prepared rollback/fence tests are UNEXECUTED, authenticated acceptance unverified; lifecycle flag remains disabled and commit verdict NOT READY. Public discovery/auth-boundary acceptance passes23 read-only HTTP checks. Existing analytical calculations and marketplace designs unchanged. Current evidence: docs/testing/LIFECYCLE_HOSTED_ACCEPTANCE_20261220.md; manual gates: docs/testing/SHARED_AUTHENTICATED_ACCEPTANCE_CHECKLIST_20261220.md. Supersedes earlier missing-MCP/unapplied lifecycle status only.
+
+
+## Shared account authenticated-defect corrections (2026-12-20)
+
+Both approved migrations remain applied; no replay or new migration. Restricted-role lifecycle tests now pass47 assertions including8 competing-writer schedules, with verified fixture cleanup. Manual account failures exposed unauthorized direct handover-event SELECT in the shared read UNION; use the existing participant-scoped HAVEN reader, without changing grants or HAVEN functions. Actual acquisition errors were EMAXCONNSESSION at connection opening. API Database:MaxPoolSize now defaults8 (respects lower existing limits) against observed hosted15-session budget; specific capacity failures return503/Retry-After5, never zero data. Coordinate budgets across developer processes; no hosted quota increase. Read-model queries pass18 cases and Python returns real ready data. Scoped account CSS fixes marker-column text wrapping, controls, modal address confirmation and shared pagination;50 controlled screenshots now assert body/title width and card height. Not authenticated browser acceptance: photo/address persistence and lifecycle HTTP acceptance remain manual gates. Writes disabled; commit NOT READY. Full results/files/evidence: docs/testing/SHARED_ACCOUNT_DEFECT_CORRECTIONS_20261220.md. Original root concurrently -k links child lifetimes; do not restart one child without accounting for sibling cleanup, and do not duplicate current standalone listeners.
+
+
+## System analytics corrective checkpoint — 20 December 2026
+
+See [system analytics verification](docs/testing/SYSTEM_ANALYTICS_VERIFICATION_20261220.md) in docs/testing for exact scope: restricted-role HAVEN readers corrected without grants; receipt versus handover evidence distinguished;174 Python tests and22 public/privacy HTTP checks passed. Authenticated browser acceptance, legacy RELAY/HAVEN public Insights integration and intermittent database TLS connectivity remain blockers. Lifecycle writes remain disabled; migrations were not replayed. Current services:3000/web8292,5000/API17168,8000/analytics14724.
+
+
+## HAVEN card and analytics presentation follow-up — 20 December 2026
+
+See docs/testing/HAVEN_PRESENTATION_CORRECTIONS_20261220.md. Native linked exchange event cards and public HAVEN cards preserve source routes; owner management actions remain independent. Organization analytics now owns scoped responsive methodology/quality styling. Approved Studio shell/sidebar and backend rules remain unchanged. Controlled five-width presentation/navigation and50 shared account layout captures passed; authenticated browser acceptance remains pending.
+
+
+## Final pre-commit navbar checkpoint — 20 December 2026
+
+See docs/testing/FINAL_PRECOMMIT_VERIFICATION_20261220.md. PublicShell uses scoped header-commerce.css and use-commerce-counts.ts: always-available heart/cart links, shared44px controls, current-account/revision-safe counters, complete-source totals and explicit unavailable counts. Existing authenticated services, variant/cart eligibility and business rules are unchanged.81 controlled navbar checks and25 live landing cases pass; authenticated persistence remains pending. Both migrations preserved; lifecycle writes remain disabled.
+
+
+## Focused remaining-blocker resolution — 20 December 2026
+
+See docs/testing/REMAINING_BLOCKERS_RESOLUTION_20261220.md. Two public legacy Insights routes now use existing authorized public readers and server-side Python summaries. No new private-table grants or database migration. API process pool cap is now4, idle lifetime30s; wrapped handshake deadlines are503 and client cancellations499, with no automatic mutation retry or TLS weakening. Public HTTP/numerical/controlled/live checks pass. Lead selected manual two-account acceptance; authenticated and lifecycle HTTP/UI results remain pending, writes disabled.
+
+
+## HAVEN matching connection/chart recovery — 20 December 2026
+
+Latest evidence: docs/testing/HAVEN_MATCHING_RECOVERY_20261220.md. Session-pool exhaustion and the Npgsql transaction-pool client-reset-batch incompatibility were reproduced separately. Current API uses the same restricted credentials through transaction pooling, cap4, prepared statements/multiplexing off and NoResetOnClose=true only in transaction mode. Actor settings remain transaction-local;8 pooled identity resets and31 rollback plus2 locking checks pass. No TLS/RLS/grant change or migration. Matching releases its DB lease before Python and uses existing matching-specific charts/scoped CSS with Retry. The lead manually confirms Matched Listings charts load. Remaining account/lifecycle authenticated acceptance stays pending; writes disabled.

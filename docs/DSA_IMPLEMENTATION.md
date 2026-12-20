@@ -184,3 +184,10 @@ C# uses hash sets for normalized token intersection and allowed IDs, dictionarie
 ## Shared account consolidation (2026-12-18)
 
 `AccountReadModels` uses existing domain rows and `UNION ALL` with namespaced source IDs; its grains are order, assignment, retained event or review, not payment attempt. Server predicates constrain ownership before page delivery. PostgreSQL sorts `(timestamp DESC, source ID DESC)` and applies bounded offset/limit; total counts remain available for empty/out-of-range pages. Complexity is plan-dependent: filtering/aggregation scans eligible rows, sorting is typically O(N log N) absent an applicable plan/order, and offset paging can scan skipped rows. Existing indexes are reused; no unmeasured performance claim or new index deployment. Correlated order-grain refund aggregates avoid fan-out; NUMERIC/BIGINT minor-unit calculations preserve cents. Python monthly validation uses a set for duplicate keys (expected O(M)), Pandas grouping, sorted Decimal median O(M log M), and NumPy population std on observed months. Read-only SQL fixtures reconcile cancellation, purchase/sale, agreement, Sandbox and refund boundaries. [Evidence](database/SHARED_ACCOUNT_VERIFICATION.md).
+
+
+## BE-SHR-04/05 checkpoint (2026-12-19, incomplete)
+
+Persisted unified discovery/acquisition integration is in source; not final acceptance. Hosted lifecycle preflight stopped on42501 migration-history permission denial; Supabase MCP unavailable. Approved SQL remains unapplied, transition write flag disabled. No privilege or record changes. Backend compile and frontend type/lint pass; cumulative/browser/security/concurrency acceptance remains outstanding. [Exact changes, risks and continuation](testing/SHARED_PLATFORM_IMPLEMENTATION_CHECKPOINT_20261219.md).
+
+Server federation reuses parameterized PostgreSQL source readers, then bounded deduplication and deterministic sorting/paging: expected O(N log N) time/O(N) space for at most4000 collected records. This is descriptive deterministic discovery, not AI ranking. Database advisory-lock/quantity guards are proposed SQL, not verified applied algorithms.

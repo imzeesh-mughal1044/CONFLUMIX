@@ -1,4 +1,7 @@
 "use client";
+import "./discovery-refinements.css";
+import "./header-commerce.css";
+import {useCommerceCounts} from "./use-commerce-counts";
 
 import Image from "next/image";
 import {getUserProfile} from "@/services/account-profile";
@@ -21,10 +24,6 @@ import { ForgeNavigationContext, useForgeNavigationState } from "../tasks/forge-
 import { forgeStudioLinks, forgeNavigationIsActive } from "@/services/forge-navigation-policy";
 import { HavenNavigationContext, useHavenNavigationState } from "../donations/haven-navigation-state";
 import { HavenEntryAction } from "../donations/haven-entry-action";
-import { savedItemsEvent } from "@/services/saved-items";
-import { listSavedReuse } from "@/services/public-reuse-api";
-import { getTroveCart, listTroveSavedProducts, troveCartEvent } from "@/services/trove-commerce-api";
-import { getReuseCart } from "@/services/reuse-commerce-api";
 
 const nav = [
   ["Marketplace", "/marketplace"], ["TROVE", "/new-products"], ["RELAY", "/reuse"], ["FORGE", "/tasks"], ["HAVEN", "/donations"],
@@ -60,10 +59,10 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
   const showForgeDashboard = Boolean(session && isForgeContext && forgeDashboardLinks.length);
   const [hasSellerJourney, setHasSellerJourney] = useState(false);
   const [sellerHref, setSellerHref] = useState("/dashboard/new-products");
-  const [cartCount,setCartCount]=useState<number|null>(null);
-  const [savedCount,setSavedCount]=useState<number|null>(null);
   const accountMenu=useRef<HTMLDetailsElement>(null);
   const sessionEmail = session?.email ?? null;
+  const {cart:cartCount,saved:savedCount}=useCommerceCounts(sessionEmail);
+  const countLabel=(label:string,count:number|null)=>count===null?label:`${label}, ${count>99?"more than 99":count} ${count===1?"item":"items"}`;
   useEffect(()=>{const close=(event:PointerEvent)=>{if(accountMenu.current?.open&&!accountMenu.current.contains(event.target as Node))accountMenu.current.open=false};document.addEventListener("pointerdown",close);return()=>document.removeEventListener("pointerdown",close)},[]);
   useEffect(()=>{let live=true;const update=()=>{void getUserProfile().then(p=>{if(live)setSession(current=>current?.email===p.email?{...current,fullName:p.displayName}:current)}).catch(()=>{})};window.addEventListener(accountChanged,update);const channel=typeof BroadcastChannel!=="undefined"?new BroadcastChannel(accountChanged):null;if(channel)channel.onmessage=update;return()=>{live=false;window.removeEventListener(accountChanged,update);channel?.close()}},[]);
   useEffect(() => {
@@ -115,7 +114,6 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
     };
   }, []);
   useEffect(() => { setNotificationAccount(sessionEmail); }, [sessionEmail]);
-  useEffect(()=>{let active=true;if(!sessionEmail){queueMicrotask(()=>{setCartCount(null);setSavedCount(null)});return}const sync=()=>{if(document.hidden)return;void Promise.allSettled([getTroveCart(),getReuseCart()]).then(([products,reuse])=>{if(active)setCartCount((products.status==="fulfilled"?products.value.items.reduce((sum,item)=>sum+item.quantity,0):0)+(reuse.status==="fulfilled"?reuse.value.items.reduce((sum,item)=>sum+item.quantity,0):0))});void Promise.all([listTroveSavedProducts(),listSavedReuse()]).then(([products,listings])=>{if(active)setSavedCount(products.items.length+listings.items.length)}).catch(()=>{if(active)setSavedCount(null)})};sync();const timer=window.setInterval(sync,30000);window.addEventListener(troveCartEvent,sync);window.addEventListener(savedItemsEvent,sync);window.addEventListener("focus",sync);return()=>{active=false;window.clearInterval(timer);window.removeEventListener(troveCartEvent,sync);window.removeEventListener(savedItemsEvent,sync);window.removeEventListener("focus",sync)}},[sessionEmail]);
   useEffect(()=>{const close=(event:PointerEvent)=>{if(accountMenu.current&&!accountMenu.current.contains(event.target as Node))accountMenu.current.open=false};document.addEventListener("pointerdown",close);return()=>document.removeEventListener("pointerdown",close)},[]);
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
@@ -174,8 +172,8 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
           {authReady&&!session&&<Link className="account-link" href="/auth/login"><Icon name="user" size={18}/>Sign in</Link>}
           {authReady&&!session&&<Link className="header-register" href="/auth/register">Sign up</Link>}
           {session&&<Link className="header-sell" href={hasSellerJourney?sellerHref:"/become-a-seller"}>{hasSellerJourney?"Shop Manager":"Start selling"}</Link>}
-          {session&&<Link className="header-icon-action header-saved" href="/account/saved" aria-label="Saved items" title="Saved items"><Icon name="heart" size={19}/>{savedCount!==null&&savedCount>0&&<span>{savedCount>99?"99+":savedCount}</span>}</Link>}
-          {session&&<Link className="header-icon-action header-cart" href="/cart" aria-label={cartCount===null?"Shopping cart":`Shopping cart, ${cartCount} items`} title="Shopping cart"><Icon name="cart" size={20}/>{cartCount!==null&&cartCount>0&&<span>{cartCount>99?"99+":cartCount}</span>}</Link>}
+          {<Link className="header-icon-action header-saved" href="/account/saved" aria-label={countLabel("Saved items",savedCount)} title="Saved items"><Icon name="heart" size={20}/>{savedCount!==null&&savedCount>0&&<span aria-hidden="true">{savedCount>99?"99+":savedCount}</span>}</Link>}
+          {<Link className="header-icon-action header-cart" href="/cart" aria-label={countLabel("Shopping cart",cartCount)} title="Shopping cart"><Icon name="cart" size={20}/>{cartCount!==null&&cartCount>0&&<span aria-hidden="true">{cartCount>99?"99+":cartCount}</span>}</Link>}
           {session&&<Link className="header-icon-action header-orders" href="/account/orders" aria-label="My orders and transactions" title="My orders and transactions"><Icon name="package" size={20}/></Link>}
           {session&&<NotificationBell key={session.email} expectedAccount={session.email}/>}
           {session&&<details className="header-account" ref={accountMenu} onToggle={()=>{if(accountMenu.current?.open){setMenuOpen(false);workspaces.retry()}}} onKeyDown={event=>{if(event.key==="Escape"&&accountMenu.current){accountMenu.current.open=false;accountMenu.current.querySelector("summary")?.focus();}}} onBlur={event=>{if(!event.currentTarget.contains(event.relatedTarget))event.currentTarget.open=false;}}><summary aria-label="User account menu" title="User account"><SharedAvatar key={session.email} email={session.email} size={24} fallback={session.fullName}/></summary><div className="header-account__menu account-menu"><p>{session.fullName||session.email}</p><AccountNavigation pathname={pathname} fragment={fragment} workspaces={workspaces} onNavigate={()=>{if(accountMenu.current)accountMenu.current.open=false}}/><button type="button" onClick={()=>void logOut()}><Icon name="logout" size={18}/>Sign Out</button></div></details>}

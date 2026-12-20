@@ -75,8 +75,8 @@ public static class ReusePublicListingEndpoints
             left join ref.locality locality on locality.id=l.locality_id
             left join ref.category category on category.id=l.category_id
             left join app.seller_custom_category custom on custom.id=l.custom_category_id
-            where l.id=@id and l.status in ('active','reserved','sold') and
-              (personal.id is not null or (seller.id is not null and participation.id is not null and store.id is not null))
+            where l.id=@id AND l.published_at IS NOT NULL and l.status in ('active','reserved','sold') and
+              (personal.id is not null or (seller.id is not null and participation.id is not null and store.id is not null AND EXISTS(SELECT 1 FROM app.app_user public_seller WHERE public_seller.id=seller.user_id AND public_seller.status='active')))
             """, connection);
         cmd.Parameters.AddWithValue("id", id);
         Guid listingId; Guid? sellerUserId; string title, description, condition, classification, status, availability, sellerName, sellerType, sellerVerification, sellerPathway, categoryName, localityName;

@@ -3,7 +3,8 @@
 import Image from "next/image";
 import {getUserProfile} from "@/services/account-profile";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import {getAcquisitionTransition} from "@/services/item-lifecycle";
+import { useSearchParams,useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { PublicShell } from "@/components/public/public-shell";
 import { localities } from "@/data/marketplace";
@@ -122,6 +123,7 @@ export function ReuseListingForm({
   itemId?: string;
   pathway?: ReusePathway;
 }) {
+  const transitionId=useSearchParams().get("transition")??undefined;
   const router = useRouter(),
     fileRef = useRef<HTMLInputElement>(null),
     pendingId = useRef<string | null>(null),
@@ -143,6 +145,7 @@ export function ReuseListingForm({
     [draggedMediaId, setDraggedMediaId] = useState<string | null>(null),
     [dragTargetMediaId, setDragTargetMediaId] = useState<string | null>(null),
     [categoryPending, setCategoryPending] = useState<string | null>(null);
+  useEffect(()=>{if(!ready||mode!=="create"||!transitionId||original)return;let active=true;void getAcquisitionTransition(transitionId).then(t=>{if(active){if(t.state!=="pending"||t.targetMode!=="reuse"||pathway!=="personal")throw new Error("This transition is not available for community resale.");setData(d=>({...d,title:t.source.title,quantity:String(t.quantity)}));}}).catch(e=>{if(active)setBlocked(e.message)});return()=>{active=false;};},[ready,mode,transitionId,original,pathway]);
   useEffect(() => {
     let active = true;
     void readAuthSession().then(async (current) => {
@@ -469,7 +472,7 @@ export function ReuseListingForm({
     setSaving(true);
     if (mode === "create" && !pendingId.current) { pendingId.current = crypto.randomUUID(); if (session) sessionStorage.setItem(`conflumix:reuse:pending:${session.email.toLowerCase()}`, pendingId.current); }
     try {
-      const result = await persistReuseListing(build(lifecycle), (persisted) => { setOriginal(persisted); }, (imageId, path) => setData((current) => ({ ...current, media: current.media.map((image) => image.id === imageId ? { ...image, objectPath: path } : image) })), pathway);
+      const result = await persistReuseListing(build(lifecycle), (persisted) => { setOriginal(persisted); }, (imageId, path) => setData((current) => ({ ...current, media: current.media.map((image) => image.id === imageId ? { ...image, objectPath: path } : image) })), pathway, transitionId);
       setOriginal(result);
       setData(toForm(result));
       setNotice(

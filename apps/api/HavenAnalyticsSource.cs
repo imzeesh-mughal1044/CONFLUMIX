@@ -8,6 +8,10 @@ internal static class HavenAnalyticsSource
     // Natural-grain extraction avoids multiplying resources/quantities by claim/event joins.
     internal static async Task<Dictionary<string,List<JsonElement>>?> Read(NpgsqlConnection c,NpgsqlTransaction tx,Guid org,CancellationToken ct)
     {
+        // The approved participant reader deliberately bounds its workspace result.
+        // Refuse an ambiguous truncated snapshot instead of reporting partial totals.
+        await using(var bound=new NpgsqlCommand("SELECT count(*) FROM app.haven_handover_records('organization')",c,tx))
+            if((long)(await bound.ExecuteScalarAsync(ct))!>=1001)return null;
         var queries=new Dictionary<string,string> {
             ["resources"]="""
                 SELECT jsonb_build_object('id',r.id,'category',r.category_id,'categoryName',cat.name,'unit',r.unit,
@@ -29,11 +33,16 @@ internal static class HavenAnalyticsSource
                 WHERE cl.organization_id=@org OR r.donor_organization_id=@org ORDER BY cl.id LIMIT 10001
                 """,
             ["handovers"]="""
-                SELECT jsonb_build_object('id',h.id,'status',h.status,'category',r.category_id,'categoryName',cat.name,
-                  'createdAt',h.created_at,'completedAt',h.completed_at,'startAt',cl.created_at)::text
-                FROM app.donation_handover h JOIN app.donation_claim cl ON cl.id=h.claim_id
-                JOIN app.donation_resource r ON r.id=h.resource_id JOIN ref.category cat ON cat.id=r.category_id
-                WHERE h.organization_id=@org OR r.donor_organization_id=@org ORDER BY h.id LIMIT 10001
+                SELECT jsonb_build_object('id',h.record->>'id','status',h.record->>'status',
+                  'category',coalesce(r.category_id,n.category_id),'categoryName',cat.name,
+                  'createdAt',h.record->>'createdAt','completedAt',h.record->>'completedAt','startAt',cl.created_at)::text
+                FROM app.haven_handover_records('organization') h(record)
+                LEFT JOIN app.donation_claim cl ON cl.id=(h.record->>'claimId')::uuid
+                LEFT JOIN app.donation_resource r ON r.id=cl.resource_id
+                LEFT JOIN app.donation_need n ON n.id=(h.record->>'needId')::uuid
+                LEFT JOIN ref.category cat ON cat.id=coalesce(r.category_id,n.category_id)
+                WHERE h.record->>'organizationId'=@org::text AND (h.record->>'started')::boolean
+                ORDER BY h.record->>'id' LIMIT 10001
                 """,
             ["allocations"]="""
                 SELECT jsonb_build_object('id',a.id,'resourceId',a.resource_id,'quantity',a.quantity,'status',a.status)::text

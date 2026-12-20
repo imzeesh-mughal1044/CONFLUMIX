@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import {SellerIdentity} from "@/components/public/seller-identity";
 import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -404,6 +405,7 @@ function SellerBlock({
       <div>
         <p className="section-kicker">Sold by</p>
         <h2 id="seller-heading">{product.seller}</h2>
+        <SellerIdentity name={product.seller} href={product.storeId?`/stores/${product.storeId}`:undefined} logo={product.storeId?`${process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/+$/,"")??""}/api/stores/${product.storeId}/logo`:undefined}/>
         {product.storeId && <Link href={`/stores/${product.storeId}`}>Visit store</Link>}
       </div>
       <span>

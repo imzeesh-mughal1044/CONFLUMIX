@@ -1,77 +1,56 @@
 "use client";
+import Link from "next/link";
+import {useCallback,useEffect,useRef,useState} from "react";
+import {usePathname,useRouter,useSearchParams} from "next/navigation";
+import {modeMeta} from "@/data/marketplace";
+import {discoverMarketplace,getDiscoveryReferences} from "@/services/marketplace";
+import type {MarketplaceListing,MarketplaceMode,SortOption} from "@/types/marketplace";
+import {Breadcrumb,PublicShell} from "./public-shell";
+import {SearchBar} from "./search-bar";
+import {ListingCard} from "./listing-card";
+import {Icon} from "./icons";
 
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { localities, modeMeta } from "@/data/marketplace";
-import { discoverMarketplace } from "@/services/marketplace";
-import type { MarketplaceListing, MarketplaceMode, SortOption } from "@/types/marketplace";
-import { Breadcrumb, PublicShell } from "./public-shell";
-import { SearchBar } from "./search-bar";
-import { ListingCard, ListingDetail } from "./listing-card";
-import { Icon } from "./icons";
-
-const modes: { value: "all" | MarketplaceMode; label: string }[] = [{ value: "all", label: "All modes" }, ...Object.entries(modeMeta).map(([value, meta]) => ({ value: value as MarketplaceMode, label: meta.short }))];
-const slugs = new Map(localities.map((item) => [item.toLowerCase().replaceAll(" ", "-"), item]));
-
-export function DiscoveryExplorer({ kind }: { kind: "marketplace" | "search" | "discover" }) {
-  const pathname = usePathname();
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  const modeParam = searchParams.get("mode");
-  const locationParam = searchParams.get("location");
-  const mode = modes.some((item) => item.value === modeParam) ? modeParam as MarketplaceMode | "all" : "all";
-  const locality = slugs.get(locationParam ?? "") ?? (kind === "discover" ? "DHA Phase 6" : undefined);
-  const query = kind === "search" ? searchParams.get("q")?.trim() ?? "" : "";
-  const category = searchParams.get("category") ?? "";
-  const status = searchParams.get("status") ?? "";
-  const condition = searchParams.get("condition") ?? "";
-  const donationKind = searchParams.get("kind") === "offer" || searchParams.get("kind") === "need" ? searchParams.get("kind") as "offer" | "need" : undefined;
-  const sort = (searchParams.get("sort") ?? "recommended") as SortOption;
-  const [items, setItems] = useState<MarketplaceListing[]>([]);
-  const [categories, setCategories] = useState<string[]>([]);
-  const [total, setTotal] = useState(0);
-  const [visible, setVisible] = useState(6);
-  const [loading, setLoading] = useState(true);
-  const [selected, setSelected] = useState<MarketplaceListing | null>(null);
-  const [filtersOpen, setFiltersOpen] = useState(false);
-
-  const update = useCallback((changes: Record<string, string | undefined>) => {
-    const params = new URLSearchParams(searchParams.toString());
-    Object.entries(changes).forEach(([key, value]) => value ? params.set(key, value) : params.delete(key));
-    router.push(`${pathname}${params.size ? `?${params}` : ""}`);
-  }, [pathname, router, searchParams]);
-
-  useEffect(() => {
-    let active = true;
-    discoverMarketplace({ query, mode, locality, category: category || undefined, status: status || undefined, condition: condition || undefined, donationKind, sort }).then((result) => {
-      if (!active) return;
-      setItems(result.items); setTotal(result.total); setCategories(result.categories); setLoading(false); setVisible(6);
-    });
-    return () => { active = false; };
-  }, [query, mode, locality, category, status, condition, donationKind, sort]);
-
-  const heading = kind === "marketplace" ? "Explore the marketplace" : kind === "search" ? "Search results" : "Discover around you";
-  const copy = kind === "marketplace" ? "Move between four distinct forms of exchange through one connected discovery experience." : kind === "search" ? query ? `Showing matches for “${query}”.` : "Search across products, pre-owned items, tasks, and community resources." : `Explore what is available in ${locality}, without losing the distinct context of each marketplace mode.`;
-  const hasFilters = Boolean(category || status || condition || donationKind || (kind !== "discover" && locality));
-  const availableSorts = useMemo(() => [{ value: "recommended", label: "Recommended" }, { value: "newest", label: "Newest" }, { value: "alphabetical", label: "Alphabetical" }, ...(mode === "new-products" || mode === "reuse" ? [{ value: "price-low", label: "Price: low to high" }, { value: "price-high", label: "Price: high to low" }] : []), ...(mode === "donations" ? [{ value: "urgency", label: "Urgency" }] : [])], [mode]);
-  const clearFilters = () => update({ category: undefined, status: undefined, condition: undefined, kind: undefined, sort: undefined, ...(kind !== "discover" ? { location: undefined } : {}) });
-
-  return <PublicShell><div className="discovery-page">
-    <div className="page-container"><Breadcrumb current={heading}/>
-      <section className="discovery-heading"><div><p className="section-kicker">Unified local discovery</p><h1>{heading}</h1><p>{copy}</p></div>{kind === "discover" && <div className="location-spotlight"><Icon name="pin"/><span>Exploring</span><strong>{locality}</strong></div>}</section>
-      <SearchBar initialValue={query} locality={locality}/>
-      <div className="mode-tabs" role="tablist" aria-label="Marketplace mode">{modes.map((item) => <button key={item.value} role="tab" aria-selected={mode === item.value} className={mode === item.value ? "is-active" : ""} onClick={() => update({ mode: item.value === "all" ? undefined : item.value, category: undefined, condition: undefined, kind: undefined })}>{item.label}</button>)}</div>
-      <section className="discovery-layout">
-        <aside className={`filter-panel ${filtersOpen ? "is-open" : ""}`} aria-label="Filters"><div className="filter-title"><h2>Refine</h2><div>{hasFilters && <button type="button" onClick={clearFilters}>Clear</button>}<button className="filter-close" type="button" onClick={() => setFiltersOpen(false)} aria-label="Close filters"><Icon name="close"/></button></div></div>
-          <label>Locality<select value={locality ?? ""} onChange={(event) => update({ location: event.target.value ? event.target.value.toLowerCase().replaceAll(" ", "-") : undefined })}><option value="">All localities</option>{localities.map((item) => <option key={item}>{item}</option>)}</select></label>
-          <label>Category<select value={category} onChange={(event) => update({ category: event.target.value || undefined })}><option value="">All categories</option>{categories.map((item) => <option key={item}>{item}</option>)}</select></label>
-          <label>Status<select value={status} onChange={(event) => update({ status: event.target.value || undefined })}><option value="">Any status</option><option value="available">Available</option><option value="limited">Limited</option><option value="open">Open</option></select></label>
-          {mode === "reuse" && <label>Condition<select value={condition} onChange={(event) => update({ condition: event.target.value || undefined })}><option value="">Any condition</option><option>Like new</option><option>Good</option><option>Fair</option></select></label>}
-          {mode === "donations" && <label>Donation type<select value={donationKind ?? ""} onChange={(event) => update({ kind: event.target.value || undefined })}><option value="">Offers and needs</option><option value="offer">Resource offers</option><option value="need">Community needs</option></select></label>}
-        </aside>
-        <div className="result-region"><div className="result-toolbar"><button className="filter-trigger" type="button" aria-expanded={filtersOpen} onClick={() => setFiltersOpen(true)}>Filters</button><p aria-live="polite"><strong>{total}</strong> {total === 1 ? "result" : "results"}</p><label>Sort by<select value={sort} onChange={(event) => update({ sort: event.target.value === "recommended" ? undefined : event.target.value })}>{availableSorts.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}</select></label></div>
-          {loading ? <div className="listing-grid" aria-label="Loading results">{Array.from({ length: 6 }).map((_, index) => <div className="listing-skeleton" key={index}/>)}</div> : items.length ? <><div className="listing-grid">{items.slice(0, visible).map((item) => <ListingCard key={item.id} item={item} onOpen={setSelected}/>)}</div>{visible < items.length && <button className="button button--secondary load-more" type="button" onClick={() => setVisible((count) => count + 6)}>Load more results</button>}</> : <div className="empty-state"><span><Icon name="search" size={28}/></span><h2>{query ? `No matches for “${query}”` : "No matching opportunities here yet"}</h2><p>Try another locality or mode, or clear the active filters to broaden your view.</p><div><button className="button button--primary" type="button" onClick={clearFilters}>Clear filters</button><a className="button button--secondary" href="/marketplace">Explore all modes</a></div></div>}
-        </div>
-      </section>
-    </div></div><ListingDetail item={selected} onClose={() => setSelected(null)}/></PublicShell>;
+const modes=[{value:"all",label:"All modes"},...Object.entries(modeMeta).map(([value,meta])=>({value,label:meta.short}))];
+const statuses:Record<string,[string,string][]>={"new-products":[["available","In stock"],["out_of_stock","Out of stock"]],reuse:[["available","Available"],["temporarily_unavailable","Temporarily unavailable"],["unavailable","Unavailable"]],tasks:[["open","Open for proposals"]],donations:[["published","Published"],["approved","Approved"],["matched","Matched"],["allocated","Allocated"]]};
+export function DiscoveryExplorer({kind}:{kind:"marketplace"|"search"|"discover"}){
+ const pathname=usePathname(),router=useRouter(),params=useSearchParams();
+ const candidate=params.get("mode"),mode=(modes.some(x=>x.value===candidate)?candidate:"all") as MarketplaceMode|"all";
+ const locality=params.get("location")||undefined,query=params.get("q")?.trim()??"",category=params.get("category")??"",status=params.get("status")??"",condition=params.get("condition")??"";
+ const sort=(params.get("sort")??"newest") as SortOption,min=params.get("min")??"",max=params.get("max")??"";
+ const parsedPage=Number(params.get("page")),page=Number.isInteger(parsedPage)&&parsedPage>0?parsedPage:1;
+ const [items,setItems]=useState<MarketplaceListing[]>([]),[categories,setCategories]=useState<string[]>([]),[locations,setLocations]=useState<string[]>([]),[referenceNames,setReferenceNames]=useState<{name:string;slug:string}[]>([]);
+ const [total,setTotal]=useState(0),[loading,setLoading]=useState(true),[error,setError]=useState(""),[attempt,setAttempt]=useState(0),[filtersOpen,setFiltersOpen]=useState(false);
+ const panel=useRef<HTMLElement>(null),trigger=useRef<HTMLButtonElement>(null),close=useRef<HTMLButtonElement>(null);
+ const update=useCallback((changes:Record<string,string|undefined>)=>{const next=new URLSearchParams(params.toString());if(!("page" in changes))next.delete("page");Object.entries(changes).forEach(([key,value])=>value?next.set(key,value):next.delete(key));router.push(`${pathname}${next.size?`?${next}`:""}`)},[params,pathname,router]);
+ useEffect(()=>{const controller=new AbortController();void getDiscoveryReferences(controller.signal).then(result=>{if(!controller.signal.aborted)setReferenceNames(result.localities)}).catch(()=>{});return()=>controller.abort();},[]);
+ useEffect(()=>{
+  let active=true,sequence=0,controller=new AbortController();
+  const refresh=()=>{if(document.hidden)return;controller.abort();controller=new AbortController();const signal=controller.signal,request=++sequence;
+   queueMicrotask(()=>{if(active&&request===sequence){setLoading(true);setError("");}});
+   void discoverMarketplace({query,mode,locality,category:category||undefined,status:status||undefined,condition:condition||undefined,sort,page,limit:24,min:min!==""?Number(min):undefined,max:max!==""?Number(max):undefined},signal).then(result=>{if(active&&request===sequence&&!signal.aborted){setItems(result.items);setCategories(result.categories);setLocations(result.localities??[]);setTotal(result.total);}}).catch(e=>{if(active&&request===sequence&&!signal.aborted){setItems([]);setTotal(0);setError(e instanceof Error?e.message:"Discovery unavailable.");}}).finally(()=>{if(active&&request===sequence&&!signal.aborted)setLoading(false);});
+  };refresh();window.addEventListener("focus",refresh);return()=>{active=false;controller.abort();window.removeEventListener("focus",refresh)};
+ },[query,mode,locality,category,status,condition,sort,page,min,max,attempt]);
+ useEffect(()=>{if(!filtersOpen)return;const returnFocus=trigger.current;const previous=document.body.style.overflow;document.body.style.overflow="hidden";close.current?.focus();const resized=()=>{if(innerWidth>=768)setFiltersOpen(false)};window.addEventListener("resize",resized);return()=>{document.body.style.overflow=previous;window.removeEventListener("resize",resized);returnFocus?.focus()};},[filtersOpen]);
+ function panelKey(event:React.KeyboardEvent<HTMLElement>){if(!filtersOpen)return;if(event.key==="Escape"){event.preventDefault();setFiltersOpen(false)}if(event.key==="Tab"){const focusable=Array.from(panel.current?.querySelectorAll<HTMLElement>('button:not([disabled]),select,input,a[href]')??[]).filter(el=>el.getClientRects().length);const first=focusable[0],last=focusable.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus()}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus()}}}
+ const selectedLocation=referenceNames.find(x=>x.slug===locality||x.name===locality)?.name??locality;
+ const allLocations=[...new Set([...referenceNames.map(x=>x.name),...locations,...(selectedLocation?[selectedLocation]:[])])].sort();
+ const heading=kind==="marketplace"?"Explore the marketplace":kind==="search"?"Search results":"Discover around you";
+ const hasFilters=Boolean(locality||category||status||condition||min||max);
+ const clear=()=>update({location:undefined,category:undefined,status:undefined,condition:undefined,kind:undefined,min:undefined,max:undefined,sort:undefined});
+ const monetary=mode==="new-products"||mode==="reuse"||mode==="tasks";
+ return <PublicShell><div className="discovery-page"><div className="page-container"><Breadcrumb current={heading}/><section className="discovery-heading"><div><p className="section-kicker">Unified local discovery</p><h1>{heading}</h1><p>{query?`Showing matches for "${query}".`:"Discover published products, pre-owned listings, open tasks and organization needs."}</p></div>{kind==="discover"&&<div className="location-spotlight"><Icon name="pin"/><span>Exploring</span><strong>{selectedLocation??"All localities"}</strong></div>}</section>
+ <p>Each marketplace retains its own workflow. <Link href="/donations/resources">Browse HAVEN resource offers</Link>.</p><SearchBar key={JSON.stringify([query,locality])} initialValue={query} locality={locality}/>
+ <div className="mode-tabs" role="group" aria-label="Marketplace mode">{modes.map(x=><button key={x.value} aria-pressed={mode===x.value} className={mode===x.value?"is-active":""} onClick={()=>update({mode:x.value==="all"?undefined:x.value,category:undefined,status:undefined,condition:undefined,kind:undefined,min:undefined,max:undefined,sort:undefined})}>{x.label}</button>)}</div>
+ <section className="discovery-layout">
+ {filtersOpen&&<button className="discovery-filter-backdrop" aria-label="Close discovery filters" tabIndex={-1} onClick={()=>setFiltersOpen(false)}/>}
+ <aside ref={panel} className={`filter-panel ${filtersOpen?"is-open":""}`} role={filtersOpen?"dialog":undefined} aria-modal={filtersOpen?true:undefined} aria-label="Discovery filters" onKeyDown={panelKey}><div className="filter-title"><h2>Refine</h2><div>{hasFilters&&<button onClick={clear}>Clear</button>}<button ref={close} className="filter-close" onClick={()=>setFiltersOpen(false)} aria-label="Close filters"><Icon name="close"/></button></div></div>
+ <label>Locality<select value={selectedLocation??""} onChange={e=>update({location:e.target.value||undefined})}><option value="">All localities</option>{allLocations.map(x=><option key={x}>{x}</option>)}</select></label>
+ <label>Category<select value={category} onChange={e=>update({category:e.target.value||undefined})}><option value="">All categories</option>{[...new Set([...categories,...(category?[category]:[])])].sort().map(x=><option key={x}>{x}</option>)}</select></label>
+ {mode!=="all"&&<label>Status<select value={status} onChange={e=>update({status:e.target.value||undefined})}><option value="">Any public status</option>{statuses[mode]?.map(([value,label])=><option key={value} value={value}>{label}</option>)}</select></label>}
+ {monetary&&<><label>Minimum {mode==="tasks"?"budget":"price"}<input type="number" min="0" step="0.01" value={min} onChange={e=>update({min:e.target.value||undefined})}/></label><label>Maximum {mode==="tasks"?"budget":"price"}<input type="number" min="0" step="0.01" value={max} onChange={e=>update({max:e.target.value||undefined})}/></label></>}
+ {mode==="reuse"&&<label>Condition<select value={condition} onChange={e=>update({condition:e.target.value||undefined})}><option value="">Any condition</option>{[["new","New"],["like_new","Like new"],["good","Good"],["fair","Fair"],["needs_repair","Needs repair"],["refurbished","Refurbished"]].map(([value,label])=><option key={value} value={value}>{label}</option>)}</select></label>}
+ <button className="button button--primary discovery-filter-done" onClick={()=>setFiltersOpen(false)}>Show results</button></aside>
+ <div className="result-region"><div className="result-toolbar"><button ref={trigger} className="filter-trigger" aria-expanded={filtersOpen} onClick={()=>setFiltersOpen(true)}>Filters</button><p aria-live="polite">{loading?"Loading records...":error?"Results unavailable":`${total} ${total===1?"result":"results"}`}</p><label>Sort by<select value={sort==="recommended"?"newest":sort} onChange={e=>update({sort:e.target.value})}><option value="newest">Recently published</option><option value="alphabetical">Alphabetical</option>{monetary&&<><option value="price-low">{mode==="tasks"?"Budget":"Price"}: low to high</option><option value="price-high">{mode==="tasks"?"Budget":"Price"}: high to low</option></>}{mode==="donations"&&<option value="urgency">Urgency</option>}</select></label></div>
+ {error?<div className="empty-state" role="alert"><h2>Discovery unavailable</h2><p>{error}</p><button className="button button--secondary" onClick={()=>setAttempt(n=>n+1)}>Retry</button></div>:loading?<div className="listing-grid" aria-label="Loading results">{Array.from({length:6},(_,index)=><div className="listing-skeleton" key={index}/>)}</div>:items.length?<><div className="listing-grid">{items.map(item=><ListingCard key={`${item.mode}:${item.id}`} item={item}/>)}</div>{total>24&&<nav className="discovery-pagination" aria-label="Discovery pages"><button className="button button--secondary" disabled={page===1} onClick={()=>update({page:String(page-1)})}>Previous</button><span>Page {page} of {Math.ceil(total/24)}</span><button className="button button--secondary" disabled={page*24>=total} onClick={()=>update({page:String(page+1)})}>Next</button></nav>}</>:<div className="empty-state"><span><Icon name="search" size={28}/></span><h2>No matching public records</h2><p>Try another locality or marketplace, or clear your filters.</p><button className="button button--primary" onClick={clear}>Clear filters</button><Link className="button button--secondary" href="/marketplace">Explore all modes</Link></div>}
+ </div></section></div></div></PublicShell>;
 }

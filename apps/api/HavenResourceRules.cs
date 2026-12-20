@@ -3,7 +3,7 @@ using System.Globalization;
 using Npgsql;
 namespace Conflumix.Api;
 public sealed record HavenResourceInput(string Title="",Guid? CategoryId=null,Guid? LocalityId=null,string Description="",string Condition="good_functional",decimal Quantity=1,string Unit="items",string Availability="available",string HandoverMethod="",string AvailabilityWindow="",string HandoverInstructions="",string HandlingConstraints="",Dictionary<string,string>? Attributes=null);
-public sealed record HavenResourceWrite(HavenResourceInput? Resource,int Version=0,bool Publish=false,Guid ClientRequestId=default);
+public sealed record HavenResourceWrite(HavenResourceInput? Resource,int Version=0,bool Publish=false,Guid ClientRequestId=default,Guid? TransitionId=null);
 public sealed record HavenResourceBatchRow(Guid Id,int Version,HavenResourceInput Resource,bool Publish=false,bool Withdraw=false);
 public sealed record HavenResourceBatch(HavenResourceBatchRow[] Rows,bool Confirm=false);
 public sealed record HavenResourceImportRow(Guid ClientRequestId,HavenResourceInput Resource);

@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import {useAccountData} from "./use-account-data";
 import {modeName} from "./account-history-page";
 
@@ -11,10 +11,10 @@ export function AccountAnalytics(){
  const periods=[...new Set(months.map(row=>row.month))].sort();
  const x=(month:string)=>periods.length===1?260:60+periods.indexOf(month)*400/Math.max(1,periods.length-1);
  const y=(amount:string)=>190-Number(amount)/moneyMax*150;
- return <section id="account-insights" className="dashboard-section" tabIndex={-1}>
+ return <section id="account-insights" className="dashboard-section account-analytics" tabIndex={-1}>
   <div className="dashboard-heading"><div><p className="section-kicker">Recorded participation</p><h2>Account activity and payment trends</h2></div></div>
   {loading&&<p role="status">Loading analytics…</p>}
-  {error&&<p role="alert">Analytics unavailable: {error} <button type="button" onClick={retry}>Retry analytics</button></p>}
+  {error&&<div className="account-analytics-error" role="alert"><p>Analytics unavailable: {error}</p><button className="button button--secondary" type="button" onClick={retry}>Retry analytics</button></div>}
   <div className="dashboard-two-column">
    <section><h3>Activity by marketplace</h3>
     <svg viewBox="0 0 500 230" role="img" aria-label="Retained activity distribution">
@@ -41,7 +41,7 @@ export function AccountAnalytics(){
      {periods.filter((_month,i)=>i===0||i===periods.length-1||i%Math.max(1,Math.ceil(periods.length/4))===0).map(month=><text key={month} x={x(month)} y="215" textAnchor="middle" fontSize="11">{month}</text>)}
      {!months.length&&<text x="250" y="100" textAnchor="middle">{error?'Unavailable':loading?'Loading':'No recorded payments'}</text>}
     </svg>
-    <p>Teal: outgoing · Orange: incoming. Sandbox confirmations are test payments.</p>
+    <div className="account-chart-legend"><span data-direction="outgoing">Outgoing</span><span data-direction="incoming">Incoming</span></div><p className="account-chart-note">Sandbox confirmations are test payments.</p>
    </section>
   </div>
   {data&&<><p>{data.definition}</p>

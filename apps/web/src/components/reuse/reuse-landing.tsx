@@ -1,4 +1,6 @@
 "use client";
+import {CategoryGrid} from "@/components/public/category-grid";
+import {CategoryCard} from "@/components/public/category-card";
 
 import Link from "next/link";
 import { FormEvent, useEffect, useState } from "react";
@@ -117,17 +119,11 @@ export function ReuseLanding() {
                 <h2>Browse by category</h2>
               </div>
             </div>
-            <div className="reuse-category-grid">
+            <CategoryGrid>
               {categories.map((category) => (
-                <Link
-                  key={category.name}
-                  href={`/reuse/browse?category=${encodeURIComponent(category.name)}`}
-                >
-                  <span>{category.name} ({category.count})</span>
-                  <Icon name="chevron" size={17} />
-                </Link>
+                <CategoryCard key={category.name} mode="reuse" name={category.name} count={category.count} noun="listings" href={`/reuse/browse?category=${encodeURIComponent(category.name)}`}/>
               ))}
-            </div>
+            </CategoryGrid>
           </div>
         </section>
         <section className="reuse-section" aria-label="Discover RELAY listings by locality">

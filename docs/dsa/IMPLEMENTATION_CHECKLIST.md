@@ -147,3 +147,15 @@ Implemented actual reference hierarchy/descendant sets, normalized hash token co
 
 ## 2026-12-18 HAVEN BE-DON-03/04/05
 [x] Indexed owner/time retrieval; parameterized recursive descendant filtering; deterministic sort with UUID tie-break and bounded offset pagination. PostgreSQL owns index selection/ILIKE/sort plans: indexed lookup is typically O(log n + k), contains search can scan O(nL), sort O(n log n) without a matching index, deep-page cost grows with offset. [x] C# dictionaries/hash sets validate bounded attributes and distinct batch IDs in expected O(a+b) time/space; category-definition membership currently scans bounded definitions per attribute O(a*d). Sorted UUID batch locks cost O(b log b) time and O(b) space; unique owner/request B-tree prevents duplicate inserts. [x] Native engine reuses normalized token sets, dimension-safe numeric comparisons, category descendant sets and mandatory-before-rank; category tree construction is O(c*h) time/space and bounded candidate/spec scans O(r*s*d) worst case. No implicit source taxonomy mapping or automatic stock transfer. [x] Python natural-ID deduplication/grouping expected O(n), mode/count sorting O(g log g), crosstab O(n+l*g) time/space; unlike units never summed. Compatible native pool unions dedupe per need group (bounded O(g*(r+m))) and are availability, not allocation. [x] Actual concurrency, rollback-only RLS/native matching and numerical tests, not artificial algorithms. [Contracts and evidence](../database/BE_DON_03_04_05_VERIFICATION.md).
+
+
+## BE-SHR-04/05 checkpoint (2026-12-19, incomplete)
+
+Persisted unified discovery/acquisition integration is in source; not final acceptance. Hosted lifecycle preflight stopped on42501 migration-history permission denial; Supabase MCP unavailable. Approved SQL remains unapplied, transition write flag disabled. No privilege or record changes. Backend compile and frontend type/lint pass; cumulative/browser/security/concurrency acceptance remains outstanding. [Exact changes, risks and continuation](../testing/SHARED_PLATFORM_IMPLEMENTATION_CHECKPOINT_20261219.md).
+
+Server federation reuses parameterized PostgreSQL source readers, then bounded deduplication and deterministic sorting/paging: expected O(N log N) time/O(N) space for at most4000 collected records. This is descriptive deterministic discovery, not AI ranking. Database advisory-lock/quantity guards are proposed SQL, not verified applied algorithms.
+
+
+## Shared migration preflight (2026-12-20)
+
+MCP connectivity restored to the approved project. Address archive migration20261219195149 applied and schema/grant postflight verified; do not replay the pending proposal. Lifecycle migration remains unapplied because post-link quantity, concurrent returns/refunds and linked-cancellation integrity are not established. Transition flag stays disabled; no role/Storage broadening. [Actual results and remaining acceptance](../testing/SHARED_MIGRATION_PREFLIGHT_20261220.md).

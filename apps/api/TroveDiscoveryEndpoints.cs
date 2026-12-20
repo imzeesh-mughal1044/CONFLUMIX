@@ -12,7 +12,7 @@ public static class TroveDiscoveryEndpoints
         app.MapGet("/api/trove/discovery/facets", Facets);
     }
 
-    private static async Task<IResult> Search(
+    internal static async Task<IResult> Search(
         HttpRequest request, ConflumixDatabase database, CancellationToken ct)
     {
         var args = request.Query;
@@ -108,7 +108,7 @@ public static class TroveDiscoveryEndpoints
                     and p.price>0 and (promotion.discount_type<>'fixed' or promotion.discount_value<p.price)
                 ) select name,end_date,price from candidate where (select count(*) from candidate)=1
               ) offer on true
-              where p.status in ('published','sold_out') and p.price is not null and p.stock_quantity is not null
+              where p.status in ('published','sold_out') AND p.published_at IS NOT NULL AND EXISTS(SELECT 1 FROM app.app_user owner_account WHERE owner_account.id=profile.user_id AND owner_account.status='active') and p.price is not null and p.stock_quantity is not null
                 and (@store is null or p.store_id=@store)
                 and (@section is null or p.section_id=@section)
                 and (@category is null or p.category_id in (select id from category_tree) or cc.name=@category)
@@ -141,7 +141,9 @@ public static class TroveDiscoveryEndpoints
                    coalesce(f.offer_price,f.original_price) as price,f.stock_quantity,f.created_at,
                    f.seller,f.category,f.media_id,f.original_price,f.promotion_label,
                    f.promotion_end_date,f.locality,total.count,f.verified_seller,
-                   rating.rating_count,rating.rating_average
+                   rating.rating_count,rating.rating_average,
+                   EXISTS(SELECT 1 FROM app.listing_variant v WHERE v.listing_id=f.id AND v.is_active),
+                   (SELECT min(v.price) FROM app.listing_variant v WHERE v.listing_id=f.id AND v.is_active),f.published_at
             from total left join ranked f on f.row_number > @offset and f.row_number <= @offset+@size
             left join lateral (select count(*)::bigint rating_count,round(avg(r.rating)::numeric,1) rating_average
                 from app.review r where r.mode='trove' and r.status='published'
@@ -180,7 +182,7 @@ public static class TroveDiscoveryEndpoints
                 originalPrice=reader.GetDecimal(11), promotionLabel=reader.IsDBNull(12)?null:reader.GetString(12),
                 promotionEndDate=reader.IsDBNull(13)?(DateOnly?)null:reader.GetFieldValue<DateOnly>(13),
                 locality=reader.IsDBNull(14)?null:reader.GetString(14), verifiedSeller=reader.GetBoolean(16),
-                ratingCount=reader.GetInt64(17),ratingAverage=reader.IsDBNull(18)?(decimal?)null:reader.GetDecimal(18) });
+                ratingCount=reader.GetInt64(17),ratingAverage=reader.IsDBNull(18)?(decimal?)null:reader.GetDecimal(18),hasVariants=reader.GetBoolean(19),variantPriceFrom=reader.IsDBNull(20)?(decimal?)null:reader.GetDecimal(20),publishedAt=reader.GetDateTime(21) });
         }
         return Results.Ok(new { items, total, page, pageSize=size });
     }
@@ -199,7 +201,7 @@ public static class TroveDiscoveryEndpoints
               join app.store s on s.id=p.store_id and s.status='active' and s.mode='trove'
               join app.seller_participation sp on sp.seller_profile_id=p.seller_profile_id
                 and sp.mode='trove' and sp.status='active'
-              where p.status in ('published','sold_out')
+              where p.status in ('published','sold_out') AND p.published_at IS NOT NULL
             )
             select c.id,c.parent_id,c.name,c.slug,count(e.id)::bigint
             from nodes c left join descendants d on d.ancestor=c.id
@@ -227,7 +229,7 @@ public static class TroveDiscoveryEndpoints
             select distinct s.name from app.product_listing p join app.store s on s.id=p.store_id
             join app.seller_participation sp on sp.seller_profile_id=p.seller_profile_id
               and sp.mode='trove' and sp.status='active'
-            where p.status in ('published','sold_out') and s.status='active' and s.mode='trove'
+            where p.status in ('published','sold_out') AND p.published_at IS NOT NULL and s.status='active' and s.mode='trove'
             order by s.name limit 100;
             """;
         var sellers = new List<string>();
@@ -244,7 +246,7 @@ public static class TroveDiscoveryEndpoints
             join app.product_attribute_value a on a.listing_id=p.id
             cross join lateral jsonb_array_elements_text(case when jsonb_typeof(a.value)='array'
               then a.value else jsonb_build_array(a.value) end) v
-            where p.status in ('published','sold_out') and (@category is null or c.name=@category or cc.name=@category)
+            where p.status in ('published','sold_out') AND p.published_at IS NOT NULL and (@category is null or c.name=@category or cc.name=@category)
               and length(v.value) between 1 and 120
             order by a.definition_label,a.definition_type,v.value limit 300;
             """;
