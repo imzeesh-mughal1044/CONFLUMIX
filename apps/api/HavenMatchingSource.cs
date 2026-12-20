@@ -6,7 +6,7 @@ internal static class HavenMatchingSource {
  // Same publication/participation/store paths as public discovery, plus active account and stock restrictions.
  internal const string CandidatesSql="""
  WITH candidates AS (
- SELECT p.id,p.item_id,'trove'::text mode,seller.user_id owner,p.title,p.description,coalesce(p.category_id,custom.parent_category_id) category_id,p.locality_id,
+ SELECT p.id,p.item_id,'trove'::text mode,seller.user_id owner,p.title,p.description,coalesce(p.category_id,custom.parent_category_id) category_id,p.locality_id,coalesce(p.location_id,(SELECT location_id FROM ref.geo_legacy_mapping WHERE locality_id=p.locality_id)) location_id,
    coalesce(variants.quantity,p.stock_quantity)::numeric quantity,greatest(p.price,coalesce(variants.price,p.price)) price,'new'::text condition,
    coalesce((SELECT jsonb_agg(jsonb_build_object('definition',jsonb_build_object('id',coalesce(v.standard_attribute_id,v.custom_attribute_id),'key',v.definition_key,'label',v.definition_label,'dataType',v.definition_type,'unit',v.definition_unit),'value',CASE WHEN jsonb_typeof(v.value)='string' THEN v.value #>> '{}' ELSE v.value::text END)) FROM app.product_attribute_value v WHERE v.listing_id=p.id),'[]'::jsonb) attributes,
    variants.attributes variant_attributes,NULL::text community_location
@@ -19,7 +19,7 @@ internal static class HavenMatchingSource {
  LEFT JOIN LATERAL(SELECT sum(stock_quantity) quantity,max(price) price,jsonb_agg(attributes) attributes FROM app.listing_variant WHERE listing_id=p.id AND is_active HAVING count(*)>0) variants ON true
  WHERE (p.item_id IS NULL OR EXISTS(SELECT 1 FROM app.item i WHERE i.id=p.item_id AND i.current_mode='trove' AND i.current_state='active')) AND p.status='published' AND p.published_at IS NOT NULL AND p.currency='PKR' AND p.price>0 AND coalesce(variants.quantity,p.stock_quantity)>0
  UNION ALL
- SELECT l.id,l.item_id,'reuse',coalesce(l.owner_user_id,seller.user_id),l.title,l.description,coalesce(l.category_id,custom.parent_category_id),l.locality_id,l.quantity::numeric,l.asking_price,l.condition,
+ SELECT l.id,l.item_id,'reuse',coalesce(l.owner_user_id,seller.user_id),l.title,l.description,coalesce(l.category_id,custom.parent_category_id),l.locality_id,coalesce(l.location_id,(SELECT location_id FROM ref.geo_legacy_mapping WHERE locality_id=l.locality_id)),l.quantity::numeric,l.asking_price,l.condition,
    coalesce((SELECT jsonb_agg(jsonb_build_object('definition',jsonb_build_object('id',coalesce(a.id,ca.id),'key',coalesce(a.key,ca.key),'label',coalesce(a.label,ca.label),'dataType',coalesce(a.data_type,ca.data_type),'unit',coalesce(a.unit,ca.unit)),'value',v.value)) FROM jsonb_each_text(l.attributes) v LEFT JOIN ref.category_attribute_definition a ON a.id::text=v.key AND a.is_active LEFT JOIN app.seller_custom_attribute_definition ca ON ca.id::text=v.key AND ca.is_active WHERE a.id IS NOT NULL OR ca.id IS NOT NULL),'[]'::jsonb),NULL::jsonb,coalesce(l.community_area,l.community_city)
  FROM app.reuse_listing l
  LEFT JOIN app.seller_profile seller ON seller.id=l.seller_profile_id
@@ -29,7 +29,7 @@ internal static class HavenMatchingSource {
  AND (l.owner_user_id IS NOT NULL OR EXISTS(SELECT 1 FROM app.seller_participation part JOIN app.store s ON s.seller_profile_id=part.seller_profile_id AND s.mode='reuse' AND s.status='active' WHERE part.seller_profile_id=seller.id AND part.mode='reuse' AND part.status='active'))
  AND NOT EXISTS(SELECT 1 FROM app.reuse_reservation r WHERE r.listing_id=l.id AND r.status='active' AND r.expires_at>now())
  )
- SELECT jsonb_build_object('id',c.id,'itemId',c.item_id,'mode',c.mode,'owner',c.owner,'title',c.title,'description',c.description,'categoryId',c.category_id,'localityId',c.locality_id,'localityName',coalesce(loc.name,c.community_location),'quantity',c.quantity,'price',c.price,'condition',c.condition,'disclosure',CASE WHEN c.mode='reuse' THEN (SELECT jsonb_build_object('condition',dl.condition,'description',dl.seller_notes,'defects',dl.defects)::text FROM app.reuse_listing dl WHERE dl.id=c.id) ELSE NULL END,'attributes',c.attributes,'fullText',ts_rank_cd(to_tsvector('simple',coalesce(c.title,'')||' '||coalesce(c.description,'')),plainto_tsquery('simple',@query)))::text,c.variant_attributes::text
+ SELECT jsonb_build_object('id',c.id,'itemId',c.item_id,'mode',c.mode,'owner',c.owner,'title',c.title,'description',c.description,'categoryId',c.category_id,'localityId',c.locality_id,'locationId',c.location_id,'localityName',coalesce((SELECT name FROM ref.geo_location WHERE id=c.location_id),loc.name,c.community_location),'quantity',c.quantity,'price',c.price,'condition',c.condition,'disclosure',CASE WHEN c.mode='reuse' THEN (SELECT jsonb_build_object('condition',dl.condition,'description',dl.seller_notes,'defects',dl.defects)::text FROM app.reuse_listing dl WHERE dl.id=c.id) ELSE NULL END,'attributes',c.attributes,'fullText',ts_rank_cd(to_tsvector('simple',coalesce(c.title,'')||' '||coalesce(c.description,'')),plainto_tsquery('simple',@query)))::text,c.variant_attributes::text
  FROM candidates c JOIN ref.category cat ON cat.id=c.category_id AND cat.mode=c.mode AND cat.is_active LEFT JOIN ref.locality loc ON loc.id=c.locality_id
  WHERE c.mode=@mode AND c.category_id=ANY(@categories)
  ORDER BY c.mode,c.id LIMIT 10001

@@ -59,7 +59,7 @@ export function ProductQualityCheck({ identifier, product }: { identifier: strin
     return () => {cancelled=true;};
   }, [identifier, product, retry]);
 
-  const requiredAttributes = useMemo(() => listing?.category && !serverQuality ? parentAttributeTemplates[listing.category] ?? [] : [], [listing, serverQuality]);
+  const requiredAttributes = useMemo(() => listing?.category && !serverQuality ? (parentAttributeTemplates as Partial<Record<string,string[]>>)[listing.category] ?? [] : [], [listing, serverQuality]);
   const optionalAttributes = useMemo(() => {
     if (!listing?.category) return [];
     return Object.keys(listing.attributes).filter((name) => !requiredAttributes.includes(name));

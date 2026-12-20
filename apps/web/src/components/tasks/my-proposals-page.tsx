@@ -1,4 +1,5 @@
 "use client";
+import {confirmAction} from "@/components/system/feedback-provider";
 import { forgeMoney as money } from "@/lib/forge-pricing";
 
 import Link from "next/link";
@@ -25,8 +26,8 @@ export function MyProposalsPage() {
   useEffect(() => { let active = true; void readAuthSession().then(session => { if (!session) router.replace("/auth/login?next=%2Fdashboard%2Ftasks%2Fproposals"); else if (active) { setAuthenticated(true); void refresh(); } }); return () => { active = false; }; // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filter, router]);
   const choose = (value: Filter) => router.push(`/dashboard/tasks/proposals${value === "all" ? "" : `?status=${value}`}`);
-  const withdraw = async (proposal: PersistedProposal) => { if (!window.confirm("Withdraw this pending proposal?")) return; setBusy(proposal.id); setError(""); try { await withdrawPersistedProposal(proposal.id); await refresh(); } catch (e) { setError(e instanceof TaskApiError ? e.message : "Proposal could not be withdrawn."); } finally { setBusy(null); } };
-  async function confirm(proposal:PersistedProposal,accept:boolean){if(!window.confirm(accept?`Agree to PKR ${proposal.pendingFinalPrice?.toLocaleString("en-PK")}?`:"Decline this price and withdraw your proposal?"))return;setBusy(proposal.id);setError("");try{await confirmProposalPrice(proposal,accept);await refresh();}catch(e){setError(e instanceof Error?e.message:"Price confirmation failed.");}finally{setBusy(null);}}
+  const withdraw = async (proposal: PersistedProposal) => { if (!await confirmAction("Withdraw this pending proposal?")) return; setBusy(proposal.id); setError(""); try { await withdrawPersistedProposal(proposal.id); await refresh(); } catch (e) { setError(e instanceof TaskApiError ? e.message : "Proposal could not be withdrawn."); } finally { setBusy(null); } };
+  async function confirm(proposal:PersistedProposal,accept:boolean){if(!await confirmAction(accept?`Agree to PKR ${proposal.pendingFinalPrice?.toLocaleString("en-PK")}?`:"Decline this price and withdraw your proposal?"))return;setBusy(proposal.id);setError("");try{await confirmProposalPrice(proposal,accept);await refresh();}catch(e){setError(e instanceof Error?e.message:"Price confirmation failed.");}finally{setBusy(null);}}
   return <PublicShell><div className="task-dashboard"><div className="page-container">
     <header className="task-dashboard__header"><div><p className="section-kicker">Solver Studio</p><h1>My Proposals</h1><p>Track proposals submitted to solve FORGE tasks.</p></div><Link className="button button--primary" href="/tasks/browse">Browse Tasks</Link></header>
     {params.get("submitted") === "1" && <p className="task-author-notice" role="status">Proposal submitted. The task owner can now review it.</p>}

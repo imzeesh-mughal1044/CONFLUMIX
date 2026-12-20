@@ -12,7 +12,10 @@ export function SearchBar({ initialValue = "", compact = false, locality }: { in
     const query = value.trim();
     if (!query) return;
     const params = new URLSearchParams({ q: query });
-    if (locality) params.set("location", locality.toLowerCase().replaceAll(" ", "-"));
+    const current=new URLSearchParams(window.location.search);
+    if(current.get("locationId"))params.set("locationId",current.get("locationId")!);
+    else if (locality) params.set("location", locality.toLowerCase().replaceAll(" ", "-"));
+    else if(current.get("location"))params.set("location",current.get("location")!);
     router.push(`/search?${params}`);
   }
   return <form className={`public-search${compact ? " public-search--compact" : ""}`} role="search" onSubmit={submit}>

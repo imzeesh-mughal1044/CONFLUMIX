@@ -70,6 +70,8 @@ export type ReusePriceHistory = {
 export type ReuseAttribute = { label: string; value: string };
 
 export type ReuseListing = {
+  locationId?:string|null;
+  clearLocation?:boolean;
   id: string;
   title: string;
   description: string;
@@ -105,6 +107,8 @@ export type ReuseListing = {
   accessories?: string[];
   defects?: string[];
   attributes: ReuseAttribute[];
+  typedAttributes?:Record<string,import("@/components/system/dynamic-attribute-fields").TypedValue>;
+  persistedAttributeValues?:Record<string,import("@/components/system/dynamic-attribute-fields").TypedValue>;
   sellerNotes?: string;
   handoverMethods: string[];
   paymentMethods?: ("Cash on Delivery" | "Safepay" | "Cash at Handover")[];
@@ -162,6 +166,7 @@ export type ReuseOffer = {
 };
 
 export type ReuseQuery = {
+  specificationId?:string;specificationMin?:string;specificationMax?:string;specificationUnit?:string;
   q?: string;
   category?: string;
   min?: number;

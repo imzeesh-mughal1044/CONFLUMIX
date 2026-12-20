@@ -1,4 +1,5 @@
 import { getAuthClient } from "@/lib/auth";
+import {publicGeographicParams} from "./geographic-query";
 import type { ReuseListing, ReuseQuery } from "@/types/reuse";
 
 const base = process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/+$/, "") ?? "";
@@ -8,7 +9,7 @@ type Row = {description?:string;quantity?:number;storeId?:string|null;sellerUser
 export type ReuseDiscoveryPage = {items:Row[];total:number;page:number;pageSize:number;
   analysis:{status:string;count?:number;validPriceCount?:number;meanAskingPrice?:number|null;medianAskingPrice?:number|null;currency?:string}};
 export type ReuseCategory = {name:string;count:number};
-export type ReuseAttributeFacet = {id:string;label:string;type:string;value:string};
+export type ReuseAttributeFacet = {id:string;label:string;type:string;value:string;displayValue?:string;numericType?:string|null;units?:string[]|null};
 export type SavedReuseListing = {id:string;savedAt:string;title:string;askingPrice:number;
   status:string;availability:string;category:string;imageUrl:string|null;sellerPathway?:"professional"|"personal"};
 
@@ -33,16 +34,16 @@ export function toReuseListing(row:Row):ReuseListing{
 }
 const encode=(query:Record<string,string|number|undefined>)=>{const params=new URLSearchParams();
   Object.entries(query).forEach(([key,value])=>{if(value!==undefined&&value!=="")params.set(key,String(value))});return params.toString()};
-export async function discoverReuse(query:ReuseQuery & {page?:number;pageSize?:number;attribute?:string;attributeId?:string;attributeValue?:string;brand?:string;model?:string;negotiable?:string;reduced?:string;pathway?:"professional"|"personal";region?:string;city?:string}):Promise<ReuseDiscoveryPage>{
+export async function discoverReuse(query:ReuseQuery & {locationId?:string;page?:number;pageSize?:number;attribute?:string;attributeId?:string;attributeValue?:string;brand?:string;model?:string;negotiable?:string;reduced?:string;pathway?:"professional"|"personal";region?:string;city?:string}):Promise<ReuseDiscoveryPage>{
   const condition=({New:"new","Like New":"like_new",Good:"good",Fair:"fair","Needs Repair":"needs_repair",Refurbished:"refurbished"} as Record<string,string>)[query.condition??""];
   const classification=({"Pre-owned":"pre_owned",Refurbished:"refurbished",Surplus:"surplus"} as Record<string,string>)[query.classification??""];
   const sellerType=({Individual:"individual","Local Business":"local_business","Refurbishment Shop":"refurbishment_shop","Secondary Dealer":"secondary_dealer"} as Record<string,string>)[query.sellerType??""];
   const availability=({Available:"available","Temporarily unavailable":"temporarily_unavailable",Unavailable:"unavailable"} as Record<string,string>)[query.availability??""];
-  const params=encode({...query,condition,classification,sellerType,availability});
+  const params=publicGeographicParams(new URLSearchParams(encode({...query,condition,classification,sellerType,availability})));
   return read<ReuseDiscoveryPage>(`/api/reuse/discovery?${params}`);
 }
-export const listReuseCategories=(pathway?:"professional"|"personal")=>read<ReuseCategory[]>(`/api/reuse/discovery/categories${pathway?`?pathway=${pathway}`:""}`);
-export const listReuseAttributeFacets=(category:string,pathway?:"professional"|"personal")=>read<ReuseAttributeFacet[]>(`/api/reuse/discovery/attributes?category=${encodeURIComponent(category)}${pathway?`&pathway=${pathway}`:""}`);
+export const listReuseCategories=(pathway?:"professional"|"personal")=>read<ReuseCategory[]>(`/api/reuse/discovery/categories?${publicGeographicParams(new URLSearchParams(pathway?{pathway}:{}))}`);
+export const listReuseAttributeFacets=(category:string,pathway?:"professional"|"personal")=>read<ReuseAttributeFacet[]>(`/api/reuse/discovery/attributes?${publicGeographicParams(new URLSearchParams({category,...(pathway?{pathway}:{})}))}`);
 export const getRelatedPublicReuse=async(id:string)=>{
   const data=await read<{items:Row[]}>(`/api/reuse/listings/${encodeURIComponent(id)}/related`);
   return data.items.map(toReuseListing);

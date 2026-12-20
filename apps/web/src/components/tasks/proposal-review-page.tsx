@@ -1,4 +1,5 @@
 "use client";
+import {confirmAction} from "@/components/system/feedback-provider";
 import { forgeMoney as money, finalPricingError } from "@/lib/forge-pricing";
 
 import Link from "next/link";
@@ -23,7 +24,7 @@ export function ProposalReviewPage({ identifier }: { identifier: string }) {
   const decide = async (proposal:PersistedProposal, action:"select"|"reject") => {
     const price=prices[proposal.id]?.trim()?Number(prices[proposal.id]):undefined;
     if(action==="select"){const pricingError=finalPricingError(proposal.pricingMode,proposal.minimumAmount,proposal.maximumAmount,prices[proposal.id]??"");if(pricingError){setError(pricingError);return;}}
-    if(!window.confirm(action==="reject"?"Reject this proposal?":proposal.pricingMode==="offered"?"Select this solver at their agreed offered price? If the task price changed, a new confirmation is required.":`Propose PKR ${price?.toLocaleString("en-PK")}? The solver must accept before an assignment is created.`))return;
+    if(!await confirmAction(action==="reject"?"Reject this proposal?":proposal.pricingMode==="offered"?"Select this solver at their agreed offered price? If the task price changed, a new confirmation is required.":`Propose PKR ${price?.toLocaleString("en-PK")}? The solver must accept before an assignment is created.`))return;
     setBusy(proposal.id);setError("");try{if(action==="select")await selectTaskProposal(identifier,proposal.id,price);else await rejectTaskProposal(identifier,proposal.id);await refresh();}catch(e){setError(e instanceof TaskApiError?e.message:"The review action failed.");}finally{setBusy(null);}
   };
   return <PublicShell><div className="proposal-review"><div className="page-container"><nav className="task-detail__breadcrumb" aria-label="Breadcrumb"><Link href="/dashboard">Dashboard</Link><span>/</span><Link href="/dashboard/tasks/posted">Manage Tasks</Link><span>/</span><span aria-current="page">Review Proposals</span></nav>

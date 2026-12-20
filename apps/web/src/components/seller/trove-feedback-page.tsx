@@ -1,4 +1,6 @@
 "use client";
+import {promptAction,confirmAction} from "@/components/system/feedback-provider";
+import {ThemeSelect} from "@/components/system/theme-select";
 import Link from "next/link";
 import { useCallback,useEffect,useState } from "react";
 import { PublicShell } from "@/components/public/public-shell";
@@ -18,28 +20,28 @@ export function TroveFeedbackPage(){
   useEffect(()=>{queueMicrotask(()=>void load())},[load]);
   useEffect(()=>{let active=true;void listAllOwnedProducts().then(rows=>{if(active)setProducts(rows.map(item=>({id:item.id,title:item.title})))}).catch(()=>{});return()=>{active=false}},[]);
   async function decide(item:TroveReturn,decision:"approved"|"rejected"){
-    const reason=window.prompt(`Explain why this return request is ${decision}:`);
+    const reason=await promptAction(`Explain why this return request is ${decision}:`);
     if(!reason?.trim()||busy)return;setBusy(true);setNotice("");setError("");
-    const instructions=decision==="approved"?window.prompt("Return instructions for the buyer (optional):")??"":"";
+    const instructions=decision==="approved"?await promptAction("Return instructions for the buyer (optional):")??"":"";
     try{await decideTroveReturn(item.id,decision,reason.trim(),instructions);setNotice(`Return request ${decision}. The buyer was notified. No refund or physical return was recorded.`);await load()}
     catch(cause){setError(cause instanceof Error?cause.message:"Decision could not be recorded.")}
     finally{setBusy(false)}}
-  async function receive(item:TroveReturn){if(busy)return;const choice=window.prompt("Physical receipt assessment: type restockable or damaged");
-    if(choice!=="restockable"&&choice!=="damaged")return;const note=window.prompt("Assessment note (optional):")??"";
-    if(!window.confirm(`Confirm actual receipt of ${item.quantity} unit(s) as ${choice}? ${choice==="restockable"?"Available stock will increase exactly once.":"No stock will be restored."} Refund handling remains separate.`))return;
+  async function receive(item:TroveReturn){if(busy)return;const choice=await promptAction("Physical receipt assessment: type restockable or damaged");
+    if(choice!=="restockable"&&choice!=="damaged")return;const note=await promptAction("Assessment note (optional):")??"";
+    if(!await confirmAction(`Confirm actual receipt of ${item.quantity} unit(s) as ${choice}? ${choice==="restockable"?"Available stock will increase exactly once.":"No stock will be restored."} Refund handling remains separate.`))return;
     setBusy(true);setError("");try{await receiveTroveReturn(item.id,choice,note);await load();setNotice("Physical return receipt and disposition saved. Review refund state before completion.")}
     catch(cause){setError(cause instanceof Error?cause.message:"Receipt could not be recorded.")}finally{setBusy(false)}}
-  async function complete(item:TroveReturn){if(busy||!window.confirm("Complete this physically received return after any refund is resolved?"))return;
+  async function complete(item:TroveReturn){if(busy||!await confirmAction("Complete this physically received return after any refund is resolved?"))return;
     setBusy(true);setError("");try{await completeTroveReturn(item.id);await load();setNotice("Return completed.")}
     catch(cause){setError(cause instanceof Error?cause.message:"Return could not be completed.")}finally{setBusy(false)}}
   return <PublicShell><main className="page-container orders-page"><header className="orders-header"><div><p className="section-kicker">TROVE Seller Center</p>
     <h1>Customer feedback</h1><p>Verified purchase reviews and return requests for your store.</p></div></header>
     {notice&&<p className="management-result" role="status">{notice}</p>}{error&&<p className="trove-commerce__error" role="alert">{error}</p>}
     <section className="order-panel"><div className="product-reviews__heading"><div><p className="section-kicker">Reviews</p><h2>Product feedback</h2></div>
-      <div className="product-reviews__filters"><label>Product<select value={productId} onChange={event=>{setPage(1);setProductId(event.target.value)}}>
-        <option value="">All products</option>{products.map(item=><option key={item.id} value={item.id}>{item.title}</option>)}</select></label>
-      <label>Rating <select value={rating} onChange={event=>{setPage(1);setRating(Number(event.target.value))}}>
-        <option value={0}>All ratings</option>{[5,4,3,2,1].map(value=><option key={value} value={value}>{value} stars</option>)}</select></label></div></div>
+      <div className="product-reviews__filters"><label>Product<ThemeSelect value={productId} onChange={event=>{setPage(1);setProductId(event.target.value)}}>
+        <option value="">All products</option>{products.map(item=><option key={item.id} value={item.id}>{item.title}</option>)}</ThemeSelect></label>
+      <label>Rating <ThemeSelect value={rating} onChange={event=>{setPage(1);setRating(Number(event.target.value))}}>
+        <option value={0}>All ratings</option>{[5,4,3,2,1].map(value=><option key={value} value={value}>{value} stars</option>)}</ThemeSelect></label></div></div>
       {loading?<p role="status">Loading feedback…</p>:<div className="post-purchase-list">{reviews.length===0?<p>No reviews match this filter.</p>:
         reviews.map(item=><article key={item.id}><div><strong>{item.title}</strong><small>{item.rating} of 5 · {item.displayName} · {item.status}</small>
           <p>{item.comment||"Rating only"}</p></div>{item.productId&&<Link href={`/new-products/${item.productId}`}>View product</Link>}</article>)}</div>}

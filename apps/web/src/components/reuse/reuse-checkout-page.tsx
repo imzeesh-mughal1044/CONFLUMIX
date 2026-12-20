@@ -1,4 +1,5 @@
 "use client";
+import {ThemeSelect} from "@/components/system/theme-select";
 
 import Link from "next/link";
 import { getUserProfile } from "@/services/account-profile";
@@ -105,9 +106,9 @@ export function ReuseCheckoutPage({reservationId,listingId,quantity=1}:{reservat
         </fieldset>
         <section className="trove-commerce__panel"><h2>Fulfillment</h2>
           {quote.availableFulfillmentMethods.includes("delivery")?<p>Seller delivery or courier</p>:<p role="status">This listing has no seller delivery option yet.</p>}
-          {addresses.length>0&&<label>Use a saved address<select defaultValue="" onChange={event=>chooseAddress(event.target.value)}>
+          {addresses.length>0&&<label>Use a saved address<ThemeSelect defaultValue="" onChange={event=>chooseAddress(event.target.value)}>
             <option value="">Enter a different address</option>{addresses.map(address=><option key={address.id} value={address.id}>{address.label||"Saved address"} · {address.city||address.line1}</option>)}
-          </select></label>}
+          </ThemeSelect></label>}
           <div className="trove-commerce__fields">
             <label>Recipient name<input required maxLength={120} value={name} autoComplete="name" onChange={event=>setName(event.target.value)}/></label>
             <label>Email<input required type="email" maxLength={254} value={email} autoComplete="email" onChange={event=>setEmail(event.target.value)}/></label>
@@ -116,9 +117,9 @@ export function ReuseCheckoutPage({reservationId,listingId,quantity=1}:{reservat
               <label>House/building and street<input required maxLength={160} value={street} onChange={event=>setStreet(event.target.value)}/></label>
               <label>Area or village<input required maxLength={120} value={area} onChange={event=>setArea(event.target.value)}/></label>
               <label>City<input required maxLength={100} value={city} onChange={event=>setCity(event.target.value)}/></label>
-              <label>Province or territory<select required value={province} onChange={event=>setProvince(event.target.value)}>
+              <label>Province or territory<ThemeSelect required value={province} onChange={event=>setProvince(event.target.value)}>
                 <option value="">Select region</option>{["Punjab","Sindh","Khyber Pakhtunkhwa","Balochistan","Islamabad Capital Territory","Azad Jammu and Kashmir","Gilgit-Baltistan"].map(region=><option key={region}>{region}</option>)}
-              </select></label>
+              </ThemeSelect></label>
               <label>Country<input readOnly value="Pakistan"/></label>
               <label>Postal code (optional)<input maxLength={20} value={postal} onChange={event=>setPostal(event.target.value)}/></label>
               <label>Landmark (optional)<input maxLength={160} value={landmark} onChange={event=>setLandmark(event.target.value)}/></label>

@@ -1,4 +1,5 @@
 "use client";
+import {ThemeSelect} from "@/components/system/theme-select";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -258,7 +259,7 @@ export function ProductDetailsPage({ product }: { product: Product }) {
                 {product.attributes.map((entry)=>entry.label).filter((label,index,array)=>array.indexOf(label)===index).map((label) => (
                   <label key={label}>
                     {label}
-                    <select
+                    <ThemeSelect
                       value={requirements[label] ?? ""}
                       onChange={(event) => {
                         setRequirements((current) => ({
@@ -274,7 +275,7 @@ export function ProductDetailsPage({ product }: { product: Product }) {
                           <option key={option}>{option}</option>
                         ),
                       )}
-                    </select>
+                    </ThemeSelect>
                   </label>
                 ))}
               </div>

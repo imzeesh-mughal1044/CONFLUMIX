@@ -7,7 +7,7 @@ from .discovery import DiscoverySummaryRequest, discovery_summary
 from .forge_insights import insights, proposal_summary
 from .forge_payments import payment_summary
 from .haven import HavenDashboardRequest, dashboard as haven_dashboard
-from .haven_needs import NeedProgressRequest, need_progress, need_summary
+from .haven_needs import NeedSummaryRequest, NeedProgressRequest, need_progress, need_summary
 from .haven_matching import MatchingRequest, matching_analysis
 from .haven_resources import ResourceAnalysisRequest, resource_analysis
 from .haven_claims import ClaimAnalysisRequest, claim_analysis
@@ -54,6 +54,11 @@ def summarize_haven_organization(payload: HavenDashboardRequest) -> dict:
     result = haven_dashboard(payload)
     result["needSummary"] = need_summary(payload.needs)
     return result
+
+@app.post("/v1/haven/need-summary")
+def summarize_owned_need_scope(payload: NeedSummaryRequest) -> dict:
+    return need_summary(payload.needs)
+
 
 @app.post("/v1/haven/need-progress")
 def summarize_haven_need(payload: NeedProgressRequest) -> dict:

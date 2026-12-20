@@ -1,4 +1,5 @@
 "use client";
+import {ThemeSelect} from "@/components/system/theme-select";
 import Link from "next/link";
 import { useEffect,useState,type FormEvent } from "react";
 import { PublicShell } from "@/components/public/public-shell";
@@ -47,13 +48,13 @@ export function TroveShippingPage({marketplace="trove"}:{marketplace?:"trove"|"r
    {!loading&&!configured&&<p className="trove-commerce__error" role="status">Delivery is not configured. Buyers cannot place an order until you save accurate coverage, timing and charges below. The form values are examples only.</p>}
    {loading?<p role="status">Loading delivery settings…</p>:<form onSubmit={event=>void submit(event)} className="shipping-page__form">
      <section className="order-panel"><h2>Delivery method and coverage</h2>
-       <label>Method<select value={form.method} onChange={e=>set("method",e.target.value as Form["method"])}>
+       <label>Method<ThemeSelect value={form.method} onChange={e=>set("method",e.target.value as Form["method"])}>
          <option value="seller_delivery">Seller managed delivery</option><option value="courier">Third-party courier (manual updates)</option>
-       </select></label>
-       <label>Coverage<select value={form.coverage} onChange={e=>set("coverage",e.target.value as Form["coverage"])}>
+       </ThemeSelect></label>
+       <label>Coverage<ThemeSelect value={form.coverage} onChange={e=>set("coverage",e.target.value as Form["coverage"])}>
          <option value="city">Within store city</option><option value="selected_cities">Selected cities</option>
          <option value="pakistan">Nationwide in Pakistan</option>
-       </select></label>
+       </ThemeSelect></label>
        {form.coverage==="selected_cities"&&<fieldset><legend>Covered cities</legend>
          {cities.map(city=><label className="shipping-page__check" key={city.id}>
            <input type="checkbox" checked={form.selectedCityIds.includes(city.id)}

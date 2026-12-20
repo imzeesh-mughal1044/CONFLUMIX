@@ -2,7 +2,7 @@ import {announceAccountChange} from "./account-api";
 import { taskRequest, type ForgeReferenceOption } from "./task-api";
 import { getAuthClient } from "@/lib/auth";
 export type ForgeRole = "publisher" | "solver";
-export type ForgeRoleData = { introduction:string|null;whatsapp:string|null;professional_email:string|null;secondary_mobile:string|null;secondary_whatsapp:string|null;experience:string|null;availability:string|null;category_ids:string[];skill_ids:string[];custom_categories:string[];custom_skills:string[];portfolio_links:string[];professional_links:string[] };
+export type ForgeRoleData = {location_id?:string|null; introduction:string|null;whatsapp:string|null;professional_email:string|null;secondary_mobile:string|null;secondary_whatsapp:string|null;experience:string|null;availability:string|null;category_ids:string[];skill_ids:string[];custom_categories:string[];custom_skills:string[];portfolio_links:string[];professional_links:string[] };
 export type ForgeProfile = { accountId:string;email:string;fullName:string|null;phone:string|null;city:string|null;hasPhoto:boolean;roles:Partial<Record<ForgeRole,ForgeRoleData>> };
 export const forgeProfileChanged = "conflumix-forge-profile-changed";
 export const getForgeProfile = (signal?:AbortSignal) => taskRequest<ForgeProfile>("/api/tasks/profiles/me",{signal});

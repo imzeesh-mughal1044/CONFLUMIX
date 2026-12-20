@@ -1,4 +1,6 @@
 "use client";
+import {promptAction} from "@/components/system/feedback-provider";
+import {ThemeSelect} from "@/components/system/theme-select";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -59,8 +61,8 @@ export function TroveReviewsPage(){
       setReturnFor(null);setExplanation("");setReason("");setMessage("Return request recorded. The seller will review it; no refund or physical return has occurred.");await refresh();}
     catch(cause){setError(cause instanceof Error?cause.message:"Return request could not be saved.")}
     finally{setBusy(false)}}
-  async function saveTracking(item:TroveReturn){const courier=window.prompt("Return courier name:");if(!courier?.trim())return;
-    const reference=window.prompt("Return tracking reference:");if(!reference?.trim())return;
+  async function saveTracking(item:TroveReturn){const courier=await promptAction("Return courier name:");if(!courier?.trim())return;
+    const reference=await promptAction("Return tracking reference:");if(!reference?.trim())return;
     setBusy(true);setError("");try{await trackTroveReturn(item.id,courier.trim(),reference.trim());await refresh();setMessage("Return courier reference saved and seller notified.")}
     catch(cause){setError(cause instanceof Error?cause.message:"Tracking could not be saved.")}finally{setBusy(false)}}
   if(!ready)return <PublicShell><main className="page-container" role="status">Loading account…</main></PublicShell>;
@@ -112,8 +114,8 @@ export function TroveReviewsPage(){
         <button type="button" className="button button--secondary" disabled={busy} onClick={()=>setSelected(null)}>Cancel</button></div></section>}
     {returnFor&&<section className="post-purchase-form" aria-label="Request a return"><h2>Request a return for {returnFor.title}</h2>
       <p>This records a request for seller review. It does not confirm a physical return or refund.</p>
-      <label>Reason<select value={reason} onChange={event=>setReason(event.target.value)}><option value="">Choose a reason</option>{reasons.map(([code,label])=><option key={code} value={code}>{label}</option>)}</select></label>
-      <label>Quantity<select value={returnQuantity} onChange={event=>setReturnQuantity(Number(event.target.value))}>{Array.from({length:returnFor.quantity},(_,index)=>index+1).map(value=><option key={value} value={value}>{value}</option>)}</select></label>
+      <label>Reason<ThemeSelect value={reason} onChange={event=>setReason(event.target.value)}><option value="">Choose a reason</option>{reasons.map(([code,label])=><option key={code} value={code}>{label}</option>)}</ThemeSelect></label>
+      <label>Quantity<ThemeSelect value={returnQuantity} onChange={event=>setReturnQuantity(Number(event.target.value))}>{Array.from({length:returnFor.quantity},(_,index)=>index+1).map(value=><option key={value} value={value}>{value}</option>)}</ThemeSelect></label>
       <label>Explanation{reason==="other"?" (required)":" (optional)"}<textarea value={explanation} maxLength={2000} rows={4} onChange={event=>setExplanation(event.target.value)}/></label>
       <div><button type="button" className="button button--primary" disabled={busy||!reason||(reason==="other"&&!explanation.trim())} onClick={()=>void sendReturn()}>{busy?"Saving…":"Submit request"}</button>
         <button type="button" className="button button--secondary" disabled={busy} onClick={()=>setReturnFor(null)}>Cancel</button></div></section>}

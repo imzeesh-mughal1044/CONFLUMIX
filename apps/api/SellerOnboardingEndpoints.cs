@@ -98,6 +98,7 @@ public static class SellerOnboardingEndpoints
         var json = JsonSerializer.Serialize(input.Data, JsonOptions);
         if (json.Length > 32768) return Results.BadRequest(new { error = "Seller draft is too large." });
         await using var connection = await database.DataSource.OpenConnectionAsync(cancellationToken);
+        if(await GeographicSelection.Validate(connection,null,input.Data.LocationId,cancellationToken) is {} geoError)return Results.BadRequest(new{error=geoError});
         await using var command = connection.CreateCommand();
         command.CommandText = """
             UPDATE app.seller_onboarding_draft
@@ -266,6 +267,7 @@ public static class SellerOnboardingEndpoints
             frontId = reader.GetGuid(2);
             backId = reader.GetGuid(3);
         }
+        if(await GeographicSelection.Validate(connection,transaction,data.LocationId,cancellationToken) is {} geoError)return Results.BadRequest(new{error=geoError});
         if (!ValidCompletedData(data))
             return Results.BadRequest(new { error = "Complete the required seller, shop, and agreement fields." });
 
@@ -350,9 +352,9 @@ public static class SellerOnboardingEndpoints
             command.CommandText = """
                 INSERT INTO app.store
                     (seller_profile_id, mode, name, slug, description, public_contact,
-                     store_address, delivery_options, payment_method, return_policy, status)
+                     store_address, delivery_options, payment_method, return_policy, status,location_id)
                 VALUES (@seller_id, @mode, @name, @slug, @description, @public_contact,
-                        @store_address, @delivery_options, @payment_method, @return_policy, 'active')
+                        @store_address, @delivery_options, @payment_method, @return_policy, 'active',@geography)
                 RETURNING id;
                 """;
             command.Parameters.AddWithValue("seller_id", sellerId);
@@ -361,6 +363,7 @@ public static class SellerOnboardingEndpoints
             command.Parameters.AddWithValue("slug", $"{(intent == "reuse" ? "reuse" : "trove")}-{sellerId:N}");
             command.Parameters.AddWithValue("description", (object?)data.Description?.Trim() ?? DBNull.Value);
             command.Parameters.AddWithValue("public_contact", data.PublicContact!.Trim());
+            GeographicSelection.Bind(command,data.LocationId,data.ClearLocation);
             command.Parameters.AddWithValue("store_address", data.StoreAddress!.Trim());
             command.Parameters.AddWithValue("delivery_options", data.DeliveryOptions!);
             command.Parameters.AddWithValue("payment_method", data.PaymentMethod!);
@@ -468,7 +471,7 @@ public static class SellerOnboardingEndpoints
                 UPDATE app.store
                 SET name = @name, description = @description, public_contact = @public_contact,
                     store_address = @address, delivery_options = @delivery,
-                    payment_method = @payment, return_policy = @returns, updated_at = now()
+                    payment_method = @payment, return_policy = @returns, location_id=CASE WHEN @changeGeography THEN @geography ELSE location_id END,updated_at = now()
                 WHERE seller_profile_id = @seller_id AND mode = @mode
                 RETURNING id;
                 """;
@@ -477,6 +480,7 @@ public static class SellerOnboardingEndpoints
             command.Parameters.AddWithValue("name", data.StoreName!.Trim());
             command.Parameters.AddWithValue("description", (object?)data.Description?.Trim() ?? DBNull.Value);
             command.Parameters.AddWithValue("public_contact", data.PublicContact!.Trim());
+            GeographicSelection.Bind(command,data.LocationId,data.ClearLocation);
             command.Parameters.AddWithValue("address", data.StoreAddress!.Trim());
             command.Parameters.AddWithValue("delivery", data.DeliveryOptions!);
             command.Parameters.AddWithValue("payment", data.PaymentMethod!);
@@ -537,8 +541,8 @@ public static class SellerOnboardingEndpoints
             Regex.IsMatch(value!.Replace(" ", "").Replace("-", ""), @"\A(?:\+92|0)?3\d{9}\z");
         if (!ValidData(data) || data.SellerType is not ("individual" or "business") ||
             !Present(data.SellerName) || !Email(data.Email) || !Phone(data.Phone) ||
-            !Present(data.StoreName) || !Present(data.StoreAddress) || !Present(data.City) ||
-            !Present(data.Locality) || !Present(data.PublicContact) ||
+            !Present(data.StoreName) || !Present(data.StoreAddress) || (data.LocationId is null&&!Present(data.City)) ||
+            (data.LocationId is null&&!Present(data.Locality)) || !Present(data.PublicContact) ||
             data.DeliveryOptions is not { Length: > 0 } || !Present(data.ReturnPolicy) ||
             !Present(data.PaymentMethod) || !data.TermsAccepted || !data.DeclarationAccepted)
             return false;
@@ -566,6 +570,8 @@ public sealed record SellerDraftResponse(string Intent, int CurrentStep, SellerD
 [JsonUnmappedMemberHandling(JsonUnmappedMemberHandling.Disallow)]
 public sealed record SellerDraftData
 {
+    public Guid? LocationId {get;init;}
+    public bool ClearLocation {get;init;}
     public string? SellerType { get; init; }
     public string? SellerName { get; init; }
     public string? Email { get; init; }

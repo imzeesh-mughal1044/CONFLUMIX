@@ -1,4 +1,10 @@
 "use client";
+import {DynamicAttributeField,type TypedValue} from "@/components/system/dynamic-attribute-fields";
+import {attributeSpec,attributeInputValue,attributeCaption,attributePayload} from "@/services/attribute-contract";
+import type {CategoryAttribute} from "@/types/category-configuration";
+import {LocationSelector} from "@/components/system/location-selector";
+import {confirmAction} from "@/components/system/feedback-provider";
+import {ThemeSelect} from "@/components/system/theme-select";
 import Link from "next/link";
 import {getForgeProfile,forgeRoleComplete} from "@/services/forge-profile-api";
 import {
@@ -40,6 +46,9 @@ import type {
 } from "@/types/tasks";
 
 type FormState = {
+  typedCategoryFields?:Record<string,TypedValue>;
+  locationId?:string|null;
+  clearLocation?:boolean;
   title: string;
   description: string;
   categoryId: string;
@@ -73,9 +82,10 @@ const empty: FormState = {
   budgetType: "Fixed price",
   budget: "",
   compensationConditions: "",
-  categoryFields: {},
+  categoryFields: {},typedCategoryFields:{},
 };
-const today = "2026-11-04";
+const currentDay=new Date();
+const today=`${currentDay.getFullYear()}-${String(currentDay.getMonth()+1).padStart(2,"0")}-${String(currentDay.getDate()).padStart(2,"0")}`;
 function broadCategory(category?: TaskAuthoringCategory) {
   if (!category) return "Other";
   if (category.group === "Design & Multimedia") return "Design";
@@ -156,13 +166,13 @@ function initialFromTask(task: TaskDetail): FormState {
 }
 function initialFromPersisted(task: PersistedForgeTask): FormState {
   return {
-    ...empty, title: task.title, description: task.description, categoryId: task.categorySlug,
+    ...empty,locationId:task.locationId, title: task.title, description: task.description, categoryId: task.categorySlug,
     customCategoryName: "", skills: [...task.skills.map((skill) => skill.name), ...(task.customSkills ?? [])],
     expectedDeliverable: task.expectedDeliverable, capability: task.requirements.join("\n"),
     experience: task.experienceLevel === "beginner" ? "Beginner" : task.experienceLevel === "expert" ? "Expert" : "Intermediate",
     submissionExpectation: task.submissionExpectation, deadline: task.deadline.slice(0, 10), duration: task.duration as TaskDuration,
     budgetType: task.budgetType === "hourly" ? "Hourly" : "Fixed price", budget: String(task.budgetAmount ?? ""),
-    categoryFields: task.categoryFields ?? {}, compensationConditions: task.compensationConditions ?? "",
+    categoryFields: Object.fromEntries(Object.entries(task.categoryFields??{}).map(([key,value])=>[key,attributeCaption(value)])), compensationConditions: task.compensationConditions ?? "",
   };
 }
 function taskDetailFromPersisted(task: PersistedForgeTask, owner: string): TaskDetail {
@@ -269,6 +279,28 @@ export function TaskAuthoringForm({
           const option = categoryOptions.find((item) => item.slug === state.categoryId);
           return option ? { id: option.slug, label: option.name, group: "", fields: [] } : undefined;
         })();
+  const attributeDefinitions=categoryOptions.find(option=>option.slug===state.categoryId)?.attributes??[];
+  const aliases=(definition:CategoryAttribute)=>{const typed=definition.validation?.typed as {legacyKeys?:unknown}|undefined;return [definition.key,...(Array.isArray(typed?.legacyKeys)?typed.legacyKeys.filter((key):key is string=>typeof key==="string"):[])]};
+  const fieldDefinition=(field:{id:string;label:string})=>attributeDefinitions.find(definition=>definition.id===field.id||aliases(definition).includes(field.id)||definition.label.trim().toLocaleLowerCase()===field.label.trim().toLocaleLowerCase());
+  const categoryFields=[...(category?.fields??[]),...attributeDefinitions.filter(definition=>!category?.fields.some(field=>fieldDefinition(field)?.id===definition.id)).map(definition=>({id:definition.id,label:definition.label,type:"text" as const,required:definition.isRequired}))];
+  function originalField(field:{id:string;label:string}){
+    if(serverTask?.categorySlug!==state.categoryId)return undefined;
+    const definition=fieldDefinition(field),values=serverTask.categoryFields??{};
+    return definition?values[definition.id]??aliases(definition).map(key=>values[key]).find(value=>value!==undefined)??values[field.id]:values[field.id];
+  }
+  function fieldCaption(field:{id:string;label:string}){return state.categoryFields[field.id]??attributeCaption(originalField(field)??null)}
+  function typedPayload(){
+    const previous=serverTask?.categorySlug===state.categoryId?serverTask.categoryFields??{}:{};
+    const payload:Record<string,TypedValue>={...previous};
+    for(const field of categoryFields){const definition=fieldDefinition(field);
+      if(definition&&Object.hasOwn(state.typedCategoryFields??{},field.id)){
+        for(const key of [field.id,...aliases(definition)])delete payload[key];
+        payload[definition.id]=attributePayload(attributeSpec(definition),state.typedCategoryFields![field.id]) as TypedValue;
+      }else if(!definition||!Object.hasOwn(previous,definition.id)&&!aliases(definition).some(key=>Object.hasOwn(previous,key))){if(fieldCaption(field))payload[field.id]=fieldCaption(field);}
+    }
+    return payload;
+  }
+
   const dirty = JSON.stringify(state) !== original;
   const categoryGroupId = state.categoryGroupId || forgeCategoryParentId(categoryOptions, state.categoryId);
   const editable =
@@ -340,13 +372,13 @@ export function TaskAuthoringForm({
       next.submissionExpectation =
         "Explain how the deliverable should be submitted.";
     if (!state.deadline || state.deadline <= today)
-      next.deadline = "Choose a deadline after 4 November 2026.";
+      next.deadline = "Choose a future deadline.";
     if (!Number.isFinite(Number(state.budget)) || Number(state.budget) <= 0)
       next.budget = "Enter a compensation amount greater than zero.";
-    category?.fields
+    categoryFields
       .filter((field) => field.required)
       .forEach((field) => {
-        if (!state.categoryFields[field.id]?.trim())
+        if (!fieldCaption(field).trim())
           next[`category-${field.id}`] = `${field.label} is required.`;
       });
     setErrors(next);
@@ -414,7 +446,7 @@ export function TaskAuthoringForm({
       const saved = serverTask;
       const persisted = await (saved
         ? updateForgeTask(saved.id, {
-            title: state.title, categoryId: selectedCategory.id, skillIds, customSkills, categoryFields: state.categoryFields, compensationConditions: state.compensationConditions,
+            locationId:state.locationId,clearLocation:state.clearLocation,title: state.title, categoryId: selectedCategory.id, skillIds, customSkills, categoryFields: typedPayload(), compensationConditions: state.compensationConditions,
             description: state.description, expectedDeliverable: state.expectedDeliverable,
             requirements: state.capability.split("\n").map((item) => item.trim()).filter(Boolean),
             submissionExpectation: state.submissionExpectation, budgetType: state.budgetType === "Hourly" ? "hourly" : "fixed",
@@ -423,7 +455,7 @@ export function TaskAuthoringForm({
             arrangement: "remote", publicationState: kind === "draft" ? "draft" : "published", version: saved.version,
           })
         : createForgeTask({
-            title: state.title, categoryId: selectedCategory.id, skillIds, customSkills, categoryFields: state.categoryFields, compensationConditions: state.compensationConditions,
+            locationId:state.locationId,clearLocation:state.clearLocation,title: state.title, categoryId: selectedCategory.id, skillIds, customSkills, categoryFields: typedPayload(), compensationConditions: state.compensationConditions,
             description: state.description, expectedDeliverable: state.expectedDeliverable,
             requirements: state.capability.split("\n").map((item) => item.trim()).filter(Boolean),
             submissionExpectation: state.submissionExpectation, budgetType: state.budgetType === "Hourly" ? "hourly" : "fixed",
@@ -473,7 +505,7 @@ export function TaskAuthoringForm({
       setPendingCategory(""); setPendingCategoryGroup(value);
       categoryRef.current?.showModal();
     } else {
-      setState((current) => ({ ...current, categoryGroupId: value, categoryId: "", categoryFields: {} }));
+      setState((current) => ({ ...current, categoryGroupId: value, categoryId: "", categoryFields: {},typedCategoryFields:{} }));
       setErrors((current) => { const next = { ...current }; delete next.categoryId; return next; });
     }
   }
@@ -566,7 +598,8 @@ export function TaskAuthoringForm({
                   onChange={(event) => set("title", event.target.value)}
                 />
               </Field>
-              <TaskCategoryPicker options={categoryOptions} value={state.categoryId}
+              <div><span>Optional public location</span><LocationSelector value={state.locationId} onApply={location=>setState(old=>({...old,locationId:location?.id??null,clearLocation:!location}))}/><small>Remote tasks remain discoverable across locations.</small></div>
+                      <TaskCategoryPicker options={categoryOptions} value={state.categoryId}
                 groupId={categoryGroupId} onGroupChange={selectCategoryGroup}
                 onChange={selectCategory} loading={categoriesLoading}
                 error={categoriesError} onRetry={() => void loadCategories()} validationError={errors.categoryId} />
@@ -623,7 +656,7 @@ export function TaskAuthoringForm({
               </Field>
               <div className="task-form-row">
                 <Field id="experience" label="Experience level">
-                  <select
+                  <ThemeSelect
                     id="experience"
                     value={state.experience}
                     onChange={(event) =>
@@ -633,7 +666,7 @@ export function TaskAuthoringForm({
                     <option>Beginner</option>
                     <option>Intermediate</option>
                     <option>Expert</option>
-                  </select>
+                  </ThemeSelect>
                 </Field>
                 <Field
                   id="capability"
@@ -654,7 +687,7 @@ export function TaskAuthoringForm({
                 <h2>{category.label} details</h2>
                 <p>Only fields relevant to the selected category are shown.</p>
                 <div className="task-specialized-grid">
-                  {category.fields.map((field) => (
+                  {categoryFields.map((field) => { const definition=fieldDefinition(field);if(definition){const spec=attributeSpec(definition),value=Object.hasOwn(state.typedCategoryFields??{},field.id)?state.typedCategoryFields![field.id]:attributeInputValue(spec,originalField(field)??state.categoryFields[field.id]);return <DynamicAttributeField key={definition.id} definition={spec} value={value} legacy={value===null?fieldCaption(field):undefined} disabled={busy} error={errors[`category-${field.id}`]??errors[`categoryFields.${definition.id}`]} onChange={next=>setState(old=>({...old,typedCategoryFields:{...old.typedCategoryFields,[field.id]:next},categoryFields:{...old.categoryFields,[field.id]:attributeCaption(next)}}))}/>;}return (
                     <Field
                       key={field.id}
                       id={`category-${field.id}`}
@@ -674,7 +707,7 @@ export function TaskAuthoringForm({
                           }
                         />
                       ) : field.type === "boolean" ? (
-                        <select
+                        <ThemeSelect
                           id={`category-${field.id}`}
                           value={state.categoryFields[field.id] ?? ""}
                           onChange={(event) =>
@@ -687,7 +720,7 @@ export function TaskAuthoringForm({
                           <option value="">Choose</option>
                           <option>Yes</option>
                           <option>No</option>
-                        </select>
+                        </ThemeSelect>
                       ) : (
                         <input
                           id={`category-${field.id}`}
@@ -701,7 +734,7 @@ export function TaskAuthoringForm({
                         />
                       )}
                     </Field>
-                  ))}
+                  );})}
                 </div>
               </section>
             )}
@@ -722,7 +755,7 @@ export function TaskAuthoringForm({
                   />
                 </Field>
                 <Field id="duration" label="Estimated duration">
-                  <select
+                  <ThemeSelect
                     id="duration"
                     value={state.duration}
                     onChange={(event) =>
@@ -733,7 +766,7 @@ export function TaskAuthoringForm({
                     <option>Less than a day</option>
                     <option>1–3 days</option>
                     <option>About a week</option>
-                  </select>
+                  </ThemeSelect>
                 </Field>
               </div>
               <Field
@@ -775,7 +808,7 @@ export function TaskAuthoringForm({
                 )}
                 {attachments.map((attachment) => <div key={attachment.id}>
                   <button type="button" onClick={() => { if (serverTask) void downloadTaskAttachment(serverTask.id, attachment).catch((error: unknown) => setNotice(error instanceof Error ? error.message : "Download failed.")); }}>{attachment.name}</button>
-                  <button type="button" disabled={busy} onClick={() => { if (!serverTask || !window.confirm(`Remove ${attachment.name}?`)) return; setBusy(true); void removeTaskAttachment(serverTask.id, attachment.id).then(() => setAttachments((current) => current.filter((item) => item.id !== attachment.id))).catch(() => setNotice("Attachment could not be removed.")).finally(() => setBusy(false)); }}>Remove</button>
+                  <button type="button" disabled={busy} onClick={async () => { if (!serverTask || !await confirmAction(`Remove ${attachment.name}?`)) return; setBusy(true); void removeTaskAttachment(serverTask.id, attachment.id).then(() => setAttachments((current) => current.filter((item) => item.id !== attachment.id))).catch(() => setNotice("Attachment could not be removed.")).finally(() => setBusy(false)); }}>Remove</button>
                 </div>)}
               </div>
             </section>
@@ -783,7 +816,7 @@ export function TaskAuthoringForm({
               <h2>Compensation</h2>
               <div className="task-compensation-row">
                 {mode==="edit" && serverTask?.budgetType==="hourly" ? <Field id="budgetType" label="Historical compensation type">
-                  <select
+                  <ThemeSelect
                     id="budgetType"
                     value={state.budgetType}
                     onChange={(event) =>
@@ -792,7 +825,7 @@ export function TaskAuthoringForm({
                   >
                     <option>Fixed price</option>
                     <option>Hourly</option>
-                  </select>
+                  </ThemeSelect>
                 </Field> : <p>Fixed offered price (PKR)</p>}
                 <Field id="budget" label="Amount (PKR)" error={errors.budget}>
                   <input
@@ -911,12 +944,12 @@ export function TaskAuthoringForm({
               </dl>
               {category && (
                 <ul>
-                  {category.fields
-                    .filter((field) => state.categoryFields[field.id])
+                  {categoryFields
+                    .filter((field) => fieldCaption(field))
                     .map((field) => (
                       <li key={field.id}>
                         <strong>{field.label}:</strong>{" "}
-                        {state.categoryFields[field.id]}
+                        {fieldCaption(field)}
                       </li>
                     ))}
                 </ul>
@@ -1001,7 +1034,7 @@ export function TaskAuthoringForm({
                     ...current,
                     categoryId: pendingCategory,
                       categoryGroupId: pendingCategoryGroup ?? current.categoryGroupId,
-                    categoryFields: {},
+                    categoryFields: {},typedCategoryFields:{},
                   }));
                   setPendingCategory("");
                   setPendingCategoryGroup(null);

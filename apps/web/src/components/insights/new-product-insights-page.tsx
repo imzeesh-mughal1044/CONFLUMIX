@@ -1,4 +1,6 @@
 "use client";
+import {useLocationId} from "@/services/geographic-navigation";
+import {ThemeSelect} from "@/components/system/theme-select";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -14,6 +16,7 @@ const currency = (value?: string) => !value || !Number.isFinite(Number(value)) ?
 const percent = (value: number | null) => value == null ? "—" : `${value.toFixed(1)}%`;
 
 export function NewProductInsightsPage() {
+  const locationId=useLocationId();
   const [draft, setDraft] = useState<InsightFilters>(initial);
   const [data, setData] = useState<TroveSellerInsights | null>(null);
   const [state, setState] = useState<"loading" | "available" | "no_data" | "error">("loading");
@@ -33,7 +36,7 @@ export function NewProductInsightsPage() {
     queueMicrotask(() => { if (active) void load(initial); });
     return () => { active = false; requests.current++; };
   }, [load]);
-  useEffect(() => { let active = true; void getBrowseAnalytics({}).then(result => { if (active) { setPublicData(result); setPublicLoading(false); } }); return () => { active = false; }; }, []);
+  useEffect(() => { let active = true; void getBrowseAnalytics({}).then(result => { if (active) { setPublicData(result); setPublicLoading(false); } }); return () => { active = false; }; }, [locationId]);
   function apply(event: React.FormEvent) {
     event.preventDefault();
     if (draft.from && draft.to && draft.from > draft.to) { setError("End date must be on or after start date."); return; }
@@ -54,9 +57,9 @@ export function NewProductInsightsPage() {
     <form className="insights-filters" onSubmit={apply}>
       <label>From date<input type="date" value={draft.from ?? ""} max={draft.to || undefined} onChange={event => setDraft({ ...draft, from: event.target.value })} /></label>
       <label>To date<input type="date" value={draft.to ?? ""} min={draft.from || undefined} onChange={event => setDraft({ ...draft, to: event.target.value })} /></label>
-      <label>Category<select value={draft.category ?? ""} onChange={event => setDraft({ ...draft, category: event.target.value })}><option value="">All categories</option>{categories.map(category => <option key={category} value={category}>{category}</option>)}</select></label>
-      <label>Product<select value={draft.productId ?? ""} onChange={event => setDraft({ ...draft, productId: event.target.value })}><option value="">All products</option>{(data?.series.productPerformance ?? []).map(product => <option key={product.id} value={product.id}>{product.title}</option>)}</select></label>
-      <label>Listing status<select value={draft.status ?? "all"} onChange={event => setDraft({ ...draft, status: event.target.value })}><option value="all">All statuses</option><option value="published">Published</option><option value="sold_out">Sold out</option><option value="draft">Draft</option><option value="deactivated">Deactivated</option><option value="archived">Archived</option></select></label>
+      <label>Category<ThemeSelect value={draft.category ?? ""} onChange={event => setDraft({ ...draft, category: event.target.value })}><option value="">All categories</option>{categories.map(category => <option key={category} value={category}>{category}</option>)}</ThemeSelect></label>
+      <label>Product<ThemeSelect value={draft.productId ?? ""} onChange={event => setDraft({ ...draft, productId: event.target.value })}><option value="">All products</option>{(data?.series.productPerformance ?? []).map(product => <option key={product.id} value={product.id}>{product.title}</option>)}</ThemeSelect></label>
+      <label>Listing status<ThemeSelect value={draft.status ?? "all"} onChange={event => setDraft({ ...draft, status: event.target.value })}><option value="all">All statuses</option><option value="published">Published</option><option value="sold_out">Sold out</option><option value="draft">Draft</option><option value="deactivated">Deactivated</option><option value="archived">Archived</option></ThemeSelect></label>
       <div><button className="button button--primary" type="submit" disabled={state === "loading"}>Apply filters</button><button className="button button--secondary" type="button" onClick={() => { setDraft(initial); void load(initial); }}>Reset</button><button className="button button--quiet" type="button" onClick={() => void load(draft)}>Refresh</button></div>
     </form>
     <div className="insights-state" role={state === "error" ? "alert" : "status"} aria-live="polite">{state === "loading" ? "Calculating authorized seller insights…" : state === "error" ? error : state === "no_data" ? "No qualifying persisted records in this scope. Charts will populate when activity is recorded." : "Showing authorized persisted seller records."}</div>

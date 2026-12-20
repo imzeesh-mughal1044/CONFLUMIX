@@ -1,4 +1,5 @@
 import type { ProductQuery } from "@/types/products";
+import {publicGeographicParams} from "./geographic-query";
 import type {
   BrowseAnalytics,
   ProductAnalytics,
@@ -23,7 +24,7 @@ export function getBrowseAnalytics(query: ProductQuery) {
     if (value !== undefined && key !== "sort") params.set(key, String(value));
   });
   return request<BrowseAnalytics>(
-    `/api/analytics/trove/browse${params.size ? `?${params}` : ""}`,
+    `/api/analytics/trove/browse?${publicGeographicParams(params)}`,
   );
 }
 export function getProductAnalytics(identifier: string) {

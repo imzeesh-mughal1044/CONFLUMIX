@@ -9,12 +9,11 @@ import {accountChanged} from "@/services/account-api";
 import {AccountNavigation} from "@/components/account/account-navigation";
 import {useWorkspaceNavigation} from "@/components/account/use-workspace-navigation";
 import {SharedAvatar} from "@/components/account/shared-avatar";
-import Link from "next/link";
+import {GeographicLink as Link} from "@/components/system/geographic-link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { authConfigured, authSessionEvent, getAuthClient, readAuthProfile, readAuthSession, signOutAccount, type AuthSession } from "@/lib/auth";
-import { localities } from "@/data/marketplace";
-import type { Locality } from "@/types/marketplace";
+import {UrlLocationSelector} from "@/components/system/location-selector";
 import { Icon } from "./icons";
 import { marketplaceForPath, marketplaceLinks, navigationActive, personalLinks } from "@/services/shared-navigation";
 import { SearchBar } from "./search-bar";
@@ -46,7 +45,6 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
   const router = useRouter();
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [locality, setLocality] = useState<Locality>("DHA Phase 6");
   const [session, setSession] = useState<AuthSession | null>(null);
   const [authReady, setAuthReady] = useState(false);
   const havenNavigation = useHavenNavigationState(session, authReady);
@@ -117,7 +115,7 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
   useEffect(()=>{const close=(event:PointerEvent)=>{if(accountMenu.current&&!accountMenu.current.contains(event.target as Node))accountMenu.current.open=false};document.addEventListener("pointerdown",close);return()=>document.removeEventListener("pointerdown",close)},[]);
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
-    const escape = (event: KeyboardEvent) => { if (event.key === "Escape" && menuOpen) { setMenuOpen(false); document.querySelector<HTMLButtonElement>(".menu-toggle")?.focus(); } };
+    const escape = (event: KeyboardEvent) => { if(event.target instanceof Element&&event.target.closest("dialog[open]"))return; if (event.key === "Escape" && menuOpen) { setMenuOpen(false); document.querySelector<HTMLButtonElement>(".menu-toggle")?.focus(); } };
     if (menuOpen) document.querySelector<HTMLAnchorElement>(".mobile-drawer a")?.focus();
     document.addEventListener("keydown", escape);
     return () => { document.body.style.overflow = ""; document.removeEventListener("keydown", escape); };
@@ -134,10 +132,6 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
     return () => document.removeEventListener("pointerdown", dismiss);
   }, []);
 
-  function chooseLocality(value: Locality) {
-    setLocality(value);
-    if (pathname === "/discover") router.push(`/discover?location=${value.toLowerCase().replaceAll(" ", "-")}`);
-  }
 
   async function logOut() {
     await signOutAccount();
@@ -159,7 +153,7 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
         </nav>
         <div className="header-actions">
           <button className="icon-action search-toggle" type="button" aria-label="Open search" aria-expanded={searchOpen} onClick={() => setSearchOpen((open) => !open)}><Icon name="search"/></button>
-          <label className="locality-control"><Icon name="pin" size={17}/><span className="sr-only">Current locality</span><select value={locality} onChange={(event) => chooseLocality(event.target.value as Locality)}>{localities.map((item) => <option key={item}>{item}</option>)}</select></label>
+          <div className="locality-control"><Icon name="pin" size={17}/><UrlLocationSelector label="Current location"/></div>
           {showForgeDashboard && <details className="header-forge-dashboard" ref={forgeDisclosure}
             onKeyDown={event => { if (event.key === "Escape" && forgeDisclosure.current) { forgeDisclosure.current.open = false; forgeDisclosure.current.querySelector("summary")?.focus(); } }}
             onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false; }}>
@@ -180,12 +174,12 @@ export function PublicShell({ children }: { children: React.ReactNode }) {
           <button className="icon-action menu-toggle" type="button" aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen} onClick={() => {if(accountMenu.current)accountMenu.current.open=false;setMenuOpen((open) => !open)}}><Icon name={menuOpen ? "close" : "menu"}/></button>
         </div>
       </div>
-      {searchOpen && <div className="header-search"><SearchBar compact locality={locality}/></div>}
+      {searchOpen && <div className="header-search"><SearchBar compact/></div>}
     </header>
     {currentMarketplace&&<div className="marketplace-identity" aria-label={`${currentMarketplace.name}, ${currentMarketplace.description}`}><div><strong>{currentMarketplace.name}</strong><span>{currentMarketplace.description}</span><p>{currentMarketplace.tagline}</p></div></div>}
     {!!contextLinks.length && <nav className="marketplace-context-nav" aria-label={marketplaceName+" navigation"}><div className="page-container">{contextLinks.map(([label,href])=><Link key={href} href={href} className={navigationActive(pathname,href,contextLinks)?"is-active":""} aria-current={navigationActive(pathname,href,contextLinks)?"page":undefined}>{label}</Link>)}{(marketplaceName==="TROVE"||marketplaceName==="RELAY")&&<Link href={hasSellerJourney?sellerHref:"/become-a-seller"}>{hasSellerJourney?"Shop Manager":"Start Selling"}</Link>}</div></nav>}
     {(pathname==="/dashboard"||(pathname.startsWith("/account/")&&!pathname.startsWith("/account/reuse/")&&pathname!=="/account/donations"&&!pathname.startsWith("/account/donations/")))&&<nav className="personal-context-nav" aria-label="Personal account"><div className="page-container">{personalLinks.map(([label,href])=><Link key={href} href={href} aria-current={navigationActive(pathname,href,personalLinks,fragment)?"page":undefined}>{label}</Link>)}</div></nav>}
-    {menuOpen && <div className="mobile-drawer" role="dialog" onKeyDown={event=>{if(event.key==="Escape"){setMenuOpen(false);document.querySelector<HTMLButtonElement>(".menu-toggle")?.focus();}}} aria-label="Navigation menu"><nav><Link href="/search" onClick={()=>setMenuOpen(false)}>Search<Icon name="chevron" size={17}/></Link>{nav.map(([label,href])=><Link key={label} href={href} onClick={()=>setMenuOpen(false)}>{label}<Icon name="chevron" size={17}/></Link>)}{session&&<AccountNavigation pathname={pathname} fragment={fragment} workspaces={workspaces} onNavigate={()=>setMenuOpen(false)}/>}{session&&<Link href="/cart" onClick={()=>setMenuOpen(false)}>Shopping cart<Icon name="chevron" size={17}/></Link>}{!session&&<><Link href="/insights" onClick={()=>setMenuOpen(false)}>Marketplace Insights</Link><Link href="/auth/register" onClick={()=>setMenuOpen(false)}>Sign up</Link></>}</nav><label className="mobile-locality">Locality<select value={locality} onChange={event=>chooseLocality(event.target.value as Locality)}>{localities.map(item=><option key={item}>{item}</option>)}</select></label>{session?<div className="mobile-account-actions"><button className="button button--secondary" type="button" onClick={()=>void logOut()}><Icon name="logout" size={18}/>Sign Out</button></div>:<Link className="button button--primary" href="/auth/login" onClick={()=>setMenuOpen(false)}>Sign in</Link>}</div>}
+    {menuOpen && <div className="mobile-drawer" role="dialog" onKeyDown={event=>{if(event.key==="Escape"){setMenuOpen(false);document.querySelector<HTMLButtonElement>(".menu-toggle")?.focus();}}} aria-label="Navigation menu"><nav><Link href="/search" onClick={()=>setMenuOpen(false)}>Search<Icon name="chevron" size={17}/></Link>{nav.map(([label,href])=><Link key={label} href={href} onClick={()=>setMenuOpen(false)}>{label}<Icon name="chevron" size={17}/></Link>)}{session&&<AccountNavigation pathname={pathname} fragment={fragment} workspaces={workspaces} onNavigate={()=>setMenuOpen(false)}/>}{session&&<Link href="/cart" onClick={()=>setMenuOpen(false)}>Shopping cart<Icon name="chevron" size={17}/></Link>}{!session&&<><Link href="/insights" onClick={()=>setMenuOpen(false)}>Marketplace Insights</Link><Link href="/auth/register" onClick={()=>setMenuOpen(false)}>Sign up</Link></>}</nav><div className="mobile-locality"><UrlLocationSelector label="Location"/></div>{session?<div className="mobile-account-actions"><button className="button button--secondary" type="button" onClick={()=>void logOut()}><Icon name="logout" size={18}/>Sign Out</button></div>:<Link className="button button--primary" href="/auth/login" onClick={()=>setMenuOpen(false)}>Sign in</Link>}</div>}
     <main id="main-content" tabIndex={-1}>{children}</main>
     <footer className="public-footer">
       <div className="public-footer__main">

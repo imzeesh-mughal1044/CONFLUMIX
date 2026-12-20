@@ -1,4 +1,5 @@
 "use client";
+import {confirmAction} from "@/components/system/feedback-provider";
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
@@ -26,12 +27,12 @@ export function ReuseReservationsPage({reservationId}:{reservationId?:string}){
   },[reservationId,router]);
   useEffect(()=>{queueMicrotask(()=>void load());const timer=window.setInterval(()=>setNow(Date.now()),1000);
     return()=>window.clearInterval(timer)},[load]);
-  async function renew(item:ReuseReservation){if(!window.confirm(`Extend this reservation once until ${date.format(new Date(item.proposedRenewedExpiry??item.expiresAt))} PKT?`))return;
+  async function renew(item:ReuseReservation){if(!await confirmAction(`Extend this reservation once until ${date.format(new Date(item.proposedRenewedExpiry??item.expiresAt))} PKT?`))return;
     setBusy(true);setError("");try{await renewReuseReservation(item.id,item.version);await load();}
     catch(cause){setError(cause instanceof Error?cause.message:"Renewal failed.");await load();}
     finally{setBusy(false)}}
   async function cancel(item:ReuseReservation){if(reason.trim().length<5){setError("Enter a reason of at least five characters.");return;}
-    if(!window.confirm("Cancel this reservation and release the item?"))return;
+    if(!await confirmAction("Cancel this reservation and release the item?"))return;
     setBusy(true);setError("");try{await cancelReuseReservation(item.id,item.version,reason.trim());setReason("");await load();}
     catch(cause){setError(cause instanceof Error?cause.message:"Cancellation failed.");await load();}
     finally{setBusy(false)}}

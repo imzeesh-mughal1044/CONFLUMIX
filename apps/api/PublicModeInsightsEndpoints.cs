@@ -12,6 +12,8 @@ public static class PublicModeInsightsEndpoints
     public static bool Valid(string mode,IQueryCollection query)
     {
         var allowed=mode=="reuse"?new[]{"range","start","end","category","condition","status","minPrice","maxPrice"}:new[]{"range","start","end","category","locality","urgency","recordType"};
+        allowed=allowed.Concat(new[]{"locationId"}).ToArray();
+        if(query.TryGetValue("locationId",out var geographic)&&!Guid.TryParse(geographic,out _))return false;
         if(mode is not ("reuse" or "donations")||query.Any(x=>!allowed.Contains(x.Key)||x.Value.Count!=1||x.Value.ToString().Length>120))return false;
         var range=query["range"].ToString();
         if(range is not ("" or "7" or "30" or "90" or "year" or "custom"))return false;
@@ -32,7 +34,7 @@ public static class PublicModeInsightsEndpoints
                 long? expected=null;var seen=new HashSet<string>();
                 for(var page=1;page<=42;page++){
                     var context=new DefaultHttpContext{RequestServices=request.HttpContext.RequestServices};
-                    context.Request.QueryString=QueryString.Create(new Dictionary<string,string?>{{"page",page.ToString()},{"pageSize","24"},{"sort","newest"}});
+                    context.Request.QueryString=QueryString.Create(new Dictionary<string,string?>{{"page",page.ToString()},{"pageSize","24"},{"sort","newest"},{"locationId",request.Query["locationId"]}}.Where(pair=>!string.IsNullOrEmpty(pair.Value)));
                     var response=source switch{
                         "reuse"=>await ReuseDiscoveryEndpoints.Search(context.Request,db,clients,config,ct),
                         "resource"=>await HavenResourceEndpoints.Browse(context.Request,db,ct),
@@ -44,7 +46,7 @@ public static class PublicModeInsightsEndpoints
                     foreach(var row in rows){
                         var id=Text(row,"id");if(!seen.Add(id))throw new InvalidOperationException("Public source changed while loading.");
                         records.Add(new{id,kind=source,category=Text(row,source=="reuse"?"category":"categoryId"),categoryName=Text(row,source=="reuse"?"category":"categoryName"),
-                            locality=Text(row,"locality"),createdAt=Text(row,"createdAt"),status=Text(row,"status",source=="reuse"?"active":""),
+                            locality=Text(row,"locality"),locationId=Text(row,"locationId"),localityId=Text(row,"localityId"),locationContext=Text(row,"locationContext"),createdAt=Text(row,"createdAt"),status=Text(row,"status",source=="reuse"?"active":""),
                             availability=Text(row,"availability"),condition=Text(row,"condition"),classification=Text(row,"classification"),
                             price=row.TryGetProperty("askingPrice",out var price)?(decimal?)price.GetDecimal():null,urgency=Text(row,"urgency","none")});
                     }

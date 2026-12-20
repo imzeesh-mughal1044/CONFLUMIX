@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 import "./public.css";
 import "./forge.css";
+import {FeedbackProvider} from "@/components/system/feedback-provider";
+import {GeographicUrlObserver} from "@/components/system/geographic-url-observer";
 
 export const metadata: Metadata = {
   title: { default: "CONFLUMIX", template: "%s | CONFLUMIX" },
@@ -12,7 +14,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body><FeedbackProvider><GeographicUrlObserver/>{children}</FeedbackProvider></body>
     </html>
   );
 }

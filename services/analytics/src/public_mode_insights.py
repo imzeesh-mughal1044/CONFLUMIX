@@ -1,3 +1,4 @@
+from .geography import geographic_labels
 """Public RELAY/HAVEN summaries from existing API-authorized discovery readers."""
 from datetime import datetime
 from typing import Literal
@@ -46,7 +47,8 @@ def public_insights(payload: PublicInsightsRequest) -> dict:
         start = pd.Timestamp(year=local.year, month=1, day=1, tz="Asia/Karachi").tz_convert("UTC")
     else:
         start = now - pd.Timedelta(days=int(period))
-    frame = pd.DataFrame(payload.records).reindex(columns=["id", "kind", "category", "categoryName", "locality", "createdAt", "status", "availability", "condition", "classification", "price", "urgency"])
+    frame = pd.DataFrame(payload.records).reindex(columns=["id", "kind", "category", "categoryName", "locality", "locationId", "localityId", "locationContext", "createdAt", "status", "availability", "condition", "classification", "price", "urgency"])
+    frame["locality"] = geographic_labels(frame)
     duplicates = int(frame.duplicated(["kind", "id"]).sum())
     frame = frame[frame.id.notna()].drop_duplicates(["kind", "id"]).copy()
     dates = pd.to_datetime(frame.createdAt, utc=True, errors="coerce", format="mixed")

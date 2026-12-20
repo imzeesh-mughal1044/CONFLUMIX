@@ -1,3 +1,4 @@
+using System.Text.Json;
 using System.Net.Http.Json;
 using Npgsql;
 using NpgsqlTypes;
@@ -55,9 +56,9 @@ public static class ReuseDiscoveryEndpoints
         var maxOk=decimal.TryParse(maxText,System.Globalization.NumberStyles.Number,
             System.Globalization.CultureInfo.InvariantCulture,out var maxValue);
         var allowed=new HashSet<string>(StringComparer.Ordinal){"q","category","condition","classification","sellerType",
-            "locality","availability","attribute","attributeId","attributeValue","brand","model","negotiable",
-            "reduced","sort","min","max","page","pageSize","pathway","region","city"};
-        if(query.Count>22 || query.Any(x=>x.Value.Count!=1||!allowed.Contains(x.Key)) ||
+            "locationId","locality","availability","attribute","attributeId","attributeValue","brand","model","negotiable",
+            "reduced","sort","min","max","page","pageSize","pathway","region","city","specificationId","specificationMin","specificationMax","specificationUnit"};
+        if(query.Count>26 || !SpecificationRange.TryParse(query,out _) || query.Any(x=>x.Value.Count!=1||!allowed.Contains(x.Key)) ||
             new[]{q,category,locality,attribute,attributeValue,brand,model}.Any(x=>x?.Length>120) ||
             pathway is not (null or "personal" or "professional") || region?.Length>80 || city?.Length>80 ||
             (attributeId is not null && !Guid.TryParse(attributeId,out _)) ||
@@ -81,7 +82,7 @@ public static class ReuseDiscoveryEndpoints
             with eligible as (
               select l.id,l.title,l.asking_price,l.condition,l.classification,l.availability,
                      l.negotiable,l.created_at,l.published_at,coalesce(category.name,custom.name,'Uncategorized') as category,
-                     coalesce(l.community_area,l.community_city,locality.name) as locality,
+                     l.location_id,l.locality_id,(SELECT p.name FROM ref.geo_location g JOIN ref.geo_location p ON p.id=g.admin_parent_id WHERE g.id=l.location_id) location_context,coalesce((SELECT name FROM ref.geo_location WHERE id=l.location_id),l.community_area,l.community_city,locality.name) as locality,
                      coalesce(store.name,case when settings.public_profile_enabled then profile.display_name end,'Individual Seller') as seller_name,
                      case when personal.id is not null then 'individual' else seller.seller_type end as seller_type,
                      case when personal.id is not null then 'personal' else 'professional' end as seller_pathway,
@@ -122,11 +123,15 @@ public static class ReuseDiscoveryEndpoints
               published_at desc nulls last,id desc) as row_number from eligible)
             select totals.total,totals.ids,totals.prices,r.id,r.title,r.asking_price,r.condition,r.classification,
               r.availability,r.negotiable,r.created_at,r.category,r.locality,r.seller_name,r.seller_type,
-              r.media_id,r.previous_price,r.seller_pathway,r.description,r.quantity,r.store_id,r.public_seller,r.public_photo,r.published_at from totals left join ranked r
+              r.media_id,r.previous_price,r.seller_pathway,r.description,r.quantity,r.store_id,r.public_seller,r.public_photo,r.published_at,r.location_id,r.locality_id,r.location_context from totals left join ranked r
               on r.row_number>@offset and r.row_number<=@offset+@size order by r.row_number;
             """;
         await using var connection=await db.DataSource.OpenConnectionAsync(ct);
-        await using var command=new NpgsqlCommand(sql,connection);
+        await using var command=new NpgsqlCommand(GeographicScope.InsertPredicate(sql,"and (@locality is null or locality.name=@locality or l.community_city=@locality or l.community_area=@locality)","l"),connection);
+        command.CommandText=SpecificationRange.Insert(command.CommandText,"and (@locality is null or locality.name=@locality or l.community_city=@locality or l.community_area=@locality)",SpecificationRange.Reuse("l"));
+        if(!SpecificationRange.Bind(query,command))return Results.BadRequest(new{error="Invalid numeric specification filter."});
+        if(!GeographicScope.Bind(request.Query,command))return Results.BadRequest();
+        if(!await GeographicScope.Valid(command,ct))return Results.NotFound(new{error="Unknown or retired location."});
         static void T(NpgsqlCommand cmd,string name,string? value)=>cmd.Parameters.Add(name,NpgsqlDbType.Text).Value=string.IsNullOrWhiteSpace(value)?DBNull.Value:value;
         T(command,"q",q);
         var escaped=q?.Replace("\\","\\\\").Replace("%","\\%").Replace("_","\\_");
@@ -158,7 +163,7 @@ public static class ReuseDiscoveryEndpoints
                     locality=reader.IsDBNull(12)?"":reader.GetString(12),sellerName=reader.GetString(13),
                     sellerType=reader.GetString(14),imageUrl=reader.IsDBNull(15)?null:$"/api/reuse/listings/{id}/images/{reader.GetGuid(15)}",
                     previousAskingPrice=reader.IsDBNull(16)?(decimal?)null:reader.GetDecimal(16),
-                    sellerPathway=reader.GetString(17),description=reader.GetString(18),quantity=reader.GetString(8)=="available"?reader.GetInt32(19):0,storeId=reader.IsDBNull(20)?(Guid?)null:reader.GetGuid(20),sellerUserId=reader.IsDBNull(21)?(Guid?)null:reader.GetGuid(21),sellerPhotoUrl=!reader.IsDBNull(21)&&!reader.IsDBNull(22)&&reader.GetBoolean(22)?$"/api/reuse/personal-sellers/{reader.GetGuid(21)}/photo":null,publishedAt=reader.GetDateTime(23)});
+                    sellerPathway=reader.GetString(17),description=reader.GetString(18),quantity=reader.GetString(8)=="available"?reader.GetInt32(19):0,storeId=reader.IsDBNull(20)?(Guid?)null:reader.GetGuid(20),sellerUserId=reader.IsDBNull(21)?(Guid?)null:reader.GetGuid(21),sellerPhotoUrl=!reader.IsDBNull(21)&&!reader.IsDBNull(22)&&reader.GetBoolean(22)?$"/api/reuse/personal-sellers/{reader.GetGuid(21)}/photo":null,publishedAt=reader.GetDateTime(23),locationId=reader.IsDBNull(24)?(Guid?)null:reader.GetGuid(24),localityId=reader.IsDBNull(25)?(Guid?)null:reader.GetGuid(25),locationContext=reader.IsDBNull(26)?null:reader.GetString(26)});
             }
         object analysis=new{status="service_unavailable"};
         if(total==0)analysis=new{status="no_data"};
@@ -176,59 +181,57 @@ public static class ReuseDiscoveryEndpoints
         return Results.Ok(new{items,total,page,pageSize=size,analysis});
     }
 
-    private static async Task<IResult> Categories(string? pathway, ConflumixDatabase db,CancellationToken ct)
+    private static async Task<IResult> Categories(HttpRequest request,string? pathway, ConflumixDatabase db,CancellationToken ct)
     {
         if(pathway is not (null or "personal" or "professional")) return Results.BadRequest(new{error="Invalid listing pathway."});
         if(db.DataSource is null)return Results.Problem(statusCode:503);
         await using var connection=await db.DataSource.OpenConnectionAsync(ct);
-        await using var command=new NpgsqlCommand("""
-            select category.name,count(l.id)::bigint from ref.category category
-            left join app.reuse_listing l on l.category_id=category.id and l.status='active'
-              and (@pathway is null or (@pathway='personal' and l.owner_user_id is not null)
-                or (@pathway='professional' and l.seller_profile_id is not null))
-              and ((l.owner_user_id is not null and exists(select 1 from app.app_user u where u.id=l.owner_user_id and u.status='active'))
-                or (l.seller_profile_id is not null
-                  and exists(select 1 from app.seller_participation p where p.seller_profile_id=l.seller_profile_id
-                    and p.mode='reuse' and p.status='active')
-                  and exists(select 1 from app.store s where s.seller_profile_id=l.seller_profile_id
-                    and s.mode='reuse' and s.status='active')))
-            where category.mode='reuse' and category.is_active and category.parent_id is null
-            group by category.id,category.name,category.sort_order order by category.sort_order,category.name
+        await using var command=new NpgsqlCommand("WITH listed AS (SELECT DISTINCT l.id,l.category_id "+Eligible+" AND "+GeographicScope.Predicate("l")+"""
+            AND (@pathway IS NULL OR (@pathway='personal' AND l.owner_user_id IS NOT NULL)
+              OR (@pathway='professional' AND l.seller_profile_id IS NOT NULL)))
+            SELECT category.name,count(l.id)::bigint FROM ref.category category
+            LEFT JOIN listed l ON l.category_id=category.id
+            WHERE category.mode='reuse' AND category.is_active AND category.parent_id IS NULL
+            GROUP BY category.id,category.name,category.sort_order ORDER BY category.sort_order,category.name
             """,connection);
+        if(!GeographicScope.Bind(request.Query,command))return Results.BadRequest(new{error="Invalid location identifier."});
+        if(!await GeographicScope.Valid(command,ct))return Results.NotFound(new{error="Unknown or retired location."});
         command.Parameters.Add("pathway",NpgsqlDbType.Text).Value=pathway is null?DBNull.Value:pathway;
         var result=new List<object>();await using var reader=await command.ExecuteReaderAsync(ct);
         while(await reader.ReadAsync(ct))result.Add(new{name=reader.GetString(0),count=reader.GetInt64(1)});
         return Results.Ok(result);
     }
 
-    private static async Task<IResult> Attributes(string? category,string? pathway,ConflumixDatabase db,CancellationToken ct)
+    private static async Task<IResult> Attributes(HttpRequest request,string? category,string? pathway,ConflumixDatabase db,CancellationToken ct)
     {
         if(string.IsNullOrWhiteSpace(category)||category.Length>120)return Results.BadRequest(new{error="Choose a category."});
         if(pathway is not (null or "personal" or "professional"))return Results.BadRequest(new{error="Invalid listing pathway."});
         if(db.DataSource is null)return Results.Problem(statusCode:503);
         await using var connection=await db.DataSource.OpenConnectionAsync(ct);
-        await using var command=new NpgsqlCommand("""
-            select distinct d.id,d.label,d.data_type,l.attributes ->> d.id::text as value
+        await using var command=new NpgsqlCommand(GeographicScope.InsertPredicate("""
+            select distinct d.id,d.label,d.data_type,l.attributes ->> d.id::text as value,(l.attributes->d.id::text)::text AS raw_value,
+              d.validation->'typed'->>'type' AS numeric_type,(d.validation->'typed'->'units')::text AS units
             from ref.category_attribute_definition d
             join ref.category c on c.id=d.category_id and c.mode='reuse' and c.is_active
-            join app.reuse_listing l on l.category_id=c.id and l.status='active'
+            join app.reuse_listing l on l.category_id=c.id and l.status='active' AND l.published_at IS NOT NULL
             left join app.seller_participation p on p.seller_profile_id=l.seller_profile_id
               and p.mode='reuse' and p.status='active'
             left join app.store s on s.seller_profile_id=l.seller_profile_id
               and s.mode='reuse' and s.status='active'
             left join app.app_user personal on personal.id=l.owner_user_id and personal.status='active'
-            where c.name=@category and d.is_active and (personal.id is not null or (p.id is not null and s.id is not null))
+            where c.name=@category and d.is_active and (personal.id is not null or (p.id is not null and s.id is not null AND EXISTS(SELECT 1 FROM app.seller_profile owner_profile JOIN app.app_user owner_account ON owner_account.id=owner_profile.user_id AND owner_account.status='active' WHERE owner_profile.id=l.seller_profile_id)))
               and (@pathway is null or (@pathway='personal' and personal.id is not null)
                 or (@pathway='professional' and s.id is not null))
               and l.attributes ? d.id::text
               and length(l.attributes ->> d.id::text) between 1 and 120
             order by d.label,d.id,value limit 250
-            """,connection);
+            ""","and l.attributes ? d.id::text","l"),connection);
+        if(!GeographicScope.Bind(request.Query,command))return Results.BadRequest();if(!await GeographicScope.Valid(command,ct))return Results.NotFound();
         command.Parameters.AddWithValue("category",category.Trim());
         command.Parameters.Add("pathway",NpgsqlDbType.Text).Value=pathway is null?DBNull.Value:pathway;
         var values=new List<object>();await using var reader=await command.ExecuteReaderAsync(ct);
         while(await reader.ReadAsync(ct))values.Add(new{id=reader.GetGuid(0),label=reader.GetString(1),
-            type=reader.GetString(2),value=reader.GetString(3)});
+            type=reader.GetString(2),value=reader.GetString(3),displayValue=JsonAttributeValues.Caption(JsonSerializer.Deserialize<JsonElement>(reader.GetString(4))),numericType=reader.IsDBNull(5)?null:reader.GetString(5),units=reader.IsDBNull(6)?Array.Empty<string>():JsonSerializer.Deserialize<string[]>(reader.GetString(6))});
         return Results.Ok(values);
     }
 

@@ -1,4 +1,5 @@
 "use client";
+import {confirmAction} from "@/components/system/feedback-provider";
 import {useCallback,useEffect,useState} from "react";
 import {getExecutionFiles,uploadExecutionFile,removeExecutionFile,downloadExecutionFile,type ExecutionFile} from "@/services/task-execution-api";
 
@@ -12,7 +13,7 @@ export function TaskExecutionFiles({taskId,editable=false,submissionId,onSelecti
     {loading?<p role="status">Loading files…</p>:<ul>{files.filter(file=>!submissionId||file.submissionId===submissionId).map(file=><li key={file.id}>
       {onSelection&&file.canSubmit&&<label className="execution-files__selection"><input type="checkbox" disabled={busy} checked={selected.includes(file.id)} onChange={event=>{const value=event.target.checked?[...selected,file.id]:selected.filter(id=>id!==file.id);setSelected(value);onSelection(value);}}/> Include with deliverable </label>}
       <button type="button" disabled={busy} onClick={()=>void run(()=>downloadExecutionFile(taskId,file),false)}>Download {file.name}</button> <span>{Math.ceil(file.byteSize/1024)} KiB</span>
-      {editable&&file.canRemove&&<button type="button" disabled={busy} onClick={()=>{if(window.confirm(`Remove ${file.name} from the workroom?`))void run(async()=>{await removeExecutionFile(taskId,file.id);const ids=selected.filter(id=>id!==file.id);setSelected(ids);onSelection?.(ids);});}}>Remove</button>}
+      {editable&&file.canRemove&&<button type="button" disabled={busy} onClick={async ()=>{if(await confirmAction(`Remove ${file.name} from the workroom?`))void run(async()=>{await removeExecutionFile(taskId,file.id);const ids=selected.filter(id=>id!==file.id);setSelected(ids);onSelection?.(ids);});}}>Remove</button>}
     </li>)}</ul>}
     {!loading&&!error&&!files.some(file=>!submissionId||file.submissionId===submissionId)&&<p>No files recorded.</p>}
     {busy&&<p role="status">Processing file request...</p>}

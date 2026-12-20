@@ -1,4 +1,5 @@
 "use client";
+import {ThemeSelect} from "@/components/system/theme-select";
 
 import Link from "next/link";
 import { getUserProfile } from "@/services/account-profile";
@@ -106,7 +107,7 @@ export function TroveCheckoutPage() {
       <section className="trove-commerce__panel"><h2>Your cart is empty</h2><Link href="/new-products/browse">Browse TROVE products</Link></section> :
       <form onSubmit={event => void submit(event)} className="trove-commerce__grid">
         <div className="trove-commerce__stack"><section className="trove-commerce__panel"><h2>Delivery details</h2>
-          {savedAddresses.length>0&&<label className="trove-checkout__saved">Use a saved address<select defaultValue="" onChange={event=>chooseAddress(event.target.value)}><option value="">Enter a different address</option>{savedAddresses.map(address=><option value={address.id} key={address.id}>{address.label||"Saved address"} · {address.city||address.line1}</option>)}</select></label>}
+          {savedAddresses.length>0&&<label className="trove-checkout__saved">Use a saved address<ThemeSelect defaultValue="" onChange={event=>chooseAddress(event.target.value)}><option value="">Enter a different address</option>{savedAddresses.map(address=><option value={address.id} key={address.id}>{address.label||"Saved address"} · {address.city||address.line1}</option>)}</ThemeSelect></label>}
           <div className="trove-commerce__fields">
             <label>Recipient name<input required maxLength={120} autoComplete="name" value={recipientName} onChange={event => setRecipientName(event.target.value)} /></label>
             <label>Email<input required type="email" maxLength={254} autoComplete="email" value={contactEmail} onChange={event => setContactEmail(event.target.value)} /></label>
@@ -114,7 +115,7 @@ export function TroveCheckoutPage() {
             <label>House/building and street<input required maxLength={160} autoComplete="address-line1" value={addressLine1} onChange={event => setAddressLine1(event.target.value)} /></label>
             <label>Area or village<input required maxLength={120} autoComplete="address-line2" value={area} onChange={event => setArea(event.target.value)} /></label>
             <label>City<input required maxLength={100} autoComplete="address-level2" value={city} onChange={event => updateCity(event.target.value)} /></label>
-            <label>Province or territory<select required value={province} onChange={event => setProvince(event.target.value)}><option value="">Select region</option>{["Punjab","Sindh","Khyber Pakhtunkhwa","Balochistan","Islamabad Capital Territory","Azad Jammu and Kashmir","Gilgit-Baltistan"].map(value => <option key={value}>{value}</option>)}</select></label>
+            <label>Province or territory<ThemeSelect required value={province} onChange={event => setProvince(event.target.value)}><option value="">Select region</option>{["Punjab","Sindh","Khyber Pakhtunkhwa","Balochistan","Islamabad Capital Territory","Azad Jammu and Kashmir","Gilgit-Baltistan"].map(value => <option key={value}>{value}</option>)}</ThemeSelect></label>
             <label>Country<input readOnly value="Pakistan" /></label>
             <label>Postal code <span>(optional)</span><input maxLength={20} autoComplete="postal-code" value={postalCode} onChange={event => setPostalCode(event.target.value)} /></label>
             <label>Landmark <span>(optional)</span><input maxLength={160} value={landmark} onChange={event => setLandmark(event.target.value)} /></label>

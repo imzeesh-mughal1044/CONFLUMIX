@@ -2,6 +2,7 @@ import {withRequestDeadline} from "@/lib/request-deadline";
 import { getAuthClient } from "@/lib/auth";
 
 export type HavenProfile = {
+  locationId?:string|null;clearLocation?:boolean;
   name:string; organizationType:string; mission:string; description:string; establishmentYear:number|null;
   registrationNumber:string; email:string; phone:string; whatsapp:string; address:string; city:string;
   operationalArea:string; representative:string; designation:string; website:string; socialLinks:string[];

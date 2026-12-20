@@ -266,7 +266,7 @@ public static class TroveAnalyticsEndpoints
 
     private static async Task<IResult> BrowseAsync(
         string? q, string? category, decimal? min, decimal? max, string? availability,
-        string? seller, string? locality, string? attribute, ConflumixDatabase database, IHttpClientFactory clients,
+        string? seller, string? locality, string? attribute, HttpRequest request, ConflumixDatabase database, IHttpClientFactory clients,
         IConfiguration configuration, CancellationToken cancellationToken)
     {
         if (database.DataSource is null) return Unavailable("database_unavailable");
@@ -304,7 +304,8 @@ public static class TroveAnalyticsEndpoints
                   AND listing.price>0 AND (promotion.discount_type<>'fixed' OR promotion.discount_value<listing.price)
               ) SELECT price FROM candidate WHERE (SELECT count(*) FROM candidate)=1
             ) offer ON true
-            WHERE listing.status IN ('published','sold_out') AND listing.price IS NOT NULL AND listing.stock_quantity IS NOT NULL
+            WHERE listing.status IN ('published','sold_out') AND listing.published_at IS NOT NULL AND listing.price IS NOT NULL AND listing.stock_quantity IS NOT NULL
+              AND EXISTS(SELECT 1 FROM app.seller_profile owner_profile JOIN app.app_user owner_account ON owner_account.id=owner_profile.user_id AND owner_account.status='active' WHERE owner_profile.id=listing.seller_profile_id)
               AND (@q IS NULL OR listing.title ILIKE @pattern OR listing.description ILIKE @pattern
                    OR store.name ILIKE @pattern OR category.name ILIKE @pattern OR custom.name ILIKE @pattern
                    OR EXISTS (SELECT 1 FROM app.product_attribute_value a WHERE a.listing_id=listing.id
@@ -325,7 +326,11 @@ public static class TroveAnalyticsEndpoints
             """;
         var records = new List<object>();
         await using var connection = await database.DataSource.OpenConnectionAsync(cancellationToken);
-        await using var command = new NpgsqlCommand(sql, connection);
+        await using var command = new NpgsqlCommand(GeographicScope.InsertPredicate(sql,"AND (@locality IS NULL OR locality.name = @locality)","listing"), connection);
+        command.CommandText=SpecificationRange.Insert(command.CommandText,"AND (@locality IS NULL OR locality.name = @locality)",SpecificationRange.Trove("listing"));
+        if(!SpecificationRange.Bind(request.Query,command))return Results.BadRequest(new{error="Invalid numeric specification filter."});
+        if(!GeographicScope.Bind(request.Query,command))return Results.BadRequest(new{error="Invalid location identifier."});
+        if(!await GeographicScope.Valid(command,cancellationToken))return Results.NotFound(new{error="Unknown or retired location."});
         q = q is null ? null : System.Text.RegularExpressions.Regex.Replace(q.Trim(), @"\s+", " ");
         AddNullable(command, "q", NpgsqlDbType.Text, q);
         AddNullable(command, "pattern", NpgsqlDbType.Text, q is null ? null : "%" + q.Replace("\\", "\\\\").Replace("%", "\\%").Replace("_", "\\_") + "%");

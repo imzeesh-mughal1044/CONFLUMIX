@@ -1,4 +1,5 @@
 "use client";
+import {ThemeSelect} from "@/components/system/theme-select";
 
 import { forgeCategoryChildren, forgeCategoryGroups } from "@/lib/forge-category-search";
 import type { ForgeReferenceOption } from "@/services/task-api";
@@ -11,12 +12,12 @@ export function CategoryDropdown({ id, label, options, value, onChange, disabled
   const key = (option: ForgeReferenceOption) => slugs ? option.slug : option.id;
   return <div className={`task-author-field${invalid ? " has-error" : ""}`}>
     <label htmlFor={id}>{label}</label>
-    <select id={id} value={value} disabled={disabled} aria-invalid={invalid}
+    <ThemeSelect id={id} value={value} disabled={disabled} aria-invalid={invalid}
       aria-describedby={`${id}-status${invalid ? " categoryId-error" : ""}`}
       onChange={(event) => onChange(event.target.value)}>
       <option value="">{placeholder}</option>
       {options.map((option) => <option key={option.id} value={key(option)}>{option.name}</option>)}
-    </select>
+    </ThemeSelect>
     <p id={`${id}-status`} role="status" aria-live="polite">{!disabled && (options.length ? `${options.length} options available.` : "No options available.")}</p>
   </div>;
 }

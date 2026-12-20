@@ -1,0 +1,6 @@
+/* Low specificity: approved marketplace/form selectors retain their styling. */
+:where(select[data-shared-control]){box-sizing:border-box;max-width:100%;min-width:0;min-height:44px;font:inherit;color:var(--text,#14201F);background-color:var(--surface,#fff);border:1px solid var(--border,#DDE4E5);border-radius:8px;padding:10px 32px 10px 12px;line-height:1.4;transition:border-color .15s,box-shadow .15s}
+:where(select[data-shared-control]):focus-visible{outline:2px solid var(--brand,#0B5D63);outline-offset:2px}
+:where(select[data-shared-control]):disabled{cursor:not-allowed;opacity:.65}
+:where(select[data-shared-control])[aria-invalid=true]{border-color:var(--error,#b42318)}
+@media(prefers-reduced-motion:reduce){:where(select[data-shared-control]){transition:none}}

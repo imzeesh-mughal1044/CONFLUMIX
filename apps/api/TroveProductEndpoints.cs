@@ -310,6 +310,8 @@ public static class TroveProductEndpoints
             return Results.Conflict(new { error = "This SKU is already used by another product in your store. Open the existing draft or choose a different SKU for a genuinely new product.", code = "duplicate_sku" });
         }
         if (await ReplaceAttributes(connection, transaction, seller.Value.Value, request.ClientId, request, cancellationToken) is { } attributeError) return Bad(attributeError);
+        if(await TroveVariants.Save(connection,transaction,request.ClientId,request.Variants,cancellationToken) is {} variantError)return Bad(variantError);
+        if(await ListingSpecifications.Save(connection,transaction,request.ClientId,request.ListingSpecs,cancellationToken) is {} specsError)return Bad(specsError);
         await transaction.CommitAsync(cancellationToken);
         var created = await Read(connection, null, seller.Value.Value, request.ClientId, cancellationToken);
         return Results.Created($"/api/seller/trove/products/{request.ClientId}", created);
@@ -454,6 +456,8 @@ public static class TroveProductEndpoints
                 ? Results.Conflict(new { error = "This listing changed in another session. Refresh it before saving again." })
                 : Results.NotFound();
         if (await ReplaceAttributes(connection, transaction, seller.Value.Value, id, request, cancellationToken) is { } attributeError) return Bad(attributeError);
+        if(await TroveVariants.Save(connection,transaction,id,request.Variants,cancellationToken) is {} variantError)return Bad(variantError);
+        if(await ListingSpecifications.Save(connection,transaction,id,request.ListingSpecs,cancellationToken) is {} specsError)return Bad(specsError);
         if (before.Status == "published")
         {
             var changed = await Read(connection, transaction, seller.Value.Value, id, cancellationToken);
@@ -653,6 +657,8 @@ public static class TroveProductEndpoints
 
     private static string? ValidateDraft(ProductWriteRequest request)
     {
+        if(TroveVariants.Validate(request.Variants) is {} variantsError)return variantsError;
+        if(ListingSpecifications.Validate(request.ListingSpecs) is {} specsError)return specsError;
         if (request.Title is null || request.Title.Trim().Length > 100) return "Product title cannot exceed 100 characters.";
         if (request.Description is null || request.Description.Trim().Length > 5000) return "Product description cannot exceed 5,000 characters.";
         if (request.Price is < 0 or > 999999999999.99m) return "Price must be a valid non-negative amount.";
@@ -661,7 +667,7 @@ public static class TroveProductEndpoints
         if (request.Sku?.Trim().Length > 80) return "SKU cannot exceed 80 characters.";
         if (request.Delivery?.Trim().Length > 1000 || request.Cancellation?.Trim().Length > 1000 || request.Returns?.Trim().Length > 1000) return "Delivery and policy text cannot exceed 1,000 characters per field.";
         if (request.Attributes is null || request.Attributes.Length > 100) return "A listing can contain at most 100 attribute values.";
-        if (request.Attributes.Any(x => (x.StandardAttributeId is null) == (x.CustomAttributeId is null))) return "Each attribute must reference exactly one configured definition.";
+        if (request.Attributes.Any(x => x is null || (x.StandardAttributeId is null) == (x.CustomAttributeId is null) || x.Value.ValueKind==JsonValueKind.Undefined || x.Value.GetRawText().Length>20000)) return "Each attribute must reference exactly one configured definition.";
         return null;
     }
 
@@ -689,6 +695,7 @@ public static class TroveProductEndpoints
     private static async Task<string?> ValidateReferences(NpgsqlConnection connection, NpgsqlTransaction transaction,
         SellerContext seller, ProductWriteRequest request, CancellationToken cancellationToken)
     {
+        if(await GeographicSelection.Validate(connection,transaction,request.LocationId,cancellationToken) is {} geographyError)return geographyError;
         if (request.StandardCategoryId is null && request.CustomCategoryId is null)
             return request.SectionId is null ? null : "Choose a category before assigning a shop section.";
         await using var category = connection.CreateCommand(); category.Transaction = transaction;
@@ -710,10 +717,10 @@ public static class TroveProductEndpoints
     {
         await using var command = connection.CreateCommand(); command.Transaction = transaction;
         command.CommandText = insert ? """
-            insert into app.product_listing(id,store_id,seller_profile_id,section_id,category_id,custom_category_id,title,slug,description,price,sku,stock_quantity,attributes,delivery_terms,cancellation_terms,return_terms)
-            values(@id,@store,@seller,@section,@category,@custom,@title,@slug,@description,@price,@sku,@quantity,'{}',@delivery,@cancellation,@returns);
+            insert into app.product_listing(id,store_id,seller_profile_id,section_id,category_id,custom_category_id,title,slug,description,price,sku,stock_quantity,attributes,delivery_terms,cancellation_terms,return_terms,location_id)
+            values(@id,@store,@seller,@section,@category,@custom,@title,@slug,@description,@price,@sku,@quantity,'{}',@delivery,@cancellation,@returns,@geography);
             """ : """
-            update app.product_listing set section_id=@section,category_id=@category,custom_category_id=@custom,title=@title,slug=@slug,description=@description,price=@price,sku=@sku,stock_quantity=@quantity,delivery_terms=@delivery,cancellation_terms=@cancellation,return_terms=@returns,version=version+1,updated_at=now()
+            update app.product_listing set location_id=CASE WHEN @changeGeography THEN @geography ELSE location_id END,section_id=@section,category_id=@category,custom_category_id=@custom,title=@title,slug=@slug,description=@description,price=@price,sku=@sku,stock_quantity=@quantity,delivery_terms=@delivery,cancellation_terms=@cancellation,return_terms=@returns,version=version+1,updated_at=now()
             where id=@id and seller_profile_id=@seller and store_id=@store and version=@version;
             """;
         command.Parameters.AddWithValue("id", id); command.Parameters.AddWithValue("store", seller.StoreId); command.Parameters.AddWithValue("seller", seller.SellerId);
@@ -721,6 +728,7 @@ public static class TroveProductEndpoints
         var slug = Slug(request.Title); command.Parameters.AddWithValue("title", request.Title.Trim()); command.Parameters.AddWithValue("slug", $"{(slug.Length == 0 ? "product" : slug)}-{id.ToString("N")[..8]}");
         command.Parameters.AddWithValue("description", request.Description.Trim()); AddNullable(command, "price", NpgsqlDbType.Numeric, request.Price); AddNullable(command, "sku", NpgsqlDbType.Text, NullIfBlank(request.Sku)); AddNullable(command, "quantity", NpgsqlDbType.Integer, request.Quantity);
         AddNullable(command, "delivery", NpgsqlDbType.Text, NullIfBlank(request.Delivery)); AddNullable(command, "cancellation", NpgsqlDbType.Text, NullIfBlank(request.Cancellation)); AddNullable(command, "returns", NpgsqlDbType.Text, NullIfBlank(request.Returns));
+        GeographicSelection.Bind(command,request.LocationId,request.ClearLocation);
         if (!insert) command.Parameters.AddWithValue("version", request.Version);
         return await command.ExecuteNonQueryAsync(cancellationToken) == 1;
     }
@@ -733,7 +741,7 @@ public static class TroveProductEndpoints
         var valid = new List<ValidatedAttribute>();
         foreach (var attribute in request.Attributes)
         {
-            var result = await ValidateAttribute(connection, transaction, seller, request, attribute, cancellationToken);
+            var result = await ValidateAttribute(connection, transaction, seller, request, attribute, cancellationToken,listingId);
             if (result is null) return "An attribute value, option, or ownership reference is invalid for the selected category.";
             valid.Add(result);
         }
@@ -750,23 +758,42 @@ public static class TroveProductEndpoints
     }
 
     internal static async Task<ValidatedAttribute?> ValidateAttribute(NpgsqlConnection connection, NpgsqlTransaction? transaction,
-        SellerContext seller, ProductWriteRequest request, ProductAttributeWriteRequest attribute, CancellationToken cancellationToken)
+        SellerContext seller, ProductWriteRequest request, ProductAttributeWriteRequest attribute, CancellationToken cancellationToken,Guid? existingListingId=null)
     {
         await using var command = connection.CreateCommand(); command.Transaction = transaction;
-        command.CommandText = """
-            with definition as (
-              select d.id standard_id,null::uuid custom_id,d.key,d.label,d.data_type,d.unit,d.allowed_values from ref.category_attribute_definition d join ref.category c on c.id=@category where @standard is not null and d.id=@standard and d.is_active and d.category_id in(c.id,c.parent_id)
+        command.CommandText = CategoryInheritance.Cte("@category","@custom_category","@seller","@store","'trove'")+"""
+            ,definition as (
+              select d.id standard_id,null::uuid custom_id,d.key,d.label,d.data_type,d.unit,d.allowed_values,d.validation from ref.category_attribute_definition d
+              where @standard is not null and d.id=@standard and d.is_active and d.category_id IN(SELECT id FROM category_ancestors)
               union all
-              select null,d.id,d.key,d.label,d.data_type,d.unit,d.allowed_values from app.seller_custom_attribute_definition d join app.seller_category_configuration c on c.id=d.configuration_id where @custom is not null and d.id=@custom and d.is_active and c.seller_profile_id=@seller and c.store_id=@store and ((@category is not null and d.category_id=@category) or (@custom_category is not null and d.custom_category_id=@custom_category))
+              select null,d.id,d.key,d.label,d.data_type,d.unit,d.allowed_values,d.validation from app.seller_custom_attribute_definition d
+              where @custom is not null and d.id=@custom and d.is_active and d.configuration_id IN(SELECT id FROM owned_configuration)
+                and(d.category_id IN(SELECT id FROM category_ancestors) OR d.custom_category_id IN(SELECT id FROM custom_ancestors))
             )
-            select standard_id,custom_id,key,label,data_type,unit from definition
-            where ((data_type in('text','single_choice') and jsonb_typeof(@value)='string') or (data_type='number' and jsonb_typeof(@value)='number') or (data_type='boolean' and jsonb_typeof(@value)='boolean') or (data_type='multi_choice' and jsonb_typeof(@value)='array'))
-              and (allowed_values is null or (data_type='single_choice' and allowed_values ? (@value #>> '{}')) or (data_type='multi_choice' and not exists(select 1 from jsonb_array_elements_text(@value) as option(value) where not(allowed_values ? option.value))));
+            select standard_id,custom_id,key,label,data_type,unit,validation::text,
+              (SELECT saved.value::text FROM app.product_attribute_value saved JOIN app.product_listing listing ON listing.id=saved.listing_id
+                WHERE listing.id=@existing AND listing.seller_profile_id=@seller AND listing.store_id=@store
+                  AND coalesce(saved.standard_attribute_id,saved.custom_attribute_id)=coalesce(definition.standard_id,definition.custom_id)
+                  ) AS saved_value from definition
+            where (validation ? 'typed') OR ( ((data_type in('text','single_choice') and jsonb_typeof(@value)='string') or (data_type='number' and jsonb_typeof(@value)='number') or (data_type='boolean' and jsonb_typeof(@value)='boolean') or (data_type='multi_choice' and jsonb_typeof(@value)='array'))
+              and (allowed_values is null or (data_type='single_choice' and allowed_values ? (@value #>> '{}')) or (data_type='multi_choice' and not exists(select 1 from jsonb_array_elements_text(@value) as option(value) where not(allowed_values ? option.value)))));
             """;
         AddNullable(command, "standard", NpgsqlDbType.Uuid, attribute.StandardAttributeId); AddNullable(command, "custom", NpgsqlDbType.Uuid, attribute.CustomAttributeId); AddNullable(command, "category", NpgsqlDbType.Uuid, request.StandardCategoryId); AddNullable(command, "custom_category", NpgsqlDbType.Uuid, request.CustomCategoryId);
         command.Parameters.AddWithValue("seller", seller.SellerId); command.Parameters.AddWithValue("store", seller.StoreId); command.Parameters.AddWithValue("value", NpgsqlDbType.Jsonb, attribute.Value.GetRawText());
+        AddNullable(command,"existing",NpgsqlDbType.Uuid,existingListingId);
         await using var reader = await command.ExecuteReaderAsync(cancellationToken);
-        return await reader.ReadAsync(cancellationToken) ? new(reader.IsDBNull(0) ? null : reader.GetGuid(0), reader.IsDBNull(1) ? null : reader.GetGuid(1), reader.GetString(2), reader.GetString(3), reader.GetString(4), reader.IsDBNull(5) ? null : reader.GetString(5), attribute.Value.Clone()) : null;
+        if(!await reader.ReadAsync(cancellationToken))return null;
+        var result=new ValidatedAttribute(reader.IsDBNull(0)?null:reader.GetGuid(0),reader.IsDBNull(1)?null:reader.GetGuid(1),reader.GetString(2),reader.GetString(3),reader.GetString(4),reader.IsDBNull(5)?null:reader.GetString(5),attribute.Value.Clone());
+        var metadata=reader.IsDBNull(6)?null:reader.GetString(6);
+        var savedValue=reader.IsDBNull(7)?(JsonElement?)null:JsonSerializer.Deserialize<JsonElement>(reader.GetString(7));
+        var unchanged=savedValue.HasValue&&JsonAttributeValues.Equivalent(savedValue.Value,attribute.Value);
+        await reader.DisposeAsync();
+        if(unchanged)return result with{Value=savedValue!.Value}; // Keep exact existing representation; no silent legacy conversion.
+        try{
+            if(!AttributeContract.TryRead(result.Key,metadata,out var contract))return result;
+            if(TypedAttributes.Validate(contract!,attribute.Value) is null)return result with{Value=TypedAttributes.CanonicalValue(contract!,attribute.Value)};
+        }catch(Exception ex)when(ex is JsonException or InvalidOperationException){return null;}
+        return null;
     }
 
     private static async Task<ProductResponse?> Read(NpgsqlConnection connection, NpgsqlTransaction? transaction,
@@ -775,16 +802,16 @@ public static class TroveProductEndpoints
         ProductRow row;
         await using (var command = connection.CreateCommand())
         {
-            command.Transaction = transaction; command.CommandText = $"select id,title,description,price,stock_quantity,sku,section_id,category_id,custom_category_id,status,version,delivery_terms,cancellation_terms,return_terms,created_at,updated_at from app.product_listing where id=@id and seller_profile_id=@seller and store_id=@store {(lockRow ? "for update" : "")};";
+            command.Transaction = transaction; command.CommandText = $"select id,title,description,price,stock_quantity,sku,section_id,category_id,custom_category_id,status,version,delivery_terms,cancellation_terms,return_terms,created_at,updated_at,location_id from app.product_listing where id=@id and seller_profile_id=@seller and store_id=@store {(lockRow ? "for update" : "")};";
             command.Parameters.AddWithValue("id", id); command.Parameters.AddWithValue("seller", seller.SellerId); command.Parameters.AddWithValue("store", seller.StoreId);
             await using var reader = await command.ExecuteReaderAsync(cancellationToken); if (!await reader.ReadAsync(cancellationToken)) return null;
-            row = new(reader.GetGuid(0), reader.GetString(1), reader.GetString(2), reader.IsDBNull(3) ? null : reader.GetDecimal(3), reader.IsDBNull(4) ? null : reader.GetInt32(4), reader.IsDBNull(5) ? null : reader.GetString(5), reader.IsDBNull(6) ? null : reader.GetGuid(6), reader.IsDBNull(7) ? null : reader.GetGuid(7), reader.IsDBNull(8) ? null : reader.GetGuid(8), reader.GetString(9), reader.GetInt32(10), reader.IsDBNull(11) ? null : reader.GetString(11), reader.IsDBNull(12) ? null : reader.GetString(12), reader.IsDBNull(13) ? null : reader.GetString(13), reader.GetDateTime(14), reader.GetDateTime(15));
+            row = new(reader.GetGuid(0), reader.GetString(1), reader.GetString(2), reader.IsDBNull(3) ? null : reader.GetDecimal(3), reader.IsDBNull(4) ? null : reader.GetInt32(4), reader.IsDBNull(5) ? null : reader.GetString(5), reader.IsDBNull(6) ? null : reader.GetGuid(6), reader.IsDBNull(7) ? null : reader.GetGuid(7), reader.IsDBNull(8) ? null : reader.GetGuid(8), reader.GetString(9), reader.GetInt32(10), reader.IsDBNull(11) ? null : reader.GetString(11), reader.IsDBNull(12) ? null : reader.GetString(12), reader.IsDBNull(13) ? null : reader.GetString(13), reader.GetDateTime(14), reader.GetDateTime(15),reader.IsDBNull(16)?null:reader.GetGuid(16));
         }
         var attributes = new List<ProductAttributeResponse>();
         await using (var command = connection.CreateCommand())
         {
             command.Transaction = transaction; command.CommandText = "select standard_attribute_id,custom_attribute_id,value::text,definition_key,definition_label,definition_type,definition_unit from app.product_attribute_value where listing_id=@id order by definition_label,id;"; command.Parameters.AddWithValue("id", id);
-            await using var reader = await command.ExecuteReaderAsync(cancellationToken); while (await reader.ReadAsync(cancellationToken)) { using var json = JsonDocument.Parse(reader.GetString(2)); attributes.Add(new(reader.IsDBNull(0) ? null : reader.GetGuid(0), reader.IsDBNull(1) ? null : reader.GetGuid(1), json.RootElement.Clone(), reader.GetString(3), reader.GetString(4), reader.GetString(5), reader.IsDBNull(6) ? null : reader.GetString(6))); }
+            await using var reader = await command.ExecuteReaderAsync(cancellationToken); while (await reader.ReadAsync(cancellationToken)) { using var json = JsonDocument.Parse(reader.GetString(2)); attributes.Add(new(reader.IsDBNull(0) ? null : reader.GetGuid(0), reader.IsDBNull(1) ? null : reader.GetGuid(1), JsonAttributeValues.Wire(json.RootElement), reader.GetString(3), reader.GetString(4), reader.GetString(5), reader.IsDBNull(6) ? null : reader.GetString(6))); }
         }
         var media = new List<ProductMediaResponse>();
         await using (var command = connection.CreateCommand())
@@ -792,7 +819,7 @@ public static class TroveProductEndpoints
             command.Transaction = transaction; command.CommandText = "select m.id,a.object_path,a.original_filename,a.mime_type,m.sort_order,m.is_primary from app.product_media m join app.uploaded_asset a on a.id=m.asset_id and a.deleted_at is null where m.listing_id=@id order by m.sort_order,m.id;"; command.Parameters.AddWithValue("id", id);
             await using var reader = await command.ExecuteReaderAsync(cancellationToken); while (await reader.ReadAsync(cancellationToken)) media.Add(new(reader.GetGuid(0), reader.GetString(1), reader.IsDBNull(2) ? null : reader.GetString(2), reader.GetString(3), reader.GetInt32(4), reader.GetBoolean(5)));
         }
-        return new(row.Id,row.Title,row.Description,row.Price,row.Quantity,row.Sku,row.SectionId,row.StandardCategoryId,row.CustomCategoryId,row.Status,row.Version,row.Delivery,row.Cancellation,row.Returns,row.CreatedAt,row.UpdatedAt,attributes.ToArray(),media.ToArray());
+        return new(row.Id,row.Title,row.Description,row.Price,row.Quantity,row.Sku,row.SectionId,row.StandardCategoryId,row.CustomCategoryId,row.Status,row.Version,row.Delivery,row.Cancellation,row.Returns,row.CreatedAt,row.UpdatedAt,attributes.ToArray(),media.ToArray()){LocationId=row.LocationId,Variants=await TroveVariants.Read(connection,transaction,id,cancellationToken),ListingSpecs=await ListingSpecifications.Read(connection,transaction,id,cancellationToken)};
     }
 
     private static async Task<ProductQualityResponse> Assess(NpgsqlConnection connection, NpgsqlTransaction? transaction,
@@ -801,16 +828,17 @@ public static class TroveProductEndpoints
         long required; long complete;
         await using (var command = connection.CreateCommand())
         {
-            command.Transaction = transaction; command.CommandText = """
-                with d as (select x.id,true standard,x.is_required from ref.category_attribute_definition x join ref.category c on c.id=@category where x.category_id in(c.id,c.parent_id) and x.is_active union all select x.id,false,x.is_required from app.seller_custom_attribute_definition x where ((@category is not null and x.category_id=@category) or (@custom is not null and x.custom_category_id=@custom)) and x.is_active)
-                select count(*) filter(where d.is_required),count(*) filter(where d.is_required and v.id is not null) from d left join app.product_attribute_value v on v.listing_id=@listing and ((d.standard and v.standard_attribute_id=d.id) or (not d.standard and v.custom_attribute_id=d.id));
+            command.Transaction = transaction; command.CommandText = CategoryInheritance.Cte("@category","@custom","(SELECT seller_profile_id FROM app.product_listing WHERE id=@listing)","(SELECT store_id FROM app.product_listing WHERE id=@listing)","'trove'")+"""
+                ,d as (select x.id,true standard,x.is_required from ref.category_attribute_definition x where x.category_id IN(SELECT id FROM category_ancestors) and x.is_active
+                  union all select x.id,false,x.is_required from app.seller_custom_attribute_definition x where x.configuration_id IN(SELECT id FROM owned_configuration) and(x.category_id IN(SELECT id FROM category_ancestors) OR x.custom_category_id IN(SELECT id FROM custom_ancestors)) and x.is_active)
+                select count(*) filter(where d.is_required),count(*) filter(where d.is_required and v.id is not null and v.value is distinct from 'null'::jsonb and case jsonb_typeof(v.value) when 'string' then length(btrim(v.value #>> '{}'))>0 when 'array' then jsonb_array_length(v.value)>0 else true end) from d left join app.product_attribute_value v on v.listing_id=@listing and ((d.standard and v.standard_attribute_id=d.id) or (not d.standard and v.custom_attribute_id=d.id));
                 """;
             command.Parameters.AddWithValue("listing", product.Id); AddNullable(command, "category", NpgsqlDbType.Uuid, product.StandardCategoryId); AddNullable(command, "custom", NpgsqlDbType.Uuid, product.CustomCategoryId);
             await using var reader = await command.ExecuteReaderAsync(cancellationToken); await reader.ReadAsync(cancellationToken); required = reader.GetInt64(0); complete = reader.GetInt64(1);
         }
         var errors = new List<string>();
         if (product.StandardCategoryId is null && product.CustomCategoryId is null) errors.Add("Choose a configured category.");
-        if (product.Title.Trim().Length < 3) errors.Add("Use a title of at least 3 characters."); if (product.Description.Trim().Length < 20) errors.Add("Describe the product in at least 20 characters."); if (product.Price is null or <= 0) errors.Add("Enter a price greater than zero."); if (product.Quantity is null or < 1) errors.Add("Stock must be at least one before publishing.");
+        if (product.Title.Trim().Length < 3) errors.Add("Use a title of at least 3 characters."); if (product.Description.Trim().Length < 20) errors.Add("Describe the product in at least 20 characters."); if (product.Price is null or <= 0) errors.Add("Enter a price greater than zero."); if ((product.Variants.Length>0?product.Variants.Sum(v=>(long)v.Stock):(long?)product.Quantity) is null or < 1) errors.Add("Stock must be at least one before publishing.");
         if (product.Media.Length < 1) errors.Add("Add at least one product image."); else if (product.Media.Count(x => x.IsPrimary) != 1 || !product.Media.OrderBy(x => x.SortOrder).First().IsPrimary) errors.Add("Choose one front image for the listing.");
         if (complete < required) errors.Add($"Complete {required - complete} required attribute(s)."); if (string.IsNullOrWhiteSpace(product.Delivery)) errors.Add("Add delivery information."); if (string.IsNullOrWhiteSpace(product.Cancellation)) errors.Add("Add a cancellation policy."); if (string.IsNullOrWhiteSpace(product.Returns)) errors.Add("Add a return policy.");
         var total = 8 + (int)required; var score = (int)Math.Round(100d * Math.Max(0, total - errors.Count) / Math.Max(1, total));
@@ -861,9 +889,9 @@ public static class TroveProductEndpoints
     }
 
     internal readonly record struct SellerContext(Guid UserId, Guid SellerId, Guid StoreId);
-    private sealed record ProductRow(Guid Id,string Title,string Description,decimal? Price,int? Quantity,string? Sku,Guid? SectionId,Guid? StandardCategoryId,Guid? CustomCategoryId,string Status,int Version,string? Delivery,string? Cancellation,string? Returns,DateTime CreatedAt,DateTime UpdatedAt);
+    private sealed record ProductRow(Guid Id,string Title,string Description,decimal? Price,int? Quantity,string? Sku,Guid? SectionId,Guid? StandardCategoryId,Guid? CustomCategoryId,string Status,int Version,string? Delivery,string? Cancellation,string? Returns,DateTime CreatedAt,DateTime UpdatedAt,Guid? LocationId);
     internal sealed record ValidatedAttribute(Guid? StandardId,Guid? CustomId,string Key,string Label,string Type,string? Unit,JsonElement Value);
-    public sealed record ProductWriteRequest(Guid ClientId,string Title,string Description,decimal? Price,int? Quantity,string? Sku,Guid? SectionId,Guid? StandardCategoryId,Guid? CustomCategoryId,string? Delivery,string? Cancellation,string? Returns,int Version,ProductAttributeWriteRequest[] Attributes);
+    public sealed record ProductWriteRequest(Guid ClientId,string Title,string Description,decimal? Price,int? Quantity,string? Sku,Guid? SectionId,Guid? StandardCategoryId,Guid? CustomCategoryId,string? Delivery,string? Cancellation,string? Returns,int Version,ProductAttributeWriteRequest[] Attributes,Guid? LocationId=null,bool ClearLocation=false,TroveVariantInput[]? Variants=null,ListingSpecification[]? ListingSpecs=null);
     public sealed record ProductAttributeWriteRequest(Guid? StandardAttributeId,Guid? CustomAttributeId,JsonElement Value);
     public sealed record PublishRequest(int Version);
     public sealed record PriceUpdate(decimal Price,int Version);
@@ -889,7 +917,7 @@ public static class TroveProductEndpoints
     public sealed record BulkRequest(string Operation, Guid[] ProductIds, decimal? Value, Dictionary<Guid,int>? Versions,Guid? OperationId=null,string? Adjustment=null);
     public sealed record ProductMediaRequest(string ObjectPath,string? OriginalFilename);
     public sealed record ProductMediaOrderRequest(Guid[] MediaIds);
-    public sealed record ProductResponse(Guid Id,string Title,string Description,decimal? Price,int? Quantity,string? Sku,Guid? SectionId,Guid? StandardCategoryId,Guid? CustomCategoryId,string Status,int Version,string? Delivery,string? Cancellation,string? Returns,DateTime CreatedAt,DateTime UpdatedAt,ProductAttributeResponse[] Attributes,ProductMediaResponse[] Media);
+    public sealed record ProductResponse(Guid Id,string Title,string Description,decimal? Price,int? Quantity,string? Sku,Guid? SectionId,Guid? StandardCategoryId,Guid? CustomCategoryId,string Status,int Version,string? Delivery,string? Cancellation,string? Returns,DateTime CreatedAt,DateTime UpdatedAt,ProductAttributeResponse[] Attributes,ProductMediaResponse[] Media){public Guid? LocationId{get;init;} public TroveVariantInput[] Variants{get;init;}=[];public ListingSpecification[] ListingSpecs{get;init;}=[];}
     public sealed record ProductAttributeResponse(Guid? StandardAttributeId,Guid? CustomAttributeId,JsonElement Value,string Key,string Label,string Type,string? Unit);
     public sealed record ProductMediaResponse(Guid Id,string ObjectPath,string? OriginalFilename,string MimeType,int SortOrder,bool IsPrimary);
     public sealed record ProductQualityResponse(int Score,bool CanPublish,string[] BlockingErrors,int ImageCount,long RequiredAttributeCount,long CompletedRequiredAttributeCount);

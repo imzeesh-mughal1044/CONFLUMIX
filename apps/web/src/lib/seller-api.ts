@@ -5,7 +5,7 @@ import type { ShopSection } from "@/types/shop-section";
 export type SellerIntent = "trove" | "reuse" | "both";
 export type SellerDraftData = Pick<SellerSetup,
   "sellerType" | "sellerName" | "email" | "phone" | "storeName" | "description" |
-  "publicContact" | "storeAddress" | "city" | "locality" | "businessName" |
+  "locationId" | "clearLocation" | "publicContact" | "storeAddress" | "city" | "locality" | "businessName" |
   "businessType" | "representativePosition" | "businessEmail" | "businessPhone" |
   "businessAddress" | "businessRegistration" | "deliveryOptions" | "returnPolicy" |
   "paymentMethod" | "termsAccepted" | "declarationAccepted">;

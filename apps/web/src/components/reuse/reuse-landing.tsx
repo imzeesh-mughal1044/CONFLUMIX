@@ -1,8 +1,10 @@
 "use client";
+import {useLocationId,withLocationHref} from "@/services/geographic-navigation";
+
 import {CategoryGrid} from "@/components/public/category-grid";
 import {CategoryCard} from "@/components/public/category-card";
 
-import Link from "next/link";
+import {GeographicLink as Link} from "@/components/system/geographic-link";
 import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { PublicShell } from "@/components/public/public-shell";
@@ -13,6 +15,7 @@ import type { ReuseListing } from "@/types/reuse";
 import { ReuseCard } from "./reuse-card";
 
 export function ReuseLanding() {
+ const locationId=useLocationId();
   const router = useRouter();
   const [query, setQuery] = useState("");
   const [listings, setListings] = useState<ReuseListing[]>([]);
@@ -39,12 +42,12 @@ export function ReuseLanding() {
       .catch(()=>{if(active)setError(true)})
       .finally(()=>{if(active)setLoading(false)});
     return ()=>{active=false};
-  }, []);
+  }, [locationId]);
   function submit(event: FormEvent) {
     event.preventDefault();
     const value = query.trim();
     router.push(
-      `/reuse/browse${value ? `?q=${encodeURIComponent(value)}` : ""}`,
+      withLocationHref(`/reuse/browse${value ? `?q=${encodeURIComponent(value)}` : ""}`,locationId),
     );
   }
   const recent = listings;

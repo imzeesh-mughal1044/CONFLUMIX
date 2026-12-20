@@ -101,6 +101,7 @@ public static class ForgeProfileEndpoints
         }
         if(errors.Count>0)return Results.ValidationProblem(errors);
         await using var c=await db.DataSource.OpenConnectionAsync(ct);await using var tx=await c.BeginTransactionAsync(ct);
+        if(await GeographicSelection.Validate(c,tx,input.LocationId,ct) is {} geoError)return Results.ValidationProblem(new Dictionary<string,string[]>{{"locationId",[geoError]}});
         await using(var gate=c.CreateCommand()){
             gate.Transaction=tx;gate.CommandText="SELECT avatar_asset_id FROM app.user_profile WHERE user_id=@id FOR UPDATE;";gate.Parameters.AddWithValue("id",p.AccountId);
             var photo=await gate.ExecuteScalarAsync(ct);if(photo is null or DBNull)return Results.ValidationProblem(new Dictionary<string,string[]>{{"photo",["Upload a profile photograph first."]}});
@@ -112,14 +113,14 @@ public static class ForgeProfileEndpoints
         }
         await using var q=c.CreateCommand();q.Transaction=tx;q.CommandText="""
             UPDATE app.user_profile SET full_name=@name,phone=@phone,city=@city,updated_at=now() WHERE user_id=@id;
-            INSERT INTO app.forge_role_profile(user_id,role,introduction,whatsapp,professional_email,secondary_mobile,secondary_whatsapp,experience,availability,category_ids,skill_ids,custom_categories,custom_skills,portfolio_links,professional_links)
-            VALUES(@id,@role,@intro,@whatsapp,@email,@mobile2,@whatsapp2,@experience,@availability,@categories,@skills,@customCategories,@customSkills,@portfolio,@professional)
-            ON CONFLICT(user_id,role) DO UPDATE SET introduction=excluded.introduction,whatsapp=excluded.whatsapp,professional_email=excluded.professional_email,
+            INSERT INTO app.forge_role_profile(user_id,role,introduction,whatsapp,professional_email,secondary_mobile,secondary_whatsapp,experience,availability,category_ids,skill_ids,custom_categories,custom_skills,portfolio_links,professional_links,location_id)
+            VALUES(@id,@role,@intro,@whatsapp,@email,@mobile2,@whatsapp2,@experience,@availability,@categories,@skills,@customCategories,@customSkills,@portfolio,@professional,@geography)
+            ON CONFLICT(user_id,role) DO UPDATE SET location_id=CASE WHEN @changeGeography THEN @geography ELSE app.forge_role_profile.location_id END,introduction=excluded.introduction,whatsapp=excluded.whatsapp,professional_email=excluded.professional_email,
              secondary_mobile=excluded.secondary_mobile,secondary_whatsapp=excluded.secondary_whatsapp,experience=excluded.experience,availability=excluded.availability,
              category_ids=excluded.category_ids,skill_ids=excluded.skill_ids,custom_categories=excluded.custom_categories,custom_skills=excluded.custom_skills,
              portfolio_links=excluded.portfolio_links,professional_links=excluded.professional_links,updated_at=now(),version=app.forge_role_profile.version+1;
             """;
-        q.Parameters.AddWithValue("id",p.AccountId);q.Parameters.AddWithValue("role",role);q.Parameters.AddWithValue("name",input.FullName!.Trim());q.Parameters.AddWithValue("phone",input.Phone!.Trim());q.Parameters.AddWithValue("city",input.City!.Trim());
+        GeographicSelection.Bind(q,input.LocationId,input.ClearLocation);q.Parameters.AddWithValue("id",p.AccountId);q.Parameters.AddWithValue("role",role);q.Parameters.AddWithValue("name",input.FullName!.Trim());q.Parameters.AddWithValue("phone",input.Phone!.Trim());q.Parameters.AddWithValue("city",input.City!.Trim());
         void Text(string key,string? value)=>q.Parameters.Add(key,NpgsqlDbType.Text).Value=(object?)value?.Trim()??DBNull.Value;
         Text("intro",input.Introduction);Text("whatsapp",input.Whatsapp);Text("email",input.ProfessionalEmail);Text("mobile2",input.SecondaryMobile);Text("whatsapp2",input.SecondaryWhatsapp);Text("experience",input.Experience);Text("availability",input.Availability);
         q.Parameters.AddWithValue("categories",categories);q.Parameters.AddWithValue("skills",skills);q.Parameters.AddWithValue("customCategories",customCategories);q.Parameters.AddWithValue("customSkills",customSkills);q.Parameters.AddWithValue("portfolio",portfolio);q.Parameters.AddWithValue("professional",professional);
@@ -189,4 +190,4 @@ public static class ForgeProfileEndpoints
 
 public sealed record ForgeProfileInput(string? FullName,string? Phone,string? City,string? Introduction,string? Whatsapp,
     string? ProfessionalEmail,string? SecondaryMobile,string? SecondaryWhatsapp,string? Experience,string? Availability,
-    Guid[]? CategoryIds,Guid[]? SkillIds,string[]? CustomCategories,string[]? CustomSkills,string[]? PortfolioLinks,string[]? ProfessionalLinks);
+    Guid[]? CategoryIds,Guid[]? SkillIds,string[]? CustomCategories,string[]? CustomSkills,string[]? PortfolioLinks,string[]? ProfessionalLinks,Guid? LocationId=null,bool ClearLocation=false);

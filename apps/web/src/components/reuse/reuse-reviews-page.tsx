@@ -1,4 +1,5 @@
 "use client";
+import {ThemeSelect} from "@/components/system/theme-select";
 import Link from "next/link";
 import {useCallback,useEffect,useState} from "react";
 import {PublicShell} from "@/components/public/public-shell";
@@ -27,7 +28,7 @@ export function ReuseReviewsPage({listingId,orderId,seller=false}:Props){
     {error&&<p className="trove-commerce__error" role="alert">{error}</p>}
     {loading?<p role="status">Loading reviews…</p>:orderId?<section className="trove-commerce__panel">
       {own?<><h2>Your review</h2><p>{own.rating} of 5 stars · {own.comment||"No written comment"}</p></>:
-        eligible?<div className="reuse-handover__form"><h2>Rate your completed purchase</h2><label>Rating<select value={rating} onChange={e=>setRating(Number(e.target.value))}>{[5,4,3,2,1].map(n=><option key={n} value={n}>{n} of 5</option>)}</select></label><label>Comment (optional)<textarea maxLength={2000} value={comment} onChange={e=>setComment(e.target.value)}/></label><button className="button button--primary" disabled={busy} onClick={()=>void submit()}>Publish review</button></div>:
+        eligible?<div className="reuse-handover__form"><h2>Rate your completed purchase</h2><label>Rating<ThemeSelect value={rating} onChange={e=>setRating(Number(e.target.value))}>{[5,4,3,2,1].map(n=><option key={n} value={n}>{n} of 5</option>)}</ThemeSelect></label><label>Comment (optional)<textarea maxLength={2000} value={comment} onChange={e=>setComment(e.target.value)}/></label><button className="button button--primary" disabled={busy} onClick={()=>void submit()}>Publish review</button></div>:
           <p>This order is not yet a completed purchase, or a review already exists.</p>}
     </section>:<><p>{items.length} verified review{items.length===1?"":"s"}{average!==null&&` · ${average.toFixed(1)} average rating`}</p>
       {items.length===0?<section className="trove-commerce__panel"><h2>No verified reviews yet</h2></section>:

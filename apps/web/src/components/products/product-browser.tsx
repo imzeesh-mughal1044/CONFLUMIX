@@ -1,10 +1,14 @@
 "use client";
+import {useLocationId} from "@/services/geographic-navigation";
+
+import {UrlLocationSelector} from "@/components/system/location-selector";
+import {SpecificationRangeFilter} from "@/components/system/specification-range-filter";
+import {ThemeSelect} from "@/components/system/theme-select";
 
 import { FormEvent, useEffect, useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { localities } from "@/data/marketplace";
 import { discoverTroveProducts, getTroveFacets, listTroveCategories, toProduct, type PublicTroveCategory, type PublicTroveFacets } from "@/services/public-product-api";
-import type { Locality } from "@/types/marketplace";
 import type {
   Product,
   ProductCategory,
@@ -24,6 +28,7 @@ import { getBrowseAnalytics } from "@/services/trove-analytics";
 import type { BrowseAnalytics } from "@/types/trove-analytics";
 
 export function ProductBrowser() {
+ const locationId=useLocationId();
   const router = useRouter();
   const params = useSearchParams();
   const q = params.get("q")?.trim() ?? "";
@@ -34,9 +39,7 @@ export function ProductBrowser() {
       ? (params.get("availability") as ProductQuery["availability"])
       : undefined;
   const seller = params.get("seller")?.trim() || undefined;
-  const locality = localities.includes(params.get("locality") as Locality)
-    ? (params.get("locality") as Locality)
-    : undefined;
+  const locality=params.get("locality")?.trim()||undefined;
   const sort = (
     ["relevance", "newest", "price-low", "price-high", "discount-high"] as ProductSort[]
   ).includes(params.get("sort") as ProductSort)
@@ -45,6 +48,7 @@ export function ProductBrowser() {
   const min = validPrice(params.get("min"));
   const max = validPrice(params.get("max"));
   const attribute = params.get("attribute") ?? undefined;
+  const specificationId=params.get("specificationId")??undefined,specificationMin=params.get("specificationMin")??undefined,specificationMax=params.get("specificationMax")??undefined,specificationUnit=params.get("specificationUnit")??undefined;
   const [search, setSearch] = useState(q);
   const [minDraft, setMinDraft] = useState(params.get("min") ?? "");
   const [maxDraft, setMaxDraft] = useState(params.get("max") ?? "");
@@ -63,6 +67,7 @@ export function ProductBrowser() {
   const [analyticsLoading, setAnalyticsLoading] = useState(true);
   const query = useMemo<ProductQuery>(
     () => ({
+      specificationId,specificationMin,specificationMax,specificationUnit,
       q,
       category,
       availability,
@@ -73,7 +78,7 @@ export function ProductBrowser() {
       max,
       attribute,
     }),
-    [q, category, availability, seller, locality, sort, min, max, attribute],
+    [q, category, availability, seller, locality, sort, min, max, attribute,specificationId,specificationMin,specificationMax,specificationUnit],
   );
   useEffect(() => {
     let active = true;
@@ -99,9 +104,9 @@ export function ProductBrowser() {
     return () => {
       active = false;
     };
-  }, [query, page, reload]);
-  useEffect(() => { let active=true; listTroveCategories().then((value)=>{if(active)setCategories(value);}).catch(()=>{});return()=>{active=false;}; },[]);
-  useEffect(() => { let active=true; getTroveFacets(category).then(value=>{if(active)setFacets(value);}).catch(()=>{if(active)setFacets({sellers:[],attributes:[]});});return()=>{active=false;}; },[category]);
+  }, [query, page, reload, locationId]);
+  useEffect(() => { let active=true; listTroveCategories().then((value)=>{if(active)setCategories(value);}).catch(()=>{});return()=>{active=false;}; },[locationId]);
+  useEffect(() => { let active=true; getTroveFacets(category).then(value=>{if(active)setFacets(value);}).catch(()=>{if(active)setFacets({sellers:[],attributes:[]});});return()=>{active=false;}; },[category,locationId]);
   useEffect(() => {
     let active = true;
     queueMicrotask(() => active && setAnalyticsLoading(true));
@@ -115,9 +120,10 @@ export function ProductBrowser() {
     return () => {
       active = false;
     };
-  }, [query, reload]);
+  }, [query, reload, locationId]);
   const update = (changes: Record<string, string | undefined>) => {
     const next = new URLSearchParams(params.toString());
+    if('category' in changes)for(const key of ['specificationId','specificationMin','specificationMax','specificationUnit'])next.delete(key);
     Object.entries(changes).forEach(([key, value]) =>
       value ? next.set(key, value) : next.delete(key),
     );
@@ -220,7 +226,7 @@ export function ProductBrowser() {
             </p>
             <label>
               Sort
-              <select
+              <ThemeSelect
                 value={sort}
                 onChange={(event) =>
                   update({
@@ -233,7 +239,7 @@ export function ProductBrowser() {
                 <option value="price-low">Price: Low to High</option>
                 <option value="price-high">Price: High to Low</option>
                 <option value="discount-high">Highest discount</option>
-              </select>
+              </ThemeSelect>
             </label>
           </div>
           {filterCount > 0 && (
@@ -314,7 +320,7 @@ export function ProductBrowser() {
               </div>
               <label>
                 Category
-                <select
+                <ThemeSelect
                   value={category ?? ""}
                   onChange={(event) =>
                     update({
@@ -327,7 +333,7 @@ export function ProductBrowser() {
                   {categories.map((item) => (
                     <option key={item.id} value={item.name}>{item.parentId ? "— " : ""}{item.name}</option>
                   ))}
-                </select>
+                </ThemeSelect>
               </label>
               <fieldset>
                 <legend>Price range</legend>
@@ -366,7 +372,7 @@ export function ProductBrowser() {
               </fieldset>
               <label>
                 Availability
-                <select
+                <ThemeSelect
                   value={availability ?? ""}
                   onChange={(event) =>
                     update({ availability: event.target.value || undefined })
@@ -375,11 +381,11 @@ export function ProductBrowser() {
                   <option value="">All products</option>
                   <option value="in-stock">In stock</option>
                   <option value="out-of-stock">Out of stock</option>
-                </select>
+                </ThemeSelect>
               </label>
               <label>
                 Seller
-                <select
+                <ThemeSelect
                   value={seller ?? ""}
                   onChange={(event) =>
                     update({ seller: event.target.value || undefined })
@@ -389,26 +395,14 @@ export function ProductBrowser() {
                   {sellers.map((item) => (
                     <option key={item}>{item}</option>
                   ))}
-                </select>
+                </ThemeSelect>
               </label>
-              <label>
-                Locality
-                <select
-                  value={locality ?? ""}
-                  onChange={(event) =>
-                    update({ locality: event.target.value || undefined })
-                  }
-                >
-                  <option value="">All localities</option>
-                  {localities.map((item) => (
-                    <option key={item}>{item}</option>
-                  ))}
-                </select>
-              </label>
+              <SpecificationRangeFilter facets={facets.attributes}/>
+              <div><span>Location</span><UrlLocationSelector/>{locality&&<small>Legacy locality: {locality}. Choose a geographic area to replace it.</small>}</div>
               {category && (
                 <label>
                   Category attribute
-                  <select
+                  <ThemeSelect
                     value={attribute ?? ""}
                     onChange={(event) =>
                       update({ attribute: event.target.value || undefined })
@@ -416,9 +410,9 @@ export function ProductBrowser() {
                   >
                     <option value="">All attributes</option>
                     {attributes.map((item) => (
-                      <option key={item}>{item}</option>
+                      <option key={item} value={item}>{facets.attributes.find(facet=>facet.value===item)?.displayValue??item}</option>
                     ))}
-                  </select>
+                  </ThemeSelect>
                 </label>
               )}
               <button

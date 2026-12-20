@@ -1,4 +1,11 @@
 "use client";
+import {ListingSpecificationsEditor} from "./listing-specifications-editor";
+import {authoringCategories,authoringAttributes,categoryAncestry,resolveAuthoringCategory} from "@/services/trove-authoring-categories";
+import {DynamicAttributeField} from "@/components/system/dynamic-attribute-fields";
+import {attributeSpec,attributeCaption,attributeInputValue} from "@/services/attribute-contract";
+import {LocationSelector} from "@/components/system/location-selector";
+import {confirmAction} from "@/components/system/feedback-provider";
+import {ThemeSelect} from "@/components/system/theme-select";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -123,48 +130,19 @@ export function ProductListingForm({
   }, [identifier, mode, product]);
 
   const dirty = ready && JSON.stringify(data) !== initial;
-  const selectedCategoryIds = useMemo(() => new Set(categoryConfiguration?.configuration.categoryIds ?? []), [categoryConfiguration]);
-  const enabledCategories = useMemo(() =>
-    (categoryConfiguration?.taxonomy ?? [])
-      .filter((parent) => selectedCategoryIds.has(parent.id) || (parent.children ?? []).some((child) => selectedCategoryIds.has(child.id)))
-      .map((parent) => parent.name as ListingFormData["category"]),
-  [categoryConfiguration, selectedCategoryIds]);
-  const productCategories = useMemo(
-    () => data.category && !enabledCategories.includes(data.category)
-      ? [data.category, ...enabledCategories]
-      : enabledCategories,
-    [data.category, enabledCategories],
-  );
-  const categoryNoLongerEnabled = Boolean(data.category && categoryConfiguration && !enabledCategories.includes(data.category));
-  const storeId = store?.id ?? "";
-  const selectedTaxonomy = useMemo(() => {
-    const parent = categoryConfiguration?.taxonomy.find((item) => item.name === data.category);
-    return data.subcategory ? parent?.children.find((item) => item.name === data.subcategory) ?? parent : parent;
-  }, [categoryConfiguration, data.category, data.subcategory]);
-  const configuredAttributeDefinitions = useMemo(
-    () => {
-      if (!selectedTaxonomy || !categoryConfiguration) return [];
-      const parent = selectedTaxonomy.parentId ? categoryConfiguration.taxonomy.find((item) => item.id === selectedTaxonomy.parentId) : selectedTaxonomy;
-      const standard = [...(parent?.attributes ?? []), ...(selectedTaxonomy.parentId ? (selectedTaxonomy.attributes ?? []) : [])];
-      const custom = (categoryConfiguration.configuration.customAttributes ?? []).filter((item) => item.categoryId === selectedTaxonomy.id);
-      return [...standard, ...custom].filter(
-        (item, index, items) => items.findIndex((candidate) => candidate.label === item.label) === index,
-      );
-    },
-    [categoryConfiguration, selectedTaxonomy],
-  );
-  const configuredFields = useMemo(
-    () => configuredAttributeDefinitions.map((item) => item.label),
-    [configuredAttributeDefinitions],
-  );
+  const categoryNodes=useMemo(()=>categoryConfiguration?authoringCategories(categoryConfiguration):[],[categoryConfiguration]);
+  const selectedCategoryIds=useMemo(()=>new Set(categoryConfiguration?.configuration.categoryIds??[]),[categoryConfiguration]);
+  const productCategories=useMemo(()=>categoryNodes.filter(node=>!node.parentId&&(node.custom||categoryNodes.some(child=>selectedCategoryIds.has(child.id)&&categoryAncestry(categoryNodes,child.id).some(parent=>parent.id===node.id)))),[categoryNodes,selectedCategoryIds]);
+  const selectedTaxonomy=useMemo(()=>categoryConfiguration?resolveAuthoringCategory(categoryConfiguration,data.category,data.subcategory,data.selectedCategoryId):undefined,[categoryConfiguration,data.category,data.subcategory,data.selectedCategoryId]);
+  const rootCategory=selectedTaxonomy?categoryAncestry(categoryNodes,selectedTaxonomy.id).at(-1):undefined;
+  const categoryNoLongerEnabled=Boolean(data.category&&categoryConfiguration&&(!selectedTaxonomy||!selectedTaxonomy.custom&&!selectedCategoryIds.has(selectedTaxonomy.id)));
+  const storeId=store?.id??"";
+  const configuredAttributeDefinitions=useMemo(()=>categoryConfiguration&&selectedTaxonomy?authoringAttributes(categoryConfiguration,selectedTaxonomy.id):[],[categoryConfiguration,selectedTaxonomy]);
   const requiredFields = useMemo(
     () => configuredAttributeDefinitions.filter((item) => item.isRequired).map((item) => item.label),
     [configuredAttributeDefinitions],
   );
-  const configuredSubcategories = useMemo(() => categoryConfiguration?.taxonomy
-    .find((item) => item.name === data.category)?.children
-    .filter((item) => selectedCategoryIds.has(item.id)).map((item) => item.name) ?? [],
-  [categoryConfiguration, data.category, selectedCategoryIds]);
+  const configuredSubcategories=useMemo(()=>rootCategory?categoryNodes.filter(node=>node.id!==rootCategory.id&&(node.custom||selectedCategoryIds.has(node.id))&&categoryAncestry(categoryNodes,node.id).some(parent=>parent.id===rootCategory.id)):[],[categoryNodes,rootCategory,selectedCategoryIds]);
   useEffect(() => {
     const warn = (event: BeforeUnloadEvent) => {
       if (dirty) event.preventDefault();
@@ -198,14 +176,16 @@ export function ProductListingForm({
       return next;
     });
   }
-  function changeCategory(value: ListingFormData["category"]) {
-    setData((current) => ({
-      ...current,
-      category: value,
-      subcategory: "",
-      attributes: {},
-    }));
-    setErrors({});
+  async function changeCategory(id:string){
+    const next=categoryNodes.find(node=>node.id===id);
+    if(Object.values(data.attributes).some(Boolean)&&!await confirmAction("Discard category-specific values before choosing another category?"))return;
+    setData(current=>({...current,category:next?.name??"",selectedCategoryId:next?.id,subcategory:"",attributes:{},typedAttributes:{},persistedAttributeValues:{}}));setErrors({});
+  }
+  function changeSubcategory(id:string){
+    const next=categoryNodes.find(node=>node.id===(id||rootCategory?.id));if(!next||!categoryConfiguration)return;
+    const future=authoringAttributes(categoryConfiguration,next.id),retained=new Set(future.filter(field=>configuredAttributeDefinitions.some(old=>old.id===field.id)).map(field=>field.label));
+    const keep=<T,>(values:Record<string,T>|undefined)=>Object.fromEntries(Object.entries(values??{}).filter(([key])=>retained.has(key)));
+    setData(current=>({...current,selectedCategoryId:next.id,subcategory:next.id===rootCategory?.id?"":next.name,attributes:keep(current.attributes),typedAttributes:keep(current.typedAttributes),persistedAttributeValues:keep(current.persistedAttributeValues)}));setErrors({});
   }
   function addTags(values: string[]) {
     const candidates = values.map((tag) => tag.trim()).filter(Boolean);
@@ -419,10 +399,10 @@ export function ProductListingForm({
       setNotice(error instanceof Error ? error.message : "The listing could not be saved. Please try again.");
     } finally { savingRef.current = false; setSaving(false); }
   }
-  function cancel() {
+  async function cancel() {
     if (
       !dirty ||
-      window.confirm(
+      await confirmAction(
         "Discard unsaved changes? Saved drafts will remain available.",
       )
     )
@@ -535,9 +515,9 @@ export function ProductListingForm({
                   </small>
                 </Field>
                 <Field label="Category" id="category" error={errors.category}>
-                  <select
+                  <ThemeSelect
                     id="category"
-                    value={data.category}
+                    value={rootCategory?.id??""}
                     onChange={(event) =>
                       changeCategory(
                         event.target.value as ListingFormData["category"],
@@ -547,24 +527,24 @@ export function ProductListingForm({
                   >
                     <option value="">Choose a category</option>
                     {productCategories.map((category) => (
-                      <option key={category} disabled={categoryNoLongerEnabled && category === data.category}>{category}{categoryNoLongerEnabled && category === data.category ? " (no longer enabled)" : ""}</option>
+                      <option key={category.id} value={category.id}>{category.name}</option>
                     ))}
-                  </select>
+                  </ThemeSelect>
                 </Field>
                 {data.category && configuredSubcategories.length > 0 && (
                   <Field label="Subcategory" id="subcategory">
-                    <select
+                    <ThemeSelect
                       id="subcategory"
-                      value={data.subcategory}
+                      value={data.subcategory?selectedTaxonomy?.id??"":""}
                       onChange={(event) =>
-                        update("subcategory", event.target.value)
+                        changeSubcategory(event.target.value)
                       }
                     >
                       <option value="">No subcategory</option>
                       {configuredSubcategories.map((subcategory) => (
-                        <option key={subcategory}>{subcategory}</option>
+                        <option key={subcategory.id} value={subcategory.id}>{subcategory.name}</option>
                       ))}
-                    </select>
+                    </ThemeSelect>
                   </Field>
                 )}
                 <Field
@@ -834,38 +814,26 @@ export function ProductListingForm({
               >
                 {data.category ? (
                   <div className="listing-fields">
-                    {configuredFields.map((label) => (
-                      <Field
-                        key={label}
-                        label={label}
-                        id={`attribute-${label}`}
-                        error={errors[`attribute-${label}`]}
-                      >
-                        <input
-                          id={`attribute-${label}`}
-                          value={data.attributes[label] ?? ""}
-                          onChange={(event) =>
-                            update("attributes", {
-                              ...data.attributes,
-                              [label]: event.target.value,
-                            })
-                          }
-                          aria-invalid={Boolean(errors[`attribute-${label}`])}
-                        />
-                      </Field>
-                    ))}
+                    {configuredAttributeDefinitions.map(definition=>{
+                      const spec=attributeSpec(definition),label=definition.label;
+                      const hasChange=Object.hasOwn(data.typedAttributes??{},label);
+                      const value=hasChange?data.typedAttributes![label]:attributeInputValue(spec,data.persistedAttributeValues?.[label]??data.attributes[label]);
+                      return <DynamicAttributeField key={definition.id} definition={spec} value={value} legacy={value===null?data.attributes[label]:undefined} error={errors[`attribute-${label}`]} onChange={next=>setData(old=>({...old,typedAttributes:{...old.typedAttributes,[label]:next},attributes:{...old.attributes,[label]:attributeCaption(next)}}))}/>;
+                    })}
                   </div>
                 ) : (
                   <p className="listing-empty">
                     Choose a category to see its relevant specifications.
                   </p>
                 )}
+                <ListingSpecificationsEditor values={data.listingSpecs??[]} onChange={values=>update("listingSpecs",values)}/>
               </FormSection>
               <FormSection
                 number="06"
                 title="Delivery and policies"
                 description="Optional seller-supplied terms. Do not promise what you cannot provide."
               >
+                <div className="form-field"><span>Product location</span><LocationSelector value={data.locationId} onApply={location=>setData(old=>({...old,locationId:location?.id??null,clearLocation:!location}))}/><small>Select the actual product location. Your discovery scope does not set it.</small></div>
                 <Field label="Delivery information" id="delivery" wide>
                   <textarea
                     id="delivery"

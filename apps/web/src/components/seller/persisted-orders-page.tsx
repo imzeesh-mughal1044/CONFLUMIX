@@ -1,4 +1,5 @@
 "use client";
+import {ThemeSelect} from "@/components/system/theme-select";
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -74,9 +75,9 @@ export function PersistedOrdersPage() {
       <nav className="management-sections" aria-label="Order sections">{(["all","pending","confirmed","processing","completed","cancelled","archived"] as const).map(value=><button key={value} type="button" className={status===value?"is-active":""} aria-current={status===value?"page":undefined} onClick={()=>setStatus(value)}>{value==="all"?"All Orders":value==="archived"?"Archived":value.replaceAll("_"," ")} <span>{sectionCounts?.[value]??"—"}</span></button>)}<Link href="/dashboard/new-products/reviews">Returns <span>{sectionCounts?.returns??"—"}</span></Link></nav>
       <section className="orders-controls" aria-label="Search and filter orders"><label><span>Search orders</span>
         <input value={query} onChange={event => setQuery(event.target.value)} placeholder="Order reference or product" /></label>
-        <label><span>Status</span><select value={status} onChange={event => setStatus(event.target.value)}>
-          <option value="all">All statuses</option>{["pending", "confirmed", "processing", "completed", "cancelled", "archived"].map(value => <option value={value} key={value}>{value}</option>)}</select></label>
-        <label><span>Sort</span><select value={sort} onChange={event => setSort(event.target.value)}><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label></section>
+        <label><span>Status</span><ThemeSelect value={status} onChange={event => setStatus(event.target.value)}>
+          <option value="all">All statuses</option>{["pending", "confirmed", "processing", "completed", "cancelled", "archived"].map(value => <option value={value} key={value}>{value}</option>)}</ThemeSelect></label>
+        <label><span>Sort</span><ThemeSelect value={sort} onChange={event => setSort(event.target.value)}><option value="newest">Newest first</option><option value="oldest">Oldest first</option></ThemeSelect></label></section>
       {total === 0 && !query && status === "all" ? <section className="management-empty"><h2>No customer orders yet</h2><p>Orders placed through the saved TROVE checkout will appear here.</p></section> :
         orders.length === 0 ? <section className="management-empty"><h2>No matching orders</h2><p>Try another reference or status.</p></section> :
         <><div className="orders-table-wrap"><table className="orders-table"><thead><tr><th>Order</th><th>Placed</th><th>Total</th><th>Payment</th><th>Fulfillment</th><th>Action</th></tr></thead>

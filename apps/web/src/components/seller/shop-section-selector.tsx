@@ -1,4 +1,5 @@
 "use client";
+import {ThemeSelect} from "@/components/system/theme-select";
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -66,11 +67,11 @@ export function ShopSectionSelector({ storeId, value, onChange }: { storeId: str
   return <div className="shop-section-selector">
     <label className="listing-field" htmlFor="sectionId">
       Shop Section (Optional)
-      <select id="sectionId" value={value && sections.some((section) => section.id === value) ? value : ""} disabled={!loaded} onChange={(event) => event.target.value === "__create" ? requestCreate() : onChange(event.target.value || undefined)}>
+      <ThemeSelect id="sectionId" value={value && sections.some((section) => section.id === value) ? value : ""} disabled={!loaded} onChange={(event) => event.target.value === "__create" ? requestCreate() : onChange(event.target.value || undefined)}>
         <option value="">No Section</option>
         {sections.map((section) => <option value={section.id} key={section.id}>{section.name}</option>)}
         {sections.length < shopSectionLimit && <option value="__create">+ Create New Section</option>}
-      </select>
+      </ThemeSelect>
       <small>{loaded ? "Sections organize this product inside your storefront and do not change its marketplace category." : error ? "Sections are unavailable; try reloading this page." : "Loading shop sections…"}</small>
     </label>
     {error && !open && <div className="section-inline-note" role="status"><span>{error}</span><Link href="/dashboard/new-products/sections">Manage sections</Link></div>}
