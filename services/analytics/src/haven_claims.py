@@ -11,6 +11,8 @@ from pydantic import BaseModel, Field
 class ClaimAnalysisRequest(BaseModel):
     claims: list[dict] = Field(default_factory=list, max_length=10000)
     contributions: list[dict] = Field(default_factory=list, max_length=10000)
+    opportunities: list[dict] = Field(default_factory=list, max_length=10000)
+    matchingFresh: bool | None = None
 
 def positive(value):
     try:
@@ -37,6 +39,22 @@ def histogram(values):
 def claim_analysis(payload: ClaimAnalysisRequest):
     claims = distinct(payload.claims)
     money = distinct(payload.contributions)
+    opportunities = distinct(payload.opportunities)
+    opportunity_ids = {str(o['id']) for o in opportunities}
+    linked = {str((c.get('summary') or {}).get('opportunityId')) for c in claims}
+    converted = len(opportunity_ids & linked)
+    condition_groups = Counter()
+    category_counts = Counter()
+    weekly_physical = Counter()
+    for c in claims:
+        summary = c.get('summary') or {}
+        condition = str(summary.get('condition') or 'unknown')
+        # Conditions and categories count recorded offers; never infer physical receipt.
+        condition_groups[condition] += 1
+        category_counts[str(c.get('categoryName') or c.get('category') or 'unknown')] += 1
+        date = pd.to_datetime(c.get('createdAt'), utc=True, errors='coerce')
+        if not pd.isna(date):
+            weekly_physical[(date - pd.Timedelta(days=date.weekday())).strftime('%Y-%m-%d')] += 1
     statuses = Counter(str(c.get("status", "unknown")) for c in claims)
     decided = [c for c in claims if (c.get("reviewOutcome") or c.get("status")) in ("approved", "rejected")]
     approved = [c for c in decided if (c.get("reviewOutcome") or c.get("status")) == "approved"]
@@ -46,6 +64,8 @@ def claim_analysis(payload: ClaimAnalysisRequest):
     invalid_quantities = 0
     duration = []
     invalid_durations = 0
+    physical_trends = Counter()
+    allocation_groups = {}
     for c in claims:
         quantity = positive(c.get("requestedQuantity"))
         category, unit = str(c.get("category") or "").strip(), str(c.get("unit") or "").strip()
@@ -53,6 +73,17 @@ def claim_analysis(payload: ClaimAnalysisRequest):
             invalid_quantities += 1
         else:
             comparable.setdefault((category, unit), []).append(quantity)
+            date = pd.to_datetime(c.get("createdAt"), utc=True, errors="coerce")
+            if not pd.isna(date):
+                physical_trends[(date.strftime("%Y-%m"), category, unit)] += quantity
+            group = allocation_groups.setdefault((category, unit), {"offered": 0.0, "approved": 0.0, "allocated": 0.0, "received": None})
+            group["offered"] += quantity
+            group["approved"] += positive(c.get("approvedQuantity")) or 0
+            group["allocated"] += positive(c.get("allocatedQuantity")) or 0
+            # Only explicit recorded receipt observations contribute. Missing is not zero.
+            received = c.get("receivedQuantity")
+            if isinstance(received, (float, int)) and math.isfinite(received) and received >= 0:
+                group["received"] = (group["received"] or 0) + received
     for c in decided:
         start = pd.to_datetime(c.get("createdAt"), utc=True, errors="coerce")
         end = pd.to_datetime(c.get("decidedAt"), utc=True, errors="coerce")
@@ -82,6 +113,10 @@ def claim_analysis(payload: ClaimAnalysisRequest):
             percentages.setdefault(mechanism, []).append(percentage)
     return {
         "state": "zero_observations" if not claims and not money else "available",
+        "matchingConversion": {"state": "available" if payload.matchingFresh and opportunities else "zero_opportunities" if payload.matchingFresh else "unavailable", "eligibleOpportunities": len(opportunities) if payload.matchingFresh else None, "withRecordedOffer": converted if payload.matchingFresh else None, "percentage": converted / len(opportunities) * 100 if payload.matchingFresh and opportunities else None},
+        "conditionCounts": [{"label": label, "value": value} for label, value in sorted(condition_groups.items())],
+        "categoryCounts": [{"label": label, "value": value} for label, value in sorted(category_counts.items())],
+        "weeklyPhysicalOffers": [{"label": label, "value": value} for label, value in sorted(weekly_physical.items())],
         "claimCount": len(claims), "decidedCount": len(decided), "approvedCount": len(approved),
         "rejectedCount": rejected, "pendingCount": statuses.get("pending", 0), "partialApprovalCount": partial,
         "approvalRate": float(len(approved)/len(decided)*100) if decided else None,
@@ -89,6 +124,8 @@ def claim_analysis(payload: ClaimAnalysisRequest):
         "partialApprovalRate": float(partial/len(approved)*100) if approved else None,
         "statuses": [{"label": key, "value": count} for key, count in sorted(statuses.items())],
         "quantityGroups": [{"category": category, "categoryName": next((str(c.get("categoryName")) for c in claims if str(c.get("category")) == category and c.get("categoryName")), category), "unit": unit, "count": len(values), "mean": float(np.mean(values)), "median": float(np.median(values)), "histogram": histogram(values)} for (category, unit), values in sorted(comparable.items())],
+        "physicalQuantityTrends": [{"month": month, "category": category, "unit": unit, "offered": quantity} for (month, category, unit), quantity in sorted(physical_trends.items())],
+        "allocationGroups": [{"category": category, "unit": unit, **values} for (category, unit), values in sorted(allocation_groups.items())],
         "processing": {"sampleCount": len(duration), "meanHours": float(np.mean(duration)) if duration else None, "medianHours": float(np.median(duration)) if duration else None},
         "mechanisms": [{"label": key, "value": count} for key, count in sorted(mechanisms.items())],
         "monthlyTrends": [{"month": month, "mechanism": mechanism, "count": count} for (month, mechanism), count in sorted(trends.items())],

@@ -12,6 +12,7 @@ internal static class HavenWorkspaceScope {
   _=>"/account/donations/contributions"
  };
  internal static string Organization(string alias)=>$"{alias}.organization_id IN (SELECT p.organization_id FROM app.haven_organization_profile p JOIN app.organization o ON o.id=p.organization_id JOIN app.organization_member m ON m.organization_id=o.id WHERE m.user_id=@actor AND m.role='owner' AND m.status='active' AND p.completed_at IS NOT NULL AND app.haven_public_organization_eligible(o.id))";
+ internal static string FinancialHome(string mechanism,string? workspace,bool contributor)=>!contributor?Home("organization"):Home(mechanism switch{"trove_seller"=>"trove","reuse_seller"=>"reuse","forge_publisher" or "forge_solver"=>mechanism,"direct_money" when workspace is "trove" or "reuse" or "forge_publisher" or "forge_solver"=>workspace,_=>"donor"});
  internal static string Listing(string scope,string mode,string id)=>scope switch {
   "trove"=>$"{mode}='trove'",
   "reuse"=>$"{mode}='reuse' AND EXISTS(SELECT 1 FROM app.reuse_listing wl WHERE wl.id={id} AND wl.owner_user_id IS NULL)",
@@ -31,7 +32,8 @@ internal static class HavenWorkspaceScope {
  internal static string Sponsors(string? scope)=>scope switch {
   null=>"(s.sponsor_user_id=@actor OR s.recipient_user_id=@actor)",
   "organization"=>$"s.recipient_user_id=@actor AND {Organization("s")}",
-  "trove" or "reuse"=>$"s.sponsor_user_id=@actor AND ({Listing(scope,"s.mode","s.listing_id")})",
+  "trove"=>"false",
+  "reuse"=>"false",
   "donor"=>"s.sponsor_user_id=@actor", _=>"false"
  };
  internal static bool ApplyFilters(Npgsql.NpgsqlCommand query,HttpContext http,string state,string source,string mechanism){

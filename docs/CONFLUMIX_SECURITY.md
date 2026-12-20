@@ -1727,18 +1727,39 @@ Donor authoring requires an active authenticated immutable account, with owner p
 
 Shared private reads/mutations require validated bearer identity and active-account ownership. Public profile/media responses enforce opt-in and omit private contact/address/auth/document data. Profile update fields are explicitly bounded and unknown JSON fields rejected; profile/settings rows lock and compare versions. Address edits/defaults serialize on account ownership; archive removal awaits approval, with no DELETE grant added. Raster-container/MIME/size checks, UUID object paths and the private existing bucket protect photograph handling; old references survive upload failure. Account switching rejects stale fetch responses and clears private views. Hosted read-only checks confirm browser roles cannot SELECT profiles/payments; anonymous HTTP checks pass. Authenticated mutation/isolation/Storage acceptance remains unavailable without the approved demo configuration. No secret, migration or privilege expansion was introduced. [Evidence and limitations](database/SHARED_ACCOUNT_VERIFICATION.md).
 
-
 ## HAVEN-wide layout stabilization (2026-12-19)
 
 HAVEN route-level presentation wrappers contain CSS changes within HAVEN. No authorization, private media, document policy, database privilege or operational mutation was changed. Controlled browser layout checks must not be represented as signed-in owner/member/cross-account acceptance. [Route coverage and evidence](testing/HAVEN_LAYOUT_AUDIT_20261219.md).
-
 
 ## Shared review relationship correction (2026-12-19)
 
 FORGE review counterpart display names follow the existing private completed-assignment feedback authorization boundary, not public-profile opt-in. Unpublished feedback remains author-only; unrelated/unfinished assignment records stay excluded. TROVE/RELAY buyer privacy remains intact. No private contact/identifier expansion, writes or grants. [Evidence and limitations](testing/SHARED_REVIEW_SEMANTICS_20261219.md).
 
-
 ## Approved HAVEN / shared-account integration (2026-12-19)
+
+## 2026-12-19 — HAVEN Task 2 implementation checkpoint
+
+HAVEN Task 2: private participant RLS, explicit immutable consent, exact payment contributor/amount/currency foreign keys, actor-scoped replay keys, versioned source/need allocation, narrow column grants and recipient-approved delivery snapshots. Sponsor buyer reads redact beneficiary address/contact. Runtime-role outsider isolation and concurrent approvals passed. No browser grants, runtime role membership or Storage policy broadening; no genuine new payment/refund.
+
+[Detailed verification](database/BE_DON_07_08_VERIFICATION.md).
+Shared private reads/mutations require validated bearer identity and active-account ownership. Public profile/media responses enforce opt-in and omit private contact/address/auth/document data. Profile update fields are explicitly bounded and unknown JSON fields rejected; profile/settings rows lock and compare versions. Address edits/defaults serialize on account ownership; archive removal awaits approval, with no DELETE grant added. Raster-container/MIME/size checks, UUID object paths and the private existing bucket protect photograph handling; old references survive upload failure. Account switching rejects stale fetch responses and clears private views. Hosted read-only checks confirm browser roles cannot SELECT profiles/payments; anonymous HTTP checks pass. Authenticated mutation/isolation/Storage acceptance remains unavailable without the approved demo configuration. No secret, migration or privilege expansion was introduced. [Evidence and limitations](database/SHARED_ACCOUNT_VERIFICATION.md).
+
+## 2026-12-19 — Contributor workspace separation
+## HAVEN-wide layout stabilization (2026-12-19)
+
+Contributor API cohort selectors are allowlisted and supplement immutable authenticated ownership and existing RLS. Professional/community source classification uses persisted listing ownership. Recipient lists require completed active organization owner membership. Exact source/status/mechanism filters are parameterized. Notification destination resolution reads recipient-owned notices and participant-authorized domain records; it does not change read/seen state. No grants, policies, migrations or payment infrastructure changed.
+HAVEN route-level presentation wrappers contain CSS changes within HAVEN. No authorization, private media, document policy, database privilege or operational mutation was changed. Controlled browser layout checks must not be represented as signed-in owner/member/cross-account acceptance. [Route coverage and evidence](testing/HAVEN_LAYOUT_AUDIT_20261219.md).
+
+## 2026-12-19 — TROVE-specific HAVEN contribution refinement
+## Shared review relationship correction (2026-12-19)
+
+TROVE now uses a six-tab contributor workspace with selected-listing physical offers, explicit seller-sponsored participation, own-product sponsored-sale history, scoped financial contributions and trusted payment return routing. The approved hosted migration is `20261219091415_haven_trove_sponsorship_participation`; no real inventory/payment changed during application or rollback tests. Recipient review, shared commercial/payment engines and RELAY/FORGE separation remain. Source, endpoints, academic/security evidence, manual dataset and exact verification are in [the refinement report](database/TROVE_HAVEN_CONTRIBUTION_REFINEMENT.md). BE-DON-09 receipt/handover remains later.
+FORGE review counterpart display names follow the existing private completed-assignment feedback authorization boundary, not public-profile opt-in. Unpublished feedback remains author-only; unrelated/unfinished assignment records stay excluded. TROVE/RELAY buyer privacy remains intact. No private contact/identifier expansion, writes or grants. [Evidence and limitations](testing/SHARED_REVIEW_SEMANTICS_20261219.md).
+
+## 2026-12-19 — RELAY–HAVEN refinement (approved migrations applied)
+## Approved HAVEN / shared-account integration (2026-12-19)
+
+Professional/community RELAY now have separate listing-specific contributor workspaces, fixed scoped API aliases, condition/ownership consent, history/notification targeting and authorized descriptive analytics. Existing shared commerce/payments and the uncommitted TROVE implementation are preserved. Both separately approved migrations are applied: `20261219145425_haven_relay_sponsorship_participation` and `20261219145940_haven_relay_consent_argument_fix`. Community allocation retains quantity=1; professional/community allocation and sponsorship consent, commercial reservation, simulated funding and exact release passed restricted-runtime rollback tests. The correction qualifies the requested-quantity argument; signatures and permissions are unchanged. No genuine payment, receipt or inventory edit was performed. See [scope, exact SQL, tests and limitations](database/RELAY_HAVEN_CONTRIBUTION_REFINEMENT.md).
 
 HAVEN contribution routes retain the existing authenticated/rate-limited mapper and schema guards; no authorization/grant broadening. Approved navigation context and shared account isolation remain. No migrations, business writes, provider calls or credentials disclosed; authenticated automated acceptance explicitly unverified by lead direction. [Current evidence and manual checklist](testing/SHARED_HAVEN_INTEGRATION_20261219.md).
 
@@ -1765,42 +1786,43 @@ Anonymous denials and restricted-role read-only checks pass. No migration/privil
 
 Persisted unified discovery/acquisition integration is in source; not final acceptance. Hosted lifecycle preflight stopped on42501 migration-history permission denial; Supabase MCP unavailable. Approved SQL remains unapplied, transition write flag disabled. No privilege or record changes. Backend compile and frontend type/lint pass; cumulative/browser/security/concurrency acceptance remains outstanding. [Exact changes, risks and continuation](testing/SHARED_PLATFORM_IMPLEMENTATION_CHECKPOINT_20261219.md).
 
-
 ## Shared migration preflight (2026-12-20)
 
 MCP connectivity restored to the approved project. Address archive migration20261219195149 applied and schema/grant postflight verified; do not replay the pending proposal. Lifecycle migration remains unapplied because post-link quantity, concurrent returns/refunds and linked-cancellation integrity are not established. Transition flag stays disabled; no role/Storage broadening. [Actual results and remaining acceptance](testing/SHARED_MIGRATION_PREFLIGHT_20261220.md).
-
 
 ## Resumed shared-platform verification (2026-12-20)
 
 Production build passes after the four RELAY editor route adapters gained the required Suspense boundary. No HAVEN workspace or analytical computation change. Additional controlled account/review layouts pass; live category acceptance remains incomplete after a final navigation timeout. Analytics8000 is healthy. Supabase MCP tools are absent; unchanged approved revised lifecycle SQL remains unapplied, address archival remains recorded applied, and authenticated lifecycle quantity/security/concurrency acceptance is unverified. No Git writes, role changes or migration replay. Evidence: docs/testing/SHARED_PLATFORM_FINAL_VERIFICATION_20261220.md.
 
-
 ## Hosted lifecycle application checkpoint (2026-12-20)
 
 Supabase MCP restored to the approved project. Unchanged revised lifecycle SQL applied as20261220090634; canonical migration retained byte-for-byte. Address archive20261219195149 preserved/reverified. Catalog grants/RLS/constraints/triggers postflight passes; no runtime or Storage permission broadening. Runtime matrix blocked by MCP SET ROLE42501 and sandbox NU1301; outside-sandbox test execution was rejected, without workaround. Prepared rollback/fence tests are UNEXECUTED, authenticated acceptance unverified; lifecycle flag remains disabled and commit verdict NOT READY. Public discovery/auth-boundary acceptance passes23 read-only HTTP checks. Existing analytical calculations and marketplace designs unchanged. Current evidence: docs/testing/LIFECYCLE_HOSTED_ACCEPTANCE_20261220.md; manual gates: docs/testing/SHARED_AUTHENTICATED_ACCEPTANCE_CHECKLIST_20261220.md. Supersedes earlier missing-MCP/unapplied lifecycle status only.
-
 
 ## Shared account authenticated-defect corrections (2026-12-20)
 
 Both approved migrations remain applied; no replay or new migration. Restricted-role lifecycle tests now pass47 assertions including8 competing-writer schedules, with verified fixture cleanup. Manual account failures exposed unauthorized direct handover-event SELECT in the shared read UNION; use the existing participant-scoped HAVEN reader, without changing grants or HAVEN functions. Actual acquisition errors were EMAXCONNSESSION at connection opening. API Database:MaxPoolSize now defaults8 (respects lower existing limits) against observed hosted15-session budget; specific capacity failures return503/Retry-After5, never zero data. Coordinate budgets across developer processes; no hosted quota increase. Read-model queries pass18 cases and Python returns real ready data. Scoped account CSS fixes marker-column text wrapping, controls, modal address confirmation and shared pagination;50 controlled screenshots now assert body/title width and card height. Not authenticated browser acceptance: photo/address persistence and lifecycle HTTP acceptance remain manual gates. Writes disabled; commit NOT READY. Full results/files/evidence: docs/testing/SHARED_ACCOUNT_DEFECT_CORRECTIONS_20261220.md. Original root concurrently -k links child lifetimes; do not restart one child without accounting for sibling cleanup, and do not duplicate current standalone listeners.
 
-
 ## System analytics corrective checkpoint — 20 December 2026
 
 See [system analytics verification](testing/SYSTEM_ANALYTICS_VERIFICATION_20261220.md) in docs/testing for exact scope: restricted-role HAVEN readers corrected without grants; receipt versus handover evidence distinguished;174 Python tests and22 public/privacy HTTP checks passed. Authenticated browser acceptance, legacy RELAY/HAVEN public Insights integration and intermittent database TLS connectivity remain blockers. Lifecycle writes remain disabled; migrations were not replayed. Current services:3000/web8292,5000/API17168,8000/analytics14724.
-
 
 ## Final pre-commit navbar checkpoint — 20 December 2026
 
 See docs/testing/FINAL_PRECOMMIT_VERIFICATION_20261220.md. PublicShell uses scoped header-commerce.css and use-commerce-counts.ts: always-available heart/cart links, shared44px controls, current-account/revision-safe counters, complete-source totals and explicit unavailable counts. Existing authenticated services, variant/cart eligibility and business rules are unchanged.81 controlled navbar checks and25 live landing cases pass; authenticated persistence remains pending. Both migrations preserved; lifecycle writes remain disabled.
 
-
 ## Focused remaining-blocker resolution — 20 December 2026
 
 See docs/testing/REMAINING_BLOCKERS_RESOLUTION_20261220.md. Two public legacy Insights routes now use existing authorized public readers and server-side Python summaries. No new private-table grants or database migration. API process pool cap is now4, idle lifetime30s; wrapped handshake deadlines are503 and client cancellations499, with no automatic mutation retry or TLS weakening. Public HTTP/numerical/controlled/live checks pass. Lead selected manual two-account acceptance; authenticated and lifecycle HTTP/UI results remain pending, writes disabled.
 
-
 ## HAVEN matching connection/chart recovery — 20 December 2026
 
 Latest evidence: docs/testing/HAVEN_MATCHING_RECOVERY_20261220.md. Session-pool exhaustion and the Npgsql transaction-pool client-reset-batch incompatibility were reproduced separately. Current API uses the same restricted credentials through transaction pooling, cap4, prepared statements/multiplexing off and NoResetOnClose=true only in transaction mode. Actor settings remain transaction-local;8 pooled identity resets and31 rollback plus2 locking checks pass. No TLS/RLS/grant change or migration. Matching releases its DB lease before Python and uses existing matching-specific charts/scoped CSS with Retry. The lead manually confirms Matched Listings charts load. Remaining account/lifecycle authenticated acceptance stays pending; writes disabled.
+
+## 2026-12-19 — TROVE / RELAY / HAVEN merge resolution
+
+All 53 conflicted file contents are reconciled with shared-account main changes while preserving completed contributor isolation, consent, allocation, financial, history and analytical contracts. No migration or genuine marketplace record changed; Git staging remains with the lead. [File inventory, verification and acceptance limits](testing/TROVE_RELAY_HAVEN_MERGE_20261219.md).
+
+
+## Shared/HAVEN content reconciliation - 2026-12-20
+
+Both branch histories are preserved above. Later applied-migration evidence supersedes historical pending notes. Lifecycle mutations remain disabled; authenticated mutation acceptance is still pending. Current reconciliation and exact verification: [merge verification](testing/SHARED_HAVEN_MERGE_RESOLUTION_20261220.md).

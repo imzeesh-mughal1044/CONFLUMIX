@@ -88,3 +88,8 @@ The existing Safepay Sandbox adapter, signed receiver, attempt/event tables and 
 Sponsored TROVE/professional RELAY purchases retain existing commercial subjects, quote/order/reservation/stock/shipping/payment. Optional sponsorship context adds recipient-approved private delivery and one need hold, not another gateway/order or split settlement. Sponsors see city and redacted buyer responses; authorized sellers retain delivery details. Commercial cancellation releases only its own allocation without claiming a refund. Existing webhook destination and merchant dashboard configuration were not changed; no new tunnel was required or started.
 
 Fake transport only: HAVEN17, sponsor confirmation/privacy5, cancellation/audit5, existing adapter-only10 passed. No genuine new Sandbox payment/refund or provider-origin webhook acceptance was performed. All technical fixtures were cleaned. [Full evidence and boundaries](BE_DON_07_08_VERIFICATION.md).
+
+
+## 2026-12-19 — TROVE-specific HAVEN contribution refinement
+
+TROVE now uses a six-tab contributor workspace with selected-listing physical offers, explicit seller-sponsored participation, own-product sponsored-sale history, scoped financial contributions and trusted payment return routing. The approved hosted migration is `20261219091415_haven_trove_sponsorship_participation`; no real inventory/payment changed during application or rollback tests. Recipient review, shared commercial/payment engines and RELAY/FORGE separation remain. Source, endpoints, academic/security evidence, manual dataset and exact verification are in [the refinement report](TROVE_HAVEN_CONTRIBUTION_REFINEMENT.md). BE-DON-09 receipt/handover remains later.

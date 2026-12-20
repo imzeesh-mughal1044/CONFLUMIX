@@ -11,6 +11,12 @@ public static partial class HavenContributionEndpoints
 {
  public static void MapHavenContributionEndpoints(this IEndpointRouteBuilder app){
   var routes=app.MapGroup("/api/haven/contributions").RequireAuthorization().RequireRateLimiting("seller");
+  MapContributionRoutes(routes.WithHavenScope());
+  MapContributionRoutes(app.MapGroup("/api/haven/trove/contributions").RequireAuthorization().RequireRateLimiting("seller").WithHavenScope(true));
+  MapContributionRoutes(app.MapGroup("/api/haven/relay/contributions").RequireAuthorization().RequireRateLimiting("seller").WithHavenScope(forced:"reuse"));
+  MapContributionRoutes(app.MapGroup("/api/haven/community/contributions").RequireAuthorization().RequireRateLimiting("seller").WithHavenScope(forced:"community"));
+ }
+ static void MapContributionRoutes(RouteGroupBuilder routes){
   routes.MapPost("/physical/preview",PreviewPhysical);
   routes.MapPost("/physical",ConfirmPhysical);
   routes.MapGet("/sources",ContributionSources);
@@ -72,7 +78,7 @@ public static partial class HavenContributionEndpoints
   'requestedQuantity',c.requested_quantity,'approvedQuantity',c.approved_quantity,'unit',c.unit,'category',c.category_id,'categoryName',(SELECT name FROM ref.category WHERE id=c.category_id),
   'intendedUse',c.intended_use,'message',c.supporting_information,'instructions',c.handover_notes,
   'status',c.status,'reviewOutcome',c.review_outcome,'decisionReason',c.decision_reason,'version',c.version,
-  'createdAt',c.created_at,'decidedAt',c.decided_at,'summary',c.consent_snapshot)
+  'allocatedQuantity',coalesce((SELECT sum(a.quantity) FROM app.donation_allocation a WHERE a.claim_id=c.id AND a.released_at IS NULL),0),'receivedQuantity',NULL,'createdAt',c.created_at,'decidedAt',c.decided_at,'summary',c.consent_snapshot)
   """;
  static async Task<IResult> ListClaims(string? workspace,ClaimsPrincipal user,ProfileStore profiles,ConflumixDatabase db,HttpContext http,CancellationToken ct){
   if(!HavenWorkspaceScope.Valid(workspace))return Results.BadRequest(new{error="Invalid contribution workspace."});
@@ -90,9 +96,14 @@ public static partial class HavenContributionEndpoints
     await using var q=new NpgsqlCommand(sql,c,tx);q.Parameters.AddWithValue("actor",actor.AccountId);await using var r=await q.ExecuteReaderAsync(ct);while(await r.ReadAsync(ct))rows.Add(JsonSerializer.Deserialize<JsonElement>(r.GetString(0)));if(rows.Count>10000)return Results.Problem(statusCode:503,title:"Claim analytics exceeds supported dataset limit");
    }
   }
+  if(workspace=="trove"){
+   await using var sellerConnection=await db.DataSource.OpenConnectionAsync(ct);if(!await TroveParticipationReady(sellerConnection,ct))return Unavailable();await using var sellerTx=await sellerConnection.BeginTransactionAsync(ct);await Context(sellerConnection,sellerTx,actor.AccountId,ct);await using var sales=new NpgsqlCommand("SELECT jsonb_build_object('id','sponsored-sale:'||(value->>'id'),'mechanism','sponsored_purchase','paymentState',value->>'state','createdAt',value->>'createdAt')::text FROM app.haven_trove_seller_sponsorships(@actor) value",sellerConnection,sellerTx);sales.Parameters.AddWithValue("actor",actor.AccountId);await using var reader=await sales.ExecuteReaderAsync(ct);while(await reader.ReadAsync(ct))contributions.Add(JsonSerializer.Deserialize<JsonElement>(reader.GetString(0)));if(contributions.Count>10000)return Unavailable();
+  }
+  if(workspace=="reuse"){await using var sc=await db.DataSource.OpenConnectionAsync(ct);if(await RelayParticipationReady(sc,ct)){await using var st=await sc.BeginTransactionAsync(ct);await Context(sc,st,actor.AccountId,ct);await using var sq=new NpgsqlCommand("SELECT jsonb_build_object('id','relay-sale:'||(value->>'id'),'mechanism','sponsored_purchase','paymentState',value->>'state','createdAt',value->>'createdAt')::text FROM app.haven_relay_seller_sponsorships(@actor) value",sc,st);sq.Parameters.AddWithValue("actor",actor.AccountId);await using var sr=await sq.ExecuteReaderAsync(ct);while(await sr.ReadAsync(ct))contributions.Add(JsonSerializer.Deserialize<JsonElement>(sr.GetString(0)));}else return Unavailable();}
+  var opportunities=new List<JsonElement>();bool? matchingFresh=null;if(workspace is "reuse" or "community"){await using var mc=await db.DataSource.OpenConnectionAsync(ct);await using var mt=await mc.BeginTransactionAsync(ct);await Context(mc,mt,actor.AccountId,ct);await using var mq=new NpgsqlCommand("SELECT jsonb_build_object('id',o.id,'fresh',o.evaluated_at>now()-interval '2 minutes')::text FROM app.haven_listing_opportunity o WHERE o.active AND o.eligibility='eligible' AND o.decision<>'declined' AND o.seller_user_id=@actor AND ("+HavenWorkspaceScope.Listing(workspace,"o.mode","o.reuse_listing_id")+") LIMIT 10001",mc,mt);mq.Parameters.AddWithValue("actor",actor.AccountId);await using(var mr=await mq.ExecuteReaderAsync(ct))while(await mr.ReadAsync(ct))opportunities.Add(JsonSerializer.Deserialize<JsonElement>(mr.GetString(0)));if(opportunities.Count>10000)return Unavailable();await using var fresh=new NpgsqlCommand("SELECT EXISTS(SELECT 1 FROM app.haven_matching_state WHERE completed_at>now()-interval '2 minutes')",mc,mt);matchingFresh=await fresh.ExecuteScalarAsync(ct) is true;}
   if(!Uri.TryCreate(config["Analytics:BaseUrl"],UriKind.Absolute,out var uri))return Unavailable();
   using var client=clients.CreateClient();client.Timeout=TimeSpan.FromSeconds(12);
-  try{using var result=await client.PostAsJsonAsync(new Uri(uri,"/v1/haven/claim-analysis"),new{claims,contributions},ct);return result.IsSuccessStatusCode?Results.Ok(await result.Content.ReadFromJsonAsync<JsonElement>(ct)):Unavailable();}
+  try{using var result=await client.PostAsJsonAsync(new Uri(uri,"/v1/haven/claim-analysis"),new{claims,contributions,opportunities,matchingFresh},ct);return result.IsSuccessStatusCode?Results.Ok(await result.Content.ReadFromJsonAsync<JsonElement>(ct)):Unavailable();}
   catch(Exception e)when(e is HttpRequestException or JsonException||e is TaskCanceledException&&!ct.IsCancellationRequested){return Results.Problem(statusCode:503,title:"Claim analytics unavailable",detail:"A service failure is not zero activity.");}
  }
  static async Task<IResult> DecideClaim(Guid id,string operation,HavenClaimDecision input,ClaimsPrincipal user,ProfileStore profiles,ConflumixDatabase db,CancellationToken ct){
@@ -108,6 +119,7 @@ public static partial class HavenContributionEndpoints
    var physical=new HavenPhysicalInput(claim.GetProperty("direction").GetString()!,claim.GetProperty("need_id").GetGuid(),sourceMode,source,claim.GetProperty("requested_quantity").GetDecimal(),claim.GetProperty("intended_use").GetString()!,VariantId:claim.GetProperty("variant_id").ValueKind==JsonValueKind.String?claim.GetProperty("variant_id").GetGuid():null);
    var need=await ReadNeed(c,tx,physical.NeedId,ct);var supply=need is null?null:await ReadSupply(c,tx,physical,need,ct);
    if(need is null||supply is null||input.Quantity is null||!HavenContributionPolicy.CanApprove(input.Quantity.Value,physical.Quantity,supply.Candidate.Quantity,need.Unallocated))return Changed();
+   if(sourceMode=="reuse"&&claim.TryGetProperty("consent_snapshot",out var snapshot)&&snapshot.TryGetProperty("sourceVersion",out var sourceVersion)&&sourceVersion.ValueKind==JsonValueKind.Number&&sourceVersion.GetInt32()!=supply.Version)return Changed();
   }
   try{
    await using(var update=new NpgsqlCommand("""

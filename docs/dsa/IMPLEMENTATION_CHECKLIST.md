@@ -155,7 +155,32 @@ Persisted unified discovery/acquisition integration is in source; not final acce
 
 Server federation reuses parameterized PostgreSQL source readers, then bounded deduplication and deterministic sorting/paging: expected O(N log N) time/O(N) space for at most4000 collected records. This is descriptive deterministic discovery, not AI ranking. Database advisory-lock/quantity guards are proposed SQL, not verified applied algorithms.
 
-
 ## Shared migration preflight (2026-12-20)
 
 MCP connectivity restored to the approved project. Address archive migration20261219195149 applied and schema/grant postflight verified; do not replay the pending proposal. Lifecycle migration remains unapplied because post-link quantity, concurrent returns/refunds and linked-cancellation integrity are not established. Transition flag stays disabled; no role/Storage broadening. [Actual results and remaining acceptance](../testing/SHARED_MIGRATION_PREFLIGHT_20261220.md).
+
+## 2026-12-19 HAVEN Task 2 — in progress
+Physical preview reuses deterministic category traversal and mandatory-evidence matching; allocation draft serializes source and need locks and computes remaining requirement. Claim views filter participant-scoped bounded records; Python groups only comparable units/categories. Pure quantity/state/percentage tests pass; concurrent allocation and hosted runtime-role acceptance remain outstanding. No completed academic criterion is claimed from draft SQL alone. [Evidence](../database/BE_DON_07_08_VERIFICATION.md).
+
+## 2026-12-19 — HAVEN Task 2 implementation checkpoint
+
+HAVEN BE-DON-07/08: typed C# source selection and deterministic SHA256 consent snapshots, decimal/minor-unit arithmetic, bounded SQL source filtering, versioned state validation and transaction-locked source/need aggregation prevent over-allocation. Pending O(1) lifecycle operations reserve nothing; concurrent partial approval test passed with one success/one conflict; exact release and replay verified. Existing deterministic matching remains.
+
+[Detailed verification](../../docs/database/BE_DON_07_08_VERIFICATION.md).
+
+## 2026-12-19 — TROVE-specific HAVEN contribution refinement
+
+TROVE now uses a six-tab contributor workspace with selected-listing physical offers, explicit seller-sponsored participation, own-product sponsored-sale history, scoped financial contributions and trusted payment return routing. The approved hosted migration is `20261219091415_haven_trove_sponsorship_participation`; no real inventory/payment changed during application or rollback tests. Recipient review, shared commercial/payment engines and RELAY/FORGE separation remain. Source, endpoints, academic/security evidence, manual dataset and exact verification are in [the refinement report](../database/TROVE_HAVEN_CONTRIBUTION_REFINEMENT.md). BE-DON-09 receipt/handover remains later.
+
+## 2026-12-19 — RELAY–HAVEN refinement (approved migrations applied)
+
+Professional/community RELAY now have separate listing-specific contributor workspaces, fixed scoped API aliases, condition/ownership consent, history/notification targeting and authorized descriptive analytics. Existing shared commerce/payments and the uncommitted TROVE implementation are preserved. Both separately approved migrations are applied: `20261219145425_haven_relay_sponsorship_participation` and `20261219145940_haven_relay_consent_argument_fix`. Community allocation retains quantity=1; professional/community allocation and sponsorship consent, commercial reservation, simulated funding and exact release passed restricted-runtime rollback tests. The correction qualifies the requested-quantity argument; signatures and permissions are unchanged. No genuine payment, receipt or inventory edit was performed. See [scope, exact SQL, tests and limitations](../database/RELAY_HAVEN_CONTRIBUTION_REFINEMENT.md).
+
+## 2026-12-19 — TROVE / RELAY / HAVEN merge resolution
+
+All 53 conflicted file contents are reconciled with shared-account main changes while preserving completed contributor isolation, consent, allocation, financial, history and analytical contracts. No migration or genuine marketplace record changed; Git staging remains with the lead. [File inventory, verification and acceptance limits](../testing/TROVE_RELAY_HAVEN_MERGE_20261219.md).
+
+
+## Shared/HAVEN content reconciliation - 2026-12-20
+
+Both branch histories are preserved above. Later applied-migration evidence supersedes historical pending notes. Lifecycle mutations remain disabled; authenticated mutation acceptance is still pending. Current reconciliation and exact verification: [merge verification](../testing/SHARED_HAVEN_MERGE_RESOLUTION_20261220.md).

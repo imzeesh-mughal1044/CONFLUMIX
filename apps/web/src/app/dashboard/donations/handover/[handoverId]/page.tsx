@@ -1,17 +1,6 @@
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { DonationHandoverPage } from "@/components/donations/donation-handover-page";
-import { findDonationHandover } from "@/data/donation-handovers";
-
-type PageProps = { params: Promise<{ handoverId: string }> };
-
-export async function generateMetadata({params}:PageProps):Promise<Metadata>{
-  const handover=findDonationHandover((await params).handoverId);
-  return {title:handover?`Donation handover ${handover.id}`:"Donation handover not found"};
-}
-
-export default async function Page({params}:PageProps){
-  const handover=findDonationHandover((await params).handoverId);
-  if(!handover)notFound();
-  return <DonationHandoverPage handover={handover}/>;
-}
+import {Suspense} from "react";
+import {OrganizationShell} from "@/components/donations/organization-shell";
+import {OrganizationGate} from "@/components/donations/organization-studio";
+import {HavenHandovers} from "@/components/donations/haven-handovers";
+export const metadata={title:"Donation Handover | HAVEN"};
+export default async function Page({params}:{params:Promise<{handoverId:string}>}){const {handoverId}=await params;return <OrganizationShell><OrganizationGate><Suspense fallback={<p role="status">Loading handover…</p>}><HavenHandovers workspace="organization" recordId={handoverId}/></Suspense></OrganizationGate></OrganizationShell>;}

@@ -319,3 +319,15 @@ Independent active accounts can author/private-draft/publish/edit/withdraw physi
 
 ## HAVEN resource branch merge checkpoint (2026-12-19)
 Merge-content resolution preserves the latest approved HAVEN resource/need/Studio flows and main shared contracts. Git index resolution remains exclusively with the lead. Do not reapply migrations, restore fixture-based landing pages, remove need/resource/matching endpoint registrations or replace the current Studio sidebar with the early scaffold. See [resolution inventory and verification](docs/testing/HAVEN_MERGE_RESOLUTION_20261218.md).
+
+
+## 2026-12-19 — HAVEN Task 2 implementation checkpoint
+
+HAVEN Task 2 BE-DON-07/08 is implemented in persisted APIs/UI/Python with two applied migrations20261218204605 and20261218211037. Preserve consent, completion-versus-authenticity distinction, partial atomic holds/release, private delivery, independent optional percentages and existing shared Safepay path. Do not replay migration preparation SQL. BE-DON-09 receipt remains later. See docs/database/BE_DON_07_08_VERIFICATION.md for exact evidence and operational limits.
+
+[Detailed verification](docs/database/BE_DON_07_08_VERIFICATION.md).
+
+
+## 2026-12-19 — TROVE / RELAY / HAVEN merge resolution
+
+All 53 conflicted file contents are reconciled with shared-account main changes while preserving completed contributor isolation, consent, allocation, financial, history and analytical contracts. No migration or genuine marketplace record changed; Git staging remains with the lead. [File inventory, verification and acceptance limits](docs/testing/TROVE_RELAY_HAVEN_MERGE_20261219.md).

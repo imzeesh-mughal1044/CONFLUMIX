@@ -50,6 +50,12 @@ internal static class HavenAnalyticsSource
                 WHERE r.donor_organization_id=@org ORDER BY a.id LIMIT 10001
                 """
         };
+        await using(var ready=new NpgsqlCommand("SELECT to_regprocedure('app.haven_handover_records(text)') IS NOT NULL",c,tx))if(await ready.ExecuteScalarAsync(ct) is true)queries["handovers"]="""
+            SELECT jsonb_build_object('id',h->>'id','status',h->>'status','category',n.category_id,'categoryName',cat.name,
+              'createdAt',h->>'createdAt','completedAt',h->>'completedAt','startAt',h->>'createdAt')::text
+            FROM app.haven_handover_records('organization') h JOIN app.donation_need n ON n.id=(h->>'needId')::uuid
+            JOIN ref.category cat ON cat.id=n.category_id WHERE n.organization_id=@org AND (h->>'started')::boolean
+            """;
         var result=new Dictionary<string,List<JsonElement>>();
         foreach(var (key,sql) in queries) {
             await using var q=new NpgsqlCommand(sql,c,tx);q.Parameters.AddWithValue("org",org);

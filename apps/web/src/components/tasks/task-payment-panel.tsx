@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { taskRequest } from "@/services/task-api";
 import { taskWorkroomEvent } from "@/services/task-execution-api";
@@ -13,7 +14,7 @@ const labels:Record<string,string>={not_started:"Not started",pending_sandbox:"A
   sandbox_confirmed:"Sandbox payment verified",sandbox_failed:"Session failed",sandbox_cancelled:"Session cancelled",
   sandbox_expired:"Session expired",reconciliation_required:"Reconciliation required"};
 
-export function TaskPaymentPanel({taskId}:{taskId:string}){
+export function TaskPaymentPanel({taskId,contributorRole}:{taskId:string;contributorRole?:"publisher"|"solver"}){
  const [data,setData]=useState<Snapshot|null>(null),[error,setError]=useState(""),[busy,setBusy]=useState(false);
  const inFlight=useRef(false),refreshing=useRef<number|null>(null),generation=useRef({value:0});
  const refresh=useCallback(async()=>{
@@ -74,6 +75,7 @@ export function TaskPaymentPanel({taskId}:{taskId:string}){
      {attempt.failureCode&&<p>Review reason: {attempt.failureCode.replaceAll("_"," ")}</p>}
     </article>)}</details>
    </>}
+   {data.eligible&&contributorRole&&<p><Link className="button button--secondary" href={`/dashboard/tasks/${contributorRole}/haven?tab=financial&assignmentId=${data.assignmentId}`}>Optional HAVEN contribution</Link> · Separate voluntary support; task compensation remains unchanged.</p>}
    <p>Task completion and payment are separate. A verified Sandbox payment is a test transaction; it does not represent a payout to the solver.</p>
   </>}
   <button type="button" className="button button--secondary" disabled={busy} onClick={()=>void refresh()}>Refresh payment status</button>
