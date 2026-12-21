@@ -1,0 +1,149 @@
+/* HAVEN presentation: existing CONFLUMIX tokens, no marketplace or global theme overrides. */
+.haven-premium{min-width:0;color:var(--text);font-family:var(--font)}
+.haven-premium :is(h1,h2,h3,h4,p,dl){min-width:0;overflow-wrap:anywhere}
+.haven-premium :is(h1,h2,h3,h4){color:var(--text);letter-spacing:-.025em}
+.haven-premium :is(button,.button,input,select,textarea){font-family:inherit}
+.haven-premium :is(button,.button,summary){min-height:44px}
+.haven-premium :is(a,button,input,select,textarea,summary):focus-visible{outline:3px solid var(--border-interactive);outline-offset:3px}
+.haven-premium :is(.haven-actions,.haven-contribution-actions){display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.haven-premium .haven-actions>.button{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 16px;font-size:14px;line-height:1.5;min-height:44px;text-align:center}
+.haven-premium .haven-panel{border-color:var(--border);border-radius:14px;box-shadow:var(--shadow-sm)}
+.haven-premium .haven-management-header h1,.haven-premium .haven-resource-heading h1{font-size:clamp(28px,2.6vw,36px);line-height:1.2}
+.haven-product-image{display:block;width:112px;height:112px;aspect-ratio:1;object-fit:contain;border:1px solid var(--border);border-radius:10px;background:var(--surface);flex-shrink:0}
+.haven-product-image--empty{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;padding:12px;text-align:center;color:var(--text-secondary);font-size:12px;line-height:1.5}
+.haven-specification-section{margin-block:20px}
+.haven-specification-section h4,.haven-match-explanation h4,.haven-condition-disclosure h4{font-size:15px;line-height:1.5;font-weight:600;margin:0 0 12px}
+.haven-specifications,.haven-record-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin:0}
+.haven-specifications>div,.haven-record-summary>div{padding:12px 0;border-bottom:1px solid var(--border);min-width:0}
+.haven-specifications dt,.haven-record-summary dt{font-size:13px;font-weight:500;color:var(--text-secondary);line-height:1.6}
+.haven-specifications dd,.haven-record-summary dd{margin:5px 0 0;font-size:15px;line-height:1.65;color:var(--text);overflow-wrap:anywhere}
+.haven-specification-note{font-size:12px!important;line-height:1.7!important;color:var(--text-secondary);margin:14px 0 0}
+.haven-specification-note button{color:var(--brand);font:inherit;text-decoration:underline;padding:6px 8px;background:transparent;border:0;cursor:pointer}
+.haven-relevance{display:grid;gap:7px;align-content:start;min-width:0;color:var(--brand)}
+.haven-relevance>span{font-size:12px;font-weight:500;line-height:1.5}
+.haven-relevance>strong{font-size:30px;line-height:1.15;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.haven-relevance>small{font-size:11px;line-height:1.55;color:var(--text-secondary);max-width:32ch}
+.haven-relevance progress{display:block;appearance:none;height:6px;width:100%;max-width:180px;border:0;border-radius:4px;overflow:hidden;background:var(--surface-subtle)}
+.haven-relevance progress::-webkit-progress-bar{background:var(--surface-subtle);border-radius:4px}
+.haven-relevance progress::-webkit-progress-value{background:var(--brand);border-radius:4px}
+.haven-relevance progress::-moz-progress-bar{background:var(--brand);border-radius:4px}
+.haven-match-explanation{color:var(--text);font-size:14px;line-height:1.75}
+.haven-requirement-comparisons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px}
+.haven-requirement-comparison{border:1px solid var(--border);border-radius:10px;padding:16px;min-width:0}
+.haven-requirement-comparison>header{display:flex;align-items:start;gap:9px;flex-wrap:wrap;margin-bottom:12px}
+.haven-requirement-comparison>header>span{display:grid;place-items:center;flex-shrink:0;width:23px;height:23px;border-radius:50%;background:var(--surface-subtle);font-weight:600}
+.haven-requirement-comparison--pass>header>span{background:var(--success-bg);color:var(--success)}
+.haven-requirement-comparison--fail>header>span{background:var(--error-bg);color:var(--error)}
+.haven-requirement-comparison--unknown>header>span{background:var(--warning-bg);color:var(--warning)}
+.haven-requirement-comparison>header h4{flex:1;min-width:120px;font-size:14px;margin:0}
+.haven-requirement-comparison>header small{font-size:11px;color:var(--text-secondary)}
+.haven-requirement-comparison dl,.haven-quantity-comparison dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;margin:0}
+.haven-match-explanation dt{font-size:12px;font-weight:500;color:var(--text-secondary)}
+.haven-match-explanation dd{margin:4px 0 0;font-size:14px;line-height:1.65;color:var(--text);overflow-wrap:anywhere}
+.haven-match-explanation :is(.haven-quantity-comparison,.haven-location-comparison){margin-top:18px;padding-top:18px;border-top:1px solid var(--border)}
+.haven-quantity-comparison p,.haven-location-comparison p{font-size:14px!important;line-height:1.75!important;margin:10px 0 0}
+.haven-match-reasons{padding-left:20px;margin:16px 0;display:grid;gap:8px;font-size:14px;line-height:1.75}
+.haven-condition-disclosure{border-left:3px solid var(--border-strong);padding:2px 0 2px 14px;margin-top:18px}
+.haven-condition-disclosure :is(p,li){font-size:14px!important;line-height:1.75!important;color:var(--text-secondary)}
+.haven-condition-disclosure p{margin:0}.haven-condition-disclosure ul{padding-left:18px;margin:10px 0 0}
+.haven-premium .haven-match-section{margin-top:28px}
+.haven-premium .haven-match-section>.haven-need-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.haven-premium .haven-opportunity-card{display:flex;flex-direction:column;padding:0;overflow:hidden;background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:var(--shadow-sm)}
+.haven-opportunity-topline{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--border);font-size:12px;color:var(--text-secondary);line-height:1.6}
+.haven-opportunity-market{display:flex;gap:8px;align-items:center;font-size:12px;font-weight:600;color:var(--brand)}
+.haven-opportunity-product{display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;padding:20px 20px 16px}
+.haven-opportunity-product .haven-product-image{width:96px;height:112px}
+.haven-premium .haven-opportunity-product h3{font-size:19px;line-height:1.45;margin:0 0 10px;letter-spacing:-.025em}
+.haven-opportunity-product h3 a{color:var(--text)}
+.haven-opportunity-product p{font-size:13px;line-height:1.7;margin:6px 0;color:var(--text-secondary)}
+.haven-opportunity-price{font-size:19px;color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
+.haven-opportunity-price small{font-size:12px;font-weight:400;color:var(--text-secondary);display:block;margin-top:3px}
+.haven-opportunity-need{padding:16px 20px;border-top:1px solid var(--border)}
+.haven-opportunity-need>span{font-size:11px;text-transform:uppercase;letter-spacing:.075em;font-weight:600;color:var(--brand)}
+.haven-premium .haven-opportunity-need h4{font-size:16px;line-height:1.55;margin:8px 0;color:var(--text)}
+.haven-opportunity-need>p{font-size:13px;line-height:1.75;color:var(--text-secondary);margin:6px 0}
+.haven-opportunity-quantities{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:16px 0 0}
+.haven-opportunity-quantities dt{font-size:12px;color:var(--text-secondary);line-height:1.6}
+.haven-opportunity-quantities dd{font-size:17px;color:var(--text);margin:5px 0 0;line-height:1.5;font-variant-numeric:tabular-nums}
+.haven-opportunity-assessment{display:grid;grid-template-columns:140px minmax(0,1fr);gap:22px;margin:0 20px;padding:18px 0;border-top:1px solid var(--border);align-items:center}
+.haven-opportunity-assessment>div:last-child p{font-size:13px;line-height:1.75;color:var(--text-secondary);margin:7px 0 0}
+.haven-opportunity-assessment>div:last-child strong{font-size:14px;line-height:1.6;color:var(--text)}
+.haven-premium .haven-opportunity-card>.haven-match-evidence{margin:0 20px 20px;border:1px solid var(--border);border-radius:10px;padding:0 16px;background:var(--surface)}
+.haven-premium .haven-match-evidence>summary{font-size:14px;line-height:1.6;font-weight:500;color:var(--brand);padding:13px 0;cursor:pointer;min-height:48px}
+.haven-premium .haven-opportunity-card>.haven-actions{margin-top:auto;padding:16px 20px;border-top:1px solid var(--border);gap:10px;background:var(--page)}
+.haven-premium .haven-opportunity-card>.haven-actions a{min-height:44px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;padding:10px 14px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);color:var(--brand);line-height:1.5;text-align:center}
+.haven-premium .haven-opportunity-card>.haven-actions a:first-child{background:var(--brand);border-color:var(--brand);color:var(--surface)}
+.haven-premium .haven-opportunity-card>.haven-actions a:hover{background:var(--brand-light);color:var(--brand)}
+.haven-opportunity-decision{padding:0 20px 18px}
+.haven-opportunity-decision button{border:1px solid var(--border);background:var(--surface);border-radius:8px;padding:10px 14px;color:var(--brand);font-size:13px}
+.haven-opportunity-estimate{font-size:12px!important;color:var(--text-secondary);line-height:1.75!important;margin:12px 0 0}
+.haven-premium .trove-opportunity>header>.haven-relevance{flex:0 0 150px;max-width:165px}
+.haven-premium .trove-opportunity>header .haven-relevance strong{font-size:29px}
+.haven-premium .trove-need-description{font-size:14px!important;line-height:1.8!important}
+.haven-premium .trove-need-facts dt{font-size:12px!important}.haven-premium .trove-need-facts dd{font-size:14px!important}
+.haven-premium .trove-match-evidence{background:var(--surface)}
+.haven-premium .trove-match-evidence>summary{font-size:14px!important;min-height:48px}
+.haven-premium .trove-match-product .haven-product-image{height:112px;width:96px;border-radius:10px}
+.haven-premium .trove-product-category{font-size:12px!important}.haven-premium .trove-match-product h4{font-size:16px!important;line-height:1.55!important}
+.haven-premium .trove-product-info>strong{font-size:18px!important}
+.haven-premium .trove-product-stock{font-size:13px!important;line-height:1.75!important}
+.haven-premium .trove-product-info .haven-condition-disclosure h4{font-size:14px!important}
+.haven-premium .trove-opportunity .haven-contribution-actions>*,.haven-premium .trove-contribution-actions>*{font-size:14px!important}
+.haven-premium .trove-opportunity-links>a{font-size:14px!important}
+.haven-premium .haven-need-card h2{font-size:20px;line-height:1.45;margin-top:14px}
+.haven-premium .haven-need-card dl dd{font-size:23px;font-variant-numeric:tabular-nums}
+.haven-premium .haven-need-card dl dt{font-size:12px;color:var(--text-secondary)}
+.haven-premium .haven-organization-name{font-size:14px;font-weight:500;color:var(--text);line-height:1.6;margin:8px 0}
+.haven-premium .haven-public-card-footer{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.haven-premium .haven-public-card-footer a{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+.haven-premium .haven-resource-card{border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--surface);box-shadow:var(--shadow-sm)}
+.haven-premium .haven-resource-card h2{font-size:18px;line-height:1.5}
+.haven-premium .haven-resource-card-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.haven-resource-card-facts dt{font-size:12px;line-height:1.6;color:var(--text-secondary)}
+.haven-resource-card-facts dd{font-size:15px;line-height:1.6;margin:4px 0 0;color:var(--text);font-weight:500}
+.haven-premium .haven-resource-contributor{font-size:13px;line-height:1.6;color:var(--text-secondary)}
+.haven-premium .haven-resource-card-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.haven-premium .haven-resource-card-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;font-size:14px;padding:10px 14px}
+.haven-premium .haven-resource-links{display:flex;gap:12px 22px;flex-wrap:wrap;border-bottom:1px solid var(--border);padding-bottom:16px;margin-bottom:28px}
+.haven-premium .haven-resource-links a{display:inline-flex;align-items:center;min-height:44px;font-size:14px}
+.haven-premium>header h1{font-size:clamp(28px,2.5vw,36px);line-height:1.25;letter-spacing:-.03em}
+.haven-premium .haven-need-requirements{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;margin-top:18px}
+.haven-premium .haven-need-requirement{padding:16px;border:1px solid var(--border);border-radius:10px}
+.haven-premium .haven-need-requirement h4{margin:0 0 8px;font-size:15px;line-height:1.6}
+.haven-premium .haven-need-requirement p{margin:0 0 8px;font-size:15px;line-height:1.7}
+.haven-premium .haven-need-requirement small{font-size:12px;color:var(--text-secondary)}
+.haven-premium .haven-listing-disclosures{border-top:1px solid var(--border);padding-top:8px;margin-top:18px}
+.haven-premium .haven-listing-disclosures>summary{font-size:14px;line-height:1.6;color:var(--brand);min-height:44px;cursor:pointer;padding-block:10px}
+.haven-premium .haven-listing-disclosures>p{white-space:pre-line;font-size:14px;line-height:1.8;color:var(--text-secondary)}
+.haven-premium .haven-demonstration-note{font-size:12px;line-height:1.7;color:var(--warning);font-weight:500}
+.haven-premium .haven-resource-card__photo{aspect-ratio:1;background:var(--surface-subtle);overflow:hidden}
+.haven-premium .haven-resource-card__photo img{width:100%;height:100%;object-fit:contain}
+.haven-premium .haven-resource-detail-actions{gap:12px}
+.haven-premium.haven-contributions{max-width:1100px}
+.haven-premium.haven-contributions>header{margin-block:24px}
+.haven-premium.haven-contributions>header h1{font-size:clamp(28px,2.5vw,36px);line-height:1.25;margin:10px 0 14px}
+.haven-premium.haven-contributions>header p:last-child{font-size:15px;line-height:1.8;max-width:70ch;color:var(--text-secondary)}
+.haven-premium.haven-contributions form>fieldset{padding:24px;border:1px solid var(--border);border-radius:14px;background:var(--surface)}
+.haven-premium.haven-contributions legend{font-size:18px;font-weight:500;padding-inline:8px}
+.haven-premium.haven-contributions :is(label,input,select,textarea){font-size:15px;line-height:1.6}
+.haven-premium.haven-contributions label{gap:8px}.haven-premium.haven-contributions label small{font-size:13px;line-height:1.7}
+.haven-premium.haven-contributions :is(input:not([type=checkbox]),select){min-height:46px}
+.haven-premium.haven-contributions input[type=checkbox]{width:20px;height:20px;min-width:20px;accent-color:var(--brand)}
+.haven-premium.haven-contributions .haven-wide>label{display:flex;align-items:start;gap:12px;padding-block:12px;min-height:44px}
+.haven-premium.haven-contributions form>fieldset>.button{margin-top:22px}
+.haven-premium .haven-claim-card{padding:24px}
+.haven-premium .haven-claim-card>h2{font-size:21px;line-height:1.45}
+.haven-premium .haven-claim-card>p{font-size:14px;line-height:1.8;color:var(--text-secondary)}
+.haven-presentation-state{padding:32px 24px;text-align:center;border:1px dashed var(--border-strong);border-radius:14px;background:var(--surface);color:var(--text-secondary);min-width:0}
+.haven-state-icon{display:grid;place-items:center;margin:0 auto 14px;width:48px;height:48px;border-radius:12px;background:var(--brand-light);color:var(--brand)}
+.haven-presentation-state h3{font-size:19px;line-height:1.5;color:var(--text);margin:0 0 8px}
+.haven-presentation-state p{max-width:60ch;margin:0 auto 18px;font-size:14px;line-height:1.75}
+.haven-presentation-state--error{border-style:solid;border-color:var(--error-border)}
+.haven-presentation-state--error .haven-state-icon{background:var(--error-bg);color:var(--error)}
+.haven-presentation-state--loading{min-height:190px;border-style:solid}
+@media(max-width:600px){.haven-premium .trove-product-main{display:flex}.haven-premium .trove-product-main>.haven-product-image{float:none;margin:0}.haven-premium .trove-product-info>.haven-condition-disclosure{clear:both;padding-top:16px;margin-top:16px;border-left:0;border-top:1px solid var(--border);padding-left:0}.haven-premium .trove-product-info{display:block}.haven-premium .trove-product-info .haven-condition-disclosure{font-size:15px}.haven-premium .trove-product-info p,.haven-premium .trove-product-info li{font-size:15px!important;line-height:1.75!important}.haven-premium.haven-contributions :is(label,input,select,textarea){font-size:16px}}
+@media(max-width:1300px){.haven-premium .haven-match-section>.haven-need-grid{grid-template-columns:minmax(0,1fr)}.haven-opportunity-product{grid-template-columns:112px minmax(0,1fr)}.haven-opportunity-product .haven-product-image{width:112px;height:112px}}
+@media(max-width:768px){.haven-premium .haven-need-card h2{font-size:18px}.haven-premium .haven-claim-card{padding:20px}.haven-premium.haven-contributions form>fieldset{padding:20px}.haven-opportunity-topline{padding:14px 18px;flex-wrap:wrap}.haven-opportunity-product{padding:18px}.haven-opportunity-need{padding:16px 18px}}
+@media(max-width:600px){.haven-specifications,.haven-record-summary{grid-template-columns:minmax(0,1fr)}.haven-specifications dd,.haven-record-summary dd{font-size:16px}.haven-specifications dt,.haven-record-summary dt{font-size:13px}.haven-premium .trove-opportunity>header>.haven-relevance{flex:1 1 100%;max-width:none;grid-template-columns:auto 1fr;gap:7px 16px;border-top:1px solid var(--border);padding-top:14px}.haven-premium .trove-opportunity>header .haven-relevance>span{align-self:center}.haven-premium .trove-opportunity>header .haven-relevance strong{font-size:27px}.haven-premium .trove-opportunity>header .haven-relevance>small{grid-column:1/-1;max-width:none;font-size:12px}.haven-premium .trove-opportunity>header .haven-relevance progress{grid-column:1/-1;max-width:none}.haven-opportunity-product{grid-template-columns:76px minmax(0,1fr);gap:14px}.haven-opportunity-product .haven-product-image{width:76px;height:92px}.haven-premium .haven-opportunity-product h3{font-size:17px}.haven-opportunity-price{font-size:18px}.haven-opportunity-assessment{grid-template-columns:1fr;gap:14px;margin-inline:18px}.haven-opportunity-assessment>.haven-relevance{grid-template-columns:1fr auto;align-items:center;gap:8px}.haven-opportunity-assessment .haven-relevance>strong{font-size:27px}.haven-opportunity-assessment .haven-relevance progress,.haven-opportunity-assessment .haven-relevance small{grid-column:1/-1;max-width:none}.haven-opportunity-quantities{gap:10px}.haven-opportunity-quantities dd{font-size:16px}.haven-premium .haven-opportunity-card>.haven-match-evidence{margin-inline:18px;padding-inline:14px}.haven-premium .haven-opportunity-card>.haven-actions{padding-inline:18px}.haven-premium .haven-opportunity-card>.haven-actions>a{flex:1 1 100%;font-size:14px}.haven-requirement-comparison dl{grid-template-columns:1fr}.haven-match-explanation,.haven-quantity-comparison p,.haven-location-comparison p,.haven-match-reasons{font-size:15px!important}.haven-condition-disclosure :is(p,li){font-size:15px!important}.haven-premium.haven-contributions{padding-inline:0}.haven-premium.haven-contributions :is(input,select,textarea){font-size:16px}.haven-premium .haven-need-card dl dd{font-size:20px}.haven-premium .haven-need-card dl dd small{font-size:11px}.haven-premium .haven-actions>.button{font-size:14px}}
+
+.haven-premium .trove-match-product>.haven-condition-disclosure{margin-top:18px;padding-top:18px;border-top:1px solid var(--border);border-left:0;padding-left:0}.haven-premium .trove-match-product>p{font-size:14px;line-height:1.75;color:var(--text-secondary)}

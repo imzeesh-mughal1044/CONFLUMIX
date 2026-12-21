@@ -148,6 +148,10 @@ Implemented actual reference hierarchy/descendant sets, normalized hash token co
 ## 2026-12-18 HAVEN BE-DON-03/04/05
 [x] Indexed owner/time retrieval; parameterized recursive descendant filtering; deterministic sort with UUID tie-break and bounded offset pagination. PostgreSQL owns index selection/ILIKE/sort plans: indexed lookup is typically O(log n + k), contains search can scan O(nL), sort O(n log n) without a matching index, deep-page cost grows with offset. [x] C# dictionaries/hash sets validate bounded attributes and distinct batch IDs in expected O(a+b) time/space; category-definition membership currently scans bounded definitions per attribute O(a*d). Sorted UUID batch locks cost O(b log b) time and O(b) space; unique owner/request B-tree prevents duplicate inserts. [x] Native engine reuses normalized token sets, dimension-safe numeric comparisons, category descendant sets and mandatory-before-rank; category tree construction is O(c*h) time/space and bounded candidate/spec scans O(r*s*d) worst case. No implicit source taxonomy mapping or automatic stock transfer. [x] Python natural-ID deduplication/grouping expected O(n), mode/count sorting O(g log g), crosstab O(n+l*g) time/space; unlike units never summed. Compatible native pool unions dedupe per need group (bounded O(g*(r+m))) and are availability, not allocation. [x] Actual concurrency, rollback-only RLS/native matching and numerical tests, not artificial algorithms. [Contracts and evidence](../database/BE_DON_03_04_05_VERIFICATION.md).
 
+## 2026-12-19 HAVEN Task 2 — in progress
+Physical preview reuses deterministic category traversal and mandatory-evidence matching; allocation draft serializes source and need locks and computes remaining requirement. Claim views filter participant-scoped bounded records; Python groups only comparable units/categories. Pure quantity/state/percentage tests pass; concurrent allocation and hosted runtime-role acceptance remain outstanding. No completed academic criterion is claimed from draft SQL alone. [Evidence](../database/BE_DON_07_08_VERIFICATION.md).
+
+
 
 ## BE-SHR-04/05 checkpoint (2026-12-19, incomplete)
 
@@ -158,28 +162,42 @@ Server federation reuses parameterized PostgreSQL source readers, then bounded d
 ## Shared migration preflight (2026-12-20)
 
 MCP connectivity restored to the approved project. Address archive migration20261219195149 applied and schema/grant postflight verified; do not replay the pending proposal. Lifecycle migration remains unapplied because post-link quantity, concurrent returns/refunds and linked-cancellation integrity are not established. Transition flag stays disabled; no role/Storage broadening. [Actual results and remaining acceptance](../testing/SHARED_MIGRATION_PREFLIGHT_20261220.md).
-
-## 2026-12-19 HAVEN Task 2 — in progress
-Physical preview reuses deterministic category traversal and mandatory-evidence matching; allocation draft serializes source and need locks and computes remaining requirement. Claim views filter participant-scoped bounded records; Python groups only comparable units/categories. Pure quantity/state/percentage tests pass; concurrent allocation and hosted runtime-role acceptance remain outstanding. No completed academic criterion is claimed from draft SQL alone. [Evidence](../database/BE_DON_07_08_VERIFICATION.md).
-
 ## 2026-12-19 — HAVEN Task 2 implementation checkpoint
 
 HAVEN BE-DON-07/08: typed C# source selection and deterministic SHA256 consent snapshots, decimal/minor-unit arithmetic, bounded SQL source filtering, versioned state validation and transaction-locked source/need aggregation prevent over-allocation. Pending O(1) lifecycle operations reserve nothing; concurrent partial approval test passed with one success/one conflict; exact release and replay verified. Existing deterministic matching remains.
 
 [Detailed verification](../../docs/database/BE_DON_07_08_VERIFICATION.md).
 
+
 ## 2026-12-19 — TROVE-specific HAVEN contribution refinement
 
 TROVE now uses a six-tab contributor workspace with selected-listing physical offers, explicit seller-sponsored participation, own-product sponsored-sale history, scoped financial contributions and trusted payment return routing. The approved hosted migration is `20261219091415_haven_trove_sponsorship_participation`; no real inventory/payment changed during application or rollback tests. Recipient review, shared commercial/payment engines and RELAY/FORGE separation remain. Source, endpoints, academic/security evidence, manual dataset and exact verification are in [the refinement report](../database/TROVE_HAVEN_CONTRIBUTION_REFINEMENT.md). BE-DON-09 receipt/handover remains later.
+
 
 ## 2026-12-19 — RELAY–HAVEN refinement (approved migrations applied)
 
 Professional/community RELAY now have separate listing-specific contributor workspaces, fixed scoped API aliases, condition/ownership consent, history/notification targeting and authorized descriptive analytics. Existing shared commerce/payments and the uncommitted TROVE implementation are preserved. Both separately approved migrations are applied: `20261219145425_haven_relay_sponsorship_participation` and `20261219145940_haven_relay_consent_argument_fix`. Community allocation retains quantity=1; professional/community allocation and sponsorship consent, commercial reservation, simulated funding and exact release passed restricted-runtime rollback tests. The correction qualifies the requested-quantity argument; signatures and permissions are unchanged. No genuine payment, receipt or inventory edit was performed. See [scope, exact SQL, tests and limitations](../database/RELAY_HAVEN_CONTRIBUTION_REFINEMENT.md).
 
+
 ## 2026-12-19 — TROVE / RELAY / HAVEN merge resolution
 
 All 53 conflicted file contents are reconciled with shared-account main changes while preserving completed contributor isolation, consent, allocation, financial, history and analytical contracts. No migration or genuine marketplace record changed; Git staging remains with the lead. [File inventory, verification and acceptance limits](../testing/TROVE_RELAY_HAVEN_MERGE_20261219.md).
 
+
+## 2026-12-19 — FORGE–HAVEN Task 3
+
+Task 3 implements actual role/assignment validation, existing indexed task/proposal/assignment retrieval, transactional immutable minor-unit financial snapshots, serialized idempotency, role-scoped bounded history/search/paging, and Python hash/group/set descriptive analytics. No artificial ranking or merchandise matching in FORGE. [Implementation, verification and manual acceptance](../database/FORGE_HAVEN_CONTRIBUTION_REFINEMENT.md).
+
+
+## 2026-12-20 - HAVEN BE-DON-09/10 implementation checkpoint
+
+Participant-scoped handover, partial receipt, net stock release and descriptive impact analytics now use persisted SQL/API/Python/UI contracts. Receipt is recipient-confirmed and separate from dispatch, allocation, sponsorship funding and Sandbox money. Preserve source ownership, professional/community isolation, private arrangements, exact idempotent quantities and the existing shared payment/shipping engines. Approved migrations 20261219190903 and 20261219192431 are applied; do not replay preparation SQL. The latter protects the meaning of earlier receipts after partial cancellation.
+
+[Implementation, schema, formulas, tests and limits](../../docs/database/BE_DON_09_10_VERIFICATION.md). [Final manual acceptance reference](../../docs/testing/HAVEN_FINAL_ACCEPTANCE_CHECKLIST.md).
+
+## 2026-12-20 — HAVEN final acceptance regression
+
+Deterministic opportunity ownership/workspace isolation, available1 against remaining8, over-request rejection and unchanged genuine match eligibility passed. All36 workspace/predicate/filter checks,63 contribution policy assertions and165 authenticated contributor checks passed; no ranking weight, score or algorithm changed. Readable presentation resolves existing public metadata rather than hardcoded ID maps. See [final evidence](../testing/HAVEN_AUTONOMOUS_FINAL_ACCEPTANCE.md).
 
 ## Shared/HAVEN content reconciliation - 2026-12-20
 

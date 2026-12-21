@@ -1,0 +1,14 @@
+{
+    "Launcher":  9400,
+    "Settings":  {
+                     "Port":  5432,
+                     "Pooling":  true,
+                     "MaximumPoolSize":  4,
+                     "MinimumPoolSize":  0,
+                     "IdleLifetimeSeconds":  30,
+                     "PruningIntervalSeconds":  5,
+                     "MaxAutoPrepare":  0,
+                     "ResetOnClose":  true,
+                     "Scope":  "Child process only; original endpoint, credentials and TLS retained"
+                 }
+}

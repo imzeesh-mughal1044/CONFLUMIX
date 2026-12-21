@@ -1,0 +1,8 @@
+{
+  "result": [
+    {
+      "connection_limit_reason": "max clients reached in session mode - max clients are limited to pool_size: 15",
+      "events": 337
+    }
+  ]
+}

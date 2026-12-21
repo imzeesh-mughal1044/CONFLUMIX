@@ -5,6 +5,14 @@ scopes=['trove','reuse','community','forge_publisher','forge_solver','donor']
 for account in [m.credentials,m.other]:
  token=m.login(account)
  for scope in scopes:
+  if scope.startswith('forge_'):
+   role=scope.removeprefix('forge_')
+   role_status=m.request('/api/haven/forge/'+role+'/activity',token=token)[0]
+   m.check(scope+' actual role access is explicit',role_status in (200,403),True)
+   if role_status==403:
+    for family in ['claims','financial','sponsorships','claims/analytics','financial/options']:
+     m.check(scope+' unavailable role remains forbidden '+family,m.request('/api/haven/contributions/'+family+'?workspace='+scope,token=token)[0],403)
+    continue
   for family in ['claims','financial','sponsorships','claims/analytics','financial/options']:
    status,data=m.request('/api/haven/contributions/'+family+'?workspace='+scope,token=token)
    m.check(scope+' '+family+' authorized read',status,200)

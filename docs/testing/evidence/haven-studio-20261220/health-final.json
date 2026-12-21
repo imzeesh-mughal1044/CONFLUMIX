@@ -1,0 +1,62 @@
+[
+  {
+    "attempt": 1,
+    "url": "http://localhost:3000/auth/login",
+    "status": 200
+  },
+  {
+    "attempt": 1,
+    "url": "http://localhost:5000/health",
+    "status": 200
+  },
+  {
+    "attempt": 1,
+    "url": "http://localhost:5000/health/db",
+    "status": 200
+  },
+  {
+    "attempt": 1,
+    "url": "http://localhost:8000/health",
+    "status": 200
+  },
+  {
+    "attempt": 2,
+    "url": "http://localhost:3000/auth/login",
+    "status": 200
+  },
+  {
+    "attempt": 2,
+    "url": "http://localhost:5000/health",
+    "status": 200
+  },
+  {
+    "attempt": 2,
+    "url": "http://localhost:5000/health/db",
+    "status": 200
+  },
+  {
+    "attempt": 2,
+    "url": "http://localhost:8000/health",
+    "status": 200
+  },
+  {
+    "attempt": 3,
+    "url": "http://localhost:3000/auth/login",
+    "status": 200
+  },
+  {
+    "attempt": 3,
+    "url": "http://localhost:5000/health",
+    "status": 200
+  },
+  {
+    "attempt": 3,
+    "url": "http://localhost:5000/health/db",
+    "status": 200
+  },
+  {
+    "attempt": 3,
+    "url": "http://localhost:8000/health",
+    "status": 200
+  }
+]

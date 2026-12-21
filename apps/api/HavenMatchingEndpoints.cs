@@ -11,8 +11,8 @@ public static class HavenMatchingEndpoints {
 
   await HavenOrganizationEndpoints.Actor(c,tx,actor,ct);var org=role=="organization"?await HavenOrganizationEndpoints.Owned(c,tx,actor,true,ct):null;if(role=="organization"&&org is null)return null;
   var rows=new List<JsonElement>();await using(var q=new NpgsqlCommand("""
-   SELECT jsonb_build_object('id',o.id,'needId',o.need_id,'mode',o.mode,'eligibility',o.eligibility,'decision',o.decision,'score',o.score,'availableQuantity',o.available_quantity,'fingerprint',o.fingerprint,'evidence',o.evidence,'evaluatedAt',o.evaluated_at)::text
-   FROM app.haven_listing_opportunity o JOIN app.donation_need n ON n.id=o.need_id
+   SELECT jsonb_build_object('id',o.id,'needId',o.need_id,'mode',o.mode,'eligibility',o.eligibility,'decision',o.decision,'score',o.score,'availableQuantity',o.available_quantity,'sellingMode',CASE WHEN o.mode='reuse' AND relay.owner_user_id IS NOT NULL THEN 'community' ELSE 'professional' END,'fingerprint',o.fingerprint,'evidence',o.evidence,'evaluatedAt',o.evaluated_at)::text
+   FROM app.haven_listing_opportunity o JOIN app.donation_need n ON n.id=o.need_id LEFT JOIN app.reuse_listing relay ON relay.id=o.reuse_listing_id AND o.mode='reuse'
    WHERE o.active AND n.status IN ('published','approved','matched','allocated') AND app.haven_public_organization_eligible(n.organization_id)
     AND ((@role='organization' AND n.organization_id=@org) OR (@role='seller' AND o.seller_user_id=@actor)) AND (@need::uuid IS NULL OR n.id=@need) AND (/*workspace*/)
    ORDER BY CASE WHEN o.eligibility='eligible' THEN 0 ELSE 1 END,o.score DESC,o.mode,coalesce(o.product_listing_id,o.reuse_listing_id),n.id LIMIT 10001

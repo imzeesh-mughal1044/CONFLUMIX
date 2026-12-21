@@ -1,0 +1,86 @@
+[
+  {
+    "path": "/api/haven/trove/opportunities",
+    "status": 200,
+    "expected": 200,
+    "error": null
+  },
+  {
+    "path": "/api/haven/trove/opportunities/62f6b208-0c80-439b-9aae-19f2ea58a200/sponsorship",
+    "status": 400,
+    "expected": 400,
+    "error": "Explicit consent and a quantity of 1\u2013100 are required."
+  },
+  {
+    "path": "/api/haven/trove/opportunities/62f6b208-0c80-439b-9aae-19f2ea58a200/sponsorship",
+    "status": 404,
+    "expected": 404,
+    "error": null
+  },
+  {
+    "path": "/api/haven/trove/opportunities",
+    "status": 200,
+    "expected": 200,
+    "error": null
+  },
+  {
+    "path": "/api/haven/trove/opportunities/62f6b208-0c80-439b-9aae-19f2ea58a200/sponsorship",
+    "status": 200,
+    "expected": 200,
+    "error": null
+  },
+  {
+    "path": "/api/haven/trove/opportunities",
+    "status": 200,
+    "expected": 200,
+    "error": null
+  },
+  {
+    "path": "/api/haven/needs/d7a62cb0-b53b-4d86-9a21-8978d7135cf6/sponsored-products",
+    "status": 200,
+    "expected": 200,
+    "error": null
+  },
+  {
+    "path": "/api/haven/relay/opportunities",
+    "status": 200,
+    "expected": 200,
+    "error": null
+  },
+  {
+    "path": "/api/haven/relay/opportunities/b9826169-a0f8-4d10-b6ca-8c794e57742d/sponsorship",
+    "status": 400,
+    "expected": 400,
+    "error": "Explicit consent, fingerprint and whole quantity 1\u2013100 required."
+  },
+  {
+    "path": "/api/haven/relay/opportunities/b9826169-a0f8-4d10-b6ca-8c794e57742d/sponsorship",
+    "status": 404,
+    "expected": 404,
+    "error": null
+  },
+  {
+    "path": "/api/haven/relay/opportunities",
+    "status": 200,
+    "expected": 200,
+    "error": null
+  },
+  {
+    "path": "/api/haven/relay/opportunities/b9826169-a0f8-4d10-b6ca-8c794e57742d/sponsorship",
+    "status": 200,
+    "expected": 200,
+    "error": null
+  },
+  {
+    "path": "/api/haven/relay/opportunities",
+    "status": 200,
+    "expected": 200,
+    "error": null
+  },
+  {
+    "path": "/api/haven/needs/65ffed46-0a7c-4a0d-b708-d74b0507f118/sponsored-relay",
+    "status": 200,
+    "expected": 200,
+    "error": null
+  }
+]

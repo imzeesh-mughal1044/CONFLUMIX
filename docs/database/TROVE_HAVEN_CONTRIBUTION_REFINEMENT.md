@@ -112,3 +112,8 @@ Final acceptance reruns encountered intermittent Auth transport availability, an
 Final local service check (2026-12-19): web `3000` PID `3764`, API `5000` PID `6972`, analytics `8000` PID `10452`; web login, API health, API `/health/db` and analytics health all returned HTTP 200. These identified CONFLUMIX services remain available for lead acceptance. No listeners remained on task-only ports `3001`/`5001`. No unrelated process was stopped. The final 43-file source scan passed UTF-8/conflict-marker checks and verified byte-identical approved migration copies; it is not a Git diff check. All changes remain uncommitted for lead review.
 
 No remaining implementation blocker was identified within this refinement. Live payment/provider-origin webhook execution and BE-DON-09 physical receipt are explicit out-of-scope limitations, not completed acceptance claims.
+
+
+## 2026-12-20 - TROVE matched HAVEN needs UI
+
+Presentation follow-up: scoped Matched Needs cards, filters and independent activity-feed failure handling. Existing schema, participation, allocation, payment and private-media contracts remain unchanged; no database operations. [Verification and limits](../testing/TROVE_HAVEN_MATCHED_UI_20261220.md).

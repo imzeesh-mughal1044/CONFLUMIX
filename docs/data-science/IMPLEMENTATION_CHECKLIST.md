@@ -306,17 +306,35 @@ USER-01/02/03/04/07/08/10 presentation follow-up: account chart calculations, ob
 USER-01/02/03/04/07/08/10 follow-up: existing account analytics service restored; full Python suite 160 passed. Single-month observations render explicit points with month alignment. Controlled HTTP calculations and chart fixtures passed; genuine authenticated extraction is not certified. No numerical definitions changed. [Evidence and limitations](../testing/ACCOUNT_ANALYTICS_RECOVERY_20261219.md).
 
 
+## 2026-12-19 — HAVEN Task 2 implementation checkpoint
 ## Exchange Activity presentation (2026-12-19)
 
+HAVEN DON-08/DON-09 and contribution/DON-12: authorized persisted claim/contribution extraction -> Python haven_claims.py -> React charts. Natural-grain financial/physical/sponsorship observations avoid duplicated amounts. Category/unit quantity histograms, status/mechanism distributions, actual processing, monthly trends, percentage summary thresholds and separate Sandbox figures implemented; zero/insufficient/outage distinct. Incoming allocation excluded from owned resource inventory before receipt. Full analytics suite168 passed.
+
+[Detailed verification](../../docs/database/BE_DON_07_08_VERIFICATION.md).
 Exchange Activity presentation retains existing descriptive counters/filter semantics. No new calculation, prediction or backend academic completion is claimed. Dedicated analytical page ID was not located in the inspected PRD/checklist; none invented. Persisted lifecycle coverage remains separate. [Evidence and limitations](../testing/EXCHANGE_ACTIVITY_LAYOUT_20261219.md).
+
+
+## 2026-12-19 — Contributor workspace separation
 
 ## HAVEN matching presentation (2026-12-19)
 
+HAVEN DON-08/DON-09/DON-12 existing contribution analytics now receive server-scoped contributor/recipient cohorts. TROVE, professional/community RELAY and FORGE publisher/solver role mechanisms remain separate. Unclassified historical direct money stays independent; no guessed financial attribution. Existing Python calculations, denominators, Sandbox-versus-disbursement and allocation-versus-receipt definitions remain. Full Python suite168 passed; read-only API and browser scope checks are recorded in the BE-DON-07/08 correction.
 DON-11 matching presentation retains existing relative relevance, evidence explanations, six chart structures, heatmaps, quantity definitions and service-failure distinctions. No numerical/DS method or academic completion changed. Controlled responsive/error tests passed; live authenticated cohort acceptance remains unavailable. [Evidence and limitations](../testing/HAVEN_MATCHING_LAYOUT_20261219.md).
+
+
+## 2026-12-19 — TROVE-specific HAVEN contribution refinement
 
 ## HAVEN-wide layout stabilization (2026-12-19)
 
+TROVE now uses a six-tab contributor workspace with selected-listing physical offers, explicit seller-sponsored participation, own-product sponsored-sale history, scoped financial contributions and trusted payment return routing. The approved hosted migration is `20261219091415_haven_trove_sponsorship_participation`; no real inventory/payment changed during application or rollback tests. Recipient review, shared commercial/payment engines and RELAY/FORGE separation remain. Source, endpoints, academic/security evidence, manual dataset and exact verification are in [the refinement report](../database/TROVE_HAVEN_CONTRIBUTION_REFINEMENT.md). BE-DON-09 receipt/handover remains later.
 DON-01 through DON-14 presentation/analytical surfaces retain existing dataset/unit/denominator and loading/empty/failure distinctions. Corrected grouped-versus-stacked chart geometry and visible one-observation lines without altering Python calculations. Chart geometry tests and 110 controlled route/viewport checks passed; no new backend/academic completeness is claimed. [Route coverage and evidence](../testing/HAVEN_LAYOUT_AUDIT_20261219.md).
+
+
+## 2026-12-19 — RELAY–HAVEN refinement (approved migrations applied)
+## Shared-account follow-up and HAVEN deferral (2026-12-19)
+
+Professional/community RELAY now have separate listing-specific contributor workspaces, fixed scoped API aliases, condition/ownership consent, history/notification targeting and authorized descriptive analytics. Existing shared commerce/payments and the uncommitted TROVE implementation are preserved. Both separately approved migrations are applied: `20261219145425_haven_relay_sponsorship_participation` and `20261219145940_haven_relay_consent_argument_fix`. Community allocation retains quantity=1; professional/community allocation and sponsorship consent, commercial reservation, simulated funding and exact release passed restricted-runtime rollback tests. The correction qualifies the requested-quantity argument; signatures and permissions are unchanged. No genuine payment, receipt or inventory edit was performed. See [scope, exact SQL, tests and limitations](../database/RELAY_HAVEN_CONTRIBUTION_REFINEMENT.md).
 
 ## Shared-account follow-up and HAVEN deferral (2026-12-19)
 
@@ -344,7 +362,6 @@ DON-01 through DON-14 presentation/analytical surfaces retain existing dataset/u
 ## Shared-account follow-up and HAVEN deferral (2026-12-19)
 
 Professional/community RELAY now have separate listing-specific contributor workspaces, fixed scoped API aliases, condition/ownership consent, history/notification targeting and authorized descriptive analytics. Existing shared commerce/payments and the uncommitted TROVE implementation are preserved. Both separately approved migrations are applied: `20261219145425_haven_relay_sponsorship_participation` and `20261219145940_haven_relay_consent_argument_fix`. Community allocation retains quantity=1; professional/community allocation and sponsorship consent, commercial reservation, simulated funding and exact release passed restricted-runtime rollback tests. The correction qualifies the requested-quantity argument; signatures and permissions are unchanged. No genuine payment, receipt or inventory edit was performed. See [scope, exact SQL, tests and limitations](../database/RELAY_HAVEN_CONTRIBUTION_REFINEMENT.md).
-
 USER-01/02/03/04/07/08/10 follow-up retains existing analytical contracts/definitions. Python160 cumulative tests passed; account analytics deadline/live controlled calculation checks and35 populated layout cases passed. No DS computation changed; controlled interactions and hosted read-only SQL reconciliation are distinguished from missing authenticated extraction acceptance. [Final handover](../testing/SHARED_ACCOUNT_HANDOVER_20261219.md).
 
 
@@ -413,11 +430,78 @@ See docs/testing/REMAINING_BLOCKERS_RESOLUTION_20261220.md. Two public legacy In
 ## HAVEN matching connection/chart recovery — 20 December 2026
 
 Latest evidence: docs/testing/HAVEN_MATCHING_RECOVERY_20261220.md. Session-pool exhaustion and the Npgsql transaction-pool client-reset-batch incompatibility were reproduced separately. Current API uses the same restricted credentials through transaction pooling, cap4, prepared statements/multiplexing off and NoResetOnClose=true only in transaction mode. Actor settings remain transaction-local;8 pooled identity resets and31 rollback plus2 locking checks pass. No TLS/RLS/grant change or migration. Matching releases its DB lease before Python and uses existing matching-specific charts/scoped CSS with Retry. The lead manually confirms Matched Listings charts load. Remaining account/lifecycle authenticated acceptance stays pending; writes disabled.
-
 ## 2026-12-19 — TROVE / RELAY / HAVEN merge resolution
 
 All 53 conflicted file contents are reconciled with shared-account main changes while preserving completed contributor isolation, consent, allocation, financial, history and analytical contracts. No migration or genuine marketplace record changed; Git staging remains with the lead. [File inventory, verification and acceptance limits](../testing/TROVE_RELAY_HAVEN_MERGE_20261219.md).
 
+
+## 2026-12-19 — FORGE–HAVEN Task 3
+
+DON-12/B2/B6 and DS-05 contribution analysis is integrated into both FORGE studios via Python/Pandas/NumPy. Scoped persisted records produce confirmed Sandbox totals, mechanisms/states, current-role distribution, weekly PKR, mean percentage and distinct eligible-assignment conversion excluding direct money. Empty denominators are null; service failure is not zero. No income, payout, physical receipt or invented impact inference. [Implementation, verification and manual acceptance](../database/FORGE_HAVEN_CONTRIBUTION_REFINEMENT.md).
+
+
+## 2026-12-20 - HAVEN BE-DON-09/10 implementation checkpoint
+
+Participant-scoped handover, partial receipt, net stock release and descriptive impact analytics now use persisted SQL/API/Python/UI contracts. Receipt is recipient-confirmed and separate from dispatch, allocation, sponsorship funding and Sandbox money. Preserve source ownership, professional/community isolation, private arrangements, exact idempotent quantities and the existing shared payment/shipping engines. Approved migrations 20261219190903 and 20261219192431 are applied; do not replay preparation SQL. The latter protects the meaning of earlier receipts after partial cancellation.
+
+[Implementation, schema, formulas, tests and limits](../../docs/database/BE_DON_09_10_VERIFICATION.md). [Final manual acceptance reference](../../docs/testing/HAVEN_FINAL_ACCEPTANCE_CHECKLIST.md).
+
+
+## 2026-12-20 - HAVEN need UI refinement
+
+DON-06/07/12 UI follow-up preserves all existing Python calculations and chart geometries. All six need-summary SVGs and the need-progress SVG compare byte-identical to baseline; presentation-only chart/table spacing is scoped to need pages. [Verification and coverage limits](../testing/HAVEN_NEED_UI_REFINEMENT_20261220.md).
+
+
+## 2026-12-20 - TROVE matched HAVEN needs UI
+
+TROVE matched-opportunity counts and relative relevance still use existing authorized server records/scores. No Python formula, chart or fabricated impact statistic was introduced. Missing activity feeds remain unavailable rather than zero. [Verification and limits](../testing/TROVE_HAVEN_MATCHED_UI_20261220.md).
+
+
+## 2026-12-20 - Community RELAY HAVEN acceptance
+
+Persisted demonstration relevance is 0.452738 (UI 45.3%): actual one-of-eight coverage, accepted condition/category, text and locality evidence. Existing rules also accept one-of-two without changing a need. No scoring weights, Python formulas, charts or impact totals changed; unreceived contributions are not impact. [Evidence and coverage limits](../testing/HAVEN_COMMUNITY_DEMO_ACCEPTANCE_20261220.md).
+
+
+## 2026-12-20 - Contributor-safe HAVEN matching navigation
+
+Community My Listings now provides View Matched HAVEN Needs for active/available personal listings. Public need details preserve an allowlisted contributor workspace/listing/opportunity and return to community, professional RELAY, TROVE or donor matching; organization management remains protected. API ownership/mode guards, notifications, matching scores, analytical formulas, records and payments are unchanged. [Root cause, changed files and verification](../testing/HAVEN_COMMUNITY_MATCHING_NAVIGATION_20261220.md).
+
+
+## 2026-12-20 — HAVEN premium presentation refinement
+
+HAVEN presentation preserves existing overall matching percentages, numerical computation, chart geometry and analytical services. Technical component-score expressions are no longer ordinary matching-card copy; actual quantity comparisons distinguish sufficient/partial/unknown supply. No analytical criterion is newly claimed by this visual pass. Evidence: `../testing/HAVEN_PREMIUM_UI_UX_REFINEMENT.md`.
+
+## 2026-12-20 — BE-DON-09/10 final acceptance (DON-09/10/12, DS-05)
+
+- [x]191 Python tests; actual authorized20 requested/12 allocated/8 received →40%, then20/20 →100%. Compatible category/unit totals and receipt deduplication confirmed; receipt contact/location absent from analytics.
+- [x]Loaded seven-tab browser analytics at1920/1440/1024/768/390; real cleaned empty chart structure and genuine populated matching cohorts, with zero synthetic receipt/financial impact after exact cleanup.
+- [x]Financial intents and physical fulfillment remain separate; no unsupported value/environmental/beneficiary estimates.
+- [ ]Genuine provider-originated confirmed financial cohort awaits the lead's authorized Sandbox acceptance; controlled visual states are not persisted-payment evidence.
+
+See [final evidence](../testing/HAVEN_AUTONOMOUS_FINAL_ACCEPTANCE.md).
+
+### 2026-12-20 — requested HAVEN acceptance continuation
+
+Continuation: readable financial enum labels retain original state/filter values; no formula, denominator, dataset or chart shape changed. Controlled quote/financial screenshots are not new persisted impact observations.
+
+
+### 2026-12-20 — Organization Studio analytical and interface correction
+
+DON-09/12 empty claim/contribution activity is confirmed in hosted records, separately from a missing Python listener and later API database failure. Restored actual claim-analysis requests return zero_observations with null decision rates; no synthetic records persisted. [Evidence and screenshots](../testing/ORG_STUDIO_ANALYTICS_UI_CORRECTION_20261220.md).
+
+### 2026-12-20 — Sponsorship participation button correction
+
+Targeted sponsorship participation correction changes no analytical metric, fulfillment definition or dataset contract. Consent alone remains neither a donation nor a receipt. Verification is recorded in [the targeted report](../testing/HAVEN_SPONSORSHIP_PARTICIPATION_FIX_20261220.md).
+
+
+### 2026-12-21 - Shared address / HAVEN delivery consent correction
+
+Targeted shared-address / HAVEN consent correction changes no analytical metric, denominator or dataset contract. No fabricated contribution, consent, receipt or payment was created. Original sponsorship unchanged and temporary address fixtures removed. See [verification](../testing/SHARED_ADDRESS_HAVEN_FIX_20261221.md).
+
+
+### 2026-12-21 - HAVEN financial payment correction
+
+Financial payment correction changes display labels only; underlying financial states, Sandbox/disbursement/physical-receipt distinctions and analytical metrics are retained. 18 applicable HAVEN/FORGE analytical tests passed. Both unresolved original contributions remain unresolved; simulated confirmations were never persisted. [Verification](../testing/HAVEN_FINANCIAL_PAYMENT_FINAL_CORRECTION.md).
 
 ## Shared/HAVEN content reconciliation - 2026-12-20
 

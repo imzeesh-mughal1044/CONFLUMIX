@@ -866,7 +866,10 @@ No unresolved conflict markers or diff whitespace errors. All changes remain uns
 - Final services: existing web3000 PID17596, API5000 PID17552 and database health200. The initially absent analytics service was temporarily started for verification and gracefully stopped with its own stop signal;8000 free. No unrelated process stopped/restarted.
 - No markers remain and git diff --check passes. All33 original UU/AA index entries intentionally remain unstaged for the lead; no Git write, stage/commit/push, migration application or payment initiation. Ready for manual content review/staging/merge finalization, with analytical service restart needed for manual analytics acceptance.
 
+## 2026-12-19 — HAVEN Task 2 resumed, incomplete
+
 ## 2026-12-19 â€” HAVEN Task 2 resumed, incomplete
+
 Supabase MCP recovered. Continued physical claims/approval/allocation/API/UI and DON-09 analytics, preserving the existing marketplace/payment implementations. Isolated API build, 60 pure policy assertions and 166 analytics tests passed. Pending schema and bounded cloned-fixture checks ran entirely inside a rolled-back transaction; no durable migration or payment was initiated. MCP cannot assume conflumix_app, so runtime RLS acceptance remains pending. No Git state mutations or new service processes. See docs/database/BE_DON_07_08_VERIFICATION.md for exact remaining scope.
 ## 2026-12-18 ? Shared account functional integration
 
@@ -887,11 +890,16 @@ The lead explicitly instructed that `docs/database/migrations/SHARED_ACCOUNT_ADD
 Final service lifecycle: all temporary web/API/analytics processes started for this task were stopped. Final `netstat` inspection found no listeners on 3000, 5000 or 8000. Public/API/database/analytics health/read checks passed before shutdown. Full source/contracts, metric definitions, manual acceptance and remaining dependencies: [shared account verification](docs/database/SHARED_ACCOUNT_VERIFICATION.md). [Changed-file inventory](docs/testing/SHARED_ACCOUNT_CHANGED_FILES.md).
 
 
+## 2026-12-19 — HAVEN Task 2 implementation checkpoint
 ## 2026-12-18?19 ? Approved three-layer account navigation
 
+HAVEN Task 2 delivered physical claims/offers, independent direct/percentage financial intents, recipient-approved sponsored existing commercial checkout, participant history/activity and descriptive Python charts. Two migrations applied through MCP; earlier history retained. API build, frontend typecheck/lint/production build, Python168, two-account API51, restricted-role rollback, fake-payment17 and sponsorship/cancel5+5 checks passed. Shared authenticated read-only26 and existing frontend regressions passed. Browser/cleanup/final health evidence is recorded in the linked verification document. No Git write or genuine new payment/refund.
 Implemented the lead-approved navigation separation using the existing UX brief/tokens and current role-aware routes. The universal account list now contains Personal Dashboard, My Profile, My Activity, Orders & Transactions, Reviews & Feedback, Saved Items, Exchange Activity, Notifications, My Insights and Account Settings. RELAY listings/offers/incoming offers/reservations remain directly reachable in RELAY context instead of occupying the universal list. A shared `AccountNavigation` component generates identical desktop/mobile Personal Account, Your Workspaces and Explore groups. Eligible TROVE/RELAY Seller Centers, FORGE Publisher/Solver Studios and HAVEN Organization Studio coexist without a new dashboard or onboarding condition. Existing profile/seller-mode, FORGE completed-role and HAVEN server eligibility are reused with account-generation guards, refresh/retry and distinct failure/loading/no-role states.
 
+[Detailed verification](docs/database/BE_DON_07_08_VERIFICATION.md).
 Inspected general `/insights`: it includes public/browser-local marketplace records. My Insights therefore targets existing authenticated personal analytics at `/account/orders#account-insights`, while Marketplace Insights remains separately labeled and accessible through Explore/footer. This adds only an anchor, not analytical logic. All routes are retained. No HAVEN-owned sidebar, contextual definition, form, CSS or marketplace layout was edited in this navigation task; no API/business logic, migration or Git mutation. Earlier uncommitted account work remains intact.
+
+Final acceptance: authenticated browser8 and shared read-only26 passed; exact fixture/business/Auth cleanup verified zero residual identities; original commercial source retained. Conflict-marker scan and git diff --check passed. Primary web3000/API5000/analytics8000 returned200; temporary5001 stopped. See verification for connection-pool operational follow-up and preexisting security advisories. No staging/commit/push or other Git write occurred.
 
 ## 2026-12-19 â€” HAVEN Task 2 implementation checkpoint
 ## 2026-12-18?19 ? Approved three-layer account navigation
@@ -903,7 +911,6 @@ Implemented the lead-approved navigation separation using the existing UX brief/
 Inspected general `/insights`: it includes public/browser-local marketplace records. My Insights therefore targets existing authenticated personal analytics at `/account/orders#account-insights`, while Marketplace Insights remains separately labeled and accessible through Explore/footer. This adds only an anchor, not analytical logic. All routes are retained. No HAVEN-owned sidebar, contextual definition, form, CSS or marketplace layout was edited in this navigation task; no API/business logic, migration or Git mutation. Earlier uncommitted account work remains intact.
 
 Final acceptance: authenticated browser8 and shared read-only26 passed; exact fixture/business/Auth cleanup verified zero residual identities; original commercial source retained. Conflict-marker scan and git diff --check passed. Primary web3000/API5000/analytics8000 returned200; temporary5001 stopped. See verification for connection-pool operational follow-up and preexisting security advisories. No staging/commit/push or other Git write occurred.
-
 Verification: typecheck passed; full lint passed (zero errors, four existing warnings); 576 controlled role/destination/markup/anchor assertions across 32 combinations passed; 12 controlled real-shell/browser checks passed at 1920/1440/1024/768/390, including scroll reachability, desktop/mobile parity, Enter/Tab/Escape/focus return, outside click, insights active state, failure/recovery, delayed account switching and logout. Existing notification/navigation and FORGE cumulative suites passed, including 360 navbar and 84 lifecycle/role contexts. Controlled identity/APIs are not authenticated acceptance. New screenshots are in ignored `tmp/navigation-review`.
 
 Build/environment limitations: an isolated frontend build reached the route table and exited 0 but emitted ENOSPC file/cache errors, so no clean production-build certification is claimed. Its cache-disabled retry was cancelled after lack of progress; only this task's generated isolated `.next` directory was removed after absolute-path/reparse-point checks. The existing developer-owned frontend build/output and processes were not removed or restarted. A fresh live multi-marketplace visual rerun timed out waiting for `/reuse` network-idle; older visual-results files are not counted as current evidence. Genuine authenticated marketplace/HAVEN Studio workflows remain untested without the approved demo configuration.
@@ -930,17 +937,33 @@ New recovery suite passed deadline/session stall/request stall/cancellation/fail
 Final recovery checks: lint zero errors/four existing warnings; all 22 anonymous/read-only integration checks passed, including database health and existing public marketplace routes.
 
 
+### 2026-12-19 — HAVEN needs and matching workspace GUI
 ## 2026-12-19 - Exchange Activity missing-style correction
 
+Refined `/dashboard/donations/needs` and `/dashboard/donations/matching` using the existing Organization Studio shell and teal/white tokens. Added responsive workspace headers, record-count summaries, compact labelled filters, clear-filter action, structured need cards with receipt progress and separate reservation quantities, marketplace opportunity cards, and expandable matching context/evidence. Retained need editing/private-document links, publication navigation, seller decisions, contribution links, native resource claim links, and all descriptive analytics. Counts use authorized loaded records; unavailable need counts render a dash. Profile completion remains separate from authenticity, and potential sale stock remains separate from allocation/receipt. No API, database, migration, payment, authentication or shared navigation contract changes.
 Read UX brief, applicable instructions, existing component/service/types and flow/security references. Root cause: exchange-* markup had no stylesheet. Added page-scoped existing-theme hero/summary/filter/record/timeline presentation, responsive tracks and focus states; branded mode names and visible browser-local provenance. Existing service, routes, filters, counts and lifecycle/actions unchanged. No HAVEN-owned styles/forms/navigation, business logic, API/DB, migrations or Git mutations.
 
+Verification: frontend typecheck passed; lint passed with four existing warnings outside the changed components. Authenticated Playwright acceptance (`tests/frontend/haven-management-ui.mjs`) passed with controlled organization, need, eligible-match and analytics-failure responses, real approved-account sign-in, and real operational API writes blocked. Checked search/reset, edit links, matching evidence and contribution navigation visibility, browser exceptions and horizontal overflow at 1920, 1440, 1024, 768 and 390 pixels. Desktop/mobile screenshots retained under ignored `.tmp/haven-management-*`. This verifies UI behavior, not hosted matching correctness or contribution execution. The initial sandboxed browser could not reach Auth; authorized network execution passed. Frontend production build passed (112 static pages generated; existing multiple-lockfile root warning).
 Five controlled populated widths (1920/1440/1024/768/390) and mode/lifecycle/timeline/reset/empty/invalid-date/action assertions passed with before/after screenshots. Seven shared account layouts (35 combinations plus profile edit), navigation576, shared notifications and cumulative FORGE render/contract cases passed. Typecheck passed; lint zero errors/four existing warnings. No production build (prior disk limit remains), no genuine authenticated acceptance without approved demo configuration. No service started/stopped; web3000 PID14448/API5000 PID7300/analytics8000 PID15364 all HTTP200 and remain available. [Changed files and evidence](docs/testing/EXCHANGE_ACTIVITY_LAYOUT_20261219.md).
+
+
+### 2026-12-19 — Matching analytics graphs and lower sections
 
 ## 2026-12-19 - HAVEN Resource matching presentation correction
 
+Replaced the matching page's shrinking SVG charts with a matching-only responsive bar presentation (`matching-chart.tsx`, `matching-analytics.css`). Labels, colored legends and exact values remain readable at mobile widths; expandable recorded-value tables preserve accessible data. Existing Organization Studio charts outside matching remain unchanged. Grouped the two heatmaps, added bounded keyboard-focusable scrolling to analytical tables, explicit empty category rows, funding estimate cards and a structured data-quality disclosure. Preserved all analytical series, ratios, definitions and alternatives, without altering API calculations or conflating sale stock, donations and receipts.
 Read UX brief, installed Next CSS guide, organization shell/needs/chart source, matching service/types and operational flow/security references. Removed HAVEN / DON-11 from the page header. Added matching-only scoped styles/structural classes for header, aligned filters, 46px refresh control, stock/need notices, marketplace result/empty panels, readable explanations, chart tables and heatmaps. No OrganizationShell/sidebar/context navigation, shared HAVEN CSS/chart implementation, API/SQL/Python matching/eligibility/decision rules changed. No Git mutation or migration.
 
+Checks: frontend typecheck and targeted ESLint passed. `tests/frontend/haven-matching-analytics-ui.mjs` passed with genuine approved-account authentication and controlled populated/empty/unavailable analytics responses: six charts, exact-value disclosure, funding estimates, quality disclosure and no document overflow at 1440/1024/768/390px; no browser exceptions or real operational writes. Screenshots in ignored `.tmp/haven-matching-analytics-*`. This is UI acceptance, not new hosted data or matching-algorithm validation. No migration, payment or Git write operations performed.
+
+Matching analytics GUI production verification: npm run build completed successfully (112 generated pages); existing multiple-lockfile warning retained. Web 3000, API 5000 and analytics 8000 returned HTTP 200; existing services left running for manual acceptance.
 New controlled real-page/OrganizationShell/HavenChart fixture suite passed five widths 1920/1440/1024/768/390 plus deduplication/search/refresh/seller-action/empty/API-error/analytics-failure cases; before/after captures saved. Calls and outer shell are mocked, no genuine authenticated acceptance without approved demo config. Navigation576 and cumulative FORGE render/contracts passed; typecheck passed, lint zero errors/four existing warnings. Prior production-build disk limit remains. No services started/stopped by this task. Latest web3000 PID1916/API5000 PID19084/analytics8000 PID15364 all HTTP200; web/API PIDs changed externally. [Changed files and evidence](docs/testing/HAVEN_MATCHING_LAYOUT_20261219.md).
+
+
+### 2026-12-19 — BE-DON-07/08 contributor acceptance correction
+## 2026-12-19 - HAVEN-wide layout and structure stabilization
+
+Corrected generic Studio redirects, added marketplace-specific contributor adapters/sidebar entries and server-scoped sources/lists/analytics, and resolved historical notification destinations from participant/source facts. Kept one account and authoritative HAVEN records, existing consent/allocation/payment/percentage contracts, all six demonstration needs and existing marketplace inventory. No migration or Git operation. API154 plus final19 read-only checks, contribution60, runtime rollback, Python168, authenticated five-workspace responsive browser and shared navigation regressions passed; detailed file/route inventory and limitations are in `docs/database/BE_DON_07_08_VERIFICATION.md`. Initial stopped local services were restored; temporary API5001 was removed. Final build/health evidence follows below.
 
 ## 2026-12-19 - HAVEN-wide layout and structure stabilization
 
@@ -968,7 +991,6 @@ New controlled real-page/OrganizationShell/HavenChart fixture suite passed five 
 ## 2026-12-19 - HAVEN-wide layout and structure stabilization
 
 Corrected generic Studio redirects, added marketplace-specific contributor adapters/sidebar entries and server-scoped sources/lists/analytics, and resolved historical notification destinations from participant/source facts. Kept one account and authoritative HAVEN records, existing consent/allocation/payment/percentage contracts, all six demonstration needs and existing marketplace inventory. No migration or Git operation. API154 plus final19 read-only checks, contribution60, runtime rollback, Python168, authenticated five-workspace responsive browser and shared navigation regressions passed; detailed file/route inventory and limitations are in `docs/database/BE_DON_07_08_VERIFICATION.md`. Initial stopped local services were restored; temporary API5001 was removed. Final build/health evidence follows below.
-
 Lead expanded scope to every HAVEN page. Read route tree, current source/services/types, UX brief, installed Next CSS guidance and flow/security references. Added shared HavenLayout plus three route layout adapters and a HAVEN-only stylesheet. Unified heading scales, compact discovery sections, workspace/mobile sidebar layout, form grids/fieldsets/filter alignment, card/metric/action spacing, document icon widths and internally scrollable readable chart tables. Fixed mobile resource drawer transition visibility, Tab containment, Escape/focus return and resize scroll unlock. Removed remaining internal DON-xx labels from user-facing headers. Corrected standard chart grouping (previously stacked unintentionally), retained explicit stacking and added single-observation line markers/keyboard table regions; data and backend/Python calculations unchanged. No routes, role rules, APIs, schema, grants, migrations, payments or operational data changed; Git read-only.
 
 New full audit: 22 routed component variants x5 widths=110 controlled browser cases, plus empty/error/category keyboard/resource preview/filter drawer interactions, all passed. Real components and prototype records with controlled private API/auth/outer shell, no genuine signed-in acceptance without approved test configuration. Chart geometry suite, matching six state groups, navigation576, notifications and cumulative FORGE render/contracts passed. Fresh public TROVE/RELAY/FORGE/HAVEN/HAVEN-needs smoke at5widths passed. Typecheck passed; lint zero errors/four existing warnings; diff check passed. Representative screenshots inspected and all110 captured. No production build: only0.12GiB disk free; earlier clean-build limitation remains, no unrelated cleanup. No application service managed in this group; web3000 PID1916/API5000 PID19084/analytics8000 PID15364 healthy HTTP200 and available. [Full route/file/evidence report](docs/testing/HAVEN_LAYOUT_AUDIT_20261219.md).
@@ -984,16 +1006,24 @@ Fixed shared avatar account-switch photo persistence: account-bound display stat
 An isolated current-source production build was started after disk space rose to1.56GiB. It uses tmp/shared-account-final-build-20261219 with only webpack caching disabled; actual app configuration/live .next and HAVEN sources are untouched. Final result follows in a separate entry. No Git mutation, DB migration or application service restart. Address archive remains prepared/unapplied. Authenticated persisted acceptance remains unavailable without approved demo configuration. [Handover and boundaries](docs/testing/SHARED_ACCOUNT_HANDOVER_20261219.md).
 
 
+## 2026-12-19 — TROVE-specific HAVEN contribution refinement
 ### Shared-account final build and preservation result (2026-12-19)
 
+TROVE now uses a six-tab contributor workspace with selected-listing physical offers, explicit seller-sponsored participation, own-product sponsored-sale history, scoped financial contributions and trusted payment return routing. The approved hosted migration is `20261219091415_haven_trove_sponsorship_participation`; no real inventory/payment changed during application or rollback tests. Recipient review, shared commercial/payment engines and RELAY/FORGE separation remain. Source, endpoints, academic/security evidence, manual dataset and exact verification are in [the refinement report](docs/database/TROVE_HAVEN_CONTRIBUTION_REFINEMENT.md). BE-DON-09 receipt/handover remains later.
 Isolated production build completed with exit0: optimized webpack compilation, TypeScript,107 static pages, optimization and traces all succeeded. Only the expected multiple-lockfile/workspace-root warning; no ENOSPC/write/compile errors. Cache disabled only in tmp/shared-account-final-build-20261219; actual next.config.ts, live .next and services untouched. All473 current frontend source files equal the built snapshot. This supersedes the earlier isolated clean-build limitation for the explicitly tested cache-disabled copy; no default cache-enabled live-directory build claimed. Current free disk about0.94GiB. Final machine-readable evidence: tmp/shared-account-interactions/final-verification.json.
 
+Final refinement verification: API Release build zero errors/warnings; frontend typecheck and production build passed (117 pages), lint zero errors/four existing warnings; Python169, TROVE API79 plus alias rejection, broader API154, completed-reference preview26, policy62, workspace31 and fake-provider transport21 passed. Native/TROVE restricted-runtime transaction fixtures rolled back. Final TROVE authenticated browser (five widths) and paced five-workspace browser (TROVE, both RELAY roles, both FORGE roles; three widths) passed with business writes intercepted. Approved migration applied once; no real payment/refund or inventory mutation. Source43 encoding/conflict/migration-copy scan passed; no Git command. Web3000 PID3764/API5000 PID6972/analytics8000 PID10452 healthy and available for lead acceptance. See refinement report for precise limits.
 Final typecheck/changed-file ESLint passed; full lint zero errors/four existing warnings; diff check passed. HAVEN83-file source hash remains exactly1cbe647bd6c0d42a3e0540274dffa34da699d36b1dbcb0a4ca4e8137140cc529. Sidebar untouched, deferred to Zeeshan for approval/implementation, not blocking shared development. No Git mutations or database/migration writes. Web3000 PID1916/API5000 PID19084/analytics8000 PID15364 each returnedHTTP200. All test browsers/build workers finished, no additional application listener. [Final shared-account handover](docs/testing/SHARED_ACCOUNT_HANDOVER_20261219.md).
+
+
+## 2026-12-19 — RELAY–HAVEN refinement (approved migrations applied)
 
 ## Shared review relationship correction (2026-12-19)
 
+Professional/community RELAY now have separate listing-specific contributor workspaces, fixed scoped API aliases, condition/ownership consent, history/notification targeting and authorized descriptive analytics. Existing shared commerce/payments and the uncommitted TROVE implementation are preserved. Both separately approved migrations are applied: `20261219145425_haven_relay_sponsorship_participation` and `20261219145940_haven_relay_consent_argument_fix`. Community allocation retains quantity=1; professional/community allocation and sponsorship consent, commercial reservation, simulated funding and exact release passed restricted-runtime rollback tests. The correction qualifies the requested-quantity argument; signatures and permissions are unchanged. No genuine payment, receipt or inventory edit was performed. See [scope, exact SQL, tests and limitations](docs/database/RELAY_HAVEN_CONTRIBUTION_REFINEMENT.md).
 Implemented shared review semantics from persisted assignment/order relationships with authorized names, actual task/item titles, accessible stars, text/date/status/record links and contextual TROVE management navigation. Fresh API build and70 hosted read-only/virtual-fixture checks;60 controlled populated responsive review captures;35 seven-page layout cases;13 render cases;11 interaction groups;576 navigation checks;22 updated-API anonymous/read-only checks; typecheck and lint passed (four existing warnings). No authenticated persisted account acceptance or new frontend production build claimed. HAVEN83-file hash unchanged; sidebar deferred to Zeeshan. No migration/Git mutation. [Evidence and limitations](docs/testing/SHARED_REVIEW_SEMANTICS_20261219.md).
 
+RELAY refinement pre-migration evidence: final API build zero errors/warnings; frontend typecheck/build117 pages and lint0 errors/same4 warnings; Python171; policy62; shared fake-provider21; workspace/return/read-only row-lock36; authenticated RELAY read/preview72; professional allocation rollback passed. Final real professional/community browser5 widths, TROVE browser5 widths and paced five-workspace regression passed; TROVE rollback passed. All six original published needs preserved; zero rollback listings remain. Community allocation exposed the original quantity=1 conflict and awaits exact RELAY migration approval; staged consent/community SQL must pass after application before completion. Standard web3000 PID18312/API5000 PID6816/analytics8000 PID2656 all healthy; temporary5001 stopped. No Git operation, migration application or real payment/refund.
 Final review follow-up services: web3000 PID1728, API5000 PID2308, analytics8000 PID15364, allHTTP200; left available for manual acceptance. API refreshed to current source, stopped web restored after Next startup retry; no dependency upgrade performed. Navigation12 browser groups passed after web restoration. Fresh review follow-up checks and limitations are recorded in the review semantics report.
 
 ## 2026-12-19 â€” TROVE-specific HAVEN contribution refinement
@@ -1016,6 +1046,7 @@ Final review follow-up services: web3000 PID1728, API5000 PID2308, analytics8000
 
 RELAY post-application acceptance: both separately approved exact migrations `20261219145425` and `20261219145940` applied through Supabase MCP. The consent correction qualifies requested quantity after deeper rollback testing exposed SQL column/argument ambiguity. Professional and community allocation, participation guards/projections, reservation/order/need-hold and simulated funding synchronization passed with all fixture records rolled back; TROVE rollback regression passed again. Authenticated API80 passed. Community browser passed five widths; professional retry passed five widths, real consent dialog, physical/direct-money previews and zero-default policy after two concurrent matching409s then200. The initial professional timeout and database SSL transport instability are recorded in the full report, not hidden. Hosted checks confirmed private function ACLs, all six original needs unchanged and zero rollback listings. Source scan60 passed and migration copies are identical. API/web/analytics builds and earlier Python171/policy62/provider21/workspace36 checks remain valid; no application source changed after those checks. Web3000 PID18312/API5000 PID6816/analytics8000 PID2656 health200, left available. No Git operation, genuine payment/refund, receipt or persistent demo inventory change. Negotiated-reservation-to-sponsorship conversion remains an unsupported shared commerce boundary, explicitly documented.
 
+RELAY post-application acceptance: both separately approved exact migrations `20261219145425` and `20261219145940` applied through Supabase MCP. The consent correction qualifies requested quantity after deeper rollback testing exposed SQL column/argument ambiguity. Professional and community allocation, participation guards/projections, reservation/order/need-hold and simulated funding synchronization passed with all fixture records rolled back; TROVE rollback regression passed again. Authenticated API80 passed. Community browser passed five widths; professional retry passed five widths, real consent dialog, physical/direct-money previews and zero-default policy after two concurrent matching409s then200. The initial professional timeout and database SSL transport instability are recorded in the full report, not hidden. Hosted checks confirmed private function ACLs, all six original needs unchanged and zero rollback listings. Source scan60 passed and migration copies are identical. API/web/analytics builds and earlier Python171/policy62/provider21/workspace36 checks remain valid; no application source changed after those checks. Web3000 PID18312/API5000 PID6816/analytics8000 PID2656 health200, left available. No Git operation, genuine payment/refund, receipt or persistent demo inventory change. Negotiated-reservation-to-sponsorship conversion remains an unsupported shared commerce boundary, explicitly documented.
 ## Approved HAVEN / shared-account integration (2026-12-19)
 
 Reconciled16 working-tree text conflicts against HEAD840a405 without Git writes/index resolution. Approved OrganizationShell/workspace CSS/navigation state preserved; neutral shared account navigation retained; legacy HAVEN wrapper restricted. Restored existing startup registrations. API/typecheck/isolated production build passed (118 static pages;509 matching frontend source files),172 Python tests,70 read-only backend checks,55 controlled HAVEN layouts,35 shared layouts,60 review layouts,20 real guest marketplace responsive cases,13 navigation browser groups,576 navigation checks,360 FORGE shared-shell cases and11 profile/privacy groups passed. Lint zero errors/six existing warnings. Authenticated automated acceptance UNVERIFIED per lead; manual checks assigned to lead. No migrations, dependency changes, real business writes or payments. Existing supplied need remains published/version1 and integrated analytics returns1 active need.16 index entries need lead review/staging; services left available. [Full file inventory, artifacts, limits and manual checklist](docs/testing/SHARED_HAVEN_INTEGRATION_20261219.md).
@@ -1043,6 +1074,8 @@ Confirmed and fixed shared My Activity publication-filter mismatch using persist
 
 A restored frontend had been launched inside the tool network sandbox. Direct Node Supabase JWKS fetch failed EACCES there and returned200 outside it. Therefore healthy local web/API endpoints did not establish signed-in page availability. The protected-route503 correctly refused to bypass failed identity verification. Identified frontend7328 was restarted outside the sandbox with approval; no auth code, cookies, secrets or permissions were changed. PowerShell Stop-Process failed; the checked process was stopped via taskkill. An initial replacement detected the existing server and exited; final replacement listens on3000. Guest HAVEN now redirects307 to login as expected, without retryable fetch error; API5000 and analytics8000 remain200. Authenticated user reload is still required and unverified here. Future frontend restores requiring external auth must use the approved network-capable process context.
 
+
+## 2026-12-19 — TROVE / RELAY / HAVEN merge resolution
 
 ## 2026-12-19 BE-SHR-04/05 implementation paused at hosted preflight
 
@@ -1090,12 +1123,120 @@ Latest evidence: docs/testing/HAVEN_MATCHING_RECOVERY_20261220.md. Session-pool 
 
 ## 2026-12-19 â€” TROVE / RELAY / HAVEN merge resolution
 
+
 All 53 conflicted file contents are reconciled with shared-account main changes while preserving completed contributor isolation, consent, allocation, financial, history and analytical contracts. No migration or genuine marketplace record changed; Git staging remains with the lead. [File inventory, verification and acceptance limits](docs/testing/TROVE_RELAY_HAVEN_MERGE_20261219.md).
 
 Merge verification completion: API build0 warnings/errors; typecheck/build118 pages; lint0 errors/same4 warnings; Python175; contribution policy62; intercepted payment21; shared account SQL76; isolation/returns/locking36; all TROVE/RELAY rollback suites passed. Navigation/request recovery and controlled/guest/authenticated-chart browser suites passed. Final additional live read matrix remains partial:45 authenticated assertions plus5 anonymous denials passed; account2 shared profile returned503 on3 attempts with Npgsql connection authentication timeouts, leaving4 subsequent shared reads unrun. This transport blocker prevents a complete live acceptance claim. No conflict markers remain; git diff --check passed; index deliberately untouched. See the merge report for all53 files and current service status.
 
 Final service probe: web3000 PID10488, API5000 PID17456 and analytics8000 PID20284 remain running. Web/API/analytics health200; API database health unavailable during the reported hosted connection outage. No additional service restart or database change attempted to conceal the blocker.
 
+
+## 2026-12-19 — FORGE–HAVEN Task 3
+
+Implemented FORGE Task 3 within HAVEN plus minimal existing FORGE navigation/workroom/legend integration. Existing policies, completed-assignment eligibility and shared payment infrastructure were reused without migrations. Publisher/solver studios now provide searchable needs, explicit independent financial procedures, scoped histories and descriptive Python analytics, with recipient compensation privacy and responsive visual acceptance. Full evidence and limitations are recorded in the refinement report. [Implementation, verification and manual acceptance](docs/database/FORGE_HAVEN_CONTRIBUTION_REFINEMENT.md).
+
+Task3 final acceptance: API build0 warnings/errors; frontend typecheck/build118 pages passed; lint0 errors/same4 warnings; Python180; policy63; fake-provider21; workspace36; account27; recipient/privacy29 and recovered persistence audit4 passed. Responsive browser coverage completed across both studios and five widths, plus19 final older-history notification-link assertions. All temporary financial fixtures removed; no migrations or genuine payments. Final web3000 PID17204, API5000 PID12068 and analytics8000 PID13896 remain available; all four final health probes including database returned200. Intermittent hosted transport blocked an uninterrupted full live rerun; genuine provider acceptance remains the lead manual test. See the refinement report for precise evidence and limits.
+
+
+## 2026-12-20 - HAVEN BE-DON-09/10 implementation checkpoint
+
+Participant-scoped handover, partial receipt, net stock release and descriptive impact analytics now use persisted SQL/API/Python/UI contracts. Receipt is recipient-confirmed and separate from dispatch, allocation, sponsorship funding and Sandbox money. Preserve source ownership, professional/community isolation, private arrangements, exact idempotent quantities and the existing shared payment/shipping engines. Approved migrations 20261219190903 and 20261219192431 are applied; do not replay preparation SQL. The latter protects the meaning of earlier receipts after partial cancellation.
+
+[Implementation, schema, formulas, tests and limits](docs/database/BE_DON_09_10_VERIFICATION.md). [Final manual acceptance reference](docs/testing/HAVEN_FINAL_ACCEPTANCE_CHECKLIST.md).
+
+
+### 2026-12-20 - BE-DON-09/10 final resumed checks
+
+191 Python tests passed; combined browser123 and additional donor/public48 assertions passed, including all five widths. Final API build and frontend typecheck/lint/production build passed (four existing lint warnings; installed Next.js security advisory remains). Unauthenticated private reads denied401 and public impact field allowlist passed. All six existing demo needs remain published/readable. All services healthy3000/5000/8000. No Git operations. Supabase administrative tools unavailable: exact bounded fixture cleanup and subsequent empty-organization acceptance remain pending; do not declare full live acceptance or treat temporary receipts as real impact. See docs/testing/HAVEN_FINAL_ACCEPTANCE_CHECKLIST.md.
+
+
+### 2026-12-20 - BE-DON-09/10 cleanup accepted
+
+Supabase MCP connectivity restored and verified. Exact two test needs/resources, dependent claims/allocations/handovers, two receipt events, six native matches, test history/notices and one temporary organization/profile/membership removed after rollback rehearsals. All non-fixture rows across111 app tables matched before/after each committed transaction; six skill.learn1603 demonstration needs remain published. Full-schema fixture-reference scan zero; inventory/allocation checks zero violations; public receipt impact counts zero. Genuine empty/populated API states and104 post-cleanup responsive browser assertions passed. First supplemental browser GET timed out on existing Npgsql transport; full bounded GET-only rerun passed. RLS/private grants unchanged. Services healthy3000/5000/8000 at01:23PKT; no migration/payment/Git operations. No cleanup blockers. See docs/testing/HAVEN_FINAL_ACCEPTANCE_CHECKLIST.md.
+
+
+## 2026-12-20 - HAVEN need authoring/discovery presentation
+
+Optional private supporting documents can be selected and previewed before saving; Publish uses direct publication and Save draft remains optional. Upload retries retain the acknowledged saved identity. Scoped layouts and chart/table presentation preserve all seven existing chart SVGs exactly. See docs/testing/HAVEN_NEED_UI_REFINEMENT_20261220.md for executed checks, controlled owner API coverage, source scope and final service status. No database records, migrations, payments or Git operations were involved.
+
+
+## 2026-12-20 - TROVE matched HAVEN needs UI
+
+Polished the matched contributor page within its existing Seller Center shell. Cards separate need/product/evidence/actions; matching data now loads independently so a failed ancillary activity feed cannot erase real opportunities. Real read-only acceptance displays seven owned opportunities. Existing contribution gating, fingerprints, stock/consent rules and financial infrastructure remain. Verification evidence and limits: docs/testing/TROVE_HAVEN_MATCHED_UI_20261220.md. No Git or database operations.
+
+
+## 2026-12-20 - Community RELAY HAVEN acceptance
+
+Published one explicitly disclosed community ThinkPad demonstration through owner-authorized APIs, retaining all 40 TROVE products, shop and permissions and the genuine eight-unit HAVEN-DEMO-04 need. RELAY matched UI follows TROVE presentation; community action isolation corrected in the HAVEN matching projection/card. Builds, lint, matching and responsive evidence are recorded in the linked report. No migration, payment or Git operation. [Evidence and coverage limits](docs/testing/HAVEN_COMMUNITY_DEMO_ACCEPTANCE_20261220.md).
+
+
+## 2026-12-20 - Contributor-safe HAVEN matching navigation
+
+Community My Listings now provides View Matched HAVEN Needs for active/available personal listings. Public need details preserve an allowlisted contributor workspace/listing/opportunity and return to community, professional RELAY, TROVE or donor matching; organization management remains protected. API ownership/mode guards, notifications, matching scores, analytical formulas, records and payments are unchanged. [Root cause, changed files and verification](docs/testing/HAVEN_COMMUNITY_MATCHING_NAVIGATION_20261220.md).
+
+
+## 2026-12-20 — HAVEN premium presentation refinement
+
+Frontend-only HAVEN premium refinement resolves UUID specification headings through existing public category/custom-attribute metadata, adds shared readable evidence/specification components, reorganizes organization matching cards and polishes needs/resources/contribution summaries. Existing contributor navigation and backend business rules are preserved. Detailed checks, screenshots and live-versus-controlled coverage are recorded in `docs/testing/HAVEN_PREMIUM_UI_UX_REFINEMENT.md`. No Git operations, migrations, donations, claims, allocations or payments were performed.
+
+## 2026-12-20 — autonomous final HAVEN acceptance
+
+Preserved premium UI work and corrected completed-claim filtering, handover references/branding and impact enum labels. Corrected the contributor regression to enforce unavailable FORGE roles403. API session-pool exhaustion was recovered by restarting only the task-owned API with a process-local transaction-pool override. Actual temporary organization/donor browser offer14/approval12/receipt8, four-way replay, cancel-unreceived4, second receipt12 and SQL-to-Python40%/100% analytics passed. All exact fixtures, unpaid intent, receipts/history/notices and organization were removed through guarded rehearsal/commit; six demo needs and permanent laptop fingerprints remained unchanged.
+
+API build, typecheck, lint (4 prior warnings), frozen533-file production build119 pages,191 Python tests, restricted rollback suites,165 contributor checks,32 FORGE reads,26 real TROVE previews,63 policy/36 workspace/21 fake-payment contracts and targeted shared frontend regressions passed. Actual populated/empty responsive analytics and role-safe browser flows passed with documented retries/harness corrections. Provider-originated/genuine physical/recipient consent and deployment dependency/configuration acceptance remain lead operations. No migration, payment, Git or dependency operation. Full results: [HAVEN_AUTONOMOUS_FINAL_ACCEPTANCE.md](docs/testing/HAVEN_AUTONOMOUS_FINAL_ACCEPTANCE.md); the companion flaws report is also requested in CONFLUMIX-DEMO.
+
+### 2026-12-20 — requested HAVEN acceptance continuation
+
+Requested continuation found and corrected the omitted Organization Contributions Studio gate, residual raw financial status/assignment references and cramped sponsorship address/dialog presentation. Reused OrganizationGate and existing theme; added accessible dialog title and recipient-specific copy. Updated the controlled FORGE recipient fixture to supply eligible organization state. All new live checks are read-only; quote/recipient/financial populations are browser-only controlled responses, with no persistent record or payment mutation. Final evidence is in the acceptance report continuation.
+
+Final continuation: frontend typecheck/lint and unchanged production-build retry passed (119 pages,533 matching source files). Documented Next security notice remains an upgrade/deployment issue; no framework upgrade. Final recipient18/community7/API15 checks and both FORGE recipient privacy runs passed; primary54 assertions preceded a documented unchanged-RELAY replay timeout. Services3000/5000/8000 healthy; no new persistent fixture or payment.
+
+
+### 2026-12-20 — Organization Studio analytical and interface correction
+
+Urgent Studio correction: restored absent Python8000; recovered local API DB connection through existing process-only transaction-pool launch, restored web after grouped-launcher exit; refined Claims/Contributions and friendly need/matching/impact errors. No Git, migration, payment or business write. See the exact evidence and owner-auth limitations. [Evidence and screenshots](docs/testing/ORG_STUDIO_ANALYTICS_UI_CORRECTION_20261220.md).
+
+Final Studio correction result: production build exits0 (119 pages),191 Python tests,159 paced authenticated assertions and89 browser checks pass. Latest `/health/db` returned503 again after three200 monitoring rounds; retain the intermittent shared DB transport failure as an unresolved blocker. All ports remain occupied by identified CONFLUMIX services. No shared runtime source or hosted setting was altered.
+
+
+### 2026-12-20 — Database connectivity stabilization
+
+Confirmed via Supavisor logs337 session-limit15 rejections. The prior PowerShell DbConnectionStringBuilder property assignment did not apply overrides; API actually used session5432/default pool100. Explicit setter/getter launcher now bounds local client pool4/min0/idle30, wired into root dev API foreground command. Original endpoint/TLS/role and secrets unchanged.13startup assertions,3cancellation cleanups and46/46 real requests over364.39s pass; additional6parallel health reads pass. Provider follow-up error count0. No domain source/DB/payment/Git/deployment change. Initial reset and rejected6543 probe retained in evidence. [Evidence and shared-owner handover](docs/testing/DATABASE_CONNECTIVITY_STABILIZATION_20261220.md).
+
+
+### 2026-12-20 — Sponsorship participation button correction
+
+Corrected TROVE/professional RELAY sponsorship confirmation row-lock RLS context ordering and shared dialog feedback. Targeted evidence, temporary fixture cleanup, screenshots and manual retest are in [the report](docs/testing/HAVEN_SPONSORSHIP_PARTICIPATION_FIX_20261220.md). No genuine participation, checkout or donation was submitted.
+
+
+### 2026-12-20 — Personal contribution history presentation
+
+Refined the personal contribution history interface, genuine summaries, financial filters and responsive states; 19 browser checks, typecheck and lint passed. No persisted records or payment handlers changed. [Report and screenshots](docs/testing/HAVEN_PERSONAL_HISTORY_UI_20261220.md).
+
+
+### 2026-12-20 — Organization sponsorship card presentation
+
+Refined the highlighted Organization Studio sponsorship card; 22 browser assertions, typecheck and lint passed. Recipient rendering used controlled browser data with all business mutations blocked. [Report](docs/testing/HAVEN_ORGANIZATION_SPONSOR_CARD_UI_20261220.md).
+
+
+### 2026-12-21 - Shared address / HAVEN delivery consent correction
+
+Shared address / HAVEN consent targeted correction completed. Settings now exposes the existing address manager; Add opens immediately, real shared CRUD/default persistence is preserved, and validated return navigation reopens the original sponsorship without automatic selection/consent. Archived address approval lookup fixed. API build/typecheck/lint and targeted API/browser checks passed; exact temporary addresses cleaned. Original A7609F56 remains Requested/version 1. No migrations/payments/Git. Services 3000/5000/8000 healthy. Changed files, test boundaries, screenshots and Faria handover: [final report](docs/testing/SHARED_ADDRESS_HAVEN_FIX_20261221.md).
+
+
+### 2026-12-21 - Public HAVEN need detail presentation
+
+Public need details now use a wider summary, consistent quantity cards, desktop requirements/contribution columns and responsive phone stacking. Chart shapes/data, contribution routes and owner authorization are retained. Typecheck, targeted ESLint and live five-width public browser review passed. No mutations or Git operations. [Evidence](docs/testing/HAVEN_PUBLIC_NEED_UI_20261221.md).
+
+
+### 2026-12-21 - HAVEN financial payment correction
+
+Targeted HAVEN financial correction verified: no-tracker verification returns an explicit conflict; checkout errors/loading and duplicate protection are visible; tracker persistence survives browser cancellation where possible; known pending tracker recovery remains provider-authoritative. Both original PKR 100 rows remain unchanged and unresolved; neither is safe for a new checkout. Exact Phase B A7609F56 verified via provider at PKR 54,999. API build/typecheck/lint/isolated production build and targeted checks passed. No new genuine payment/refund/migration/Git. [Full report](docs/testing/HAVEN_FINANCIAL_PAYMENT_FINAL_CORRECTION.md).
+
+
+### 2026-12-21 - Confirmed Safepay metadata initialization fix
+
+The provider initialization cause is now confirmed and corrected: unsupported metadata keys. Real corrected setup returned 201 and an unpaid hosted URL. Existing unresolved contributions were not reset. [Follow-up evidence](docs/testing/HAVEN_FINANCIAL_PROVIDER_METADATA_FIX_20261221.md).
 
 ## Shared/HAVEN content reconciliation - 2026-12-20
 

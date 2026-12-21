@@ -1,0 +1,131 @@
+{
+  "checks": [
+    {
+      "route": "claims",
+      "width": 1920,
+      "overflow": false
+    },
+    {
+      "route": "claims",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "route": "claims",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "route": "claims",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "route": "claims",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "route": "contributions",
+      "width": 1920,
+      "overflow": false
+    },
+    {
+      "route": "contributions",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "route": "contributions",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "route": "contributions",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "route": "contributions",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "state": "populated",
+      "route": "claims",
+      "width": 1920,
+      "overflow": false
+    },
+    {
+      "state": "populated",
+      "route": "claims",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "state": "populated",
+      "route": "claims",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "state": "populated",
+      "route": "claims",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "state": "populated",
+      "route": "claims",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "filterRecovery": true
+    },
+    {
+      "state": "populated",
+      "route": "contributions",
+      "width": 1920,
+      "overflow": false
+    },
+    {
+      "state": "populated",
+      "route": "contributions",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "state": "populated",
+      "route": "contributions",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "state": "populated",
+      "route": "contributions",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "state": "populated",
+      "route": "contributions",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "contributionFilterRecovery": true
+    },
+    {
+      "friendlyFailure": true
+    },
+    {
+      "retryRecovery": true
+    },
+    {
+      "loading": true
+    }
+  ],
+  "errors": [],
+  "coverage": "Approved primary session. Organization gate, empty copied API responses, populated data, and final analytical response states are controlled browser fixtures. Real authenticated pipeline verified independently in pipeline-final.json. Original-owner sign-in unavailable."
+}

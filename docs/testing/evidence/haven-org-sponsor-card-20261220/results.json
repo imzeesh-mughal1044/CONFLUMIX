@@ -1,0 +1,29 @@
+{
+  "checks": [
+    "Actual ordinary account remains outside organization contributions",
+    "Singular item label and clear card title",
+    "Delivery consent is the teal primary action",
+    "No page overflow 1920",
+    "No card overflow 1920",
+    "44px primary button 1920",
+    "No page overflow 1440",
+    "No card overflow 1440",
+    "44px primary button 1440",
+    "No page overflow 1024",
+    "No card overflow 1024",
+    "44px primary button 1024",
+    "No page overflow 768",
+    "No card overflow 768",
+    "44px primary button 768",
+    "No page overflow 390",
+    "No card overflow 390",
+    "44px primary button 390",
+    "View need destination preserved",
+    "View product destination preserved",
+    "Delivery dialog retains explicit address/consent checks",
+    "No browser runtime errors"
+  ],
+  "errors": [],
+  "controlledOrganizationAndRequest": true,
+  "persistedMutations": 0
+}

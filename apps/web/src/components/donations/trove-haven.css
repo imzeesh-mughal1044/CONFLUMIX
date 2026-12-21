@@ -1,3 +1,79 @@
 .trove-haven{min-width:0}.trove-match-filters{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin:20px 0}.trove-match-filters label,.trove-consent-panel>label{display:grid;gap:8px;font-size:13px;color:#526365}.trove-haven :is(input,select){width:100%;min-height:44px;border:1px solid #bdcccc;border-radius:8px;padding:10px;background:white}.trove-opportunities{display:grid;gap:22px}.trove-opportunity{margin:0;padding:26px}.trove-opportunity>header{display:flex;justify-content:space-between;align-items:start;gap:20px}.trove-opportunity h3{font-size:21px;line-height:1.5;margin:10px 0}.trove-opportunity p{font-size:13px;color:#526365;line-height:1.8}.trove-score{background:#e2f0f0;color:#0b5d63;border-radius:10px;padding:14px;font-size:25px;white-space:nowrap}.trove-score small{display:block;font-size:10px;font-weight:400}.trove-need-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0}.trove-need-facts dt{font-size:11px;color:#718083}.trove-need-facts dd{font-size:13px;margin:7px 0;overflow-wrap:anywhere}.trove-match-product{display:flex;gap:20px;padding:20px;background:#f4f8f8;border-radius:12px;margin:20px 0}.trove-match-product img{object-fit:contain;border-radius:8px;background:#fff;width:112px;height:112px}.trove-match-product h4{font-size:17px;margin:6px 0 12px}.trove-match-product small{display:block;font-size:12px;margin-top:6px;color:#526365}.trove-image-placeholder{display:grid;place-items:center;width:112px;min-width:70px;color:#718083;font-size:12px;text-align:center}.trove-opportunity summary{cursor:pointer;min-height:44px;color:#0b5d63;font-size:13px;padding-block:12px}.trove-opportunity details{font-size:13px;line-height:1.7;margin-bottom:16px}.trove-opportunity details ul{padding-left:20px}.trove-opportunity .haven-actions{border-top:1px solid #e5eded;padding-top:18px}.trove-opportunity button,.trove-consent-panel button{border:1px solid #c4d5d5;background:white;color:#0b5d63;border-radius:8px;padding:10px 14px;min-height:44px;font-size:12px;cursor:pointer}.trove-opportunity button:disabled{opacity:.5}.trove-availability-note{border-left:3px solid #c6a257;padding-left:12px}.trove-consent-panel{position:fixed;z-index:100;margin:auto;max-width:640px;width:calc(100% - 32px);max-height:85dvh;overflow:auto;border:1px solid #bdcccc}.trove-consent-panel>label{margin:18px 0}.trove-consent-panel .haven-consent{display:flex;align-items:flex-start}.trove-consent-panel input[type=checkbox]{width:20px;min-height:20px;margin-top:3px}.trove-donation-form{scroll-margin-top:100px}.trove-haven .haven-management-stats{margin-top:24px}.trove-haven .haven-panel{overflow-wrap:anywhere}@media(max-width:700px){.trove-match-filters,.trove-need-facts{grid-template-columns:1fr}.trove-opportunity{padding:18px}.trove-opportunity>header{flex-direction:column}.trove-score{font-size:20px}.trove-match-product{padding:14px;gap:12px;align-items:start}.trove-match-product img{width:72px;height:72px}.trove-match-product h4{font-size:15px}}
 
 .trove-consent-panel::backdrop{background:#14201f77}.trove-haven .haven-management-stats article{min-width:0}.trove-haven :focus-visible{outline:2px solid #0b5d63;outline-offset:3px}
+/* Matched Needs: scoped to the TROVE seller workspace and this active tab. */
+.trove-haven--matched{max-width:1480px;padding:32px clamp(20px,3vw,40px) 64px;color:var(--text,#14201F)}
+.trove-haven--matched .haven-contributor-header{align-items:flex-start;margin-bottom:26px;gap:24px}
+.trove-haven--matched .haven-contributor-header h1{font-size:clamp(28px,2.8vw,36px);line-height:1.2;margin-block:10px 12px;letter-spacing:-.035em}
+.trove-haven--matched .haven-contributor-header p:last-child{max-width:68ch;font-size:14px;line-height:1.75}
+.trove-manage-listings{display:inline-flex;align-items:center;gap:9px;white-space:nowrap}
+.trove-haven--matched .trove-manage-listings{margin-top:28px;padding:11px 14px;min-height:44px;border:1px solid var(--border,#DDE4E5);border-radius:8px;background:var(--surface,#fff);font-size:13px;font-weight:600;color:var(--brand,#0B5D63)}
+.trove-haven--matched .haven-contributor-tabs{gap:4px;padding:8px;margin-bottom:32px;border:1px solid var(--border,#DDE4E5);border-radius:12px;background:var(--surface,#fff)}
+.trove-haven--matched .haven-contributor-tabs a{padding:10px 12px;font-size:12px;line-height:1.5}
+.trove-haven--matched .haven-contributor-tabs a[aria-current=page]{border-color:transparent;box-shadow:inset 0 -2px var(--brand,#0B5D63)}
+.trove-matched{min-width:0}
+.trove-matched-heading{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-bottom:22px}
+.trove-matched-heading .section-kicker{font-size:11px;letter-spacing:.1em;color:var(--brand,#0B5D63);margin-bottom:8px}
+.trove-matched-heading h2{font-size:clamp(22px,2vw,27px);line-height:1.35;letter-spacing:-.025em;margin:0 0 9px}
+.trove-matched-heading p:last-child{max-width:72ch;font-size:14px;line-height:1.7;color:var(--text-secondary,#526365)}
+.trove-matched-heading>button{flex-shrink:0;font-size:13px}
+.trove-haven--matched .trove-match-filters{grid-template-columns:minmax(0,1fr) minmax(190px,260px) auto;gap:20px;align-items:end;padding:20px 22px;margin:0;border:1px solid var(--border,#DDE4E5);border-radius:12px;background:var(--surface,#fff)}
+.trove-haven--matched .trove-match-filters label{gap:9px;font-size:12px;font-weight:600;color:var(--text-secondary,#526365);min-width:0}
+.trove-haven--matched .trove-match-filters :is(input,select){border-color:var(--border,#DDE4E5);font-size:14px;color:var(--text,#14201F);font-weight:400;border-radius:8px;min-height:46px}
+.trove-match-search{position:relative;min-width:0}.trove-match-search>svg{position:absolute;top:14px;left:13px;color:var(--text-secondary,#526365);pointer-events:none}
+.trove-haven--matched .trove-match-search input{padding-left:40px}
+.trove-clear-filters,.trove-feed-notice button,.trove-match-empty button{border:1px solid var(--border,#DDE4E5);background:var(--surface,#fff);color:var(--brand,#0B5D63);border-radius:8px;min-height:44px;padding:10px 14px;font:inherit;font-size:13px;cursor:pointer}
+.trove-match-results{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:22px 0 16px;font-size:13px;color:var(--text-secondary,#526365)}
+.trove-match-results strong{color:var(--text,#14201F);font-weight:600}.trove-match-results>span{display:inline-flex;align-items:center;gap:8px;font-size:12px}
+.trove-feed-notice{padding:13px 16px;margin-bottom:18px;border:1px solid var(--border,#DDE4E5);border-left:3px solid var(--accent,#FF6B2C);border-radius:8px;background:var(--surface,#fff);font-size:13px;line-height:1.7;color:var(--text-secondary,#526365)}
+.trove-feed-notice button{margin-left:8px;padding:4px 12px}
+.trove-haven--matched .trove-opportunities{gap:24px}
+.trove-haven--matched .trove-opportunity{padding:0;overflow:hidden;border:1px solid var(--border,#DDE4E5);border-radius:14px;background:var(--surface,#fff);box-shadow:0 3px 12px #14201f04}
+.trove-haven--matched .trove-opportunity>header{padding:24px 26px 20px;border-bottom:1px solid var(--border,#DDE4E5);gap:24px}
+.trove-opportunity>header>div{min-width:0}
+.trove-haven--matched .trove-match-status{display:inline-flex;align-items:center;min-height:26px;padding:4px 9px;border-radius:5px;background:var(--brand-light,#E2F0F0);color:var(--brand,#0B5D63);font-size:11px;font-weight:600;line-height:1.5}
+.trove-haven--matched .trove-opportunity--unavailable .trove-match-status{background:var(--page,#F3F6F6);color:var(--text-secondary,#526365)}
+.trove-haven--matched .trove-opportunity h3{font-size:20px;line-height:1.4;margin:12px 0 9px;letter-spacing:-.02em;max-width:62ch;overflow-wrap:anywhere}
+.trove-haven--matched .trove-opportunity-organization{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;font-size:13px}
+.trove-opportunity-organization>span{font-size:12px;color:var(--text-secondary,#526365)}
+.trove-haven--matched .trove-score{display:block;padding:14px 16px;min-width:118px;flex-shrink:0;text-align:center;font-size:25px;line-height:1.2;letter-spacing:-.025em;border:1px solid #d1e5e5;border-radius:10px;background:var(--brand-light,#E2F0F0)}
+.trove-haven--matched .trove-score small{font-size:11px;line-height:1.5;margin-top:5px;letter-spacing:0}
+.trove-opportunity-body{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,1fr);gap:28px;padding:24px 26px;align-items:start}
+.trove-match-need{min-width:0}.trove-haven--matched .trove-need-description{font-size:13px;line-height:1.85;color:var(--text-secondary,#526365)}
+.trove-haven--matched .trove-need-facts{gap:16px 24px;margin:20px 0 0}
+.trove-haven--matched .trove-need-facts>div{padding-top:12px;border-top:1px solid var(--border,#DDE4E5);min-width:0}
+.trove-haven--matched .trove-need-facts dt{font-size:11px;line-height:1.5;color:var(--text-secondary,#526365)}
+.trove-haven--matched .trove-need-facts dd{font-size:13px;line-height:1.7;margin:6px 0 0;color:var(--text,#14201F)}
+.trove-haven--matched .trove-match-product{display:block;min-width:0;padding:18px;margin:0;border:1px solid var(--border,#DDE4E5);border-radius:10px;background:var(--page,#F3F6F6)}
+.trove-haven--matched .trove-product-label{display:flex;align-items:center;gap:8px;margin-bottom:16px;color:var(--brand,#0B5D63);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.065em}
+.trove-product-main{display:flex;gap:16px;align-items:flex-start;min-width:0}.trove-product-info{min-width:0;flex:1}
+.trove-haven--matched .trove-match-product img,.trove-haven--matched .trove-image-placeholder{width:96px;height:112px;flex-shrink:0;object-fit:contain;background:var(--surface,#fff);border:1px solid var(--border,#DDE4E5);border-radius:8px}
+.trove-haven--matched .trove-image-placeholder{display:flex;flex-direction:column;justify-content:center;gap:9px;padding:10px;font-size:11px;line-height:1.5}
+.trove-haven--matched .trove-product-category{font-size:11px;line-height:1.6;margin-bottom:5px}
+.trove-haven--matched .trove-match-product h4{font-size:15px;line-height:1.55;margin:0 0 10px;overflow-wrap:anywhere}
+.trove-haven--matched .trove-product-info>strong{font-size:16px;font-variant-numeric:tabular-nums}
+.trove-haven--matched .trove-product-stock{font-size:11px;line-height:1.7;margin-top:10px}
+.trove-product-info ul{padding-left:16px;margin-block:10px;font-size:12px;line-height:1.7}
+.trove-haven--matched .trove-match-evidence{margin:0 26px 20px;border:1px solid var(--border,#DDE4E5);border-radius:8px;padding-inline:16px;background:var(--surface,#fff)}
+.trove-haven--matched .trove-match-evidence summary{padding-block:13px;font-size:12px;font-weight:500;color:var(--brand,#0B5D63)}
+.trove-match-evidence dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;margin-block:14px}.trove-match-evidence dt{font-weight:600}.trove-match-evidence dd{margin:4px 0 0;overflow-wrap:anywhere}
+.trove-haven--matched .trove-opportunity-footer{padding:18px 26px;border-top:1px solid var(--border,#DDE4E5);background:#fcfdfd}
+.trove-haven--matched .trove-opportunity .trove-contribution-actions{border:0;padding:0;gap:10px}
+.trove-haven--matched .trove-contribution-actions>*{font-size:12px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.5;padding:10px 14px}
+.trove-opportunity-links{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px}
+.trove-opportunity-links>a{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:12px;font-weight:600;color:var(--brand,#0B5D63)}
+.trove-haven--matched .trove-opportunity-links>button{border-color:transparent;background:transparent;font-size:12px;color:var(--text-secondary,#526365)}
+.trove-haven--matched .trove-opportunity .trove-availability-note{margin:0 26px 18px;padding:8px 12px;font-size:12px;line-height:1.7}
+.trove-matching-footnote{max-width:100ch;font-size:12px;line-height:1.8;color:var(--text-secondary,#526365);margin-top:24px}
+.trove-haven--matched .trove-match-empty{margin:0;padding:40px 24px;text-align:center;border-style:dashed}
+.trove-empty-icon{display:grid;place-items:center;width:56px;height:56px;margin:0 auto 16px;border-radius:50%;background:var(--brand-light,#E2F0F0);color:var(--brand,#0B5D63)}
+.trove-haven--matched .trove-match-empty h3{margin:0 auto 10px;font-size:19px}.trove-match-empty p{max-width:52ch;margin:0 auto 20px;font-size:14px;color:var(--text-secondary,#526365);line-height:1.75}
+.trove-haven--matched .haven-message{padding:16px 20px;font-size:14px;line-height:1.75;border:1px solid var(--border,#DDE4E5);border-left:3px solid var(--accent,#FF6B2C);border-radius:10px;background:var(--surface,#fff)}
+.trove-haven--matched .haven-message button{min-height:44px;padding:8px 12px;color:var(--brand,#0B5D63);font:inherit;font-weight:600;cursor:pointer}
+@media(max-width:1250px){.trove-opportunity-body{grid-template-columns:minmax(0,1fr)}.trove-haven--matched .trove-match-product{max-width:none}.trove-haven--matched .trove-match-product img{width:96px;height:96px}}
+@media(max-width:800px){.trove-haven--matched .haven-contributor-header{flex-direction:column;gap:16px}.trove-haven--matched .trove-manage-listings{margin-top:0}.trove-matched-heading{align-items:flex-start;flex-direction:column;gap:16px}.trove-haven--matched .trove-match-filters{grid-template-columns:minmax(0,1fr) minmax(160px,.65fr);padding:18px}.trove-clear-filters{grid-column:1/-1;justify-self:start}.trove-haven--matched .trove-opportunity>header{padding:22px;flex-direction:row}.trove-opportunity-body{padding:22px;gap:22px}.trove-haven--matched .trove-match-evidence{margin-inline:22px}.trove-haven--matched .trove-opportunity-footer{padding-inline:22px}}
+@media(max-width:600px){.trove-haven--matched{padding:24px 16px 44px}.trove-haven--matched .haven-contributor-tabs{padding:6px;gap:4px;margin-bottom:26px}.trove-haven--matched .trove-match-filters{grid-template-columns:minmax(0,1fr);gap:16px}.trove-match-results{align-items:start;gap:12px;flex-direction:column}.trove-haven--matched .trove-opportunity>header{padding:20px;gap:14px;flex-wrap:wrap}.trove-haven--matched .trove-opportunity h3{font-size:18px}.trove-haven--matched .trove-score{font-size:21px;min-width:105px;padding:10px 12px}.trove-opportunity-body{padding:20px}.trove-haven--matched .trove-need-facts{grid-template-columns:minmax(0,1fr);gap:14px}.trove-haven--matched .trove-match-product{padding:14px}.trove-haven--matched .trove-product-main{gap:12px}.trove-haven--matched .trove-match-product img,.trove-haven--matched .trove-image-placeholder{width:72px;height:88px;min-width:72px}.trove-haven--matched .trove-match-evidence{margin-inline:20px;padding-inline:12px}.trove-match-evidence dl{grid-template-columns:minmax(0,1fr)}.trove-haven--matched .trove-opportunity-footer{padding:16px 20px}.trove-haven--matched .trove-contribution-actions>*{flex:1 1 100%}.trove-haven--matched .trove-opportunity .trove-availability-note{margin-inline:20px}.trove-opportunity-links{gap:8px}.trove-haven--matched .trove-opportunity-links>button{padding-inline:0}.trove-haven--matched .trove-donation-form{padding:18px}}
+
+.trove-match-search{display:block}
+.trove-haven--matched :is(button,.button){font-family:inherit}
+@media(max-width:600px){.trove-haven--matched .trove-need-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.trove-haven--matched .trove-need-facts>div:first-child{grid-column:1/-1}}

@@ -1,0 +1,58 @@
+{
+  "checks": [
+    "trove explicit unchecked consent",
+    "trove page no overflow 1920",
+    "trove dialog no overflow 1920",
+    "trove page no overflow 1440",
+    "trove dialog no overflow 1440",
+    "trove page no overflow 1024",
+    "trove dialog no overflow 1024",
+    "trove page no overflow 768",
+    "trove dialog no overflow 768",
+    "trove page no overflow 390",
+    "trove dialog no overflow 390",
+    "trove loading locks navigation",
+    "trove failed request visible inside dialog",
+    "trove repeated submit sends one request",
+    "trove actual fixture success feedback",
+    "trove actual fixture consent persists on browser refresh 0",
+    "trove actual fixture success feedback",
+    "trove actual fixture consent persists on browser refresh 1"
+  ],
+  "requests": [
+    {
+      "mode": "trove",
+      "path": "/api/haven/trove/opportunities/a6e80d3b-34ac-4b00-a179-cc53668b4d29/sponsorship",
+      "controlled": true,
+      "body": {
+        "enabled": true,
+        "quantity": 2,
+        "fingerprint": "5f96b2d7023402144756a139073f7d0f9e35da40bce8337f73e19ab132ecbc0d",
+        "consent": true
+      }
+    },
+    {
+      "mode": "trove",
+      "path": "/api/haven/trove/opportunities/62f6b208-0c80-439b-9aae-19f2ea58a200/sponsorship",
+      "controlled": false,
+      "body": {
+        "enabled": false,
+        "quantity": 1,
+        "fingerprint": "3391970865a239a4a78b49299d0d06f989476b2c7462ac71904c05269829f7cf",
+        "consent": true
+      }
+    },
+    {
+      "mode": "trove",
+      "path": "/api/haven/trove/opportunities/62f6b208-0c80-439b-9aae-19f2ea58a200/sponsorship",
+      "controlled": false,
+      "body": {
+        "enabled": true,
+        "quantity": 2,
+        "fingerprint": "3391970865a239a4a78b49299d0d06f989476b2c7462ac71904c05269829f7cf",
+        "consent": true
+      }
+    }
+  ],
+  "errors": []
+}

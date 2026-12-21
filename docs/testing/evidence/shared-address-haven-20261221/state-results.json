@@ -1,0 +1,16 @@
+{
+  "checks": [
+    "Unavailable address service is not represented as an empty address list",
+    "Address service failure cannot confirm consent",
+    "Retry recovers to genuine empty address presentation",
+    "Explicit Add action is consumed once, preventing another draft on refresh",
+    "Ordinary Settings Add address opens existing form immediately",
+    "Refreshing saved-address manager does not require a new draft",
+    "Settings address-service failure is not presented as no saved addresses",
+    "State checks create no addresses or consents",
+    "No browser runtime errors"
+  ],
+  "errors": [],
+  "writes": [],
+  "controlledFailureOnly": true
+}

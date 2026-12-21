@@ -3,6 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const { createRequire } = require("node:module");
+require.extensions[".css"] = () => {};
 const root = path.resolve(__dirname, "../..");
 const web = path.join(root, "apps/web");
 const installed = createRequire(path.join(web, "package.json"));

@@ -337,10 +337,6 @@ All 33 merge-conflicted file contents were reconciled with the earlier main squa
 `AccountProfileEndpoints`, `AccountAddressManagement`, `AccountReadModels` and `AccountHistoryEndpoints` reuse existing private identities/domain tables for profile, public-safe views, addresses, history, summaries and feedback. React account components consume `services/account-api.ts`; internal `services/analytics/src/account.py` provides descriptive calculations. Existing TROVE submission/returns remains at `/account/reviews/trove`. No CSS or new account/payment engine. Address soft removal awaits the unapplied reviewed column. See [implementation and actual verification](database/SHARED_ACCOUNT_VERIFICATION.md).
 
 
-## Shared navigation organization (2026-12-19)
-
-`components/account/account-navigation.tsx` and its scoped stylesheet render common desktop/mobile menu groups. `use-workspace-navigation.ts` reads existing seller and HAVEN eligibility, while the established FORGE policy supplies completed-role access. `services/shared-navigation.ts` retains neutral account definitions and marketplace-specific destinations. No API/schema, analytical calculation, marketplace dashboard or HAVEN layout change. [Evidence](testing/ACCOUNT_NAVIGATION_20261219.md).
-
 ## 2026-12-19 — HAVEN Task 2 implementation checkpoint
 ## Shared navigation organization (2026-12-19)
 
@@ -349,6 +345,13 @@ Production Task 2 modules: apps/api/HavenContribution*.cs, HavenPhysicalContribu
 
 [Detailed verification](database/BE_DON_07_08_VERIFICATION.md).
 
+## 2026-12-19 — HAVEN Task 2 implementation checkpoint
+## Shared navigation organization (2026-12-19)
+
+Production Task 2 modules: apps/api/HavenContribution*.cs, HavenPhysicalContributionEndpoints.cs, HavenFinancialEndpoints.cs, HavenPaymentLifecycle.cs and HavenSponsorshipEndpoints.cs; web contribution/activity/claim/history/analytics components and three contribution routes; Python haven_claims.py; two applied 20261218204605/20261218211037 migrations; policy/runtime/fake-payment/sponsorship/browser integration tests.
+`components/account/account-navigation.tsx` and its scoped stylesheet render common desktop/mobile menu groups. `use-workspace-navigation.ts` reads existing seller and HAVEN eligibility, while the established FORGE policy supplies completed-role access. `services/shared-navigation.ts` retains neutral account definitions and marketplace-specific destinations. No API/schema, analytical calculation, marketplace dashboard or HAVEN layout change. [Evidence](testing/ACCOUNT_NAVIGATION_20261219.md).
+
+[Detailed verification](database/BE_DON_07_08_VERIFICATION.md).
 ## Shared account layout correction (2026-12-19)
 
 Shared account layout: `components/account/shared-account-layout.css` scopes journey-row sizing, settings panels, review tabs and dashboard summary/notification wrapping. Existing global and marketplace stylesheets are untouched. See [verification and limitations](testing/SHARED_ACCOUNT_LAYOUT_20261219.md).
@@ -358,17 +361,33 @@ Shared account layout: `components/account/shared-account-layout.css` scopes jou
 `use-account-data.ts` bounds authenticated account reads to 25 seconds; `account-analytics.tsx` renders single-month payment points and aligns directions by month. Existing private Python service restored on loopback 8000. [Evidence and limitations](testing/ACCOUNT_ANALYTICS_RECOVERY_20261219.md).
 
 
+## HAVEN matching analytical presentation (2026-12-19)
 ## Exchange Activity presentation (2026-12-19)
 
+`haven-matching.tsx` retains the matching and analytical service contracts. `matching-chart.tsx` renders matching-only responsive bars and accessible recorded-value tables; `matching-analytics.css` scopes chart, heatmap, analytical table, funding estimate and quality layouts. Other organization charts retain `organization-analytics.tsx`. Controlled authenticated responsive acceptance: `tests/frontend/haven-matching-analytics-ui.mjs`; dated results in `workflow.md`.
 Added account/exchange-activity.css, scoped under .exchange-page, for the existing ExchangeActivityPage. No marketplace or shared global stylesheet changed. [Evidence and limitations](testing/EXCHANGE_ACTIVITY_LAYOUT_20261219.md).
+
+
+## 2026-12-19 — BE-DON-07/08 contributor workspace correction
 
 ## HAVEN matching presentation (2026-12-19)
 
+Seller/contributor actions no longer use Organization Studio. Existing shared identity, HAVEN business records, policies, matching/allocation and shared Safepay contracts are reused. Marketplace routes and scoped API/notification contracts are documented in [the acceptance correction](database/BE_DON_07_08_VERIFICATION.md#contributor-workspace-acceptance-correction--2026-12-19).
 HAVEN matching now imports page-scoped haven-matching.css. OrganizationShell, organization.css, haven-needs.css and shared chart implementation remain unchanged. [Evidence and limitations](testing/HAVEN_MATCHING_LAYOUT_20261219.md).
+
+
+## 2026-12-19 — TROVE-specific HAVEN contribution refinement
 
 ## HAVEN-wide layout stabilization (2026-12-19)
 
+TROVE now uses a six-tab contributor workspace with selected-listing physical offers, explicit seller-sponsored participation, own-product sponsored-sale history, scoped financial contributions and trusted payment return routing. The approved hosted migration is `20261219091415_haven_trove_sponsorship_participation`; no real inventory/payment changed during application or rollback tests. Recipient review, shared commercial/payment engines and RELAY/FORGE separation remain. Source, endpoints, academic/security evidence, manual dataset and exact verification are in [the refinement report](database/TROVE_HAVEN_CONTRIBUTION_REFINEMENT.md). BE-DON-09 receipt/handover remains later.
 HavenLayout and haven-layout.css now provide one scoped presentation boundary through route layouts for /donations, /dashboard/donations and /insights/donations. Existing component/service families remain; public/global/FORGE stylesheets are unchanged. [Route coverage and evidence](testing/HAVEN_LAYOUT_AUDIT_20261219.md).
+
+
+## 2026-12-19 — RELAY–HAVEN refinement (approved migrations applied)
+## Shared-account follow-up and HAVEN deferral (2026-12-19)
+
+Professional/community RELAY now have separate listing-specific contributor workspaces, fixed scoped API aliases, condition/ownership consent, history/notification targeting and authorized descriptive analytics. Existing shared commerce/payments and the uncommitted TROVE implementation are preserved. Both separately approved migrations are applied: `20261219145425_haven_relay_sponsorship_participation` and `20261219145940_haven_relay_consent_argument_fix`. Community allocation retains quantity=1; professional/community allocation and sponsorship consent, commercial reservation, simulated funding and exact release passed restricted-runtime rollback tests. The correction qualifies the requested-quantity argument; signatures and permissions are unchanged. No genuine payment, receipt or inventory edit was performed. See [scope, exact SQL, tests and limitations](database/RELAY_HAVEN_CONTRIBUTION_REFINEMENT.md).
 
 ## Shared-account follow-up and HAVEN deferral (2026-12-19)
 
@@ -394,7 +413,6 @@ HavenLayout and haven-layout.css now provide one scoped presentation boundary th
 ## Shared-account follow-up and HAVEN deferral (2026-12-19)
 
 Professional/community RELAY now have separate listing-specific contributor workspaces, fixed scoped API aliases, condition/ownership consent, history/notification targeting and authorized descriptive analytics. Existing shared commerce/payments and the uncommitted TROVE implementation are preserved. Both separately approved migrations are applied: `20261219145425_haven_relay_sponsorship_participation` and `20261219145940_haven_relay_consent_argument_fix`. Community allocation retains quantity=1; professional/community allocation and sponsorship consent, commercial reservation, simulated funding and exact release passed restricted-runtime rollback tests. The correction qualifies the requested-quantity argument; signatures and permissions are unchanged. No genuine payment, receipt or inventory edit was performed. See [scope, exact SQL, tests and limitations](database/RELAY_HAVEN_CONTRIBUTION_REFINEMENT.md).
-
 Shared-account follow-up adds real-component interaction coverage and strengthens SharedAvatar account binding/object-URL cleanup. Profile input accessible labels remain stable during validation. HAVEN implementation files are frozen; the inherited sidebar restoration belongs to Zeeshan and is not a shared-group blocker. [Final handover](testing/SHARED_ACCOUNT_HANDOVER_20261219.md).
 
 
@@ -464,11 +482,98 @@ See docs/testing/REMAINING_BLOCKERS_RESOLUTION_20261220.md. Two public legacy In
 ## HAVEN matching connection/chart recovery — 20 December 2026
 
 Latest evidence: docs/testing/HAVEN_MATCHING_RECOVERY_20261220.md. Session-pool exhaustion and the Npgsql transaction-pool client-reset-batch incompatibility were reproduced separately. Current API uses the same restricted credentials through transaction pooling, cap4, prepared statements/multiplexing off and NoResetOnClose=true only in transaction mode. Actor settings remain transaction-local;8 pooled identity resets and31 rollback plus2 locking checks pass. No TLS/RLS/grant change or migration. Matching releases its DB lease before Python and uses existing matching-specific charts/scoped CSS with Retry. The lead manually confirms Matched Listings charts load. Remaining account/lifecycle authenticated acceptance stays pending; writes disabled.
-
 ## 2026-12-19 — TROVE / RELAY / HAVEN merge resolution
 
 All 53 conflicted file contents are reconciled with shared-account main changes while preserving completed contributor isolation, consent, allocation, financial, history and analytical contracts. No migration or genuine marketplace record changed; Git staging remains with the lead. [File inventory, verification and acceptance limits](testing/TROVE_RELAY_HAVEN_MERGE_20261219.md).
 
+
+## 2026-12-19 — FORGE–HAVEN Task 3
+
+FORGE–HAVEN adds HavenForgeEndpoints.cs; role-specific forge-haven workspace/form/CSS and haven-forge.ts; Python haven_forge.py; and dedicated backend/API/browser tests. Existing FORGE studios, contribution/payment tables and migrations are reused. [Implementation, verification and manual acceptance](database/FORGE_HAVEN_CONTRIBUTION_REFINEMENT.md).
+
+
+## 2026-12-20 - HAVEN BE-DON-09/10 implementation checkpoint
+
+Participant-scoped handover, partial receipt, net stock release and descriptive impact analytics now use persisted SQL/API/Python/UI contracts. Receipt is recipient-confirmed and separate from dispatch, allocation, sponsorship funding and Sandbox money. Preserve source ownership, professional/community isolation, private arrangements, exact idempotent quantities and the existing shared payment/shipping engines. Approved migrations 20261219190903 and 20261219192431 are applied; do not replay preparation SQL. The latter protects the meaning of earlier receipts after partial cancellation.
+
+[Implementation, schema, formulas, tests and limits](../docs/database/BE_DON_09_10_VERIFICATION.md). [Final manual acceptance reference](../docs/testing/HAVEN_FINAL_ACCEPTANCE_CHECKLIST.md).
+
+
+## 2026-12-20 - HAVEN need UI refinement
+
+Need-specific presentation overrides live in apps/web/src/components/donations/haven-need-polish.css, imported by haven-need-form.tsx and haven-needs.tsx. The existing shared HavenChart implementation is preserved. [Verification and coverage limits](testing/HAVEN_NEED_UI_REFINEMENT_20261220.md).
+
+
+## 2026-12-20 - TROVE matched HAVEN needs UI
+
+TROVE matched-tab markup/state remains in trove-haven-workspace.tsx; trove-haven.css uses the active-tab trove-haven--matched modifier to contain the visual refinements. [Verification and limits](testing/TROVE_HAVEN_MATCHED_UI_20261220.md).
+
+
+## 2026-12-20 - Community RELAY HAVEN acceptance
+
+RELAY HAVEN matched presentation reuses components/donations/trove-haven.css through relay-haven-workspace.tsx; community/professional route adapters remain separate. The additive matching sellingMode contract is documented with the persistent demonstration reference. [Evidence and coverage limits](testing/HAVEN_COMMUNITY_DEMO_ACCEPTANCE_20261220.md).
+
+
+## 2026-12-20 - Contributor-safe HAVEN matching navigation
+
+Community My Listings now provides View Matched HAVEN Needs for active/available personal listings. Public need details preserve an allowlisted contributor workspace/listing/opportunity and return to community, professional RELAY, TROVE or donor matching; organization management remains protected. API ownership/mode guards, notifications, matching scores, analytical formulas, records and payments are unchanged. [Root cause, changed files and verification](testing/HAVEN_COMMUNITY_MATCHING_NAVIGATION_20261220.md).
+
+
+## 2026-12-20 — HAVEN premium presentation refinement
+
+HAVEN presentation now shares `haven-presentation.tsx`, `haven-opportunity-card.tsx`, `haven-presentation.css` and `services/haven-display.ts`. Existing public catalogue contracts provide standard/custom specification labels. See `testing/HAVEN_PREMIUM_UI_UX_REFINEMENT.md` for source inventory and bounded acceptance evidence.
+
+## 2026-12-20 — autonomous HAVEN acceptance
+
+Final evidence is in [HAVEN_AUTONOMOUS_FINAL_ACCEPTANCE.md](testing/HAVEN_AUTONOMOUS_FINAL_ACCEPTANCE.md), with precise lead actions, a 15–20 minute evaluation walkthrough and a defects/corrections report alongside it. Additional UI changes affect handovers, completed-claim filtering and branded impact labels only; the contributor isolation regression now expects unavailable FORGE roles to remain forbidden. Exact temporary fixtures were removed; no migration/API/payment infrastructure change.
+
+### 2026-12-20 — requested HAVEN acceptance continuation
+
+Continuation: the existing contribution activity component and its scoped stylesheet now include the Organization Contributions gate and clearer financial/dialog presentation. The controlled FORGE recipient browser fixture was updated for that gate; no API/schema/payment change.
+
+
+### 2026-12-20 — Organization Studio analytical and interface correction
+
+Organization activity now shares the scoped `haven-studio-activity.css`; claims retain the existing OrganizationGate. No API/schema additions. [Evidence and screenshots](testing/ORG_STUDIO_ANALYTICS_UI_CORRECTION_20261220.md).
+
+
+### 2026-12-20 — Database connectivity stabilization
+
+New startup utilities scripts/Conflumix.Database.psm1 and scripts/Start-ConflumixApi.ps1 are used by the root development API command; tests/backend/DatabaseStartupChecks.ps1 verifies serialization/security preservation. API/frontend/analytics domain source is unchanged. [Evidence and shared-owner handover](testing/DATABASE_CONNECTIVITY_STABILIZATION_20261220.md).
+
+### 2026-12-20 — Sponsorship participation button correction
+
+New components/donations/haven-participation-dialog.tsx and scoped CSS are shared by trove-haven-workspace.tsx and relay-haven-workspace.tsx. HavenTroveEndpoints/HavenRelayEndpoints correct participation row-lock context ordering. See [targeted evidence](testing/HAVEN_SPONSORSHIP_PARTICIPATION_FIX_20261220.md).
+
+
+### 2026-12-20 — Personal contribution history presentation
+
+`haven-personal-history.css` scopes personal history presentation; contributor-workspace composes financial activity and embedded physical history. [Verification](testing/HAVEN_PERSONAL_HISTORY_UI_20261220.md).
+
+
+### 2026-12-20 — Organization sponsorship card presentation
+
+`haven-sponsorship-card.css` scopes the organization sponsorship card presentation in `haven-contribution-activity.tsx`. [Verification](testing/HAVEN_ORGANIZATION_SPONSOR_CARD_UI_20261220.md).
+
+
+### 2026-12-21 - Shared address / HAVEN delivery consent correction
+
+Shared address management remains one component: account/saved-addresses.tsx, now mounted by both Profile and Settings. account-address-navigation.ts validates HAVEN delivery return links. See [targeted verification](testing/SHARED_ADDRESS_HAVEN_FIX_20261221.md).
+
+
+### 2026-12-21 - Public HAVEN need detail presentation
+
+`haven-needs.tsx` imports `haven-need-detail.css` for the public details presentation only. Existing need services, Organization Studio and chart renderer are retained. [Verification](testing/HAVEN_PUBLIC_NEED_UI_20261221.md).
+
+
+### 2026-12-21 - HAVEN financial payment correction
+
+HAVEN financial cards are rendered by haven-financial-card.tsx/css. HavenFinancialPaymentPolicy classifies provider observations; HavenPaymentLifecycle retains the shared Safepay transport. New rollback-only regression executable: tests/backend/HavenFinancialStabilizationChecks. [Evidence and limitations](testing/HAVEN_FINANCIAL_PAYMENT_FINAL_CORRECTION.md).
+
+
+### 2026-12-21 - Confirmed Safepay metadata initialization fix
+
+Real lead-approved diagnostic isolated HTTP 500 `unsupported meta key contribution_id`. SafepaySandboxClient now sends only source=hosted and order_id=<subject UUID> for all modes, preserving domain identity and tracker-based dispatch. One explicitly approved corrected request returned real setup 201, checkout authentication 200 and reporter TRACKER_STARTED for PKR 100; no card entry/payment. All three original contributions remain unchanged/unresolved, and Phase B remains confirmed. [Root cause, evidence and recovery boundary](testing/HAVEN_FINANCIAL_PROVIDER_METADATA_FIX_20261221.md).
 
 ## Shared/HAVEN content reconciliation - 2026-12-20
 

@@ -1,0 +1,152 @@
+[
+  {
+    "path": "/api/haven/contributions/financial?workspace=donor",
+    "method": "GET",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "path": "/api/haven/contributions/financial/9a597791-68e7-48b3-b318-faf3c791e85b",
+    "method": "GET",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "path": "/api/haven/contributions/financial/9a597791-68e7-48b3-b318-faf3c791e85b",
+    "method": "GET",
+    "status": 404,
+    "expected": 404
+  },
+  {
+    "path": "/api/haven/contributions/financial/9a597791-68e7-48b3-b318-faf3c791e85b/verify",
+    "method": "POST",
+    "status": 409,
+    "expected": 409
+  },
+  {
+    "path": "/api/haven/contributions/financial/9a597791-68e7-48b3-b318-faf3c791e85b/checkout",
+    "method": "POST",
+    "status": 409,
+    "expected": 409
+  },
+  {
+    "path": "/api/haven/contributions/financial/82c09e8f-5291-46e8-8428-b9055f78d156",
+    "method": "GET",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "path": "/api/haven/contributions/financial/82c09e8f-5291-46e8-8428-b9055f78d156",
+    "method": "GET",
+    "status": 404,
+    "expected": 404
+  },
+  {
+    "path": "/api/haven/contributions/financial/82c09e8f-5291-46e8-8428-b9055f78d156/verify",
+    "method": "POST",
+    "status": 409,
+    "expected": 409
+  },
+  {
+    "path": "/api/haven/contributions/financial/82c09e8f-5291-46e8-8428-b9055f78d156/checkout",
+    "method": "POST",
+    "status": 409,
+    "expected": 409
+  },
+  {
+    "path": "/api/haven/contributions/financial",
+    "method": "GET",
+    "status": 401,
+    "expected": 401
+  },
+  {
+    "path": "/api/haven/trove/contributions/financial/options?workspace=trove",
+    "method": "GET",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "path": "/api/haven/trove/contributions/financial?workspace=trove",
+    "method": "GET",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "path": "/api/haven/trove/contributions/financial/9a597791-68e7-48b3-b318-faf3c791e85b?workspace=trove",
+    "method": "GET",
+    "status": 404,
+    "expected": 404
+  },
+  {
+    "path": "/api/haven/relay/contributions/financial/options?workspace=reuse",
+    "method": "GET",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "path": "/api/haven/relay/contributions/financial?workspace=reuse",
+    "method": "GET",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "path": "/api/haven/relay/contributions/financial/9a597791-68e7-48b3-b318-faf3c791e85b?workspace=reuse",
+    "method": "GET",
+    "status": 404,
+    "expected": 404
+  },
+  {
+    "path": "/api/haven/forge/publisher/contributions/financial/options?workspace=forge_publisher",
+    "method": "GET",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "path": "/api/haven/forge/publisher/contributions/financial?workspace=forge_publisher",
+    "method": "GET",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "path": "/api/haven/forge/publisher/contributions/financial/9a597791-68e7-48b3-b318-faf3c791e85b?workspace=forge_publisher",
+    "method": "GET",
+    "status": 404,
+    "expected": 404
+  },
+  {
+    "path": "/api/haven/forge/solver/contributions/financial/options?workspace=forge_solver",
+    "method": "GET",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "path": "/api/haven/forge/solver/contributions/financial?workspace=forge_solver",
+    "method": "GET",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "path": "/api/haven/forge/solver/contributions/financial/9a597791-68e7-48b3-b318-faf3c791e85b?workspace=forge_solver",
+    "method": "GET",
+    "status": 404,
+    "expected": 404
+  },
+  {
+    "path": "/health",
+    "method": "GET",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "path": "/health/db",
+    "method": "GET",
+    "status": 200,
+    "expected": 200
+  },
+  {
+    "path": "/api/haven/contributions/financial?workspace=donor",
+    "method": "GET",
+    "status": 200,
+    "expected": 200
+  }
+]

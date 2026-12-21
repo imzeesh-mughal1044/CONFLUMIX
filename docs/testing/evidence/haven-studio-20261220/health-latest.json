@@ -1,0 +1,14 @@
+{
+  "recordedAt": "2026-12-20T13:29:19.725770+00:00",
+  "listeners": {
+    "3000": 17984,
+    "5000": 19044,
+    "8000": 8488
+  },
+  "databaseHealth": {
+    "status": 503,
+    "title": "Database unavailable",
+    "detail": "The database connection could not be established."
+  },
+  "conclusion": "Intermittent shared database transport failure remains unresolved. Earlier bounded analytics requests and three health rounds passed; final stable pipeline acceptance is blocked."
+}

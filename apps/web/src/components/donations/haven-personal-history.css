@@ -1,0 +1,34 @@
+/* Personal HAVEN history only: preserve organization and seller workspaces. */
+.haven-personal-history{max-width:1360px;padding-top:32px}
+.haven-personal-history .haven-contributor-header{align-items:flex-start;margin-bottom:26px}
+.haven-personal-history .haven-contributor-header h1{margin:8px 0 12px;font-size:clamp(28px,3vw,36px);line-height:1.15}
+.haven-personal-history .haven-contributor-header .button{flex-shrink:0;min-height:44px;margin-top:18px}
+.haven-personal-history .haven-contributor-tabs{padding:6px;gap:4px;background:white;border:1px solid var(--border,#DDE4E5);border-radius:12px;margin-bottom:28px}
+.haven-personal-history .haven-contributor-tabs a{padding:10px 12px;font-size:13px}
+.haven-personal-history .haven-contributions{max-width:none;padding:0;margin:0}
+.haven-personal-history .haven-contributions>section,.haven-personal-history .haven-needs{min-width:0;margin:24px 0;padding:24px;background:white;border:1px solid var(--border,#DDE4E5);border-radius:14px}
+.haven-personal-history h2{font-size:22px;font-weight:600;line-height:1.3;margin:0 0 18px;letter-spacing:-.02em}
+.haven-personal-history h3{font-size:18px;font-weight:600;line-height:1.45;margin:8px 0}
+.haven-personal-history p{font-size:14px;line-height:1.65;color:var(--text-secondary,#526365)}
+.haven-personal-history .haven-studio-kpis{margin:0 0 24px;gap:14px}
+.haven-personal-history .haven-studio-kpis article{box-shadow:none;padding:20px;background:white}
+.haven-personal-history .haven-studio-kpis strong{font-size:26px;line-height:1.3;letter-spacing:-.03em}
+.haven-personal-history .haven-studio-note{margin:0 0 24px;font-size:13px}
+.haven-personal-history .haven-history-toolbar{display:grid;grid-template-columns:minmax(0,2fr) minmax(140px,1fr) minmax(140px,1fr);gap:16px;padding:16px;margin:0 0 20px;background:var(--page,#F3F6F6);border:1px solid var(--border,#DDE4E5);border-radius:10px}
+.haven-personal-history .haven-history-toolbar label{display:grid;gap:8px;min-width:0;font-size:13px;font-weight:600;color:var(--text-secondary,#526365)}
+.haven-personal-history .haven-history-toolbar :is(input,select){width:100%;min-width:0;min-height:44px;padding:10px 12px;background:white;border:1px solid var(--border,#DDE4E5);border-radius:8px;font:inherit;color:var(--text,#14201F)}
+.haven-personal-history .haven-contributions section>.haven-panel{margin:14px 0 0;padding:20px;border:1px solid var(--border,#DDE4E5);border-radius:10px;box-shadow:none;background:var(--page,#F3F6F6)}
+.haven-personal-history .haven-contributions .haven-panel>p{margin:8px 0}
+.haven-personal-history .haven-history-amount{font-size:18px;font-weight:600;color:var(--brand,#0B5D63)}
+.haven-personal-history .haven-panel details{margin:14px 0;padding:12px 0;border-block:1px solid var(--border,#DDE4E5);font-size:14px}
+.haven-personal-history .haven-panel summary{font-weight:600;color:var(--brand,#0B5D63);cursor:pointer;min-height:32px}
+.haven-personal-history .haven-panel details ol{padding-left:20px;margin:12px 0;display:grid;gap:12px;line-height:1.6}
+.haven-personal-history .haven-panel .haven-actions{gap:10px;display:flex;flex-wrap:wrap;align-items:center;margin:18px 0 0}
+.haven-personal-history .haven-actions :is(button,a){display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 14px;border:1px solid var(--border,#DDE4E5);border-radius:8px;background:white;font-size:13px;font-weight:600;color:var(--brand,#0B5D63);text-decoration:none}
+.haven-personal-history .haven-actions .button--primary{background:var(--brand,#0B5D63);border-color:var(--brand,#0B5D63);color:white}
+.haven-personal-history .haven-needs .haven-studio-kpis{margin:24px 0}
+.haven-personal-history .haven-needs .haven-resource-heading{margin-bottom:18px}
+.haven-personal-history .haven-needs .haven-resource-heading h2{margin-bottom:10px}
+.haven-personal-history .haven-needs .haven-studio-toolbar{box-shadow:none}
+@media(max-width:800px){.haven-personal-history .haven-history-toolbar{grid-template-columns:1fr 1fr}.haven-personal-history .haven-history-toolbar label:first-child{grid-column:1/-1}}
+@media(max-width:600px){.haven-personal-history{padding-top:24px}.haven-personal-history .haven-contributor-header{gap:12px}.haven-personal-history .haven-contributor-header .button{margin-top:0}.haven-personal-history .haven-contributions>section,.haven-personal-history .haven-needs{padding:18px;margin-block:20px}.haven-personal-history .haven-history-toolbar{grid-template-columns:1fr}.haven-personal-history .haven-studio-kpis{gap:10px}.haven-personal-history .haven-studio-kpis article{padding:14px}.haven-personal-history .haven-studio-kpis strong{font-size:22px}.haven-personal-history .haven-panel .haven-actions>*{flex:1 1 auto}.haven-personal-history .haven-contributions section>.haven-panel{padding:16px}}

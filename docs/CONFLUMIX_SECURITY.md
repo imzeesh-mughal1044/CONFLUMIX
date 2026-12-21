@@ -1725,15 +1725,34 @@ Donor authoring requires an active authenticated immutable account, with owner p
 
 ## Shared account boundary (2026-12-18)
 
+## 2026-12-19 — HAVEN Task 2 implementation checkpoint
+
+HAVEN Task 2: private participant RLS, explicit immutable consent, exact payment contributor/amount/currency foreign keys, actor-scoped replay keys, versioned source/need allocation, narrow column grants and recipient-approved delivery snapshots. Sponsor buyer reads redact beneficiary address/contact. Runtime-role outsider isolation and concurrent approvals passed. No browser grants, runtime role membership or Storage policy broadening; no genuine new payment/refund.
+
+[Detailed verification](database/BE_DON_07_08_VERIFICATION.md).
 Shared private reads/mutations require validated bearer identity and active-account ownership. Public profile/media responses enforce opt-in and omit private contact/address/auth/document data. Profile update fields are explicitly bounded and unknown JSON fields rejected; profile/settings rows lock and compare versions. Address edits/defaults serialize on account ownership; archive removal awaits approval, with no DELETE grant added. Raster-container/MIME/size checks, UUID object paths and the private existing bucket protect photograph handling; old references survive upload failure. Account switching rejects stale fetch responses and clears private views. Hosted read-only checks confirm browser roles cannot SELECT profiles/payments; anonymous HTTP checks pass. Authenticated mutation/isolation/Storage acceptance remains unavailable without the approved demo configuration. No secret, migration or privilege expansion was introduced. [Evidence and limitations](database/SHARED_ACCOUNT_VERIFICATION.md).
+
+
+## 2026-12-19 — Contributor workspace separation
 
 ## HAVEN-wide layout stabilization (2026-12-19)
 
+Contributor API cohort selectors are allowlisted and supplement immutable authenticated ownership and existing RLS. Professional/community source classification uses persisted listing ownership. Recipient lists require completed active organization owner membership. Exact source/status/mechanism filters are parameterized. Notification destination resolution reads recipient-owned notices and participant-authorized domain records; it does not change read/seen state. No grants, policies, migrations or payment infrastructure changed.
 HAVEN route-level presentation wrappers contain CSS changes within HAVEN. No authorization, private media, document policy, database privilege or operational mutation was changed. Controlled browser layout checks must not be represented as signed-in owner/member/cross-account acceptance. [Route coverage and evidence](testing/HAVEN_LAYOUT_AUDIT_20261219.md).
+
+
+## 2026-12-19 — TROVE-specific HAVEN contribution refinement
 
 ## Shared review relationship correction (2026-12-19)
 
+TROVE now uses a six-tab contributor workspace with selected-listing physical offers, explicit seller-sponsored participation, own-product sponsored-sale history, scoped financial contributions and trusted payment return routing. The approved hosted migration is `20261219091415_haven_trove_sponsorship_participation`; no real inventory/payment changed during application or rollback tests. Recipient review, shared commercial/payment engines and RELAY/FORGE separation remain. Source, endpoints, academic/security evidence, manual dataset and exact verification are in [the refinement report](database/TROVE_HAVEN_CONTRIBUTION_REFINEMENT.md). BE-DON-09 receipt/handover remains later.
 FORGE review counterpart display names follow the existing private completed-assignment feedback authorization boundary, not public-profile opt-in. Unpublished feedback remains author-only; unrelated/unfinished assignment records stay excluded. TROVE/RELAY buyer privacy remains intact. No private contact/identifier expansion, writes or grants. [Evidence and limitations](testing/SHARED_REVIEW_SEMANTICS_20261219.md).
+
+
+## 2026-12-19 — RELAY–HAVEN refinement (approved migrations applied)
+## Approved HAVEN / shared-account integration (2026-12-19)
+
+Professional/community RELAY now have separate listing-specific contributor workspaces, fixed scoped API aliases, condition/ownership consent, history/notification targeting and authorized descriptive analytics. Existing shared commerce/payments and the uncommitted TROVE implementation are preserved. Both separately approved migrations are applied: `20261219145425_haven_relay_sponsorship_participation` and `20261219145940_haven_relay_consent_argument_fix`. Community allocation retains quantity=1; professional/community allocation and sponsorship consent, commercial reservation, simulated funding and exact release passed restricted-runtime rollback tests. The correction qualifies the requested-quantity argument; signatures and permissions are unchanged. No genuine payment, receipt or inventory edit was performed. See [scope, exact SQL, tests and limitations](database/RELAY_HAVEN_CONTRIBUTION_REFINEMENT.md).
 
 ## Approved HAVEN / shared-account integration (2026-12-19)
 
@@ -1760,7 +1779,6 @@ FORGE review counterpart display names follow the existing private completed-ass
 ## Approved HAVEN / shared-account integration (2026-12-19)
 
 Professional/community RELAY now have separate listing-specific contributor workspaces, fixed scoped API aliases, condition/ownership consent, history/notification targeting and authorized descriptive analytics. Existing shared commerce/payments and the uncommitted TROVE implementation are preserved. Both separately approved migrations are applied: `20261219145425_haven_relay_sponsorship_participation` and `20261219145940_haven_relay_consent_argument_fix`. Community allocation retains quantity=1; professional/community allocation and sponsorship consent, commercial reservation, simulated funding and exact release passed restricted-runtime rollback tests. The correction qualifies the requested-quantity argument; signatures and permissions are unchanged. No genuine payment, receipt or inventory edit was performed. See [scope, exact SQL, tests and limitations](database/RELAY_HAVEN_CONTRIBUTION_REFINEMENT.md).
-
 HAVEN contribution routes retain the existing authenticated/rate-limited mapper and schema guards; no authorization/grant broadening. Approved navigation context and shared account isolation remain. No migrations, business writes, provider calls or credentials disclosed; authenticated automated acceptance explicitly unverified by lead direction. [Current evidence and manual checklist](testing/SHARED_HAVEN_INTEGRATION_20261219.md).
 
 
@@ -1817,11 +1835,83 @@ See docs/testing/REMAINING_BLOCKERS_RESOLUTION_20261220.md. Two public legacy In
 ## HAVEN matching connection/chart recovery — 20 December 2026
 
 Latest evidence: docs/testing/HAVEN_MATCHING_RECOVERY_20261220.md. Session-pool exhaustion and the Npgsql transaction-pool client-reset-batch incompatibility were reproduced separately. Current API uses the same restricted credentials through transaction pooling, cap4, prepared statements/multiplexing off and NoResetOnClose=true only in transaction mode. Actor settings remain transaction-local;8 pooled identity resets and31 rollback plus2 locking checks pass. No TLS/RLS/grant change or migration. Matching releases its DB lease before Python and uses existing matching-specific charts/scoped CSS with Retry. The lead manually confirms Matched Listings charts load. Remaining account/lifecycle authenticated acceptance stays pending; writes disabled.
-
 ## 2026-12-19 — TROVE / RELAY / HAVEN merge resolution
 
 All 53 conflicted file contents are reconciled with shared-account main changes while preserving completed contributor isolation, consent, allocation, financial, history and analytical contracts. No migration or genuine marketplace record changed; Git staging remains with the lead. [File inventory, verification and acceptance limits](testing/TROVE_RELAY_HAVEN_MERGE_20261219.md).
 
+
+## 2026-12-19 — FORGE–HAVEN Task 3
+
+FORGE–HAVEN enforces actual completed owner/solver assignment eligibility and independent fixed marketplace/role predicates. Recipient snapshots redact task/workroom/assignment/compensation references; known participant history remains accessible after later profile edits. Generic and fixed-alias preview/confirmation both enforce role. Fake-provider test intents are bounded and require exact guarded cleanup. No browser grants, private Storage policy changes, credentials or provider-engine edits. [Implementation, verification and manual acceptance](database/FORGE_HAVEN_CONTRIBUTION_REFINEMENT.md).
+
+
+## 2026-12-20 - HAVEN BE-DON-09/10 implementation checkpoint
+
+Participant-scoped handover, partial receipt, net stock release and descriptive impact analytics now use persisted SQL/API/Python/UI contracts. Receipt is recipient-confirmed and separate from dispatch, allocation, sponsorship funding and Sandbox money. Preserve source ownership, professional/community isolation, private arrangements, exact idempotent quantities and the existing shared payment/shipping engines. Approved migrations 20261219190903 and 20261219192431 are applied; do not replay preparation SQL. The latter protects the meaning of earlier receipts after partial cancellation.
+
+[Implementation, schema, formulas, tests and limits](../docs/database/BE_DON_09_10_VERIFICATION.md). [Final manual acceptance reference](../docs/testing/HAVEN_FINAL_ACCEPTANCE_CHECKLIST.md).
+
+
+## 2026-12-20 - HAVEN need UI refinement
+
+Queued need documents remain browser File objects until explicit save/publication. Existing owner authentication, MIME/signature/size/count validation and private Storage authorization remain authoritative. Controlled browser writes are intercepted; no genuine records, permissions or payments changed. [Verification and coverage limits](testing/HAVEN_NEED_UI_REFINEMENT_20261220.md).
+
+
+## 2026-12-20 - TROVE matched HAVEN needs UI
+
+Matched-page presentation preserves actor/mode isolation, server media URLs, eligibility/freshness/decision gates and explicit sponsorship consent. Browser mutation checks are intercepted; no genuine consent, contribution, inventory or payment writes. [Verification and limits](testing/TROVE_HAVEN_MATCHED_UI_20261220.md).
+
+
+## 2026-12-20 - Community RELAY HAVEN acceptance
+
+Community acceptance retained direct owner authorization, private product-media delivery and professional/community workspace isolation. The additive HAVEN sellingMode read field exposes no owner identifier. No grants, migrations or payment changes; demonstration media was uploaded using the owner session, never privileged insertion. [Evidence and coverage limits](testing/HAVEN_COMMUNITY_DEMO_ACCEPTANCE_20261220.md).
+
+
+## 2026-12-20 - Contributor-safe HAVEN matching navigation
+
+Community My Listings now provides View Matched HAVEN Needs for active/available personal listings. Public need details preserve an allowlisted contributor workspace/listing/opportunity and return to community, professional RELAY, TROVE or donor matching; organization management remains protected. API ownership/mode guards, notifications, matching scores, analytical formulas, records and payments are unchanged. [Root cause, changed files and verification](testing/HAVEN_COMMUNITY_MATCHING_NAVIGATION_20261220.md).
+
+
+## 2026-12-20 — HAVEN premium presentation refinement
+
+HAVEN presentation uses labelled public catalogue metadata, not seller-private metadata or direct business-table reads. Public-only display caches contain no account/organization-private responses. Contributor ownership/workspace and organization-management authorization remain server-enforced. No application writes, migrations or payments were authorized for this UI pass. Evidence/limits: `testing/HAVEN_PREMIUM_UI_UX_REFINEMENT.md`.
+
+## 2026-12-20 — HAVEN final local acceptance checkpoint
+
+All165 authenticated contributor isolation checks and15 final read/preview-only checks passed, including absent FORGE role403, own community opportunity, quantity1 maximum, wrong owner/workspace denial and protected organization management after cleanup. Exact synthetic receipts/intent/organization and related notices were removed without permission/trigger changes; protected-row fingerprints matched. No payment, migration or Git operation was performed. Production dependency audit reports11 affected dependencies (8 moderate/3 high); framework upgrade remains unapproved, deployment relevance and official advisories are recorded in [the final report](testing/HAVEN_AUTONOMOUS_FINAL_ACCEPTANCE.md). Local successful health is not uninterrupted production acceptance.
+
+### 2026-12-20 — requested HAVEN acceptance continuation
+
+Continuation: actual ordinary-account browser access confirmed an omitted Studio gate on Organization Contributions. Recipient content now mounts inside existing OrganizationShell/OrganizationGate; backend ownership restrictions were already enforced and remain unchanged. Controlled recipient tests explicitly supply an eligible organization, rather than relying on ungated UI.
+
+
+### 2026-12-20 — Organization Studio analytical and interface correction
+
+Claims presentation now uses the existing completion/eligibility gate. Actual ordinary-account browser checks and scoped authenticated isolation reads preserve ownership/role controls; no permissions or records changed. [Evidence and screenshots](testing/ORG_STUDIO_ANALYTICS_UI_CORRECTION_20261220.md).
+
+
+### 2026-12-20 — Database connectivity stabilization
+
+Connectivity correction preserves restricted login, TLS, reset-on-close and transaction-local actor context. Three cancellation/disposal probes cleared context; no owner connection, permission change, session termination, migration, payment or frontend change. Sanitized evidence only. [Evidence and shared-owner handover](testing/DATABASE_CONNECTIVITY_STABILIZATION_20261220.md).
+
+### 2026-12-20 — Sponsorship participation button correction
+
+Participation correction moves an existing transaction-local server context before row locking; it changes no roles, grants or RLS policies. Authenticated ownership, mode isolation, explicit consent, fingerprint, RELAY version and current supply/delivery checks remain. Genuine demonstration consent was not submitted; only bounded copies were used. See [targeted evidence](testing/HAVEN_SPONSORSHIP_PARTICIPATION_FIX_20261220.md).
+
+
+### 2026-12-21 - Shared address / HAVEN delivery consent correction
+
+Address return links accept only the canonical local HAVEN contributions path with a valid sponsorship UUID and delivery-consent marker. No automatic address selection or recipient consent. Existing owner-only address operations remain enforced; archived addresses cannot be newly approved for sponsorship delivery. Foreign-address denial and archival tests passed; temporary rows removed. See [evidence and limitations](testing/SHARED_ADDRESS_HAVEN_FIX_20261221.md).
+
+
+### 2026-12-21 - HAVEN financial payment correction
+
+Financial payment correction retains ownership/workspace checks, explicit consent snapshots, authoritative amount/currency, immutable database guards and no duplicate tracker setup during initialization. Unknown/mismatched outcomes remain unresolved. Logs record contribution ID/failure type/HTTP status without secrets or payment payloads. Temporary test financial rows rolled back. [Verification](testing/HAVEN_FINANCIAL_PAYMENT_FINAL_CORRECTION.md).
+
+
+### 2026-12-21 - Confirmed Safepay metadata initialization fix
+
+Real lead-approved diagnostic isolated HTTP 500 `unsupported meta key contribution_id`. SafepaySandboxClient now sends only source=hosted and order_id=<subject UUID> for all modes, preserving domain identity and tracker-based dispatch. One explicitly approved corrected request returned real setup 201, checkout authentication 200 and reporter TRACKER_STARTED for PKR 100; no card entry/payment. All three original contributions remain unchanged/unresolved, and Phase B remains confirmed. [Root cause, evidence and recovery boundary](testing/HAVEN_FINANCIAL_PROVIDER_METADATA_FIX_20261221.md).
 
 ## Shared/HAVEN content reconciliation - 2026-12-20
 

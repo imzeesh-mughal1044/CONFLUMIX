@@ -1,0 +1,66 @@
+{
+  "evidence": {
+    "needs": [
+      {
+        "id": "9960d274-c954-4a43-bb66-84a13ae7378b",
+        "title": "Samsung tablet for supervised learning [HAVEN-DEMO-01]",
+        "status": "published",
+        "received": 0,
+        "required": 3,
+        "fingerprint": "93580ad7314d335e5c17b3d785b59e15"
+      },
+      {
+        "id": "d7a62cb0-b53b-4d86-9a21-8978d7135cf6",
+        "title": "Samsung Galaxy Tab or Apple iPad reading stations [HAVEN-DEMO-03]",
+        "status": "published",
+        "received": 0,
+        "required": 4,
+        "fingerprint": "ec31e8c7662eb5ffb36f3bd6a3fe3ccb"
+      },
+      {
+        "id": "614976da-ae93-4a35-8faf-bba8110136fd",
+        "title": "Laptop shared introductory computing pool [HAVEN-DEMO-04]",
+        "status": "published",
+        "received": 0,
+        "required": 8,
+        "fingerprint": "a7dcaea4dba4f55c35bbe4ab70158ba1"
+      },
+      {
+        "id": "8c7a4bfb-d3a1-4078-b636-26fcb7714e3d",
+        "title": "Infinix smartphone for education administration [HAVEN-DEMO-05]",
+        "status": "published",
+        "received": 0,
+        "required": 5,
+        "fingerprint": "b2dbf48156352736db3c24f09a9275bc"
+      },
+      {
+        "id": "65ffed46-0a7c-4a0d-b708-d74b0507f118",
+        "title": "Dell Latitude 5420 homework station [HAVEN-DEMO-02]",
+        "status": "published",
+        "received": 0,
+        "required": 2,
+        "fingerprint": "4eff124321c5fb7e7925f5fe832ec228"
+      },
+      {
+        "id": "f0584a30-9cd2-4470-ac26-be820e3d619a",
+        "title": "School books for supervised reading [HAVEN-DEMO-06]",
+        "status": "published",
+        "received": 0,
+        "required": 1,
+        "fingerprint": "b1bb2d2fd9cd5677cf05bf3c0f95ffc2"
+      }
+    ],
+    "claims": 0,
+    "receipts": 0,
+    "community": {
+      "id": "615baf07-f8f5-54bb-806f-a6b1042e77d6",
+      "fingerprint": "e6985be2d2503ac2707fa514409b188c"
+    },
+    "financial": 0,
+    "organization": {
+      "id": "0eeb2164-2d24-44c5-a336-6a4f6e82ba28",
+      "name": "Khidmat-e-Khalq"
+    },
+    "sponsorships": 0
+  }
+}

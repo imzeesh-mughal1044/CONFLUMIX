@@ -1,0 +1,35 @@
+{
+  "checks": [
+    "No saved address blocks confirmation",
+    "Missing address cannot receive checkbox consent",
+    "missing-address no page overflow 1440",
+    "missing-address no content overflow 1440",
+    "missing-address no page overflow 1024",
+    "missing-address no content overflow 1024",
+    "missing-address no page overflow 768",
+    "missing-address no content overflow 768",
+    "missing-address no page overflow 390",
+    "missing-address no content overflow 390",
+    "Uses existing Settings address manager",
+    "Address and preferences forms are not nested",
+    "Original sponsorship reference preserved in navigation",
+    "address-form no page overflow 1440",
+    "address-form no content overflow 1440",
+    "address-form no page overflow 1024",
+    "address-form no content overflow 1024",
+    "address-form no page overflow 768",
+    "address-form no content overflow 768",
+    "address-form no page overflow 390",
+    "address-form no content overflow 390"
+  ],
+  "errors": [],
+  "writes": [
+    {
+      "path": "/api/account/addresses",
+      "method": "POST"
+    }
+  ],
+  "controlledRecipient": true,
+  "controlledCheckoutQuotes": true,
+  "genuineConsentSubmitted": false
+}

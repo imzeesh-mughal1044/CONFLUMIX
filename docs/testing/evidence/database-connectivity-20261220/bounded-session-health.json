@@ -1,0 +1,42 @@
+[
+  {
+    "sample": 1,
+    "status": 200,
+    "seconds": 1.456
+  },
+  {
+    "sample": 2,
+    "status": 200,
+    "seconds": 0.121
+  },
+  {
+    "sample": 3,
+    "status": 200,
+    "seconds": 0.123
+  },
+  {
+    "sample": 4,
+    "status": 200,
+    "seconds": 0.123
+  },
+  {
+    "sample": 5,
+    "status": 200,
+    "seconds": 0.134
+  },
+  {
+    "sample": 6,
+    "status": 200,
+    "seconds": 0.1
+  },
+  {
+    "sample": 7,
+    "status": 200,
+    "seconds": 0.099
+  },
+  {
+    "sample": 8,
+    "status": 200,
+    "seconds": 0.126
+  }
+]

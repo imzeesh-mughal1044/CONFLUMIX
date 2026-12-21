@@ -1,0 +1,48 @@
+[
+  {
+    "path": "claims",
+    "status": 200,
+    "state": null,
+    "records": 0
+  },
+  {
+    "path": "financial",
+    "status": 200,
+    "state": null,
+    "records": 0
+  },
+  {
+    "path": "sponsorships",
+    "status": 200,
+    "state": null,
+    "records": 0
+  },
+  {
+    "path": "claims/analytics",
+    "status": 200,
+    "state": "zero_observations",
+    "records": 0
+  },
+  {
+    "url": "http://localhost:3000/auth/login",
+    "status": 200
+  },
+  {
+    "url": "http://localhost:5000/health",
+    "status": 200
+  },
+  {
+    "url": "http://localhost:5000/health/db",
+    "status": 200
+  },
+  {
+    "url": "http://localhost:8000/health",
+    "status": 200
+  },
+  {
+    "calculation": "Controlled populated Python input; not persisted",
+    "status": 200,
+    "claimCount": 1,
+    "meanDecisionHours": 24
+  }
+]

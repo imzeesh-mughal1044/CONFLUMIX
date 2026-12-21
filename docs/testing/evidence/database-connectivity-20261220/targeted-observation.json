@@ -1,0 +1,378 @@
+{
+  "elapsedSeconds": 364.39,
+  "requests": [
+    {
+      "at": "2026-12-20T13:46:39.898293+00:00",
+      "round": 1,
+      "label": "Database health",
+      "path": "/health/db",
+      "status": 200,
+      "seconds": 0.26
+    },
+    {
+      "at": "2026-12-20T13:46:56.866956+00:00",
+      "round": 1,
+      "label": "TROVE listings",
+      "path": "/api/seller/trove/products",
+      "status": 200,
+      "seconds": 17.227
+    },
+    {
+      "at": "2026-12-20T13:47:11.971497+00:00",
+      "round": 2,
+      "label": "Database health",
+      "path": "/health/db",
+      "status": 200,
+      "seconds": 0.102
+    },
+    {
+      "at": "2026-12-20T13:47:16.884796+00:00",
+      "round": 2,
+      "label": "TROVE Python dashboard",
+      "path": "/api/seller/trove/dashboard/analytics",
+      "status": 200,
+      "seconds": 5.015
+    },
+    {
+      "at": "2026-12-20T13:47:32.010738+00:00",
+      "round": 3,
+      "label": "Database health",
+      "path": "/health/db",
+      "status": 200,
+      "seconds": 0.124
+    },
+    {
+      "at": "2026-12-20T13:47:39.620557+00:00",
+      "round": 3,
+      "label": "Professional RELAY listings",
+      "path": "/api/seller/reuse/listings",
+      "status": 200,
+      "seconds": 7.733
+    },
+    {
+      "at": "2026-12-20T13:47:54.749924+00:00",
+      "round": 4,
+      "label": "Database health",
+      "path": "/health/db",
+      "status": 200,
+      "seconds": 0.128
+    },
+    {
+      "at": "2026-12-20T13:47:56.495735+00:00",
+      "round": 4,
+      "label": "RELAY Python analytics",
+      "path": "/api/seller/reuse/listings/analytics",
+      "status": 200,
+      "seconds": 1.873
+    },
+    {
+      "at": "2026-12-20T13:48:11.618542+00:00",
+      "round": 5,
+      "label": "Database health",
+      "path": "/health/db",
+      "status": 200,
+      "seconds": 0.121
+    },
+    {
+      "at": "2026-12-20T13:48:14.181056+00:00",
+      "round": 5,
+      "label": "Community RELAY own listings",
+      "path": "/api/account/reuse/listings",
+      "status": 200,
+      "seconds": 2.683
+    },
+    {
+      "at": "2026-12-20T13:48:29.297754+00:00",
+      "round": 6,
+      "label": "Database health",
+      "path": "/health/db",
+      "status": 200,
+      "seconds": 0.114
+    },
+    {
+      "at": "2026-12-20T13:48:30.027048+00:00",
+      "round": 6,
+      "label": "FORGE published tasks",
+      "path": "/api/tasks/mine",
+      "status": 200,
+      "seconds": 0.842
+    },
+    {
+      "at": "2026-12-20T13:48:47.105111+00:00",
+      "round": 7,
+      "label": "Database health",
+      "path": "/health/db",
+      "status": 200,
+      "seconds": 2.076
+    },
+    {
+      "at": "2026-12-20T13:48:47.357573+00:00",
+      "round": 7,
+      "label": "FORGE Python analytics",
+      "path": "/api/tasks/mine/analytics",
+      "status": 200,
+      "seconds": 2.328
+    },
+    {
+      "at": "2026-12-20T13:49:02.479968+00:00",
+      "round": 8,
+      "label": "Database health",
+      "path": "/health/db",
+      "status": 200,
+      "seconds": 0.121
+    },
+    {
+      "at": "2026-12-20T13:49:03.980028+00:00",
+      "round": 8,
+      "label": "HAVEN Python claim insights",
+      "path": "/api/haven/contributions/claims/analytics?workspace=donor",
+      "status": 200,
+      "seconds": 1.62,
+      "state": "zero_observations"
+    },
+    {
+      "at": "2026-12-20T13:49:19.930067+00:00",
+      "round": 9,
+      "label": "Database health",
+      "path": "/health/db",
+      "status": 200,
+      "seconds": 0.948
+    },
+    {
+      "at": "2026-12-20T13:49:21.818043+00:00",
+      "round": 9,
+      "label": "HAVEN Python impact insights",
+      "path": "/api/haven/fulfillment/donor/analytics",
+      "status": 200,
+      "seconds": 2.835,
+      "state": "empty"
+    },
+    {
+      "at": "2026-12-20T13:49:36.954363+00:00",
+      "round": 10,
+      "label": "Database health",
+      "path": "/health/db",
+      "status": 200,
+      "seconds": 0.134
+    },
+    {
+      "at": "2026-12-20T13:49:37.754177+00:00",
+      "round": 10,
+      "label": "Shared authenticated profile",
+      "path": "/api/account/profile",
+      "status": 200,
+      "seconds": 0.933
+    },
+    {
+      "at": "2026-12-20T13:49:54.760836+00:00",
+      "round": 11,
+      "label": "Database health",
+      "path": "/health/db",
+      "status": 200,
+      "seconds": 2.005
+    },
+    {
+      "at": "2026-12-20T13:50:07.107292+00:00",
+      "round": 11,
+      "label": "TROVE listings",
+      "path": "/api/seller/trove/products",
+      "status": 200,
+      "seconds": 14.35
+    },
+    {
+      "at": "2026-12-20T13:50:23.073378+00:00",
+      "round": 12,
+      "label": "Database health",
+      "path": "/health/db",
+      "status": 200,
+      "seconds": 0.961
+    },
+    {
+      "at": "2026-12-20T13:50:23.944086+00:00",
+      "round": 12,
+      "label": "TROVE Python dashboard",
+      "path": "/api/seller/trove/dashboard/analytics",
+      "status": 200,
+      "seconds": 1.832
+    },
+    {
+      "at": "2026-12-20T13:50:39.051742+00:00",
+      "round": 13,
+      "label": "Database health",
+      "path": "/health/db",
+      "status": 200,
+      "seconds": 0.106
+    },
+    {
+      "at": "2026-12-20T13:50:46.877356+00:00",
+      "round": 13,
+      "label": "Professional RELAY listings",
+      "path": "/api/seller/reuse/listings",
+      "status": 200,
+      "seconds": 7.931
+    },
+    {
+      "at": "2026-12-20T13:51:03.763678+00:00",
+      "round": 14,
+      "label": "Database health",
+      "path": "/health/db",
+      "status": 200,
+      "seconds": 1.883
+    },
+    {
+      "at": "2026-12-20T13:51:04.285369+00:00",
+      "round": 14,
+      "label": "RELAY Python analytics",
+      "path": "/api/seller/reuse/listings/analytics",
+      "status": 200,
+      "seconds": 2.404
+    },
+    {
+      "at": "2026-12-20T13:51:19.395022+00:00",
+      "round": 15,
+      "label": "Database health",
+      "path": "/health/db",
+      "status": 200,
+      "seconds": 0.107
+    },
+    {
+      "at": "2026-12-20T13:51:21.393050+00:00",
+      "round": 15,
+      "label": "Community RELAY own listings",
+      "path": "/api/account/reuse/listings",
+      "status": 200,
+      "seconds": 2.105
+    },
+    {
+      "at": "2026-12-20T13:51:36.499133+00:00",
+      "round": 16,
+      "label": "Database health",
+      "path": "/health/db",
+      "status": 200,
+      "seconds": 0.103
+    },
+    {
+      "at": "2026-12-20T13:51:37.285650+00:00",
+      "round": 16,
+      "label": "FORGE published tasks",
+      "path": "/api/tasks/mine",
+      "status": 200,
+      "seconds": 0.889
+    },
+    {
+      "at": "2026-12-20T13:51:52.410576+00:00",
+      "round": 17,
+      "label": "Database health",
+      "path": "/health/db",
+      "status": 200,
+      "seconds": 0.121
+    },
+    {
+      "at": "2026-12-20T13:51:54.950716+00:00",
+      "round": 17,
+      "label": "FORGE Python analytics",
+      "path": "/api/tasks/mine/analytics",
+      "status": 200,
+      "seconds": 2.66
+    },
+    {
+      "at": "2026-12-20T13:52:10.066117+00:00",
+      "round": 18,
+      "label": "Database health",
+      "path": "/health/db",
+      "status": 200,
+      "seconds": 0.114
+    },
+    {
+      "at": "2026-12-20T13:52:11.559760+00:00",
+      "round": 18,
+      "label": "HAVEN Python claim insights",
+      "path": "/api/haven/contributions/claims/analytics?workspace=donor",
+      "status": 200,
+      "seconds": 1.607,
+      "state": "zero_observations"
+    },
+    {
+      "at": "2026-12-20T13:52:26.700826+00:00",
+      "round": 19,
+      "label": "Database health",
+      "path": "/health/db",
+      "status": 200,
+      "seconds": 0.138
+    },
+    {
+      "at": "2026-12-20T13:52:27.980912+00:00",
+      "round": 19,
+      "label": "HAVEN Python impact insights",
+      "path": "/api/haven/fulfillment/donor/analytics",
+      "status": 200,
+      "seconds": 1.417,
+      "state": "empty"
+    },
+    {
+      "at": "2026-12-20T13:52:43.105502+00:00",
+      "round": 20,
+      "label": "Database health",
+      "path": "/health/db",
+      "status": 200,
+      "seconds": 0.123
+    },
+    {
+      "at": "2026-12-20T13:52:43.776915+00:00",
+      "round": 20,
+      "label": "Shared authenticated profile",
+      "path": "/api/account/profile",
+      "status": 200,
+      "seconds": 0.793
+    },
+    {
+      "at": "2026-12-20T13:52:43.885880+00:00",
+      "round": 21,
+      "label": "Concurrent health burst",
+      "path": "/health/db",
+      "status": 200,
+      "seconds": 0.104
+    },
+    {
+      "at": "2026-12-20T13:52:43.895461+00:00",
+      "round": 21,
+      "label": "Concurrent health burst",
+      "path": "/health/db",
+      "status": 200,
+      "seconds": 0.113
+    },
+    {
+      "at": "2026-12-20T13:52:43.895595+00:00",
+      "round": 21,
+      "label": "Concurrent health burst",
+      "path": "/health/db",
+      "status": 200,
+      "seconds": 0.112
+    },
+    {
+      "at": "2026-12-20T13:52:43.988561+00:00",
+      "round": 21,
+      "label": "Concurrent health burst",
+      "path": "/health/db",
+      "status": 200,
+      "seconds": 0.103
+    },
+    {
+      "at": "2026-12-20T13:52:44.005710+00:00",
+      "round": 21,
+      "label": "Concurrent health burst",
+      "path": "/health/db",
+      "status": 200,
+      "seconds": 0.11
+    },
+    {
+      "at": "2026-12-20T13:52:44.005430+00:00",
+      "round": 21,
+      "label": "Concurrent health burst",
+      "path": "/health/db",
+      "status": 200,
+      "seconds": 0.109
+    }
+  ],
+  "failures": []
+}

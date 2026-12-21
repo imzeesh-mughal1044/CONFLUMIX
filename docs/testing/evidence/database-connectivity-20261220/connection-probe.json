@@ -1,0 +1,84 @@
+{
+  "configured": {
+    "Port": 5432,
+    "Pooling": true,
+    "MaxPoolSize": 100,
+    "MinPoolSize": 0,
+    "ConnectionIdleLifetime": 300,
+    "Timeout": 15,
+    "CommandTimeout": 30,
+    "MaxAutoPrepare": 0,
+    "NoResetOnClose": false,
+    "SslMode": "Require",
+    "RestrictedLogin": true,
+    "Endpoint": "Supabase pooler"
+  },
+  "results": [
+    {
+      "variant": "session-bounded",
+      "iteration": 1,
+      "ok": true,
+      "openMs": 2989,
+      "totalMs": 3484
+    },
+    {
+      "variant": "session-bounded",
+      "iteration": 2,
+      "ok": true,
+      "openMs": 0,
+      "totalMs": 340
+    },
+    {
+      "variant": "session-bounded",
+      "iteration": 3,
+      "ok": true,
+      "openMs": 0,
+      "totalMs": 344
+    },
+    {
+      "variant": "transaction-bounded",
+      "iteration": 1,
+      "ok": true,
+      "openMs": 1037,
+      "totalMs": 1651
+    },
+    {
+      "variant": "transaction-bounded",
+      "iteration": 2,
+      "ok": false,
+      "error": "NpgsqlException",
+      "sqlState": null,
+      "message": null,
+      "socket": null,
+      "totalMs": 18485
+    },
+    {
+      "variant": "transaction-bounded",
+      "iteration": 3,
+      "ok": true,
+      "openMs": 7973,
+      "totalMs": 8327
+    },
+    {
+      "variant": "transaction-unpooled",
+      "iteration": 1,
+      "ok": true,
+      "openMs": 2542,
+      "totalMs": 2864
+    },
+    {
+      "variant": "transaction-unpooled",
+      "iteration": 2,
+      "ok": true,
+      "openMs": 1025,
+      "totalMs": 1369
+    },
+    {
+      "variant": "transaction-unpooled",
+      "iteration": 3,
+      "ok": true,
+      "openMs": 930,
+      "totalMs": 1273
+    }
+  ]
+}

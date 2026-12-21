@@ -1,0 +1,33 @@
+{
+  "httpStatus": 200,
+  "host": "sandbox.api.getsafepay.com",
+  "title": "Safepay Checkout",
+  "blockedWrites": [
+    {
+      "method": "POST",
+      "host": "www.google-analytics.com"
+    },
+    {
+      "method": "POST",
+      "host": "www.google.com"
+    },
+    {
+      "method": "POST",
+      "host": "www.google-analytics.com"
+    },
+    {
+      "method": "POST",
+      "host": "www.google.com"
+    },
+    {
+      "method": "POST",
+      "host": "www.google-analytics.com"
+    },
+    {
+      "method": "POST",
+      "host": "www.google.com"
+    }
+  ],
+  "cardEntryOrSubmit": false,
+  "scope": "Live hosted navigation only; every non-read browser request blocked"
+}

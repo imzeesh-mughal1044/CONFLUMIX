@@ -1,0 +1,44 @@
+{
+  "checks": [
+    "Both actual PKR 100 records retained",
+    "Unknown outcomes do not offer a new charge",
+    "Actual verification reports missing tracker instead of false success",
+    "Financial cards fit 1920px",
+    "Financial cards fit 1440px",
+    "Financial cards fit 1024px",
+    "Financial cards fit 768px",
+    "Financial cards fit 390px",
+    "Actual return resolves contributor workspace and original reference",
+    "Refresh retains authoritative history",
+    "Preparing checkout visible and disabled",
+    "Rapid duplicate click sends one request",
+    "Simulated initialization error is visible beside action",
+    "Successful simulated initialization navigates to permitted hosted checkout",
+    "Checkout navigation intercepted: no provider request",
+    "No browser runtime errors"
+  ],
+  "widths": [
+    {
+      "width": 1920,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "overflow": false
+    }
+  ],
+  "errors": [],
+  "calls": 2
+}

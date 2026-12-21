@@ -23,7 +23,7 @@ export const organizationMenu: { label: string; items: Entry[] }[] = [
   { label: "Contributions and delivery", items: [
     { label: "Contributions", href:"/dashboard/donations/contributions", icon: "heart" },
     { label: "Claims and Allocation", href:"/dashboard/donations/claims", icon: "package" },
-    { label: "Handover and Delivery", icon: "arrow" },
+    { label: "Handover and Delivery", href:"/dashboard/donations/handovers", icon: "arrow" },
   ] },
   { label: "Insights", items: [
     { label: "Analytics", href: "/dashboard/donations/analytics", icon: "spark" },
