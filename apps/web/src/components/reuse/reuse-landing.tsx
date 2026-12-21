@@ -1,6 +1,10 @@
 "use client";
+import {useLocationId,withLocationHref} from "@/services/geographic-navigation";
 
-import Link from "next/link";
+import {CategoryGrid} from "@/components/public/category-grid";
+import {CategoryCard} from "@/components/public/category-card";
+
+import {GeographicLink as Link} from "@/components/system/geographic-link";
 import { FormEvent, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { PublicShell } from "@/components/public/public-shell";
@@ -11,6 +15,7 @@ import type { ReuseListing } from "@/types/reuse";
 import { ReuseCard } from "./reuse-card";
 
 export function ReuseLanding() {
+ const locationId=useLocationId();
   const router = useRouter();
   const [query, setQuery] = useState("");
   const [listings, setListings] = useState<ReuseListing[]>([]);
@@ -37,12 +42,12 @@ export function ReuseLanding() {
       .catch(()=>{if(active)setError(true)})
       .finally(()=>{if(active)setLoading(false)});
     return ()=>{active=false};
-  }, []);
+  }, [locationId]);
   function submit(event: FormEvent) {
     event.preventDefault();
     const value = query.trim();
     router.push(
-      `/reuse/browse${value ? `?q=${encodeURIComponent(value)}` : ""}`,
+      withLocationHref(`/reuse/browse${value ? `?q=${encodeURIComponent(value)}` : ""}`,locationId),
     );
   }
   const recent = listings;
@@ -117,17 +122,11 @@ export function ReuseLanding() {
                 <h2>Browse by category</h2>
               </div>
             </div>
-            <div className="reuse-category-grid">
+            <CategoryGrid>
               {categories.map((category) => (
-                <Link
-                  key={category.name}
-                  href={`/reuse/browse?category=${encodeURIComponent(category.name)}`}
-                >
-                  <span>{category.name} ({category.count})</span>
-                  <Icon name="chevron" size={17} />
-                </Link>
+                <CategoryCard key={category.name} mode="reuse" name={category.name} count={category.count} noun="listings" href={`/reuse/browse?category=${encodeURIComponent(category.name)}`}/>
               ))}
-            </div>
+            </CategoryGrid>
           </div>
         </section>
         <section className="reuse-section" aria-label="Discover RELAY listings by locality">

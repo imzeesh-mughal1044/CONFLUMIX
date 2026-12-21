@@ -152,6 +152,16 @@ Implemented actual reference hierarchy/descendant sets, normalized hash token co
 Physical preview reuses deterministic category traversal and mandatory-evidence matching; allocation draft serializes source and need locks and computes remaining requirement. Claim views filter participant-scoped bounded records; Python groups only comparable units/categories. Pure quantity/state/percentage tests pass; concurrent allocation and hosted runtime-role acceptance remain outstanding. No completed academic criterion is claimed from draft SQL alone. [Evidence](../database/BE_DON_07_08_VERIFICATION.md).
 
 
+
+## BE-SHR-04/05 checkpoint (2026-12-19, incomplete)
+
+Persisted unified discovery/acquisition integration is in source; not final acceptance. Hosted lifecycle preflight stopped on42501 migration-history permission denial; Supabase MCP unavailable. Approved SQL remains unapplied, transition write flag disabled. No privilege or record changes. Backend compile and frontend type/lint pass; cumulative/browser/security/concurrency acceptance remains outstanding. [Exact changes, risks and continuation](../testing/SHARED_PLATFORM_IMPLEMENTATION_CHECKPOINT_20261219.md).
+
+Server federation reuses parameterized PostgreSQL source readers, then bounded deduplication and deterministic sorting/paging: expected O(N log N) time/O(N) space for at most4000 collected records. This is descriptive deterministic discovery, not AI ranking. Database advisory-lock/quantity guards are proposed SQL, not verified applied algorithms.
+
+## Shared migration preflight (2026-12-20)
+
+MCP connectivity restored to the approved project. Address archive migration20261219195149 applied and schema/grant postflight verified; do not replay the pending proposal. Lifecycle migration remains unapplied because post-link quantity, concurrent returns/refunds and linked-cancellation integrity are not established. Transition flag stays disabled; no role/Storage broadening. [Actual results and remaining acceptance](../testing/SHARED_MIGRATION_PREFLIGHT_20261220.md).
 ## 2026-12-19 — HAVEN Task 2 implementation checkpoint
 
 HAVEN BE-DON-07/08: typed C# source selection and deterministic SHA256 consent snapshots, decimal/minor-unit arithmetic, bounded SQL source filtering, versioned state validation and transaction-locked source/need aggregation prevent over-allocation. Pending O(1) lifecycle operations reserve nothing; concurrent partial approval test passed with one success/one conflict; exact release and replay verified. Existing deterministic matching remains.
@@ -188,3 +198,7 @@ Participant-scoped handover, partial receipt, net stock release and descriptive 
 ## 2026-12-20 — HAVEN final acceptance regression
 
 Deterministic opportunity ownership/workspace isolation, available1 against remaining8, over-request rejection and unchanged genuine match eligibility passed. All36 workspace/predicate/filter checks,63 contribution policy assertions and165 authenticated contributor checks passed; no ranking weight, score or algorithm changed. Readable presentation resolves existing public metadata rather than hardcoded ID maps. See [final evidence](../testing/HAVEN_AUTONOMOUS_FINAL_ACCEPTANCE.md).
+
+## Shared/HAVEN content reconciliation - 2026-12-20
+
+Both branch histories are preserved above. Later applied-migration evidence supersedes historical pending notes. Lifecycle mutations remain disabled; authenticated mutation acceptance is still pending. Current reconciliation and exact verification: [merge verification](../testing/SHARED_HAVEN_MERGE_RESOLUTION_20261220.md).

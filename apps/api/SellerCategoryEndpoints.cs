@@ -51,43 +51,7 @@ public static partial class SellerCategoryEndpoints
         var seller = context.Seller!.Value;
         await using var connection = await database.DataSource!.OpenConnectionAsync(cancellationToken);
         await using var command = connection.CreateCommand();
-        command.CommandText = """
-            WITH configuration AS (
-                SELECT id FROM app.seller_category_configuration
-                WHERE seller_profile_id = @seller_id AND store_id = @store_id AND mode = @mode
-            ), requested AS (
-                SELECT id, parent_id, false AS custom FROM ref.category
-                WHERE id = @category_id AND mode = @mode AND is_active
-                UNION ALL
-                SELECT custom.id, NULL::uuid, true FROM app.seller_custom_category custom
-                JOIN configuration ON configuration.id=custom.configuration_id
-                WHERE custom.id=@category_id AND custom.is_active
-            )
-            SELECT definition.id, definition.key, definition.label, definition.data_type,
-                   definition.unit, definition.is_required, definition.allowed_values,
-                   definition.validation, definition.sort_order, 'standard' AS source
-            FROM requested
-            JOIN ref.category_attribute_definition AS definition
-              ON NOT requested.custom AND definition.category_id IN (requested.id, requested.parent_id)
-             AND definition.is_active
-             AND (@mode <> 'reuse' OR EXISTS (
-                 SELECT 1 FROM configuration AS selected_configuration
-                 JOIN app.seller_attribute_selection AS selected_attribute
-                   ON selected_attribute.configuration_id = selected_configuration.id
-                 WHERE selected_attribute.attribute_id = definition.id))
-            UNION ALL
-            SELECT custom.id, custom.key, custom.label, custom.data_type, custom.unit,
-                   custom.is_required, custom.allowed_values, custom.validation,
-                   custom.sort_order, 'seller' AS source
-            FROM configuration
-            JOIN requested ON true
-            JOIN app.seller_custom_attribute_definition AS custom
-              ON custom.configuration_id = configuration.id
-             AND ((NOT requested.custom AND custom.category_id = @category_id)
-                  OR (requested.custom AND custom.custom_category_id = @category_id))
-             AND custom.is_active
-            ORDER BY sort_order, label, id;
-            """;
+        command.CommandText = CategoryInheritance.EffectiveSql;
         command.Parameters.AddWithValue("category_id", categoryId);
         command.Parameters.AddWithValue("mode", mode);
         command.Parameters.AddWithValue("seller_id", seller.SellerId);
@@ -95,7 +59,13 @@ public static partial class SellerCategoryEndpoints
         var attributes = new List<CategoryAttributeDto>();
         await using var reader = await command.ExecuteReaderAsync(cancellationToken);
         while (await reader.ReadAsync(cancellationToken)) attributes.Add(ReadAttribute(reader));
-        return attributes.Count == 0 && mode != "reuse" ? Results.NotFound() : Results.Ok(attributes);
+        await reader.CloseAsync();
+        if(attributes.Count==0){
+            await using var valid=new NpgsqlCommand("SELECT EXISTS(SELECT 1 FROM ref.category WHERE id=@id AND mode=@mode AND is_active) OR EXISTS(SELECT 1 FROM app.seller_custom_category c JOIN app.seller_category_configuration cfg ON cfg.id=c.configuration_id WHERE c.id=@id AND c.is_active AND cfg.seller_profile_id=@seller AND cfg.store_id=@store AND cfg.mode=@mode)",connection);
+            valid.Parameters.AddWithValue("id",categoryId);valid.Parameters.AddWithValue("mode",mode);valid.Parameters.AddWithValue("seller",seller.SellerId);valid.Parameters.AddWithValue("store",seller.StoreId);
+            if(await valid.ExecuteScalarAsync(cancellationToken) is not true)return Results.NotFound();
+        }
+        return Results.Ok(attributes);
     }
 
     private static async Task<IResult> Save(CategoryConfigurationInput input, ClaimsPrincipal user,
@@ -425,6 +395,8 @@ public static partial class SellerCategoryEndpoints
         }
         foreach (var attribute in input.CustomAttributes)
         {
+            if(attribute.Validation is {} validation&&(validation.ValueKind!=JsonValueKind.Object||validation.GetRawText().Length>20000))return "Use bounded object metadata for custom fields.";
+            if(AttributeContract.ValidateDefinition(attribute.Validation?.GetRawText()) is {} typedError)return typedError;
             var normalizedKey = Slug(attribute.Label);
             var valuesJson = attribute.AllowedValues is null ? null : JsonSerializer.Serialize(attribute.AllowedValues, JsonOptions);
             if (attribute.Id.HasValue)
@@ -510,7 +482,7 @@ public static partial class SellerCategoryEndpoints
             if (attribute.DataType is "single_choice" or "multi_choice")
             {
                 var values = attribute.AllowedValues?.Select(x => x.Trim()).Where(x => x.Length > 0).ToArray() ?? [];
-                if (values.Length < 2 || values.Distinct(StringComparer.OrdinalIgnoreCase).Count() != values.Length)
+                if (values.Length is <2 or >100 || values.Any(v=>v.Length>1000) || values.Distinct(StringComparer.OrdinalIgnoreCase).Count() != values.Length)
                     return "Selection attributes require at least two unique options.";
             }
         }

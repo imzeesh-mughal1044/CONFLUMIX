@@ -1,4 +1,5 @@
 "use client";
+import {confirmAction,promptAction} from "@/components/system/feedback-provider";
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -38,7 +39,7 @@ export function PersistedOrderDetailsPage({ orderId }: { orderId: string }) {
     const shipment=tracking?.shipment;
     if (!record?.order || !shipment?.status || !shipment.version || busy) return;
     const next = nextStatus[shipment.status];
-    if (!next || !window.confirm(`Update this order to ${next}? This is a manual seller fulfillment record.`)) return;
+    if (!next || !await confirmAction(`Update this order to ${next}? This is a manual seller fulfillment record.`)) return;
     if(next==="dispatched"&&shipment.method==="courier"&&(!courierName.trim()||!courierReference.trim())){setError("Enter a courier name and reference before dispatch.");return;}
     setBusy(true); setMessage("");
     try {
@@ -49,7 +50,7 @@ export function PersistedOrderDetailsPage({ orderId }: { orderId: string }) {
     finally { setBusy(false); }
   }
   async function settle() {
-    if (!window.confirm("Record that cash was received offline for this completed COD order?")) return;
+    if (!await confirmAction("Record that cash was received offline for this completed COD order?")) return;
     setBusy(true); setMessage("");
     try { await recordTroveCodSettlement(orderId); await refresh(); setMessage("Offline cash settlement recorded."); }
     catch (cause) { setError(cause instanceof Error ? cause.message : "Settlement could not be recorded."); }
@@ -60,17 +61,17 @@ export function PersistedOrderDetailsPage({ orderId }: { orderId: string }) {
     setBusy(true);setError("");try{await changeSellerTroveShipment(orderId,{expectedStatus:shipment.status,nextStatus:"delay",version:shipment.version,
       note:delayReason.trim(),revisedFrom:delayFrom,revisedTo:delayTo});await refresh();setMessage("Revised estimate recorded and buyer notified.");}
     catch(cause){setError(cause instanceof Error?cause.message:"Delay could not be recorded.")}finally{setBusy(false)} }
-  async function cancelOrder(){if(busy)return;const reason=window.prompt("Why are you cancelling this order? A reason is required.");
+  async function cancelOrder(){if(busy)return;const reason=await promptAction("Why are you cancelling this order? A reason is required.");
     if(!reason?.trim())return;
     const paid=record?.order.paymentState==="sandbox_confirmed";
-    if(!window.confirm(`Cancel this order before dispatch and restore reserved stock? ${paid?"The paid Safepay amount will remain a pending refund obligation; no money is refunded by this action.":"The uncollected COD obligation will end."}`))return;
+    if(!await confirmAction(`Cancel this order before dispatch and restore reserved stock? ${paid?"The paid Safepay amount will remain a pending refund obligation; no money is refunded by this action.":"The uncollected COD obligation will end."}`))return;
     setBusy(true);setError("");try{await cancelSellerTroveOrder(orderId,reason.trim());await refresh();setMessage("Order cancelled. Review its payment and refund state below.")}
     catch(cause){setError(cause instanceof Error?cause.message:"Cancellation failed.")}finally{setBusy(false)}}
-  async function setArchive(archive:boolean){if(busy||!window.confirm(archive?"Archive this closed order from the active seller workspace? The buyer and financial history remain available.":"Restore this order to your active workspace?"))return;
+  async function setArchive(archive:boolean){if(busy||!await confirmAction(archive?"Archive this closed order from the active seller workspace? The buyer and financial history remain available.":"Restore this order to your active workspace?"))return;
     setBusy(true);setError("");try{if(archive)await archiveSellerTroveOrder(orderId);else await restoreSellerTroveOrder(orderId);await refresh();setMessage(archive?"Order archived.":"Order restored.")}
     catch(cause){setError(cause instanceof Error?cause.message:"Order archive could not be updated.")}finally{setBusy(false)}}
-  async function refundOffline(refundId:string){const method=window.prompt("How was the COD amount refunded offline? (for example bank transfer)");if(!method?.trim())return;
-    const reference=window.prompt("Enter a non-sensitive payment reference or receipt number.");if(!reference?.trim()||!window.confirm("Confirm that this refund was actually paid offline? This records a seller assertion, not gateway verification."))return;
+  async function refundOffline(refundId:string){const method=await promptAction("How was the COD amount refunded offline? (for example bank transfer)");if(!method?.trim())return;
+    const reference=await promptAction("Enter a non-sensitive payment reference or receipt number.");if(!reference?.trim()||!await confirmAction("Confirm that this refund was actually paid offline? This records a seller assertion, not gateway verification."))return;
     setBusy(true);setError("");try{await recordOfflineTroveRefund(orderId,refundId,method.trim(),reference.trim());await refresh();setMessage("Offline COD refund recorded.")}
     catch(cause){setError(cause instanceof Error?cause.message:"Refund record could not be saved.")}finally{setBusy(false)}}
   const order = record?.order;
@@ -120,7 +121,7 @@ export function PersistedOrderDetailsPage({ orderId }: { orderId: string }) {
           {canAdvance&&<label>Fulfillment note <span>(optional)</span><textarea value={fulfillmentNote} maxLength={500} rows={3} onChange={event=>setFulfillmentNote(event.target.value)} /></label>}
           {canAdvance && <button className="button button--primary" disabled={busy} type="button" onClick={() => void advance()}>Update to {nextStatus[shipment!.status!]!.replaceAll("_"," ")}</button>}
           {shipment?.status&&shipment.status!=="delivered"&&shipment.status!=="cancelled"&&<details className="order-delay"><summary>Report a delivery delay</summary><p>Keep the original estimate visible to the buyer and record a revised range.</p><div className="order-actions__fields"><label>Revised from<input type="date" value={delayFrom} onChange={event=>setDelayFrom(event.target.value)} /></label><label>Revised to<input type="date" value={delayTo} onChange={event=>setDelayTo(event.target.value)} /></label></div><label>Reason<textarea value={delayReason} maxLength={500} rows={3} onChange={event=>setDelayReason(event.target.value)} /></label><button className="button button--secondary" disabled={busy} type="button" onClick={()=>void reportDelay()}>Save revised estimate</button></details>}
-          {shipment?.status==="out_for_delivery"&&<button className="button button--secondary" disabled={busy} type="button" onClick={()=>{if(!shipment.version)return;const reason=window.prompt("Why did delivery fail?");if(!reason?.trim())return;setBusy(true);void changeSellerTroveShipment(orderId,{expectedStatus:shipment.status!,nextStatus:"failed_delivery",version:shipment.version,note:reason.trim()}).then(refresh).catch(cause=>setError(cause instanceof Error?cause.message:"Update failed.")).finally(()=>setBusy(false));}}>Record failed delivery</button>}
+          {shipment?.status==="out_for_delivery"&&<button className="button button--secondary" disabled={busy} type="button" onClick={async ()=>{if(!shipment.version)return;const reason=await promptAction("Why did delivery fail?");if(!reason?.trim())return;setBusy(true);void changeSellerTroveShipment(orderId,{expectedStatus:shipment.status!,nextStatus:"failed_delivery",version:shipment.version,note:reason.trim()}).then(refresh).catch(cause=>setError(cause instanceof Error?cause.message:"Update failed.")).finally(()=>setBusy(false));}}>Record failed delivery</button>}
           {order.paymentMethod === "cod" && order.status === "completed" && order.paymentState === "not_collected" &&
             <button className="button button--secondary" disabled={busy} type="button" onClick={() => void settle()}>Record cash received</button>}
           {["pending","confirmed","processing"].includes(order.status)&&["placed","confirmed","processing"].includes(shipment?.status??"")&&

@@ -7,6 +7,8 @@ import { PublicShell } from "@/components/public/public-shell";
 import { acknowledgePersistedNotifications, listPersistedNotifications, markAllPersistedNotificationsRead, markPersistedNotificationRead, type PersistedNotification } from "@/services/trove-commerce-api";
 import { notificationSnapshot, notificationStateChanged, useNotificationSnapshot } from "@/services/notifications";
 import { notificationModes, safeNotificationHref } from "./notification-bell";
+import {AccountPagination} from "./account-pagination";
+import "./shared-account-layout.css";
 const filters = [["all", "All"], ["unread", "Unread"], ...Object.entries(notificationModes)];
 export function NotificationsPage() { return <PublicShell><NotificationHistory/></PublicShell>; }
 function NotificationHistory() {
@@ -56,13 +58,13 @@ function NotificationHistory() {
   return <div className="notification-page"><div className="page-container">
     <header className="notification-hero"><div><p className="section-kicker">Shared account</p><h1>Notifications</h1><p>Your marketplace updates, including previously read notifications.</p></div><button className="button button--primary" type="button" disabled={busy || !account || !count} title="Marks all existing unread notifications across every marketplace and page as read" onClick={()=>void mutate()}>Mark All as Read</button></header>
     <p>Mark All as Read covers every marketplace and page. Notifications arriving afterward keep their own state.</p>
-    {error && <p role="alert">{error} <button type="button" onClick={()=>setRevision(value=>value+1)}>Retry</button></p>}
+    {error && <p role="alert">{error} <button className="button button--secondary" type="button" onClick={()=>setRevision(value=>value+1)}>Retry</button></p>}
     <nav className="notification-filters" aria-label="Notification filters">{filters.map(([value,label])=><button type="button" key={value} className={filter===value?"is-active":""} aria-pressed={filter===value} onClick={()=>{setFilter(value);setPage(1);}}>{label}</button>)}</nav>
     <section className="notification-list" aria-label="Notification history"><div className="notification-heading"><h2>Notification history</h2><span>{count??"—"} unread</span></div>
       {(!account || loading) && <p role="status">Loading notifications…</p>}
       {account && !loading && !error && !items.length && <p>No notifications match this filter.</p>}
       {account && !loading && items.map(item=>{const href=safeNotificationHref(item.href);return <article className={item.readAt?"":"is-unread"} key={item.id}><span className="notification-indicator" aria-label={item.readAt?"Read":"Unread"}/><div><div><span>{notificationModes[item.mode]??"Account / System"}</span><time dateTime={item.createdAt}>{new Date(item.createdAt).toLocaleString()}</time></div><h3>{item.title}</h3><p>{item.body}</p><footer><small>{item.type.replaceAll("_"," ")}</small><div>{!item.readAt&&<button type="button" disabled={busy} onClick={()=>void mutate(item.id)}>Mark as Read</button>}{href&&<Link href={href} onClick={event=>{event.preventDefault();void mutate(item.id,href);}}>Open Related Item</Link>}</div></footer></div></article>})}
     </section>
-    <nav className="notification-pagination" aria-label="Notification pages"><button type="button" disabled={loading||page===1} onClick={()=>setPage(value=>value-1)}>Previous</button><span>Page {page}</span><button type="button" disabled={loading||page*30>=(result?.total??0)} onClick={()=>setPage(value=>value+1)}>Next</button></nav>
+    {result?.account===account&&<AccountPagination page={page} total={result.total} pageSize={30} loading={loading} onPageChange={setPage} label="Notification pages"/>}
   </div></div>;
 }

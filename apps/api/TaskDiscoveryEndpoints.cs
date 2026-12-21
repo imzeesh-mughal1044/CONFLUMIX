@@ -7,7 +7,7 @@ namespace Conflumix.Api;
 
 public static class TaskDiscoveryEndpoints
 {
-    private const string PublicWhere = "t.published_at IS NOT NULL AND t.status IN ('published','receiving_proposals','under_review','solver_selected','in_progress','submitted','revision','completed','closed','expired')";
+    private const string PublicWhere = "EXISTS(SELECT 1 FROM app.app_user task_publisher WHERE task_publisher.id=t.owner_user_id AND task_publisher.status='active') AND t.published_at IS NOT NULL AND t.status IN ('published','receiving_proposals','under_review','solver_selected','in_progress','submitted','revision','completed','closed','expired')";
     private const string Available = "t.status IN ('published','receiving_proposals') AND (t.deadline IS NULL OR t.deadline>now()) AND NOT EXISTS(SELECT 1 FROM app.task_assignment aa WHERE aa.task_id=t.id)";
     private const string From = " FROM app.task t LEFT JOIN ref.category c ON c.id=t.category_id LEFT JOIN ref.category parent ON parent.id=c.parent_id LEFT JOIN app.user_profile profile ON profile.user_id=t.owner_user_id LEFT JOIN ref.locality locality ON locality.id=t.locality_id ";
     private const string Projection = """
@@ -18,11 +18,14 @@ public static class TaskDiscoveryEndpoints
         'deadline',t.deadline,'status',t.status,'deadlinePassed',(t.deadline IS NOT NULL AND t.deadline<=now()),'acceptingProposals',
         (t.status IN ('published','receiving_proposals') AND (t.deadline IS NULL OR t.deadline>now()) AND NOT EXISTS(SELECT 1 FROM app.task_assignment aa WHERE aa.task_id=t.id)),
         'owner',profile.display_name,'isOwner',EXISTS(SELECT 1 FROM app.app_user own WHERE own.id=t.owner_user_id AND own.auth_user_id::text=@auth),
-        'arrangement',t.arrangement,'locality',locality.name,'localityId',locality.id,
+        'arrangement',t.arrangement,'locality',coalesce((SELECT name FROM ref.geo_location WHERE id=t.location_id),locality.name),'localityId',locality.id,'locationId',t.location_id,
         'publishedAt',t.published_at,'createdAt',t.created_at,'version',t.version,
         'expectedDeliverable',t.expected_deliverable,'expectedOutcome',t.expected_outcome,'requirements',t.requirements,
         'submissionExpectation',t.submission_expectation,'duration',t.duration,'experienceLevel',t.experience_level,
         'compensationConditions',t.compensation_conditions,'categoryFields',t.category_fields,
+        'categoryFieldLabels',coalesce((SELECT jsonb_object_agg(keys.key,d.label) FROM ref.category_attribute_definition d
+          CROSS JOIN LATERAL unnest(ARRAY[d.id::text,d.key]||CASE WHEN jsonb_typeof(d.validation->'typed'->'legacyKeys')='array' THEN ARRAY(SELECT jsonb_array_elements_text(d.validation->'typed'->'legacyKeys')) ELSE ARRAY[]::text[] END) keys(key)
+          WHERE d.category_id IN(c.id,c.parent_id) AND t.category_fields ? keys.key),'{}'::jsonb),
         'proposalCount',(SELECT count(*) FROM app.task_proposal proposal WHERE proposal.task_id=t.id AND proposal.status<>'draft'),
         'canEdit',t.status IN ('published','receiving_proposals') AND NOT EXISTS(SELECT 1 FROM app.task_assignment aa WHERE aa.task_id=t.id) AND EXISTS(SELECT 1 FROM app.app_user own WHERE own.id=t.owner_user_id AND own.auth_user_id::text=@auth),
         'canClose',t.status IN ('published','receiving_proposals','under_review') AND NOT EXISTS(SELECT 1 FROM app.task_assignment aa WHERE aa.task_id=t.id) AND EXISTS(SELECT 1 FROM app.app_user own WHERE own.id=t.owner_user_id AND own.auth_user_id::text=@auth))::text
@@ -60,7 +63,7 @@ public static class TaskDiscoveryEndpoints
         var rows=await Rows(cmd,ct);return rows.Count==1?Results.Ok(rows[0]):Results.NotFound();
     }
 
-    private static async Task<IResult> Browse(HttpRequest request,ClaimsPrincipal user,ConflumixDatabase db,CancellationToken ct)
+    internal static async Task<IResult> Browse(HttpRequest request,ClaimsPrincipal user,ConflumixDatabase db,CancellationToken ct)
     {
         request.HttpContext.Response.Headers.CacheControl="private, no-store";
         if(db.DataSource is null)return Results.StatusCode(503);
@@ -95,10 +98,11 @@ public static class TaskDiscoveryEndpoints
     }
 
     private static async Task<List<JsonElement>> Rows(NpgsqlCommand cmd,CancellationToken ct)
-    { await using var reader=await cmd.ExecuteReaderAsync(ct);var rows=new List<JsonElement>();while(await reader.ReadAsync(ct))rows.Add(JsonSerializer.Deserialize<JsonElement>(reader.GetString(0)));return rows; }
+    { await using var reader=await cmd.ExecuteReaderAsync(ct);var rows=new List<JsonElement>();while(await reader.ReadAsync(ct))rows.Add(JsonAttributeValues.WireRecord(JsonSerializer.Deserialize<JsonElement>(reader.GetString(0)),"categoryFields"));return rows; }
 
     private static async Task<string?> ValidateReferences(NpgsqlCommand cmd,CancellationToken ct)
     {
+        if(!await GeographicScope.Valid(cmd,ct))return "Unknown or retired location.";
         if(cmd.Parameters.Contains("category")){cmd.CommandText="SELECT EXISTS(SELECT 1 FROM ref.category WHERE mode='forge' AND is_active AND (id::text=@category OR slug=@category));";if(!(bool)(await cmd.ExecuteScalarAsync(ct))!)return "Category is unavailable.";}
         if(cmd.Parameters.Contains("locality")){cmd.CommandText="SELECT EXISTS(SELECT 1 FROM ref.locality WHERE is_active AND (id::text=@locality OR slug=@locality));";if(!(bool)(await cmd.ExecuteScalarAsync(ct))!)return "Locality is unavailable.";}
         if(cmd.Parameters.Contains("skills")){cmd.CommandText="SELECT count(*)::int FROM ref.skill WHERE is_active AND (id::text=ANY(@skills) OR slug=ANY(@skills));";if((int)(await cmd.ExecuteScalarAsync(ct))! != ((string[])cmd.Parameters["skills"].Value!).Length)return "One or more skill filters are unavailable.";}
@@ -109,7 +113,8 @@ public static class TaskDiscoveryEndpoints
     private static Filter BuildFilter(HttpRequest request,NpgsqlCommand cmd)
     {
         var q=request.Query;string Value(string key)=>q[key].ToString().Trim();
-        var clauses=new List<string>{PublicWhere};
+        var clauses=new List<string>{PublicWhere,GeographicScope.Predicate("t",true)};
+        if(!GeographicScope.Bind(q,cmd))return new("","",1,6,"Invalid location identifier.");
         Filter Invalid(string message)=>new("","",1,6,message);
         var page=1;var size=6;
         if(q.ContainsKey("page")&&(!int.TryParse(Value("page"),out page)||page<1||page>100000))return Invalid("Invalid page.");

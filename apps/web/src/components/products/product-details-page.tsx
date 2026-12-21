@@ -1,7 +1,9 @@
 "use client";
+import {ThemeSelect} from "@/components/system/theme-select";
 
 import Image from "next/image";
 import Link from "next/link";
+import {SellerIdentity} from "@/components/public/seller-identity";
 import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import {
@@ -257,7 +259,7 @@ export function ProductDetailsPage({ product }: { product: Product }) {
                 {product.attributes.map((entry)=>entry.label).filter((label,index,array)=>array.indexOf(label)===index).map((label) => (
                   <label key={label}>
                     {label}
-                    <select
+                    <ThemeSelect
                       value={requirements[label] ?? ""}
                       onChange={(event) => {
                         setRequirements((current) => ({
@@ -273,7 +275,7 @@ export function ProductDetailsPage({ product }: { product: Product }) {
                           <option key={option}>{option}</option>
                         ),
                       )}
-                    </select>
+                    </ThemeSelect>
                   </label>
                 ))}
               </div>
@@ -404,6 +406,7 @@ function SellerBlock({
       <div>
         <p className="section-kicker">Sold by</p>
         <h2 id="seller-heading">{product.seller}</h2>
+        <SellerIdentity name={product.seller} href={product.storeId?`/stores/${product.storeId}`:undefined} logo={product.storeId?`${process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/+$/,"")??""}/api/stores/${product.storeId}/logo`:undefined}/>
         {product.storeId && <Link href={`/stores/${product.storeId}`}>Visit store</Link>}
       </div>
       <span>

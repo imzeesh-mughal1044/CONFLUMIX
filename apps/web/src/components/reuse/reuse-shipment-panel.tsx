@@ -1,4 +1,5 @@
 "use client";
+import {confirmAction} from "@/components/system/feedback-provider";
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
@@ -68,7 +69,7 @@ export function ReuseShipmentPanel({ orderId, seller = false, embedded = false, 
       (!courier.trim() || !reference.trim())) {
       setError("Enter both the courier name and tracking reference."); return;
     }
-    if (nextStatus !== "delay" && !window.confirm(`Record ${human(nextStatus)} for this RELAY order? Only record a milestone that has actually happened.`)) return;
+    if (nextStatus !== "delay" && !await confirmAction(`Record ${human(nextStatus)} for this RELAY order? Only record a milestone that has actually happened.`)) return;
     setBusy(true); setError(""); setMessage("");
     try {
       await changeReuseShipment(orderId, {

@@ -1,12 +1,18 @@
 "use client";
 
+import {DynamicAttributeField,type TypedValue} from "@/components/system/dynamic-attribute-fields";
+import {attributeCaption,attributeInputValue,attributeSpec} from "@/services/attribute-contract";
+import {LocationSelector} from "@/components/system/location-selector";
+import {confirmAction} from "@/components/system/feedback-provider";
+import {ThemeSelect} from "@/components/system/theme-select";
+
 import Image from "next/image";
 import {getUserProfile} from "@/services/account-profile";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import {getAcquisitionTransition} from "@/services/item-lifecycle";
+import { useSearchParams,useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { PublicShell } from "@/components/public/public-shell";
-import { localities } from "@/data/marketplace";
 import { readAuthSession, type AuthSession } from "@/lib/auth";
 import { getOwnReuseStore } from "@/lib/seller-api";
 import { getCategoryConfiguration, getEffectiveReuseAttributes } from "@/services/category-configuration";
@@ -19,6 +25,9 @@ import {
 } from "@/types/reuse";
 
 type FormState = {
+  typedAttributes?:Record<string,TypedValue>;
+  locationId?:string|null;
+  clearLocation?:boolean;
   title: string;
   description: string;
   category: string;
@@ -58,7 +67,7 @@ const blank: FormState = {
   price: "",
   negotiable: false,
   quantity: "1",
-  locality: "DHA Phase 6",
+  locality: "" as ReuseListing["locality"],
   communityRegion: "",
   communityCity: "",
   communityArea: "",
@@ -92,6 +101,7 @@ const toForm = (item: ReuseListing): FormState => ({
   price: String(item.askingPrice),
   negotiable: item.negotiable,
   quantity: String(item.quantity ?? 1),
+  locationId:item.locationId,
   locality: item.locality,
   communityRegion: item.communityRegion ?? "",
   communityCity: item.communityCity ?? "",
@@ -122,6 +132,7 @@ export function ReuseListingForm({
   itemId?: string;
   pathway?: ReusePathway;
 }) {
+  const transitionId=useSearchParams().get("transition")??undefined;
   const router = useRouter(),
     fileRef = useRef<HTMLInputElement>(null),
     pendingId = useRef<string | null>(null),
@@ -143,6 +154,7 @@ export function ReuseListingForm({
     [draggedMediaId, setDraggedMediaId] = useState<string | null>(null),
     [dragTargetMediaId, setDragTargetMediaId] = useState<string | null>(null),
     [categoryPending, setCategoryPending] = useState<string | null>(null);
+  useEffect(()=>{if(!ready||mode!=="create"||!transitionId||original)return;let active=true;void getAcquisitionTransition(transitionId).then(t=>{if(active){if(t.state!=="pending"||t.targetMode!=="reuse"||pathway!=="personal")throw new Error("This transition is not available for community resale.");setData(d=>({...d,title:t.source.title,quantity:String(t.quantity)}));}}).catch(e=>{if(active)setBlocked(e.message)});return()=>{active=false;};},[ready,mode,transitionId,original,pathway]);
   useEffect(() => {
     let active = true;
     void readAuthSession().then(async (current) => {
@@ -290,6 +302,7 @@ export function ReuseListingForm({
       return;
     }
     setDefinitions(next);
+    setData(old=>({...old,typedAttributes:{}}));
     update("category", value);
   }
   function confirmCategory() {
@@ -307,6 +320,7 @@ export function ReuseListingForm({
     );
     update("category", categoryPending);
     setDefinitions(pendingDefinitions);
+    setData(old=>({...old,typedAttributes:{}}));
     setCategoryPending(null);
   }
   async function chooseMedia(event: React.ChangeEvent<HTMLInputElement>) {
@@ -380,7 +394,7 @@ export function ReuseListingForm({
       !(data.paymentMethods.includes("Cash on Delivery") || data.paymentMethods.includes("Safepay")))
       next.paymentMethods = "Choose COD or Safepay for seller delivery.";
     if (publish && pathway === "personal") {
-      if (!data.communityRegion || !data.communityCity.trim()) next.communityCity = "Choose a Pakistan region and enter your city.";
+      if (!data.locationId && (!data.communityRegion || !data.communityCity.trim())) next.communityCity = "Choose a Pakistan region and enter your city.";
       if (!data.contact.consent || ![data.contact.phone, data.contact.whatsapp, data.contact.email].some(value => value.trim())) next.contact = "Choose at least one contact method and consent to sharing it.";
     }
     if (publish)
@@ -403,6 +417,7 @@ export function ReuseListingForm({
       title: data.title.trim() || "Untitled draft",
       description: data.description.trim(),
       category: data.category,
+      locationId:data.locationId,clearLocation:data.clearLocation,
       locality: pathway === "personal" ? "" as ReuseListing["locality"] : data.locality,
       communityRegion: pathway === "personal" ? data.communityRegion : undefined,
       communityCity: pathway === "personal" ? data.communityCity.trim() : undefined,
@@ -434,6 +449,8 @@ export function ReuseListingForm({
       warrantyStatus: data.warrantyStatus || undefined,
       accessories: split(data.accessories),
       defects: split(data.defects),
+      typedAttributes:data.typedAttributes,
+      persistedAttributeValues:original?.category===data.category?original.persistedAttributeValues:undefined,
       attributes: Object.entries(data.attributes)
         .filter(([, value]) => value.trim())
         .map(([label, value]) => ({ label, value })),
@@ -469,7 +486,7 @@ export function ReuseListingForm({
     setSaving(true);
     if (mode === "create" && !pendingId.current) { pendingId.current = crypto.randomUUID(); if (session) sessionStorage.setItem(`conflumix:reuse:pending:${session.email.toLowerCase()}`, pendingId.current); }
     try {
-      const result = await persistReuseListing(build(lifecycle), (persisted) => { setOriginal(persisted); }, (imageId, path) => setData((current) => ({ ...current, media: current.media.map((image) => image.id === imageId ? { ...image, objectPath: path } : image) })), pathway);
+      const result = await persistReuseListing(build(lifecycle), (persisted) => { setOriginal(persisted); }, (imageId, path) => setData((current) => ({ ...current, media: current.media.map((image) => image.id === imageId ? { ...image, objectPath: path } : image) })), pathway, transitionId);
       setOriginal(result);
       setData(toForm(result));
       setNotice(
@@ -495,10 +512,10 @@ export function ReuseListingForm({
       setSaving(false);
     }
   }
-  function cancel() {
+  async function cancel() {
     if (
       !dirty ||
-      window.confirm("Discard your unsaved changes and leave this form?")
+      await confirmAction("Discard your unsaved changes and leave this form?")
     )
       router.push(pathway === "personal" ? "/account/reuse/listings" : "/dashboard/reuse/listings");
   }
@@ -596,7 +613,7 @@ export function ReuseListingForm({
                   label="Main category"
                   error={errors.category}
                 >
-                  <select
+                  <ThemeSelect
                     id="category"
                     value={data.category}
                     onChange={(e) => void chooseCategory(e.target.value)}
@@ -605,7 +622,7 @@ export function ReuseListingForm({
                     {categories.map((value) => (
                       <option key={value}>{value}</option>
                     ))}
-                  </select>
+                  </ThemeSelect>
                 </Field>
                 <Field id="brand" label="Brand (optional)">
                   <input
@@ -637,23 +654,10 @@ export function ReuseListingForm({
               </Section>
               <Section title="Category-specific attributes">
                 {data.category ? (
-                  definitions.map((field) => (
-                    <Field
-                      key={field.id}
-                      id={`attribute-${field.id}`}
-                      label={`${field.label}${field.isRequired ? " *" : ""}`}
-                      error={errors[`attribute-${field.id}`]}
-                    >
-                      {field.dataType === "single_choice" || field.dataType === "boolean" ? (
-                        <select id={`attribute-${field.id}`} value={data.attributes[field.label] ?? ""} onChange={(event) => update("attributes", { ...data.attributes, [field.label]: event.target.value })}>
-                          <option value="">Choose a value</option>
-                          {(field.dataType === "boolean" ? ["true", "false"] : field.allowedValues ?? []).map((value) => <option key={value} value={value}>{value === "true" ? "Yes" : value === "false" ? "No" : value}</option>)}
-                        </select>
-                      ) : (
-                        <input id={`attribute-${field.id}`} type={field.dataType === "number" ? "number" : field.dataType === "date" ? "date" : "text"} step={field.dataType === "number" ? "any" : undefined} value={data.attributes[field.label] ?? ""} onChange={(event) => update("attributes", { ...data.attributes, [field.label]: event.target.value })}/>
-                      )}
-                    </Field>
-                  ))
+                  definitions.map(field=>{const spec=attributeSpec(field),raw=original?.category===data.category?original.persistedAttributeValues?.[field.id]:undefined;
+                    const value=Object.hasOwn(data.typedAttributes??{},field.id)?data.typedAttributes![field.id]:attributeInputValue(spec,raw??data.attributes[field.label]);
+                    return <DynamicAttributeField key={field.id} definition={spec} value={value} legacy={value===null?data.attributes[field.label]:undefined} error={errors[`attribute-${field.id}`]} onChange={next=>setData(old=>({...old,typedAttributes:{...old.typedAttributes,[field.id]:next},attributes:{...old.attributes,[field.label]:attributeCaption(next)}}))}/>;
+                  })
                 ) : (
                   <p className="listing-empty">
                     {pathway === "personal" ? "Choose a RELAY category to load its item fields." : "Choose a configured main category to load its supported fields."}
@@ -666,7 +670,7 @@ export function ReuseListingForm({
                   label="Product condition"
                   error={errors.condition}
                 >
-                  <select
+                  <ThemeSelect
                     id="condition"
                     value={data.condition}
                     onChange={(e) =>
@@ -679,10 +683,10 @@ export function ReuseListingForm({
                     {reuseConditions.map((value) => (
                       <option key={value}>{value}</option>
                     ))}
-                  </select>
+                  </ThemeSelect>
                 </Field>
                 <Field id="classification" label="Classification">
-                  <select
+                  <ThemeSelect
                     id="classification"
                     value={data.classification}
                     onChange={(e) =>
@@ -695,7 +699,7 @@ export function ReuseListingForm({
                     <option>Pre-owned</option>
                     <option>Refurbished</option>
                     <option>Surplus</option>
-                  </select>
+                  </ThemeSelect>
                 </Field>
                 <Field id="usageDuration" label="Usage duration">
                   <input
@@ -864,8 +868,8 @@ export function ReuseListingForm({
                             className="reuse-media-remove"
                             aria-label={`Remove photo ${index + 1}`}
                             title="Remove photo"
-                            onClick={() => {
-                              if (!media.local && !window.confirm("Remove this saved photo when changes are saved?")) return;
+                            onClick={async () => {
+                              if (!media.local && !await confirmAction("Remove this saved photo when changes are saved?")) return;
                               update("media", data.media.filter((item) => item.id !== media.id));
                             }}
                           >
@@ -885,9 +889,9 @@ export function ReuseListingForm({
               </Section>
               {pathway === "personal" && <Section title="Your public location and contact choices">
                 <p>Show only your city and general area. Do not enter a home address or precise coordinates.</p>
-                <Field id="communityRegion" label="Province or region"><select id="communityRegion" value={data.communityRegion} onChange={event => update("communityRegion", event.target.value)}><option value="">Choose a region</option>{["Punjab","Sindh","Khyber Pakhtunkhwa","Balochistan","Islamabad Capital Territory","Gilgit-Baltistan","Azad Jammu and Kashmir"].map(value=><option key={value}>{value}</option>)}</select></Field>
-                <Field id="communityCity" label="City" error={errors.communityCity}><input id="communityCity" value={data.communityCity} onChange={event => update("communityCity", event.target.value)} maxLength={80} /></Field>
-                <Field id="communityArea" label="Area or locality (optional)"><input id="communityArea" value={data.communityArea} onChange={event => update("communityArea", event.target.value)} maxLength={100} /></Field>
+                <LocationSelector value={data.locationId} onApply={location=>setData(old=>({...old,locationId:location?.id??null,clearLocation:!location}))}/>
+                {!data.locationId&&data.communityCity&&<p>Existing location: {[data.communityRegion,data.communityCity,data.communityArea].filter(Boolean).join(" · ")}. Choose a location to update it.</p>}
+                {errors.communityCity&&<p role="alert" className="field-error">{errors.communityCity}</p>}
                 <p>Choose only the contact methods you want buyers to use. Your account email and private profile phone are never copied automatically.</p><button type="button" className="button button--secondary" onClick={()=>{void getUserProfile().then(profile=>setData(current=>({...current,contact:{...current.contact,phone:current.contact.phone||profile.phone,email:current.contact.email||profile.email}}))).catch(()=>setErrors(current=>({...current,contact:"Profile contact information is unavailable. Enter your preferred contact details."})))}}>Use my profile contact details</button>
                 <Field id="contactPhone" label="Phone number (optional)"><input id="contactPhone" type="tel" inputMode="tel" value={data.contact.phone} onChange={event => update("contact", { ...data.contact, phone: event.target.value })} placeholder="03xx xxxxxxx" /></Field>
                 <Field id="contactWhatsapp" label="WhatsApp number (optional)"><input id="contactWhatsapp" type="tel" inputMode="tel" value={data.contact.whatsapp} onChange={event => update("contact", { ...data.contact, whatsapp: event.target.value })} placeholder="03xx xxxxxxx" /></Field>
@@ -897,22 +901,8 @@ export function ReuseListingForm({
                 <p>CONFLUMIX connects you with interested people. You arrange any negotiation, payment, inspection and collection independently.</p>
               </Section>}
               {pathway === "professional" && <Section title="Location and delivery">
-                <Field id="locality" label="Locality">
-                  <select
-                    id="locality"
-                    value={data.locality}
-                    onChange={(e) =>
-                      update(
-                        "locality",
-                        e.target.value as FormState["locality"],
-                      )
-                    }
-                  >
-                    {localities.map((value) => (
-                      <option key={value}>{value}</option>
-                    ))}
-                  </select>
-                </Field>
+                <LocationSelector value={data.locationId} onApply={location=>setData(old=>({...old,locationId:location?.id??null,clearLocation:!location}))}/>
+                {!data.locationId&&data.locality&&<p>Existing location: {data.locality}</p>}
                 <fieldset className="reuse-handover">
                   <legend>Handover methods</legend>
                   {["Seller-arranged local delivery"].map((value) => (
@@ -1120,7 +1110,7 @@ function RepairEditor({
           </label>
           <label>
             Type
-            <select
+            <ThemeSelect
               value={repair.type}
               onChange={(e) =>
                 onChange(
@@ -1138,7 +1128,7 @@ function RepairEditor({
               <option>DIY</option>
               <option>Third-party</option>
               <option>Authorized</option>
-            </select>
+            </ThemeSelect>
           </label>
           <label>
             Notes

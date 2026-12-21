@@ -1,4 +1,6 @@
 "use client";
+import {confirmAction} from "@/components/system/feedback-provider";
+import {ThemeSelect} from "@/components/system/theme-select";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -82,7 +84,7 @@ export function ManageReuseListings({ pathway = "professional" }: { pathway?: Re
   }
 
   async function act(item: ReuseListing, action: "publish" | "deactivate" | "reactivate" | "sold" | "remove") {
-    if (busy || !window.confirm(action === "remove" ? `Remove the unused draft ${item.title}? This withdraws it from your workspace while preserving its audit record.` : action === "sold" ? `Mark ${item.title} as sold? This is your report, not a verified platform sale.` : `${action} ${item.title}?`)) return;
+    if (busy || !await confirmAction(action === "remove" ? `Remove the unused draft ${item.title}? This withdraws it from your workspace while preserving its audit record.` : action === "sold" ? `Mark ${item.title} as sold? This is your report, not a verified platform sale.` : `${action} ${item.title}?`)) return;
     setBusy(item.id); setNotice("");
     try { if (action === "remove") await removeReuseDraft(item.id, item.version ?? 1, pathway); else await changeReuseListingStatus(item.id, item.version ?? 1, action, pathway); await load(); setNotice("Listing updated."); }
     catch (cause) { setNotice(cause instanceof Error ? cause.message : "Listing could not be updated."); }
@@ -142,10 +144,10 @@ export function ManageReuseListings({ pathway = "professional" }: { pathway?: Re
           <div className="reuse-management-filters__heading"><div><p className="section-kicker">Find listings</p><h2 id="listing-filters-title">Search and filters</h2></div>{params.size > 0 && <button type="button" onClick={() => router.replace(pathname)}>Clear all</button>}</div>
           <form onSubmit={(event) => { event.preventDefault(); const form = new FormData(event.currentTarget); update({ q: String(form.get("q") ?? "").trim() || undefined, min: String(form.get("min") ?? "").trim() || undefined, max: String(form.get("max") ?? "").trim() || undefined }); }}>
             <label className="is-wide">Search title, category, brand, or model<input name="q" type="search" defaultValue={query} placeholder="Search your Reuse listings" /></label>
-            <label>Sort<select value={sort} onChange={(event) => setSort(event.target.value)}><option value="updated">Recently updated</option><option value="newest">Newest created</option><option value="oldest">Oldest created</option><option value="price_asc">Price low to high</option><option value="price_desc">Price high to low</option><option value="title">Title</option></select></label>
-            <label>Category<select value={category} onChange={(event) => update({ category: event.target.value })}><option value="all">All categories</option>{categories.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</select></label>
-            <label>Condition<select value={condition} onChange={(event) => update({ condition: event.target.value })}><option value="all">All conditions</option>{reuseConditions.map((item) => <option key={item}>{item}</option>)}</select></label>
-            <label>Negotiability<select value={params.get("negotiable") ?? "all"} onChange={(event) => update({ negotiable: event.target.value })}><option value="all">Any</option><option value="true">Negotiable</option><option value="false">Fixed price</option></select></label>
+            <label>Sort<ThemeSelect value={sort} onChange={(event) => setSort(event.target.value)}><option value="updated">Recently updated</option><option value="newest">Newest created</option><option value="oldest">Oldest created</option><option value="price_asc">Price low to high</option><option value="price_desc">Price high to low</option><option value="title">Title</option></ThemeSelect></label>
+            <label>Category<ThemeSelect value={category} onChange={(event) => update({ category: event.target.value })}><option value="all">All categories</option>{categories.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}</ThemeSelect></label>
+            <label>Condition<ThemeSelect value={condition} onChange={(event) => update({ condition: event.target.value })}><option value="all">All conditions</option>{reuseConditions.map((item) => <option key={item}>{item}</option>)}</ThemeSelect></label>
+            <label>Negotiability<ThemeSelect value={params.get("negotiable") ?? "all"} onChange={(event) => update({ negotiable: event.target.value })}><option value="all">Any</option><option value="true">Negotiable</option><option value="false">Fixed price</option></ThemeSelect></label>
             <label>Minimum asking price<input name="min" type="number" min="0" step="1" defaultValue={min ?? ""} /></label>
             <label>Maximum asking price<input name="max" type="number" min="0" step="1" defaultValue={max ?? ""} /></label>
             <button className="button button--secondary" type="submit">Apply search and price</button>

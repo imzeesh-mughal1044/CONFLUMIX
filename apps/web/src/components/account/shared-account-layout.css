@@ -1,4 +1,64 @@
 /* Review presentation stays within the existing shared-account theme. */
+/* Shared account controls only; marketplace and Studio controls keep their own styles. */
+.account-pagination { display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;margin:24px 0;padding:14px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border); }
+.account-pagination > div { display:grid;gap:4px;min-width:0;text-align:center;color:var(--text-secondary);font-size:.85rem;line-height:1.5; }
+.account-pagination > div > span:last-child { font-size:.8rem; }
+.account-pagination .button { min-height:44px;min-width:96px;width:96px;margin:0;padding:10px 14px;font-size:.875rem;line-height:1.4; }
+.account-pagination .button:disabled { opacity:.5;cursor:not-allowed;border-color:var(--border);background:var(--surface-subtle);color:var(--text-muted);box-shadow:none; }
+.account-pagination .button:focus-visible { outline:2px solid var(--brand);outline-offset:3px; }
+:is(.profile-page,.account-dashboard,.activity-page,.account-records-page,.account-reviews-page,.settings-page,.exchange-page) .account-button--danger {
+  min-height:44px;padding:10px 16px;border:1px solid var(--error,#b42318);border-radius:8px;
+  background:var(--surface);color:var(--error,#b42318);font:inherit;font-size:.875rem;font-weight:650;
+}
+:is(.profile-page,.account-dashboard,.activity-page,.account-records-page,.account-reviews-page,.settings-page,.exchange-page) .account-button--danger:hover { background:var(--error-light,#fff1f0); }
+.profile-photo-controls { margin-top:20px;padding-top:18px;border-top:1px solid var(--border);text-align:left; }
+.profile-page .profile-hero > .button { width:auto;align-self:flex-start; }
+:is(.profile-page .profile-hero,.account-reviews-page .account-records-hero,.activity-page .account-records-hero,.account-records-page .account-records-hero) h1 { font-size:clamp(28px,3vw,38px); }
+.profile-photo-controls p { margin:0 0 12px;color:var(--text-secondary);font-size:.8rem;line-height:1.5;overflow-wrap:anywhere; }
+.profile-photo-actions,.saved-address-actions,.account-control-actions { display:flex;align-items:center;flex-wrap:wrap;gap:8px; }
+.profile-photo-actions .button,.saved-address-actions .button,.account-control-actions .button { width:auto;min-height:44px;margin:0;padding:10px 14px;font-size:.875rem;line-height:1.3; }
+.profile-photo-selection { margin-top:16px;padding-top:14px;border-top:1px solid var(--border); }
+.profile-page .saved-addresses { margin-top:28px;padding-top:24px;border-top:1px solid var(--border); }
+.saved-addresses-heading { display:flex;align-items:start;justify-content:space-between;gap:16px;margin-bottom:18px; }
+.saved-addresses-heading h2 { margin-top:0; }
+.saved-addresses-heading p { margin:0; }
+.saved-addresses-heading > .button { flex-shrink:0; }
+.saved-address-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px; }
+.saved-address-card { display:flex;flex-direction:column;gap:10px;min-width:0;padding:18px;border:1px solid var(--border);border-radius:12px;background:var(--surface); }
+.saved-address-card header { display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px; }
+.saved-address-card h3 { margin:0;font-size:1rem;line-height:1.4;overflow-wrap:anywhere; }
+.saved-address-card p { margin:0;overflow-wrap:anywhere; }
+.saved-address-card .saved-address-recipient { color:var(--text);font-weight:600; }
+.saved-address-default { padding:4px 8px;border-radius:999px;background:var(--brand-light,#e2f0f0);color:var(--brand);font-size:.75rem;font-weight:650; }
+.saved-address-actions { margin-top:auto;padding-top:8px; }
+.saved-addresses > .profile-fields { margin-top:22px; }
+.saved-addresses .profile-form-actions,.saved-addresses .profile-visibility { grid-column:1/-1; }
+.account-confirmation-dialog { color:var(--text);background:var(--surface); }
+.profile-page :is(button,a,input):focus-visible { outline:2px solid var(--brand);outline-offset:3px; }
+:is(.activity-page,.account-records-page,.account-reviews-page) .account-history-filters { grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));margin:20px 0; }
+.account-history-filters > * { min-width:0; }
+.account-history-filters .account-control-actions { justify-content:flex-end;align-self:end;grid-column:1/-1; }
+.account-history-filters .account-control-actions button { flex:0 0 auto; }
+.account-reviews-page { padding:30px 0 72px; }
+.account-reviews-page .account-records-hero { margin-bottom:24px; }
+.account-reviews-page .account-records-tabs { width:fit-content;max-width:100%;margin-bottom:16px; }
+.account-reviews-page .account-records-tabs button { flex:0 1 auto;white-space:normal; }
+.account-reviews-page .reviews-boundary { margin:0 0 16px;color:var(--text-secondary);font-size:.875rem;line-height:1.6; }
+.account-reviews-page .account-record-card__top b { padding:4px 8px;border-radius:999px;background:var(--brand-light,#e2f0f0);font-weight:600; }
+.account-reviews-page .account-record-card h2 { font-size:1.15rem;line-height:1.4; }
+.account-analytics .dashboard-two-column { grid-template-columns:repeat(2,minmax(0,1fr));align-items:start; }
+.account-analytics .dashboard-two-column > section { min-width:0;padding:18px;border:1px solid var(--border);border-radius:12px;background:var(--surface); }
+.account-analytics h3 { margin:0 0 16px;font-size:1rem;line-height:1.45; }
+.account-analytics svg { display:block;width:100%;height:auto; }
+.account-analytics-error { display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:16px 0;padding:14px;border:1px solid var(--border);border-radius:8px; }
+.account-analytics-error p { flex:1 1 18rem;margin:0; }
+.account-analytics-error button { flex:0 0 auto;width:auto; }
+.account-chart-legend { display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:14px;font-size:.8rem;color:var(--text-secondary); }
+.account-chart-legend span { display:inline-flex;align-items:center;gap:7px; }
+.account-chart-legend span::before { content:"";width:10px;height:10px;border-radius:50%;background:var(--brand); }
+.account-chart-legend [data-direction="incoming"]::before { background:var(--accent); }
+.account-analytics .account-chart-note { font-size:.8rem;color:var(--text-secondary);line-height:1.5; }
+@media(max-width:768px){.account-analytics .dashboard-two-column{grid-template-columns:minmax(0,1fr)}.saved-addresses-heading{flex-wrap:wrap}.account-history-filters .account-control-actions{justify-content:flex-start}}
 .account-reviews-page .account-review-context,
 .account-reviews-page .account-review-person { display: grid; gap: 4px; margin-top: 14px; }
 .account-reviews-page .account-review-context > span,

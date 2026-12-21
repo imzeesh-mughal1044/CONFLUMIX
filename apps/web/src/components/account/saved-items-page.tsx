@@ -1,4 +1,5 @@
 "use client";
+import {ThemeSelect} from "@/components/system/theme-select";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -10,6 +11,7 @@ import { savedItemsEvent } from "@/services/saved-items";
 import { listTroveSavedProducts, removeTroveSavedProduct, type PersistedSavedProduct } from "@/services/trove-commerce-api";
 import { listSavedReuse, removePublicReuse, type SavedReuseListing } from "@/services/public-reuse-api";
 import { PublicShell } from "@/components/public/public-shell";
+import {useAccountIdentityGuard} from "./use-account-identity-guard";
 
 type Entry = { key:string;id:string;mode:"new-products"|"reuse";title:string;
   savedAt:string;detail:string;status:string;image:string;href?:string;listingType?:"professional"|"personal" };
@@ -24,6 +26,7 @@ export function SavedItemsPage(){
   const [listingType,setListingType]=useState<"all"|"professional"|"personal">("all");
   const [sort,setSort]=useState<"recent"|"oldest">("recent");
   const [notice,setNotice]=useState("");
+  useAccountIdentityGuard(()=>{setTrove([]);setReuse([]);setReady(false);setNotice("")});
   const load=useCallback(async()=>{
     const [products,listings]=await Promise.allSettled([listTroveSavedProducts(),listSavedReuse()]);
     if(products.status==="fulfilled")setTrove(products.value.items);
@@ -64,13 +67,13 @@ export function SavedItemsPage(){
       <div><strong>{trove.length+reuse.length}</strong><span>Total saved</span></div></header>
     {notice&&<div className="profile-notice" role="status">{notice}</div>}
     <section className="saved-controls" aria-label="Saved item controls">
-      <label><span>Marketplace mode</span><select value={mode} onChange={event=>setMode(event.target.value as typeof mode)}>
+      <label><span>Marketplace mode</span><ThemeSelect value={mode} onChange={event=>setMode(event.target.value as typeof mode)}>
         <option value="all">All Saved Items</option><option value="new-products">TROVE</option><option value="reuse">RELAY</option>
-      </select></label>
-      <label><span>RELAY listing type</span><select value={listingType} onChange={event=>setListingType(event.target.value as typeof listingType)}><option value="all">All listing types</option><option value="professional">Professional Seller</option><option value="personal">Community Listing</option></select></label>
-      <label><span>Sort by</span><select value={sort} onChange={event=>setSort(event.target.value as typeof sort)}>
+      </ThemeSelect></label>
+      <label><span>RELAY listing type</span><ThemeSelect value={listingType} onChange={event=>setListingType(event.target.value as typeof listingType)}><option value="all">All listing types</option><option value="professional">Professional Seller</option><option value="personal">Community Listing</option></ThemeSelect></label>
+      <label><span>Sort by</span><ThemeSelect value={sort} onChange={event=>setSort(event.target.value as typeof sort)}>
         <option value="recent">Recently Saved</option><option value="oldest">Oldest Saved</option>
-      </select></label><Link className="button button--primary" href="/marketplace">Explore More</Link>
+      </ThemeSelect></label><Link className="button button--primary" href="/marketplace">Explore More</Link>
     </section>
     {!ready?<div className="route-loading" role="status">Loading saved items…</div>:entries.length?
       <div className="saved-grid">{entries.map(item=><article key={item.key}>

@@ -1,7 +1,13 @@
+from .geography import geographic_labels
 """BE-DON-02: DON-07 B.5, including the DOCX status-duration and graph tables."""
 import numpy as np
 import pandas as pd
 from pydantic import BaseModel, Field
+from typing import Literal
+
+
+class NeedSummaryRequest(BaseModel):
+    needs: list[dict] = Field(default_factory=list, max_length=1000)
 
 
 class NeedProgressRequest(BaseModel):
@@ -9,6 +15,7 @@ class NeedProgressRequest(BaseModel):
     handovers: list[dict] = Field(default_factory=list, max_length=10000)
     history: list[dict] = Field(default_factory=list, max_length=100)
     asOf: str
+    evidenceKind: Literal["completed_handovers", "physical_receipts"] = "completed_handovers"
 
 
 def need_progress(payload: NeedProgressRequest) -> dict:
@@ -52,15 +59,18 @@ def need_progress(payload: NeedProgressRequest) -> dict:
             "requested": float(requested) if np.isfinite(requested) and requested > 0 else None,
             "fulfilled": completed if reliable else None, "unmet": float(requested-completed) if reliable else None,
             "fulfilmentPercentage": float(completed/requested*100) if reliable else None,
-            "completedHandoverCount": int(len(rows[compatible & valid])), "statusDurations": durations,
+            "completedHandoverCount": int(len(rows[compatible & valid])) if payload.evidenceKind == "completed_handovers" else None,
+            "receiptCount": int(len(rows[compatible & valid])) if payload.evidenceKind == "physical_receipts" else None,
+            "statusDurations": durations,
             "quality": quality,
-            "definition": "Distinct confirmed receipt events (or legacy completed handovers), same category/unit; reconciled to authoritative received quantity. Matched, pledged, approved and scheduled resources are not receipts.",
+            "definition": ("Distinct authorized physical receipts, including partial receipts" if payload.evidenceKind == "physical_receipts" else "Distinct linked completed handovers only") + ", same category/unit; reconciled to authoritative received quantity. Matched, pledged, approved and scheduled resources are not receipts.",
             "durationDefinition": "Hours between actual status changes; edits do not reset duration. Current status is measured to the API snapshot time. Invalid dates excluded; history may be bounded to 100 events."}
 
 
 def need_summary(rows: list[dict]) -> dict:
-    frame = pd.DataFrame(rows).reindex(columns=["id", "categoryName", "unit", "required", "fulfilled", "status", "urgency", "locality", "publishedAt"])
+    frame = pd.DataFrame(rows).reindex(columns=["id", "categoryName", "unit", "required", "fulfilled", "status", "urgency", "locality", "locationId", "localityId", "locationContext", "publishedAt"])
     frame = frame[frame.id.notna()].drop_duplicates("id")
+    frame["locality"] = geographic_labels(frame)
     def counts(column):
         return [{"label": str(k), "value": int(v)} for k, v in frame[column].astype("object").fillna("Unknown").value_counts().sort_index().items()]
     dates = pd.to_datetime(frame.publishedAt, utc=True, errors="coerce", format="mixed").dropna()

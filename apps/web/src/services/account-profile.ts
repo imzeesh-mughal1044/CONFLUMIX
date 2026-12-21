@@ -17,7 +17,7 @@ export async function getUserProfile(signal?: AbortSignal): Promise<UserProfile>
 export async function saveUserProfile(profile: UserProfile) {
   await accountResponse("/api/account/profile", {method: "PUT", headers: {"Content-Type": "application/json"},
     body: JSON.stringify({fullName: profile.fullName, displayName: profile.displayName, bio: profile.bio,
-      phone: profile.phone, locality: profile.locality, publicProfileEnabled: profile.publicProfileEnabled, version: profile.version})});
+      phone: profile.phone, locality: profile.locality,locationId:profile.locationId,clearLocation:profile.clearLocation, publicProfileEnabled: profile.publicProfileEnabled, version: profile.version})});
   announceAccountChange(); return getUserProfile();
 }
 export async function getProfilePhoto(signal?: AbortSignal) {

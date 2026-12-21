@@ -9,7 +9,7 @@ public sealed record HavenProfileInput(
     int? EstablishmentYear = null, string RegistrationNumber = "", string Email = "", string Phone = "",
     string Whatsapp = "", string Address = "", string City = "", string OperationalArea = "",
     string Representative = "", string Designation = "", string Website = "",
-    string[]? SocialLinks = null, string[]? BeneficiaryGroups = null, string PreviousActivities = "");
+    string[]? SocialLinks = null, string[]? BeneficiaryGroups = null, string PreviousActivities = "",Guid? LocationId=null,bool ClearLocation=false);
 public sealed record HavenProfileWrite(HavenProfileInput Profile, int Version = 0, bool Complete = false);
 
 /// <summary>Information availability only; never authenticity, legal status or charity competence.</summary>

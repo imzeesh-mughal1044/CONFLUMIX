@@ -1,4 +1,6 @@
 "use client";
+import {useLocationId} from "@/services/geographic-navigation";
+import {ThemeSelect} from "@/components/system/theme-select";
 import {useCallback,useEffect,useRef,useState} from "react";
 import {PublicShell} from "@/components/public/public-shell";
 import {InsightNav} from "./insight-ui";
@@ -17,19 +19,20 @@ function query(filters:Filters){
   for(const name of ["category","skill","status","locality"] as const)if(filters[name])params.set(name,filters[name]);return params;
 }
 export function TaskMarketplaceAnalytics(){
+  const locationId=useLocationId();
   const [filters,setFilters]=useState(initial),[data,setData]=useState<MarketplaceAnalytics|null>(null),[error,setError]=useState(""),[loading,setLoading]=useState(true);
   const [references,setReferences]=useState<DiscoveryReferences>({categories:[],skills:[],localities:[]});
-  const sequence=useRef(0);
-  const load=useCallback(async(value:Filters,signal?:AbortSignal)=>{const request=++sequence.current;setLoading(true);setError("");try{const result=await getMarketplaceAnalytics(query(value));if(request===sequence.current&&!signal?.aborted)setData(result);}catch(cause){if(request===sequence.current&&!signal?.aborted){setData(null);setError(cause instanceof Error?cause.message:"Analytics unavailable.");}}finally{if(request===sequence.current&&!signal?.aborted)setLoading(false);}},[]);
-  useEffect(()=>{const controller=new AbortController();queueMicrotask(()=>{if(!controller.signal.aborted)void load(initial,controller.signal);});void discoveryReferences().then(value=>{if(!controller.signal.aborted)setReferences(value);}).catch(()=>undefined);return()=>controller.abort();},[load]);
+  const sequence=useRef(0),appliedFilters=useRef(initial);
+  const load=useCallback(async(value:Filters,signal?:AbortSignal)=>{appliedFilters.current=value;const request=++sequence.current;setLoading(true);setError("");try{const result=await getMarketplaceAnalytics(new URLSearchParams([...query(value),...(locationId?[["locationId",locationId] as [string,string]]:[])]));if(request===sequence.current&&!signal?.aborted)setData(result);}catch(cause){if(request===sequence.current&&!signal?.aborted){setData(null);setError(cause instanceof Error?cause.message:"Analytics unavailable.");}}finally{if(request===sequence.current&&!signal?.aborted)setLoading(false);}},[locationId]);
+  useEffect(()=>{const controller=new AbortController();queueMicrotask(()=>{if(!controller.signal.aborted)void load(appliedFilters.current,controller.signal);});void discoveryReferences().then(value=>{if(!controller.signal.aborted)setReferences(value);}).catch(()=>undefined);return()=>controller.abort();},[load]);
   const summary=data?.publisherSummary;
   return <PublicShell><div className="insights-page detail-insights forge-analysis"><div className="page-container"><InsightNav active="tasks"/>
     <header className="insights-hero"><p className="section-kicker">FORGE descriptive analytics</p><h1>Task Marketplace Insights</h1><p>Recorded task budgets, requested skills, proposal activity and lifecycle outcomes. No solver ranking or automated selection.</p></header>
     <form className="insights-filters" onSubmit={event=>{event.preventDefault();if(filters.range==="custom"&&(!filters.start||!filters.end||filters.start>filters.end)){setError("Choose a valid start and end date.");return;}void load(filters);}}>
-      <label>Publication date range (UTC)<select value={filters.range} onChange={e=>setFilters({...filters,range:e.target.value})}>{[["7","Last 7 days"],["30","Last 30 days"],["90","Last 90 days"],["year","This year"],["custom","Custom range"]].map(([value,label])=><option key={value} value={value}>{label}</option>)}</select></label>
+      <label>Publication date range (UTC)<ThemeSelect value={filters.range} onChange={e=>setFilters({...filters,range:e.target.value})}>{[["7","Last 7 days"],["30","Last 30 days"],["90","Last 90 days"],["year","This year"],["custom","Custom range"]].map(([value,label])=><option key={value} value={value}>{label}</option>)}</ThemeSelect></label>
       {filters.range==="custom"&&<><label>Start date<input type="date" value={filters.start} onChange={e=>setFilters({...filters,start:e.target.value})}/></label><label>End date<input type="date" value={filters.end} onChange={e=>setFilters({...filters,end:e.target.value})}/></label></>}
-      {([['category','Category',references.categories],['skill','Skill',references.skills],['locality','Locality',references.localities]] as const).map(([name,label,options])=><label key={name}>{label}<select value={filters[name]} onChange={e=>setFilters({...filters,[name]:e.target.value})}><option value="">All</option>{options.map(option=><option key={option.id} value={option.slug}>{option.name}</option>)}</select></label>)}
-      <label>Status<select value={filters.status} onChange={e=>setFilters({...filters,status:e.target.value})}><option value="">All public lifecycle states</option>{["published","receiving_proposals","under_review","solver_selected","in_progress","submitted","revision","completed","closed","expired"].map(status=><option key={status} value={status}>{status.replaceAll("_"," ")}</option>)}</select></label>
+      {([['category','Category',references.categories],['skill','Skill',references.skills],['locality','Locality',references.localities]] as const).map(([name,label,options])=><label key={name}>{label}<ThemeSelect value={filters[name]} onChange={e=>setFilters({...filters,[name]:e.target.value})}><option value="">All</option>{options.map(option=><option key={option.id} value={option.slug}>{option.name}</option>)}</ThemeSelect></label>)}
+      <label>Status<ThemeSelect value={filters.status} onChange={e=>setFilters({...filters,status:e.target.value})}><option value="">All public lifecycle states</option>{["published","receiving_proposals","under_review","solver_selected","in_progress","submitted","revision","completed","closed","expired"].map(status=><option key={status} value={status}>{status.replaceAll("_"," ")}</option>)}</ThemeSelect></label>
       <button className="button button--primary" disabled={loading}>Apply filters</button><button className="button button--secondary" type="button" disabled={loading} onClick={()=>{setFilters(initial);void load(initial);}}>Reset</button>
     </form>
     {loading&&<p role="status">Loading recorded analytics…</p>}{error&&<p className="field-error" role="alert">{error} Sign in if your session has ended.</p>}

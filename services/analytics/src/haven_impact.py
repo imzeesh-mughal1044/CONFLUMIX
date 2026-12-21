@@ -1,3 +1,4 @@
+from .geography import geographic_labels
 """BE-DON-10: natural-grain, authorized HAVEN observations; no inferred impact."""
 from collections import Counter, defaultdict
 import math
@@ -44,6 +45,8 @@ def impact_analysis(payload: ImpactRequest):
         if row.get("kind") and row.get("id"):
             unique[(row["kind"], str(row["id"]))] = row
     all_rows = list(unique.values())
+    labels = geographic_labels(pd.DataFrame(all_rows))
+    all_rows = [{**row,"locality":labels.iloc[index]} for index,row in enumerate(all_rows)]
     filters = payload.filters
     # Need attributes filter every grain, without joining events into quantity rows.
     rows = []

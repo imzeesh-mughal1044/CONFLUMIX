@@ -72,32 +72,34 @@ public static class HavenOrganizationEndpoints
         var id=Guid.NewGuid();var version=0;var completed=false;
         await using(var find=new NpgsqlCommand("""
             SELECT p.organization_id,p.version,p.completed_at IS NOT NULL,o.verification_status,
-              EXISTS(SELECT 1 FROM app.organization_member m WHERE m.organization_id=o.id AND m.user_id=@actor AND m.role='owner' AND m.status='active')
+              EXISTS(SELECT 1 FROM app.organization_member m WHERE m.organization_id=o.id AND m.user_id=@actor AND m.role='owner' AND m.status='active'),p.location_id
             FROM app.haven_organization_profile p JOIN app.organization o ON o.id=p.organization_id WHERE p.owner_user_id=@actor FOR UPDATE OF p,o
             """,c,tx))
         {find.Parameters.AddWithValue("actor",actor.AccountId);await using var r=await find.ExecuteReaderAsync(ct);
-            if(await r.ReadAsync(ct)){id=r.GetGuid(0);version=r.GetInt32(1);completed=r.GetBoolean(2);if(r.GetString(3) is "suspended" or "rejected"||!r.GetBoolean(4))return Results.Forbid();}}
+            if(await r.ReadAsync(ct)){id=r.GetGuid(0);version=r.GetInt32(1);completed=r.GetBoolean(2);if(r.GetString(3) is "suspended" or "rejected"||!r.GetBoolean(4))return Results.Forbid();if(p.LocationId is null&&!p.ClearLocation&&!r.IsDBNull(5))p=p with{LocationId=r.GetGuid(5)};}}
+        if(await GeographicSelection.Validate(c,tx,p.LocationId,ct) is {} geographicError)return Results.ValidationProblem(new Dictionary<string,string[]>{{"locationId",[geographicError]}});
         if(version!=input.Version)return Results.Conflict(new{error="The organization profile changed. Reload before saving to preserve the latest changes."});
         if(completed){errors=HavenProfileRules.Validate(p,true,DateTime.UtcNow.Year);if(errors.Count>0)return Results.ValidationProblem(errors);}
         await using var q=c.CreateCommand();q.Transaction=tx;
         q.CommandText=version==0?"""
-            INSERT INTO app.organization(id,name,slug,organization_type,description,registration_reference,contact_email,contact_phone,created_by)
-            VALUES(@org,@name,@slug,nullif(@type,''),@description,@registration,@email,@phone,@actor);
+            INSERT INTO app.organization(id,name,slug,organization_type,description,registration_reference,contact_email,contact_phone,created_by,location_id)
+            VALUES(@org,@name,@slug,nullif(@type,''),@description,@registration,@email,@phone,@actor,@geography);
             INSERT INTO app.organization_member(organization_id,user_id,role) VALUES(@org,@actor,'owner');
-            INSERT INTO app.haven_organization_profile(organization_id,owner_user_id,data,completed_at)
-            VALUES(@org,@actor,@data,CASE WHEN @complete THEN now() ELSE NULL END);
+            INSERT INTO app.haven_organization_profile(organization_id,owner_user_id,data,completed_at,location_id)
+            VALUES(@org,@actor,@data,CASE WHEN @complete THEN now() ELSE NULL END,@geography);
             """:"""
             UPDATE app.organization SET name=@name,organization_type=nullif(@type,''),description=@description,
-              registration_reference=@registration,contact_email=@email,contact_phone=@phone WHERE id=@org AND created_by=@actor;
-            UPDATE app.haven_organization_profile SET data=@data,version=version+1,updated_at=now(),
+              registration_reference=@registration,contact_email=@email,contact_phone=@phone,location_id=@geography WHERE id=@org AND created_by=@actor;
+            UPDATE app.haven_organization_profile SET location_id=@geography,data=@data,version=version+1,updated_at=now(),
               completed_at=CASE WHEN @complete THEN coalesce(completed_at,now()) ELSE completed_at END
               WHERE organization_id=@org AND owner_user_id=@actor;
             """;
+        GeographicSelection.Bind(q,p.LocationId,p.ClearLocation);
         q.Parameters.AddWithValue("org",id);q.Parameters.AddWithValue("actor",actor.AccountId);q.Parameters.AddWithValue("name",p.Name);
         if(version==0)q.Parameters.AddWithValue("slug",$"organization-{id:N}");
         q.Parameters.AddWithValue("type",p.OrganizationType);q.Parameters.AddWithValue("description",p.Description);q.Parameters.AddWithValue("registration",p.RegistrationNumber);
         q.Parameters.AddWithValue("email",p.Email);q.Parameters.AddWithValue("phone",p.Phone);q.Parameters.AddWithValue("complete",input.Complete);
-        q.Parameters.AddWithValue("data",NpgsqlDbType.Jsonb,JsonSerializer.Serialize(p,JsonSerializerOptions.Web));
+        q.Parameters.AddWithValue("data",NpgsqlDbType.Jsonb,JsonSerializer.Serialize(p with{ClearLocation=false},JsonSerializerOptions.Web));
         await q.ExecuteNonQueryAsync(ct);await tx.CommitAsync(ct);
         return Results.Ok(new{id,version=version+1,complete=completed||input.Complete});
     }

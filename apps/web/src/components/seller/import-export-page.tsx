@@ -1,4 +1,5 @@
 "use client";
+import {ThemeSelect} from "@/components/system/theme-select";
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
@@ -42,7 +43,7 @@ export function ImportExportPage() {
       if (session) void listAllOwnedProducts().then(setProducts).catch(() => setError("Store products could not be loaded. Try again before importing."));
       if (session) void getCategoryConfiguration().then(config => {
         const flatten = (items: typeof config.taxonomy): typeof config.taxonomy => items.flatMap(item => [item, ...flatten(item.children)]);
-        const choices = [...flatten(config.taxonomy).flatMap(item => item.attributes.filter(attribute => attribute.dataType !== "date" && attribute.dataType !== "dimension").map(attribute => ({ id: attribute.id, label: attribute.label }))),
+        const choices = [...flatten(config.taxonomy).flatMap(item => item.attributes.map(attribute => ({ id: attribute.id, label: attribute.label }))),
           ...config.configuration.customAttributes.map(attribute => ({ id: attribute.id, label: attribute.label }))];
         setAttributeChoices(Array.from(new Map(choices.map(choice => [choice.id, choice])).values()).sort((a, b) => a.label.localeCompare(b.label)));
       }).catch(() => setAttributeChoices([]));
@@ -140,10 +141,10 @@ export function ImportExportPage() {
           <button type="button" onClick={() => { setSheet(null); setPreview(null); setPrepared(null); setValidation(null); if (fileRef.current) fileRef.current.value = ""; }}>Cancel file</button></div>
           <section className="mapping-section"><h3>Confirm column mapping</h3><div>{sheet.headers.map(header =>
             <label key={header}><span><strong>{header}</strong><small>Example: {sheet.rows[0]?.[header] || "Empty"}</small></span>
-              <select value={mapping[header] ?? "ignore"} onChange={event => { setMapping(current => ({ ...current, [header]: event.target.value as ImportField })); setPreview(null); setQuality(null); setImputePrice(false); setImputeQuantity(false); }}>
+              <ThemeSelect value={mapping[header] ?? "ignore"} onChange={event => { setMapping(current => ({ ...current, [header]: event.target.value as ImportField })); setPreview(null); setQuality(null); setImputePrice(false); setImputeQuantity(false); }}>
                 {destinationFields.map(field => <option key={field.value} value={field.value}>{field.label}{field.required ? " (required)" : ""}</option>)}
                 {attributeChoices.map(attribute => <option key={attribute.id} value={`attribute:${attribute.id}`}>Attribute: {attribute.label}</option>)}
-              </select></label>)}</div><button className="button button--primary" type="button" disabled={busy} onClick={() => void validate()}>{busy ? "Checking…" : "Validate file"}</button></section></>}
+              </ThemeSelect></label>)}</div><button className="button button--primary" type="button" disabled={busy} onClick={() => void validate()}>{busy ? "Checking…" : "Validate file"}</button></section></>}
         {quality && <fieldset className="transfer-imputation"><legend>Optional fill for missing numeric values</legend>
           <p>These are proposed median values for this import only. Nothing is filled unless you explicitly select a field and revalidate. The API recomputes the median and records the treatment.</p>
           {quality.analyticalImputation.filter(item => item.column === sheet?.headers.find(header => mapping[header] === "price")).map(item =>
@@ -201,10 +202,10 @@ export function ImportExportPage() {
       <section className="transfer-panel" aria-labelledby="export-title"><p className="section-kicker">Export products</p>
         <h2 id="export-title">Download your store data</h2><p>The API selects only products owned by this store. No identity or authentication fields are exported.</p>
         <div className="export-controls"><label><span>Search title or SKU</span><input value={exportSearch} maxLength={120} onChange={event => setExportSearch(event.target.value)} placeholder="All products"/></label>
-          <label><span>Status</span><select value={exportStatus} onChange={event => setExportStatus(event.target.value)}>
+          <label><span>Status</span><ThemeSelect value={exportStatus} onChange={event => setExportStatus(event.target.value)}>
             <option value="all">All statuses</option><option value="published">Published</option><option value="draft">Draft</option>
             <option value="deactivated">Deactivated</option><option value="archived">Archived</option><option value="sold_out">Sold out</option>
-          </select></label></div>
+          </ThemeSelect></label></div>
         <fieldset><legend>File format</legend><label><input type="radio" checked={format === "csv"} onChange={() => setFormat("csv")}/> CSV</label>{" "}
           <label><input type="radio" checked={format === "xlsx"} onChange={() => setFormat("xlsx")}/> XLSX</label></fieldset>
         <p className="export-fields">Included fields: ID, SKU, product name, description, category, subcategory, price, quantity, status and last updated.</p>

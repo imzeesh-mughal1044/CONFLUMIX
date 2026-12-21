@@ -1,4 +1,5 @@
-import type { ProductCategory, ProductVariant } from "./products";
+import type { ProductVariant } from "./products";
+import type {TypedValue} from "@/components/system/dynamic-attribute-fields";
 
 export type ListingStatus = "draft" | "published" | "deactivated" | "archived" | "sold_out";
 export type ListingImage = {
@@ -15,12 +16,18 @@ export type ListingVideo = {
   local: boolean;
 };
 export type ListingFormData = {
+  listingSpecs?:import("@/components/products/listing-specifications-editor").ListingSpecification[];
+  typedAttributes?:Record<string,TypedValue>;
+  persistedAttributeValues?:Record<string,unknown>;
+  locationId?:string|null;
+  clearLocation?:boolean;
   id?: string;
   version?: number;
   storeId?: string;
   sectionId?: string;
   title: string;
-  category: ProductCategory | "";
+  category: string;
+  selectedCategoryId?:string;
   subcategory: string;
   description: string;
   price: string;

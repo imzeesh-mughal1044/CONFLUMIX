@@ -19,10 +19,12 @@ internal static class ForgeCategoryChecks
         q.CommandText = "SELECT id FROM ref.skill WHERE is_active ORDER BY id LIMIT 1";
         var skill = (Guid)(await q.ExecuteScalarAsync())!;
         var input = new TaskWriteInput("Category selection rollback check", "software-development", [skill.ToString()], "Isolated task fixture that is never committed.", "Saved category and field values", ["C# experience"], "Submit a link", "fixed", 2000.25m, "PKR", DateTimeOffset.UtcNow.AddDays(10), "1–3 days", "intermediate", "remote", "draft", null)
-        { CategoryFields = new() { ["field-0"] = "Desktop application", ["field-1"] = "C#" }, CompensationConditions = "Fixed agreed scope" };
+        { CategoryFields = new() { ["field-0"] = System.Text.Json.JsonSerializer.SerializeToElement("Desktop application"), ["field-1"] = System.Text.Json.JsonSerializer.SerializeToElement("C#") }, CompensationConditions = "Fixed agreed scope" };
         async Task<object?> Call(string method, params object?[] args)
         {
-            var task = (Task)typeof(TaskEndpoints).GetMethod(method, BindingFlags.NonPublic | BindingFlags.Static)!.Invoke(null, args)!;
+            var target=typeof(TaskEndpoints).GetMethod(method, BindingFlags.NonPublic | BindingFlags.Static)!;
+            var supplied=target.GetParameters().Select((parameter,index)=>index<args.Length?args[index]:parameter.HasDefaultValue?parameter.DefaultValue:throw new Exception("Missing required test argument")).ToArray();
+            var task = (Task)target.Invoke(null, supplied)!;
             await task; return task.GetType().GetProperty("Result")!.GetValue(task);
         }
         var ct = CancellationToken.None;
@@ -30,11 +32,11 @@ internal static class ForgeCategoryChecks
         var slug = "category-rollback-" + Guid.NewGuid().ToString("N");
         var draft = (TaskDto)(await Call("WriteTask", connection, tx, null, users[0], slug, "draft", input, references, ct))!;
         void Check(bool condition) { if (!condition) throw new Exception("FORGE category persistence regression"); }
-        Check(draft.CategorySlug == "software-development" && draft.CategoryFields!["field-1"] == "C#" && draft.Status == "draft");
+        Check(draft.CategorySlug == "software-development" && draft.CategoryFields!["field-1"].GetString() == "C#" && draft.Status == "draft");
         var published = (TaskDto)(await Call("WriteTask", connection, tx, draft, users[0], slug, "published", input, references, ct))!;
         Check(published.Id == draft.Id && published.CategoryId == draft.CategoryId && published.Status == "published");
         var restored = (TaskDto)(await Call("ReadTask", connection, tx, draft.Id, users[0], ct, false))!;
-        Check(restored.CategorySlug == "software-development" && restored.CategoryFields!["field-0"] == "Desktop application");
+        Check(restored.CategorySlug == "software-development" && restored.CategoryFields!["field-0"].GetString() == "Desktop application");
         Check(await Call("ReadTask", connection, tx, draft.Id, users[1], ct, false) is null);
         var editedInput = input with { CategoryId = "web-development" };
         var editedReferences = await Call("ResolveReferences", connection, tx, editedInput, ct);

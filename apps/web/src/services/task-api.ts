@@ -1,8 +1,12 @@
+import type {TypedValue} from "@/components/system/dynamic-attribute-fields";
+import type {CategoryAttribute} from "@/types/category-configuration";
 import { getAuthClient } from "@/lib/auth";
 
 const apiBaseUrl = process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/+$/, "") ?? "";
 
 export type ForgeTaskWrite = {
+  locationId?:string|null;
+  clearLocation?:boolean;
   title: string;
   categoryId: string;
   skillIds: string[];
@@ -20,7 +24,7 @@ export type ForgeTaskWrite = {
   arrangement: "remote";
   publicationState: "draft" | "published";
   version?: number;
-  categoryFields?: Record<string, string>;
+  categoryFields?: Record<string, TypedValue>;
   compensationConditions?: string;
 };
 
@@ -36,7 +40,7 @@ export type PersistedForgeTask = ForgeTaskWrite & {
   skills: { id: string; name: string; slug: string }[];
 };
 
-export type ForgeReferenceOption = { id: string; name: string; slug: string; groupName?: string | null; parentId?: string | null; sortOrder?: number };
+export type ForgeReferenceOption = {attributes?:CategoryAttribute[]; id: string; name: string; slug: string; groupName?: string | null; parentId?: string | null; sortOrder?: number };
 
 export class TaskApiError extends Error {
   constructor(message: string, readonly status?: number, readonly fields?: Record<string, string[]>) {

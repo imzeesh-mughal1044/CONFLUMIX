@@ -1,4 +1,5 @@
 "use client";
+import {ThemeSelect} from "@/components/system/theme-select";
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -99,7 +100,7 @@ export function BecomeASellerPage() {
       <label>Store address<input value={additionalAddress} onChange={(event) => setAdditionalAddress(event.target.value)} maxLength={300} required /></label>
       <label>Public contact<input value={additionalContact} onChange={(event) => setAdditionalContact(event.target.value)} maxLength={80} required /></label>
       <label>Store return or handover policy<textarea value={additionalPolicy} onChange={(event) => setAdditionalPolicy(event.target.value)} maxLength={2000} required /></label>
-      <label>Preferred offline payment method<select value={additionalPayment} onChange={(event) => setAdditionalPayment(event.target.value)}><option value="cash-on-pickup">Cash on pickup</option><option value="cash-on-delivery">Cash on delivery</option><option value="bank-transfer">Bank transfer</option></select></label>
+      <label>Preferred offline payment method<ThemeSelect value={additionalPayment} onChange={(event) => setAdditionalPayment(event.target.value)}><option value="cash-on-pickup">Cash on pickup</option><option value="cash-on-delivery">Cash on delivery</option><option value="bank-transfer">Bank transfer</option></ThemeSelect></label>
       <fieldset><legend>Delivery and handover options</legend>{([['pickup','Pickup'],['local-delivery','Local delivery'],['shipping','Shipping']] as const).map(([value,label]) => <label key={value}><input type="checkbox" checked={additionalDelivery.includes(value)} onChange={() => setAdditionalDelivery((current) => current.includes(value) ? current.filter((item) => item !== value) : [...current,value])}/>{label}</label>)}</fieldset>
     </div><button className="button button--primary" type="button" disabled={state === "saving" || !additionalName.trim() || !additionalAddress.trim() || !additionalContact.trim() || !additionalPolicy.trim() || !additionalDelivery.length} onClick={() => void activateAdditional(primaryMode === "trove" ? "reuse" : "trove")}>{state === "saving" ? "Activating…" : `Activate ${primaryMode === "trove" ? "RELAY" : "TROVE"}`}</button></section>}
     <fieldset className="seller-choice"><legend>Choose where you want to sell</legend><div className="seller-choice__grid">{choices.map((choice) => <label key={choice.id} className={selected === choice.id ? "is-selected" : ""}><input type="radio" name="marketplace" value={choice.id} checked={selected === choice.id} onChange={() => setSelected(choice.id)} disabled={record?.status === "submitted"}/><span className="seller-choice__check" aria-hidden="true"/><span className="section-kicker">{choice.eyebrow}</span><strong>{choice.title}</strong><p>{choice.description}</p><ul>{choice.points.map((point) => <li key={point}>{point}</li>)}</ul></label>)}</div></fieldset>

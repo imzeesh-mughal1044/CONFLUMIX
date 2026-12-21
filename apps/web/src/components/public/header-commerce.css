@@ -1,0 +1,10 @@
+/* Keep the two shared commerce destinations available at every breakpoint. */
+.public-header .header-saved,.public-header .header-cart{display:grid}
+.public-header .header-icon-action>svg{width:20px;height:20px;flex-shrink:0}
+@media(max-width:600px){
+ .public-app .public-header .public-header__inner{gap:6px}
+ .public-app .public-header .public-logo{flex:0 0 100px;min-width:100px}
+ .public-app .public-header .public-logo img{width:100px}
+ .public-header .header-actions{gap:4px}
+ .public-header .header-saved,.public-header .header-cart{flex:0 0 44px;width:44px;height:44px}
+}

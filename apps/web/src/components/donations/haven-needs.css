@@ -76,3 +76,10 @@
 .haven-need-detail :is(section[id]){scroll-margin-top:24px}
 @media(max-width:1100px){.haven-need-detail .haven-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.haven-detail-header,.haven-need-detail .haven-panel,.haven-need-detail .haven-detail-progress{padding:20px}.haven-detail-organization,.haven-detail-facts{grid-template-columns:1fr;gap:14px}.haven-detail-facts{gap:0}.haven-detail-organization{padding-inline:4px}.haven-detail-header h1{font-size:28px}.haven-detail-nav{gap:6px}.haven-detail-nav a{flex:1 1 40%;justify-content:center;padding-inline:8px}.haven-need-detail h2{font-size:20px}.haven-detail-marketplace{padding:16px}.haven-fact-wide{grid-column:auto}}
+.haven-need-card{position:relative}
+.haven-need-card .haven-card-primary-link{color:inherit;text-decoration:none}
+.haven-need-card .haven-card-primary-link::after{content:"";position:absolute;inset:0;border-radius:14px}
+.haven-need-card:has(.haven-card-primary-link:hover){border-color:var(--brand)}
+.haven-need-card .haven-card-primary-link:focus-visible{outline:none}
+.haven-need-card .haven-card-primary-link:focus-visible::after{outline:3px solid var(--brand);outline-offset:3px}
+.haven-need-card .haven-record-actions{position:relative;z-index:1}

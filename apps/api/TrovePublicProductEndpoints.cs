@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Npgsql;
 using System.Net.Http.Headers;
 
@@ -39,7 +40,9 @@ public static class TrovePublicProductEndpoints
             select p.id,p.store_id,p.section_id,p.title,p.description,coalesce(offer.price,p.price),
                    case when p.status='sold_out' then 0 else coalesce(variant_stock.quantity,p.stock_quantity) end,p.created_at,
                    s.name,coalesce(c.name,cc.name,'Uncategorized'),m.id,a.object_path,p.price,offer.name,offer.end_date,
-                   rating.rating_count,rating.rating_average
+                   rating.rating_count,rating.rating_average,
+                   EXISTS(SELECT 1 FROM app.listing_variant v WHERE v.listing_id=p.id AND v.is_active),
+                   (SELECT min(v.price) FROM app.listing_variant v WHERE v.listing_id=p.id AND v.is_active)
             from app.product_listing p join app.store s on s.id=p.store_id and s.status='active'
             join app.seller_participation sp on sp.seller_profile_id=p.seller_profile_id and sp.mode='trove' and sp.status='active'
             left join ref.category c on c.id=p.category_id
@@ -65,13 +68,13 @@ public static class TrovePublicProductEndpoints
             left join lateral (select count(*)::bigint rating_count,round(avg(r.rating)::numeric,1) rating_average
                 from app.review r where r.mode='trove' and r.status='published'
                   and r.product_listing_id=p.id) rating on true
-            where p.status in ('published','sold_out') and (@store is null or p.store_id=@store)
+            where p.status in ('published','sold_out') AND p.published_at IS NOT NULL AND EXISTS(SELECT 1 FROM app.seller_profile public_seller JOIN app.app_user public_owner ON public_owner.id=public_seller.user_id AND public_owner.status='active' WHERE public_seller.id=p.seller_profile_id) and (@store is null or p.store_id=@store)
             order by p.published_at desc,p.id limit 100;
             """;
         command.Parameters.Add("store", NpgsqlTypes.NpgsqlDbType.Uuid).Value = (object?)storeId ?? DBNull.Value;
         var rows = new List<object>();
         await using var reader = await command.ExecuteReaderAsync(ct);
-        while (await reader.ReadAsync(ct)) {var id=reader.GetGuid(0);rows.Add(new { id,storeId=reader.GetGuid(1),sectionId=reader.IsDBNull(2)?(Guid?)null:reader.GetGuid(2),title=reader.GetString(3),description=reader.GetString(4),price=reader.GetDecimal(5),quantity=reader.GetInt32(6),createdAt=reader.GetDateTime(7),seller=reader.GetString(8),category=reader.GetString(9),imageUrl=reader.IsDBNull(10)?null:$"/api/trove/products/{id}/images/{reader.GetGuid(10)}",mediaPath=reader.IsDBNull(11)?null:reader.GetString(11),originalPrice=reader.GetDecimal(12),promotionLabel=reader.IsDBNull(13)?null:reader.GetString(13),promotionEndDate=reader.IsDBNull(14)?(DateOnly?)null:reader.GetFieldValue<DateOnly>(14),ratingCount=reader.GetInt64(15),ratingAverage=reader.IsDBNull(16)?(decimal?)null:reader.GetDecimal(16) });}
+        while (await reader.ReadAsync(ct)) {var id=reader.GetGuid(0);rows.Add(new { id,storeId=reader.GetGuid(1),sectionId=reader.IsDBNull(2)?(Guid?)null:reader.GetGuid(2),title=reader.GetString(3),description=reader.GetString(4),price=reader.GetDecimal(5),quantity=reader.GetInt32(6),createdAt=reader.GetDateTime(7),seller=reader.GetString(8),category=reader.GetString(9),imageUrl=reader.IsDBNull(10)?null:$"/api/trove/products/{id}/images/{reader.GetGuid(10)}",mediaPath=reader.IsDBNull(11)?null:reader.GetString(11),originalPrice=reader.GetDecimal(12),promotionLabel=reader.IsDBNull(13)?null:reader.GetString(13),promotionEndDate=reader.IsDBNull(14)?(DateOnly?)null:reader.GetFieldValue<DateOnly>(14),ratingCount=reader.GetInt64(15),ratingAverage=reader.IsDBNull(16)?(decimal?)null:reader.GetDecimal(16),hasVariants=reader.GetBoolean(17),variantPriceFrom=reader.IsDBNull(18)?(decimal?)null:reader.GetDecimal(18) });}
         return Results.Ok(rows);
     }
 
@@ -115,7 +118,7 @@ public static class TrovePublicProductEndpoints
             left join lateral (select count(*)::bigint rating_count,round(avg(r.rating)::numeric,1) rating_average
                 from app.review r where r.mode='trove' and r.status='published'
                   and r.product_listing_id=p.id) rating on true
-            where p.id=@id and p.status in ('published','sold_out');
+            where p.id=@id AND p.published_at IS NOT NULL AND EXISTS(SELECT 1 FROM app.seller_profile public_seller JOIN app.app_user public_owner ON public_owner.id=public_seller.user_id AND public_owner.status='active' WHERE public_seller.id=p.seller_profile_id) and p.status in ('published','sold_out');
             """;
         command.Parameters.AddWithValue("id",id);
         object product;
@@ -131,20 +134,26 @@ public static class TrovePublicProductEndpoints
               and asset.deleted_at is null and asset.bucket='product-media'
             where m.listing_id=@id and m.kind='image'
             union all
-            select 'attribute', v.definition_label, v.value #>> '{}', 0
+            select 'attribute', v.definition_label, v.value::text, 0
             from app.product_attribute_value v where v.listing_id=@id
             order by kind desc, position, key;
             """;
         details.Parameters.AddWithValue("id", id);
         var images = new List<string>();
         var attributes = new List<object>();
-        await using var detailReader = await details.ExecuteReaderAsync(ct);
+        await using (var detailReader = await details.ExecuteReaderAsync(ct))
         while (await detailReader.ReadAsync(ct))
         {
             if (detailReader.GetString(0) == "image") images.Add($"/api/trove/products/{id}/images/{detailReader.GetString(1)}");
-            else if (!detailReader.IsDBNull(2)) attributes.Add(new { label=detailReader.GetString(1), value=detailReader.GetString(2) });
+            else if (!detailReader.IsDBNull(2)) attributes.Add(new { label=detailReader.GetString(1), value=JsonAttributeValues.Caption(JsonSerializer.Deserialize<JsonElement>(detailReader.GetString(2))) });
         }
-        return Results.Ok(new { product, images, attributes });
+        foreach(var field in await ListingSpecifications.Read(connection,null,id,ct))if(!JsonAttributeValues.Missing(field.Value))attributes.Add(new{label=field.Label,value=JsonAttributeValues.Caption(field.Value)});
+        var variants=new List<object>();
+        await using(var options=new NpgsqlCommand("SELECT id,label,price,stock_quantity FROM app.listing_variant WHERE listing_id=@id AND is_active ORDER BY label,id",connection)){
+            options.Parameters.AddWithValue("id",id);await using var r=await options.ExecuteReaderAsync(ct);
+            while(await r.ReadAsync(ct))variants.Add(new{id=r.GetGuid(0),label=r.GetString(1),price=r.GetDecimal(2),stock=r.GetInt32(3)});
+        }
+        return Results.Ok(new { product, images, attributes, variants });
     }
 
     private static async Task<IResult> Image(Guid id, Guid mediaId, ConflumixDatabase db, IConfiguration config,
@@ -159,7 +168,7 @@ public static class TrovePublicProductEndpoints
             join app.product_listing p on p.id=m.listing_id and p.status in ('published','sold_out')
             join app.store s on s.id=p.store_id and s.status='active'
             join app.seller_participation sp on sp.seller_profile_id=p.seller_profile_id and sp.mode='trove' and sp.status='active'
-            where p.id=@id and m.id=@media;
+            where p.id=@id AND p.published_at IS NOT NULL AND EXISTS(SELECT 1 FROM app.seller_profile public_seller JOIN app.app_user public_owner ON public_owner.id=public_seller.user_id AND public_owner.status='active' WHERE public_seller.id=p.seller_profile_id) and m.id=@media;
             """;
         command.Parameters.AddWithValue("id",id);command.Parameters.AddWithValue("media",mediaId);
         await using var reader=await command.ExecuteReaderAsync(ct);

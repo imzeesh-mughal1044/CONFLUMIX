@@ -1,4 +1,5 @@
 "use client";
+import {ThemeSelect} from "@/components/system/theme-select";
 import Link from "next/link";
 import { useEffect,useMemo,useState } from "react";
 import { PublicShell } from "@/components/public/public-shell";
@@ -24,8 +25,8 @@ export function TroveReturnsInsightsPage(){
   return <PublicShell><main className="page-container returns-page"><header className="returns-header"><div><p className="section-kicker">TROVE Seller Center</p>
     <h1>Returns &amp; insights</h1><p>Descriptive evidence from persisted requests for your store.</p></div>
     <Link className="button button--secondary" href="/dashboard/new-products/reviews">Manage requests</Link></header>
-    <section className="returns-panel post-purchase-filters" aria-label="Analysis filters"><label>Reason<select value={reason} onChange={event=>setReason(event.target.value)}>
-      <option value="">All reasons</option>{reasons.map(value=><option key={value} value={value}>{label(value)}</option>)}</select></label>
+    <section className="returns-panel post-purchase-filters" aria-label="Analysis filters"><label>Reason<ThemeSelect value={reason} onChange={event=>setReason(event.target.value)}>
+      <option value="">All reasons</option>{reasons.map(value=><option key={value} value={value}>{label(value)}</option>)}</ThemeSelect></label>
       <label>From<input type="date" value={from} max={to||undefined} onChange={event=>setFrom(event.target.value)}/></label>
       <label>To<input type="date" value={to} min={from||undefined} onChange={event=>setTo(event.target.value)}/></label></section>
     {loading&&<p role="status">Calculating return insights…</p>}

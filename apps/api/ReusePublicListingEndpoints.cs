@@ -75,8 +75,8 @@ public static class ReusePublicListingEndpoints
             left join ref.locality locality on locality.id=l.locality_id
             left join ref.category category on category.id=l.category_id
             left join app.seller_custom_category custom on custom.id=l.custom_category_id
-            where l.id=@id and l.status in ('active','reserved','sold') and
-              (personal.id is not null or (seller.id is not null and participation.id is not null and store.id is not null))
+            where l.id=@id AND l.published_at IS NOT NULL and l.status in ('active','reserved','sold') and
+              (personal.id is not null or (seller.id is not null and participation.id is not null and store.id is not null AND EXISTS(SELECT 1 FROM app.app_user public_seller WHERE public_seller.id=seller.user_id AND public_seller.status='active')))
             """, connection);
         cmd.Parameters.AddWithValue("id", id);
         Guid listingId; Guid? sellerUserId; string title, description, condition, classification, status, availability, sellerName, sellerType, sellerVerification, sellerPathway, categoryName, localityName;
@@ -103,8 +103,8 @@ public static class ReusePublicListingEndpoints
         }
         var attributes=new List<object>();
         await using(var fields=new NpgsqlCommand("""
-            select coalesce(reference.label,custom.label),field_value.value
-            from app.reuse_listing listing, jsonb_each_text(listing.attributes) field_value
+            select coalesce(reference.label,custom.label),field_value.value::text
+            from app.reuse_listing listing, jsonb_each(listing.attributes) field_value
             left join ref.category_attribute_definition reference on reference.id::text=field_value.key
             left join app.seller_custom_attribute_definition custom on custom.id::text=field_value.key
             where listing.id=@id and coalesce(reference.label,custom.label) is not null
@@ -112,7 +112,7 @@ public static class ReusePublicListingEndpoints
             """,connection))
         {
             fields.Parameters.AddWithValue("id",id);await using var row=await fields.ExecuteReaderAsync(ct);
-            while(await row.ReadAsync(ct))attributes.Add(new{label=row.GetString(0),value=row.GetString(1)});
+            while(await row.ReadAsync(ct))attributes.Add(new{label=row.GetString(0),value=JsonAttributeValues.Caption(JsonSerializer.Deserialize<JsonElement>(row.GetString(1)))});
         }
         var media=new List<object>();
         await using (var images=new NpgsqlCommand("select m.id,m.sort_order,a.mime_type from app.reuse_media m join app.uploaded_asset a on a.id=m.asset_id and a.deleted_at is null and a.bucket='product-media' where m.listing_id=@id order by m.sort_order,m.id",connection))

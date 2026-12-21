@@ -17,6 +17,18 @@ def test_partial_and_no_double_count():
     assert [d["hours"] for d in r["statusDurations"]]==[24,48]
 
 
+def test_authorized_partial_receipts_are_not_completed_handovers():
+    result=need_progress(payload(evidenceKind="physical_receipts"))
+    assert result["state"]=="ready" and result["fulfilled"]==5
+    assert result["receiptCount"]==1 and result["completedHandoverCount"] is None
+    assert "partial receipts" in result["definition"]
+
+
+def test_legacy_completed_handover_contract_remains_compatible():
+    result=need_progress(payload())
+    assert result["completedHandoverCount"]==1 and result["receiptCount"] is None
+
+
 @pytest.mark.parametrize("changes",[{"unit":"kg"},{"categoryId":"other"},{"quantity":-1},{"quantity":None},{"id":None}])
 def test_bad_handover_evidence_suppresses_progress(changes):
     p=payload();p.handovers[0].update(changes)

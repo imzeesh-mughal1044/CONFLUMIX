@@ -1,4 +1,5 @@
 "use client";
+import {confirmAction} from "@/components/system/feedback-provider";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -122,7 +123,7 @@ export function PromotionManagementPage() {
     finally { submitting.current = false; setBusy(false); }
   }
   async function deactivate(item: PromotionRecord) {
-    if (!window.confirm(`Deactivate “${item.name}”? Published products will return to their base prices.`)) return;
+    if (!await confirmAction(`Deactivate “${item.name}”? Published products will return to their base prices.`)) return;
     try { setError(null); const result = await cancelPromotion(item.id, item.version);
       setMessage(result.alreadyCancelled ? "Promotion was already deactivated." : "Promotion deactivated. Base prices remain unchanged.");
       await refresh(); setAnalyticsRefresh((value) => value + 1); }

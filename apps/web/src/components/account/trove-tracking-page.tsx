@@ -1,4 +1,5 @@
 "use client";
+import {confirmAction} from "@/components/system/feedback-provider";
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -31,7 +32,7 @@ export function TroveTrackingPage({ orderId }: { orderId: string }) {
     ["placed","confirmed","processing"].includes(detail.shipmentStatus??"")&&
     (detail.paymentMethod==="cod"?detail.paymentState==="not_collected":detail.paymentState==="sandbox_confirmed");
   async function cancel(){if(!canCancel||cancelReason.trim().length<5||busy)return;
-    if(!window.confirm(`Cancel before dispatch and restore reserved stock? ${detail?.paymentState==="sandbox_confirmed"?"The payment remains paid until a separate refund is verified.":"No COD collection will be due."}`))return;
+    if(!await confirmAction(`Cancel before dispatch and restore reserved stock? ${detail?.paymentState==="sandbox_confirmed"?"The payment remains paid until a separate refund is verified.":"No COD collection will be due."}`))return;
     setBusy(true);setError("");try{await cancelBuyerTroveOrder(orderId,cancelReason.trim());const [tracking,record]=await Promise.all([getBuyerTroveTracking(orderId),getBuyerTroveOrder(orderId)]);setData(tracking);setOrder(record);setNotice("Order cancellation saved.")}
     catch(cause){setError(cause instanceof Error?cause.message:"Cancellation failed.")}finally{setBusy(false)}}
   return <PublicShell><main className="page-container trove-tracking">

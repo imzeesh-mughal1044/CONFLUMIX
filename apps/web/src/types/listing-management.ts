@@ -1,7 +1,6 @@
-import type { ProductCategory } from "./products";
 
 export type ManagedListingStatus = "active" | "draft" | "deactivated" | "archived";
-export type ManagedListing = { id: string; slug: string; title: string; sku?: string; category: ProductCategory | "Uncategorized"; subcategory?: string; price: number; quantity: number; status: ManagedListingStatus; image: string; version?: number; updatedAt?: string; seller: string; source: "catalogue" | "local" };
+export type ManagedListing = { id: string; slug: string; title: string; sku?: string; category: string; subcategory?: string; price: number; quantity: number; status: ManagedListingStatus; image: string; version?: number; updatedAt?: string; seller: string; source: "catalogue" | "local" };
 export type BulkOperationType = "set-price" | "increase-price-percent" | "decrease-price-percent" | "increase-price-fixed" | "decrease-price-fixed" | "set-quantity" | "deactivate" | "archive" | "export";
 export type BulkOperation = { type: BulkOperationType; value?: number; selectedIds: string[] };
 export type BulkPreviewItem = { listing: ManagedListing; before: string; after: string };

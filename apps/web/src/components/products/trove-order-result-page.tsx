@@ -1,4 +1,5 @@
 "use client";
+import {confirmAction} from "@/components/system/feedback-provider";
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -45,7 +46,7 @@ export function TroveOrderResultPage({ orderId }: { orderId: string | null }) {
   }
   async function cancel() {
     if (!orderId || cancelReason.trim().length < 5 || cancelling) return;
-    if(!window.confirm(`Cancel this order before dispatch and restore reserved stock? ${order?.paymentState==="sandbox_confirmed"?"Your Safepay Sandbox payment will remain paid until a separate refund is verified.":"No cash collection will be due."}`))return;
+    if(!await confirmAction(`Cancel this order before dispatch and restore reserved stock? ${order?.paymentState==="sandbox_confirmed"?"Your Safepay Sandbox payment will remain paid until a separate refund is verified.":"No cash collection will be due."}`))return;
     setCancelling(true); setError("");
     try { await cancelBuyerTroveOrder(orderId, cancelReason.trim()); setRecord(await getBuyerTroveOrder(orderId)); }
     catch (cause) { setError(cause instanceof Error ? cause.message : "Order could not be cancelled."); }

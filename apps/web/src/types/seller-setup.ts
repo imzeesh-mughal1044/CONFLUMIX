@@ -12,6 +12,7 @@ export type AttributeType = "text" | "number" | "boolean" | "single-choice" | "m
 export type AttributeDefinition = { id: string; name: string; type: AttributeType; required: boolean; allowedValues: string[]; order: number };
 export type CustomCategory = { id: string; name: string; description: string; parentId?: string; attributes: AttributeDefinition[] };
 export type SellerSetup = {
+  locationId?:string|null;clearLocation?:boolean;
   sellerType: SellerType;
   sellerName: string;
   email: string;

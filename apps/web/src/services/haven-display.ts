@@ -1,3 +1,4 @@
+import {attributeCaption} from "./attribute-contract";
 // Presentation only. Eligibility and every numeric matching result remain server-owned.
 export type HavenSpec={label:string;value:unknown;unit?:string|null};
 export type HavenComparison={attributeId?:string;label:string;rule:string;state:string;evidence:string;mandatory:boolean};
@@ -9,6 +10,7 @@ export function havenValue(value:unknown):string {
  if(typeof value==="boolean")return value?"Yes":"No";
  if(typeof value==="string"){if(value in names)return names[value];if(isInternalId(value))return "Recorded reference — see listing details";if(/^[\[{]/.test(value.trim())){try{const parsed:unknown=JSON.parse(value);if(parsed&&typeof parsed==="object")return havenValue(parsed);}catch{ /* Keep genuine descriptive text. */ }}}
  if(Array.isArray(value))return value.map(havenValue).join(", ")||"Not provided";
+ if(typeof value==="object"&&"unit" in value&&typeof value.unit==="string")return attributeCaption(value as Parameters<typeof attributeCaption>[0]);
  if(typeof value==="object")return Object.entries(value).filter(([key])=>!isInternalId(key)&&!/(?:^id$|Id$|_id$)/.test(key)).map(([key,v])=>`${havenLabel(key)}: ${havenValue(v)}`).join(" · ")||"Additional details are unavailable";
  return String(value);
 }

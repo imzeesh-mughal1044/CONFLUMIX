@@ -1,4 +1,5 @@
 "use client";
+import {ThemeSelect} from "@/components/system/theme-select";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -127,24 +128,24 @@ export function ReusePriceBenchmarkPage({ itemId }: { itemId: string }) {
           </header>
 
           <div className="reuse-benchmark-controls">
-            <label>Price evidence <select value={source} onChange={event => setSource(event.target.value as "asking" | "completed")}>
+            <label>Price evidence <ThemeSelect value={source} onChange={event => setSource(event.target.value as "asking" | "completed")}>
               <option value="asking">Current asking prices</option>
               <option value="completed">Completed merchandise sales</option>
-            </select></label>
-            <label>Comparable group <select value={scope} onChange={event => setScope(event.target.value as "exact" | "model" | "brand")}>
+            </ThemeSelect></label>
+            <label>Comparable group <ThemeSelect value={scope} onChange={event => setScope(event.target.value as "exact" | "model" | "brand")}>
               <option value="exact">Exact recorded specs</option>
               <option value="model">Same model</option>
               <option value="brand">Same brand</option>
-            </select></label>
-            <label>Product condition <select value={condition} onChange={event => setCondition(event.target.value as "same" | "all")}>
+            </ThemeSelect></label>
+            <label>Product condition <ThemeSelect value={condition} onChange={event => setCondition(event.target.value as "same" | "all")}>
               <option value="same">Same condition</option><option value="all">All conditions, shown together</option>
-            </select></label>
-            <label>Location <select value={location} onChange={event => setLocation(event.target.value as "same" | "all")}>
+            </ThemeSelect></label>
+            <label>Location <ThemeSelect value={location} onChange={event => setLocation(event.target.value as "same" | "all")}>
               <option value="all">All locations</option><option value="same">Same locality</option>
-            </select></label>
-            <label>Observation period <select value={days} onChange={event => setDays(Number(event.target.value) as 90 | 365 | 0)}>
+            </ThemeSelect></label>
+            <label>Observation period <ThemeSelect value={days} onChange={event => setDays(Number(event.target.value) as 90 | 365 | 0)}>
               <option value={90}>Last 90 days</option><option value={365}>Last 365 days</option><option value={0}>All recorded dates</option>
-            </select></label>
+            </ThemeSelect></label>
           </div>
           <p className="reuse-benchmark-cohort">Active cohort: {scope === "exact" ? "exact recorded specifications" : scope === "model" ? "same model" : "same brand and category"}; {condition === "same" ? `same ${listing.condition} condition` : "all conditions"}; {location === "same" ? `same ${listing.locality || "unspecified"} locality` : "all localities"}; {days === 0 ? "all recorded dates" : `last ${days} days`}; {source === "asking" ? "public asking prices" : "completed, settled merchandise prices"}.</p>
 

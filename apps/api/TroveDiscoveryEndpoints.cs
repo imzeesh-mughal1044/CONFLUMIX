@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Npgsql;
 using NpgsqlTypes;
 
@@ -12,7 +13,7 @@ public static class TroveDiscoveryEndpoints
         app.MapGet("/api/trove/discovery/facets", Facets);
     }
 
-    private static async Task<IResult> Search(
+    internal static async Task<IResult> Search(
         HttpRequest request, ConflumixDatabase database, CancellationToken ct)
     {
         var args = request.Query;
@@ -33,7 +34,7 @@ public static class TroveDiscoveryEndpoints
         var pageText = Value(args, "page");
         var sizeText = Value(args, "pageSize");
         var promotionText = Value(args, "promotion");
-        if (args.Count > 15 || args.Any(x => x.Value.Count != 1) ||
+        if (args.Count > 20 || args.Any(x => x.Value.Count != 1) || !SpecificationRange.TryParse(args,out _) ||
             new[] { q, category, seller, locality, attribute }.Any(x => x?.Length > 120) ||
             availability is not (null or "" or "in-stock" or "out-of-stock") ||
             sort is not ("newest" or "relevance" or "price-low" or "price-high" or "discount-high") ||
@@ -66,7 +67,7 @@ public static class TroveDiscoveryEndpoints
               select p.id,p.store_id,p.section_id,p.title,p.description,p.price as original_price,
                      case when p.status='sold_out' then 0 else coalesce(variant_stock.quantity,p.stock_quantity) end as stock_quantity,
                      p.created_at,p.published_at,s.name as seller,
-                     coalesce(c.name,cc.name) as category,loc.name as locality,
+                     coalesce(c.name,cc.name) as category,coalesce((SELECT name FROM ref.geo_location WHERE id=p.location_id),loc.name) as locality,
                      media.id as media_id,offer.price as offer_price,offer.name as promotion_label,
                      offer.end_date as promotion_end_date,
                      (profile.identity_status='accepted' and sp.verification_status in
@@ -108,7 +109,7 @@ public static class TroveDiscoveryEndpoints
                     and p.price>0 and (promotion.discount_type<>'fixed' or promotion.discount_value<p.price)
                 ) select name,end_date,price from candidate where (select count(*) from candidate)=1
               ) offer on true
-              where p.status in ('published','sold_out') and p.price is not null and p.stock_quantity is not null
+              where p.status in ('published','sold_out') AND p.published_at IS NOT NULL AND EXISTS(SELECT 1 FROM app.app_user owner_account WHERE owner_account.id=profile.user_id AND owner_account.status='active') and p.price is not null and p.stock_quantity is not null
                 and (@store is null or p.store_id=@store)
                 and (@section is null or p.section_id=@section)
                 and (@category is null or p.category_id in (select id from category_tree) or cc.name=@category)
@@ -123,7 +124,7 @@ public static class TroveDiscoveryEndpoints
                 and (@q is null or p.title ilike @pattern or p.description ilike @pattern
                      or s.name ilike @pattern or c.name ilike @pattern or cc.name ilike @pattern
                      or exists (select 1 from app.product_attribute_value a where a.listing_id=p.id
-                         and (a.definition_label ilike @pattern or a.value::text ilike @pattern)))
+                         and (a.definition_label ilike @pattern or a.value::text ilike @pattern)) OR EXISTS(SELECT 1 FROM jsonb_array_elements(CASE WHEN jsonb_typeof(p.attributes->'listingSpecs')='array' THEN p.attributes->'listingSpecs' ELSE '[]'::jsonb END) spec WHERE spec->>'label' ILIKE @pattern OR (spec->'value' #>> '{}') ILIKE @pattern))
             ), filtered as (
               select * from eligible where (@min is null or coalesce(offer_price,original_price)>=@min)
                 and (@max is null or coalesce(offer_price,original_price)<=@max)
@@ -141,7 +142,9 @@ public static class TroveDiscoveryEndpoints
                    coalesce(f.offer_price,f.original_price) as price,f.stock_quantity,f.created_at,
                    f.seller,f.category,f.media_id,f.original_price,f.promotion_label,
                    f.promotion_end_date,f.locality,total.count,f.verified_seller,
-                   rating.rating_count,rating.rating_average
+                   rating.rating_count,rating.rating_average,
+                   EXISTS(SELECT 1 FROM app.listing_variant v WHERE v.listing_id=f.id AND v.is_active),
+                   (SELECT min(v.price) FROM app.listing_variant v WHERE v.listing_id=f.id AND v.is_active),f.published_at
             from total left join ranked f on f.row_number > @offset and f.row_number <= @offset+@size
             left join lateral (select count(*)::bigint rating_count,round(avg(r.rating)::numeric,1) rating_average
                 from app.review r where r.mode='trove' and r.status='published'
@@ -149,7 +152,11 @@ public static class TroveDiscoveryEndpoints
             order by f.row_number nulls last;
             """;
         await using var connection = await database.DataSource.OpenConnectionAsync(ct);
-        await using var command = new NpgsqlCommand(sql, connection);
+        await using var command = new NpgsqlCommand(GeographicScope.InsertPredicate(sql,"and (@locality is null or loc.name=@locality)","p"), connection);
+        command.CommandText=SpecificationRange.Insert(command.CommandText,"and (@locality is null or loc.name=@locality)",SpecificationRange.Trove("p"));
+        if(!SpecificationRange.Bind(args,command))return Results.BadRequest(new{error="Invalid numeric specification filter."});
+        if(!GeographicScope.Bind(request.Query,command))return Results.BadRequest();
+        if(!await GeographicScope.Valid(command,ct))return Results.NotFound(new{error="Unknown or retired location."});
         static void TextParam(NpgsqlCommand command, string name, string? value) =>
             command.Parameters.Add(name, NpgsqlDbType.Text).Value = string.IsNullOrWhiteSpace(value) ? DBNull.Value : value;
         TextParam(command, "q", q);
@@ -180,12 +187,12 @@ public static class TroveDiscoveryEndpoints
                 originalPrice=reader.GetDecimal(11), promotionLabel=reader.IsDBNull(12)?null:reader.GetString(12),
                 promotionEndDate=reader.IsDBNull(13)?(DateOnly?)null:reader.GetFieldValue<DateOnly>(13),
                 locality=reader.IsDBNull(14)?null:reader.GetString(14), verifiedSeller=reader.GetBoolean(16),
-                ratingCount=reader.GetInt64(17),ratingAverage=reader.IsDBNull(18)?(decimal?)null:reader.GetDecimal(18) });
+                ratingCount=reader.GetInt64(17),ratingAverage=reader.IsDBNull(18)?(decimal?)null:reader.GetDecimal(18),hasVariants=reader.GetBoolean(19),variantPriceFrom=reader.IsDBNull(20)?(decimal?)null:reader.GetDecimal(20),publishedAt=reader.GetDateTime(21) });
         }
         return Results.Ok(new { items, total, page, pageSize=size });
     }
 
-    private static async Task<IResult> Categories(ConflumixDatabase database, CancellationToken ct)
+    private static async Task<IResult> Categories(HttpRequest request,ConflumixDatabase database, CancellationToken ct)
     {
         if (database.DataSource is null) return Results.Problem(statusCode: 503);
         const string sql = """
@@ -199,7 +206,7 @@ public static class TroveDiscoveryEndpoints
               join app.store s on s.id=p.store_id and s.status='active' and s.mode='trove'
               join app.seller_participation sp on sp.seller_profile_id=p.seller_profile_id
                 and sp.mode='trove' and sp.status='active'
-              where p.status in ('published','sold_out')
+              where p.status in ('published','sold_out') AND p.published_at IS NOT NULL
             )
             select c.id,c.parent_id,c.name,c.slug,count(e.id)::bigint
             from nodes c left join descendants d on d.ancestor=c.id
@@ -208,7 +215,9 @@ public static class TroveDiscoveryEndpoints
             order by c.sort_order,c.name,c.id;
             """;
         await using var connection = await database.DataSource.OpenConnectionAsync(ct);
-        await using var command = new NpgsqlCommand(sql, connection);
+        await using var command = new NpgsqlCommand(GeographicScope.InsertPredicate(sql,"where p.status in ('published','sold_out') AND p.published_at IS NOT NULL","p"), connection);
+        if(!GeographicScope.Bind(request.Query,command))return Results.BadRequest(new{error="Invalid location identifier."});
+        if(!await GeographicScope.Valid(command,ct))return Results.NotFound(new{error="Unknown or retired location."});
         var categories = new List<object>();
         await using var reader = await command.ExecuteReaderAsync(ct);
         while (await reader.ReadAsync(ct)) categories.Add(new { id=reader.GetGuid(0),
@@ -217,43 +226,47 @@ public static class TroveDiscoveryEndpoints
         return Results.Ok(categories);
     }
 
-    private static async Task<IResult> Facets(string? category, ConflumixDatabase database, CancellationToken ct)
+    private static async Task<IResult> Facets(HttpRequest request,string? category, ConflumixDatabase database, CancellationToken ct)
     {
         category = category?.Trim();
         if (category?.Length > 120) return Results.BadRequest(new { error = "Invalid category." });
         if (database.DataSource is null) return Results.Problem(statusCode: 503);
         await using var connection = await database.DataSource.OpenConnectionAsync(ct);
+        await using(var check=new NpgsqlCommand("SELECT 1",connection)){if(!GeographicScope.Bind(request.Query,check))return Results.BadRequest();if(!await GeographicScope.Valid(check,ct))return Results.NotFound();}
         const string sellersSql = """
             select distinct s.name from app.product_listing p join app.store s on s.id=p.store_id
             join app.seller_participation sp on sp.seller_profile_id=p.seller_profile_id
               and sp.mode='trove' and sp.status='active'
-            where p.status in ('published','sold_out') and s.status='active' and s.mode='trove'
+            where p.status in ('published','sold_out') AND p.published_at IS NOT NULL AND EXISTS(SELECT 1 FROM app.seller_profile owner_profile JOIN app.app_user owner_account ON owner_account.id=owner_profile.user_id AND owner_account.status='active' WHERE owner_profile.id=p.seller_profile_id) and s.status='active' and s.mode='trove'
             order by s.name limit 100;
             """;
         var sellers = new List<string>();
-        await using (var command = new NpgsqlCommand(sellersSql, connection))
-        await using (var reader = await command.ExecuteReaderAsync(ct))
-            while (await reader.ReadAsync(ct)) sellers.Add(reader.GetString(0));
+        await using (var command = new NpgsqlCommand(GeographicScope.InsertPredicate(sellersSql,"and s.mode='trove'","p"), connection)){GeographicScope.Bind(request.Query,command);await using var reader=await command.ExecuteReaderAsync(ct);while(await reader.ReadAsync(ct))sellers.Add(reader.GetString(0));}
         const string attributesSql = """
-            select distinct a.definition_label,a.definition_type,v.value
+            select distinct a.definition_label,a.definition_type,v.value #>> '{}' AS value,v.value::text AS raw_value,
+              coalesce(a.standard_attribute_id,a.custom_attribute_id) AS definition_id,
+              coalesce(d.validation,custom.validation)->'typed'->>'type' AS numeric_type,
+              (coalesce(d.validation,custom.validation)->'typed'->'units')::text AS units
             from app.product_listing p join app.store s on s.id=p.store_id and s.status='active' and s.mode='trove'
             join app.seller_participation sp on sp.seller_profile_id=p.seller_profile_id
               and sp.mode='trove' and sp.status='active'
             left join ref.category c on c.id=p.category_id
             left join app.seller_custom_category cc on cc.id=p.custom_category_id
             join app.product_attribute_value a on a.listing_id=p.id
-            cross join lateral jsonb_array_elements_text(case when jsonb_typeof(a.value)='array'
+            left join ref.category_attribute_definition d on d.id=a.standard_attribute_id and d.is_active
+            left join app.seller_custom_attribute_definition custom on custom.id=a.custom_attribute_id and custom.is_active
+            cross join lateral jsonb_array_elements(case when jsonb_typeof(a.value)='array'
               then a.value else jsonb_build_array(a.value) end) v
-            where p.status in ('published','sold_out') and (@category is null or c.name=@category or cc.name=@category)
-              and length(v.value) between 1 and 120
-            order by a.definition_label,a.definition_type,v.value limit 300;
+            where p.status in ('published','sold_out') AND p.published_at IS NOT NULL AND EXISTS(SELECT 1 FROM app.seller_profile owner_profile JOIN app.app_user owner_account ON owner_account.id=owner_profile.user_id AND owner_account.status='active' WHERE owner_profile.id=p.seller_profile_id) and (@category is null or c.name=@category or cc.name=@category)
+              and length(v.value #>> '{}') between 1 and 120
+            order by 1,2,3,5 limit 300;
             """;
         var attributes = new List<object>();
-        await using (var command = new NpgsqlCommand(attributesSql, connection))
+        await using (var command = new NpgsqlCommand(GeographicScope.InsertPredicate(attributesSql,"and (@category is null or c.name=@category or cc.name=@category)","p"), connection))
         {
-            command.Parameters.Add("category", NpgsqlDbType.Text).Value = string.IsNullOrWhiteSpace(category) ? DBNull.Value : category;
+            GeographicScope.Bind(request.Query,command);command.Parameters.Add("category", NpgsqlDbType.Text).Value = string.IsNullOrWhiteSpace(category) ? DBNull.Value : category;
             await using var reader = await command.ExecuteReaderAsync(ct);
-            while (await reader.ReadAsync(ct)) attributes.Add(new { label=reader.GetString(0), type=reader.GetString(1), value=reader.GetString(2) });
+            while (await reader.ReadAsync(ct)) attributes.Add(new { label=reader.GetString(0), type=reader.GetString(1), value=reader.GetString(2),displayValue=JsonAttributeValues.Caption(JsonSerializer.Deserialize<JsonElement>(reader.GetString(3))),id=reader.GetGuid(4),numericType=reader.IsDBNull(5)?null:reader.GetString(5),units=reader.IsDBNull(6)?Array.Empty<string>():JsonSerializer.Deserialize<string[]>(reader.GetString(6)) });
         }
         return Results.Ok(new { sellers, attributes });
     }

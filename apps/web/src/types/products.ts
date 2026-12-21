@@ -23,13 +23,15 @@ export type Product = {
   originalPrice?: number;
   promotionLabel?: string;
   promotionEndDate?: string;
-  category: ProductCategory;
+  category: string;
   image: string;
   seller: string;
   verifiedSeller?: boolean;
   ratingCount?: number;
   ratingAverage?: number | null;
   stock: number;
+  hasVariants?: boolean;
+  variantPriceFrom?: number | null;
   createdAt: string;
   locality: Locality;
   featured?: boolean;
@@ -39,4 +41,4 @@ export type Product = {
 };
 
 export type ProductSort = "relevance" | "newest" | "price-low" | "price-high" | "discount-high";
-export type ProductQuery = { q?: string; category?: ProductCategory; min?: number; max?: number; availability?: "in-stock" | "out-of-stock"; seller?: string; locality?: Locality; attribute?: string; sort?: ProductSort };
+export type ProductQuery = { specificationId?:string;specificationMin?:string;specificationMax?:string;specificationUnit?:string; q?: string; category?: ProductCategory; min?: number; max?: number; availability?: "in-stock" | "out-of-stock"; seller?: string; locality?: Locality; attribute?: string; sort?: ProductSort };

@@ -10,7 +10,7 @@ public static class AccountProfileEndpoints
 {
     [System.Text.Json.Serialization.JsonUnmappedMemberHandling(System.Text.Json.Serialization.JsonUnmappedMemberHandling.Disallow)]
     public sealed record ProfileInput(string? FullName,string? DisplayName,string? Bio,string? Phone,
-        string? Locality,bool PublicProfileEnabled,string? Version);
+        string? Locality,bool PublicProfileEnabled,string? Version,Guid? LocationId=null,bool ClearLocation=false);
 
     public static void MapAccountProfileEndpoints(this IEndpointRouteBuilder app)
     {
@@ -46,7 +46,7 @@ public static class AccountProfileEndpoints
     public const string PrivateSql="""
         SELECT jsonb_build_object('accountId',p.user_id,'email',u.email,'fullName',coalesce(p.full_name,''),
           'displayName',p.display_name,'bio',coalesce(p.bio,''),'phone',coalesce(p.phone,''),
-          'locality',coalesce(p.city,''),'hasPhoto',EXISTS(SELECT 1 FROM app.uploaded_asset a
+          'locationId',p.location_id,'locality',coalesce(p.city,''),'hasPhoto',EXISTS(SELECT 1 FROM app.uploaded_asset a
             WHERE a.id=p.avatar_asset_id AND a.owner_user_id=p.user_id AND a.purpose='profile_avatar'
               AND a.deleted_at IS NULL),'publicProfileEnabled',s.public_profile_enabled,
           'version',p.xmin::text||':'||s.xmin::text,'createdAt',u.created_at,'updatedAt',p.updated_at)::text
@@ -68,19 +68,20 @@ public static class AccountProfileEndpoints
         if(db.DataSource is null)return Results.StatusCode(503);
         var p=await Identity(user,profiles,ct);if(p is null)return Results.Unauthorized();
         await using var c=await db.DataSource.OpenConnectionAsync(ct);await using var tx=await c.BeginTransactionAsync(ct);
+        if(await GeographicSelection.Validate(c,tx,input.LocationId,ct) is {} geoError)return Results.ValidationProblem(new Dictionary<string,string[]>{{"locationId",[geoError]}});
         await using(var gate=new NpgsqlCommand("SELECT p.xmin::text||':'||s.xmin::text FROM app.user_profile p JOIN app.user_setting s ON s.user_id=p.user_id WHERE p.user_id=@actor FOR UPDATE OF p,s",c,tx)){
             gate.Parameters.AddWithValue("actor",p.AccountId);
             if((string?)await gate.ExecuteScalarAsync(ct)!=input.Version)return Results.Conflict(new{error="Your profile changed. Reload before saving."});
         }
         await using(var q=new NpgsqlCommand("""
             UPDATE app.user_profile SET full_name=@name,display_name=@display,bio=@bio,phone=@phone,
-              city=nullif(@city,''),updated_at=now() WHERE user_id=@actor;
+              city=nullif(@city,''),location_id=CASE WHEN @changeGeography THEN @geography ELSE location_id END,updated_at=now() WHERE user_id=@actor;
             UPDATE app.user_setting SET public_profile_enabled=@public,updated_at=now() WHERE user_id=@actor;
             """,c,tx)){
             q.Parameters.AddWithValue("actor",p.AccountId);q.Parameters.AddWithValue("name",input.FullName!.Trim());
             q.Parameters.AddWithValue("display",input.DisplayName!.Trim());q.Parameters.AddWithValue("bio",input.Bio?.Trim()??"");
             q.Parameters.AddWithValue("phone",input.Phone?.Trim()??"");q.Parameters.AddWithValue("city",input.Locality?.Trim()??"");
-            q.Parameters.AddWithValue("public",input.PublicProfileEnabled);await q.ExecuteNonQueryAsync(ct);
+            GeographicSelection.Bind(q,input.LocationId,input.ClearLocation);q.Parameters.AddWithValue("public",input.PublicProfileEnabled);await q.ExecuteNonQueryAsync(ct);
         }
         await tx.CommitAsync(ct);return Results.NoContent();
     }
@@ -91,7 +92,7 @@ public static class AccountProfileEndpoints
         await using var c=await db.DataSource.OpenConnectionAsync(ct);
         await using var q=new NpgsqlCommand("""
             SELECT jsonb_build_object('accountId',p.user_id,'displayName',p.display_name,'bio',coalesce(p.bio,''),
-              'locality',coalesce(p.city,''),'hasPhoto',EXISTS(SELECT 1 FROM app.uploaded_asset a
+              'locationId',p.location_id,'locality',coalesce((SELECT name FROM ref.geo_location WHERE id=p.location_id),p.city,''),'hasPhoto',EXISTS(SELECT 1 FROM app.uploaded_asset a
                 WHERE a.id=p.avatar_asset_id AND a.owner_user_id=p.user_id AND a.purpose='profile_avatar' AND a.deleted_at IS NULL),
               'stores',coalesce((SELECT jsonb_agg(jsonb_build_object('id',st.id,'name',st.name,'mode',st.mode))
                 FROM app.seller_profile sp JOIN app.seller_participation part ON part.seller_profile_id=sp.id AND part.status='active'

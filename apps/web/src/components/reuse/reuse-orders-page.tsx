@@ -1,4 +1,6 @@
 "use client";
+import {confirmAction} from "@/components/system/feedback-provider";
+import {ThemeSelect} from "@/components/system/theme-select";
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
@@ -48,14 +50,14 @@ export function ReuseOrdersPage({ seller = false, orderId, issuesOnly = false }:
   const order = record?.order;
   async function cancel() {
     if (!order || reason.trim().length < 5 || busy) return;
-    if (!window.confirm("Cancel this unfulfilled order and restore its item quantity?")) return;
+    if (!await confirmAction("Cancel this unfulfilled order and restore its item quantity?")) return;
     setBusy(true); setError("");
     try { await cancelReuseOrder(order.id, order.version, reason.trim(), seller); setReason(""); await load(); }
     catch (cause) { setError(cause instanceof Error ? cause.message : "Order cancellation failed."); }
     finally { setBusy(false); }
   }
   async function settle() {
-    if (!order || busy || !window.confirm("Record that cash was collected outside CONFLUMIX for this completed order?")) return;
+    if (!order || busy || !await confirmAction("Record that cash was collected outside CONFLUMIX for this completed order?")) return;
     setBusy(true);
     try { await recordReuseCashSettlement(order.id); await load(); }
     catch (cause) { setError(cause instanceof Error ? cause.message : "Cash settlement could not be recorded."); }
@@ -120,7 +122,7 @@ export function ReuseOrdersPage({ seller = false, orderId, issuesOnly = false }:
         <article><span>Confirmed or in delivery</span><strong>{summary?.open??items.filter(item=>item.status==="purchased").length}</strong></article>
         <article><span>Completed</span><strong>{count("completed")}</strong></article>
       </section><nav className="management-sections" aria-label="Order sections">{sections.map(([value,label])=><button type="button" key={value} className={section===value?"is-active":""} aria-current={section===value?"page":undefined} onClick={()=>setSection(value)}>{label} <span>{count(value)}</span></button>)}</nav>
-      <section className="orders-controls" aria-label="Search and sort RELAY orders"><label><span>Search orders</span><input value={query} onChange={event=>setQuery(event.target.value)} placeholder="Reference or listing title"/></label><label><span>Sort</span><select value={sort} onChange={event=>setSort(event.target.value)}><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select></label></section></>}
+      <section className="orders-controls" aria-label="Search and sort RELAY orders"><label><span>Search orders</span><input value={query} onChange={event=>setQuery(event.target.value)} placeholder="Reference or listing title"/></label><label><span>Sort</span><ThemeSelect value={sort} onChange={event=>setSort(event.target.value)}><option value="newest">Newest first</option><option value="oldest">Oldest first</option></ThemeSelect></label></section></>}
       {seller&&summary&&summary.total>items.length&&<p role="status">Showing the latest {items.length} of {summary.total} orders. Section counts include all orders; search covers the loaded records.</p>}
       {visible.length===0?<section className="management-empty"><h2>{scoped.length===0?issuesOnly?"No returns or cancellations":"No RELAY orders yet":"No matching orders"}</h2><p>{scoped.length===0?"Recorded orders and requests appear here.":"Try another section or search term."}</p></section>:<>
         <div className="orders-table-wrap"><table className="orders-table"><thead><tr><th>Order</th><th>Placed</th><th>Total</th><th>Payment</th><th>Status</th><th>Action</th></tr></thead><tbody>{visible.map(item=><tr key={item.id}><td><strong>{item.reference}</strong><small>{item.title}</small></td><td>{date.format(new Date(item.createdAt))}</td><td>{money.format(item.total)}</td><td>{human(item.paymentState)}</td><td><span className={`order-state order-state--${item.status}`}>{human(item.status)}</span></td><td><Link className="order-detail-link" href={`${base}/${item.id}`}>View order</Link></td></tr>)}</tbody></table></div>

@@ -7,7 +7,7 @@ public static class AddressEndpoints
 {
     private sealed record AddressInput(string Label,string RecipientName,string ContactEmail,
         string ContactPhone,string Line1,string Area,string City,string Province,string Country,
-        string? PostalCode,string? Landmark,string? DeliveryInstructions,bool IsDefault);
+        string? PostalCode,string? Landmark,string? DeliveryInstructions,bool IsDefault,Guid? LocationId=null,bool ClearLocation=false);
 
     public static IEndpointRouteBuilder MapAddressEndpoints(this IEndpointRouteBuilder app)
     {
@@ -33,7 +33,7 @@ public static class AddressEndpoints
         var archive=await AccountAddressManagement.ArchiveReady(connection,null,ct)?" AND archived_at IS NULL":"";
         await using var command=new NpgsqlCommand($"""
             SELECT id,label,recipient_name,contact_email,contact_phone,line1,area,city,
-              province,country,postal_code,landmark,delivery_instructions,is_default,xmin::text
+              province,country,postal_code,landmark,delivery_instructions,is_default,xmin::text,location_id
             FROM app.user_address WHERE user_id=@user{archive} ORDER BY is_default DESC,updated_at DESC,id DESC LIMIT 20
             """,connection);
         command.Parameters.AddWithValue("user",user.Id!.Value);
@@ -50,7 +50,7 @@ public static class AddressEndpoints
             postalCode=reader.IsDBNull(10)?null:reader.GetString(10),
             landmark=reader.IsDBNull(11)?null:reader.GetString(11),
             deliveryInstructions=reader.IsDBNull(12)?null:reader.GetString(12),
-            isDefault=reader.GetBoolean(13),version=reader.GetString(14)});
+            isDefault=reader.GetBoolean(13),version=reader.GetString(14),locationId=reader.IsDBNull(15)?(Guid?)null:reader.GetGuid(15)});
         return Results.Ok(new{items});
     }
     private static async Task<IResult> Create(AddressInput input,ClaimsPrincipal principal,
@@ -70,6 +70,7 @@ public static class AddressEndpoints
             return Results.BadRequest(new{error="Provide a complete valid Pakistan address."});
         await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
         await using var tx=await connection.BeginTransactionAsync(ct);
+        if(await GeographicSelection.Validate(connection,tx,input.LocationId,ct) is {} geographyError)return Results.BadRequest(new{error=geographyError});
         await AccountAddressManagement.Lock(connection,tx,user.Id!.Value,ct);
         var archive=await AccountAddressManagement.ArchiveReady(connection,tx,ct)?" AND archived_at IS NULL":"";
         await using(var count=new NpgsqlCommand($"SELECT count(*) FROM app.user_address WHERE user_id=@user{archive}",connection,tx)){
@@ -84,9 +85,9 @@ public static class AddressEndpoints
         }
         await using var command=new NpgsqlCommand("""
             INSERT INTO app.user_address(user_id,label,recipient_name,contact_email,contact_phone,
-              line1,area,city,province,country,postal_code,landmark,delivery_instructions,is_default)
+              line1,area,city,province,country,postal_code,landmark,delivery_instructions,is_default,location_id)
             VALUES (@user,@label,@recipient,@email,@phone,@line1,@area,@city,@province,'Pakistan',
-              @postal,@landmark,@instructions,@is_default) RETURNING id
+              @postal,@landmark,@instructions,@is_default,@geography) RETURNING id
             """,connection,tx);
         command.Parameters.AddWithValue("user",user.Id!.Value);
         command.Parameters.AddWithValue("label",(object?)input.Label?.Trim()??DBNull.Value);
@@ -101,6 +102,7 @@ public static class AddressEndpoints
         command.Parameters.AddWithValue("landmark",(object?)input.Landmark?.Trim()??DBNull.Value);
         command.Parameters.AddWithValue("instructions",(object?)input.DeliveryInstructions?.Trim()??DBNull.Value);
         command.Parameters.AddWithValue("is_default",input.IsDefault);
+        GeographicSelection.Bind(command,input.LocationId,input.ClearLocation);
         var id=(Guid)(await command.ExecuteScalarAsync(ct))!;
         await tx.CommitAsync(ct);
         return Results.Created($"/api/account/addresses/{id}",new{id});
