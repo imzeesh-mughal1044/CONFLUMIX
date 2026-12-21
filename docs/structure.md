@@ -612,3 +612,7 @@ include1,148 exact existing active definitions; two fabric measurements lack an 
 existing child assignment. No typed-attribute metadata migration has yet been applied.
 Choice sets are absent in existing1,272 hosted definitions; they must be implemented deliberately,
 not falsely claimed as already constrained dropdowns. No readiness claim.
+
+## Final shared-platform demonstration checkpoint — 2026-12-21
+
+Final shared acceptance adds public-profile geographic captions, seller analytical refresh coordination, regression checks and portable deploy/ templates. The20-record primary demonstration collection is external; no source-image or credential runtime dependency was introduced. [Evidence](testing/FINAL_SHARED_PLATFORM_ACCEPTANCE.md).

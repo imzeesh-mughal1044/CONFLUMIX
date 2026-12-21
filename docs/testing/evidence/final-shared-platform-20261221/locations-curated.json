@@ -1,0 +1,98 @@
+[
+  {
+    "id": "8516d13c-9147-5cea-8633-7f25d8f3ec0c",
+    "mode": "trove",
+    "title": "Samsung Galaxy S24 Ultra 12GB/512GB",
+    "locationId": "302ac0b5-f76d-53ac-8dfb-5d3df72dd24d",
+    "locationName": "Lahore",
+    "stockAndStatePreserved": true
+  },
+  {
+    "id": "02339203-0325-596c-b8c4-ff3bb2bf1c06",
+    "mode": "trove",
+    "title": "Apple iPhone 13 128GB",
+    "locationId": "302ac0b5-f76d-53ac-8dfb-5d3df72dd24d",
+    "locationName": "Lahore",
+    "stockAndStatePreserved": true
+  },
+  {
+    "id": "290dbcf2-0495-5ccb-9c18-6a7168bccafb",
+    "mode": "trove",
+    "title": "Apple iPad (10th Gen) 64GB Wi-Fi",
+    "locationId": "302ac0b5-f76d-53ac-8dfb-5d3df72dd24d",
+    "locationName": "Lahore",
+    "stockAndStatePreserved": true
+  },
+  {
+    "id": "bdb64303-26cb-4736-87bb-f08c2c6fc068",
+    "mode": "trove",
+    "title": "Samsung Galaxy Tab A9+ 8GB/128GB",
+    "locationId": "302ac0b5-f76d-53ac-8dfb-5d3df72dd24d",
+    "locationName": "Lahore",
+    "stockAndStatePreserved": true
+  },
+  {
+    "id": "00bf7559-112c-5cb7-999d-7feabf629904",
+    "mode": "trove",
+    "title": "Samsung Galaxy Tab A9 4GB/64GB",
+    "locationId": "302ac0b5-f76d-53ac-8dfb-5d3df72dd24d",
+    "locationName": "Lahore",
+    "stockAndStatePreserved": true
+  },
+  {
+    "id": "db88c278-8352-5afb-a955-dcf797ef43c3",
+    "mode": "trove",
+    "title": "Infinix Hot 40i 8GB/128GB Smartphone",
+    "locationId": "302ac0b5-f76d-53ac-8dfb-5d3df72dd24d",
+    "locationName": "Lahore",
+    "stockAndStatePreserved": true
+  },
+  {
+    "id": "067843ac-83f7-5faf-89b1-4ce358e4ee77",
+    "mode": "trove",
+    "title": "Nokia 105 Classic Feature Phone",
+    "locationId": "302ac0b5-f76d-53ac-8dfb-5d3df72dd24d",
+    "locationName": "Lahore",
+    "stockAndStatePreserved": true
+  },
+  {
+    "id": "2050474c-2857-5167-af6f-8dd2bb0e0cfa",
+    "mode": "reuse",
+    "title": "Dell Latitude 5420",
+    "locationId": "302ac0b5-f76d-53ac-8dfb-5d3df72dd24d",
+    "locationName": "Lahore",
+    "stockAndStatePreserved": true
+  },
+  {
+    "id": "994a371c-8565-5aca-83f2-6374f1c0a873",
+    "mode": "reuse",
+    "title": "HP EliteBook 840 G5",
+    "locationId": "302ac0b5-f76d-53ac-8dfb-5d3df72dd24d",
+    "locationName": "Lahore",
+    "stockAndStatePreserved": true
+  },
+  {
+    "id": "5025d005-6df4-5829-b096-76ace5a17085",
+    "mode": "reuse",
+    "title": "Apple MacBook Air M1",
+    "locationId": "302ac0b5-f76d-53ac-8dfb-5d3df72dd24d",
+    "locationName": "Lahore",
+    "stockAndStatePreserved": true
+  },
+  {
+    "id": "7d09e655-0cdd-5de0-af2d-beaef8721735",
+    "mode": "reuse",
+    "title": "Apple iPad 9th Generation",
+    "locationId": "302ac0b5-f76d-53ac-8dfb-5d3df72dd24d",
+    "locationName": "Lahore",
+    "stockAndStatePreserved": true
+  },
+  {
+    "id": "615baf07-f8f5-54bb-806f-a6b1042e77d6",
+    "mode": "community",
+    "title": "Lenovo ThinkPad T480 Laptop - 16GB RAM, 512GB SSD [HAVEN-COMM-DEMO-04]",
+    "locationId": "302ac0b5-f76d-53ac-8dfb-5d3df72dd24d",
+    "locationName": "Lahore",
+    "stockAndStatePreserved": true
+  }
+]

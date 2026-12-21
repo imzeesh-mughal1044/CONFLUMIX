@@ -985,7 +985,7 @@ function ListingPreview({ data }: { data: ListingFormData }) {
             src={data.images[0].src}
             alt="Current listing preview"
             fill
-            unoptimized={data.images[0].local}
+            unoptimized
             sizes="280px"
           />
         ) : (

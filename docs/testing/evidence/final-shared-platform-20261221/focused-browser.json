@@ -1,0 +1,1655 @@
+{
+  "results": [
+    {
+      "route": "/dashboard/new-products",
+      "width": 1440,
+      "overflow": false,
+      "label": "seller-settled"
+    },
+    {
+      "route": "/dashboard/new-products",
+      "width": 768,
+      "overflow": false,
+      "label": "seller-settled"
+    },
+    {
+      "route": "/dashboard/new-products",
+      "width": 390,
+      "overflow": false,
+      "label": "seller-settled"
+    },
+    {
+      "label": "Window focus refreshes persisted seller analytics",
+      "pass": true
+    },
+    {
+      "label": "Controlled outage shows unavailable rather than zero activity",
+      "pass": true
+    },
+    {
+      "label": "Retry recovers actual persisted seller analytics",
+      "pass": true
+    },
+    {
+      "route": "/new-products/8516d13c-9147-5cea-8633-7f25d8f3ec0c",
+      "width": 1440,
+      "overflow": false,
+      "label": "s24-photo-detail"
+    },
+    {
+      "route": "/new-products/8516d13c-9147-5cea-8633-7f25d8f3ec0c",
+      "width": 768,
+      "overflow": false,
+      "label": "s24-photo-detail"
+    },
+    {
+      "route": "/new-products/8516d13c-9147-5cea-8633-7f25d8f3ec0c",
+      "width": 390,
+      "overflow": false,
+      "label": "s24-photo-detail"
+    },
+    {
+      "route": "/new-products/sell/bdb64303-26cb-4736-87bb-f08c2c6fc068/edit",
+      "width": 1440,
+      "overflow": false,
+      "label": "variant-draft"
+    },
+    {
+      "route": "/new-products/sell/bdb64303-26cb-4736-87bb-f08c2c6fc068/edit",
+      "width": 768,
+      "overflow": false,
+      "label": "variant-draft"
+    },
+    {
+      "route": "/new-products/sell/bdb64303-26cb-4736-87bb-f08c2c6fc068/edit",
+      "width": 390,
+      "overflow": false,
+      "label": "variant-draft"
+    },
+    {
+      "label": "Owner editor displays both persisted variant labels",
+      "pass": true
+    },
+    {
+      "route": "/dashboard/tasks/posted",
+      "width": 1440,
+      "overflow": false,
+      "label": "five-showcase-tasks"
+    },
+    {
+      "route": "/dashboard/tasks/posted",
+      "width": 768,
+      "overflow": false,
+      "label": "five-showcase-tasks"
+    },
+    {
+      "route": "/dashboard/tasks/posted",
+      "width": 390,
+      "overflow": false,
+      "label": "five-showcase-tasks"
+    },
+    {
+      "route": "/reuse/7d09e655-0cdd-5de0-af2d-beaef8721735",
+      "width": 1440,
+      "overflow": false,
+      "label": "professional-ipad"
+    },
+    {
+      "route": "/reuse/7d09e655-0cdd-5de0-af2d-beaef8721735",
+      "width": 768,
+      "overflow": false,
+      "label": "professional-ipad"
+    },
+    {
+      "route": "/reuse/7d09e655-0cdd-5de0-af2d-beaef8721735",
+      "width": 390,
+      "overflow": false,
+      "label": "professional-ipad"
+    },
+    {
+      "route": "/reuse/615baf07-f8f5-54bb-806f-a6b1042e77d6",
+      "width": 1440,
+      "overflow": false,
+      "label": "community-thinkpad"
+    },
+    {
+      "route": "/reuse/615baf07-f8f5-54bb-806f-a6b1042e77d6",
+      "width": 768,
+      "overflow": false,
+      "label": "community-thinkpad"
+    },
+    {
+      "route": "/reuse/615baf07-f8f5-54bb-806f-a6b1042e77d6",
+      "width": 390,
+      "overflow": false,
+      "label": "community-thinkpad"
+    },
+    {
+      "route": "/tasks/aacb111f-9cbd-4d6b-960d-be5d3d4da10a",
+      "width": 1440,
+      "overflow": false,
+      "label": "poster-task"
+    },
+    {
+      "route": "/tasks/aacb111f-9cbd-4d6b-960d-be5d3d4da10a",
+      "width": 768,
+      "overflow": false,
+      "label": "poster-task"
+    },
+    {
+      "route": "/tasks/aacb111f-9cbd-4d6b-960d-be5d3d4da10a",
+      "width": 390,
+      "overflow": false,
+      "label": "poster-task"
+    },
+    {
+      "route": "/donations/needs/9960d274-c954-4a43-bb66-84a13ae7378b",
+      "width": 1440,
+      "overflow": false,
+      "label": "haven-need"
+    },
+    {
+      "route": "/donations/needs/9960d274-c954-4a43-bb66-84a13ae7378b",
+      "width": 768,
+      "overflow": false,
+      "label": "haven-need"
+    },
+    {
+      "route": "/donations/needs/9960d274-c954-4a43-bb66-84a13ae7378b",
+      "width": 390,
+      "overflow": false,
+      "label": "haven-need"
+    },
+    {
+      "route": "/donations/resources/213f7417-a036-4c31-906a-7e2108a85fda",
+      "width": 1440,
+      "overflow": false,
+      "label": "haven-books"
+    },
+    {
+      "route": "/donations/resources/213f7417-a036-4c31-906a-7e2108a85fda",
+      "width": 768,
+      "overflow": false,
+      "label": "haven-books"
+    },
+    {
+      "route": "/donations/resources/213f7417-a036-4c31-906a-7e2108a85fda",
+      "width": 390,
+      "overflow": false,
+      "label": "haven-books"
+    }
+  ],
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/_next/static/chunks/app/page.js",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/seller/marketplaces",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/seller/onboarding",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/seller/trove/categories",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/seller/trove/engagement/refresh",
+      "error": "net::ERR_FAILED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/seller/trove/engagement/refresh",
+      "error": "net::ERR_FAILED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/seller/trove/store",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/seller/trove/store",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/seller/trove/store",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/seller/trove/sections",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/haven/organization/me",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/tasks/profiles/me",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/haven/organization/me",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications/counts",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/reuse/cart",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/account/profile",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trove/cart",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trove/saved-products",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/reuse/saved-listings",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/account/profile",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/seller/marketplaces",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/tasks/profiles/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/haven/organization/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/seller/marketplaces",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/haven/organization/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/account/profile/photo",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/seller/trove/dashboard/analytics",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/seller/trove/engagement/refresh",
+      "error": "net::ERR_FAILED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications/counts",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trove/cart",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/reuse/cart",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trove/saved-products",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/reuse/saved-listings",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/tasks/profiles/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/haven/organization/me",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/seller/trove/engagement/refresh",
+      "error": "net::ERR_FAILED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/haven/organization/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/seller/marketplaces",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/seller/trove/dashboard/analytics",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications/counts",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/seller/trove/engagement/refresh",
+      "error": "net::ERR_FAILED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/seller/trove/dashboard/analytics",
+      "status": 503
+    },
+    {
+      "method": "GET",
+      "path": "/api/trove/saved-products",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/reuse/cart",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trove/cart",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/reuse/saved-listings",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/tasks/profiles/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/haven/organization/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/seller/marketplaces",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/haven/organization/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/seller/trove/dashboard/analytics",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trove/saved-products",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/reuse/cart",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/reuse/saved-listings",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trove/cart",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/trove/products/8516d13c-9147-5cea-8633-7f25d8f3ec0c",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trove/products/8516d13c-9147-5cea-8633-7f25d8f3ec0c",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/haven/organization/me",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/tasks/profiles/me",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/haven/organization/me",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications/counts",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trove/products/8516d13c-9147-5cea-8633-7f25d8f3ec0c/images/bedd0221-2445-4ef0-af5a-afdd0d57e61d",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/account/profile",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trove/cart",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trove/products/8516d13c-9147-5cea-8633-7f25d8f3ec0c/images/e46661e8-e28f-4860-9042-c6721abf1eca",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/reuse/cart",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trove/saved-products",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trove/products/8516d13c-9147-5cea-8633-7f25d8f3ec0c/images/de6a99ef-e2bd-48f8-92c0-549e7b3353c8",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trove/products/8516d13c-9147-5cea-8633-7f25d8f3ec0c/images/e7b52c48-bb26-4e20-a5c4-66ee7d205987",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trove/products/8516d13c-9147-5cea-8633-7f25d8f3ec0c/reviews",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/reuse/saved-listings",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trove/discovery",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/account/profile",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/analytics/trove/products/8516d13c-9147-5cea-8633-7f25d8f3ec0c",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trove/discovery",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trove/products/8516d13c-9147-5cea-8633-7f25d8f3ec0c/reviews",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/analytics/trove/products/8516d13c-9147-5cea-8633-7f25d8f3ec0c",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/account/profile",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trove/cart",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/stores/1a97eecc-3e8b-4f1e-9773-8b78ff0f8018/logo",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/reuse/cart",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/trove/saved-products",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/reuse/saved-listings",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/account/profile",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/tasks/profiles/me",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/haven/organization/me",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/haven/organization/me",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications/counts",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/seller/marketplaces",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/trove/saved-products",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/trove/saved-products",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/trove/saved-products",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/trove/saved-products",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/trove/saved-products",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/seller/marketplaces",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/seller/onboarding",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/seller/trove/categories",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/seller/trove/engagement/refresh",
+      "error": "net::ERR_FAILED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/seller/trove/engagement/refresh",
+      "error": "net::ERR_FAILED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/seller/trove/store",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/seller/trove/store",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/seller/trove/categories",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/seller/trove/store",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/seller/trove/categories",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/seller/trove/store",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/seller/trove/products/bdb64303-26cb-4736-87bb-f08c2c6fc068",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/seller/trove/categories",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/locations/302ac0b5-f76d-53ac-8dfb-5d3df72dd24d",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/haven/organization/me",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/tasks/profiles/me",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/haven/organization/me",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/seller/trove/sections",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/seller/trove/sections",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/account/profile",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications/counts",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/reuse/cart",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trove/cart",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/account/profile",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/reuse/saved-listings",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trove/saved-products",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/seller/marketplaces",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/tasks/profiles/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/haven/organization/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/haven/organization/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/account/profile/photo",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/seller/marketplaces",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/seller/trove/engagement/refresh",
+      "error": "net::ERR_FAILED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications/counts",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/new-products/sell/bdb64303-26cb-4736-87bb-f08c2c6fc068/edit",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/_next/static/webpack/6cdbb3be9af2d09c.webpack.hot-update.json",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/tasks/mine",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/tasks/mine",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/account/profile",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trove/cart",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications/counts",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/reuse/cart",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trove/saved-products",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/reuse/saved-listings",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/account/profile",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/tasks/profiles/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/haven/organization/me",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/haven/organization/me",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/account/profile/photo",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/haven/organization/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/haven/organization/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/tasks/profiles/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/seller/marketplaces",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/seller/marketplaces",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/tasks/mine/analytics",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/tasks/mine/analytics",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications/counts",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trove/cart",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/reuse/saved-listings",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trove/saved-products",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/reuse/cart",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/reuse/listings/7d09e655-0cdd-5de0-af2d-beaef8721735",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/reuse/listings/7d09e655-0cdd-5de0-af2d-beaef8721735",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications/counts",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/account/profile",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/trove/cart",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/reuse/cart",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/trove/saved-products",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/reuse/saved-listings",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/account/profile",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/tasks/profiles/me",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/haven/organization/me",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/haven/organization/me",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/reuse/listings/615baf07-f8f5-54bb-806f-a6b1042e77d6",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/reuse/listings/615baf07-f8f5-54bb-806f-a6b1042e77d6",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/reuse/listings/615baf07-f8f5-54bb-806f-a6b1042e77d6/view",
+      "error": "net::ERR_FAILED"
+    },
+    {
+      "method": "POST",
+      "path": "/api/reuse/listings/615baf07-f8f5-54bb-806f-a6b1042e77d6/view",
+      "error": "net::ERR_FAILED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications/counts",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/account/profile",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trove/cart",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/reuse/cart",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trove/saved-products",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/reuse/saved-listings",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/account/profile",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/tasks/profiles/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/haven/organization/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/haven/organization/me",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/reuse/listings/615baf07-f8f5-54bb-806f-a6b1042e77d6/related",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/reuse/listings/615baf07-f8f5-54bb-806f-a6b1042e77d6/related",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/reuse/listings/615baf07-f8f5-54bb-806f-a6b1042e77d6/images/aa62ffc0-2a32-48d5-9c24-647e5f1308c3",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/reuse/listings/615baf07-f8f5-54bb-806f-a6b1042e77d6/benchmark",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/tasks/profiles/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/seller/marketplaces",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/haven/organization/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/account/profile/photo",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/reuse/listings/615baf07-f8f5-54bb-806f-a6b1042e77d6/benchmark",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/reuse/listings/615baf07-f8f5-54bb-806f-a6b1042e77d6/images/b07c5c54-e6e3-45d7-bbed-5eaf30c92e18",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/reuse/listings/615baf07-f8f5-54bb-806f-a6b1042e77d6/images/3db1c2d5-6d1a-4b6e-b7e9-a0a778fa0998",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/seller/marketplaces",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/haven/organization/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/reuse/saved-listings",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/reuse/saved-listings",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/tasks/public/aacb111f-9cbd-4d6b-960d-be5d3d4da10a",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/haven/organization/me",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/tasks/profiles/me",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/haven/organization/me",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications/counts",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trove/cart",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/account/profile",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/reuse/cart",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trove/saved-products",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/reuse/saved-listings",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/account/profile",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/account/profile",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trove/cart",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trove/saved-products",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/reuse/cart",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/reuse/saved-listings",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/account/profile",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/tasks/profiles/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/haven/organization/me",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/haven/organization/me",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications/counts",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/seller/marketplaces",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/account/profile/photo",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/tasks/profiles/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/haven/organization/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/seller/marketplaces",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/haven/organization/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/seller/marketplaces",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications/counts",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/reuse/cart",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trove/saved-products",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trove/cart",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/reuse/saved-listings",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/haven/needs/9960d274-c954-4a43-bb66-84a13ae7378b",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/haven/needs/9960d274-c954-4a43-bb66-84a13ae7378b",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications/counts",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trove/cart",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/account/profile",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/reuse/cart",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/trove/saved-products",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/reuse/saved-listings",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/tasks/profiles/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/account/profile",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/haven/needs/9960d274-c954-4a43-bb66-84a13ae7378b/sponsored-products",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/haven/organization/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/haven/organization/me",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/haven/needs/9960d274-c954-4a43-bb66-84a13ae7378b/sponsored-relay",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/haven/needs/9960d274-c954-4a43-bb66-84a13ae7378b/sponsored-products",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/haven/needs/9960d274-c954-4a43-bb66-84a13ae7378b/sponsored-relay",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/haven/needs/options",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/haven/needs/9960d274-c954-4a43-bb66-84a13ae7378b/analytics",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/haven/needs/9960d274-c954-4a43-bb66-84a13ae7378b/analytics",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/haven/needs/options",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/account/profile/photo",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/tasks/profiles/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/seller/marketplaces",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/haven/organization/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/haven/organization/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/seller/marketplaces",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications/counts",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications",
+      "error": "net::ERR_ABORTED"
+    },
+    {
+      "method": "GET",
+      "path": "/api/haven/resources/213f7417-a036-4c31-906a-7e2108a85fda",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/haven/resources/213f7417-a036-4c31-906a-7e2108a85fda",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/notifications/counts",
+      "status": 200
+    }
+  ],
+  "errors": []
+}

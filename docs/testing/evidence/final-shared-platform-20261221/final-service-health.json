@@ -1,0 +1,27 @@
+{
+  "checkedAtUtc": "2026-12-21T05:19:41.403400+00:00",
+  "requests": [
+    {
+      "url": "http://localhost:3000/",
+      "status": 200,
+      "seconds": 1.32
+    },
+    {
+      "url": "http://localhost:5000/health",
+      "status": 200,
+      "seconds": 0.003
+    },
+    {
+      "url": "http://localhost:5000/health/db",
+      "status": 200,
+      "seconds": 0.161
+    },
+    {
+      "url": "http://localhost:8000/health",
+      "status": 200,
+      "seconds": 2.16
+    }
+  ],
+  "leftRunningForManualDemonstration": true,
+  "temporaryPaymentOrFixtureProcessesStarted": false
+}
