@@ -607,3 +607,7 @@ include1,148 exact existing active definitions; two fabric measurements lack an 
 existing child assignment. No typed-attribute metadata migration has yet been applied.
 Choice sets are absent in existing1,272 hosted definitions; they must be implemented deliberately,
 not falsely claimed as already constrained dropdowns. No readiness claim.
+
+## Final shared-platform demonstration checkpoint — 2026-12-21
+
+Merged transaction-pool override restored to false: existing restricted API uses the approved bounded session topology. Numeric specification SQL, persisted variants/cart and two-account read boundaries passed. No DDL, lifecycle activation, checkout submission or payment. [Evidence](testing/FINAL_SHARED_PLATFORM_ACCEPTANCE.md).

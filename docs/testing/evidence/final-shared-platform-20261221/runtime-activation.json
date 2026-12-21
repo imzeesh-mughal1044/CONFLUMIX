@@ -1,0 +1,48 @@
+{
+  "port3000": [
+    {
+      "LocalAddress": "::",
+      "LocalPort": 3000,
+      "OwningProcess": 21552
+    }
+  ],
+  "port5000": [
+    {
+      "LocalAddress": "::1",
+      "LocalPort": 5000,
+      "OwningProcess": 1224
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 5000,
+      "OwningProcess": 1224
+    }
+  ],
+  "port8000": [
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 8000,
+      "OwningProcess": 3200
+    }
+  ],
+  "apiDatabasePorts": [
+    {
+      "Name": "5432",
+      "Count": 1
+    }
+  ],
+  "analyticsProcess": [
+    {
+      "ProcessId": 19844,
+      "ParentProcessId": 22756,
+      "CreationDate": "2026-12-21T09:30:19.531975+05:00",
+      "CommandLine": "\"F:\\CONFLUMIX\\services\\analytics\\.venv\\Scripts\\python.exe\" -m uvicorn src.main:app --host 127.0.0.1 --port 8000"
+    },
+    {
+      "ProcessId": 3200,
+      "ParentProcessId": 19844,
+      "CreationDate": "2026-12-21T09:30:19.822594+05:00",
+      "CommandLine": "\"F:\\CONFLUMIX\\services\\analytics\\.venv\\Scripts\\python.exe\" -m uvicorn src.main:app --host 127.0.0.1 --port 8000"
+    }
+  ]
+}

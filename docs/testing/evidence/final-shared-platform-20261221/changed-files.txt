@@ -1,0 +1,22 @@
+ M apps/api/appsettings.json
+ M apps/web/src/components/products/product-listing-form.tsx
+ M apps/web/src/components/seller/seller-dashboard-page.tsx
+ M apps/web/src/services/account-profile.ts
+ M apps/web/src/services/product-api.ts
+ M apps/web/src/services/seller-dashboard-analytics.ts
+ M docs/CONFLUMIX_SECURITY.md
+ M docs/DEVELOPMENT.md
+ M docs/backend-flow.md
+ M docs/data-science/IMPLEMENTATION_CHECKLIST.md
+ M docs/database/SHARED_TYPED_ATTRIBUTES.md
+ M docs/dsa/IMPLEMENTATION_CHECKLIST.md
+ M docs/frontend-flow.md
+ M docs/structure.md
+ M tests/backend/DatabaseStartupChecks.ps1
+ M tests/backend/GeographyAttributes.Tests/GeographicRuntimeChecks.cs
+ M workflow.md
+?? .dockerignore
+?? deploy/
+?? docs/testing/FINAL_SHARED_PLATFORM_ACCEPTANCE.md
+?? docs/testing/evidence/final-shared-platform-20261221/
+?? tests/frontend/final-shared-profile.cjs

@@ -65,3 +65,7 @@ automated account configuration. Lifecycle writes remain disabled.
 Recovery: failed preflight/application rolls back transactionally. After successful
 application, do not delete definitions referenced by records or blindly remove typed
 metadata. Use a reviewed additive correction, preserving historical values and IDs.
+
+## Final shared-platform demonstration checkpoint — 2026-12-21
+
+Fresh READ ONLY counts:149680 locations,249693 aliases,149680 provenance,1488 typed definitions,zero orphans. Structured TROVE numeric values and FORGE category fields persisted through normal APIs; original roles/schema unchanged. Four existing applied migration results retained; no replay/import/DDL. Administrative migration-history/default-privilege/Storage-policy reinspection unavailable without MCP. Full authenticated write acceptance remains incomplete. [Evidence](../testing/FINAL_SHARED_PLATFORM_ACCEPTANCE.md).

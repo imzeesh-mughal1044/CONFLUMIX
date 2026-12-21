@@ -1,0 +1,2201 @@
+{
+  "state": {
+    "headings": [
+      "Workspace",
+      "Listings",
+      "Orders & Customers",
+      "HAVEN Contributions",
+      "Marketing",
+      "Operations",
+      "Store",
+      "Account",
+      "Store",
+      "Explore",
+      "Marketplace Expansion",
+      "The listing editor could not be loaded"
+    ],
+    "alerts": [
+      "Edit listingThe listing editor could not be loadedWe could not load this saved listing. Your existing product data was not changed.Try againReturn to Manage Products"
+    ],
+    "status": [],
+    "form": false,
+    "variants": []
+  },
+  "responses": [
+    {
+      "path": "/api/auth/me",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/seller/marketplaces",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/seller/onboarding",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/auth/me",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/seller/trove/categories",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/seller/trove/store",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/seller/trove/store",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/seller/trove/store",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/seller/trove/store",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/seller/trove/categories",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/seller/trove/categories",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/seller/trove/products/bdb64303-26cb-4736-87bb-f08c2c6fc068",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/api/seller/trove/categories",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "path": "/storage/v1/object/sign/product-media/fb36b399-9f1c-4a70-8e4a-5f473e7ed015/2cd206cb-3221-5de8-bf44-e5118b36d0da.jpg",
+      "status": 200,
+      "method": "POST"
+    }
+  ],
+  "consoleErrors": [
+    "Failed to load resource: net::ERR_FAILED",
+    "Failed to load resource: net::ERR_FAILED",
+    {
+      "caughtException": "TypeError: Invalid URL\n    at getImgProps (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/get-img-props.js:450:27)\n    at eval (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/image-component.js:272:82)\n    at Object.react_stack_bottom_frame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:28588:20)\n    at renderWithHooks (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:8031:22)\n    at updateForwardRef (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10124:19)\n    at beginWork (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:12537:18)\n    at runWithFiberInDEV (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:1046:30)\n    at performUnitOfWork (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19180:22)\n    at workLoopSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19008:41)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18989:11)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/rea",
+      "frames": [
+        {
+          "function": "getImgProps",
+          "url": "",
+          "line": 449
+        },
+        {
+          "function": "",
+          "url": "",
+          "line": 271
+        },
+        {
+          "function": "react_stack_bottom_frame",
+          "url": "",
+          "line": 28587
+        },
+        {
+          "function": "renderWithHooks",
+          "url": "",
+          "line": 8030
+        },
+        {
+          "function": "updateForwardRef",
+          "url": "",
+          "line": 10123
+        }
+      ]
+    },
+    {
+      "caughtException": "TypeError: Invalid URL\n    at getImgProps (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/get-img-props.js:450:27)\n    at eval (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/image-component.js:272:82)\n    at Object.react_stack_bottom_frame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:28588:20)\n    at renderWithHooksAgain (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:8139:20)\n    at renderWithHooks (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:8043:22)\n    at updateForwardRef (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10124:19)\n    at beginWork (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:12537:18)\n    at runWithFiberInDEV (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:1046:30)\n    at performUnitOfWork (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19180:22)\n    at workLoopSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19008:41)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/r",
+      "frames": [
+        {
+          "function": "getImgProps",
+          "url": "",
+          "line": 449
+        },
+        {
+          "function": "",
+          "url": "",
+          "line": 271
+        },
+        {
+          "function": "react_stack_bottom_frame",
+          "url": "",
+          "line": 28587
+        },
+        {
+          "function": "renderWithHooksAgain",
+          "url": "",
+          "line": 8138
+        },
+        {
+          "function": "renderWithHooks",
+          "url": "",
+          "line": 8042
+        }
+      ]
+    },
+    {
+      "caughtException": "Error: Invalid src prop (https://ddjwwkhvtcmuwkjjukbk.supabase.co/storage/v1/object/sign/product-media/fb36b399-9f1c-4a70-8e4a-5f473e7ed015/2cd206cb-3221-5de8-bf44-e5118b36d0da.jpg?token=[redacted]) on `next/image`, hostname \"ddjwwkhvtcmuwkjjukbk.supabase.co\" is not configured under images in your `next.config.js`\nSee more info: https://nextjs.org/docs/messages/next-image-unconfigured-host\n    at defaultLoader (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/image-loader.js:79:27)\n    at eval (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/get-img-props.js:128:39)\n    at Array.map (<anonymous>)\n    at generateImgAttrs (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/get-img-props.js:128:24)\n    at getImgProps (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/get-img-props.js:436:27)\n    at eval (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/image-component.js:272:82)\n    at Object.react_stack_bottom_frame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:28588:20)\n    at renderWithHooks (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:8031:22)\n    at updateForwardRef (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10124:19)\n    at beginWork (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cj",
+      "frames": [
+        {
+          "function": "defaultLoader",
+          "url": "",
+          "line": 78
+        },
+        {
+          "function": "",
+          "url": "",
+          "line": 127
+        },
+        {
+          "function": "generateImgAttrs",
+          "url": "",
+          "line": 127
+        },
+        {
+          "function": "getImgProps",
+          "url": "",
+          "line": 435
+        },
+        {
+          "function": "",
+          "url": "",
+          "line": 271
+        }
+      ]
+    },
+    {
+      "caughtException": "Error\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:784:25)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:917:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18016:11)\n    at performWorkOnRootViaSchedulerTask (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.developmen",
+      "frames": [
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 783
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 916
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        },
+        {
+          "function": "createCapturedValueAtFiber",
+          "url": "",
+          "line": 5394
+        }
+      ]
+    },
+    {
+      "caughtException": "TypeError: Cannot read properties of null (reading 'useContext')\n    at exports.useContext (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react/cjs/react.development.js:1260:25)\n    at eval (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/image-component.js:253:47)\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:788:25)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:917:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n ",
+      "frames": [
+        {
+          "function": "exports.useContext",
+          "url": "",
+          "line": 1259
+        },
+        {
+          "function": "",
+          "url": "",
+          "line": 252
+        },
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 787
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 916
+        }
+      ]
+    },
+    {
+      "caughtException": "Error\n    at describeBuiltInComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:707:17)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:904:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18016:11)\n    at performWorkOnRootViaSchedulerTask (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:20669:7)\n    at MessagePort.performWorkUntilDeadline (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/scheduler/cjs/scheduler.development.j",
+      "frames": [
+        {
+          "function": "describeBuiltInComponentFrame",
+          "url": "",
+          "line": 706
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 903
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        },
+        {
+          "function": "createCapturedValueAtFiber",
+          "url": "",
+          "line": 5394
+        },
+        {
+          "function": "throwException",
+          "url": "",
+          "line": 10024
+        }
+      ]
+    },
+    {
+      "caughtException": "Error\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:784:25)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:915:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18016:11)\n    at performWorkOnRootViaSchedulerTask (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.developmen",
+      "frames": [
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 783
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 914
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        },
+        {
+          "function": "createCapturedValueAtFiber",
+          "url": "",
+          "line": 5394
+        }
+      ]
+    },
+    {
+      "caughtException": "TypeError: Cannot destructure property 'data' of 'undefined' as it is undefined.\n    at ListingPreview (webpack-internal:///(app-pages-browser)/./src/components/products/product-listing-form.tsx:1926:27)\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:788:25)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:915:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/r",
+      "frames": [
+        {
+          "function": "ListingPreview",
+          "url": "",
+          "line": 1925
+        },
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 787
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 914
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        }
+      ]
+    },
+    {
+      "caughtException": "Error\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:784:25)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:915:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18016:11)\n    at performWorkOnRootViaSchedulerTask (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.developmen",
+      "frames": [
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 783
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 914
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        },
+        {
+          "function": "createCapturedValueAtFiber",
+          "url": "",
+          "line": 5394
+        }
+      ]
+    },
+    {
+      "caughtException": "TypeError: Cannot destructure property 'children' of 'undefined' as it is undefined.\n    at PublicShell (webpack-internal:///(app-pages-browser)/./src/components/public/public-shell.tsx:117:24)\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:788:25)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:915:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-c",
+      "frames": [
+        {
+          "function": "PublicShell",
+          "url": "",
+          "line": 116
+        },
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 787
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 914
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        }
+      ]
+    },
+    {
+      "caughtException": "Error\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:784:25)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:915:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18016:11)\n    at performWorkOnRootViaSchedulerTask (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.developmen",
+      "frames": [
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 783
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 914
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        },
+        {
+          "function": "createCapturedValueAtFiber",
+          "url": "",
+          "line": 5394
+        }
+      ]
+    },
+    {
+      "caughtException": "TypeError: Cannot destructure property 'mode' of 'undefined' as it is undefined.\n    at ProductListingForm (webpack-internal:///(app-pages-browser)/./src/components/products/product-listing-form.tsx:63:31)\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:788:25)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:915:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs",
+      "frames": [
+        {
+          "function": "ProductListingForm",
+          "url": "",
+          "line": 62
+        },
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 787
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 914
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        }
+      ]
+    },
+    {
+      "caughtException": "Error\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:784:25)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:915:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18016:11)\n    at performWorkOnRootViaSchedulerTask (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.developmen",
+      "frames": [
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 783
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 914
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        },
+        {
+          "function": "createCapturedValueAtFiber",
+          "url": "",
+          "line": 5394
+        }
+      ]
+    },
+    {
+      "caughtException": "TypeError: Cannot destructure property 'type' of 'undefined' as it is undefined.\n    at SegmentViewNode (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/next-devtools/userspace/app/segment-explorer-node.js:121:28)\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:788:25)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:915:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/di",
+      "frames": [
+        {
+          "function": "SegmentViewNode",
+          "url": "",
+          "line": 120
+        },
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 787
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 914
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        }
+      ]
+    },
+    {
+      "caughtException": "Error\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:784:25)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:915:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18016:11)\n    at performWorkOnRootViaSchedulerTask (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.developmen",
+      "frames": [
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 783
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 914
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        },
+        {
+          "function": "createCapturedValueAtFiber",
+          "url": "",
+          "line": 5394
+        }
+      ]
+    },
+    {
+      "caughtException": "TypeError: Cannot destructure property 'tree' of 'undefined' as it is undefined.\n    at InnerLayoutRouter (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/layout-router.js:207:34)\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:788:25)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:915:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/reac",
+      "frames": [
+        {
+          "function": "InnerLayoutRouter",
+          "url": "",
+          "line": 206
+        },
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 787
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 914
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        }
+      ]
+    },
+    {
+      "caughtException": "Error\n    at new Fake (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:737:25)\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:746:29)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:919:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18016:11)\n    at perfo",
+      "frames": [
+        {
+          "function": "Fake",
+          "url": "",
+          "line": 736
+        },
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 745
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 918
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        }
+      ]
+    },
+    {
+      "caughtException": "Error\n    at Fake.set (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:741:27)\n    at new Component (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react/cjs/react.development.js:50:18)\n    at new RedirectErrorBoundary (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/redirect-boundary.js:48:9)\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:750:27)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:919:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///",
+      "frames": [
+        {
+          "function": "set",
+          "url": "",
+          "line": 740
+        },
+        {
+          "function": "Component",
+          "url": "",
+          "line": 49
+        },
+        {
+          "function": "RedirectErrorBoundary",
+          "url": "",
+          "line": 47
+        },
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 749
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        }
+      ]
+    },
+    {
+      "caughtException": "Error\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:784:25)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:915:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18016:11)\n    at performWorkOnRootViaSchedulerTask (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.developmen",
+      "frames": [
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 783
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 914
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        },
+        {
+          "function": "createCapturedValueAtFiber",
+          "url": "",
+          "line": 5394
+        }
+      ]
+    },
+    {
+      "caughtException": "TypeError: Cannot destructure property 'children' of 'undefined' as it is undefined.\n    at RedirectBoundary (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/redirect-boundary.js:90:29)\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:788:25)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:915:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compile",
+      "frames": [
+        {
+          "function": "RedirectBoundary",
+          "url": "",
+          "line": 89
+        },
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 787
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 914
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        }
+      ]
+    },
+    {
+      "caughtException": "Error\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:784:25)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:915:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18016:11)\n    at performWorkOnRootViaSchedulerTask (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.developmen",
+      "frames": [
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 783
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 914
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        },
+        {
+          "function": "createCapturedValueAtFiber",
+          "url": "",
+          "line": 5394
+        }
+      ]
+    },
+    {
+      "caughtException": "TypeError: Cannot destructure property 'notFound' of 'undefined' as it is undefined.\n    at HTTPAccessFallbackBoundary (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/http-access-fallback/error-boundary.js:95:39)\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:788:25)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:915:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./no",
+      "frames": [
+        {
+          "function": "HTTPAccessFallbackBoundary",
+          "url": "",
+          "line": 94
+        },
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 787
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 914
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        }
+      ]
+    },
+    {
+      "caughtException": "Error\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:784:25)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:915:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18016:11)\n    at performWorkOnRootViaSchedulerTask (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.developmen",
+      "frames": [
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 783
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 914
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        },
+        {
+          "function": "createCapturedValueAtFiber",
+          "url": "",
+          "line": 5394
+        }
+      ]
+    },
+    {
+      "caughtException": "TypeError: Cannot destructure property 'name' of 'undefined' as it is undefined.\n    at LoadingBoundary (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/layout-router.js:320:32)\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:788:25)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:915:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-",
+      "frames": [
+        {
+          "function": "LoadingBoundary",
+          "url": "",
+          "line": 319
+        },
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 787
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 914
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        }
+      ]
+    },
+    {
+      "caughtException": "Error\n    at new Fake (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:737:25)\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:746:29)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:919:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18016:11)\n    at perfo",
+      "frames": [
+        {
+          "function": "Fake",
+          "url": "",
+          "line": 736
+        },
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 745
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 918
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        }
+      ]
+    },
+    {
+      "caughtException": "Error\n    at Fake.set (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:741:27)\n    at new Component (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react/cjs/react.development.js:50:18)\n    at new ErrorBoundaryHandler (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/error-boundary.js:35:9)\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:750:27)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:919:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app",
+      "frames": [
+        {
+          "function": "set",
+          "url": "",
+          "line": 740
+        },
+        {
+          "function": "Component",
+          "url": "",
+          "line": 49
+        },
+        {
+          "function": "ErrorBoundaryHandler",
+          "url": "",
+          "line": 34
+        },
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 749
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        }
+      ]
+    },
+    {
+      "caughtException": "Error\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:784:25)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:915:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18016:11)\n    at performWorkOnRootViaSchedulerTask (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.developmen",
+      "frames": [
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 783
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 914
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        },
+        {
+          "function": "createCapturedValueAtFiber",
+          "url": "",
+          "line": 5394
+        }
+      ]
+    },
+    {
+      "caughtException": "TypeError: Cannot destructure property 'errorComponent' of 'undefined' as it is undefined.\n    at ErrorBoundary (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/error-boundary.js:110:26)\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:788:25)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:915:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compil",
+      "frames": [
+        {
+          "function": "ErrorBoundary",
+          "url": "",
+          "line": 109
+        },
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 787
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 914
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        }
+      ]
+    },
+    {
+      "caughtException": "Error\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:784:25)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:915:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18016:11)\n    at performWorkOnRootViaSchedulerTask (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.developmen",
+      "frames": [
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 783
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 914
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        },
+        {
+          "function": "createCapturedValueAtFiber",
+          "url": "",
+          "line": 5394
+        }
+      ]
+    },
+    {
+      "caughtException": "TypeError: Cannot read properties of null (reading 'useRef')\n    at exports.useRef (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react/cjs/react.development.js:1308:33)\n    at InnerScrollHandler (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/layout-router.js:100:40)\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:788:25)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:915:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development",
+      "frames": [
+        {
+          "function": "exports.useRef",
+          "url": "",
+          "line": 1307
+        },
+        {
+          "function": "InnerScrollHandler",
+          "url": "",
+          "line": 99
+        },
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 787
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 914
+        }
+      ]
+    },
+    {
+      "caughtException": "Error\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:784:25)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:915:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18016:11)\n    at performWorkOnRootViaSchedulerTask (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.developmen",
+      "frames": [
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 783
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 914
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        },
+        {
+          "function": "createCapturedValueAtFiber",
+          "url": "",
+          "line": 5394
+        }
+      ]
+    },
+    {
+      "caughtException": "TypeError: Cannot destructure property 'children' of 'undefined' as it is undefined.\n    at ScrollHandler (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/layout-router.js:193:26)\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:788:25)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:915:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/reac",
+      "frames": [
+        {
+          "function": "ScrollHandler",
+          "url": "",
+          "line": 192
+        },
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 787
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 914
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        }
+      ]
+    },
+    {
+      "caughtException": "Error\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:784:25)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:915:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18016:11)\n    at performWorkOnRootViaSchedulerTask (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.developmen",
+      "frames": [
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 783
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 914
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        },
+        {
+          "function": "createCapturedValueAtFiber",
+          "url": "",
+          "line": 5394
+        }
+      ]
+    },
+    {
+      "caughtException": "TypeError: Cannot read properties of null (reading 'useContext')\n    at exports.useContext (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react/cjs/react.development.js:1260:25)\n    at RenderFromTemplateContext (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/render-from-template-context.js:16:44)\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:788:25)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:915:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs",
+      "frames": [
+        {
+          "function": "exports.useContext",
+          "url": "",
+          "line": 1259
+        },
+        {
+          "function": "RenderFromTemplateContext",
+          "url": "",
+          "line": 15
+        },
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 787
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 914
+        }
+      ]
+    },
+    {
+      "caughtException": "Error\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:784:25)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:915:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18016:11)\n    at performWorkOnRootViaSchedulerTask (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.developmen",
+      "frames": [
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 783
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 914
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        },
+        {
+          "function": "createCapturedValueAtFiber",
+          "url": "",
+          "line": 5394
+        }
+      ]
+    },
+    {
+      "caughtException": "TypeError: Cannot destructure property 'children' of 'undefined' as it is undefined.\n    at SegmentStateProvider (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/next-devtools/userspace/app/segment-explorer-node.js:138:33)\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:788:25)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:915:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_module",
+      "frames": [
+        {
+          "function": "SegmentStateProvider",
+          "url": "",
+          "line": 137
+        },
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 787
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 914
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        }
+      ]
+    },
+    {
+      "caughtException": "Error\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:784:25)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:915:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18016:11)\n    at performWorkOnRootViaSchedulerTask (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.developmen",
+      "frames": [
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 783
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 914
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        },
+        {
+          "function": "createCapturedValueAtFiber",
+          "url": "",
+          "line": 5394
+        }
+      ]
+    },
+    {
+      "caughtException": "TypeError: Cannot destructure property 'parallelRouterKey' of 'undefined' as it is undefined.\n    at OuterLayoutRouter (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/layout-router.js:347:30)\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:788:25)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:915:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/",
+      "frames": [
+        {
+          "function": "OuterLayoutRouter",
+          "url": "",
+          "line": 346
+        },
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 787
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 914
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        }
+      ]
+    },
+    {
+      "caughtException": "Error\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:784:25)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:915:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18016:11)\n    at performWorkOnRootViaSchedulerTask (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.developmen",
+      "frames": [
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 783
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 914
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        },
+        {
+          "function": "createCapturedValueAtFiber",
+          "url": "",
+          "line": 5394
+        }
+      ]
+    },
+    {
+      "caughtException": "TypeError: Cannot destructure property 'children' of 'undefined' as it is undefined.\n    at SellerWorkspace (webpack-internal:///(app-pages-browser)/./src/components/seller/seller-workspace.tsx:12:28)\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:788:25)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:915:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/reac",
+      "frames": [
+        {
+          "function": "SellerWorkspace",
+          "url": "",
+          "line": 11
+        },
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 787
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 914
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        }
+      ]
+    },
+    {
+      "caughtException": "Error\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:784:25)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:915:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18016:11)\n    at performWorkOnRootViaSchedulerTask (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.developmen",
+      "frames": [
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 783
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 914
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        },
+        {
+          "function": "createCapturedValueAtFiber",
+          "url": "",
+          "line": 5394
+        }
+      ]
+    },
+    {
+      "caughtException": "TypeError: Cannot destructure property 'children' of 'undefined' as it is undefined.\n    at SellerRouteGuard (webpack-internal:///(app-pages-browser)/./src/components/seller/seller-route-guard.tsx:27:29)\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:788:25)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:915:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/r",
+      "frames": [
+        {
+          "function": "SellerRouteGuard",
+          "url": "",
+          "line": 26
+        },
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 787
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 914
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        }
+      ]
+    },
+    {
+      "caughtException": "Error\n    at new Fake (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:737:25)\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:746:29)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:919:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18016:11)\n    at perfo",
+      "frames": [
+        {
+          "function": "Fake",
+          "url": "",
+          "line": 736
+        },
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 745
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 918
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        }
+      ]
+    },
+    {
+      "caughtException": "Error\n    at Fake.set (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:741:27)\n    at new Component (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react/cjs/react.development.js:50:18)\n    at new HTTPAccessFallbackErrorBoundary (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/http-access-fallback/error-boundary.js:19:9)\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:750:27)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:919:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRo",
+      "frames": [
+        {
+          "function": "set",
+          "url": "",
+          "line": 740
+        },
+        {
+          "function": "Component",
+          "url": "",
+          "line": 49
+        },
+        {
+          "function": "HTTPAccessFallbackErrorBoundary",
+          "url": "",
+          "line": 18
+        },
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 749
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        }
+      ]
+    },
+    {
+      "caughtException": "Error\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:784:25)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:915:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18016:11)\n    at performWorkOnRootViaSchedulerTask (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.developmen",
+      "frames": [
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 783
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 914
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        },
+        {
+          "function": "createCapturedValueAtFiber",
+          "url": "",
+          "line": 5394
+        }
+      ]
+    },
+    {
+      "caughtException": "TypeError: Cannot destructure property 'children' of 'undefined' as it is undefined.\n    at FeedbackProvider (webpack-internal:///(app-pages-browser)/./src/components/system/feedback-provider.tsx:59:29)\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:788:25)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:915:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/re",
+      "frames": [
+        {
+          "function": "FeedbackProvider",
+          "url": "",
+          "line": 58
+        },
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 787
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 914
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        }
+      ]
+    },
+    {
+      "caughtException": "Error\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:784:25)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:915:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18016:11)\n    at performWorkOnRootViaSchedulerTask (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.developmen",
+      "frames": [
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 783
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 914
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        },
+        {
+          "function": "createCapturedValueAtFiber",
+          "url": "",
+          "line": 5394
+        }
+      ]
+    },
+    {
+      "caughtException": "TypeError: Cannot destructure property 'children' of 'undefined' as it is undefined.\n    at __next_root_layout_boundary__ (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/lib/framework/boundary-components.js:39:64)\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:788:25)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:915:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/d",
+      "frames": [
+        {
+          "function": "__next_root_layout_boundary__",
+          "url": "",
+          "line": 38
+        },
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 787
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 914
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        }
+      ]
+    },
+    {
+      "caughtException": "Error\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:784:25)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:915:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18016:11)\n    at performWorkOnRootViaSchedulerTask (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.developmen",
+      "frames": [
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 783
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 914
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        },
+        {
+          "function": "createCapturedValueAtFiber",
+          "url": "",
+          "line": 5394
+        }
+      ]
+    },
+    {
+      "caughtException": "TypeError: Cannot destructure property 'children' of 'undefined' as it is undefined.\n    at DevRootHTTPAccessFallbackBoundary (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/dev-root-http-access-fallback-boundary.js:32:46)\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:788:25)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:915:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-bro",
+      "frames": [
+        {
+          "function": "DevRootHTTPAccessFallbackBoundary",
+          "url": "",
+          "line": 31
+        },
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 787
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 914
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        }
+      ]
+    },
+    {
+      "caughtException": "Error\n    at new Fake (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:737:25)\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:746:29)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:919:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18016:11)\n    at perfo",
+      "frames": [
+        {
+          "function": "Fake",
+          "url": "",
+          "line": 736
+        },
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 745
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 918
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        }
+      ]
+    },
+    {
+      "caughtException": "Error\n    at Fake.set (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:741:27)\n    at new PureComponent (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react/cjs/react.development.js:57:18)\n    at new AppDevOverlayErrorBoundary (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/next-devtools/userspace/app/app-dev-overlay-error-boundary.js:68:9)\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:750:27)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:919:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at rend",
+      "frames": [
+        {
+          "function": "set",
+          "url": "",
+          "line": 740
+        },
+        {
+          "function": "PureComponent",
+          "url": "",
+          "line": 56
+        },
+        {
+          "function": "AppDevOverlayErrorBoundary",
+          "url": "",
+          "line": 67
+        },
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 749
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        }
+      ]
+    },
+    {
+      "caughtException": "Error\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:784:25)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:915:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18016:11)\n    at performWorkOnRootViaSchedulerTask (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.developmen",
+      "frames": [
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 783
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 914
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        },
+        {
+          "function": "createCapturedValueAtFiber",
+          "url": "",
+          "line": 5394
+        }
+      ]
+    },
+    {
+      "caughtException": "TypeError: Cannot destructure property 'children' of 'undefined' as it is undefined.\n    at HotReload (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/dev/hot-reloader/app/hot-reloader-app.js:467:22)\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:788:25)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:915:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/comp",
+      "frames": [
+        {
+          "function": "HotReload",
+          "url": "",
+          "line": 466
+        },
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 787
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 914
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        }
+      ]
+    },
+    {
+      "caughtException": "Error\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:784:25)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:915:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18016:11)\n    at performWorkOnRootViaSchedulerTask (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.developmen",
+      "frames": [
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 783
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 914
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        },
+        {
+          "function": "createCapturedValueAtFiber",
+          "url": "",
+          "line": 5394
+        }
+      ]
+    },
+    {
+      "caughtException": "TypeError: Cannot destructure property 'actionQueue' of 'undefined' as it is undefined.\n    at Router (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/app-router.js:156:23)\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:788:25)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:915:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/c",
+      "frames": [
+        {
+          "function": "Router",
+          "url": "",
+          "line": 155
+        },
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 787
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 914
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        }
+      ]
+    },
+    {
+      "caughtException": "Error\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:784:25)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:915:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18016:11)\n    at performWorkOnRootViaSchedulerTask (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.developmen",
+      "frames": [
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 783
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 914
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        },
+        {
+          "function": "createCapturedValueAtFiber",
+          "url": "",
+          "line": 5394
+        }
+      ]
+    },
+    {
+      "caughtException": "TypeError: Cannot destructure property 'children' of 'undefined' as it is undefined.\n    at RootErrorBoundary (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/errors/root-error-boundary.js:18:30)\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:788:25)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:915:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/di",
+      "frames": [
+        {
+          "function": "RootErrorBoundary",
+          "url": "",
+          "line": 17
+        },
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 787
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 914
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        }
+      ]
+    },
+    {
+      "caughtException": "Error\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:784:25)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:915:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18016:11)\n    at performWorkOnRootViaSchedulerTask (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.developmen",
+      "frames": [
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 783
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 914
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        },
+        {
+          "function": "createCapturedValueAtFiber",
+          "url": "",
+          "line": 5394
+        }
+      ]
+    },
+    {
+      "caughtException": "TypeError: Cannot destructure property 'actionQueue' of 'undefined' as it is undefined.\n    at AppRouter (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/components/app-router.js:454:22)\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:788:25)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:915:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-do",
+      "frames": [
+        {
+          "function": "AppRouter",
+          "url": "",
+          "line": 453
+        },
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 787
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 914
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        }
+      ]
+    },
+    {
+      "caughtException": "Error\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:784:25)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:915:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18016:11)\n    at performWorkOnRootViaSchedulerTask (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.developmen",
+      "frames": [
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 783
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 914
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        },
+        {
+          "function": "createCapturedValueAtFiber",
+          "url": "",
+          "line": 5394
+        }
+      ]
+    },
+    {
+      "caughtException": "TypeError: Cannot destructure property 'initialRSCPayload' of 'undefined' as it is undefined.\n    at ServerRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/app-index.js:185:23)\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:788:25)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:915:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs",
+      "frames": [
+        {
+          "function": "ServerRoot",
+          "url": "",
+          "line": 184
+        },
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 787
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 914
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        }
+      ]
+    },
+    {
+      "caughtException": "Error\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:784:25)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:915:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18016:11)\n    at performWorkOnRootViaSchedulerTask (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.developmen",
+      "frames": [
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 783
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 914
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        },
+        {
+          "function": "createCapturedValueAtFiber",
+          "url": "",
+          "line": 5394
+        }
+      ]
+    },
+    {
+      "caughtException": "TypeError: Cannot destructure property 'children' of 'undefined' as it is undefined.\n    at Root (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/app-index.js:204:17)\n    at Object.DetermineComponentFrameRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:788:25)\n    at describeNativeComponentFrame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:813:28)\n    at describeFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:915:18)\n    at getStackByFiberInDevAndProd (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:933:19)\n    at createCapturedValueAtFiber (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:5395:18)\n    at throwException (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10025:19)\n    at throwAndUnwindWorkLoop (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19264:11)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18986:19)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-clie",
+      "frames": [
+        {
+          "function": "Root",
+          "url": "",
+          "line": 203
+        },
+        {
+          "function": "DetermineComponentFrameRoot",
+          "url": "",
+          "line": 787
+        },
+        {
+          "function": "describeNativeComponentFrame",
+          "url": "",
+          "line": 812
+        },
+        {
+          "function": "describeFiber",
+          "url": "",
+          "line": 914
+        },
+        {
+          "function": "getStackByFiberInDevAndProd",
+          "url": "",
+          "line": 932
+        }
+      ]
+    },
+    {
+      "caughtException": "Error: Invalid src prop (https://ddjwwkhvtcmuwkjjukbk.supabase.co/storage/v1/object/sign/product-media/fb36b399-9f1c-4a70-8e4a-5f473e7ed015/2cd206cb-3221-5de8-bf44-e5118b36d0da.jpg?token=[redacted]) on `next/image`, hostname \"ddjwwkhvtcmuwkjjukbk.supabase.co\" is not configured under images in your `next.config.js`\nSee more info: https://nextjs.org/docs/messages/next-image-unconfigured-host\n    at defaultLoader (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/image-loader.js:79:27)\n    at eval (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/get-img-props.js:128:39)\n    at Array.map (<anonymous>)\n    at generateImgAttrs (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/get-img-props.js:128:24)\n    at getImgProps (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/get-img-props.js:436:27)\n    at eval (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/image-component.js:272:82)\n    at Object.react_stack_bottom_frame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:28588:20)\n    at renderWithHooks (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:8031:22)\n    at updateForwardRef (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10124:19)\n    at beginWork (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cj",
+      "frames": [
+        {
+          "function": "getDerivedStateFromError",
+          "url": "",
+          "line": 72
+        },
+        {
+          "function": "update.payload",
+          "url": "",
+          "line": 9861
+        },
+        {
+          "function": "processUpdateQueue",
+          "url": "",
+          "line": 7710
+        },
+        {
+          "function": "updateClassComponent",
+          "url": "",
+          "line": 11043
+        },
+        {
+          "function": "beginWork",
+          "url": "",
+          "line": 12219
+        }
+      ]
+    },
+    {
+      "caughtException": "TypeError: Invalid URL\n    at getImgProps (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/get-img-props.js:450:27)\n    at eval (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/image-component.js:272:82)\n    at Object.react_stack_bottom_frame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:28588:20)\n    at renderWithHooks (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:8031:22)\n    at updateForwardRef (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10124:19)\n    at beginWork (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:12537:18)\n    at runWithFiberInDEV (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:1046:30)\n    at performUnitOfWork (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19180:22)\n    at workLoopSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19008:41)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18989:11)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/rea",
+      "frames": [
+        {
+          "function": "getImgProps",
+          "url": "",
+          "line": 449
+        },
+        {
+          "function": "",
+          "url": "",
+          "line": 271
+        },
+        {
+          "function": "react_stack_bottom_frame",
+          "url": "",
+          "line": 28587
+        },
+        {
+          "function": "renderWithHooks",
+          "url": "",
+          "line": 8030
+        },
+        {
+          "function": "updateForwardRef",
+          "url": "",
+          "line": 10123
+        }
+      ]
+    },
+    {
+      "caughtException": "TypeError: Invalid URL\n    at getImgProps (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/get-img-props.js:450:27)\n    at eval (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/image-component.js:272:82)\n    at Object.react_stack_bottom_frame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:28588:20)\n    at renderWithHooksAgain (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:8139:20)\n    at renderWithHooks (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:8043:22)\n    at updateForwardRef (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10124:19)\n    at beginWork (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:12537:18)\n    at runWithFiberInDEV (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:1046:30)\n    at performUnitOfWork (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19180:22)\n    at workLoopSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19008:41)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/r",
+      "frames": [
+        {
+          "function": "getImgProps",
+          "url": "",
+          "line": 449
+        },
+        {
+          "function": "",
+          "url": "",
+          "line": 271
+        },
+        {
+          "function": "react_stack_bottom_frame",
+          "url": "",
+          "line": 28587
+        },
+        {
+          "function": "renderWithHooksAgain",
+          "url": "",
+          "line": 8138
+        },
+        {
+          "function": "renderWithHooks",
+          "url": "",
+          "line": 8042
+        }
+      ]
+    },
+    {
+      "caughtException": "Error: Invalid src prop (https://ddjwwkhvtcmuwkjjukbk.supabase.co/storage/v1/object/sign/product-media/fb36b399-9f1c-4a70-8e4a-5f473e7ed015/2cd206cb-3221-5de8-bf44-e5118b36d0da.jpg?token=[redacted]) on `next/image`, hostname \"ddjwwkhvtcmuwkjjukbk.supabase.co\" is not configured under images in your `next.config.js`\nSee more info: https://nextjs.org/docs/messages/next-image-unconfigured-host\n    at defaultLoader (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/image-loader.js:79:27)\n    at eval (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/get-img-props.js:128:39)\n    at Array.map (<anonymous>)\n    at generateImgAttrs (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/get-img-props.js:128:24)\n    at getImgProps (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/get-img-props.js:436:27)\n    at eval (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/image-component.js:272:82)\n    at Object.react_stack_bottom_frame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:28588:20)\n    at renderWithHooks (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:8031:22)\n    at updateForwardRef (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10124:19)\n    at beginWork (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cj",
+      "frames": [
+        {
+          "function": "defaultLoader",
+          "url": "",
+          "line": 78
+        },
+        {
+          "function": "",
+          "url": "",
+          "line": 127
+        },
+        {
+          "function": "generateImgAttrs",
+          "url": "",
+          "line": 127
+        },
+        {
+          "function": "getImgProps",
+          "url": "",
+          "line": 435
+        },
+        {
+          "function": "",
+          "url": "",
+          "line": 271
+        }
+      ]
+    },
+    {
+      "caughtException": "Error: Invalid src prop (https://ddjwwkhvtcmuwkjjukbk.supabase.co/storage/v1/object/sign/product-media/fb36b399-9f1c-4a70-8e4a-5f473e7ed015/2cd206cb-3221-5de8-bf44-e5118b36d0da.jpg?token=[redacted]) on `next/image`, hostname \"ddjwwkhvtcmuwkjjukbk.supabase.co\" is not configured under images in your `next.config.js`\nSee more info: https://nextjs.org/docs/messages/next-image-unconfigured-host\n    at defaultLoader (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/image-loader.js:79:27)\n    at eval (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/get-img-props.js:128:39)\n    at Array.map (<anonymous>)\n    at generateImgAttrs (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/get-img-props.js:128:24)\n    at getImgProps (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/get-img-props.js:436:27)\n    at eval (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/image-component.js:272:82)\n    at Object.react_stack_bottom_frame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:28588:20)\n    at renderWithHooks (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:8031:22)\n    at updateForwardRef (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10124:19)\n    at beginWork (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cj",
+      "frames": [
+        {
+          "function": "getDerivedStateFromError",
+          "url": "",
+          "line": 72
+        },
+        {
+          "function": "update.payload",
+          "url": "",
+          "line": 9861
+        },
+        {
+          "function": "processUpdateQueue",
+          "url": "",
+          "line": 7710
+        },
+        {
+          "function": "updateClassComponent",
+          "url": "",
+          "line": 11043
+        },
+        {
+          "function": "beginWork",
+          "url": "",
+          "line": 12219
+        }
+      ]
+    },
+    "%o\n\n%s Error: Invalid src prop (https://ddjwwkhvtcmuwkjjukbk.supabase.co/storage/v1/object/sign/product-media/fb36b399-9f1c-4a70-8e4a-5f473e7ed015/2cd206cb-3221-5de8-bf44-e5118b36d0da.jpg?token=[redacted]) on `next/image`, hostname \"ddjwwkhvtcmuwkjjukbk.supabase.co\" is not configured under images in your `next.config.js`\nSee more info: https://nextjs.org/docs/messages/next-image-unconfigured-host\n    at defaultLoader (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/image-loader.js:79:27)\n    at eval (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/get-img-props.js:128:39)\n    at Array.map (<anonymous>)\n    at generateImgAttrs (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/get-img-props.js:128:24)\n    at getImgProps (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/shared/lib/get-img-props.js:436:27)\n    at eval (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/client/image-component.js:272:82)\n    at Object.react_stack_bottom_frame (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:28588:20)\n    at renderWithHooks (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:8031:22)\n    at updateForwardRef (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:10124:19)\n    at beginWork (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:12537:18)\n    at runWithFiberInDEV (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:1046:30)\n    at performUnitOfWork (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19180:22)\n    at workLoopSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:19008:41)\n    at renderRootSync (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18989:11)\n    at performWorkOnRoot (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/react-dom/cjs/react-dom-client.development.js:18095:35)\n    at performWorkOnRootViaSchedulerTask (webpack-internal:///(app-pages-brows",
+    {
+      "caughtException": "TypeError: Invalid URL\n    at eval (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/next-devtools/index.js:33689:29)\n    at Array.map (<anonymous>)\n    at a (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/next-devtools/index.js:33687:215)\n    at h (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/next-devtools/index.js:33110:43)\n    at m (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/next-devtools/index.js:33187:45)\n    at a$ (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/next-devtools/index.js:5935:91)\n    at Object.aF [as useReducer] (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/next-devtools/index.js:5892:20)\n    at eval (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/next-devtools/index.js:12566:24)\n    at ei (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/next-devtools/index.js:33416:37)\n    at b (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/next-devtools/index.js:25425:265)\n    at aS (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/next-devtools/index.js:5775:164)\n    at i7 (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/next-devtools/index.js:6892:32)\n    at sg (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/next-devtools/index.js:7219:28)\n    at cw (webpack-internal:///(app-pages-browser)/./node_modules/next/dist/compiled/next-devtools/index.js:9",
+      "frames": [
+        {
+          "function": "",
+          "url": "",
+          "line": 33688
+        },
+        {
+          "function": "a",
+          "url": "",
+          "line": 33686
+        },
+        {
+          "function": "h",
+          "url": "",
+          "line": 33109
+        },
+        {
+          "function": "m",
+          "url": "",
+          "line": 33186
+        },
+        {
+          "function": "a$",
+          "url": "",
+          "line": 5934
+        }
+      ]
+    }
+  ]
+}

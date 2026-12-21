@@ -7,7 +7,7 @@ export async function getSellerDashboardAnalytics(filters: {
   from?: string;
   to?: string;
   category?: string;
-} = {}): Promise<SellerDashboardAnalytics> {
+} = {}, signal?: AbortSignal): Promise<SellerDashboardAnalytics> {
   if (!apiBaseUrl) throw new Error("The analytics gateway is not configured.");
   const { data, error } = await getAuthClient().auth.getSession();
   if (error || !data.session?.access_token) throw new Error("Sign in to view seller analytics.");
@@ -20,6 +20,7 @@ export async function getSellerDashboardAnalytics(filters: {
     response = await fetch(`${apiBaseUrl}/api/seller/trove/dashboard/analytics${query.size ? `?${query}` : ""}`, {
       headers: { Accept: "application/json", Authorization: `Bearer ${data.session.access_token}` },
       cache: "no-store",
+      signal: signal ? AbortSignal.any([signal, AbortSignal.timeout(30000)]) : AbortSignal.timeout(30000),
     });
   } catch {
     throw new Error("Seller analytics could not be reached.");

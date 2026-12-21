@@ -718,3 +718,7 @@ include1,148 exact existing active definitions; two fabric measurements lack an 
 existing child assignment. No typed-attribute metadata migration has yet been applied.
 Choice sets are absent in existing1,272 hosted definitions; they must be implemented deliberately,
 not falsely claimed as already constrained dropdowns. No readiness claim.
+
+## Final shared-platform demonstration checkpoint — 2026-12-21
+
+Public-profile geographic IDs resolve through the public catalogue with legacy/failure fallback. Seller charts retain filters, cancel stale requests and refresh on focus/listing changes; actual error/retry behavior passed. Private authoring/organization acceptance remains incomplete. Marketplace CSS/navigation preserved. [Evidence](testing/FINAL_SHARED_PLATFORM_ACCEPTANCE.md).

@@ -30,4 +30,7 @@ $parsed.set_ConnectionString($diagnostic.ConnectionString)
 Assert-Startup ([int]$parsed['Port'] -eq 6543) 'Transaction mode requires explicit diagnostic selection.'
 $safe = $runtime.Settings | ConvertTo-Json
 Assert-Startup ($safe -notmatch 'dummy|restricted|example.invalid') 'The runtime manifest contains no credentials or endpoint identity.'
+$application = Get-Content -LiteralPath (Join-Path $repository 'apps/api/appsettings.json') -Raw | ConvertFrom-Json
+Assert-Startup (-not $application.Database.UseTransactionPool) 'Application defaults must not override the approved session launcher with transaction pooling.'
+Assert-Startup ($application.Database.MaxPoolSize -eq 4) 'Application and launcher retain the four-connection shared budget.'
 Write-Output "PASS $checks startup configuration assertions; no network or database writes."

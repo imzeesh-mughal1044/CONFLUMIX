@@ -1,0 +1,26 @@
+[
+  {
+    "id": "8fbace1f-dcd2-4cad-ae49-829e1b380124",
+    "mode": "trove",
+    "url": "/api/trove/products/8fbace1f-dcd2-4cad-ae49-829e1b380124/images/e43ac9f5-4dbe-46f0-b1e4-dabaf6960f6c",
+    "status": 200,
+    "mime": "image/jpeg",
+    "bytes": 10934
+  },
+  {
+    "id": "3dbcc1fb-d6c0-4e7c-9b75-3e65f569b07a",
+    "mode": "community",
+    "url": "/api/reuse/listings/3dbcc1fb-d6c0-4e7c-9b75-3e65f569b07a/images/cb146d06-59c4-43ba-8c0a-736e1c81ab41",
+    "status": 200,
+    "mime": "image/jpeg",
+    "bytes": 9536
+  },
+  {
+    "id": "213f7417-a036-4c31-906a-7e2108a85fda",
+    "mode": "resource",
+    "url": "/api/haven/resources/213f7417-a036-4c31-906a-7e2108a85fda/images/786276e1-aec5-45af-819c-0b755dd06075",
+    "status": 200,
+    "mime": "image/jpeg",
+    "bytes": 32529
+  }
+]

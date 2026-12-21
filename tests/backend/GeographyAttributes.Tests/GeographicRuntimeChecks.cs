@@ -27,6 +27,22 @@ internal static class GeographicRuntimeChecks
             await using var reader=await security.ExecuteReaderAsync(ct);Check(await reader.ReadAsync(ct),"Runtime role inspected");
             for(var column=0;column<6;column++)Check(reader.GetBoolean(column),"Catalogue security guard "+column);
         }
+        await using(var totals=new NpgsqlCommand("""
+            SELECT (SELECT count(*) FROM ref.geo_location WHERE status='active'),
+              (SELECT count(*) FROM ref.geo_alias),
+              (SELECT count(*) FROM ref.geo_source),
+              (SELECT count(*) FROM ref.category_attribute_definition WHERE validation ? 'typed'),
+              (SELECT count(*) FROM ref.geo_location g LEFT JOIN ref.geo_location parent ON parent.id=g.admin_parent_id
+                WHERE g.admin_parent_id IS NOT NULL AND parent.id IS NULL)
+            """,connection,tx)){
+            await using var reader=await totals.ExecuteReaderAsync(ct);Check(await reader.ReadAsync(ct),"Current catalogue totals read in the restricted read-only transaction");
+            Check(reader.GetInt64(0)==149680,"149680 active geographic records retained");
+            Check(reader.GetInt64(1)==249693,"249693 source aliases retained");
+            Check(reader.GetInt64(2)==149680,"Every imported geographic record retains provenance");
+            Check(reader.GetInt64(3)==1488,"1488 typed definitions retained without duplicate seeding");
+            Check(reader.GetInt64(4)==0,"No geographic parent orphan exists");
+            Console.WriteLine($"Catalogue totals: locations={reader.GetInt64(0)}, aliases={reader.GetInt64(1)}, provenance={reader.GetInt64(2)}, typed={reader.GetInt64(3)}, orphans={reader.GetInt64(4)}.");
+        }
         var locations=new Dictionary<string,Guid>();
         foreach(var name in new[]{"punjab province","lahore","karachi","pakistan"}){
             // Country source names need not literally equal the common alias Pakistan.

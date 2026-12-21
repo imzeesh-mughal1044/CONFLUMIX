@@ -64,7 +64,11 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
     } catch {}
     throw new ProductApiError(message, response.status);
   }
-  return response.status === 204 ? undefined as T : await response.json() as T;
+  const result = response.status === 204 ? undefined as T : await response.json() as T;
+  if (typeof window !== "undefined" && init.method && !["GET", "HEAD"].includes(init.method) && !path.endsWith("/preview")) {
+    window.dispatchEvent(new Event("conflumix-trove-products-changed"));
+  }
+  return result;
 }
 
 async function resolve(data: ListingFormData) {

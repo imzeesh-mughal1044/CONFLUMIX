@@ -414,3 +414,7 @@ Latest evidence: docs/testing/HAVEN_MATCHING_RECOVERY_20261220.md. Session-pool 
 ## Shared/HAVEN content reconciliation - 2026-12-20
 
 Both branch histories are preserved above. Later applied-migration evidence supersedes historical pending notes. Lifecycle mutations remain disabled; authenticated mutation acceptance is still pending. Current reconciliation and exact verification: [merge verification](testing/SHARED_HAVEN_MERGE_RESOLUTION_20261220.md).
+
+## Final shared-platform demonstration checkpoint — 2026-12-21
+
+Deployment templates are preparation only. Keep Database:UseTransactionPool=false with the approved session endpoint, cap4 and reset enabled; coordinate the shared15-session budget. Do not set CONFLUMIX_VERIFY_BUILD on a deployed frontend. Actual hosts/callbacks/quotas/private analytics and security-advisory correction still require acceptance. [Evidence](../deploy/README.md).

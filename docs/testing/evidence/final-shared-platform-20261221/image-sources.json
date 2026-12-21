@@ -1,0 +1,80 @@
+[
+  {
+    "key": "thinkpad-t480",
+    "file": "thinkpad-t480.jpg",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/9/95/ThinkPad_T480.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:ThinkPad_T480.jpg",
+    "author": "Elizabeth K. Joseph",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "changes": "EXIF removed, resized to fit 1200px, JPEG recompression; no visual content fabricated.",
+    "bytes": 100010,
+    "sha256": "b53336672303fee3b6e1b81f7640bb9419f363b6c4961f61d158b278bd8d3419",
+    "disclosure": "Reference photograph of the model, not evidence of this item condition or physical inventory."
+  },
+  {
+    "key": "galaxy-s24-ultra",
+    "file": "galaxy-s24-ultra.jpg",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/b/be/Samsung-Galaxy-S24-Ultra-Front.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Samsung-Galaxy-S24-Ultra-Front.jpg",
+    "author": "TGspot.co.il",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "EXIF removed, resized to fit 1200px, JPEG recompression; no visual content fabricated.",
+    "bytes": 85372,
+    "sha256": "5e08c3a522ec3bd673d0f04046623d00d3ac9bcdfff24ebba21f64ddce5e62dc",
+    "disclosure": "Reference photograph of the model, not evidence of this item condition or physical inventory."
+  },
+  {
+    "key": "iphone-13",
+    "file": "iphone-13.jpg",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/2/2b/IPhone_13_for_Tora_%2852641558635%29.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:IPhone_13_for_Tora_%2852641558635%29.jpg",
+    "author": "Tatsuo Yamashita",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "changes": "EXIF removed, resized to fit 1200px, JPEG recompression; no visual content fabricated.",
+    "bytes": 123871,
+    "sha256": "0b25552352c04c4c0884bf0b6c1c8c6ea4c182913373726dd0a152ec2ecc15b5",
+    "disclosure": "Reference photograph of the model, not evidence of this item condition or physical inventory."
+  },
+  {
+    "key": "ipad-10",
+    "file": "ipad-10.jpg",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/5/53/IPad_10th_Generation_2024.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:IPad_10th_Generation_2024.jpg",
+    "author": "Captainmorlypogi1959",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "EXIF removed, resized to fit 1200px, JPEG recompression; no visual content fabricated.",
+    "bytes": 103863,
+    "sha256": "99965a22ca7b1e745c7b8c860af54079926c4dbf6063f86af9c703286f2a0720",
+    "disclosure": "Reference photograph of the model, not evidence of this item condition or physical inventory."
+  },
+  {
+    "key": "tab-a9-plus",
+    "file": "tab-a9-plus.jpg",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/4/46/Samsung_Galaxy_Tab_A9%2B_tablet.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:Samsung_Galaxy_Tab_A9%2B_tablet.jpg",
+    "author": "JGBlue1509",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "changes": "EXIF removed, resized to fit 1200px, JPEG recompression; no visual content fabricated.",
+    "bytes": 62608,
+    "sha256": "275e19f9b2b889eb543fd82484ca6cbf20ec6ac466a7353d8acca199a3d2f26e",
+    "disclosure": "Reference photograph of the model, not evidence of this item condition or physical inventory."
+  },
+  {
+    "key": "ipad-9",
+    "file": "ipad-9.jpg",
+    "sourceUrl": "https://upload.wikimedia.org/wikipedia/commons/e/ed/IPad_9th_Generation_2024.jpg",
+    "sourcePage": "https://commons.wikimedia.org/wiki/File:IPad_9th_Generation_2024.jpg",
+    "author": "Captainmorlypogi1959",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "changes": "EXIF removed, resized to fit 1200px, JPEG recompression; no visual content fabricated.",
+    "bytes": 96829,
+    "sha256": "aef86669401e7516daeef4edbad97c5b99b24ac7ece33a45e62e4ca9311ea808",
+    "disclosure": "Reference photograph of the model, not evidence of this item condition or physical inventory."
+  }
+]

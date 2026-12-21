@@ -1,6 +1,7 @@
 import type { AuthSession } from "@/lib/auth";
 import type { UserProfile } from "@/types/account";
 import { accountRequest, accountResponse, announceAccountChange } from "./account-api";
+import { locationCaption, locationRequest, type GeographicLocation } from "./locations";
 
 export const profileEvent = "conflumix-account-profile";
 export function defaultProfile(session: AuthSession): UserProfile {
@@ -34,6 +35,17 @@ export function profileCompletion(profile: UserProfile) {
   // Optional contacts, biography, location, photo and privacy choices never lower this indicator.
   return Math.round([profile.fullName, profile.displayName].filter(value => value.trim()).length / 2 * 100);
 }
-export type PublicProfile = {accountId: string; displayName: string; bio: string; locality: string; hasPhoto: boolean;
+export type PublicProfile = {accountId: string; displayName: string; bio: string; locality: string; locationId?: string | null; hasPhoto: boolean;
   stores: {id: string; name: string; mode: string}[]; ratings: {mode: string; count: number; average: number}[]};
-export const getPublicUserProfile = (id: string, signal?: AbortSignal) => accountRequest<PublicProfile>(`/api/users/${encodeURIComponent(id)}`, {signal}, false);
+export async function getPublicUserProfile(id: string, signal?: AbortSignal) {
+  const profile = await accountRequest<PublicProfile>(`/api/users/${encodeURIComponent(id)}`, {signal}, false);
+  if (!profile.locationId) return profile;
+  try {
+    const location = await locationRequest<GeographicLocation>(`/${encodeURIComponent(profile.locationId)}`, signal);
+    return {...profile, locality: locationCaption(location) || profile.locality};
+  } catch (error) {
+    if (signal?.aborted) throw error;
+    // Retain the public API's safe name/legacy label if catalogue lookup is unavailable.
+    return profile;
+  }
+}

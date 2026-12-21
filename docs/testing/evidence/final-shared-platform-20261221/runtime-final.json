@@ -1,0 +1,32 @@
+{
+  "checkedAt": "2026-12-21T05:16:23.5408216Z",
+  "listeners": [
+    {
+      "LocalAddress": "::1",
+      "LocalPort": 5000,
+      "OwningProcess": 7608
+    },
+    {
+      "LocalAddress": "::",
+      "LocalPort": 3000,
+      "OwningProcess": 17532
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 8000,
+      "OwningProcess": 3200
+    },
+    {
+      "LocalAddress": "127.0.0.1",
+      "LocalPort": 5000,
+      "OwningProcess": 7608
+    }
+  ],
+  "apiDatabasePorts": [
+    {
+      "Name": "5432",
+      "Count": 1
+    }
+  ],
+  "note": "Reinspected after existing developer API/web restart; healthy listeners reused."
+}
