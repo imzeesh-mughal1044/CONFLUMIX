@@ -1245,3 +1245,8 @@ Both branch histories are preserved above. Later applied-migration evidence supe
 ## Final shared-platform demonstration checkpoint — 2026-12-21
 
 Final stabilization: source/API/web build and203 Python tests pass;64 restricted checks,58 authenticated read assertions,7 variant/cart assertions,9 permanent-image reads,15 startup assertions,31 typed-control checks and7 profile-reader checks recorded.20 primary records curated (16 reused/four new),six licensed covers uploaded, twelve explicit demo locations selected; all genuine/history records preserved. Shared profile/temporary-fixture and owner-only acceptance remain gates. No Git write, migration, import, lifecycle activation, deployment or genuine payment. [Evidence](docs/testing/FINAL_SHARED_PLATFORM_ACCEPTANCE.md).
+
+
+## Academic deployment preparation checkpoint — 2026-12-22
+
+Preparation on integratedmain8cedeb1: API build0warnings/errors, Next16.5.3 build119pages, typecheck/lint0errors5warnings,26 server config/client checks,5 Python access tests,12 spreadsheet and7 Vercel assertions pass.20 records/nine images read without writes. npm high/critical0;14 moderate remain. Docker unavailable; hosted URLs/quotas/OAuth/provider/container checks pending. No Git write/deploy/migration/payment/record mutation. Services only inspected/reused. [Guide/evidence](docs/deployment/PREPARATION_CHECKS.md).

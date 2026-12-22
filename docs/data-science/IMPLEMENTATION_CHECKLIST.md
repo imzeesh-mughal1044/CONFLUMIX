@@ -544,3 +544,8 @@ not falsely claimed as already constrained dropdowns. No readiness claim.
 ## Final shared-platform demonstration checkpoint — 2026-12-21
 
 [x] NPM-02 numeric filtered cohort agrees with real Python output. [x] NPM-08 refresh/error/retry behavior. [x] TSM-02/07 four persisted typed briefs plus original task; TSM-08/09 existing role separation retained. [x]203 Python tests. [ ] Private organization geographical summaries/matching refresh and full owner browser acceptance. Empty/service-error distinctions retained; no fabricated sales, earnings or impact. [Evidence](../testing/FINAL_SHARED_PLATFORM_ACCEPTANCE.md).
+
+
+## Academic deployment preparation checkpoint — 2026-12-22
+
+Deployment group preserves authorized API→Python→React calculations; only transport authentication changes. Python gets no DB credentials. No new DS formula, fabricated chart or full marketplace retest. Cold starts remain unavailable/retry, notzero. [Guide/evidence](../deployment/PREPARATION_CHECKS.md).

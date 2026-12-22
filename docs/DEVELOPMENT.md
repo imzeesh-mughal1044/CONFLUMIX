@@ -418,3 +418,8 @@ Both branch histories are preserved above. Later applied-migration evidence supe
 ## Final shared-platform demonstration checkpoint — 2026-12-21
 
 Deployment templates are preparation only. Keep Database:UseTransactionPool=false with the approved session endpoint, cap4 and reset enabled; coordinate the shared15-session budget. Do not set CONFLUMIX_VERIFY_BUILD on a deployed frontend. Actual hosts/callbacks/quotas/private analytics and security-advisory correction still require acceptance. [Evidence](../deploy/README.md).
+
+
+## Academic deployment preparation checkpoint — 2026-12-22
+
+Local loopback development retained. Hosted API requires HTTPS/exact CORS/server-only analytics key and existing restricted session5432/TLS pool capped4; Python gets matching key only. Vercel Node24, Render assignedPORT, lifecycle disabled. See exact commands, hour/connection budgets and callback sources. [Guide/evidence](deployment/FINAL_DEPLOYMENT_GUIDE.md).

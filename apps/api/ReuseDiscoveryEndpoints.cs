@@ -171,7 +171,7 @@ public static class ReuseDiscoveryEndpoints
         {
             try
             {
-                using var response=await clients.CreateClient().PostAsJsonAsync(new Uri(uri,"/v1/reuse/browse-analysis"),
+                using var response=await clients.CreateClient(ProductionDeployment.AnalyticsClient).PostAsJsonAsync(new Uri(uri,"/v1/reuse/browse-analysis"),
                     new{items=prices.Select((price,index)=>new{id=ids[index].ToString(),askingPrice=price,currency="PKR"})},ct);
                 if(response.IsSuccessStatusCode)
                     analysis=await response.Content.ReadFromJsonAsync<System.Text.Json.JsonElement>(cancellationToken:ct);

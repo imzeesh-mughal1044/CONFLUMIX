@@ -43,7 +43,7 @@ public static class HavenMatchingEndpoints {
   }
   // Return the database lease before waiting on the analytical HTTP service.
   if(!Uri.TryCreate(config["Analytics:BaseUrl"],UriKind.Absolute,out var uri))return AnalysisUnavailable();
-  try{using var http=clients.CreateClient();http.Timeout=TimeSpan.FromSeconds(12);using var response=await http.PostAsJsonAsync(new Uri(uri,"/v1/haven/matching-analysis"),payload,ct);return response.IsSuccessStatusCode?Results.Ok(await response.Content.ReadFromJsonAsync<JsonElement>(ct)):AnalysisUnavailable();}
+  try{using var http=clients.CreateClient(ProductionDeployment.AnalyticsClient);http.Timeout=TimeSpan.FromSeconds(12);using var response=await http.PostAsJsonAsync(new Uri(uri,"/v1/haven/matching-analysis"),payload,ct);return response.IsSuccessStatusCode?Results.Ok(await response.Content.ReadFromJsonAsync<JsonElement>(ct)):AnalysisUnavailable();}
   catch(Exception e)when(e is HttpRequestException or JsonException||e is TaskCanceledException&&!ct.IsCancellationRequested){return AnalysisUnavailable();}
  }
  static IResult AnalysisUnavailable()=>Results.Problem(statusCode:503,title:"Matching analytics unavailable",detail:"The analytical service could not complete this request. This is not zero activity; retry analysis.");

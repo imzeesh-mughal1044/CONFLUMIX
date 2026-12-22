@@ -1,4 +1,4 @@
-import * as XLSX from "xlsx";
+import { readSpreadsheet, downloadSpreadsheet } from "./spreadsheet";
 import { productCategories, getProductSubcategories } from "@/data/product-taxonomy";
 import type { SellerSetup } from "@/types/seller-setup";
 import type { ColumnMapping, ExportFilters, ImportField, ImportValidation, ParsedSheet } from "@/types/import-export";
@@ -32,13 +32,9 @@ export async function parseProductFile(file: File): Promise<ParsedSheet> {
   if (ext !== "csv" && ext !== "xlsx") throw new Error("Choose a CSV or XLSX file.");
   if (!file.size) throw new Error("The selected file is empty.");
   if (file.size > maxImportBytes) throw new Error("Keep the import file at or below 5 MB.");
-  let workbook: XLSX.WorkBook;
-  try { workbook = XLSX.read(await file.arrayBuffer(), { type: "array", cellFormula: false, cellHTML: false }); }
+  let grid: unknown[][];
+  try { grid = await readSpreadsheet(file); }
   catch { throw new Error("The workbook could not be read. Check that it is a valid CSV or XLSX file."); }
-  const sheetName = workbook.SheetNames[0];
-  if (!sheetName) throw new Error("The workbook has no worksheet data.");
-  const grid = XLSX.utils.sheet_to_json<(string | number | boolean)[]>(workbook.Sheets[sheetName],
-    { header: 1, raw: false, defval: "" });
   if (grid.length < 2) throw new Error("Include a header row and at least one product row.");
   const headers = grid[0].map(cell => String(cell).trim());
   if (headers.some(header => !header)) throw new Error("Every uploaded column needs a heading.");
@@ -102,12 +98,9 @@ export function filterExport(records: ManagedListing[], filters: ExportFilters) 
     (filters.category === "all" || item.category === filters.category) &&
     (!query || [item.title, item.sku, item.id, item.category, item.subcategory].some(field => field?.toLowerCase().includes(query))));
 }
-export function downloadTemplate(setup: SellerSetup) {
+export async function downloadTemplate(setup: SellerSetup) {
   const attributes = Array.from(new Set(setup.productCategories.flatMap(category => setup.selectedAttributes[category] ?? [])));
   const headers = ["Product Name", "SKU", "Description", "Parent Category", "Subcategory", "Price", "Quantity", "Brand",
     ...attributes.filter(item => item !== "Brand").map(item => `Attribute: ${item}`)];
-  const sheet = XLSX.utils.aoa_to_sheet([headers]);
-  const workbook = XLSX.utils.book_new();
-  XLSX.utils.book_append_sheet(workbook, sheet, "Import Template");
-  XLSX.writeFile(workbook, "conflumix-product-import-template.xlsx");
+  await downloadSpreadsheet([headers], "conflumix-product-import-template.xlsx", "Import Template");
 }

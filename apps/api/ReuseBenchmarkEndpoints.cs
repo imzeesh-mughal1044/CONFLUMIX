@@ -224,7 +224,7 @@ public static class ReuseBenchmarkEndpoints
         {
             using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
             timeout.CancelAfter(TimeSpan.FromSeconds(5));
-            using var response = await clients.CreateClient().PostAsJsonAsync(new Uri(uri, "/v1/reuse/price-benchmark"),
+            using var response = await clients.CreateClient(ProductionDeployment.AnalyticsClient).PostAsJsonAsync(new Uri(uri, "/v1/reuse/price-benchmark"),
                 new { askingPrice = asking, source, observations, historyObservations }, timeout.Token);
             if (!response.IsSuccessStatusCode) return Results.StatusCode(503);
             var analysis = await response.Content.ReadFromJsonAsync<JsonElement>(cancellationToken: timeout.Token);

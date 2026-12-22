@@ -1,0 +1,202 @@
+{
+  "checkedAtUtc": "2026-12-21T06:08:47.132030+00:00",
+  "records": [
+    {
+      "id": "8516d13c-9147-5cea-8633-7f25d8f3ec0c",
+      "mode": "trove",
+      "readStatus": 200,
+      "hostedRecordRead": true
+    },
+    {
+      "id": "bdb64303-26cb-4736-87bb-f08c2c6fc068",
+      "mode": "trove",
+      "readStatus": 200,
+      "hostedRecordRead": true
+    },
+    {
+      "id": "290dbcf2-0495-5ccb-9c18-6a7168bccafb",
+      "mode": "trove",
+      "readStatus": 200,
+      "hostedRecordRead": true
+    },
+    {
+      "id": "02339203-0325-596c-b8c4-ff3bb2bf1c06",
+      "mode": "trove",
+      "readStatus": 200,
+      "hostedRecordRead": true
+    },
+    {
+      "id": "7d09e655-0cdd-5de0-af2d-beaef8721735",
+      "mode": "reuse",
+      "readStatus": 200,
+      "hostedRecordRead": true
+    },
+    {
+      "id": "615baf07-f8f5-54bb-806f-a6b1042e77d6",
+      "mode": "reuse",
+      "readStatus": 200,
+      "hostedRecordRead": true
+    },
+    {
+      "id": "3dbcc1fb-d6c0-4e7c-9b75-3e65f569b07a",
+      "mode": "reuse",
+      "readStatus": 200,
+      "hostedRecordRead": true
+    },
+    {
+      "id": "92956014-fe7f-45d6-8ed3-f6f56f1d2a0b",
+      "mode": "forge",
+      "readStatus": 200,
+      "hostedRecordRead": true
+    },
+    {
+      "id": "06daf068-9e1b-471a-b35b-8cbb4bb5e241",
+      "mode": "forge",
+      "readStatus": 200,
+      "hostedRecordRead": true
+    },
+    {
+      "id": "7da6556d-e933-433b-af97-21eaeb946b21",
+      "mode": "forge",
+      "readStatus": 200,
+      "hostedRecordRead": true
+    },
+    {
+      "id": "aacb111f-9cbd-4d6b-960d-be5d3d4da10a",
+      "mode": "forge",
+      "readStatus": 200,
+      "hostedRecordRead": true
+    },
+    {
+      "id": "76594c09-7e9a-40fb-ac44-d9ac8a151c7b",
+      "mode": "forge",
+      "readStatus": 200,
+      "hostedRecordRead": true
+    },
+    {
+      "id": "f0584a30-9cd2-4470-ac26-be820e3d619a",
+      "mode": "haven-need",
+      "readStatus": 200,
+      "hostedRecordRead": true
+    },
+    {
+      "id": "8c7a4bfb-d3a1-4078-b636-26fcb7714e3d",
+      "mode": "haven-need",
+      "readStatus": 200,
+      "hostedRecordRead": true
+    },
+    {
+      "id": "614976da-ae93-4a35-8faf-bba8110136fd",
+      "mode": "haven-need",
+      "readStatus": 200,
+      "hostedRecordRead": true
+    },
+    {
+      "id": "d7a62cb0-b53b-4d86-9a21-8978d7135cf6",
+      "mode": "haven-need",
+      "readStatus": 200,
+      "hostedRecordRead": true
+    },
+    {
+      "id": "65ffed46-0a7c-4a0d-b708-d74b0507f118",
+      "mode": "haven-need",
+      "readStatus": 200,
+      "hostedRecordRead": true
+    },
+    {
+      "id": "9960d274-c954-4a43-bb66-84a13ae7378b",
+      "mode": "haven-need",
+      "readStatus": 200,
+      "hostedRecordRead": true
+    },
+    {
+      "id": "213f7417-a036-4c31-906a-7e2108a85fda",
+      "mode": "haven-resource",
+      "readStatus": 200,
+      "hostedRecordRead": true
+    },
+    {
+      "id": "8fbace1f-dcd2-4cad-ae49-829e1b380124",
+      "mode": "trove",
+      "readStatus": 200,
+      "hostedRecordRead": true
+    }
+  ],
+  "images": [
+    {
+      "recordId": "8516d13c-9147-5cea-8633-7f25d8f3ec0c",
+      "status": 200,
+      "bytes": 85372,
+      "mime": "image/jpeg",
+      "access": "public API proxy to private hosted Storage",
+      "permanentMediaId": "bedd0221-2445-4ef0-af5a-afdd0d57e61d"
+    },
+    {
+      "recordId": "bdb64303-26cb-4736-87bb-f08c2c6fc068",
+      "status": 200,
+      "bytes": 62608,
+      "mime": "image/jpeg",
+      "access": "owner-authenticated hosted Storage",
+      "permanentMediaId": "237ce7c2-1253-4d2d-858e-30668c59ac91"
+    },
+    {
+      "recordId": "290dbcf2-0495-5ccb-9c18-6a7168bccafb",
+      "status": 200,
+      "bytes": 103863,
+      "mime": "image/jpeg",
+      "access": "public API proxy to private hosted Storage",
+      "permanentMediaId": "5bd3d583-6ed3-4c87-bd03-5bab5ee1eddc"
+    },
+    {
+      "recordId": "02339203-0325-596c-b8c4-ff3bb2bf1c06",
+      "status": 200,
+      "bytes": 123871,
+      "mime": "image/jpeg",
+      "access": "public API proxy to private hosted Storage",
+      "permanentMediaId": "ab0cb64c-21b0-43d8-80b7-0034e682dadc"
+    },
+    {
+      "recordId": "7d09e655-0cdd-5de0-af2d-beaef8721735",
+      "status": 200,
+      "bytes": 96829,
+      "mime": "image/jpeg",
+      "access": "public API proxy to hosted Storage",
+      "permanentMediaId": "f7b64a1d-d63f-44a7-afc5-e65a28682dd6"
+    },
+    {
+      "recordId": "615baf07-f8f5-54bb-806f-a6b1042e77d6",
+      "status": 200,
+      "bytes": 100010,
+      "mime": "image/jpeg",
+      "access": "public API proxy to hosted Storage",
+      "permanentMediaId": "aa62ffc0-2a32-48d5-9c24-647e5f1308c3"
+    },
+    {
+      "recordId": "3dbcc1fb-d6c0-4e7c-9b75-3e65f569b07a",
+      "status": 200,
+      "bytes": 9536,
+      "mime": "image/jpeg",
+      "access": "public API proxy to hosted Storage",
+      "permanentMediaId": "cb146d06-59c4-43ba-8c0a-736e1c81ab41"
+    },
+    {
+      "recordId": "213f7417-a036-4c31-906a-7e2108a85fda",
+      "status": 200,
+      "bytes": 32529,
+      "mime": "image/jpeg",
+      "access": "public API proxy to hosted Storage",
+      "permanentMediaId": "786276e1-aec5-45af-819c-0b755dd06075"
+    },
+    {
+      "recordId": "8fbace1f-dcd2-4cad-ae49-829e1b380124",
+      "status": 200,
+      "bytes": 10934,
+      "mime": "image/jpeg",
+      "access": "public API proxy to private hosted Storage",
+      "permanentMediaId": "e43ac9f5-4dbe-46f0-b1e4-dabaf6960f6c"
+    }
+  ],
+  "recordCount": 20,
+  "imageBearingRecords": 9,
+  "limitation": "Read through current API connected to existing Supabase; Render-origin connectivity remains untested. No source image files opened, and no record writes."
+}

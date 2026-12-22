@@ -611,3 +611,8 @@ not falsely claimed as already constrained dropdowns. No readiness claim.
 ## Final shared-platform demonstration checkpoint — 2026-12-21
 
 Merged transaction-pool override restored to false: existing restricted API uses the approved bounded session topology. Numeric specification SQL, persisted variants/cart and two-account read boundaries passed. No DDL, lifecycle activation, checkout submission or payment. [Evidence](testing/FINAL_SHARED_PLATFORM_ACCEPTANCE.md).
+
+
+## Academic deployment preparation checkpoint — 2026-12-22
+
+All15 analytical gateway call sites use one named HTTP client with a server-only key and redirects disabled. Python HTTPS denies all routes excepthealth without the key; authorized JSON calculations/database predicates unchanged. Production URL/CORS/lifecycle/TLS/session checks fail closed. [Guide/evidence](deployment/FINAL_DEPLOYMENT_GUIDE.md).

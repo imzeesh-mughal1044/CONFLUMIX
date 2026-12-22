@@ -1,5 +1,7 @@
 # CONFLUMIX Analytics Service (services/analytics)
 
+> **Academic deployment update, 21 December 2026:** Render Free cannot receive private-network traffic. Preparation now supports a public HTTPS transport protected by `ANALYTICS_API_KEY`, shared only with the ASP.NET gateway (`Analytics__ApiKey`). The production container requires a key of at least 32 characters; all routes except `/health` require it, including docs. No browser CORS, database credentials or direct website requests are added. This supersedes earlier network-private-only deployment wording for this temporary authenticated topology. See [the final guide](../../docs/deployment/FINAL_DEPLOYMENT_GUIDE.md) and [executed checks](../../docs/deployment/PREPARATION_CHECKS.md).
+
 ## FORGE analytical routes (2026-12-11 candidate)
 
 `POST /forge/publisher-summary` retains the existing owner-scoped task contract. `POST /forge/discovery-summary` restores the existing filtered-public calculation route. New `/forge/insights` accepts `{tasks,availability:null|[...]}` and `/forge/proposal-summary` accepts `{proposals}` from the authenticated C# gateway. Inputs are capped at 10,000 rows for the new routes. Python has no database credentials and performs no operational writes. Bind to loopback locally and keep the service private in deployment; website clients use ASP.NET.

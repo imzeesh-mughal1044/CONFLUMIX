@@ -17,7 +17,7 @@ public static partial class HavenNeedEndpoints
             locality=n.GetProperty("locality"),localityId=n.GetProperty("localityId"),locationId=n.GetProperty("locationId"),locationContext=n.GetProperty("locationContext"),publishedAt=n.GetProperty("publishedAt")
         }).ToArray();
         if(!Uri.TryCreate(config["Analytics:BaseUrl"],UriKind.Absolute,out var uri)||uri.Scheme is not("http" or "https"))return Results.Problem(statusCode:503,title:"Need analytics unavailable");
-        using var client=clients.CreateClient();client.Timeout=TimeSpan.FromSeconds(15);
+        using var client=clients.CreateClient(ProductionDeployment.AnalyticsClient);client.Timeout=TimeSpan.FromSeconds(15);
         try{using var response=await client.PostAsJsonAsync(new Uri(uri,"/v1/haven/need-summary"),new{needs},ct);
             if(!response.IsSuccessStatusCode)return Results.Problem(statusCode:503,title:"Need analytics unavailable");
             return Results.Ok(await response.Content.ReadFromJsonAsync<JsonElement>(ct));
