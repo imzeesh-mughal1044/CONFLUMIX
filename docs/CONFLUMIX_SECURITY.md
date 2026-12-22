@@ -1954,3 +1954,8 @@ not falsely claimed as already constrained dropdowns. No readiness claim.
 ## Final shared-platform demonstration checkpoint — 2026-12-21
 
 Fresh restricted64/read58/cart7/media9 checks pass for the documented subset. Private product bucket remains non-public; nine primary image references work. Automatic review blocked temporary profile/cleanup mutation acceptance; organization-owner authentication and full write/security acceptance remain pending. Known Next.js advisory and undeployed private-analytics hosting are deployment gates. No privilege/RLS/TLS relaxation. [Evidence](testing/FINAL_SHARED_PLATFORM_ACCEPTANCE.md).
+
+
+## Academic deployment preparation checkpoint — 2026-12-22
+
+Next16.5.3, vulnerablexlsx removal and unzipper0.12.5/cross-spawn7.1.1 patches remove reported npm high/critical findings;14 moderate remain documented. Key isolation/redirect/config tests pass. No role/grant/RLS/migration/TLS relaxation or record write. Containers/hosted acceptance and account quotas remain gates. [Guide/evidence](deployment/PREPARATION_CHECKS.md).

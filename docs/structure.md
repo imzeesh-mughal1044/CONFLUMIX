@@ -616,3 +616,8 @@ not falsely claimed as already constrained dropdowns. No readiness claim.
 ## Final shared-platform demonstration checkpoint — 2026-12-21
 
 Final shared acceptance adds public-profile geographic captions, seller analytical refresh coordination, regression checks and portable deploy/ templates. The20-record primary demonstration collection is external; no source-image or credential runtime dependency was introduced. [Evidence](testing/FINAL_SHARED_PLATFORM_ACCEPTANCE.md).
+
+
+## Academic deployment preparation checkpoint — 2026-12-22
+
+Deployment guide/evidence, production guards, authenticated analytics middleware, deployment tests and existing-library spreadsheet helper added. Next16.5.3 and security overrides pinned; no new runtime library or marketplace redesign. [Guide/evidence](deployment/FINAL_DEPLOYMENT_GUIDE.md).

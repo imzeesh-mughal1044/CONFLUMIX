@@ -413,7 +413,7 @@ public static class TroveAnalyticsEndpoints
         try {
             using var timeout = CancellationTokenSource.CreateLinkedTokenSource(token);
             timeout.CancelAfter(TimeSpan.FromSeconds(Math.Clamp(options.TimeoutSeconds, 2, 30)));
-            using var response = await clients.CreateClient().PostAsJsonAsync(new Uri(baseUri, path), payload, timeout.Token);
+            using var response = await clients.CreateClient(ProductionDeployment.AnalyticsClient).PostAsJsonAsync(new Uri(baseUri, path), payload, timeout.Token);
             if (!response.IsSuccessStatusCode) return Unavailable("analytics_service_error");
             var result = await response.Content.ReadFromJsonAsync<JsonElement>(cancellationToken: timeout.Token);
             return Results.Json(result);

@@ -722,3 +722,8 @@ not falsely claimed as already constrained dropdowns. No readiness claim.
 ## Final shared-platform demonstration checkpoint — 2026-12-21
 
 Public-profile geographic IDs resolve through the public catalogue with legacy/failure fallback. Seller charts retain filters, cancel stale requests and refresh on focus/listing changes; actual error/retry behavior passed. Private authoring/organization acceptance remains incomplete. Marketplace CSS/navigation preserved. [Evidence](testing/FINAL_SHARED_PLATFORM_ACCEPTANCE.md).
+
+
+## Academic deployment preparation checkpoint — 2026-12-22
+
+Vercel validates public HTTPS origins/public-key configuration during builds. Browser still calls API, never Python. TROVE CSV/XLSX reuses existing ExcelJS; literal export and real workbook regressions pass. Routes/layouts unchanged. [Guide/evidence](deployment/FINAL_DEPLOYMENT_GUIDE.md).

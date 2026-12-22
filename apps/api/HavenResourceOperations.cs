@@ -43,6 +43,6 @@ public static partial class HavenResourceEndpoints {
   // Release the bounded read snapshot and pool lease before contacting Python.
   await tx.CommitAsync(ct);await tx.DisposeAsync();await c.DisposeAsync();
   if(!Uri.TryCreate(config["Analytics:BaseUrl"],UriKind.Absolute,out var uri)||uri.Scheme is not("http" or "https"))return Results.Problem(statusCode:503,title:"Resource analytics unavailable");
-  try{using var http=clients.CreateClient();http.Timeout=TimeSpan.FromSeconds(12);using var response=await http.PostAsJsonAsync(new Uri(uri,"/v1/haven/resource-analysis"),new{resources},ct);if(!response.IsSuccessStatusCode)return Results.Problem(statusCode:503,title:"Resource analytics unavailable");return Results.Content(await response.Content.ReadAsStringAsync(ct),"application/json");}catch(Exception ex)when(ex is HttpRequestException or TaskCanceledException){return Results.Problem(statusCode:503,title:"Resource analytics unavailable");}
+  try{using var http=clients.CreateClient(ProductionDeployment.AnalyticsClient);http.Timeout=TimeSpan.FromSeconds(12);using var response=await http.PostAsJsonAsync(new Uri(uri,"/v1/haven/resource-analysis"),new{resources},ct);if(!response.IsSuccessStatusCode)return Results.Problem(statusCode:503,title:"Resource analytics unavailable");return Results.Content(await response.Content.ReadAsStringAsync(ct),"application/json");}catch(Exception ex)when(ex is HttpRequestException or TaskCanceledException){return Results.Problem(statusCode:503,title:"Resource analytics unavailable");}
  }
 }

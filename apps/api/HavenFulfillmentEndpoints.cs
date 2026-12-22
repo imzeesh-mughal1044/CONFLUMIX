@@ -71,7 +71,7 @@ public static partial class HavenContributionEndpoints
         var filters=http.Request.Query.Where(p=>p.Key is "from" or "to" or "needId" or "source" or "category" or "mechanism" or "fulfillment" or "payment").ToDictionary(p=>p.Key,p=>p.Value.ToString());
         if(filters.Values.Any(v=>v.Length>100))return Results.BadRequest();
         if(!Uri.TryCreate(config["Analytics:BaseUrl"],UriKind.Absolute,out var uri))return FulfillmentUnavailable();
-        using var client=clients.CreateClient();client.Timeout=TimeSpan.FromSeconds(15);
+        using var client=clients.CreateClient(ProductionDeployment.AnalyticsClient);client.Timeout=TimeSpan.FromSeconds(15);
         try{using var response=await client.PostAsJsonAsync(new Uri(uri,"/v1/haven/impact-analysis"),new{observations,filters,workspace,asOf=DateTimeOffset.UtcNow},ct);
             if(response.StatusCode==System.Net.HttpStatusCode.UnprocessableEntity)return Results.BadRequest(new{error="Review analytical filters."});
             return response.IsSuccessStatusCode?Results.Ok(await response.Content.ReadFromJsonAsync<JsonElement>(ct)):FulfillmentUnavailable();

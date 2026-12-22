@@ -1,0 +1,142 @@
+{
+  "source": "PyPI version JSON vulnerability feed; installed runtime dependency closure, not OS/container audit",
+  "packages": [
+    {
+      "name": "fastapi",
+      "version": "0.165.0",
+      "advisories": []
+    },
+    {
+      "name": "starlette",
+      "version": "1.10.0",
+      "advisories": []
+    },
+    {
+      "name": "anyio",
+      "version": "4.16.0",
+      "advisories": []
+    },
+    {
+      "name": "idna",
+      "version": "3.20",
+      "advisories": []
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "advisories": []
+    },
+    {
+      "name": "pydantic",
+      "version": "2.14.4",
+      "advisories": []
+    },
+    {
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "advisories": []
+    },
+    {
+      "name": "pydantic_core",
+      "version": "2.50.5",
+      "advisories": []
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "advisories": []
+    },
+    {
+      "name": "annotated-doc",
+      "version": "0.0.7",
+      "advisories": []
+    },
+    {
+      "name": "opentelemetry-api",
+      "version": "1.45.2",
+      "advisories": []
+    },
+    {
+      "name": "uvicorn",
+      "version": "0.54.0",
+      "advisories": []
+    },
+    {
+      "name": "click",
+      "version": "8.5.1",
+      "advisories": []
+    },
+    {
+      "name": "h11",
+      "version": "0.16.0",
+      "advisories": []
+    },
+    {
+      "name": "pandas",
+      "version": "3.1.1",
+      "advisories": []
+    },
+    {
+      "name": "numpy",
+      "version": "2.5.5",
+      "advisories": []
+    },
+    {
+      "name": "python-dateutil",
+      "version": "4.0.0",
+      "advisories": []
+    },
+    {
+      "name": "tzdata",
+      "version": "2026.6",
+      "advisories": []
+    },
+    {
+      "name": "matplotlib",
+      "version": "3.11.2",
+      "advisories": []
+    },
+    {
+      "name": "contourpy",
+      "version": "1.4.0",
+      "advisories": []
+    },
+    {
+      "name": "cycler",
+      "version": "0.12.1",
+      "advisories": []
+    },
+    {
+      "name": "fonttools",
+      "version": "4.69.1",
+      "advisories": []
+    },
+    {
+      "name": "kiwisolver",
+      "version": "1.5.1",
+      "advisories": []
+    },
+    {
+      "name": "packaging",
+      "version": "26.4",
+      "advisories": []
+    },
+    {
+      "name": "pillow",
+      "version": "13.0.0",
+      "advisories": []
+    },
+    {
+      "name": "pyparsing",
+      "version": "3.3.3",
+      "advisories": []
+    },
+    {
+      "name": "seaborn",
+      "version": "0.13.2",
+      "advisories": []
+    }
+  ],
+  "vulnerablePackages": 0,
+  "lookupErrors": 0
+}

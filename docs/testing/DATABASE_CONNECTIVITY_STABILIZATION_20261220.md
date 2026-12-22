@@ -88,3 +88,8 @@ Npgsql's documented default maximum is100 and reset-on-close protects connection
 - Genuine payments have not been initiated or tested by this task. This report establishes targeted local connectivity readiness, not payment/provider acceptance or whole-system production certification.
 
 No Git operation, migration, reset, database owner connection, permission escalation or session termination was performed. All three services remain running for the lead.
+
+
+## Academic deployment preparation checkpoint — 2026-12-22
+
+Hosted plan preserves restricted session5432/TLS/reset-on-close cap4. Worst planned budget15 = hosted4 + rollout4 + one localAPI4 + reserve3; no extra clients fit. Python/Vercel addzero DB connections. Confirm actual capacity/coordinate tools before rollout. No quotas/roles/migrations changed. [Guide/evidence](../deployment/FINAL_DEPLOYMENT_GUIDE.md).

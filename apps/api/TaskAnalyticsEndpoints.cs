@@ -133,7 +133,7 @@ public static class TaskAnalyticsEndpoints
     private static async Task<IResult> Forward(string path,object body,IConfiguration config,IHttpClientFactory clients,CancellationToken ct)
     {
         if(!Uri.TryCreate(config["Analytics:BaseUrl"],UriKind.Absolute,out var uri)||uri.Scheme is not ("http" or "https"))return Unavailable();
-        using var http=clients.CreateClient();http.Timeout=TimeSpan.FromSeconds(Math.Clamp(config.GetValue("Analytics:TimeoutSeconds",12),1,60));
+        using var http=clients.CreateClient(ProductionDeployment.AnalyticsClient);http.Timeout=TimeSpan.FromSeconds(Math.Clamp(config.GetValue("Analytics:TimeoutSeconds",12),1,60));
         try
         {
             using var response=await http.PostAsJsonAsync(new Uri(uri,path),body,ct);

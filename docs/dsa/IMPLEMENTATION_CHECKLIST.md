@@ -206,3 +206,8 @@ Both branch histories are preserved above. Later applied-migration evidence supe
 ## Final shared-platform demonstration checkpoint — 2026-12-21
 
 [x] Explicit numeric/unit predicates verified before SQL count/order/pagination; compatible bounds, malformed values and category isolation tested. [x]64 restricted checks include actual catalogue totals and normalized SQL comparisons. Existing dictionary/adjacency/hierarchy evidence retained; database/library behavior is not relabelled as custom code. No new unmeasured complexity or performance claim. [Evidence](../testing/FINAL_SHARED_PLATFORM_ACCEPTANCE.md).
+
+
+## Academic deployment preparation checkpoint — 2026-12-22
+
+Infrastructure group preserves hierarchy/filtering/ranking/matching algorithms. No new DSA completion claim; targeted checks cover CSV quoting/workbook boundaries. Hosted network/container acceptance remains separate. [Guide/evidence](../deployment/PREPARATION_CHECKS.md).

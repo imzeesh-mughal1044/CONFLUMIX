@@ -1,5 +1,5 @@
 import {importedAttributeValue} from "./attribute-contract";
-import * as XLSX from "xlsx";
+import { downloadSpreadsheet, parseSpreadsheetCsv } from "./spreadsheet";
 import { getAuthClient } from "@/lib/auth";
 import { getCategoryConfiguration } from "@/services/category-configuration";
 import type { ColumnMapping, ImportValidation } from "@/types/import-export";
@@ -92,8 +92,7 @@ export async function downloadServerExport(format: "csv" | "xlsx", filters: { st
   const response = await authFetch(`/exports/products.csv?${query}`);
   const csv = await response.text();
   if (format === "xlsx") {
-    const workbook = XLSX.read(csv, { type: "string", cellFormula: false, cellHTML: false });
-    XLSX.writeFile(workbook, `trove-products-${new Date().toISOString().slice(0, 10)}.xlsx`);
+    await downloadSpreadsheet(parseSpreadsheetCsv(csv), `trove-products-${new Date().toISOString().slice(0, 10)}.xlsx`, "Products");
     return;
   }
   const link = document.createElement("a");

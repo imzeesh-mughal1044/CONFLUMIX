@@ -8,6 +8,7 @@ using Microsoft.IdentityModel.Tokens;
 using Npgsql;
 
 var builder = WebApplication.CreateBuilder(args);
+ProductionDeployment.Validate(builder.Configuration, builder.Environment);
 const string corsPolicy = "conflumix-web";
 
 var supabase = builder.Configuration.GetSection(SupabaseOptions.SectionName).Get<SupabaseOptions>() ?? new SupabaseOptions();
@@ -63,6 +64,7 @@ builder.Services.AddHostedService<SafepayEventWorker>();
 builder.Services.AddHostedService<ReuseReservationExpiryService>();
 builder.Services.AddHostedService<HavenMatchingWorker>();
 builder.Services.AddHttpClient();
+ProductionDeployment.ConfigureAnalytics(builder.Services, builder.Configuration);
 builder.Services.AddRateLimiter(options =>
 {
     options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;

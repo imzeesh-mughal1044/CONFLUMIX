@@ -180,7 +180,7 @@ public static class HavenOrganizationEndpoints
         var payload=await HavenAnalyticsSource.Read(c,tx,org.Value,ct);if(payload is null)return Results.Problem(statusCode:503,title:"Organization analytics exceeds the supported dataset limit");
         await tx.CommitAsync(ct);
         if(!Uri.TryCreate(config["Analytics:BaseUrl"],UriKind.Absolute,out var uri)||uri.Scheme is not ("http" or "https"))return Results.Problem(statusCode:503,title:"HAVEN analytics unavailable");
-        using var http=clients.CreateClient();http.Timeout=TimeSpan.FromSeconds(12);
+        using var http=clients.CreateClient(ProductionDeployment.AnalyticsClient);http.Timeout=TimeSpan.FromSeconds(12);
         try {using var response=await http.PostAsJsonAsync(new Uri(uri,"/v1/haven/organization-dashboard"),payload,ct);
             if(!response.IsSuccessStatusCode)return Results.Problem(statusCode:503,title:"HAVEN analytics unavailable");
             return Results.Ok(await response.Content.ReadFromJsonAsync<JsonElement>(ct));}

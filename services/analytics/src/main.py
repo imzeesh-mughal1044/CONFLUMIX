@@ -1,6 +1,7 @@
 """CONFLUMIX health and approved FORGE descriptive analytical calculations."""
 
 from fastapi import FastAPI
+from .access import AnalyticsAccess
 from pydantic import BaseModel, Field
 from .publisher import publisher_summary
 from .discovery import DiscoverySummaryRequest, discovery_summary
@@ -31,6 +32,7 @@ app = FastAPI(
     version="0.1.0",
     description="Approved FORGE descriptive calculations on API-scoped records.",
 )
+app.add_middleware(AnalyticsAccess)
 
 @app.post("/v1/haven/impact-analysis")
 def analyze_haven_impact(payload: ImpactRequest) -> dict:

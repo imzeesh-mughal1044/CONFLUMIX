@@ -74,7 +74,7 @@ public static class TaskPublisherEndpoints
         return Results.Ok(new {id=taskId,status="closed",version=version+1});
     }
 
-    private static async Task<IResult> Analytics(ClaimsPrincipal user,ProfileStore profiles,ConflumixDatabase db,IConfiguration config,ILoggerFactory logs,CancellationToken ct)
+    private static async Task<IResult> Analytics(ClaimsPrincipal user,ProfileStore profiles,ConflumixDatabase db,IConfiguration config,IHttpClientFactory clients,ILoggerFactory logs,CancellationToken ct)
     {
         var logger=logs.CreateLogger("Conflumix.Api.PublisherAnalytics");
         logger.LogInformation("Publisher analytics request received.");
@@ -83,7 +83,7 @@ public static class TaskPublisherEndpoints
         var baseUrl=config["Analytics:BaseUrl"];
         if(!Uri.TryCreate(baseUrl,UriKind.Absolute,out var uri) || uri.Scheme is not ("http" or "https")) { logger.LogWarning("Analytics:BaseUrl is missing or invalid."); return Results.Problem(statusCode:503,title:"Publisher analytics is not configured"); }
         await using var connection=await db.DataSource.OpenConnectionAsync(ct);var tasks=await Read(connection,profile.AccountId,ct);
-        using var http=new HttpClient {Timeout=TimeSpan.FromSeconds(15)};
+        using var http=clients.CreateClient(ProductionDeployment.AnalyticsClient);http.Timeout=TimeSpan.FromSeconds(15);
         try {
             using var response=await http.PostAsJsonAsync(new Uri(uri,"/forge/publisher-summary"),new {tasks},ct);
             logger.LogInformation("Analytics service returned HTTP {Status} for {Count} scoped tasks.",(int)response.StatusCode,tasks.Count);
