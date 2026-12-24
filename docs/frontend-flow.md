@@ -727,8 +727,3 @@ Public-profile geographic IDs resolve through the public catalogue with legacy/f
 ## Academic deployment preparation checkpoint — 2026-12-22
 
 Vercel validates public HTTPS origins/public-key configuration during builds. Browser still calls API, never Python. TROVE CSV/XLSX reuses existing ExcelJS; literal export and real workbook regressions pass. Routes/layouts unchanged. [Guide/evidence](deployment/FINAL_DEPLOYMENT_GUIDE.md).
-
-
-## Shared intelligence foundation — 24 December 2026
-
-Root EngagementObserver reads the server enable flag (defaultfalse), then observes existing public card markers with IntersectionObserver. Only qualified visible cards, trusted detail activations, successful public detail markers and applicable community contacts enter a bounded retry-stable batch queue. Existing card classes/layouts and workspace styles are preserved. Existing daily RELAY view tracking is visible-detail-only and disabled server-side at shared activation. New shared charts/filters/insights have no disconnected production dashboard. `useIntelligence` aborts/ignores stale filtered responses. [Exact frontend contracts](data-science/MARKETPLACE_INTELLIGENCE_INTEGRATION_CONTRACTS.md); [five-width isolated acceptance and unavailable coverage](testing/SHARED_MARKETPLACE_INTELLIGENCE_VERIFICATION.md). Approved migration20261224172243 and real restricted-role verification are complete; local persistence is enabled. Genuine Next Link activations are retained even though Next prevents native navigation; modified clicks are excluded. The bounded timeout is30s, with2stable-ID retries.18live browser flows, account identity/self-exclusion and refresh/restart persistence are recorded in the linked final report.

@@ -211,8 +211,3 @@ Both branch histories are preserved above. Later applied-migration evidence supe
 ## Academic deployment preparation checkpoint — 2026-12-22
 
 Infrastructure group preserves hierarchy/filtering/ranking/matching algorithms. No new DSA completion claim; targeted checks cover CSV quoting/workbook boundaries. Hosted network/container acceptance remains separate. [Guide/evidence](../deployment/PREPARATION_CHECKS.md).
-
-
-## Prompt01 shared intelligence — 24 December 2026
-
-C# ingestion uses a dictionary for one public-eligibility lookup per distinct entity in a <=24event batch (expectedO(B)lookup/dedup bookkeeping, at mostBdatabase lookups); SQL/API source is capped20000. Browser queue/ledgers are bounded; Python uses sets/dictionaries, deterministic category ordering and indexed time bins. Entity-time B-tree and uniqueness constraints are applied in migration20261224172243. Two real restricted runtime connections demonstrated unique-window serialization in rollback-only fixtures; genuine HTTP retries also preserved totals. This is practical ingestion/grouping, not a new custom ranking/search algorithm.39isolated C# policy/HTTP assertions and shared numerical/browser tests are recorded in [verification](../testing/SHARED_MARKETPLACE_INTELLIGENCE_VERIFICATION.md). No academic database/concurrency criterion is declared satisfied solely from proposal SQL.
