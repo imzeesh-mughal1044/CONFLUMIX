@@ -212,3 +212,8 @@ Professional/community RELAY now have separate listing-specific contributor work
 ## 2026-12-19 — TROVE / RELAY / HAVEN merge resolution
 
 All 53 conflicted file contents are reconciled with shared-account main changes while preserving completed contributor isolation, consent, allocation, financial, history and analytical contracts. No migration or genuine marketplace record changed; Git staging remains with the lead. [File inventory, verification and acceptance limits](../testing/TROVE_RELAY_HAVEN_MERGE_20261219.md).
+
+
+## Shared intelligence persistence — 24 December 2026 (applied)
+
+Migration20261224172243 was approved, reviewed against actual hosted history/schema/default privileges/Storage and applied through MCP. New event/collection tables are private, RLS-enabled, explicitly denied to browser/default/service/analytics roles, with only per-object SELECT/INSERT for the existing restricted API login. No global/default privilege, runtime role attribute, existing table or Storage policy change. Effective grants and real runtime insert/denied update/delete/concurrency were verified with rollback-only fixtures. API resolves eligibility/ownership and returns aggregate JSON only; actual two-account isolation, stored identity, owner self-exclusion and invalid-event rejection passed. [Exact proposal](migrations/SHARED_MARKETPLACE_ENGAGEMENT_PENDING.sql), [actual security coverage and remaining gates](../testing/SHARED_MARKETPLACE_INTELLIGENCE_VERIFICATION.md).

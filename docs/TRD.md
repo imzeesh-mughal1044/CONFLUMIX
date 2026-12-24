@@ -2440,3 +2440,8 @@ Migration `20261217173155_forge_shared_payments.sql` extends shared private paym
 HAVEN Task 2 technical checkpoint: additive private claim/allocation/financial-policy/financial-intent/sponsorship/event schema applied via MCP in migrations20261218204605 and20261218211037. Existing shared payment/attempt exact-amount FKs accept HAVEN subjects. One existing adapter/receiver/worker handles domain dispatch. Sponsorship passes optional server-hydrated beneficiary context through existing commercial checkout. No gateway replacement, wallet or automatic split/deduction. Detailed source/API/security/test inventory is in BE_DON_07_08_VERIFICATION.
 
 [Detailed verification](database/BE_DON_07_08_VERIFICATION.md).
+
+
+## Shared intelligence technical checkpoint — 24 December 2026
+
+The shared foundation reuses HTTPS Next→ASP.NET→private PostgreSQL and the existing authenticated named ASP.NET→FastAPI client. New optional browsing batch/owner-summary contracts and Pandas/NumPy calculations are documented in [integration contracts](data-science/MARKETPLACE_INTELLIGENCE_INTEGRATION_CONTRACTS.md). No Python DB credentials, additional analytics provider/chart library/service or deployment change. Approved migration20261224172243 is applied after hosted preflight; local collection enabled after restricted-role verification, source defaultserverflagfalse. Actual browser/identity/owner/concurrency/restart evidence and remaining limits are in [verification](testing/SHARED_MARKETPLACE_INTELLIGENCE_VERIFICATION.md).

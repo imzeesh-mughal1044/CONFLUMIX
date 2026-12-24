@@ -1616,3 +1616,8 @@ Validated active organization profile completion enables draft/published resourc
 Approved HAVEN Task 2 implementation: physical requests/offers; direct monetary support; sponsored commercial purchases with recipient delivery consent; voluntary seller and FORGE role contributions. Completion enables eligible organizations independently of authenticity. Private policy ranges TROVE1/2/3%, RELAY0.5/1/2%, publisher1/4/5%, solver1/3/5%; zero optional/default, recommendation not selected. Financial intent, Sandbox confirmation, allocation and physical receipt remain distinct. BE-DON-09 and shared ownership/Saved Items dependencies remain separate.
 
 [Detailed verification](../../docs/database/BE_DON_07_08_VERIFICATION.md).
+
+
+## Approved shared marketplace intelligence initiative — 24 December 2026
+
+Prompt01 of five establishes prospective shared engagement, explainable descriptive analytical/statistical/visual foundations and integration contracts; Prompts02–05 cover TROVE/RELAY/FORGE/HAVEN-specific intelligence. No ML/external AI, fabricated history, new commercial mechanism or changed marketplace lifecycle. Impressions/clicks/detail views are distinct; only persisted authoritative records establish business outcomes. Shared collection requires exact migration approval and server eligibility/privacy boundaries. [Scope/methodology/contracts and verified implementation status](../data-science/SHARED_MARKETPLACE_INTELLIGENCE.md). Persistent shared collection remains disabled pending hosted approval/acceptance; a reusable chart does not complete a marketplace DS requirement.

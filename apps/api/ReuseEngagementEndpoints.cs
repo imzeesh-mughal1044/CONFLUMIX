@@ -12,12 +12,17 @@ public static class ReuseEngagementEndpoints
     }
 
     private static async Task<IResult> View(Guid id, ClaimsPrincipal principal,
-        ProfileStore profiles, ConflumixDatabase database, CancellationToken ct)
+        ProfileStore profiles, ConflumixDatabase database, IConfiguration configuration, CancellationToken ct)
     {
+        // Preserve legacy history without dual-writing prospective detail views.
+        if (configuration.GetValue<bool>("Intelligence:EngagementEnabled")) return Results.NoContent();
         if (database.DataSource is null) return Results.StatusCode(503);
         var profile = await profiles.EnsureAsync(principal, ct);
         if (profile is not { Status: "active" }) return Results.Unauthorized();
         await using var db = await database.DataSource.OpenConnectionAsync(ct);
+        await using var tx = await db.BeginTransactionAsync(ct);
+        if (!await MarketplaceIntelligenceEndpoints.CanObserve(db, tx, "reuse_listing", id, profile.AccountId, ct))
+            return Results.NoContent();
         await using var cmd = new NpgsqlCommand("""
             INSERT INTO app.reuse_engagement_event(listing_id,actor_user_id,event_type)
             SELECT l.id,@actor,'view' FROM app.reuse_listing l
@@ -25,11 +30,12 @@ public static class ReuseEngagementEndpoints
             WHERE l.id=@listing AND l.status IN ('active','reserved','sold')
               AND coalesce(seller.user_id,l.owner_user_id)<>@actor
             ON CONFLICT(listing_id,actor_user_id,event_type,event_day) DO NOTHING
-            """, db);
+            """, db, tx);
         cmd.Parameters.AddWithValue("actor", profile.AccountId);
         cmd.Parameters.AddWithValue("listing", id);
         try { await cmd.ExecuteNonQueryAsync(ct); }
         catch (PostgresException error) when (error.SqlState == PostgresErrorCodes.UndefinedTable) { return Results.StatusCode(503); }
+        await tx.CommitAsync(ct);
         return Results.NoContent();
     }
 
