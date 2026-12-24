@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import "./public.css";
 import "./forge.css";
+import {EngagementObserver} from "@/components/system/engagement-observer";
 import {FeedbackProvider} from "@/components/system/feedback-provider";
 import {GeographicUrlObserver} from "@/components/system/geographic-url-observer";
 
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body><FeedbackProvider><GeographicUrlObserver/>{children}</FeedbackProvider></body>
+      <body><FeedbackProvider><GeographicUrlObserver/><EngagementObserver/>{children}</FeedbackProvider></body>
     </html>
   );
 }

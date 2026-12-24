@@ -274,3 +274,8 @@ the refresh cadence and data-freshness caveat in any UI that displays them.
   for HAVEN `needed_by` if triage by date is common.
 - Full-text (`tsvector`) indexes if trigram search proves insufficient; requires
   a generated column and a migration.
+
+
+## Shared engagement persistence — 24 December 2026 (applied)
+
+[Applied migration20261224172243](../../supabase/migrations/20261224172243_shared_marketplace_engagement.sql) provides entity/type/source/visitor/time-window uniqueness, unique attributed impression clicks, generated FK references to existing entities and an entity/time/id read index. Batches<=24/16KiB, queue<=96,2retries; reads<=20000+overflow sentinel, selected period<=366days. Database connection released before Python; pool policy unchanged. No materialized-view refresh/background retention job added. Hosted schema/default/grant review and actual restricted-connection concurrency checks passed. Genuine-browser stable-ID concurrent retries and API-restart summary invariance passed. No hosted load benchmark or query-plan performance claim; the tiny prospective dataset cannot establish production scale. [Evidence](../testing/SHARED_MARKETPLACE_INTELLIGENCE_VERIFICATION.md).

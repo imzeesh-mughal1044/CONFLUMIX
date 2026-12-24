@@ -1,0 +1,11 @@
+.intelligence-chart{min-width:0;margin:0;padding:20px;border:1px solid var(--border,#DDE4E5);border-radius:12px;background:var(--surface,#fff);color:var(--text,#14201F)}
+.intelligence-chart h3{margin:0 0 8px;font-size:1.1rem}.intelligence-chart figcaption p{margin:0 0 8px;color:var(--text-secondary,#526365)}
+.intelligence-chart__plot{min-width:0;margin-top:20px}.intelligence-chart__table,.intelligence-heatmap{max-width:100%;overflow:auto}
+.intelligence-chart table{width:100%;border-collapse:collapse;font-size:.85rem}.intelligence-chart th,.intelligence-chart td{padding:8px;text-align:left;border-bottom:1px solid var(--border,#DDE4E5)}
+.intelligence-chart summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline}.intelligence-chart button,.intelligence-filters button,.intelligence-filters input,.intelligence-filters select{font:inherit;min-height:44px;padding:8px 12px;border:1px solid var(--border,#DDE4E5);border-radius:8px}
+.intelligence-chart :focus-visible,.intelligence-filters :focus-visible{outline:3px solid var(--brand,#0B5D63);outline-offset:3px}
+.intelligence-heatmap table{min-width:760px}.intelligence-heatmap td{padding:2px}.intelligence-heatmap td span{display:grid;place-items:center;min-height:28px;min-width:24px;font-size:12px;color:#14201F;background:#E2F0F0;text-shadow:0 0 2px white,0 0 3px white}
+.intelligence-heatmap [data-missing=true]{border:1px dashed var(--border,#DDE4E5)}.intelligence-chart__legend{font-size:.85rem;color:var(--text-secondary,#526365)}
+.intelligence-range{display:block;width:100%;height:auto;min-height:100px}.intelligence-flow-empty{min-height:180px;display:grid;place-items:center;border-bottom:1px solid var(--border,#DDE4E5)}
+.intelligence-filters{display:flex;flex-wrap:wrap;align-items:end;gap:12px}.intelligence-filters label{display:grid;gap:5px;min-width:0}.intelligence-filters input{max-width:100%}.intelligence-insight{border-left:3px solid var(--brand,#0B5D63);padding:12px 16px}.intelligence-insight h3{margin-top:0}
+@media(max-width:600px){.intelligence-chart{padding:14px}.intelligence-filters>*{flex:1 1 140px}.intelligence-chart .recharts-text{font-size:12px}}

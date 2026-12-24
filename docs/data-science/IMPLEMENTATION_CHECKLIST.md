@@ -549,3 +549,15 @@ not falsely claimed as already constrained dropdowns. No readiness claim.
 ## Academic deployment preparation checkpoint — 2026-12-22
 
 Deployment group preserves authorized API→Python→React calculations; only transport authentication changes. Python gets no DB credentials. No new DS formula, fabricated chart or full marketplace retest. Cold starts remain unavailable/retry, notzero. [Guide/evidence](../deployment/PREPARATION_CHECKS.md).
+
+
+## Prompt01 shared marketplace intelligence — 24 December 2026
+
+- [x] Audited existing four-mode/account/public analytics, engagement, Recharts and geography; reused existing architecture/key client and meaningful TROVE utility caller.
+- [x] Cross-checked private Data Science Enhancement (TROVE/FORGE): NPM-02/03, foundation NPM-08/09/12/14/15/DS-02; TSM-02/03, foundation TSM-07/08/09/DS-04. Blueprint/request extend shared collection to NPM-01/07, RUS-01/02/03→RUS-10/11/12/DS-03, TSM-01 and DON-01/02/03/07→DON-12/DS-05. Older enhancement report has no RELAY/HAVEN-specific specification; no invented identifier/completion claim.
+- [x] Shared prospective visibility/click/detail/contact contract; cleaning/statistics, population variance, linear quantiles/IQR, CTR attribution, source frequencies, local time/rolling/crosstab, descriptive Pearson, segmentation/Pareto, geographic suppression and deterministic rules implemented as calculations/foundations;221Python regression tests passed.
+- [x] Reusable Recharts/controls and labeled isolated academic demo; five-width isolated browser acceptance. Marketplace-specific adapters/charts/conversion linkage belong to Prompts02–05.
+- [x] Approved migration20261224172243 applied after actual hosted source/history/default/Storage preflight. Real restricted-login rollback/concurrency checks,18genuine browser flows across six surfaces and three identities, persisted identity, owner exclusion for five owned scopes, two-account HTTP isolation, invalid-event rejection and API restart persistence passed. Local flagtrue; source defaultfalse; no fabricated historical observations.
+- [x] Genuine HAVEN organization-owner acceptance completed after manual sign-in:9checks, correct owned need9960d274-c954-4a43-bb66-84a13ae7378b, owner200/privacy, real owner impression/click/detail exclusion, refresh invariance, anonymous401 and foreign404. Earlier two-account coverage gap is resolved. Prompt01 targeted acceptance complete; Prompt02 ready.
+
+[Architecture/classification](SHARED_MARKETPLACE_INTELLIGENCE.md), [methods and implementation boundaries](STATISTICAL_METHODOLOGY.md), [consumer contracts](MARKETPLACE_INTELLIGENCE_INTEGRATION_CONTRACTS.md), [executed evidence/limits](../testing/SHARED_MARKETPLACE_INTELLIGENCE_VERIFICATION.md).

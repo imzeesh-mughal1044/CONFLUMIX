@@ -1,0 +1,754 @@
+{
+  "startedAt": "2026-12-24T17:33:47.515Z",
+  "surfaces": [
+    {
+      "identity": "anonymous",
+      "name": "TROVE",
+      "path": "/new-products/browse",
+      "detailPath": "/new-products/b5984d98-5fff-5600-8208-d8eda65260f2",
+      "entityType": "product",
+      "entityId": "b5984d98-5fff-5600-8208-d8eda65260f2",
+      "events": [
+        "impression",
+        "listing_click",
+        "detail_view"
+      ],
+      "overflow": false
+    },
+    {
+      "identity": "anonymous",
+      "name": "RELAY Professional",
+      "path": "/reuse/browse",
+      "detailPath": "/reuse/d6ed0c11-154c-5de5-9c91-df752368d7f8",
+      "entityType": "reuse_listing",
+      "entityId": "d6ed0c11-154c-5de5-9c91-df752368d7f8",
+      "events": [
+        "impression",
+        "listing_click",
+        "detail_view"
+      ],
+      "overflow": false
+    },
+    {
+      "identity": "anonymous",
+      "name": "RELAY Community",
+      "path": "/reuse/community",
+      "detailPath": "/reuse/615baf07-f8f5-54bb-806f-a6b1042e77d6",
+      "entityType": "reuse_listing",
+      "entityId": "615baf07-f8f5-54bb-806f-a6b1042e77d6",
+      "events": [
+        "impression",
+        "listing_click",
+        "detail_view"
+      ],
+      "overflow": false
+    },
+    {
+      "identity": "anonymous",
+      "name": "FORGE",
+      "path": "/tasks/browse",
+      "detailPath": "/tasks/troubleshoot-wi-fi-connectivity-on-a-windows-laptop",
+      "entityType": "task",
+      "entityId": "92956014-fe7f-45d6-8ed3-f6f56f1d2a0b",
+      "events": [
+        "impression",
+        "listing_click",
+        "detail_view"
+      ],
+      "overflow": false
+    },
+    {
+      "identity": "anonymous",
+      "name": "HAVEN needs",
+      "path": "/donations/needs",
+      "detailPath": "/donations/needs/6af9ff68-1c1d-446c-adfd-f617d98b70fc",
+      "entityType": "need",
+      "entityId": "6af9ff68-1c1d-446c-adfd-f617d98b70fc",
+      "events": [
+        "impression",
+        "listing_click",
+        "detail_view"
+      ],
+      "overflow": false
+    },
+    {
+      "identity": "anonymous",
+      "name": "HAVEN resources",
+      "path": "/donations/resources",
+      "detailPath": "/donations/resources/213f7417-a036-4c31-906a-7e2108a85fda",
+      "entityType": "resource",
+      "entityId": "213f7417-a036-4c31-906a-7e2108a85fda",
+      "events": [
+        "impression",
+        "listing_click",
+        "detail_view"
+      ],
+      "overflow": false
+    },
+    {
+      "identity": "owner",
+      "name": "TROVE",
+      "path": "/new-products/browse",
+      "detailPath": "/new-products/b5984d98-5fff-5600-8208-d8eda65260f2",
+      "entityType": "product",
+      "entityId": "b5984d98-5fff-5600-8208-d8eda65260f2",
+      "events": [
+        "impression",
+        "listing_click",
+        "detail_view"
+      ],
+      "overflow": false
+    },
+    {
+      "identity": "owner",
+      "name": "RELAY Professional",
+      "path": "/reuse/browse",
+      "detailPath": "/reuse/d6ed0c11-154c-5de5-9c91-df752368d7f8",
+      "entityType": "reuse_listing",
+      "entityId": "d6ed0c11-154c-5de5-9c91-df752368d7f8",
+      "events": [
+        "impression",
+        "listing_click",
+        "detail_view"
+      ],
+      "overflow": false
+    },
+    {
+      "identity": "owner",
+      "name": "RELAY Community",
+      "path": "/reuse/community",
+      "detailPath": "/reuse/615baf07-f8f5-54bb-806f-a6b1042e77d6",
+      "entityType": "reuse_listing",
+      "entityId": "615baf07-f8f5-54bb-806f-a6b1042e77d6",
+      "events": [
+        "impression",
+        "listing_click",
+        "detail_view"
+      ],
+      "overflow": false
+    },
+    {
+      "identity": "owner",
+      "name": "FORGE",
+      "path": "/tasks/browse",
+      "detailPath": "/tasks/troubleshoot-wi-fi-connectivity-on-a-windows-laptop",
+      "entityType": "task",
+      "entityId": "92956014-fe7f-45d6-8ed3-f6f56f1d2a0b",
+      "events": [
+        "impression",
+        "listing_click",
+        "detail_view"
+      ],
+      "overflow": false
+    },
+    {
+      "identity": "owner",
+      "name": "HAVEN needs",
+      "path": "/donations/needs",
+      "detailPath": "/donations/needs/6af9ff68-1c1d-446c-adfd-f617d98b70fc",
+      "entityType": "need",
+      "entityId": "6af9ff68-1c1d-446c-adfd-f617d98b70fc",
+      "events": [
+        "impression",
+        "listing_click",
+        "detail_view"
+      ],
+      "overflow": false
+    },
+    {
+      "identity": "owner",
+      "name": "HAVEN resources",
+      "path": "/donations/resources",
+      "detailPath": "/donations/resources/213f7417-a036-4c31-906a-7e2108a85fda",
+      "entityType": "resource",
+      "entityId": "213f7417-a036-4c31-906a-7e2108a85fda",
+      "events": [
+        "impression",
+        "listing_click",
+        "detail_view"
+      ],
+      "overflow": false
+    },
+    {
+      "identity": "visitor",
+      "name": "TROVE",
+      "path": "/new-products/browse",
+      "detailPath": "/new-products/b5984d98-5fff-5600-8208-d8eda65260f2",
+      "entityType": "product",
+      "entityId": "b5984d98-5fff-5600-8208-d8eda65260f2",
+      "events": [
+        "listing_click",
+        "impression",
+        "detail_view"
+      ],
+      "overflow": false
+    },
+    {
+      "identity": "visitor",
+      "name": "RELAY Professional",
+      "path": "/reuse/browse",
+      "detailPath": "/reuse/d6ed0c11-154c-5de5-9c91-df752368d7f8",
+      "entityType": "reuse_listing",
+      "entityId": "d6ed0c11-154c-5de5-9c91-df752368d7f8",
+      "events": [
+        "impression",
+        "listing_click",
+        "detail_view"
+      ],
+      "overflow": false
+    },
+    {
+      "identity": "visitor",
+      "name": "RELAY Community",
+      "path": "/reuse/community",
+      "detailPath": "/reuse/615baf07-f8f5-54bb-806f-a6b1042e77d6",
+      "entityType": "reuse_listing",
+      "entityId": "615baf07-f8f5-54bb-806f-a6b1042e77d6",
+      "events": [
+        "impression",
+        "listing_click",
+        "detail_view"
+      ],
+      "overflow": false
+    },
+    {
+      "identity": "visitor",
+      "name": "FORGE",
+      "path": "/tasks/browse",
+      "detailPath": "/tasks/troubleshoot-wi-fi-connectivity-on-a-windows-laptop",
+      "entityType": "task",
+      "entityId": "92956014-fe7f-45d6-8ed3-f6f56f1d2a0b",
+      "events": [
+        "impression",
+        "listing_click",
+        "detail_view"
+      ],
+      "overflow": false
+    },
+    {
+      "identity": "visitor",
+      "name": "HAVEN needs",
+      "path": "/donations/needs",
+      "detailPath": "/donations/needs/6af9ff68-1c1d-446c-adfd-f617d98b70fc",
+      "entityType": "need",
+      "entityId": "6af9ff68-1c1d-446c-adfd-f617d98b70fc",
+      "events": [
+        "impression",
+        "listing_click",
+        "detail_view"
+      ],
+      "overflow": false
+    },
+    {
+      "identity": "visitor",
+      "name": "HAVEN resources",
+      "path": "/donations/resources",
+      "detailPath": "/donations/resources/213f7417-a036-4c31-906a-7e2108a85fda",
+      "entityType": "resource",
+      "entityId": "213f7417-a036-4c31-906a-7e2108a85fda",
+      "events": [
+        "impression",
+        "listing_click",
+        "detail_view"
+      ],
+      "overflow": false
+    }
+  ],
+  "checks": [
+    {
+      "name": "anonymous browser ingestion",
+      "pass": true,
+      "detail": 204
+    },
+    {
+      "name": "anonymous browser ingestion",
+      "pass": true,
+      "detail": 204
+    },
+    {
+      "name": "anonymous TROVE card and detail",
+      "pass": true,
+      "detail": [
+        "impression",
+        "listing_click",
+        "detail_view"
+      ]
+    },
+    {
+      "name": "anonymous TROVE refresh dedup",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "name": "anonymous browser ingestion",
+      "pass": true,
+      "detail": 204
+    },
+    {
+      "name": "anonymous browser ingestion",
+      "pass": true,
+      "detail": 204
+    },
+    {
+      "name": "anonymous RELAY Professional card and detail",
+      "pass": true,
+      "detail": [
+        "impression",
+        "listing_click",
+        "detail_view"
+      ]
+    },
+    {
+      "name": "anonymous RELAY Professional refresh dedup",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "name": "anonymous browser ingestion",
+      "pass": true,
+      "detail": 204
+    },
+    {
+      "name": "anonymous browser ingestion",
+      "pass": true,
+      "detail": 204
+    },
+    {
+      "name": "anonymous browser ingestion",
+      "pass": true,
+      "detail": 204
+    },
+    {
+      "name": "anonymous RELAY Community card and detail",
+      "pass": true,
+      "detail": [
+        "impression",
+        "listing_click",
+        "detail_view"
+      ]
+    },
+    {
+      "name": "anonymous RELAY Community refresh dedup",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "name": "anonymous browser ingestion",
+      "pass": true,
+      "detail": 204
+    },
+    {
+      "name": "anonymous browser ingestion",
+      "pass": true,
+      "detail": 204
+    },
+    {
+      "name": "anonymous browser ingestion",
+      "pass": true,
+      "detail": 204
+    },
+    {
+      "name": "anonymous FORGE card and detail",
+      "pass": true,
+      "detail": [
+        "impression",
+        "listing_click",
+        "detail_view"
+      ]
+    },
+    {
+      "name": "anonymous FORGE refresh dedup",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "name": "anonymous browser ingestion",
+      "pass": true,
+      "detail": 204
+    },
+    {
+      "name": "anonymous browser ingestion",
+      "pass": true,
+      "detail": 204
+    },
+    {
+      "name": "anonymous browser ingestion",
+      "pass": true,
+      "detail": 204
+    },
+    {
+      "name": "anonymous HAVEN needs card and detail",
+      "pass": true,
+      "detail": [
+        "impression",
+        "listing_click",
+        "detail_view"
+      ]
+    },
+    {
+      "name": "anonymous HAVEN needs refresh dedup",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "name": "anonymous browser ingestion",
+      "pass": true,
+      "detail": 204
+    },
+    {
+      "name": "anonymous browser ingestion",
+      "pass": true,
+      "detail": 204
+    },
+    {
+      "name": "anonymous browser ingestion",
+      "pass": true,
+      "detail": 204
+    },
+    {
+      "name": "anonymous HAVEN resources card and detail",
+      "pass": true,
+      "detail": [
+        "impression",
+        "listing_click",
+        "detail_view"
+      ]
+    },
+    {
+      "name": "anonymous HAVEN resources refresh dedup",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "name": "owner genuine UI login",
+      "pass": true
+    },
+    {
+      "name": "owner browser ingestion",
+      "pass": true,
+      "detail": 204
+    },
+    {
+      "name": "owner TROVE card and detail",
+      "pass": true,
+      "detail": [
+        "impression",
+        "listing_click",
+        "detail_view"
+      ]
+    },
+    {
+      "name": "owner TROVE refresh dedup",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "name": "owner browser ingestion",
+      "pass": true,
+      "detail": 204
+    },
+    {
+      "name": "owner browser ingestion",
+      "pass": true,
+      "detail": 204
+    },
+    {
+      "name": "owner RELAY Professional card and detail",
+      "pass": true,
+      "detail": [
+        "impression",
+        "listing_click",
+        "detail_view"
+      ]
+    },
+    {
+      "name": "owner RELAY Professional refresh dedup",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "name": "owner browser ingestion",
+      "pass": true,
+      "detail": 204
+    },
+    {
+      "name": "owner browser ingestion",
+      "pass": true,
+      "detail": 204
+    },
+    {
+      "name": "owner browser ingestion",
+      "pass": true,
+      "detail": 204
+    },
+    {
+      "name": "owner RELAY Community card and detail",
+      "pass": true,
+      "detail": [
+        "impression",
+        "listing_click",
+        "detail_view"
+      ]
+    },
+    {
+      "name": "owner RELAY Community refresh dedup",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "name": "owner browser ingestion",
+      "pass": true,
+      "detail": 204
+    },
+    {
+      "name": "owner browser ingestion",
+      "pass": true,
+      "detail": 204
+    },
+    {
+      "name": "owner FORGE card and detail",
+      "pass": true,
+      "detail": [
+        "impression",
+        "listing_click",
+        "detail_view"
+      ]
+    },
+    {
+      "name": "owner FORGE refresh dedup",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "name": "owner browser ingestion",
+      "pass": true,
+      "detail": 204
+    },
+    {
+      "name": "owner browser ingestion",
+      "pass": true,
+      "detail": 204
+    },
+    {
+      "name": "owner browser ingestion",
+      "pass": true,
+      "detail": 204
+    },
+    {
+      "name": "owner HAVEN needs card and detail",
+      "pass": true,
+      "detail": [
+        "impression",
+        "listing_click",
+        "detail_view"
+      ]
+    },
+    {
+      "name": "owner HAVEN needs refresh dedup",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "name": "owner browser ingestion",
+      "pass": true,
+      "detail": 204
+    },
+    {
+      "name": "owner browser ingestion",
+      "pass": true,
+      "detail": 204
+    },
+    {
+      "name": "owner HAVEN resources card and detail",
+      "pass": true,
+      "detail": [
+        "impression",
+        "listing_click",
+        "detail_view"
+      ]
+    },
+    {
+      "name": "owner HAVEN resources refresh dedup",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "name": "visitor genuine UI login",
+      "pass": true
+    },
+    {
+      "name": "visitor browser ingestion",
+      "pass": true,
+      "detail": 204
+    },
+    {
+      "name": "visitor TROVE card and detail",
+      "pass": true,
+      "detail": [
+        "listing_click",
+        "impression",
+        "detail_view"
+      ]
+    },
+    {
+      "name": "visitor browser ingestion",
+      "pass": true,
+      "detail": 204
+    },
+    {
+      "name": "visitor TROVE refresh dedup",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "name": "visitor browser ingestion",
+      "pass": true,
+      "detail": 204
+    },
+    {
+      "name": "visitor browser ingestion",
+      "pass": true,
+      "detail": 204
+    },
+    {
+      "name": "visitor browser ingestion",
+      "pass": true,
+      "detail": 204
+    },
+    {
+      "name": "visitor RELAY Professional card and detail",
+      "pass": true,
+      "detail": [
+        "impression",
+        "listing_click",
+        "detail_view"
+      ]
+    },
+    {
+      "name": "visitor RELAY Professional refresh dedup",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "name": "visitor browser ingestion",
+      "pass": true,
+      "detail": 204
+    },
+    {
+      "name": "visitor browser ingestion",
+      "pass": true,
+      "detail": 204
+    },
+    {
+      "name": "visitor browser ingestion",
+      "pass": true,
+      "detail": 204
+    },
+    {
+      "name": "visitor RELAY Community card and detail",
+      "pass": true,
+      "detail": [
+        "impression",
+        "listing_click",
+        "detail_view"
+      ]
+    },
+    {
+      "name": "visitor RELAY Community refresh dedup",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "name": "visitor browser ingestion",
+      "pass": true,
+      "detail": 204
+    },
+    {
+      "name": "visitor FORGE card and detail",
+      "pass": true,
+      "detail": [
+        "impression",
+        "listing_click",
+        "detail_view"
+      ]
+    },
+    {
+      "name": "visitor browser ingestion",
+      "pass": true,
+      "detail": 204
+    },
+    {
+      "name": "visitor FORGE refresh dedup",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "name": "visitor browser ingestion",
+      "pass": true,
+      "detail": 204
+    },
+    {
+      "name": "visitor browser ingestion",
+      "pass": true,
+      "detail": 204
+    },
+    {
+      "name": "visitor browser ingestion",
+      "pass": true,
+      "detail": 204
+    },
+    {
+      "name": "visitor HAVEN needs card and detail",
+      "pass": true,
+      "detail": [
+        "impression",
+        "listing_click",
+        "detail_view"
+      ]
+    },
+    {
+      "name": "visitor HAVEN needs refresh dedup",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "name": "visitor genuine UI login",
+      "pass": true
+    },
+    {
+      "name": "visitor HAVEN resources transient error retry recovered",
+      "pass": true
+    },
+    {
+      "name": "visitor browser ingestion",
+      "pass": true,
+      "detail": 204
+    },
+    {
+      "name": "visitor browser ingestion",
+      "pass": true,
+      "detail": 204
+    },
+    {
+      "name": "visitor browser ingestion",
+      "pass": true,
+      "detail": 204
+    },
+    {
+      "name": "visitor HAVEN resources card and detail",
+      "pass": true,
+      "detail": [
+        "impression",
+        "listing_click",
+        "detail_view"
+      ]
+    },
+    {
+      "name": "visitor HAVEN resources refresh dedup",
+      "pass": true,
+      "detail": 1
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-24T17:52:12.143Z"
+}

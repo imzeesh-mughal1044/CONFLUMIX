@@ -1,4 +1,5 @@
 "use client";
+import {DetailEngagement} from "@/components/system/engagement-observer";
 import {ThemeSelect} from "@/components/system/theme-select";
 
 import Image from "next/image";
@@ -13,7 +14,7 @@ import { readAuthSession } from "@/lib/auth";
 import { getReusePriceBenchmark, type ReuseBenchmarkResult } from "@/services/reuse-benchmark";
 import type { ReuseListing } from "@/types/reuse";
 import { ReuseCard } from "./reuse-card";
-import { addReuseCartItem, createDirectReuseReservation, listReuseReservations, recordReuseListingView, type ReuseReservation } from "@/services/reuse-commerce-api";
+import { addReuseCartItem, createDirectReuseReservation, listReuseReservations, type ReuseReservation } from "@/services/reuse-commerce-api";
 
 const money = new Intl.NumberFormat("en-PK", {
   style: "currency",
@@ -89,7 +90,7 @@ export function ReuseDetailPage({ itemId }: { itemId: string }) {
         return;
       }
       setItem(result);
-      void recordReuseListingView(result.id).catch(() => undefined);
+
       if(result.status==="Reserved")
         void listReuseReservations().then(value=>setMyReservation(value.items.find(entry=>
           entry.listingId===result.id&&entry.status==="active"&&entry.role==="buyer")??null)).catch(()=>setMyReservation(null));
@@ -171,7 +172,7 @@ export function ReuseDetailPage({ itemId }: { itemId: string }) {
     }finally{setPurchaseBusy(null);}
   }
   return (
-    <PublicShell>
+    <PublicShell><DetailEngagement entityType="reuse_listing" entityId={item.id}/>
       <div className="reuse-page reuse-detail-page">
         <div className="page-container">
           <nav className="reuse-detail-breadcrumb" aria-label="Breadcrumb">
@@ -291,7 +292,7 @@ export function ReuseDetailPage({ itemId }: { itemId: string }) {
                   onClick={()=>void purchase("cart")}>{purchaseBusy==="cart"?"Adding…":"Add to Cart"}</button></>}
                 {myReservation&&<Link className="button button--primary" href={`/reuse/reservations/${myReservation.id}`}>
                   View your reservation</Link>}
-                {item.sellerPathway === "personal" && item.status === "Active" && item.contact && <div className="reuse-community-contact" aria-label="Contact this item owner">
+                {item.sellerPathway === "personal" && item.status === "Active" && item.contact && <div data-intelligence-contact={item.id} className="reuse-community-contact" aria-label="Contact this item owner">
                   {item.contact.whatsapp && <a className="button button--primary" href={`https://wa.me/${item.contact.whatsapp.replace(/\D/g, "")}?text=${encodeURIComponent(`Hi, I am interested in ${item.title}: /reuse/${item.id}`)}`} target="_blank" rel="noopener noreferrer">Contact on WhatsApp</a>}
                   {item.contact.phone && <a className="button button--secondary" href={`tel:${item.contact.phone}`}>Call Seller</a>}
                   {item.contact.email && <a className="button button--secondary" href={`mailto:${encodeURIComponent(item.contact.email)}?subject=${encodeURIComponent(`RELAY enquiry: ${item.title}`)}`}>Send Email</a>}

@@ -68,6 +68,9 @@ ProductionDeployment.ConfigureAnalytics(builder.Services, builder.Configuration)
 builder.Services.AddRateLimiter(options =>
 {
     options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    options.AddPolicy("engagement", context => RateLimitPartition.GetFixedWindowLimiter(
+        context.User.FindFirst("sub")?.Value ?? context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+        _ => new FixedWindowRateLimiterOptions { PermitLimit = 30, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
     options.AddPolicy("forge", context => RateLimitPartition.GetFixedWindowLimiter(
         context.User.FindFirst("sub")?.Value ?? context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
         _ => new FixedWindowRateLimiterOptions { PermitLimit = 60, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
@@ -240,6 +243,7 @@ app.MapReuseReturnEndpoints();
 app.MapReuseReviewEndpoints();
 app.MapReusePublicListingEndpoints();
 app.MapReuseEngagementEndpoints();
+app.MapMarketplaceIntelligenceEndpoints();
 app.MapReuseDiscoveryEndpoints();
 app.MapReuseBenchmarkEndpoints();
 app.MapReuseSavedEndpoints();

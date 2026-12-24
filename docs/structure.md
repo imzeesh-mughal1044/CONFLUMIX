@@ -621,3 +621,8 @@ Final shared acceptance adds public-profile geographic captions, seller analytic
 ## Academic deployment preparation checkpoint — 2026-12-22
 
 Deployment guide/evidence, production guards, authenticated analytics middleware, deployment tests and existing-library spreadsheet helper added. Next16.5.3 and security overrides pinned; no new runtime library or marketplace redesign. [Guide/evidence](deployment/FINAL_DEPLOYMENT_GUIDE.md).
+
+
+## Shared intelligence foundation — 24 December 2026
+
+`apps/api/MarketplaceIntelligenceEndpoints.cs` adds the gated shared ingestion/owner-summary boundary; `services/analytics/src/intelligence_statistics.py` and `marketplace_intelligence.py` supply bounded descriptive calculations. Web `components/intelligence/` holds reusable Recharts/controls; `services/engagement-tracking.ts` and the invisible root observer instrument existing cards/details. Tests are isolated in MarketplaceIntelligence.Tests, intelligence-browser/fixture and test_marketplace_intelligence.py. Approved versioned persistence is `supabase/migrations/20261224172243_shared_marketplace_engagement.sql`; the docs proposal is archived. Live browser tests are in `tests/frontend/intelligence-persistence-browser.cjs`; restricted DB tests in `tests/backend/MarketplaceIntelligence.Persistence.Tests`; HTTP acceptance and aggregate-only manual reader in `tests/backend/shared_intelligence_http_acceptance.py` and `read_shared_intelligence.py`. [Architecture and source classification](data-science/SHARED_MARKETPLACE_INTELLIGENCE.md), [actual verification/limitations](testing/SHARED_MARKETPLACE_INTELLIGENCE_VERIFICATION.md).

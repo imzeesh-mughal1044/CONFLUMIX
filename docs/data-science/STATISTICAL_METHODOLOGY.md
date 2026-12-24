@@ -1,0 +1,54 @@
+# Shared statistical methodology
+
+24 December 2026 · Prompt 01. These are descriptive methods, not predictions, causal explanations, AI advice, confidence scores or a guarantee of representative data.
+
+## Observation and period contract
+
+Production sources must be genuine prospective browsing events or authorized persisted business records. No historical impressions reconstructed from orders/views. API selects one owned entity and the requested period plus the previous equivalent period. Instants are stored in UTC; date-only filter bounds mean Asia/Karachi midnight through exclusive next-day midnight. Default 30 inclusive calendar dates; 7/30/90/custom/all helpers share the same date selection for every KPI/chart/insight. API caps a selected period at 366 days. All-history requires an actual collection-start value and is unavailable if unavailable or beyond the bounded source contract.
+
+The current calendar day is incomplete until its exclusive midnight end. Do not compare a partial day to a full previous day as a reliable growth claim. Comparisons/insights are withheld unless the entire current and previous periods are within collection coverage and observed through the current end. A time bin with known coverage and no events is zero; a pre-collection/unobserved bin is not invented. First/last partial covered bins remain explicitly contextualized by period metadata. Rolling averages use complete observed bins only and never pad prior history. The current endpoint has no retention deletion job; if retention is introduced, adapters must pass actual retained coverage rather than the original collection start.
+
+## Shared functions and practical uses
+
+Source: `services/analytics/src/intelligence_statistics.py` unless otherwise stated. These are reusable foundations; only the engagement summary and TROVE `_series` adapter are integrated callers today. The academic demo exercises remaining reusable calculations using explicitly isolated fixtures.
+
+| Method / function | Definition and minimum | Practical use / rendering |
+|---|---|---|
+| `finite`, `clean_records` | Reject booleans, nonnumeric, NaN and infinities. IDs deduplicated; bad timestamp/ineligible status/incompatible declared unit excluded; missing/invalid numeric fields remain null with quality counters. Unknown category references remain null. | Shared domain adapters must declare eligible statuses, numeric fields, units and valid category IDs. No currency/unit guessing or implicit price=0. |
+| `describe` | For finite observations, n>=1: mean=sum/n, sorted median, all values tied at maximum frequency (including multimodal/all-distinct ties), min/max. Population variance=sum((x-mean)^2)/n and standard deviation=sqrt(variance), ddof=0. Single observation variance=0. | Typical observed values and spread, reusable range summaries. Existing TROVE seller `_series` response retains compatibility. |
+| `describe` quantiles | NumPy `percentile(method='linear')`, equivalent index (n−1)p and linear interpolation. Q1/Q2/Q3 at 25/50/75%; configurable default percentiles 5/25/50/75/95. | Typical middle half / percentile positions. A range is observed, not an objectively correct price/budget. |
+| `describe` IQR | IQR=Q3−Q1. Unusual if x<Q1−1.5×IQR or x>Q3+1.5×IQR. n>=8 before flagging; original observations retained. | Review unusual prices/durations; never delete genuine observations because of a flag. Threshold is a conservative display policy, not significance. |
+| `histogram` | 1–50 equal-width NumPy bins; [left,right), final bin includes maximum. Finite observations only; empty returns missing observations. | Price/budget/duration distributions; `Histogram`, `ComparativeRange`. Units/cohorts must be compatible. |
+| `frequencies` | Category counts; proportions=count/n×100; descending frequency then lexical ties; cumulative proportion=running count/n×100. At most 50 groups plus explicit combined remainder; no silently truncated total. | Traffic sources/category shares, ranked/stacked bars, proportional display, Pareto, `CategoryChart`, `HierarchyChart`. The source cohort defines the denominator. |
+| `ratio` | a/b×100 for nonnegative finite counts; b=0 returns not_applicable/null; subset=True additionally requires a<=b. | CTR, valid visitor conversion, shares. General action-to-view ratios may exceed 100 and must be labeled ratios, not visitor conversion. |
+| `period_change` | absolute=current−previous; percent=(current−previous)/previous×100. previous=0: percent=null, wording “New activity recorded” if current>0. | Equivalent-period comparisons. No infinity or invented 100% growth. |
+| `temporal` | Daily local bins; weekly Monday starts; monthly starts; rolling arithmetic mean over complete k bins (default7; configurable1–90). Missing preceding window observations remain null. | `TrendChart` observed/rolling/optional previous values, local-day/hour `ActivityHeatmap`. Previous-period aligned series can be supplied by later adapters; current endpoint returns comparisons separately. |
+| `crosstab` | Pandas groupby counts for two declared categorical dimensions; missing labels “Unknown”. | Temporal/category heatmaps. Counts do not imply independent people or causation. |
+| `correlation` | Pairwise finite observations, Pearson coefficient via NumPy, n>=10 paired values, both variables nonconstant. Otherwise insufficient/not_applicable. Overflow returns invalid_source/null. | Descriptive bivariate relationships, `PerformanceMatrix`. No significance, ranking or causal claim. |
+| `segment` | Explicit caller thresholds (default exposure100, CTR2%); n>=30 impressions before classifying exposure/click-through. Thresholds included in JSON. | Transparent listing attention groups. No model, automatic marketplace action or arbitrary trust score. |
+| `funnel` | Explicit same-unit linked cohort required. Nonnegative integer stages, nonincreasing sequence. Stage%=stage/prior×100, dropoff=prior−stage, overall=last/first×100. Invalid linked stages rejected. Unlinked totals become activity_comparison and have no conversion/dropoff values. | `ConversionStages`; alternative marketplace paths passed separately. No unrelated stage counts presented as sequential visitors. |
+| `regional_distribution` in `geography.py` | Authorized canonical region IDs and province/district/city level, explicit location meaning. Suppress count<5; do not return suppressed labels/counts/residual totals. Unknown IDs excluded; no fuzzy geographic mapping. | Ranked regional `CategoryChart`. Existing `geographic_labels` unchanged. Audience geography is unavailable unless a later authorized source exists. |
+
+Numerical overflow is never emitted as non-finite JSON. Empty descriptive data is missing_observations; observed empty engagement coverage is zero_activity; too-small comparisons are insufficient_data; impossible cohorts invalid_source; zero-denominator metric not_applicable; transport/source failure unavailable. Frontend chart frame preserves axes/context and shows distinct text; API errors are never converted into successful zeros.
+
+## Engagement calculations
+
+`marketplace_intelligence.analyze_intelligence` accepts only the private API's bounded typed contract. Duplicate event IDs excluded. Records outside requested previous/current coverage or after observedThrough excluded. IDs are scoped by the API to the requested entity. Pseudonymous visitor keys stay inside the server boundary.
+
+CTR = **distinct qualified impression IDs with a valid associated click / qualified impressions ×100**. Association requires same visitor/entity/source, impression in the same reporting period, click timestamp >= impression and <=30 minutes later, plus server-validated existing impression. Direct views never enter its numerator. A repeated click cannot count the same impression twice. In-period clicks whose impression lies outside the period remain independent clicks and are excluded from this period's CTR. Report those total clicks separately.
+
+Unique identifiable viewers = distinct authenticated account or anonymous first-party browser keys among valid detail views in the scope. This is not unique humans. Signing in does not retroactively merge browser/account records; account changes drop buffered observations. A shared device/account or cleared browser ID can distort uniqueness. Authenticated self-visits are excluded by the API; owners browsing anonymously cannot reliably be recognized. Practical throttles/deduplication are not bot-proof.
+
+Successful saves/current saved count use existing authoritative `app.saved_item` source. A current snapshot is not a lifetime save/unsave stream. The new client endpoint does not accept save, cart, checkout, offers, reservations, proposal, contribution, payment or completion claims. [Per-mode mapping and unavailable history](MARKETPLACE_INTELLIGENCE_INTEGRATION_CONTRACTS.md).
+
+Visitor conversion requires a declared eligible distinct-visitor cohort, linked authoritative action, compatible scope/period and explicit attribution window. No shared visitor-to-purchase/claim/completion rate is currently returned; its status is not_applicable until a mode adapter establishes reliable linkage. Raw action counts may be displayed separately or as clearly named action-to-view ratios.
+
+## Deterministic observations
+
+`marketplace_intelligence.generate_insights`: below 30 impressions returns a more-observations message. At least 30 current and30 previous impressions, full comparable coverage and absolute change>=20% yields an exposure-change observation. It includes stable ID, marketplace/entity scope, category, title/message, supporting values, period, count, baseline, rule ID, severity and optional suggestion. No claimed cause, statistical significance or automatic action. No unsupported financial/receipt/traffic conclusions. Later prompts extend this single module with documented deterministic rules instead of external AI services.
+
+## Verification and reproducibility
+
+`tests/test_marketplace_intelligence.py` checks invalid/missing/single/constant/multimodal/extreme data, percentiles/IQR, ratios/zero prior, valid/invalid/unlinked funnels, thresholds, Pearson, histogram, cleaning/suppression, local midnight, complete rolling windows, source/visitor attribution, duplicate IDs, incomplete/empty coverage, JSON finiteness and strict contracts. Existing Python suite protects retained domain behavior.
+
+From `services/analytics`, run `.venv/Scripts/python.exe -m pytest -q -p no:cacheprovider` and `.venv/Scripts/python.exe scripts/demo_shared_intelligence.py`. The latter uses declared **synthetic isolated fixtures only**, emits JSON plus Matplotlib/Seaborn histogram/boxplot under ignored `tmp/shared-intelligence-demo`, and never reads or writes production. It does not render website charts. [Actual verification status](../testing/SHARED_MARKETPLACE_INTELLIGENCE_VERIFICATION.md).

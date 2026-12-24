@@ -575,3 +575,16 @@ Existing OrganizationGate now protects Claims mounting; original-owner hosted el
 ## Shared/HAVEN content reconciliation - 2026-12-20
 
 Both branch histories are preserved above. Later applied-migration evidence supersedes historical pending notes. Lifecycle mutations remain disabled; authenticated mutation acceptance is still pending. Current reconciliation and exact verification: [merge verification](../testing/SHARED_HAVEN_MERGE_RESOLUTION_20261220.md).
+
+
+## Prompt01 shared intelligence — 24 December 2026
+
+- [x] Retry-stable IDs, payload/event/time/source bounds, server-derived scope, invalid-bearer no downgrade, fixed-window throttling, fail-unavailable behavior;39isolated policy/HTTP assertions.
+- [x] Existing API→Python authenticated client/middleware reused; no new privileged browser env or private media exposure.
+- [x] Aggregate-only owner response source; first-party pseudonyms, no analytics IP/fingerprint/coordinates, account-change queue drop; exact-human/bot/self-anonymous limitations documented.
+- [x] Hosted history/constraints/default privileges/Storage preflight; approved migration20261224172243; real restricted-runtime, foreign-account owner-summary isolation, anonymous denial, JWT identity, owner exclusion and concurrent dedup/retry checks passed. Only API SELECT/INSERT on new private objects. Local collectionflagtrue after verification; source defaultsfalse.
+- [x] Genuine UI login and six-surface browser acceptance with two existing accounts and anonymous context. No new account or artificial stored activity.
+- [ ] Approved raw-retention maintenance implementation and genuine OS-background-tab acceptance; existing headless visibility simulation is not that acceptance.
+- [x] Genuine HAVEN organization-owner acceptance:9checks passed after manual sign-in as the existing owner against its actual owned need9960d274-c954-4a43-bb66-84a13ae7378b. Owner200/private aggregates, genuine owner events excluded, refresh invariant, anonymous401/foreign404. No saved owner credentials or membership/ownership/privileged-identity workaround. Local API enable/key settings persisted in server-only development UserSecrets; safe source defaults retained.
+
+[Exact proposal, source, checks and gaps](../testing/SHARED_MARKETPLACE_INTELLIGENCE_VERIFICATION.md).
