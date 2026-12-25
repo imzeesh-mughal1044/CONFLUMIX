@@ -630,3 +630,8 @@ GET /api/seller/trove/intelligence reuses active seller/store authorization and 
 ## Prompt03 RELAY resale intelligence - 25 December 2026
 
 GET /api/{seller|account}/reuse/listings/intelligence derives the authorized model/owner, checks listing ownership and filters, extracts bounded repeatable-read READ ONLY sources, releases its connection, then calls authenticated POST /v1/reuse/resale-intelligence. Community never reads commerce sources; Python rejects such input. C# uses existing typed-unit canonicalization for condition cohorts and the enhanced benchmark. Shared qualified events and legacy daily authenticated events remain separate; collection, financial eligibility, missing sold chronology and privacy definitions are explicit.
+
+
+## FORGE Skill & Opportunity Intelligence — Prompt04 (25 December 2026)
+
+GET /api/tasks/analytics/intelligence authenticates active accounts, selects publisher-owned versus public solver/own participant records, validates bounded filters, and materializes a READ ONLY repeatable-read snapshot. Two concurrent source readers; additional requests503/Retry-After2. Bounds reject complete-source overflow rather than returning partial200. SQL connections dispose before protected POST /v1/forge/skill-opportunity-intelligence; Python receives no DB credential. Existing FORGE marketplace/proposal/payment/publisher-summary handlers now close connections before unchanged Python waits. Runtime pool4/credentials/topology unchanged. [Contracts](data-science/FORGE_SKILL_AND_OPPORTUNITY_INTELLIGENCE.md).

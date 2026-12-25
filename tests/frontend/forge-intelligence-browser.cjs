@@ -1,0 +1,33 @@
+/* Genuine authenticated read-only UI acceptance; no task/proposal/payment mutations. */
+const {fs,path,chromium,login}=require('./relay-resale-browser.cjs');
+const root=path.resolve('.tmp/forge-intelligence');const checks=[],errors=[];
+function check(name,pass,detail){checks.push({name,pass,detail});fs.writeFileSync(path.join(root,'browser-live.json'),JSON.stringify({checks,errors},null,2));if(!pass)throw Error(name);}
+const sections={publisher:[['audience','Audience & Engagement','Audience & Engagement'],['performance','Task Performance','Task Performance'],['proposals','Proposals & Selection','Proposals & Selection'],['skills','Skills & Opportunities','Skills & Opportunities'],['budgets','Budget Intelligence','Budget Intelligence'],['completion','Completion & Fulfillment','Completion & Fulfillment']],solver:[['opportunities','Opportunity Intelligence','Opportunity Intelligence'],['skills','Skill Demand','Skill Demand'],['budgets','Comparable Budgets','Budget Intelligence'],['proposals','Proposal Performance','Personal Proposal Performance'],['completion','Completion & Compensation','Completion & Compensation']]};
+(async()=>{const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});try{
+ for(const role of ['publisher','solver']){
+  const context=await browser.newContext({viewport:{width:1440,height:1000}});const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
+  await login(page,role==='publisher'?'community':'professional',`/dashboard/tasks/${role}/analytics?section=${sections[role][0][0]}`);
+  await page.locator('.fi-page[aria-busy="false"] .fi-task-rows').waitFor({timeout:180000});
+  check(role+' authenticated workspace',await page.getByRole('heading',{name:role==='publisher'?'Task Intelligence':'Skill & Opportunity Intelligence',exact:true}).isVisible());
+  check(role+' distinct sidebar',await page.locator('#forge-navigation').getByRole('link',{name:role==='publisher'?'Audience & Engagement':'Opportunity Intelligence',exact:true}).count()===1);
+  if(role==='publisher'){
+   check('Persistent saves explicitly unavailable',(await page.locator('.fi-page').innerText()).includes('No durable save/unsave event'));
+   const row=page.locator('.fi-task-row').first();const title=(await row.locator('button').first().innerText()).trim();await row.locator('button').first().click();await page.waitForURL(u=>u.searchParams.has('taskId'));await page.locator('.fi-selected').waitFor();await page.locator('.fi-page[aria-busy="false"]').waitFor();check('Publisher individual owned task',await page.locator('.fi-selected h2').innerText()===title&&await page.locator('.fi-task-row').count()===1);await page.getByRole('button',{name:'Return to aggregate analysis',exact:true}).click();await page.waitForURL(u=>!u.searchParams.has('taskId'));await page.locator('.fi-page[aria-busy="false"] .fi-task-rows').waitFor();check('Publisher aggregate navigation restored',!new URL(page.url()).searchParams.has('taskId'));
+  }else{
+   check('Solver no publisher engagement tab',await page.locator('.fi-nav').getByRole('button',{name:'Audience & Engagement',exact:true}).count()===0);
+   const response=page.waitForResponse(r=>r.url().includes('/api/tasks/analytics/intelligence?')&&r.url().includes('mySkills=true')&&r.status()===200,{timeout:120000});await page.getByLabel('Match my declared skills (exact identifiers)').check();const data=await(await response).json();check('Solver deterministic skill filter',data.tasks.every(t=>t.skills.some(s=>data.ownSkills.some(k=>k.key===s.key))));const cleared=page.waitForResponse(r=>r.url().includes('/api/tasks/analytics/intelligence?')&&r.url().includes('mySkills=false')&&r.status()===200,{timeout:120000});await page.getByLabel('Match my declared skills (exact identifiers)').uncheck();await cleared;await page.locator('.fi-page[aria-busy="false"]').waitFor();
+  }
+  for(const [id,label,heading] of sections[role]){
+   await page.setViewportSize({width:1440,height:1000});await page.locator('.fi-nav').getByRole('button',{name:label,exact:true}).click();await page.waitForURL(u=>u.searchParams.get('section')===id);await page.locator('.fi-page').getByRole('heading',{name:heading,exact:true}).waitFor();await page.locator('.fi-page[aria-busy="false"]').waitFor();
+   check(role+' '+id+' chart structure',await page.locator('.fi-page .intelligence-chart').count()>0);
+   for(const width of [1920,1440,1024,768,390]){
+    await page.setViewportSize({width,height:1000});await page.locator('.fi-page h2').first().scrollIntoViewIfNeeded();await page.waitForFunction(()=>document.documentElement.scrollWidth<=innerWidth+1&&document.querySelector('.fi-page').scrollWidth<=document.querySelector('.fi-page').clientWidth+1,undefined,{timeout:15000});check(role+' '+id+' fits '+width,await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1&&document.querySelector('.fi-page').scrollWidth<=document.querySelector('.fi-page').clientWidth+1));
+    if(width===1440||width===390)await page.screenshot({path:path.join(root,`qa-${role}-${id}-${width}.png`),fullPage:true});
+   }
+  }
+  await page.getByLabel('Chart appearance',{exact:true}).selectOption('dark');check(role+' dark analytical surface',await page.locator('.fi-page').evaluate(el=>getComputedStyle(el).color)==='rgb(237, 245, 245)');await page.screenshot({path:path.join(root,`qa-${role}-dark-390.png`),fullPage:true});await page.getByLabel('Chart appearance',{exact:true}).selectOption('light');check(role+' light analytical surface',await page.locator('.fi-page').evaluate(el=>getComputedStyle(el).color)==='rgb(20, 32, 31)');
+  await page.setViewportSize({width:1440,height:1000});const method=page.locator('.fi-method summary');await method.focus();await page.keyboard.press('Enter');check(role+' keyboard method disclosure',await page.locator('.fi-method').evaluate(el=>el.open));
+  await page.goto(`http://localhost:3000/dashboard/tasks/${role}`,{timeout:120000});await page.locator('.forge-studio-metrics').waitFor({timeout:180000});check(role+' original Studio preserved',await page.getByRole('heading',{name:role==='publisher'?'Publisher Studio':'Solver Studio',exact:true}).isVisible());check(role+' Studio intelligence entry',await page.getByRole('link',{name:'View skill and task intelligence',exact:true}).count()===1);await context.close();
+ }
+ check('No browser runtime errors',errors.length===0,errors);console.log(checks.length+' authenticated FORGE responsive assertions passed');
+}finally{await browser.close();}})().catch(e=>{console.error(e.message);process.exitCode=1});

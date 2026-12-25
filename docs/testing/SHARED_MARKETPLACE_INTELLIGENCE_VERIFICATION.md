@@ -101,3 +101,13 @@ Prompt03 RELAY reuses accepted collection and persistence unchanged. Separate Pr
 ### Prompt03 final executed acceptance — 25 December 2026
 
 Prompt03 completed RELAY Professional/Community consumers on unchanged shared persistence. Genuine browser auth/anonymous impressions/clicks/detail, linked CTR, self exclusion, refresh and contact passed;64 post-restart HTTP and3 owner-browser checks passed. No collector/schema/grant changes; runtime pool4 preserved, overlapping-browser pool pressure disclosed. Full evidence and exact lead walkthrough: RELAY_RESALE_INTELLIGENCE_VERIFICATION.md; sanitized counts/roles/health: evidence/relay-resale-intelligence.json.
+
+
+## FORGE Skill & Opportunity Intelligence — Prompt04 (25 December 2026)
+
+Prompt04 FORGE consumer reuses unchanged task visibility/click/detail infrastructure and accepted20261224172243. Publisher owner events and public solver/personal records remain separate. Supabase MCP connectivity restored and hosted history freshly read; Prompt03 earlier403 is historical, not a current migration blocker. Persistent task saves and visitor-linked proposal attribution remain unsupported without approved schema work. No fake event backfill or lifecycle write. [FORGE executed verification](FORGE_SKILL_AND_OPPORTUNITY_INTELLIGENCE_VERIFICATION.md); [consolidated RELAY/FORGE lead checklist](RELAY_FORGE_CONSOLIDATED_MANUAL_ACCEPTANCE.md).
+
+
+### Prompt04 final executed acceptance —25December2026
+
+Final Prompt04 targeted gates passed:104Python tests(54new/50focused existing),28C#policy assertions,86authenticated responsive,30isolated UI,6direct-link/history,16genuine engagement,20shared browser,48before/74after HTTP including26persisted-field comparisons,25shared GET regressions,2private-key and5post-restart browser/plot assertions. Final build123pages/typecheck/lint passed(5existing warnings); API0warnings/errors. New FORGE source-reader gate2 returns explicit503under overlap; pool4 and grants unchanged. Restored MCP confirms shared20261224172243; no migration/Git write/payment/business mutation. Task saves/attribution/workforce and sparse cohorts remain unavailable; Windows build/browser memory overlap recovered by guarded task-owned web restart. Services3000/5000/8000 left healthy. Lead28case consolidated RELAY/FORGE acceptance pending; Prompt05 not begun.

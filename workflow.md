@@ -1326,3 +1326,13 @@ Implemented model-separated RELAY resale intelligence through the existing autho
 ### Prompt03 final executed acceptance — 25 December 2026
 
 Prompt03 RELAY completed:41 Python/19 C#;94 real responsive/24 fixture UI/33 distinct genuine engagement assertions;48 pre-restart and64 post-restart HTTP;3 post-restart browser,14 read-only regressions,2 private-key checks. Final builds/typecheck/lint passed (5 existing lint warnings). No migration/Git write/payment. Restricted grants and15 listings/4 transactions preserved. Services3000/5000/8000 healthy and intentionally left running. Four-connection pool pressure under overlapping QA, fresh-history403, missing Community sold chronology, sparse cohorts and unavailable second active Professional shop remain explicit limits. Lead manual acceptance pending; see docs/testing/RELAY_RESALE_INTELLIGENCE_VERIFICATION.md and sanitized evidence.
+
+
+## FORGE Skill & Opportunity Intelligence — Prompt04 (25 December 2026)
+
+Baseline clean feature/relay-resale-intelligence HEAD3aee3e0 (lead committed Prompt03); no agent Git write. Prompt04 extends existing FORGE Publisher/Solver Studios with read-only skill/opportunity intelligence, independent audience/proposal semantics, strict budget cohorts, authoritative chronology and private personal compensation/ratings. Restored Supabase MCP and confirmed applied shared migration; no migration/grant/payment/lifecycle/account change. Current source/methods/academic traces: docs/data-science/FORGE_SKILL_AND_OPPORTUNITY_INTELLIGENCE.md. Executed targeted results and outstanding/lead acceptance: docs/testing/FORGE_SKILL_AND_OPPORTUNITY_INTELLIGENCE_VERIFICATION.md;28exact consolidated manual cases in docs/testing/RELAY_FORGE_CONSOLIDATED_MANUAL_ACCEPTANCE.md. Final executed counts/service state appended after persistence gates.
+
+
+### Prompt04 final executed acceptance —25December2026
+
+Final Prompt04 targeted gates passed:104Python tests(54new/50focused existing),28C#policy assertions,86authenticated responsive,30isolated UI,6direct-link/history,16genuine engagement,20shared browser,48before/74after HTTP including26persisted-field comparisons,25shared GET regressions,2private-key and5post-restart browser/plot assertions. Final build123pages/typecheck/lint passed(5existing warnings); API0warnings/errors. New FORGE source-reader gate2 returns explicit503under overlap; pool4 and grants unchanged. Restored MCP confirms shared20261224172243; no migration/Git write/payment/business mutation. Task saves/attribution/workforce and sparse cohorts remain unavailable; Windows build/browser memory overlap recovered by guarded task-owned web restart. Services3000/5000/8000 left healthy. Lead28case consolidated RELAY/FORGE acceptance pending; Prompt05 not begun.

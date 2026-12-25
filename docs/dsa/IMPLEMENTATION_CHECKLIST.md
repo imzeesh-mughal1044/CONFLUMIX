@@ -221,3 +221,8 @@ C# ingestion uses a dictionary for one public-eligibility lookup per distinct en
 ## Prompt03 RELAY resale intelligence - 25 December 2026
 
 RELAY uses parameterized PostgreSQL owner/filter/order operations with explicit caps, Python dictionaries/sets for ID membership/event grouping/transaction and proposal linkage, and Counter for retained saves. Per-thread proposal sort is bounded to200; total20000. Matrix category scans, library quantiles/histograms and browser response-local sort/search/page slicing are explicit, not claimed as new custom algorithms or unmeasured performance improvements. C# tests verify typed unit canonicalization, unknown exclusion and complete specification equality; HTTP tests verify bounded ownership/filter behavior and concurrent reads. See the RELAY methods and executed verification.
+
+
+## FORGE Skill & Opportunity Intelligence — Prompt04 (25 December 2026)
+
+Prompt04 actual FORGE DSA evidence: C# hash-set parameter membership and immutable ownership predicates; indexed parameterized SQL filtering/join/order with overflow sentinels; two-reader semaphore; Python dictionaries/sets/Counter for ID/key deduplication, grouping, pair linkage and frequency; bounded top-ten binary skill outer products; frontend scoped search/sort/pagination5/10/20. No artificial solver ranking/matching algorithm, predictive model or unmeasured complexity claim. [Academic and test traceability](../data-science/FORGE_SKILL_AND_OPPORTUNITY_INTELLIGENCE.md).

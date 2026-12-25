@@ -587,3 +587,13 @@ Inventory presentation follow-up: current sellable/reserved stock, selected-peri
 ### Prompt03 final executed acceptance — 25 December 2026
 
 Prompt03 final targeted checks passed:41 Python/19 C#,94 responsive,24 isolated UI,33 distinct real engagement assertions; persistence64 post-restart HTTP plus3 browser checks. Statistical methods/eligibility/source limits verified, genuine sparse cohorts remain unavailable. Lead manual acceptance pending; see ../testing/RELAY_RESALE_INTELLIGENCE_VERIFICATION.md. No production-capacity or live-money claim.
+
+
+## FORGE Skill & Opportunity Intelligence — Prompt04 (25 December 2026)
+
+Prompt04 implements TSM-02/03/07/08/09 and DS-04 consumer extensions through real Publisher/Solver Studio analytics, Pandas/NumPy statistics, structured skill frequencies/cross-tabs/co-occurrence, compatible budgets, proposal/linked-task progression, chronology, private participant compensation/ratings, privacy-suppressed geography and thresholded matrix/correlation. Existing FORGE statistical/proposal reports reused. Persistent saves, visitor-linked proposal conversion, available workforce and sufficiently populated genuine cohorts remain unavailable; never fabricated. [Academic definitions/functions/formulas/source/API/visual/minimum traceability](FORGE_SKILL_AND_OPPORTUNITY_INTELLIGENCE.md); [execution and consolidated manual checklist](../testing/FORGE_SKILL_AND_OPPORTUNITY_INTELLIGENCE_VERIFICATION.md).
+
+
+### Prompt04 final executed acceptance —25December2026
+
+Final Prompt04 targeted gates passed:104Python tests(54new/50focused existing),28C#policy assertions,86authenticated responsive,30isolated UI,6direct-link/history,16genuine engagement,20shared browser,48before/74after HTTP including26persisted-field comparisons,25shared GET regressions,2private-key and5post-restart browser/plot assertions. Final build123pages/typecheck/lint passed(5existing warnings); API0warnings/errors. New FORGE source-reader gate2 returns explicit503under overlap; pool4 and grants unchanged. Restored MCP confirms shared20261224172243; no migration/Git write/payment/business mutation. Task saves/attribution/workforce and sparse cohorts remain unavailable; Windows build/browser memory overlap recovered by guarded task-owned web restart. Services3000/5000/8000 left healthy. Lead28case consolidated RELAY/FORGE acceptance pending; Prompt05 not begun.

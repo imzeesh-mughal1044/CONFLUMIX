@@ -105,3 +105,8 @@ RELAY GET /api/seller/reuse/listings/intelligence and /api/account/reuse/listing
 ### Prompt03 final executed acceptance — 25 December 2026
 
 Prompt03 final acceptance: both RELAY model-specific owner contracts passed48 pre-restart and64 post-restart checks, including identity/saves/commercial snapshot equality, strict query validation, ownership isolation and3 concurrent reads/model. Browser refresh after restart passed. Missing/wrong private Python key401. No migration or privileged browser path; four-connection overlap-pressure and unavailable Community sold chronology remain explicit. See ../testing/RELAY_RESALE_INTELLIGENCE_VERIFICATION.md.
+
+
+## FORGE Skill & Opportunity Intelligence — Prompt04 (25 December 2026)
+
+FORGE v1 GET /api/tasks/analytics/intelligence: role publisher|solver; shared date/frequency plus taskId/category/skill/status/locationId/arrangement and solver-only mySkills. Strict duplicate/unknown/malformed inputs400, unauthenticated401, inactive403, foreign private task404, source/pressure503; private no-store. Server-bounded actor-selected read-only snapshot → existing private-key POST /v1/forge/skill-opportunity-intelligence. Role-specific audience/private-personal versus public opportunity output; raw visitor/applicant/proposal content/foreign money never returned. No shared collector/event/schema change. Source row caps and two-reader gate documented; no runtime pool expansion. [Full scope/source/null/error contracts](FORGE_SKILL_AND_OPPORTUNITY_INTELLIGENCE.md); [actual checks](../testing/FORGE_SKILL_AND_OPPORTUNITY_INTELLIGENCE_VERIFICATION.md).

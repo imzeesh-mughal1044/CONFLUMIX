@@ -90,6 +90,7 @@ public static class TaskAnalyticsEndpoints
         q.Parameters.Clear();GeographicScope.Bind(request.Query,q);q.CommandText=SkillAvailabilitySql.Replace("WHERE f.role='solver'","WHERE (@geo IS NULL OR f.location_id IN(SELECT id FROM ref.geo_descendants(@geo))) AND f.role='solver'",StringComparison.Ordinal);
         var availability=await Rows(q,ct);
         if(availability.Count>10000)return Results.Problem(statusCode:503,title:"Skill analytical dataset exceeds the supported bound");
+        await c.CloseAsync();
         return await Forward("/forge/insights",new {tasks=rows,availability},config,clients,ct);
     }
 
@@ -104,6 +105,7 @@ public static class TaskAnalyticsEndpoints
         }
         q.CommandText=ProposalRowsSql(taskId.HasValue);
         var rows=await Rows(q,ct);if(rows.Count>10000)return Results.Problem(statusCode:503,title:"Proposal analytical dataset exceeds the supported bound");
+        await c.CloseAsync();
         return await Forward("/forge/proposal-summary",new {proposals=rows,includeComparison=taskId.HasValue},config,clients,ct);
     }
 
@@ -123,6 +125,7 @@ public static class TaskAnalyticsEndpoints
             """,c);
         q.Parameters.AddWithValue("actor",actor.AccountId);q.Parameters.AddWithValue("publisher",role=="publisher");
         var rows=await Rows(q,ct);if(rows.Count>10000)return Results.Problem(statusCode:503,title:"Payment dataset exceeds supported bound");
+        await c.CloseAsync();
         return await Forward("/forge/payment-summary",new{assignments=rows},config,clients,ct);
     }
 

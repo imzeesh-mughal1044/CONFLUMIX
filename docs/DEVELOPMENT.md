@@ -423,3 +423,8 @@ Deployment templates are preparation only. Keep Database:UseTransactionPool=fals
 ## Academic deployment preparation checkpoint — 2026-12-22
 
 Local loopback development retained. Hosted API requires HTTPS/exact CORS/server-only analytics key and existing restricted session5432/TLS pool capped4; Python gets matching key only. Vercel Node24, Render assignedPORT, lifecycle disabled. See exact commands, hour/connection budgets and callback sources. [Guide/evidence](deployment/FINAL_DEPLOYMENT_GUIDE.md).
+
+
+## FORGE Skill & Opportunity Intelligence — Prompt04 (25 December 2026)
+
+FORGE intelligence needs no new dependency, migration or environment variable: reuse the existing API restricted connection/Analytics private key and Python ANALYTICS_API_KEY. Preserve pool4/session5432/TLS/reset behavior; new analytical source-reader cap2 returns503/Retry-After2 under overlap. Existing FORGE readers release DB before Python HTTP. Inspect ports/process ownership before any restart and reuse healthy services; leave3000/5000/8000 available for this lead acceptance. Source defaults for shared engagement remain disabled outside explicit existing environment activation. [Exact manual tests and service evidence](testing/FORGE_SKILL_AND_OPPORTUNITY_INTELLIGENCE_VERIFICATION.md).

@@ -647,3 +647,8 @@ Pricing presentation remains within `trove-commercial-page.tsx` and scoped `.tc-
 ## Prompt03 RELAY resale intelligence - 25 December 2026
 
 `ReuseResaleIntelligenceEndpoints.cs` is the bounded RELAY read adapter. `services/analytics/src/reuse_resale.py` consumes existing shared events and owned domain records. The existing seller analytics route now renders `components/reuse/reuse-resale-intelligence.tsx` with scoped CSS and typed `services/reuse-resale-intelligence.ts`; Community adds `/account/reuse/listings/analytics`. Existing Professional reports/benchmark/draft/media boundaries remain. Focused tests are under tests/backend/RelayResale.Tests, relay_resale_readonly.py and tests/frontend/relay-resale-*. No dependency or migration added.
+
+
+## FORGE Skill & Opportunity Intelligence — Prompt04 (25 December 2026)
+
+Added Publisher/Solver analytics route adapters under apps/web/src/app/dashboard/tasks/{publisher,solver}/analytics, scoped components/tasks/forge-intelligence-page.tsx/CSS and services/forge-intelligence.ts. API ForgeIntelligenceEndpoints.cs feeds protected Python forge_intelligence.py; existing FORGE reports remain. Focused tests live in tests/backend/ForgeIntelligence.Tests, forge_intelligence_readonly.py, forge_shared_regression.py and tests/frontend/forge-intelligence-*. Statistical EDA is fixture-only. No migration/dependency change. [Methods](data-science/FORGE_SKILL_AND_OPPORTUNITY_INTELLIGENCE.md); [executed verification/manual acceptance](testing/FORGE_SKILL_AND_OPPORTUNITY_INTELLIGENCE_VERIFICATION.md).

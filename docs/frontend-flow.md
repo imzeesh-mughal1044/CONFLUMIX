@@ -755,3 +755,8 @@ TROVE inventory stock overview now uses responsive five-row pages with search an
 ## Prompt03 RELAY resale intelligence - 25 December 2026
 
 Shop Manager -> RELAY -> Seller Analytics -> Audience & Engagement; My Listings -> Listing Engagement for ordinary Community owners. Shared reporting controls and `useIntelligence` abort/sequence guards feed compact searchable/sortable 5/10/20 rows and owned listing drill-down. Mobile has a labeled section selector. Existing Professional Reports retains its separate legacy filters/metrics. Price Intelligence links to the existing exact-default benchmark, including owned drafts. No community checkout, offers, revenue or Professional eligibility is introduced. The source diagram remains browser -> authenticated ASP.NET -> private Python -> aggregate Recharts rendering.
+
+
+## FORGE Skill & Opportunity Intelligence — Prompt04 (25 December 2026)
+
+Publisher Studio → Audience & Engagement → /dashboard/tasks/publisher/analytics?section=audience; Solver Studio → Opportunity Intelligence → /dashboard/tasks/solver/analytics?section=opportunities. Existing operational/proposal/review/workroom/HAVEN navigation remains. Individual owned taskId drill-down uses backend authorization. Shared cancellation/sequence guards feed all charts from one selected snapshot; mobile section selector,5/10/20rows and local light/dark/system analytical surfaces are scoped to FORGE. No business-write handler or global theme rewrite. [Exact consolidated lead tests](testing/RELAY_FORGE_CONSOLIDATED_MANUAL_ACCEPTANCE.md).

@@ -6,6 +6,7 @@ from pydantic import BaseModel, Field
 from .publisher import publisher_summary
 from .discovery import DiscoverySummaryRequest, discovery_summary
 from .forge_insights import insights, proposal_summary
+from .forge_intelligence import ForgeIntelligenceRequest, analyze_forge_intelligence
 from .forge_payments import payment_summary
 from .haven import HavenDashboardRequest, dashboard as haven_dashboard
 from .haven_needs import NeedSummaryRequest, NeedProgressRequest, need_progress, need_summary
@@ -212,3 +213,8 @@ def summarize_public_mode(payload: PublicInsightsRequest) -> dict:
 @app.post("/v1/haven/forge-analysis")
 def analyze_forge_contributions(payload: ForgeContributionRequest) -> dict:
     return forge_contributions(payload)
+
+
+@app.post("/v1/forge/skill-opportunity-intelligence")
+def forge_skill_opportunity_intelligence(payload: ForgeIntelligenceRequest) -> dict:
+    return analyze_forge_intelligence(payload)
