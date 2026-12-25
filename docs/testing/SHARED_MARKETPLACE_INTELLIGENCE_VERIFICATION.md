@@ -87,3 +87,27 @@ Targeted reproduction, only when needed: `dotnet run --project tests/backend/Mar
 **Prompt01 targeted acceptance is complete and Prompt02 is ready.** Consume the applied event store, owner aggregate contract, shared statistics/insights/controls/charts and existing real TROVE business sources. Genuine owner-summary/self-exclusion is now covered across all six marketplace facets, with the HAVEN organization owner supplement. Prompt02 was not started as part of this task. Existing legacy RELAY daily views stay a separate historical series; shared activation disables its old detail writer. Do not install another collector/store or call views sales. Detailed marketplace dashboards/conversion adapters belong to Prompts02–05; no shared owner chart page was added in Prompt01.
 
 Remaining limits: genuine OS-background-tab acceptance is still unverified (prior headless scheduler visibility simulation is recorded separately); no full five-width authenticated marketplace redesign acceptance or hosted load/deployment test is claimed. The90day raw-retention target has no approved deletion/aggregation job; approve maintenance before sustained collection. Local logs recorded intermittent remote database connection resets in the existing HAVEN matching worker; health and targeted shared endpoints passed afterward, but that log does not prove fresh matching. Browser telemetry is bounded/best-effort under outages/storage denial and is not exact-human or bot detection. Signed-out owners remain unidentifiable. Lifecycle transitions, payments, fulfillment and historical data remain unchanged by this assignment.
+
+## Prompt02 consumer follow-up — 25 December 2026
+
+TROVE now consumes the foundation through its own authorized commercial adapter. Live follow-up identified fresh-context impression-ID aliasing after server deduplication; the prospective ingestion fix resolves a canonical same-entity/visitor/source/window impression, retains later independent clicks and leaves existing event history unchanged. Actual production INSERT rollback tests:10 pass, zero fixtures retained. No migration or permission change. Shared Python default contract remains compatible with optional CTR percentage-point/unique comparisons and a computation-only temporal opt-out. [Consumer evidence and exact coverage](TROVE_COMMERCIAL_INTELLIGENCE_VERIFICATION.md).
+
+
+## Prompt03 RELAY resale intelligence - 25 December 2026
+
+Prompt03 RELAY reuses accepted collection and persistence unchanged. Separate Professional and Community owner readers supply aggregate and per-listing intelligence without merging legacy daily events. No event store, migration replay, grant change or historical backfill. Current scoped tests, genuine browser acceptance, restrictions and service state are recorded in RELAY_RESALE_INTELLIGENCE_VERIFICATION.md.
+
+
+### Prompt03 final executed acceptance — 25 December 2026
+
+Prompt03 completed RELAY Professional/Community consumers on unchanged shared persistence. Genuine browser auth/anonymous impressions/clicks/detail, linked CTR, self exclusion, refresh and contact passed;64 post-restart HTTP and3 owner-browser checks passed. No collector/schema/grant changes; runtime pool4 preserved, overlapping-browser pool pressure disclosed. Full evidence and exact lead walkthrough: RELAY_RESALE_INTELLIGENCE_VERIFICATION.md; sanitized counts/roles/health: evidence/relay-resale-intelligence.json.
+
+
+## FORGE Skill & Opportunity Intelligence — Prompt04 (25 December 2026)
+
+Prompt04 FORGE consumer reuses unchanged task visibility/click/detail infrastructure and accepted20261224172243. Publisher owner events and public solver/personal records remain separate. Supabase MCP connectivity restored and hosted history freshly read; Prompt03 earlier403 is historical, not a current migration blocker. Persistent task saves and visitor-linked proposal attribution remain unsupported without approved schema work. No fake event backfill or lifecycle write. [FORGE executed verification](FORGE_SKILL_AND_OPPORTUNITY_INTELLIGENCE_VERIFICATION.md); [consolidated RELAY/FORGE lead checklist](RELAY_FORGE_CONSOLIDATED_MANUAL_ACCEPTANCE.md).
+
+
+### Prompt04 final executed acceptance —25December2026
+
+Final Prompt04 targeted gates passed:104Python tests(54new/50focused existing),28C#policy assertions,86authenticated responsive,30isolated UI,6direct-link/history,16genuine engagement,20shared browser,48before/74after HTTP including26persisted-field comparisons,25shared GET regressions,2private-key and5post-restart browser/plot assertions. Final build123pages/typecheck/lint passed(5existing warnings); API0warnings/errors. New FORGE source-reader gate2 returns explicit503under overlap; pool4 and grants unchanged. Restored MCP confirms shared20261224172243; no migration/Git write/payment/business mutation. Task saves/attribution/workforce and sparse cohorts remain unavailable; Windows build/browser memory overlap recovered by guarded task-owned web restart. Services3000/5000/8000 left healthy. Lead28case consolidated RELAY/FORGE acceptance pending; Prompt05 not begun.

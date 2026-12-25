@@ -243,7 +243,7 @@ public static class ReuseBenchmarkEndpoints
             using var timeout = CancellationTokenSource.CreateLinkedTokenSource(ct);
             timeout.CancelAfter(TimeSpan.FromSeconds(5));
             using var response = await clients.CreateClient(ProductionDeployment.AnalyticsClient).PostAsJsonAsync(new Uri(uri, "/v1/reuse/price-benchmark"),
-                new { askingPrice = asking, source, observations, historyObservations }, timeout.Token);
+                new { askingPrice = asking, source, controlledModel = scope != "brand", observations, historyObservations }, timeout.Token);
             if (!response.IsSuccessStatusCode) return Results.StatusCode(503);
             var analysis = await response.Content.ReadFromJsonAsync<JsonElement>(cancellationToken: timeout.Token);
             return Results.Ok(new { source, scope, conditionFilter, locationFilter, days = int.Parse(daysText), population = source == "completed" ? "Professional completed settled per-item merchandise" : personal ? "Community active per-item asking prices" : "Professional active per-item asking prices",

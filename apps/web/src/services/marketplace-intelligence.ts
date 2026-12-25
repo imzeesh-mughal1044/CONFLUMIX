@@ -9,6 +9,8 @@ export type EntityIntelligence = { status: "available" | "zero_activity";
   period: { start: string; endExclusive: string; timezone: "Asia/Karachi"; incomplete: boolean; collectionStartedAt: string; comparisonAvailable: boolean };
   totals: Record<"impression" | "listing_click" | "detail_view" | "contact_initiation", number>;
   associatedClicks: number; ctr: AnalyticalValue; uniqueIdentifiableViewers: number; viewerDefinition: string;
+  ctrComparison?: {status:string;absolute:number|null;percentage:null;unit:"percentage_points"};
+  uniqueComparison?: {status:string;absolute:number|null;percentage:number|null};
   comparison: Record<string, { status: string; absolute: number | null; percentage: number | null }>;
   sources: { groups: { label: string; count: number; percentage: number; cumulativePercentage: number }[] };
   timeSeries: { timezone: string; points: TrendPoint[]; heatmap: { day: number; hour: number; count: number }[] };

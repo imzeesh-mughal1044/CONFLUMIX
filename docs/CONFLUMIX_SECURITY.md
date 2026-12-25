@@ -1959,3 +1959,27 @@ Fresh restricted64/read58/cart7/media9 checks pass for the documented subset. Pr
 ## Academic deployment preparation checkpoint — 2026-12-22
 
 Next16.5.3, vulnerablexlsx removal and unzipper0.12.5/cross-spawn7.1.1 patches remove reported npm high/critical findings;14 moderate remain documented. Key isolation/redirect/config tests pass. No role/grant/RLS/migration/TLS relaxation or record write. Containers/hosted acceptance and account quotas remain gates. [Guide/evidence](deployment/PREPARATION_CHECKS.md).
+
+
+## Shared intelligence security checkpoint — 24 December 2026
+
+Shared ingestion validates bounded event/entity/source/timestamps; derives account from existing JWT and mode from server entity mapping; excludes authenticated self visits and refuses invalid-bearer anonymous fallback. Private source/owner checks precede aggregates; owner responses omit visitor IDs. Anonymous30dayfirst-party IDs are not humans and cannot recognize signed-out owners; no fingerprint/IP analytics/location collection. Browser queue drops on account change, retries are bounded/stable, source failure remains unavailable. Approved migration20261224172243 is applied with API SELECT/INSERT on new private objects only; no runtime attributes/default/Storage/browser grants changed. Existing authenticated Python middleware and named key client reused.22real restricted-role rollback assertions, real-JWT two-account isolation,18browser flows,36database identity/dedup/owner checks, concurrency/retry and API-restart checks passed. No artificial fixture activity remains. HAVEN organization-owner acceptance now passes9genuine manual checks on the correct owned need; the earlier two-account gap is resolved, without saving owner credentials or altering membership/ownership. Raw-retention maintenance and real OS-background-tab acceptance remain separate limitations. [Security/acceptance evidence](testing/SHARED_MARKETPLACE_INTELLIGENCE_VERIFICATION.md).
+
+## TROVE intelligence reader — 25 December 2026
+
+The commercial-intelligence route is seller/store-authorized and read-only, forwarding bounded private sources only to the existing authenticated Python service. Competitor inputs are eligible public asking-price/specification observations only; no competitor identity/performance is returned. No RLS/grant/TLS/CORS/key-placement change. [Boundary and actual verification](testing/TROVE_COMMERCIAL_INTELLIGENCE_VERIFICATION.md).
+
+
+## Prompt03 RELAY resale intelligence - 25 December 2026
+
+The RELAY reader reuses active-account/Professional participation-store-category authorization. Listing and commercial predicates use resolved owners; cross-model or foreign IDs fail404 and ineligible professional accounts403. Duplicate/unknown/invalid filters fail400. SQL is parameterized and bounded; transactions are read-only and released before authenticated private Python calls. No visitors, buyers, messages, contacts, private addresses or provider references return. Hosted existing constraints/indexes/default ACLs/Storage policies and restricted grants were inspected read-only. MCP was unavailable and WSL migration list failed403 missing database_write; no permission bypass, DDL, migration replay or role change. No new browser/Python data access. Full executed evidence and limits are in the RELAY verification report.
+
+
+## FORGE Skill & Opportunity Intelligence — Prompt04 (25 December 2026)
+
+FORGE intelligence uses JWT-derived publisher/task ownership and solver participant predicates; no userId request binding. Solver marketplace output excludes private participant tasks and foreign engagement/compensation/messages/identities. Received ratings require the completed participant pair. Private/no-store output, bounded sources, parameterized SQL, explicit503 pressure and private Python key authentication; no browser table grants or Python DB credential. Supabase MCP history/schema/default ACL/Storage policies inspected; accepted20261224172243 confirmed; no migration, grants or privileged bypass. Existing four-connection pool retained. [Evidence and remaining limits](testing/FORGE_SKILL_AND_OPPORTUNITY_INTELLIGENCE_VERIFICATION.md).
+
+
+## Semantic FORGE/main merge reconciliation — 25 December 2026
+
+Reviewed and resolved 25 files / 30 hunks while preserving Prompt01–04, shared contracts, private ownership boundaries, two-reader FORGE backpressure, connection release and existing HAVEN. No migration, grant, credential, payment, deployment or Git write operation. Earlier reports and the 28-case RELAY/FORGE manual checklist remain preserved; lead sign-off remains pending. [Complete semantic inventory, fresh verification, limitations and merge handover](testing/FORGE_MAIN_MERGE_RESOLUTION_20261225.md). Runtime overlap acceptance remains limited by observed four-connection pool exhaustion; the linked handover distinguishes passed, partial, failed and unavailable checks.

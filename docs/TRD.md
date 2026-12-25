@@ -2445,3 +2445,8 @@ HAVEN Task 2 technical checkpoint: additive private claim/allocation/financial-p
 ## Shared intelligence technical checkpoint — 24 December 2026
 
 The shared foundation reuses HTTPS Next→ASP.NET→private PostgreSQL and the existing authenticated named ASP.NET→FastAPI client. New optional browsing batch/owner-summary contracts and Pandas/NumPy calculations are documented in [integration contracts](data-science/MARKETPLACE_INTELLIGENCE_INTEGRATION_CONTRACTS.md). No Python DB credentials, additional analytics provider/chart library/service or deployment change. Approved migration20261224172243 is applied after hosted preflight; local collection enabled after restricted-role verification, source defaultserverflagfalse. Actual browser/identity/owner/concurrency/restart evidence and remaining limits are in [verification](testing/SHARED_MARKETPLACE_INTELLIGENCE_VERIFICATION.md).
+
+
+## FORGE Skill & Opportunity Intelligence — Prompt04 (25 December 2026)
+
+Implemented read-only FORGE Skill & Opportunity Intelligence extends current Studios via an authenticated bounded snapshot gateway and protected Python computation, with explicit public-versus-personal populations and shared React charts. Existing FORGE analytical SQL connections now release before Python waits; no shared pool/topology, business lifecycle, DB schema or payment contract change. [Methods/technical contracts](data-science/FORGE_SKILL_AND_OPPORTUNITY_INTELLIGENCE.md); [verification and manual acceptance](testing/FORGE_SKILL_AND_OPPORTUNITY_INTELLIGENCE_VERIFICATION.md).

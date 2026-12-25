@@ -11,6 +11,7 @@ var options = new NpgsqlConnectionStringBuilder(original) { MaxPoolSize = 2, Min
     NoResetOnClose = false, ApplicationName = "CONFLUMIX.Intelligence.RollbackAcceptance", MaxAutoPrepare = 0 };
 await using var data = NpgsqlDataSource.Create(options.ConnectionString);
 if (args.Contains("--verify-browser")) { await BrowserAcceptance.Verify(data); return; }
+if (args.Contains("--canonical-attribution")) { await CanonicalAttribution.Run(data); return; }
 var checks = new List<string>();
 void Check(bool condition, string name) { if (!condition) throw new Exception(name); checks.Add(name); }
 async Task<object?> Scalar(NpgsqlConnection c, NpgsqlTransaction? tx, string sql) {

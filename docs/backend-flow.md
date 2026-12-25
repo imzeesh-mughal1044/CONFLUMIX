@@ -616,3 +616,27 @@ Merged transaction-pool override restored to false: existing restricted API uses
 ## Academic deployment preparation checkpoint — 2026-12-22
 
 All15 analytical gateway call sites use one named HTTP client with a server-only key and redirects disabled. Python HTTPS denies all routes excepthealth without the key; authorized JSON calculations/database predicates unchanged. Production URL/CORS/lifecycle/TLS/session checks fail closed. [Guide/evidence](deployment/FINAL_DEPLOYMENT_GUIDE.md).
+
+
+## Shared intelligence foundation — 24 December 2026
+
+Optional anonymous/validated JWT browsing batches go through bounded validation, server-derived entity/mode/public eligibility, authenticated-owner exclusion and prospective private persistence. Client success claims/identities are refused. Owner-only entity summary selects at most20000events including the prior equivalent period, releases DB connection, then uses the existing named authenticated API→Python client. Python returns aggregates only; no DB credentials or browser-facing Python integration. Approved migration20261224172243 is applied after hosted history/schema/default/Storage review. Local server-only `Intelligence__EngagementEnabled=true` enables verified persistence; checked-in false defaults still fail unavailable elsewhere until explicitly activated. [API/consumer contracts](data-science/MARKETPLACE_INTELLIGENCE_INTEGRATION_CONTRACTS.md), [verification](testing/SHARED_MARKETPLACE_INTELLIGENCE_VERIFICATION.md). Existing domain conversions, pool/TLS/CORS/media/lifecycle settings remain intact.
+
+## TROVE Prompt02 — 25 December 2026
+
+GET /api/seller/trove/intelligence reuses active seller/store authorization and checks supplied product ownership. Parameterized repeatable-read READ ONLY extraction uses existing tables and bounded sentinels; DB lease closes before authenticated /v1/trove/commercial-intelligence. Python produces aggregate-only audience, pricing, revenue/ABC, listing-age/coverage, category and suppressed listing-geography results. No business/financial command, migration or privilege expansion. [Definitions/security/limits](data-science/TROVE_COMMERCIAL_INTELLIGENCE.md).
+
+
+## Prompt03 RELAY resale intelligence - 25 December 2026
+
+GET /api/{seller|account}/reuse/listings/intelligence derives the authorized model/owner, checks listing ownership and filters, extracts bounded repeatable-read READ ONLY sources, releases its connection, then calls authenticated POST /v1/reuse/resale-intelligence. Community never reads commerce sources; Python rejects such input. C# uses existing typed-unit canonicalization for condition cohorts and the enhanced benchmark. Shared qualified events and legacy daily authenticated events remain separate; collection, financial eligibility, missing sold chronology and privacy definitions are explicit.
+
+
+## FORGE Skill & Opportunity Intelligence — Prompt04 (25 December 2026)
+
+GET /api/tasks/analytics/intelligence authenticates active accounts, selects publisher-owned versus public solver/own participant records, validates bounded filters, and materializes a READ ONLY repeatable-read snapshot. Two concurrent source readers; additional requests503/Retry-After2. Bounds reject complete-source overflow rather than returning partial200. SQL connections dispose before protected POST /v1/forge/skill-opportunity-intelligence; Python receives no DB credential. Existing FORGE marketplace/proposal/payment/publisher-summary handlers now close connections before unchanged Python waits. Runtime pool4/credentials/topology unchanged. [Contracts](data-science/FORGE_SKILL_AND_OPPORTUNITY_INTELLIGENCE.md).
+
+
+## Semantic FORGE/main merge reconciliation — 25 December 2026
+
+Reviewed and resolved 25 files / 30 hunks while preserving Prompt01–04, shared contracts, private ownership boundaries, two-reader FORGE backpressure, connection release and existing HAVEN. No migration, grant, credential, payment, deployment or Git write operation. Earlier reports and the 28-case RELAY/FORGE manual checklist remain preserved; lead sign-off remains pending. [Complete semantic inventory, fresh verification, limitations and merge handover](testing/FORGE_MAIN_MERGE_RESOLUTION_20261225.md). Runtime overlap acceptance remains limited by observed four-connection pool exhaustion; the linked handover distinguishes passed, partial, failed and unavailable checks.

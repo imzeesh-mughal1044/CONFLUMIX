@@ -285,6 +285,7 @@ app.MapTaskProposalEndpoints();
 app.MapTaskExecutionEndpoints();
 app.MapForgePaymentEndpoints();
 app.MapTaskAnalyticsEndpoints();
+app.MapForgeIntelligenceEndpoints();
 
 app.Run();
 
