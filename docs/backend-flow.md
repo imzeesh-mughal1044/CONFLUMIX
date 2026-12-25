@@ -616,17 +616,3 @@ Merged transaction-pool override restored to false: existing restricted API uses
 ## Academic deployment preparation checkpoint — 2026-12-22
 
 All15 analytical gateway call sites use one named HTTP client with a server-only key and redirects disabled. Python HTTPS denies all routes excepthealth without the key; authorized JSON calculations/database predicates unchanged. Production URL/CORS/lifecycle/TLS/session checks fail closed. [Guide/evidence](deployment/FINAL_DEPLOYMENT_GUIDE.md).
-
-
-## Shared intelligence foundation — 24 December 2026
-
-Optional anonymous/validated JWT browsing batches go through bounded validation, server-derived entity/mode/public eligibility, authenticated-owner exclusion and prospective private persistence. Client success claims/identities are refused. Owner-only entity summary selects at most20000events including the prior equivalent period, releases DB connection, then uses the existing named authenticated API→Python client. Python returns aggregates only; no DB credentials or browser-facing Python integration. Approved migration20261224172243 is applied after hosted history/schema/default/Storage review. Local server-only `Intelligence__EngagementEnabled=true` enables verified persistence; checked-in false defaults still fail unavailable elsewhere until explicitly activated. [API/consumer contracts](data-science/MARKETPLACE_INTELLIGENCE_INTEGRATION_CONTRACTS.md), [verification](testing/SHARED_MARKETPLACE_INTELLIGENCE_VERIFICATION.md). Existing domain conversions, pool/TLS/CORS/media/lifecycle settings remain intact.
-
-## TROVE Prompt02 — 25 December 2026
-
-GET /api/seller/trove/intelligence reuses active seller/store authorization and checks supplied product ownership. Parameterized repeatable-read READ ONLY extraction uses existing tables and bounded sentinels; DB lease closes before authenticated /v1/trove/commercial-intelligence. Python produces aggregate-only audience, pricing, revenue/ABC, listing-age/coverage, category and suppressed listing-geography results. No business/financial command, migration or privilege expansion. [Definitions/security/limits](data-science/TROVE_COMMERCIAL_INTELLIGENCE.md).
-
-
-## Prompt03 RELAY resale intelligence - 25 December 2026
-
-GET /api/{seller|account}/reuse/listings/intelligence derives the authorized model/owner, checks listing ownership and filters, extracts bounded repeatable-read READ ONLY sources, releases its connection, then calls authenticated POST /v1/reuse/resale-intelligence. Community never reads commerce sources; Python rejects such input. C# uses existing typed-unit canonicalization for condition cohorts and the enhanced benchmark. Shared qualified events and legacy daily authenticated events remain separate; collection, financial eligibility, missing sold chronology and privacy definitions are explicit.

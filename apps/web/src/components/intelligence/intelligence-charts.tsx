@@ -2,7 +2,7 @@
 
 import { useId, type ReactNode } from "react";
 import { Bar, BarChart, CartesianGrid, ComposedChart, Legend, Line, LineChart,
-  ResponsiveContainer, Scatter, ScatterChart, Tooltip, Treemap, XAxis, YAxis, ZAxis, ReferenceLine,
+  ResponsiveContainer, Scatter, ScatterChart, Tooltip, Treemap, XAxis, YAxis, ZAxis,
   Sankey, type SankeyNodeProps } from "recharts";
 import "./intelligence.css";
 
@@ -41,7 +41,7 @@ export type TrendPoint = { label: string; count: number | null; rollingAverage?:
 export function TrendChart({ points, ...context }: ChartContext & { points: TrendPoint[] }) {
   return <ChartFrame {...context} rows={points.map(p => ({ Period: p.label, Observations: p.count, "Rolling average": p.rollingAverage ?? null, "Previous period": p.previous ?? null }))}>
     <ResponsiveContainer width="100%" height={260} minWidth={0}><LineChart data={points.slice(0, 366)} accessibilityLayer>
-      {grid}<XAxis dataKey="label" minTickGap={32} /><YAxis allowDecimals={false} domain={[0, "auto"]} /><Tooltip formatter={v=>typeof v==="number"?v.toLocaleString("en-PK",{maximumFractionDigits:2}):String(v??"Unavailable")} contentStyle={{maxWidth:220,whiteSpace:"normal",overflowWrap:"anywhere"}}/><Legend />
+      {grid}<XAxis dataKey="label" minTickGap={32} /><YAxis allowDecimals={false} domain={[0, "auto"]} /><Tooltip /><Legend />
       <Line dataKey="count" name="Observed activity" stroke={colors[0]} connectNulls={false} isAnimationActive={false}/>
       <Line dataKey="rollingAverage" name="Rolling average" stroke={colors[1]} dot={false} connectNulls={false} isAnimationActive={false}/>
       <Line dataKey="previous" name="Previous equivalent period" stroke={colors[2]} strokeDasharray="5 4" dot={false} connectNulls={false} isAnimationActive={false}/>
@@ -84,18 +84,16 @@ export function HierarchyChart({ nodes, ...context }: ChartContext & { nodes: { 
   </ChartFrame>;
 }
 
-export function PerformanceMatrix({ points, xLabel, yLabel, thresholds, onSelect, medians, ...context }: ChartContext & {
+export function PerformanceMatrix({ points, xLabel, yLabel, thresholds, ...context }: ChartContext & {
   points: { label: string; x: number; y: number; size?: number; segment?: string }[];
-  xLabel: string; yLabel: string; thresholds: string; onSelect?: (label: string) => void; medians?: {x:number;y:number} }) {
+  xLabel: string; yLabel: string; thresholds: string }) {
   return <ChartFrame {...context} methodology={thresholds} rows={points.map(p => ({ Listing: p.label, [xLabel]: p.x, [yLabel]: p.y, Size: p.size ?? null, Classification: p.segment ?? "Unclassified" }))}>
     <ResponsiveContainer width="100%" height={280} minWidth={0}><ScatterChart accessibilityLayer margin={{ bottom: 20, left: 12, right: 16 }}>
       {grid}<XAxis type="number" dataKey="x" name={xLabel} label={{ value: xLabel, position: "bottom" }}/>
-      <YAxis type="number" dataKey="y" name={yLabel} width={65} label={{ value: yLabel, angle: -90, position: "insideLeft", style:{fontSize:12} }}/>
-      {medians && <><ReferenceLine x={medians.x} stroke={colors[2]} strokeDasharray="5 4"/><ReferenceLine y={medians.y} stroke={colors[2]} strokeDasharray="5 4"/></>}
-      <ZAxis type="number" dataKey="size" range={[40, 250]} name="Observation size"/><Tooltip cursor={{ strokeDasharray: "3 3" }} content={({payload})=>{const point=payload?.[0]?.payload as {label:string;x:number;y:number;segment?:string}|undefined;return point?<div className="intelligence-point-tooltip" style={{background:"white",padding:12,border:"1px solid var(--border)"}}><strong>{point.label}</strong><p>{xLabel}: {point.x}</p><p>{yLabel}: {point.y.toFixed(2)}</p><p>{point.segment}</p></div>:null;}}/>
-      <Scatter name="Listings" data={points.slice(0, 200).map(p => ({ ...p, size: p.size ?? 1 }))} fill={colors[0]} isAnimationActive={false} onClick={point=>{const p=point as unknown as {label?:string;payload?:{label?:string}};const label=p.label??p.payload?.label;if(label)onSelect?.(label);}}/>
+      <YAxis type="number" dataKey="y" name={yLabel} width={65} label={{ value: yLabel, angle: -90, position: "insideLeft" }}/>
+      <ZAxis type="number" dataKey="size" range={[40, 250]} name="Observation size"/><Tooltip cursor={{ strokeDasharray: "3 3" }}/>
+      <Scatter name="Listings" data={points.slice(0, 200).map(p => ({ ...p, size: p.size ?? 1 }))} fill={colors[0]} isAnimationActive={false}/>
     </ScatterChart></ResponsiveContainer>
-    {onSelect && <div aria-label="Product performance drill-down">{points.slice(0,200).map((point,index)=><button type="button" key={`${point.label}-${index}`} onClick={()=>onSelect(point.label)}>{point.label} · {point.segment}</button>)}</div>}
   </ChartFrame>;
 }
 

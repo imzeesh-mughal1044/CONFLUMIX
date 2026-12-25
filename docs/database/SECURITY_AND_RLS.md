@@ -217,7 +217,3 @@ All 53 conflicted file contents are reconciled with shared-account main changes 
 ## Shared intelligence persistence — 24 December 2026 (applied)
 
 Migration20261224172243 was approved, reviewed against actual hosted history/schema/default privileges/Storage and applied through MCP. New event/collection tables are private, RLS-enabled, explicitly denied to browser/default/service/analytics roles, with only per-object SELECT/INSERT for the existing restricted API login. No global/default privilege, runtime role attribute, existing table or Storage policy change. Effective grants and real runtime insert/denied update/delete/concurrency were verified with rollback-only fixtures. API resolves eligibility/ownership and returns aggregate JSON only; actual two-account isolation, stored identity, owner self-exclusion and invalid-event rejection passed. [Exact proposal](migrations/SHARED_MARKETPLACE_ENGAGEMENT_PENDING.sql), [actual security coverage and remaining gates](../testing/SHARED_MARKETPLACE_INTELLIGENCE_VERIFICATION.md).
-
-## TROVE Prompt02 reader — 25 December 2026
-
-No schema or grant changes. Hosted history still ends with approved 20261224172243 shared engagement. Only existing API SELECT/INSERT grants remain on that event table; browser roles remain denied. New commercial extraction is explicitly read-only, store-scoped, and never returns raw audience keys. [Actual access checks/coverage](../testing/TROVE_COMMERCIAL_INTELLIGENCE_VERIFICATION.md).
