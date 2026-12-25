@@ -17,6 +17,7 @@ const nav: Record<Mode, Group[]> = {
     { label: "Orders & Customers", items: [{ label: "TROVE Orders", href: "/dashboard/new-products/orders", icon: "package", badge: true }, { label: "Customer Feedback", href: "/dashboard/new-products/reviews", icon: "heart" }, { label: "Returns & Insights", href: "/dashboard/new-products/returns", icon: "heart" }] },
     { label: "HAVEN Contributions", items: [{label:"Manage Contributions",href:"/dashboard/new-products/haven",icon:"heart"}] },
     { label: "Marketing", items: [{ label: "Promotions", href: "/dashboard/new-products/promotions", icon: "spark" }] },
+    { label: "Analytics", items: [{ label: "TROVE Analytics", href: "/dashboard/new-products/analytics", icon: "spark" }, { label: "Audience & Engagement", href: "/dashboard/new-products/analytics?section=audience", icon: "arrow" }] },
     { label: "Operations", items: [{ label: "Bulk Operations", href: "/dashboard/new-products/bulk-preview", icon: "arrow" }, { label: "Operation History", href: "/dashboard/new-products/activity", icon: "arrow" }] },
     { label: "Store", items: [{ label: "TROVE Shop Sections", href: "/dashboard/new-products/sections", icon: "package" }, { label: "Shipping & Fulfillment", href: "/dashboard/new-products/shipping", icon: "arrow" }, { label: "Store / Profile Settings", href: "/dashboard/seller-center/setup", icon: "user" }, { label: "Category & Attribute Settings", href: "/dashboard/seller-center/new-products/categories", icon: "package" }] },
   ],
@@ -58,7 +59,8 @@ export function SellerSidebar({ marketplace }: { marketplace: Mode }) {
     return () => { active = false; window.clearInterval(timer); window.removeEventListener("focus", refresh); };
   }, [marketplace]);
   const active = (href: string) => {
-    const path = href.split("#")[0];
+    const path = href.split("#")[0].split("?")[0];
+    if (href.includes("?")) return false; // Exact section state is shown in the analytical navigation.
     if (marketplace === "reuse" && path === "/dashboard/reuse") {
       if (href.includes("#")) return pathname === path && fragment === "#reuse-shop-configuration";
       return pathname === path && fragment !== "#reuse-shop-configuration";

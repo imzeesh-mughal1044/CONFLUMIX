@@ -228,3 +228,7 @@ Participant-scoped handover, partial receipt, net stock release and descriptive 
 ## Shared/HAVEN content reconciliation - 2026-12-20
 
 Both branch histories are preserved above. Later applied-migration evidence supersedes historical pending notes. Lifecycle mutations remain disabled; authenticated mutation acceptance is still pending. Current reconciliation and exact verification: [merge verification](testing/SHARED_HAVEN_MERGE_RESOLUTION_20261220.md).
+
+## TROVE Prompt02 — 25 December 2026
+
+Actual operations: indexed product/store and entity/time source selection in parameterized C# SQL; GUID/date/enum/range validation; bounded overflow sentinels O(n) extraction; dictionary ID dedup and grouped counting O(n) expected; Decimal largest-remainder order-discount allocation O(k log k) per order; revenue ranking/ABC O(p log p); category median threshold segmentation and exact specification signatures; client search/sort/pagination over authorized rows. No artificial ranking, clustering, graph or predictive algorithm. Source, thresholds and actual tests: [commercial methods](data-science/TROVE_COMMERCIAL_INTELLIGENCE.md), [verification](testing/TROVE_COMMERCIAL_INTELLIGENCE_VERIFICATION.md).

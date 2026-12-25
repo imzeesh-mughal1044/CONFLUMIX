@@ -23,6 +23,7 @@ from .promotion_analytics import PromotionAnalysisRequest, promotion_analytics
 from .order_analysis import OrderAnalysisRequest, analyze_orders
 from .return_analysis import ReturnAnalysisRequest, analyze_returns
 from .seller_insights import SellerInsightsRequest, analyze_seller_insights
+from .trove_commercial import CommercialRequest, analyze_commercial
 from .reuse_seller import ReuseSellerRequest, analyze_reuse_seller
 from .reuse_browse import ReuseBrowseRequest, analyze_reuse_browse
 from .reuse_benchmark import BenchmarkRequest, analyze_reuse_benchmark
@@ -185,6 +186,11 @@ def analyze_trove_returns(payload: ReturnAnalysisRequest) -> dict:
 @app.post("/v1/trove/seller-insights")
 def analyze_trove_seller_insights(payload: SellerInsightsRequest) -> dict:
     return analyze_seller_insights(payload)
+
+
+@app.post("/v1/trove/commercial-intelligence")
+def analyze_trove_commercial(payload: CommercialRequest) -> dict:
+    return analyze_commercial(payload)
 
 
 @app.post("/v1/haven/matching-analysis")

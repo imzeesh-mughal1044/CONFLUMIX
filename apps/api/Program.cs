@@ -259,6 +259,7 @@ app.MapOwnedItemEndpoints();
 app.MapSellerReviewEndpoints();
 app.MapTroveAnalyticsEndpoints();
 app.MapTroveSellerInsightsEndpoints();
+app.MapTroveCommercialIntelligenceEndpoints();
 app.MapSafepayWebhookEndpoints();
 app.MapTroveCartEndpoints();
 app.MapTroveCheckoutEndpoints();

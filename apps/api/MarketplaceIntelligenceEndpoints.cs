@@ -84,10 +84,15 @@ public static class MarketplaceIntelligenceEndpoints
                     INSERT INTO app.marketplace_engagement_event
                     (id,entity_type,entity_id,event_type,source,occurred_at,received_at,visitor_key,window_bucket,impression_id)
                     SELECT @id,@entity,@listing,@type,@source,@at,@now,@visitor,@bucket,
-                        (SELECT id FROM app.marketplace_engagement_event
-                         WHERE id=@impression AND entity_type=@entity AND entity_id=@listing
+                        (SELECT observed.id FROM app.marketplace_engagement_event observed
+                         WHERE @impression IS NOT NULL AND (observed.id=@impression OR
+                           (NOT EXISTS(SELECT 1 FROM app.marketplace_engagement_event WHERE id=@impression)
+                            AND observed.window_bucket=@impression_bucket))
+                           AND observed.entity_type=@entity AND observed.entity_id=@listing
                            AND visitor_key=@visitor AND source=@source AND event_type='impression'
-                           AND occurred_at<=@at AND occurred_at>=@at-interval '30 minutes')
+                           AND occurred_at<=@at AND occurred_at>=@at-interval '30 minutes'
+                           AND NOT EXISTS(SELECT 1 FROM app.marketplace_engagement_event linked WHERE linked.impression_id=observed.id)
+                         ORDER BY observed.occurred_at DESC LIMIT 1)
                     ON CONFLICT DO NOTHING
                     """, connection, tx);
                 insert.Parameters.AddWithValue("id", e.Id);
@@ -99,8 +104,18 @@ public static class MarketplaceIntelligenceEndpoints
                 insert.Parameters.AddWithValue("now", now);
                 insert.Parameters.AddWithValue("visitor", visitor);
                 insert.Parameters.AddWithValue("bucket", bucket);
-                insert.Parameters.AddWithValue("impression", NpgsqlDbType.Uuid).Value = e.ImpressionId is Guid imp ? imp : DBNull.Value;
-                if (await insert.ExecuteNonQueryAsync(ct) > 0)
+                insert.Parameters.AddWithValue("impression_bucket", now.ToUnixTimeSeconds() / AttributionSeconds);
+                insert.Parameters.Add("impression", NpgsqlDbType.Uuid).Value = e.ImpressionId is Guid imp ? imp : DBNull.Value;
+                var inserted = await insert.ExecuteNonQueryAsync(ct);
+                if (inserted == 0 && e.Type == "listing_click" && e.ImpressionId is not null)
+                {
+                    // A competing click can consume the one linked observation.
+                    // Keep this distinct valid click unlinked; ID/window guards
+                    // still prevent retries from creating another observation.
+                    insert.Parameters["impression"].Value = DBNull.Value;
+                    inserted = await insert.ExecuteNonQueryAsync(ct);
+                }
+                if (inserted > 0)
                 {
                     await using var started = new NpgsqlCommand("INSERT INTO app.marketplace_engagement_collection(singleton,started_at) VALUES(true,@at) ON CONFLICT DO NOTHING", connection, tx);
                     started.Parameters.AddWithValue("at", input.Events.Min(item => item.OccurredAt).ToUniversalTime());

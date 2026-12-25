@@ -1,0 +1,74 @@
+{
+  "target": {
+    "id": "00bf7559-112c-5cb7-999d-7feabf629904",
+    "title": "Samsung Galaxy Tab A9 4GB/64GB",
+    "url": "/new-products/00bf7559-112c-5cb7-999d-7feabf629904"
+  },
+  "checks": [
+    {
+      "name": "Product management preserved 1920",
+      "pass": true
+    },
+    {
+      "name": "Product management preserved 1440",
+      "pass": true
+    },
+    {
+      "name": "Product management preserved 1024",
+      "pass": true
+    },
+    {
+      "name": "Product management preserved 768",
+      "pass": true
+    },
+    {
+      "name": "Product management preserved 390",
+      "pass": true
+    },
+    {
+      "name": "Trusted browser generated all three observations",
+      "pass": true,
+      "detail": [
+        "impression",
+        "listing_click",
+        "detail_view"
+      ]
+    },
+    {
+      "name": "Persistent associated click present",
+      "pass": true,
+      "detail": 1
+    },
+    {
+      "name": "Visible owner metrics reflect genuine observations",
+      "pass": true,
+      "detail": {
+        "before": {
+          "impression": 4,
+          "listing_click": 2,
+          "detail_view": 3,
+          "contact_initiation": 0
+        },
+        "after": {
+          "impression": 4,
+          "listing_click": 3,
+          "detail_view": 3,
+          "contact_initiation": 0
+        }
+      }
+    },
+    {
+      "name": "Refresh does not duplicate persisted observations",
+      "pass": true
+    },
+    {
+      "name": "Owner analytical drill-down renders actual product",
+      "pass": true
+    },
+    {
+      "name": "Checkout navigation preserved without submission",
+      "pass": true,
+      "detail": 200
+    }
+  ]
+}

@@ -588,3 +588,9 @@ Both branch histories are preserved above. Later applied-migration evidence supe
 - [x] Genuine HAVEN organization-owner acceptance:9checks passed after manual sign-in as the existing owner against its actual owned need9960d274-c954-4a43-bb66-84a13ae7378b. Owner200/private aggregates, genuine owner events excluded, refresh invariant, anonymous401/foreign404. No saved owner credentials or membership/ownership/privileged-identity workaround. Local API enable/key settings persisted in server-only development UserSecrets; safe source defaults retained.
 
 [Exact proposal, source, checks and gaps](../testing/SHARED_MARKETPLACE_INTELLIGENCE_VERIFICATION.md).
+
+## TROVE commercial intelligence — 25 December 2026
+
+Existing JWT/active TROVE shop resolver, explicit store/product predicates, private/no-store responses, strict query validation, read-only bounded SQL and existing server-to-server key apply. No raw visitor/customer/address output, no browser/Python database access, no permissions or Storage change. Hosted audit finds one active TROVE shop: two-active-seller live coverage is unavailable, distinct from configured visitor rejection and unknown-product checks. [Actual evidence and coverage](../testing/TROVE_COMMERCIAL_INTELLIGENCE_VERIFICATION.md).
+
+Prompt02 final:actual approved visitor403for the real seller product, anonymous401, unknownproduct404, invalidfilters400, private/no-store/no raw identities and Python anonymous401 verified. Canonical alias attribution stays same entity/visitor/source/window; later clicks cannot inflate associated CTR,10restricted rollback checks and genuine linked-click read-back pass. Nullable UUID binding fixed before final accepted ingestion. Eight restart comparisons and five health/config probes pass; only SELECT/INSERT on existing event store remains. Second active TROVE seller unavailable; no unexecuted test claimed.

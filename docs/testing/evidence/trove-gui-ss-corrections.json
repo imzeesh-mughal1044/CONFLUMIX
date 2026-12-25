@@ -1,0 +1,67 @@
+{
+  "audienceAndControls": {
+    "checks": [
+      {
+        "name": "Checkbox keyboard off",
+        "pass": true
+      },
+      {
+        "name": "Checkbox keyboard on",
+        "pass": true
+      },
+      {
+        "name": "Teal checkbox",
+        "pass": true
+      },
+      {
+        "name": "Methodology keyboard opens",
+        "pass": true
+      },
+      {
+        "name": "Labeled methodology groups",
+        "pass": true
+      },
+      {
+        "name": "Readable evidence fields",
+        "pass": true
+      },
+      {
+        "name": "Audience no overflow 1440",
+        "pass": true
+      },
+      {
+        "name": "Audience no overflow 768",
+        "pass": true
+      },
+      {
+        "name": "Audience no overflow 390",
+        "pass": true
+      }
+    ],
+    "errors": [
+      "locator.waitFor: Timeout 120000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.td-overview') to be visible\u001b[22m\n"
+    ]
+  },
+  "directDashboard": {
+    "checks": [
+      {
+        "name": "Overview no overflow 1440",
+        "pass": true
+      },
+      {
+        "name": "Overview no overflow 768",
+        "pass": true
+      },
+      {
+        "name": "Overview no overflow 390",
+        "pass": true
+      },
+      {
+        "name": "Seller desktop single line",
+        "pass": true
+      }
+    ],
+    "errors": []
+  },
+  "note": "Nine audience/control assertions and four direct-dashboard assertions passed. The first cross-page dashboard attempt timed out after a store-read error; the direct-dashboard run succeeded. No fabricated records or changed backend authorization."
+}

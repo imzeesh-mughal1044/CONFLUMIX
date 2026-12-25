@@ -1,0 +1,40 @@
+{
+  "checks": [
+    {
+      "name": "Actual status filter published",
+      "pass": true
+    },
+    {
+      "name": "Actual status filter sold_out",
+      "pass": true
+    },
+    {
+      "name": "Actual status filter archived",
+      "pass": true
+    },
+    {
+      "name": "Current active-cart snapshot reconciles",
+      "pass": true
+    },
+    {
+      "name": "Current save snapshot reconciles",
+      "pass": true
+    },
+    {
+      "name": "Product merchandise minor units reconcile",
+      "pass": true
+    },
+    {
+      "name": "Category engagement reconciles",
+      "pass": true
+    },
+    {
+      "name": "Geographic suppression respected",
+      "pass": true
+    },
+    {
+      "name": "Only aggregate visitor information returned",
+      "pass": true
+    }
+  ]
+}

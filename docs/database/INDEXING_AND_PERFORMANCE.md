@@ -279,3 +279,7 @@ the refresh cadence and data-freshness caveat in any UI that displays them.
 ## Shared engagement persistence — 24 December 2026 (applied)
 
 [Applied migration20261224172243](../../supabase/migrations/20261224172243_shared_marketplace_engagement.sql) provides entity/type/source/visitor/time-window uniqueness, unique attributed impression clicks, generated FK references to existing entities and an entity/time/id read index. Batches<=24/16KiB, queue<=96,2retries; reads<=20000+overflow sentinel, selected period<=366days. Database connection released before Python; pool policy unchanged. No materialized-view refresh/background retention job added. Hosted schema/default/grant review and actual restricted-connection concurrency checks passed. Genuine-browser stable-ID concurrent retries and API-restart summary invariance passed. No hosted load benchmark or query-plan performance claim; the tiny prospective dataset cannot establish production scale. [Evidence](../testing/SHARED_MARKETPLACE_INTELLIGENCE_VERIFICATION.md).
+
+## TROVE intelligence read adapter — 25 December 2026
+
+Reuses product store/status and shared engagement entity/time indexes; bounded existing sales/saves/cart/specification sources. Repeatable-read READ ONLY snapshot is released before Python. No index/migration/role/default-privilege change. Caps fail unavailable instead of silently truncating. Single-shop academic dataset accepted; large-store aggregation beyond caps requires a separately reviewed design. [Bounds and semantics](../data-science/TROVE_COMMERCIAL_INTELLIGENCE.md).
