@@ -760,3 +760,8 @@ Shop Manager -> RELAY -> Seller Analytics -> Audience & Engagement; My Listings 
 ## FORGE Skill & Opportunity Intelligence — Prompt04 (25 December 2026)
 
 Publisher Studio → Audience & Engagement → /dashboard/tasks/publisher/analytics?section=audience; Solver Studio → Opportunity Intelligence → /dashboard/tasks/solver/analytics?section=opportunities. Existing operational/proposal/review/workroom/HAVEN navigation remains. Individual owned taskId drill-down uses backend authorization. Shared cancellation/sequence guards feed all charts from one selected snapshot; mobile section selector,5/10/20rows and local light/dark/system analytical surfaces are scoped to FORGE. No business-write handler or global theme rewrite. [Exact consolidated lead tests](testing/RELAY_FORGE_CONSOLIDATED_MANUAL_ACCEPTANCE.md).
+
+
+## Semantic FORGE/main merge reconciliation — 25 December 2026
+
+Reviewed and resolved 25 files / 30 hunks while preserving Prompt01–04, shared contracts, private ownership boundaries, two-reader FORGE backpressure, connection release and existing HAVEN. No migration, grant, credential, payment, deployment or Git write operation. Earlier reports and the 28-case RELAY/FORGE manual checklist remain preserved; lead sign-off remains pending. [Complete semantic inventory, fresh verification, limitations and merge handover](testing/FORGE_MAIN_MERGE_RESOLUTION_20261225.md). Runtime overlap acceptance remains limited by observed four-connection pool exhaustion; the linked handover distinguishes passed, partial, failed and unavailable checks.

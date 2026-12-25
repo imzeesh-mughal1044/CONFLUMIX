@@ -652,3 +652,8 @@ Pricing presentation remains within `trove-commercial-page.tsx` and scoped `.tc-
 ## FORGE Skill & Opportunity Intelligence — Prompt04 (25 December 2026)
 
 Added Publisher/Solver analytics route adapters under apps/web/src/app/dashboard/tasks/{publisher,solver}/analytics, scoped components/tasks/forge-intelligence-page.tsx/CSS and services/forge-intelligence.ts. API ForgeIntelligenceEndpoints.cs feeds protected Python forge_intelligence.py; existing FORGE reports remain. Focused tests live in tests/backend/ForgeIntelligence.Tests, forge_intelligence_readonly.py, forge_shared_regression.py and tests/frontend/forge-intelligence-*. Statistical EDA is fixture-only. No migration/dependency change. [Methods](data-science/FORGE_SKILL_AND_OPPORTUNITY_INTELLIGENCE.md); [executed verification/manual acceptance](testing/FORGE_SKILL_AND_OPPORTUNITY_INTELLIGENCE_VERIFICATION.md).
+
+
+## Semantic FORGE/main merge reconciliation — 25 December 2026
+
+Reviewed and resolved 25 files / 30 hunks while preserving Prompt01–04, shared contracts, private ownership boundaries, two-reader FORGE backpressure, connection release and existing HAVEN. No migration, grant, credential, payment, deployment or Git write operation. Earlier reports and the 28-case RELAY/FORGE manual checklist remain preserved; lead sign-off remains pending. [Complete semantic inventory, fresh verification, limitations and merge handover](testing/FORGE_MAIN_MERGE_RESOLUTION_20261225.md). Runtime overlap acceptance remains limited by observed four-connection pool exhaustion; the linked handover distinguishes passed, partial, failed and unavailable checks.

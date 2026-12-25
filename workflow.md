@@ -917,7 +917,7 @@ Build/environment limitations: an isolated frontend build reached the route tabl
 
 Final lifecycle: no application service was started/stopped by this navigation task. Original web PID 14448 on 3000 and API PID 7300 on 5000 remain listening and returned HTTP 200 (`/privacy`, `/health`). Port 8000 has no listener. Browser fixtures closed their own Chrome instances; no additional application listener remains. Full file list, final structure and manual acceptance: [navigation verification](docs/testing/ACCOUNT_NAVIGATION_20261219.md).
 
-## 2026-12-19 � Shared account populated layout correction
+## 2026-12-19 — Shared account populated layout correction
 
 ## 2026-12-19 — Shared account populated layout correction
 
@@ -926,7 +926,7 @@ Read UX brief, current shared components/theme, operational flow/security docume
 
 35 populated controlled page/width checks plus five profile-edit captures passed at 1920/1440/1024/768/390, with screenshots and sizing/clipping/overlap checks. These are explicitly mocked identity/services/shell, not authenticated acceptance. Navigation 576 assertions and 12 real-shell controlled browser checks passed again; shared notifications and cumulative FORGE render/contract checks passed. Account render 13 cases passed. Fresh live public five-marketplace/needs route smoke checks at five widths passed HTTP/headings/document-overflow; asynchronous records/media and protected workflows remain uncertified. Typecheck passed; lint zero errors/four existing warnings. No production build rerun: earlier disk-space limitation remains. No approved demo account configuration, no real business writes or migrations. Existing developer web 3000 PID14448 and API5000 PID7300 HTTP200; 8000 unoccupied. No application service started/stopped; browsers closed. Git operations strictly read-only. Address archive remains unapplied. [Changed files, visual evidence and limitations](docs/testing/SHARED_ACCOUNT_LAYOUT_20261219.md).
 
-## 2026-12-19 � Account analytics live-service recovery
+## 2026-12-19 — Account analytics live-service recovery
 
 ## 2026-12-19 — Account analytics live-service recovery
 
@@ -1336,3 +1336,8 @@ Baseline clean feature/relay-resale-intelligence HEAD3aee3e0 (lead committed Pro
 ### Prompt04 final executed acceptance —25December2026
 
 Final Prompt04 targeted gates passed:104Python tests(54new/50focused existing),28C#policy assertions,86authenticated responsive,30isolated UI,6direct-link/history,16genuine engagement,20shared browser,48before/74after HTTP including26persisted-field comparisons,25shared GET regressions,2private-key and5post-restart browser/plot assertions. Final build123pages/typecheck/lint passed(5existing warnings); API0warnings/errors. New FORGE source-reader gate2 returns explicit503under overlap; pool4 and grants unchanged. Restored MCP confirms shared20261224172243; no migration/Git write/payment/business mutation. Task saves/attribution/workforce and sparse cohorts remain unavailable; Windows build/browser memory overlap recovered by guarded task-owned web restart. Services3000/5000/8000 left healthy. Lead28case consolidated RELAY/FORGE acceptance pending; Prompt05 not begun.
+
+
+## Semantic FORGE/main merge reconciliation — 25 December 2026
+
+Reviewed and resolved 25 files / 30 hunks while preserving Prompt01–04, shared contracts, private ownership boundaries, two-reader FORGE backpressure, connection release and existing HAVEN. No migration, grant, credential, payment, deployment or Git write operation. Earlier reports and the 28-case RELAY/FORGE manual checklist remain preserved; lead sign-off remains pending. [Complete semantic inventory, fresh verification, limitations and merge handover](docs/testing/FORGE_MAIN_MERGE_RESOLUTION_20261225.md). Runtime overlap acceptance remains limited by observed four-connection pool exhaustion; the linked handover distinguishes passed, partial, failed and unavailable checks.

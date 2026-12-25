@@ -635,3 +635,8 @@ GET /api/{seller|account}/reuse/listings/intelligence derives the authorized mod
 ## FORGE Skill & Opportunity Intelligence — Prompt04 (25 December 2026)
 
 GET /api/tasks/analytics/intelligence authenticates active accounts, selects publisher-owned versus public solver/own participant records, validates bounded filters, and materializes a READ ONLY repeatable-read snapshot. Two concurrent source readers; additional requests503/Retry-After2. Bounds reject complete-source overflow rather than returning partial200. SQL connections dispose before protected POST /v1/forge/skill-opportunity-intelligence; Python receives no DB credential. Existing FORGE marketplace/proposal/payment/publisher-summary handlers now close connections before unchanged Python waits. Runtime pool4/credentials/topology unchanged. [Contracts](data-science/FORGE_SKILL_AND_OPPORTUNITY_INTELLIGENCE.md).
+
+
+## Semantic FORGE/main merge reconciliation — 25 December 2026
+
+Reviewed and resolved 25 files / 30 hunks while preserving Prompt01–04, shared contracts, private ownership boundaries, two-reader FORGE backpressure, connection release and existing HAVEN. No migration, grant, credential, payment, deployment or Git write operation. Earlier reports and the 28-case RELAY/FORGE manual checklist remain preserved; lead sign-off remains pending. [Complete semantic inventory, fresh verification, limitations and merge handover](testing/FORGE_MAIN_MERGE_RESOLUTION_20261225.md). Runtime overlap acceptance remains limited by observed four-connection pool exhaustion; the linked handover distinguishes passed, partial, failed and unavailable checks.

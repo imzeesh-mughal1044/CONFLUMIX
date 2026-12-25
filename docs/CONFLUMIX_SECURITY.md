@@ -1978,3 +1978,8 @@ The RELAY reader reuses active-account/Professional participation-store-category
 ## FORGE Skill & Opportunity Intelligence — Prompt04 (25 December 2026)
 
 FORGE intelligence uses JWT-derived publisher/task ownership and solver participant predicates; no userId request binding. Solver marketplace output excludes private participant tasks and foreign engagement/compensation/messages/identities. Received ratings require the completed participant pair. Private/no-store output, bounded sources, parameterized SQL, explicit503 pressure and private Python key authentication; no browser table grants or Python DB credential. Supabase MCP history/schema/default ACL/Storage policies inspected; accepted20261224172243 confirmed; no migration, grants or privileged bypass. Existing four-connection pool retained. [Evidence and remaining limits](testing/FORGE_SKILL_AND_OPPORTUNITY_INTELLIGENCE_VERIFICATION.md).
+
+
+## Semantic FORGE/main merge reconciliation — 25 December 2026
+
+Reviewed and resolved 25 files / 30 hunks while preserving Prompt01–04, shared contracts, private ownership boundaries, two-reader FORGE backpressure, connection release and existing HAVEN. No migration, grant, credential, payment, deployment or Git write operation. Earlier reports and the 28-case RELAY/FORGE manual checklist remain preserved; lead sign-off remains pending. [Complete semantic inventory, fresh verification, limitations and merge handover](testing/FORGE_MAIN_MERGE_RESOLUTION_20261225.md). Runtime overlap acceptance remains limited by observed four-connection pool exhaustion; the linked handover distinguishes passed, partial, failed and unavailable checks.
