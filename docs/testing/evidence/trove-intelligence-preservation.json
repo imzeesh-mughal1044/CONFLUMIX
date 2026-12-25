@@ -1,0 +1,27 @@
+{
+  "checkedDate": "2026-12-25",
+  "source": "Hosted Supabase read-only inspection",
+  "products": 40,
+  "reuseListings": 15,
+  "tasks": 11,
+  "needs": 8,
+  "resources": 1,
+  "accounts": 8,
+  "payments": 11,
+  "storageObjects": 123,
+  "productMediaPublic": false,
+  "latestMigration": "20261224172243",
+  "newMigrationApplied": false,
+  "activeTroveShops": 1,
+  "runtime": {
+    "superuser": false,
+    "createRole": false,
+    "createDb": false,
+    "bypassRls": false
+  },
+  "engagementTableRuntimeGrants": ["SELECT", "INSERT"],
+  "artificialEngagementRetained": 0,
+  "financialOperationExecuted": false,
+  "deploymentExecuted": false,
+  "gitWriteExecuted": false
+}

@@ -1,0 +1,45 @@
+{
+  "checks": [
+    {
+      "name": "Canonical impression persisted",
+      "pass": true
+    },
+    {
+      "name": "Fresh-context impression deduplicated",
+      "pass": true
+    },
+    {
+      "name": "Alias click inserted",
+      "pass": true
+    },
+    {
+      "name": "Alias resolves same-visitor/entity/source/window canonical impression",
+      "pass": true
+    },
+    {
+      "name": "Retry cannot duplicate canonical click",
+      "pass": true
+    },
+    {
+      "name": "Later click retained without inflating linked count",
+      "pass": true
+    },
+    {
+      "name": "Only first click linked to one impression",
+      "pass": true
+    },
+    {
+      "name": "Foreign visitor click remains independent",
+      "pass": true
+    },
+    {
+      "name": "Foreign visitor cannot acquire another visitor association",
+      "pass": true
+    },
+    {
+      "name": "Canonical fixture rows rolled back",
+      "pass": true
+    }
+  ],
+  "fixtureRowsRemaining": 0
+}
