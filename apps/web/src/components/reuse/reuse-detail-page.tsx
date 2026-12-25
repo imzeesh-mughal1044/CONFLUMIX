@@ -40,7 +40,7 @@ function ReuseBenchmarkSummary({ item }: { item: ReuseListing }) {
   }, [item]);
   return <section className="reuse-detail-section reuse-benchmark-summary">
     <div className="reuse-detail-section__heading"><div>
-      <p className="section-kicker">RELAY price evidence</p><h2>Fair market price benchmark</h2>
+      <p className="section-kicker">RELAY price evidence</p><h2>Comparable asking-price evidence</h2>
     </div></div>
     {state === "loading" && <p role="status">Checking comparable prices…</p>}
     {state === "error" && <p role="status">Price evidence is temporarily unavailable.</p>}
@@ -49,7 +49,7 @@ function ReuseBenchmarkSummary({ item }: { item: ReuseListing }) {
     {state === "ready" && result?.status === "available" && <div>
       <strong>{money.format(result.lowerBound)}–{money.format(result.upperBound)}</strong>
       <p>Middle 50% of {result.comparableCount} comparable active asking prices; median {money.format(result.statistics.median)}.
-        Your listing asks {money.format(item.askingPrice)} ({result.statistics.askingPercentageDifferenceFromMedian ?? 0}% from the median).</p>
+        Your listing asks {money.format(item.askingPrice)} ({result.statistics.askingPercentageDifferenceFromMedian == null ? "Unavailable" : `${result.statistics.askingPercentageDifferenceFromMedian}%`} from the median).</p>
       <p>CONFLUMIX listing observations only. This is not a completed-sale valuation.</p>
     </div>}
     <Link className="button button--secondary" href={`/reuse/${item.id}/price-benchmark`}>

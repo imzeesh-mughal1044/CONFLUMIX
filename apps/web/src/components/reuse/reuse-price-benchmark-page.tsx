@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { PublicShell } from "@/components/public/public-shell";
+import { ComparativeRange } from "@/components/intelligence/intelligence-charts";
 import {
   getReusePriceBenchmark,
   type ReuseBenchmarkResult,
@@ -28,7 +29,7 @@ const money = new Intl.NumberFormat("en-PK", {
 export function ReusePriceBenchmarkPage({ itemId }: { itemId: string }) {
   const [state, setState] = useState<ViewState>({ kind: "loading" });
   const [source, setSource] = useState<"asking" | "completed">("asking");
-  const [scope, setScope] = useState<"exact" | "model" | "brand">("model");
+  const [scope, setScope] = useState<"exact" | "model" | "brand">("exact");
   const [condition, setCondition] = useState<"same" | "all">("same");
   const [location, setLocation] = useState<"same" | "all">("all");
   const [days, setDays] = useState<90 | 365 | 0>(365);
@@ -129,7 +130,7 @@ export function ReusePriceBenchmarkPage({ itemId }: { itemId: string }) {
 
           <div className="reuse-benchmark-controls">
             <label>Price evidence <ThemeSelect value={source} onChange={event => setSource(event.target.value as "asking" | "completed")}>
-              <option value="asking">Current asking prices</option>
+              <option value="asking">Current asking prices · same pathway</option>
               <option value="completed">Completed merchandise sales</option>
             </ThemeSelect></label>
             <label>Comparable group <ThemeSelect value={scope} onChange={event => setScope(event.target.value as "exact" | "model" | "brand")}>
@@ -147,7 +148,7 @@ export function ReusePriceBenchmarkPage({ itemId }: { itemId: string }) {
               <option value={90}>Last 90 days</option><option value={365}>Last 365 days</option><option value={0}>All recorded dates</option>
             </ThemeSelect></label>
           </div>
-          <p className="reuse-benchmark-cohort">Active cohort: {scope === "exact" ? "exact recorded specifications" : scope === "model" ? "same model" : "same brand and category"}; {condition === "same" ? `same ${listing.condition} condition` : "all conditions"}; {location === "same" ? `same ${listing.locality || "unspecified"} locality` : "all localities"}; {days === 0 ? "all recorded dates" : `last ${days} days`}; {source === "asking" ? "public asking prices" : "completed, settled merchandise prices"}.</p>
+          <p className="reuse-benchmark-cohort">Active cohort: {scope === "exact" ? "exact recorded specifications" : scope === "model" ? "same model" : "same brand and category"}; {condition === "same" ? `same ${listing.condition} condition` : "all conditions"}; {location === "same" ? `same ${listing.locality || "unspecified"} locality` : "all localities"}; {days === 0 ? "all recorded dates" : `last ${days} days`}; {source === "asking" ? "same-pathway per-item asking prices" : "Professional completed, settled per-item merchandise prices"}.</p>
 
           <section className="reuse-benchmark-listing" aria-labelledby="benchmark-listing-title">
             <div className="reuse-benchmark-listing__image">
@@ -216,7 +217,7 @@ export function ReusePriceBenchmarkPage({ itemId }: { itemId: string }) {
             <div>
               <article><strong>Evidence source</strong><p>{source === "asking" ? "This view uses current asking prices from active listings." : "This view uses completed, settled merchandise prices only; delivery and total order amounts are excluded."} Asking prices, offers, accepted offers and completed sales remain distinct.</p></article>
               <article><strong>Comparable selection</strong><p>The group selector chooses the same model and recorded specifications, same model with specification differences, or the same brand and category. Condition, locality and date are explicit filters. This listing is excluded; groups never broaden automatically.</p></article>
-              <article><strong>Statistical method</strong><p>The middle 50% is the 25th–75th percentile range. At least five valid prices must remain after 1.5-IQR outlier screening.</p></article>
+              <article><strong>Statistical method</strong><p>The middle 50% is the 25th–75th percentile range. Asking cohorts require five valid prices; completed cohorts require ten. All valid unusual prices remain included. Linear percentiles and population standard deviation describe the observed sample.</p></article>
               <article><strong>Interpretation</strong><p>A benchmark is an estimate, not a formal appraisal, guaranteed sale price, binding offer, or automatic pricing recommendation.</p></article>
             </div>
           </section>
@@ -276,24 +277,13 @@ function AvailableBenchmark({
   result: Extract<ReuseBenchmarkResult, { status: "available" }>;
   source: "asking" | "completed";
 }) {
-  const min = Math.min(result.lowerBound, listing.askingPrice);
-  const max = Math.max(result.upperBound, listing.askingPrice);
-  const span = Math.max(max - min, 1);
-  const lower = ((result.lowerBound - min) / span) * 100;
-  const upper = ((result.upperBound - min) / span) * 100;
-  const asking = ((listing.askingPrice - min) / span) * 100;
   return (
     <section className="reuse-benchmark-result is-available" aria-labelledby="benchmark-result-title">
       <p className="section-kicker">Benchmark result</p>
       <h2 id="benchmark-result-title">{money.format(result.lowerBound)}–{money.format(result.upperBound)}</h2>
       <p>25th–75th percentile range from {result.comparableCount} valid comparable {source === "asking" ? "active asking prices" : "completed merchandise sale prices"}.</p>
       <p>This listing&apos;s asking price is <strong>{result.statistics.position === "below" ? "below" : result.statistics.position === "above" ? "above" : "within"} the typical observed range</strong>. Condition, accessories, warranty and age can affect prices; this is not a quality judgment.</p>
-      <div className="reuse-benchmark-chart" role="img" aria-label={`Benchmark range ${money.format(result.lowerBound)} to ${money.format(result.upperBound)}. Seller asking price ${money.format(listing.askingPrice)}.`}>
-        <span className="reuse-benchmark-chart__range" style={{ left: `${lower}%`, width: `${Math.max(upper - lower, 2)}%` }} />
-        <span className="reuse-benchmark-chart__asking" style={{ left: `${asking}%` }} />
-      </div>
-      <div className="reuse-benchmark-legend"><span><i />Benchmark range</span><span><i />Seller asking price</span></div>
-      <BenchmarkBoxPlot result={result} />
+      <ComparativeRange title="Observed price position" description="Selected asking price, complete observed range and middle half of the selected population. This is not a fair-value estimate." unit="PKR" status="available" ranges={[{label: listing.title,count: result.comparableCount,minimum:result.statistics.min,lower:result.lowerBound,median:result.statistics.median,upper:result.upperBound,maximum:result.statistics.max,selected:listing.askingPrice,percentileLow:result.statistics.percentiles["5"],percentileHigh:result.statistics.percentiles["95"]}]}/>
       <dl>
         <div><dt>Valid comparables</dt><dd>{result.comparableCount}</dd></div>
         <div><dt>Evidence quality</dt><dd>{result.statistics.adequacy === "adequate" ? "Adequate sample" : "Limited sample"}</dd></div>
@@ -302,8 +292,8 @@ function AvailableBenchmark({
         <div><dt>Observed minimum</dt><dd>{money.format(result.statistics.min)}</dd></div>
         <div><dt>Observed maximum</dt><dd>{money.format(result.statistics.max)}</dd></div>
         <div><dt>Standard deviation</dt><dd>{money.format(result.statistics.standardDeviation)}</dd></div>
-        <div><dt>Potential outliers excluded from range</dt><dd>{result.statistics.excludedOutliers}</dd></div>
-        <div><dt>Difference from median</dt><dd>{money.format(result.statistics.askingDifferenceFromMedian)} ({result.statistics.askingPercentageDifferenceFromMedian ?? 0}%)</dd></div>
+        <div><dt>Unusual prices flagged · retained</dt><dd>{result.statistics.unusualPriceCount}</dd></div>
+        <div><dt>Difference from median</dt><dd>{money.format(result.statistics.askingDifferenceFromMedian)} ({result.statistics.askingPercentageDifferenceFromMedian == null ? "Unavailable" : `${result.statistics.askingPercentageDifferenceFromMedian}%`})</dd></div>
         <div><dt>Dimensions</dt><dd>{result.dimensions.join(", ")}</dd></div>
         <div><dt>Evidence coverage</dt><dd>{result.coverageStart && result.coverageEnd ? `${result.coverageStart} to ${result.coverageEnd}` : "Not provided"}</dd></div>
       </dl>
@@ -330,24 +320,6 @@ function AvailableBenchmark({
   );
 }
 
-function BenchmarkBoxPlot({ result }: { result: Extract<ReuseBenchmarkResult, { status: "available" }> }) {
-  const stats = result.statistics;
-  const spread = Math.max(stats.max - stats.min, 1);
-  const x = (value: number) => 24 + (value - stats.min) / spread * 552;
-  return <div className="reuse-benchmark-boxplot">
-    <h3>Price spread and quartiles</h3>
-    <svg viewBox="0 0 600 92" role="img" aria-label={`Minimum ${money.format(stats.min)}, first quartile ${money.format(result.lowerBound)}, median ${money.format(stats.median)}, third quartile ${money.format(result.upperBound)}, maximum ${money.format(stats.max)}`}>
-      <line x1={x(stats.min)} x2={x(stats.max)} y1="42" y2="42" stroke="#526365" strokeWidth="3" />
-      <line x1={x(stats.min)} x2={x(stats.min)} y1="28" y2="56" stroke="#526365" strokeWidth="3" />
-      <line x1={x(stats.max)} x2={x(stats.max)} y1="28" y2="56" stroke="#526365" strokeWidth="3" />
-      <rect x={x(result.lowerBound)} y="22" width={Math.max(x(result.upperBound) - x(result.lowerBound), 2)} height="40" rx="7" fill="#E2F0F0" stroke="#0B5D63" strokeWidth="2" />
-      <line x1={x(stats.median)} x2={x(stats.median)} y1="22" y2="62" stroke="#0B5D63" strokeWidth="4" />
-      <text x="24" y="84" fontSize="12" fill="#526365">{money.format(stats.min)}</text>
-      <text x="576" y="84" textAnchor="end" fontSize="12" fill="#526365">{money.format(stats.max)}</text>
-    </svg>
-    <p>Whiskers show observed minimum and maximum after {stats.excludedOutliers} potential outlier{stats.excludedOutliers === 1 ? "" : "s"} excluded from the displayed range. The box shows Q1 to Q3; the line marks the median.</p>
-  </div>;
-}
 
 function BenchmarkGroupChart({ title, groups }: { title: string;
   groups: { label: string; count: number; median: number }[] }) {
@@ -391,7 +363,7 @@ function SpecificationHeatmap({ data }: { data: NonNullable<Extract<ReuseBenchma
   const highest = Math.max(...data.cells.map(cell => cell.median));
   return <div className="reuse-benchmark-distribution reuse-benchmark-heatmap">
     <h3>{data.attribute} and condition</h3>
-    <p>Cell values are median asking prices; each shown cell has at least two observations. Empty cells have insufficient evidence.</p>
+    <p>Cell values are median asking prices; each shown cell has at least five observations within a model and fixed remaining-specification stratum. Empty cells have insufficient evidence.</p>
     <div className="reuse-benchmark-heatmap__scroll"><table><thead><tr><th scope="col">Specification</th>
       {conditions.map(condition => <th key={condition} scope="col">{condition}</th>)}
     </tr></thead><tbody>{specifications.map(specification => <tr key={specification}>

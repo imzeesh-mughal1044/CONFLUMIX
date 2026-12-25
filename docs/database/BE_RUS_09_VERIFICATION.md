@@ -85,3 +85,8 @@ The BE-RUS-09 branch's pending merge with `origin/main` was reconciled in the wo
 
 Read-only hosted inspection confirmed migration `20261215200051` is already recorded, `app.reuse_engagement_event` exists, browser roles lack direct SELECT, and approved API/analytics roles have their intended access. The migration was not reapplied. The merged API build passed with zero warnings or errors; the full Python analytics suite passed 107 tests. Frontend typecheck, lint (zero errors, four existing warnings) and production build (101 pages) passed. FORGE publisher and execution rule projects, the 360-case shared navigation regression, FORGE pricing and pending Data Science checks, and the remember-me cookie test passed. No payment or refund was initiated. Browser-based authenticated marketplace acceptance was not rerun during this source merge check.
 
+
+
+## Prompt03 RELAY resale intelligence - 25 December 2026
+
+The existing reports remain available unchanged under Professional Reports and the compact dashboard remains. The dedicated qualified Audience & Engagement consumer now uses shared prospective events separately from legacy daily authenticated events. New negotiation and first-sale duration definitions do not silently reinterpret the older report formulas. Read-only persisted financial analysis requires matching settlement and distinguishes refunded/eligible/direct/negotiated populations. Current integration and evidence: ../data-science/RELAY_RESALE_INTELLIGENCE.md and ../testing/RELAY_RESALE_INTELLIGENCE_VERIFICATION.md. No migration or permission change.

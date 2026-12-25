@@ -20,10 +20,11 @@ def test_median_range_and_position():
     assert sum(item["count"] for item in result["histogram"]) == 5
 
 
-def test_extreme_outlier_does_not_drive_range():
+def test_valid_extreme_price_is_retained():
     result = analyze_reuse_benchmark(BenchmarkRequest(askingPrice=30, observations=observations([10, 20, 30, 40, 50, 10000])))
-    assert result["status"] == "available" and result["excludedOutliers"] == 1
-    assert result["max"] == 50
+    assert result["status"] == "available" and result["excludedOutliers"] == 0
+    assert result["max"] == 10000 and result["count"] == 6
+    assert result["unusualPriceCount"] == 0  # Flagging minimum eight, no deletion.
 
 
 def test_completed_source_suppresses_small_distribution_cells():
@@ -35,24 +36,24 @@ def test_completed_source_suppresses_small_distribution_cells():
 
 
 def test_asking_source_groups_use_genuine_observation_counts():
-    items = [BenchmarkObservation(price=100 + index * 10, condition="good" if index < 3 else "fair",
-                                  locality="Lahore" if index < 3 else "Karachi") for index in range(6)]
+    items = [BenchmarkObservation(price=100 + index * 10, condition="good" if index < 5 else "fair",
+                                  locality="Lahore" if index < 5 else "Karachi") for index in range(10)]
     result = analyze_reuse_benchmark(BenchmarkRequest(askingPrice=130, observations=items))
     assert result["status"] == "available"
-    assert {group["label"]: group["count"] for group in result["conditionGroups"]} == {"good": 3, "fair": 3}
-    assert {group["label"]: group["median"] for group in result["locationGroups"]} == {"Lahore": 110, "Karachi": 140}
+    assert {group["label"]: group["count"] for group in result["conditionGroups"]} == {"good": 5, "fair": 5}
+    assert {group["label"]: group["median"] for group in result["locationGroups"]} == {"Lahore": 120, "Karachi": 170}
 
 
 def test_specification_condition_cells_require_real_groups():
     items = [BenchmarkObservation(price=100 + index * 5,
-                                  condition="good" if index % 4 < 2 else "fair",
-                                  attributes={"RAM": "8 GB" if index < 4 else "16 GB"})
-             for index in range(8)]
+                                  condition="good" if index % 10 < 5 else "fair",
+                                  attributes={"RAM": "8 GB" if index < 10 else "16 GB"})
+             for index in range(20)]
     result = analyze_reuse_benchmark(BenchmarkRequest(askingPrice=120, observations=items))
     assert result["status"] == "available"
     assert result["specificationHeatmap"]["attribute"] == "ram"
     assert len(result["specificationHeatmap"]["cells"]) == 4
-    assert all(cell["count"] == 2 for cell in result["specificationHeatmap"]["cells"])
+    assert all(cell["count"] == 5 for cell in result["specificationHeatmap"]["cells"])
 
 
 def test_single_and_identical_prices_remain_finite():
