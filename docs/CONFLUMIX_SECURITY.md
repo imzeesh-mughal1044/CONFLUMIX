@@ -1968,3 +1968,8 @@ Shared ingestion validates bounded event/entity/source/timestamps; derives accou
 ## TROVE intelligence reader — 25 December 2026
 
 The commercial-intelligence route is seller/store-authorized and read-only, forwarding bounded private sources only to the existing authenticated Python service. Competitor inputs are eligible public asking-price/specification observations only; no competitor identity/performance is returned. No RLS/grant/TLS/CORS/key-placement change. [Boundary and actual verification](testing/TROVE_COMMERCIAL_INTELLIGENCE_VERIFICATION.md).
+
+
+## Prompt03 RELAY resale intelligence - 25 December 2026
+
+The RELAY reader reuses active-account/Professional participation-store-category authorization. Listing and commercial predicates use resolved owners; cross-model or foreign IDs fail404 and ineligible professional accounts403. Duplicate/unknown/invalid filters fail400. SQL is parameterized and bounded; transactions are read-only and released before authenticated private Python calls. No visitors, buyers, messages, contacts, private addresses or provider references return. Hosted existing constraints/indexes/default ACLs/Storage policies and restricted grants were inspected read-only. MCP was unavailable and WSL migration list failed403 missing database_write; no permission bypass, DDL, migration replay or role change. No new browser/Python data access. Full executed evidence and limits are in the RELAY verification report.

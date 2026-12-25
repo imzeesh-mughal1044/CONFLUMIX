@@ -577,3 +577,13 @@ Product-list density correction: all previous eleven product columns remain repr
 Pricing GUI correction: current asking price, genuine comparable count, median and existing relative difference keep their original definitions. Insufficient cohorts no longer display the empty shared chart 0–1 PKR placeholder. Minimum-five/full-spec/other-store matching remains unchanged; no automatic repricing or invented competitive evidence.
 
 Inventory presentation follow-up: current sellable/reserved stock, selected-period eligible units, listing age, coverage thresholds and attention rules are unchanged. Variant stock stays visible in expandable details. Sorting/search/pagination operate only over the current authorized response; unavailable coverage and service failure remain distinct from zero stock.
+
+
+## Prompt03 RELAY resale intelligence - 25 December 2026
+
+[x] RUS-02/09/10/12, DS-03 and PRD FR-DS-005 traced to existing browse/detail/benchmark/seller routes; approved BE-RUS-10 Community owner route extended without inventing a Blueprint ID. [x] Model-separated prospective engagement, retained/current saves, metric-specific trends/sources, chronology/snapshots, first completed sale per listing, strict normalized price cohorts, retained unusual values, controlled condition groups, descriptive matrix/geography/money/Pareto and deterministic rules. [x] 41 focused Python tests and isolated Matplotlib/Seaborn demonstration. Missing Community sold timestamps/prices, visitor attribution, unsave history and adequately populated genuine benchmark/condition/matrix cohorts remain unavailable; fixture results are not real activity. See RELAY_RESALE_INTELLIGENCE.md and its verification report for exact evidence/readiness.
+
+
+### Prompt03 final executed acceptance — 25 December 2026
+
+Prompt03 final targeted checks passed:41 Python/19 C#,94 responsive,24 isolated UI,33 distinct real engagement assertions; persistence64 post-restart HTTP plus3 browser checks. Statistical methods/eligibility/source limits verified, genuine sparse cohorts remain unavailable. Lead manual acceptance pending; see ../testing/RELAY_RESALE_INTELLIGENCE_VERIFICATION.md. No production-capacity or live-money claim.

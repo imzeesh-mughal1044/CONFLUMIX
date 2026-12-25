@@ -37,3 +37,8 @@ The hosted community discovery currently has no retained published personal list
 Manual checks: sign in at `http://localhost:3000/account/reuse/listings/new`; choose Laptops, inspect dynamic fields, save a draft, upload photos and an MP4 under 5 MB, choose contact methods and publish. Browse `http://localhost:3000/reuse/community`; inspect gallery/contact and save it at `http://localhost:3000/account/saved`. Edit/deactivate/reactivate/mark sold in `http://localhost:3000/account/reuse/listings`. Check a professional item at `http://localhost:3000/reuse/browse` for unchanged purchase controls. Use a second account for reporting and ownership checks. Do not use a real phone/email or complete a payment for this review.
 
 The academic SRS and diagram set were not present in this checkout. Their community-pathway actors, ownership, contact consent, status lifecycle and professional boundary need project-lead reconciliation; no approved academic specification was silently rewritten.
+
+
+## Prompt03 RELAY resale intelligence - 25 December 2026
+
+Ordinary owners now have /account/reuse/listings/analytics linked from My Listings and individual View Performance actions. Existing direct ownership authorizes only Community records; no Professional onboarding, negotiations, checkout/payment/order/revenue capability is granted. Shared impressions/clicks/views/contact actions and retained/current saves are descriptive. Owner-reported sold remains a current snapshot; absence of an immutable sold timestamp or recorded price makes duration/value unavailable. No status transition, contact disclosure or membership rule was changed. See ../testing/RELAY_RESALE_INTELLIGENCE_VERIFICATION.md.

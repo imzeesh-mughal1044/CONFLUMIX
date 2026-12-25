@@ -642,3 +642,8 @@ The commercial page retains its typed service boundary; its product-performance 
 Pricing presentation remains within `trove-commercial-page.tsx` and scoped `.tc-pricing` CSS. Shared range charts and API/Python contracts are unchanged; no route, library or database addition.
 
 `InventoryTable` remains local to the TROVE commercial page and now presents compact responsive rows using the existing product-list styles, with inventory-scoped controls. `inventoryAttention` preserves the prior display rule verbatim. No backend, route, package or persistence change.
+
+
+## Prompt03 RELAY resale intelligence - 25 December 2026
+
+`ReuseResaleIntelligenceEndpoints.cs` is the bounded RELAY read adapter. `services/analytics/src/reuse_resale.py` consumes existing shared events and owned domain records. The existing seller analytics route now renders `components/reuse/reuse-resale-intelligence.tsx` with scoped CSS and typed `services/reuse-resale-intelligence.ts`; Community adds `/account/reuse/listings/analytics`. Existing Professional reports/benchmark/draft/media boundaries remain. Focused tests are under tests/backend/RelayResale.Tests, relay_resale_readonly.py and tests/frontend/relay-resale-*. No dependency or migration added.

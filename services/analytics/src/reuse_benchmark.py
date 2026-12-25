@@ -26,6 +26,7 @@ class HistoricalObservation(BaseModel):
 class BenchmarkRequest(BaseModel):
     askingPrice: float = Field(ge=0)
     source: str = "asking"
+    controlledModel: bool = True
     observations: list[BenchmarkObservation] = Field(default_factory=list, max_length=1000)
     historyObservations: list[HistoricalObservation] = Field(default_factory=list, max_length=5000)
 
@@ -57,16 +58,14 @@ def analyze_reuse_benchmark(payload: BenchmarkRequest) -> dict:
     values = frame.price.to_numpy(dtype=float)
     q1, median, q3 = np.percentile(values, [25, 50, 75])
     iqr = q3 - q1
-    inliers = values[(values >= q1 - 1.5 * iqr) & (values <= q3 + 1.5 * iqr)] if iqr else values
-    if len(inliers) < minimum:
-        return {"status": "insufficient", "count": int(len(inliers)), "minimumCount": minimum,
-                "excludedOutliers": int(len(values) - len(inliers)),
-                "reason": "Too few comparable prices remain after outlier screening."}
+    # Valid unusual prices remain observations. Screening flags are descriptive,
+    # never a license to remove genuine prices or narrow a displayed range.
+    unusual = values[(values < q1 - 1.5 * iqr) | (values > q3 + 1.5 * iqr)] if len(values) >= 8 else []
+    inliers = values  # Retain the established response fields for existing callers.
     lower, middle, upper = [float(x) for x in np.percentile(inliers, [25, 50, 75])]
     counts, edges = np.histogram(inliers, bins=min(8, max(3, int(math.sqrt(len(inliers))))))
-    frame = frame.loc[(values >= q1 - 1.5 * iqr) & (values <= q3 + 1.5 * iqr)].copy() if iqr else frame
     dates = pd.to_datetime(frame.date, errors="coerce", utc=True).dropna()
-    group_minimum = minimum if payload.source == "completed" else 2
+    group_minimum = minimum
 
     def grouped(field):
         groups = frame[frame[field].astype(str).str.strip() != ""].groupby(field)
@@ -75,24 +74,26 @@ def analyze_reuse_benchmark(payload: BenchmarkRequest) -> dict:
                 for label, group in groups if len(group) >= group_minimum]
 
     specification_heatmap = None
-    if payload.source == "asking":
+    if payload.source == "asking" and payload.controlledModel:
         spec_rows = []
         for row in frame.itertuples():
             for label, value in row.attributes.items():
                 label = " ".join(label.casefold().split())
                 value = " ".join(value.casefold().split())
                 if label and value and row.condition:
-                    spec_rows.append((label, value, row.condition, row.price))
+                    # The other specifications form a fixed comparison stratum.
+                    remaining = tuple(sorted((str(k), str(v)) for k, v in row.attributes.items() if str(k).casefold().strip() != label))
+                    spec_rows.append((label, value, row.condition, row.price, remaining))
         if spec_rows:
-            specs = pd.DataFrame(spec_rows, columns=["attribute", "specification", "condition", "price"])
+            specs = pd.DataFrame(spec_rows, columns=["attribute", "specification", "condition", "price", "controls"])
             candidates = []
-            for attribute, subset in specs.groupby("attribute"):
+            for (attribute, controls), subset in specs.groupby(["attribute", "controls"]):
                 if subset.specification.nunique() < 2 or subset.condition.nunique() < 2:
                     continue
                 cells = [{"specification": str(spec), "condition": str(condition),
                           "count": int(len(group)), "median": float(np.median(group.price))}
                          for (spec, condition), group in subset.groupby(["specification", "condition"])
-                         if len(group) >= 2]
+                         if len(group) >= minimum]
                 if len(cells) >= 2:
                     candidates.append((sum(cell["count"] for cell in cells), str(attribute), cells))
             if candidates:
@@ -139,7 +140,9 @@ def analyze_reuse_benchmark(payload: BenchmarkRequest) -> dict:
     return {"status": "available", "source": payload.source, "currency": "PKR",
             "count": int(len(inliers)), "rawCount": int(len(values)), "minimumCount": minimum,
             "adequacy": "adequate" if len(inliers) >= (30 if payload.source == "completed" else 20) else "limited",
-            "excludedOutliers": int(len(values) - len(inliers)),
+            "excludedOutliers": 0, "unusualPriceCount": len(unusual),
+            "outlierPolicy": "All valid observations retained; 1.5 IQR flags require at least eight observations.",
+            "percentiles": {str(p): float(np.percentile(values, p, method="linear")) for p in (5, 25, 50, 75, 95)},
             "min": float(np.min(inliers)), "max": float(np.max(inliers)),
             "mean": round(float(np.mean(inliers)), 2), "median": middle,
             "q1": lower, "q3": upper, "iqr": upper - lower,

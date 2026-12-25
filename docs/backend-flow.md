@@ -625,3 +625,8 @@ Optional anonymous/validated JWT browsing batches go through bounded validation,
 ## TROVE Prompt02 — 25 December 2026
 
 GET /api/seller/trove/intelligence reuses active seller/store authorization and checks supplied product ownership. Parameterized repeatable-read READ ONLY extraction uses existing tables and bounded sentinels; DB lease closes before authenticated /v1/trove/commercial-intelligence. Python produces aggregate-only audience, pricing, revenue/ABC, listing-age/coverage, category and suppressed listing-geography results. No business/financial command, migration or privilege expansion. [Definitions/security/limits](data-science/TROVE_COMMERCIAL_INTELLIGENCE.md).
+
+
+## Prompt03 RELAY resale intelligence - 25 December 2026
+
+GET /api/{seller|account}/reuse/listings/intelligence derives the authorized model/owner, checks listing ownership and filters, extracts bounded repeatable-read READ ONLY sources, releases its connection, then calls authenticated POST /v1/reuse/resale-intelligence. Community never reads commerce sources; Python rejects such input. C# uses existing typed-unit canonicalization for condition cohorts and the enhanced benchmark. Shared qualified events and legacy daily authenticated events remain separate; collection, financial eligibility, missing sold chronology and privacy definitions are explicit.

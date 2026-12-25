@@ -27,6 +27,7 @@ from .trove_commercial import CommercialRequest, analyze_commercial
 from .reuse_seller import ReuseSellerRequest, analyze_reuse_seller
 from .reuse_browse import ReuseBrowseRequest, analyze_reuse_browse
 from .reuse_benchmark import BenchmarkRequest, analyze_reuse_benchmark
+from .reuse_resale import ResaleRequest, analyze_resale
 
 app = FastAPI(
     title="CONFLUMIX Analytics",
@@ -86,6 +87,11 @@ def summarize_forge_payments(payload: ForgePaymentsRequest) -> dict:
 @app.post("/v1/reuse/price-benchmark")
 def reuse_price_benchmark(payload: BenchmarkRequest) -> dict:
     return analyze_reuse_benchmark(payload)
+
+
+@app.post("/v1/reuse/resale-intelligence")
+def reuse_resale_intelligence(payload: ResaleRequest) -> dict:
+    return analyze_resale(payload)
 
 
 @app.post("/v1/reuse/browse-analysis")

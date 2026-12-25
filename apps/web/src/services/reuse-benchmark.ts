@@ -16,7 +16,7 @@ export type ReuseBenchmarkAvailable = {
   comparableListings: { id: string; title: string; askingPrice: number; condition: string;
     locality: string; imageUrl: string | null; sellerPathway?: "professional" | "personal" }[];
   statistics: { min: number; max: number; mean: number; median: number;
-    standardDeviation: number; excludedOutliers: number; adequacy: "limited" | "adequate";
+    standardDeviation: number; excludedOutliers: number; unusualPriceCount: number; percentiles: Record<string, number>; adequacy: "limited" | "adequate";
     position: "below" | "within" | "above";
     askingDifferenceFromMedian: number; askingPercentageDifferenceFromMedian: number | null;
     histogram: { from: number; to: number; count: number }[] };
@@ -45,7 +45,7 @@ export type ReuseBenchmarkResult =
 export async function getReusePriceBenchmark(
   listing: ReuseListing,
   source: "asking" | "completed" = "asking",
-  scope: "exact" | "model" | "brand" = "model",
+  scope: "exact" | "model" | "brand" = "exact",
   condition: "same" | "all" = "same",
   location: "same" | "all" = "all",
   days: 90 | 365 | 0 = 365,
@@ -63,7 +63,7 @@ export async function getReusePriceBenchmark(
   const result = await response.json() as { analysis: {
     status: "available" | "insufficient"; q1?: number; q3?: number; count: number;
     reason?: string; minimumCount: number; min?: number; max?: number; mean?: number;
-    median?: number; standardDeviation?: number; excludedOutliers?: number;
+    median?: number; standardDeviation?: number; excludedOutliers?: number; unusualPriceCount?: number; percentiles?: Record<string, number>;
     coverageStart?: string | null; coverageEnd?: string | null;
     adequacy?: "limited" | "adequate"; askingDifferenceFromMedian?: number;
     position?: "below" | "within" | "above";
@@ -93,6 +93,8 @@ export async function getReusePriceBenchmark(
     ], comparableListings: result.comparableListings ?? [], statistics: { min: result.analysis.min!, max: result.analysis.max!, mean: result.analysis.mean!,
       median: result.analysis.median!, standardDeviation: result.analysis.standardDeviation!,
       excludedOutliers: result.analysis.excludedOutliers ?? 0,
+      unusualPriceCount: result.analysis.unusualPriceCount ?? 0,
+      percentiles: result.analysis.percentiles ?? {},
       adequacy: result.analysis.adequacy ?? "limited",
       position: result.analysis.position ?? "within",
       askingDifferenceFromMedian: result.analysis.askingDifferenceFromMedian!,

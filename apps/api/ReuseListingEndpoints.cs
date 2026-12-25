@@ -25,6 +25,7 @@ public static class ReuseListingEndpoints
         group.MapGet("", List);
         group.MapGet("/management", Management);
         group.MapGet("/analytics", Analytics);
+        group.MapGet("/intelligence", ReuseResaleIntelligenceEndpoints.Get);
         group.MapGet("/{id:guid}", Get);
         group.MapPost("", Create);
         group.MapPut("/{id:guid}", Update);
@@ -40,6 +41,7 @@ public static class ReuseListingEndpoints
         var personal = app.MapGroup("/api/account/reuse/listings").RequireAuthorization().RequireRateLimiting("seller");
         personal.MapGet("", List);
         personal.MapGet("/management", Management);
+        personal.MapGet("/intelligence", ReuseResaleIntelligenceEndpoints.Get);
         personal.MapGet("/categories", PersonalCategories);
         personal.MapGet("/location-suggestion", PersonalLocationSuggestion);
         personal.MapGet("/{id:guid}", Get);
@@ -55,7 +57,7 @@ public static class ReuseListingEndpoints
         personal.MapDelete("/{id:guid}/media/{mediaId:guid}", RemoveMedia);
     }
 
-    private static async Task<(Context? Value, IResult? Error)> Authorize(ClaimsPrincipal principal, ProfileStore profiles, ConflumixDatabase database, HttpContext http, CancellationToken ct)
+    internal static async Task<(Context? Value, IResult? Error)> Authorize(ClaimsPrincipal principal, ProfileStore profiles, ConflumixDatabase database, HttpContext http, CancellationToken ct)
     {
         if (database.DataSource is null) return (null, Results.Problem(statusCode: 503, title: "RELAY listing service unavailable"));
         var profile = await profiles.EnsureAsync(principal, ct);
@@ -937,7 +939,7 @@ public static class ReuseListingEndpoints
     private static string Slug(string title) { var s = System.Text.RegularExpressions.Regex.Replace(title.Trim().ToLowerInvariant(), "[^a-z0-9]+", "-").Trim('-'); return s.Length == 0 ? "reuse" : s[..Math.Min(s.Length, 70)]; }
     private static void Nullable(NpgsqlCommand cmd, string name, NpgsqlDbType type, object? value) { var p = cmd.Parameters.Add(name, type); p.Value = value ?? DBNull.Value; }
     private static IResult Bad(string message) => Results.BadRequest(new { error = message });
-    private readonly record struct Context(Guid SellerId, Guid UserId, string SellerType, Guid StoreId, bool Personal);
+    internal readonly record struct Context(Guid SellerId, Guid UserId, string SellerType, Guid StoreId, bool Personal);
     public sealed record ListingWrite(Guid ClientId, int Version, Guid? CategoryId, Guid? CustomCategoryId, string Title, string Description, decimal AskingPrice, string Condition, string Classification, string? Brand, string? Model, string? PurchaseDate, string? UsageDuration, string? ReasonForSelling, string? WarrantyStatus, string[] Accessories, string[] Defects, Dictionary<string, JsonElement> Attributes, string? SellerNotes, int Quantity, bool Negotiable, string[] HandoverMethods, string[] PaymentMethods, string? Locality, RepairInput[] Repairs, CommunityContactInput? Contact = null, string? CommunityRegion = null, string? CommunityCity = null, string? CommunityArea = null, Guid? TransitionId = null,Guid? LocationId = null,bool ClearLocation = false);
     public sealed record CommunityContactInput(string? Phone, string? Whatsapp, string? Email, bool Consent);
     public sealed record RepairInput(Guid? Id, string Date, string Component, string Type, string? Notes, string? PartsWarranty);

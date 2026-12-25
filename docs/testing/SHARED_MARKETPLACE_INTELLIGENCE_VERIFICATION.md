@@ -91,3 +91,13 @@ Remaining limits: genuine OS-background-tab acceptance is still unverified (prio
 ## Prompt02 consumer follow-up — 25 December 2026
 
 TROVE now consumes the foundation through its own authorized commercial adapter. Live follow-up identified fresh-context impression-ID aliasing after server deduplication; the prospective ingestion fix resolves a canonical same-entity/visitor/source/window impression, retains later independent clicks and leaves existing event history unchanged. Actual production INSERT rollback tests:10 pass, zero fixtures retained. No migration or permission change. Shared Python default contract remains compatible with optional CTR percentage-point/unique comparisons and a computation-only temporal opt-out. [Consumer evidence and exact coverage](TROVE_COMMERCIAL_INTELLIGENCE_VERIFICATION.md).
+
+
+## Prompt03 RELAY resale intelligence - 25 December 2026
+
+Prompt03 RELAY reuses accepted collection and persistence unchanged. Separate Professional and Community owner readers supply aggregate and per-listing intelligence without merging legacy daily events. No event store, migration replay, grant change or historical backfill. Current scoped tests, genuine browser acceptance, restrictions and service state are recorded in RELAY_RESALE_INTELLIGENCE_VERIFICATION.md.
+
+
+### Prompt03 final executed acceptance — 25 December 2026
+
+Prompt03 completed RELAY Professional/Community consumers on unchanged shared persistence. Genuine browser auth/anonymous impressions/clicks/detail, linked CTR, self exclusion, refresh and contact passed;64 post-restart HTTP and3 owner-browser checks passed. No collector/schema/grant changes; runtime pool4 preserved, overlapping-browser pool pressure disclosed. Full evidence and exact lead walkthrough: RELAY_RESALE_INTELLIGENCE_VERIFICATION.md; sanitized counts/roles/health: evidence/relay-resale-intelligence.json.
