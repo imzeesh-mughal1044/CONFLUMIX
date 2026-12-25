@@ -727,26 +727,3 @@ Public-profile geographic IDs resolve through the public catalogue with legacy/f
 ## Academic deployment preparation checkpoint — 2026-12-22
 
 Vercel validates public HTTPS origins/public-key configuration during builds. Browser still calls API, never Python. TROVE CSV/XLSX reuses existing ExcelJS; literal export and real workbook regressions pass. Routes/layouts unchanged. [Guide/evidence](deployment/FINAL_DEPLOYMENT_GUIDE.md).
-
-
-## Shared intelligence foundation — 24 December 2026
-
-Root EngagementObserver reads the server enable flag (defaultfalse), then observes existing public card markers with IntersectionObserver. Only qualified visible cards, trusted detail activations, successful public detail markers and applicable community contacts enter a bounded retry-stable batch queue. Existing card classes/layouts and workspace styles are preserved. Existing daily RELAY view tracking is visible-detail-only and disabled server-side at shared activation. New shared charts/filters/insights have no disconnected production dashboard. `useIntelligence` aborts/ignores stale filtered responses. [Exact frontend contracts](data-science/MARKETPLACE_INTELLIGENCE_INTEGRATION_CONTRACTS.md); [five-width isolated acceptance and unavailable coverage](testing/SHARED_MARKETPLACE_INTELLIGENCE_VERIFICATION.md). Approved migration20261224172243 and real restricted-role verification are complete; local persistence is enabled. Genuine Next Link activations are retained even though Next prevents native navigation; modified clicks are excluded. The bounded timeout is30s, with2stable-ID retries.18live browser flows, account identity/self-exclusion and refresh/restart persistence are recorded in the linked final report.
-
-## TROVE Prompt02 — 25 December 2026
-
-Shop Manager → TROVE → Analytics → Audience & Engagement. Existing guarded SellerWorkspace remains; shared analytical controls and abort/sequence loader consume one owner-authorized response. Native history updates section query state without refetching unchanged data. Product action/drill-down uses productId; private results never mount in public product details. Real zero/insufficient/error states and snapshot/history distinctions remain explicit. [Contract and limits](data-science/TROVE_COMMERCIAL_INTELLIGENCE.md).
-
-## TROVE dashboard GUI refinement — 25 December 2026
-
-The existing store overview adds direct catalogue, orders, audience and commercial-analytics shortcuts. The commercial page retains section URLs and query navigation; native keyboard-operable disclosure panels now group reporting filters and collection coverage. Metric definitions and reporting periods remain available in each card; unavailable comparisons remain explicit. Page-scoped CSS preserves the shared shell and other marketplaces. No API contract, calculation, authorization or persistence change. See the TROVE commercial verification report for current browser evidence.
-
-SS1–SS3 refinement: seller identity/status/count cards use distinct presentation; TROVE observation/methodology disclosures group existing evidence into labeled sections. Native checkbox state, keyboard operation and analytical query contracts are unchanged. All styles are scoped to the existing TROVE pages.
-
-TROVE product performance now uses responsive product rows rather than an eleven-column scrolling table. Four primary engagement measures stay visible; six secondary measures expand per product. Pagination defaults to5with5/10/20choices; search, sorting and owner-scoped drill-down remain unchanged.
-
-At desktop widths the TROVE analytics pane suppresses its visible vertical scrollbar as requested, retaining native scrolling. The sidebar and other workspaces are unchanged.
-
-TROVE pricing GUI: a visible product picker navigates the existing owner-scoped productId query. Selected product metadata, asking price, matched cohort count and comparable median are grouped above the range and matching criteria. Pricing state is independent of engagement activity; insufficient data has no fabricated numeric scale. The engagement-only collection notice is omitted on pricing; other sections retain it.
-
-TROVE inventory stock overview now uses responsive five-row pages with search and stock/name/reservation/age sorting. Current sellable stock, reserved quantity, eligible net units and descriptive coverage stay visible; listing age, unchanged attention rules and variant stock expand via Stock details. The list consumes the existing globally filtered response directly, avoiding hidden audience-search state. Search accepts readable statuses (for example sold out). Default order is available stock descending;5/10/20page sizes and existing product-to-audience drill-down remain.

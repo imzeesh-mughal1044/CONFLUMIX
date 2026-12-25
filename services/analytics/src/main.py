@@ -35,13 +35,6 @@ app = FastAPI(
 )
 app.add_middleware(AnalyticsAccess)
 
-from .marketplace_intelligence import IntelligenceRequest, analyze_intelligence
-
-
-@app.post("/v1/shared/engagement-analysis")
-def shared_engagement_analysis(payload: IntelligenceRequest) -> dict:
-    return analyze_intelligence(payload)
-
 @app.post("/v1/haven/impact-analysis")
 def analyze_haven_impact(payload: ImpactRequest) -> dict:
     return impact_analysis(payload)

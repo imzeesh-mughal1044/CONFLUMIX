@@ -63,7 +63,7 @@ def generate_insights(scope: dict, period: dict, counts: dict, previous: dict, c
     return result
 
 
-def analyze_intelligence(payload: IntelligenceRequest, *, include_temporal: bool = True) -> dict:
+def analyze_intelligence(payload: IntelligenceRequest) -> dict:
     previous_start = payload.start - (payload.end - payload.start)
     cutoff = min(payload.end, payload.observedThrough)
     seen, clean = set(), []
@@ -87,27 +87,16 @@ def analyze_intelligence(payload: IntelligenceRequest, *, include_temporal: bool
         if row["type"] == "listing_click" and impression and impression["visitor"] == row["visitor"] and impression["source"] == row["source"] and 0 <= (row["occurredAt"] - impression["occurredAt"]).total_seconds() <= 1800:
             attributed.add(impression["id"])
     coverage = payload.collectionStartedAt <= previous_start and payload.observedThrough >= payload.end
-    previous_impressions = {r["id"]:r for r in previous if r["type"]=="impression"}
-    previous_linked = {r["impressionId"] for r in previous if r["type"]=="listing_click" and
-        (i:=previous_impressions.get(r["impressionId"])) and i["visitor"]==r["visitor"] and i["source"]==r["source"] and
-        0 <= (r["occurredAt"]-i["occurredAt"]).total_seconds() <= 1800}
-    current_ctr=ratio(len(attributed),totals["impression"],subset=True)
-    previous_ctr=ratio(len(previous_linked),prior["impression"],subset=True)
-    ctr_difference=current_ctr["value"]-previous_ctr["value"] if coverage and current_ctr["value"] is not None and previous_ctr["value"] is not None else None
-    previous_unique=len({r["visitor"] for r in previous if r["type"]=="detail_view"})
-    current_unique=len({r["visitor"] for r in current if r["type"]=="detail_view"})
     scope = {key: getattr(payload, key) for key in ("marketplace", "entityType", "entityId")}
     period = {"start": payload.start.isoformat(), "endExclusive": payload.end.isoformat(), "timezone": "Asia/Karachi",
               "incomplete": payload.observedThrough < payload.end,
               "collectionStartedAt": payload.collectionStartedAt.isoformat(), "comparisonAvailable": coverage}
     observed_start = max(payload.start, payload.collectionStartedAt)
-    series = temporal(current, observed_start.isoformat(), cutoff.isoformat(), frequency=payload.frequency) if include_temporal and cutoff > observed_start else {"points": [], "heatmap": [], "timezone": "Asia/Karachi"}
+    series = temporal(current, observed_start.isoformat(), cutoff.isoformat(), frequency=payload.frequency) if cutoff > observed_start else {"points": [], "heatmap": [], "timezone": "Asia/Karachi"}
     return {"status": "available" if current else "zero_activity", "scope": scope, "period": period,
             "totals": totals, "associatedClicks": len(attributed),
-            "ctr": current_ctr,
-            "ctrComparison": {"status":"available" if ctr_difference is not None else "insufficient_data","absolute":ctr_difference,"percentage":None,"unit":"percentage_points"},
-            "uniqueComparison": period_change(current_unique,previous_unique) if coverage else {"status":"insufficient_data","absolute":None,"percentage":None},
-            "uniqueIdentifiableViewers": current_unique,
+            "ctr": ratio(len(attributed), totals["impression"], subset=True),
+            "uniqueIdentifiableViewers": len({r["visitor"] for r in current if r["type"] == "detail_view"}),
             "viewerDefinition": "Distinct authenticated accounts or first-party browser identifiers; not unique humans. Sign-in creates a separate identity; no retroactive stitching.",
             "comparison": {key: period_change(value, prior[key]) if coverage else {"status": "insufficient_data", "absolute": None, "percentage": None} for key, value in totals.items()},
             "sources": frequencies([r["source"] for r in current]), "timeSeries": series,

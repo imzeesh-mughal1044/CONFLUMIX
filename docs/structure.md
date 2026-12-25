@@ -621,24 +621,3 @@ Final shared acceptance adds public-profile geographic captions, seller analytic
 ## Academic deployment preparation checkpoint — 2026-12-22
 
 Deployment guide/evidence, production guards, authenticated analytics middleware, deployment tests and existing-library spreadsheet helper added. Next16.5.3 and security overrides pinned; no new runtime library or marketplace redesign. [Guide/evidence](deployment/FINAL_DEPLOYMENT_GUIDE.md).
-
-
-## Shared intelligence foundation — 24 December 2026
-
-`apps/api/MarketplaceIntelligenceEndpoints.cs` adds the gated shared ingestion/owner-summary boundary; `services/analytics/src/intelligence_statistics.py` and `marketplace_intelligence.py` supply bounded descriptive calculations. Web `components/intelligence/` holds reusable Recharts/controls; `services/engagement-tracking.ts` and the invisible root observer instrument existing cards/details. Tests are isolated in MarketplaceIntelligence.Tests, intelligence-browser/fixture and test_marketplace_intelligence.py. Approved versioned persistence is `supabase/migrations/20261224172243_shared_marketplace_engagement.sql`; the docs proposal is archived. Live browser tests are in `tests/frontend/intelligence-persistence-browser.cjs`; restricted DB tests in `tests/backend/MarketplaceIntelligence.Persistence.Tests`; HTTP acceptance and aggregate-only manual reader in `tests/backend/shared_intelligence_http_acceptance.py` and `read_shared_intelligence.py`. [Architecture and source classification](data-science/SHARED_MARKETPLACE_INTELLIGENCE.md), [actual verification/limitations](testing/SHARED_MARKETPLACE_INTELLIGENCE_VERIFICATION.md).
-
-## TROVE commercial intelligence — 25 December 2026
-
-Read-only TroveCommercialIntelligenceEndpoints → trove_commercial.py → seller/trove-commercial-page with scoped CSS and typed service. Dedicated /dashboard/new-products/analytics?section=audience; existing sidebar/products/statistics link to it. No new dependency or migration. Targeted live/isolated tests and exact routes are recorded in [verification](testing/TROVE_COMMERCIAL_INTELLIGENCE_VERIFICATION.md).
-
-## TROVE page presentation — 25 December 2026
-
-`components/seller/trove-dashboard.css` scopes overview refinements to `.td-page`; `trove-commercial.css` scopes analytics refinements to `.tc-page`. Existing dashboard, analytics route, service and chart boundaries remain unchanged.
-
-TROVE screenshot follow-up retains the same route/component/service architecture. `trove-commercial-page.tsx` now renders its own scoped evidence presentation; the shared `InsightCards` component is unchanged for other consumers. No new component package or backend dependency.
-
-The commercial page retains its typed service boundary; its product-performance list now uses scoped `.tc-product-list` / `.tc-product-row` markup and styles in the existing two files. No new route or dependency.
-
-Pricing presentation remains within `trove-commercial-page.tsx` and scoped `.tc-pricing` CSS. Shared range charts and API/Python contracts are unchanged; no route, library or database addition.
-
-`InventoryTable` remains local to the TROVE commercial page and now presents compact responsive rows using the existing product-list styles, with inventory-scoped controls. `inventoryAttention` preserves the prior display rule verbatim. No backend, route, package or persistence change.

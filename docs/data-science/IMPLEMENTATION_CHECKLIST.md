@@ -549,31 +549,3 @@ not falsely claimed as already constrained dropdowns. No readiness claim.
 ## Academic deployment preparation checkpoint — 2026-12-22
 
 Deployment group preserves authorized API→Python→React calculations; only transport authentication changes. Python gets no DB credentials. No new DS formula, fabricated chart or full marketplace retest. Cold starts remain unavailable/retry, notzero. [Guide/evidence](../deployment/PREPARATION_CHECKS.md).
-
-
-## Prompt01 shared marketplace intelligence — 24 December 2026
-
-- [x] Audited existing four-mode/account/public analytics, engagement, Recharts and geography; reused existing architecture/key client and meaningful TROVE utility caller.
-- [x] Cross-checked private Data Science Enhancement (TROVE/FORGE): NPM-02/03, foundation NPM-08/09/12/14/15/DS-02; TSM-02/03, foundation TSM-07/08/09/DS-04. Blueprint/request extend shared collection to NPM-01/07, RUS-01/02/03→RUS-10/11/12/DS-03, TSM-01 and DON-01/02/03/07→DON-12/DS-05. Older enhancement report has no RELAY/HAVEN-specific specification; no invented identifier/completion claim.
-- [x] Shared prospective visibility/click/detail/contact contract; cleaning/statistics, population variance, linear quantiles/IQR, CTR attribution, source frequencies, local time/rolling/crosstab, descriptive Pearson, segmentation/Pareto, geographic suppression and deterministic rules implemented as calculations/foundations;221Python regression tests passed.
-- [x] Reusable Recharts/controls and labeled isolated academic demo; five-width isolated browser acceptance. Marketplace-specific adapters/charts/conversion linkage belong to Prompts02–05.
-- [x] Approved migration20261224172243 applied after actual hosted source/history/default/Storage preflight. Real restricted-login rollback/concurrency checks,18genuine browser flows across six surfaces and three identities, persisted identity, owner exclusion for five owned scopes, two-account HTTP isolation, invalid-event rejection and API restart persistence passed. Local flagtrue; source defaultfalse; no fabricated historical observations.
-- [x] Genuine HAVEN organization-owner acceptance completed after manual sign-in:9checks, correct owned need9960d274-c954-4a43-bb66-84a13ae7378b, owner200/privacy, real owner impression/click/detail exclusion, refresh invariance, anonymous401 and foreign404. Earlier two-account coverage gap is resolved. Prompt01 targeted acceptance complete; Prompt02 ready.
-
-[Architecture/classification](SHARED_MARKETPLACE_INTELLIGENCE.md), [methods and implementation boundaries](STATISTICAL_METHODOLOGY.md), [consumer contracts](MARKETPLACE_INTELLIGENCE_INTEGRATION_CONTRACTS.md), [executed evidence/limits](../testing/SHARED_MARKETPLACE_INTELLIGENCE_VERIFICATION.md).
-
-## Prompt02 TROVE commercial intelligence — 25 December 2026
-
-[x] Reuses NPM-02/03 observation collection and NPM-08/09/14/15, DS-02 seller sources; existing NPM-12/import and promotion/return analyses preserved. [x] Dedicated audience/drill-down; qualified CTR/unique viewers; real timestamp trends/heatmap; strict typed comparable cohorts; publication-age and bounded descriptive coverage; Decimal reconciled revenue/Pareto/ABC; category/region aggregation and deterministic insights. [x] Python/Pandas/NumPy calculations and isolated Matplotlib/Seaborn demonstration. Complete save/cart history, purchase attribution, audience location, stock receipts and costs remain unavailable. Live competitive samples/second active TROVE seller are unavailable in the one-shop dataset. [Methods/source traceability](TROVE_COMMERCIAL_INTELLIGENCE.md), [actual test/acceptance evidence](../testing/TROVE_COMMERCIAL_INTELLIGENCE_VERIFICATION.md).
-
-Prompt02 final targeted evidence:36Python/39C#/10restrictedSQL assertions;88checks across three Chrome runners,9read-only reconciliation and8restart comparisons pass;120-page production build/TypeScript and lint0errors. Actual2eligible completed units/Rs529998 and Lahore6listing supply are persisted sources, not generated activity. ABCminimum3, matrixminimum30views/fourpeers and competitor cohort rules correctly expose insufficient observations. One active TROVE shop prevents a second-active-seller live case; formal sign-off remains qualified. See the final verification report.
-
-TROVE GUI follow-up (25 December 2026): NPM seller dashboard and audience presentation refined without changing analytical requirements, Python computations, period/coverage definitions or data sources. Reporting scope and collection limitations remain visible or expandable; service failure continues to display unavailable values.
-
-SS1–SS3 presentation correction: existing insight counts, rule references, local date windows and limitations remain sourced from the same analytical response; only their labeled presentation changes. No new metric or manufactured observation.
-
-Product-list density correction: all previous eleven product columns remain represented as identity plus four visible measures and six expandable measures; current snapshots, retained saves, unique-viewer deduplication and unavailable CTR semantics are unchanged.
-
-Pricing GUI correction: current asking price, genuine comparable count, median and existing relative difference keep their original definitions. Insufficient cohorts no longer display the empty shared chart 0–1 PKR placeholder. Minimum-five/full-spec/other-store matching remains unchanged; no automatic repricing or invented competitive evidence.
-
-Inventory presentation follow-up: current sellable/reserved stock, selected-period eligible units, listing age, coverage thresholds and attention rules are unchanged. Variant stock stays visible in expandable details. Sorting/search/pagination operate only over the current authorized response; unavailable coverage and service failure remain distinct from zero stock.
