@@ -15,6 +15,7 @@ from .haven_resources import ResourceAnalysisRequest, resource_analysis
 from .haven_claims import ClaimAnalysisRequest, claim_analysis
 from .haven_forge import ForgeContributionRequest, forge_contributions
 from .haven_impact import ImpactRequest, impact_analysis
+from .haven_intelligence import HavenIntelligenceRequest, analyze_haven_intelligence
 from .account import AccountAnalysisRequest, analyze_account
 
 from .trove import BrowseRequest, ProductRequest, browse_analytics, product_analytics
@@ -36,6 +37,11 @@ app = FastAPI(
     description="Approved FORGE descriptive calculations on API-scoped records.",
 )
 app.add_middleware(AnalyticsAccess)
+
+
+@app.post("/v1/haven/resource-social-intelligence")
+def haven_resource_social_intelligence(payload: HavenIntelligenceRequest) -> dict:
+    return analyze_haven_intelligence(payload)
 
 from .marketplace_intelligence import IntelligenceRequest, analyze_intelligence
 

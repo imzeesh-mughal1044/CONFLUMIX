@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { PublicShell } from "@/components/public/public-shell";
 import { Icon } from "@/components/public/icons";
 import { ErrorState, PageLoadingState } from "@/components/system/async-state";
@@ -27,6 +27,7 @@ export const organizationMenu: { label: string; items: Entry[] }[] = [
   ] },
   { label: "Insights", items: [
     { label: "Analytics", href: "/dashboard/donations/analytics", icon: "spark" },
+    { label: "Reach & Engagement", href: "/dashboard/donations/analytics?section=audience", icon: "search" },
     { label: "History", href: "/dashboard/donations/history", icon: "bell" },
   ] },
 ];
@@ -45,7 +46,12 @@ function WorkspaceContent({ children }: { children: ReactNode }) {
 }
 
 export function OrganizationShell({ children }: { children: ReactNode }) {
+  return <Suspense fallback={<PageLoadingState label="Loading Organization Studio"/>}><OrganizationShellContent>{children}</OrganizationShellContent></Suspense>;
+}
+
+function OrganizationShellContent({ children }: { children: ReactNode }) {
   const path = usePathname();
+  const params=useSearchParams();
   const [open, setOpen] = useState(false), [mobile, setMobile] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null), sidebar = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -61,7 +67,7 @@ export function OrganizationShell({ children }: { children: ReactNode }) {
     sidebar.current?.querySelector<HTMLButtonElement>("button")?.focus();
     return () => { document.body.style.overflow = previous; toggleButton?.focus(); };
   }, [open, mobile]);
-  const selected = (href: string) => href.endsWith("/handovers") ? path.startsWith("/dashboard/donations/handover") : href === "/dashboard/donations" ? path === href
+  const selected = (href: string) => href.includes("?section=") ? path===href.split("?")[0]&&params.get("section")===href.split("?section=")[1] : href.endsWith("/analytics") ? path===href&&params.get("section")!=="audience" : href.endsWith("/handovers") ? path.startsWith("/dashboard/donations/handover") : href === "/dashboard/donations" ? path === href
     : href.endsWith("/profile") ? path === href || path === "/donations/organization/register"
     : path === href || path.startsWith(`${href}/`);
   return <div className="seller-workspace haven-organization-workspace">

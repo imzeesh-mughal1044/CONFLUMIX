@@ -609,3 +609,11 @@ Final Prompt04 targeted gates passed:104Python tests(54new/50focused existing),2
 ## Semantic FORGE/main merge reconciliation — 25 December 2026
 
 Reviewed and resolved 25 files / 30 hunks while preserving Prompt01–04, shared contracts, private ownership boundaries, two-reader FORGE backpressure, connection release and existing HAVEN. No migration, grant, credential, payment, deployment or Git write operation. Earlier reports and the 28-case RELAY/FORGE manual checklist remain preserved; lead sign-off remains pending. [Complete semantic inventory, fresh verification, limitations and merge handover](../testing/FORGE_MAIN_MERGE_RESOLUTION_20261225.md). Runtime overlap acceptance remains limited by observed four-connection pool exhaustion; the linked handover distinguishes passed, partial, failed and unavailable checks.
+
+
+## HAVEN intelligence Prompt05 — 26 December 2026
+
+HAVEN intelligence adds JWT-derived organization/resource scope, read-only bounded repeatable-read snapshots, strict query validation, private/no-store aggregate output and existing private Python key protection. Fresh configured-account GET-only ownership/filter/privacy/concurrency results are in the verification report; the organization actor-context SQL audit is explicitly not authenticated owner acceptance. No grants/credentials/account/membership/Storage/lifecycle changes. No migration or replay. Pool4/FORGE cap2 preserved; new HAVEN source cap2 returns Retry-After2. Existing need-progress/impact leases close before Python. [Contract](../database/HAVEN_INTELLIGENCE_READ_CONTRACT.md), [executed coverage/limits](../testing/HAVEN_RESOURCE_AND_SOCIAL_IMPACT_INTELLIGENCE_VERIFICATION.md).
+
+
+Prompt05 final gate: numerical/build/private-key/GET policy checks passed; fresh hosted rollback and complete genuine browser acceptance remain unavailable/partial because of connection timeouts and pool4 pressure. Manual owner sign-in remains required. No privileges or pool limits broadened; see [executed evidence](../testing/HAVEN_RESOURCE_AND_SOCIAL_IMPACT_INTELLIGENCE_VERIFICATION.md).
