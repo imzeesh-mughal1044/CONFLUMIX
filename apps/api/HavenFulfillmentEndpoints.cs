@@ -68,6 +68,8 @@ public static partial class HavenContributionEndpoints
             await using(var r=await q.ExecuteReaderAsync(ct))while(await r.ReadAsync(ct))observations.Add(JsonSerializer.Deserialize<JsonElement>(r.GetString(0)));
             if(observations.Count>10000)return Results.Problem(statusCode:503,title:"Impact analytics exceeds supported cohort limit");await tx.CommitAsync(ct);
         }
+        // The committed snapshot is materialized; Python must not retain a DB slot.
+        await c.CloseAsync();
         var filters=http.Request.Query.Where(p=>p.Key is "from" or "to" or "needId" or "source" or "category" or "mechanism" or "fulfillment" or "payment").ToDictionary(p=>p.Key,p=>p.Value.ToString());
         if(filters.Values.Any(v=>v.Length>100))return Results.BadRequest();
         if(!Uri.TryCreate(config["Analytics:BaseUrl"],UriKind.Absolute,out var uri))return FulfillmentUnavailable();

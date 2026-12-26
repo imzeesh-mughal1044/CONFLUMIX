@@ -15,6 +15,7 @@ from .haven_resources import ResourceAnalysisRequest, resource_analysis
 from .haven_claims import ClaimAnalysisRequest, claim_analysis
 from .haven_forge import ForgeContributionRequest, forge_contributions
 from .haven_impact import ImpactRequest, impact_analysis
+from .haven_intelligence import HavenIntelligenceRequest, analyze_haven_intelligence
 from .account import AccountAnalysisRequest, analyze_account
 
 from .trove import BrowseRequest, ProductRequest, browse_analytics, product_analytics

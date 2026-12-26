@@ -1,5 +1,6 @@
 "use client";
 import {HavenImpactAnalytics} from "./haven-impact-analytics";
+import {HavenIntelligencePanel} from "./haven-intelligence";
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import { Icon } from "@/components/public/icons";
@@ -55,5 +56,5 @@ function StudioOverview(){
 }
 
 export function OrganizationStudio(){return <OrganizationShell><StudioOverview/></OrganizationShell>;}
-function StudioAnalytics(){return <><header className="haven-studio-header"><div><p className="section-kicker">HAVEN / Organization Studio</p><h1>Analytics</h1><p>Explore your recorded needs, contributions and fulfillment. Insights use only activity available to your organization.</p></div></header><OrganizationGate><HavenImpactAnalytics/><details><summary>Organization profile and need summaries</summary><OrganizationAnalytics/><NeedSummaryCharts/></details><Link className="button button--secondary" href="/dashboard/donations/matching">View matching analysis</Link></OrganizationGate></>;}
+function StudioAnalytics(){const [legacy,setLegacy]=useState(false);return <OrganizationGate><HavenIntelligencePanel/><details onToggle={event=>setLegacy(event.currentTarget.open)}><summary>Existing operational analytics and need summaries</summary>{legacy&&<><HavenImpactAnalytics/><OrganizationAnalytics/><NeedSummaryCharts/></>}</details></OrganizationGate>;}
 export function OrganizationAnalyticsPage(){return <OrganizationShell><StudioAnalytics/></OrganizationShell>;}
