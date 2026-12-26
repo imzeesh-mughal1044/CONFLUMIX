@@ -1983,8 +1983,3 @@ FORGE intelligence uses JWT-derived publisher/task ownership and solver particip
 ## Semantic FORGE/main merge reconciliation — 25 December 2026
 
 Reviewed and resolved 25 files / 30 hunks while preserving Prompt01–04, shared contracts, private ownership boundaries, two-reader FORGE backpressure, connection release and existing HAVEN. No migration, grant, credential, payment, deployment or Git write operation. Earlier reports and the 28-case RELAY/FORGE manual checklist remain preserved; lead sign-off remains pending. [Complete semantic inventory, fresh verification, limitations and merge handover](testing/FORGE_MAIN_MERGE_RESOLUTION_20261225.md). Runtime overlap acceptance remains limited by observed four-connection pool exhaustion; the linked handover distinguishes passed, partial, failed and unavailable checks.
-
-
-## HAVEN intelligence Prompt05 — 26 December 2026
-
-Prompt05 HAVEN reports retain server-only identity/ownership and restricted SQL/private-Python boundaries. Browser output omits raw visitor/contributor/payment/beneficiary/address records. No new grants, migration, privileged credential, account or lifecycle write. Current saves and visitor-linked contribution attribution remain unavailable. New read-only source gate2 returns explicit retry guidance; four-connection runtime and prior pressure limits remain visible. [Current contract](database/HAVEN_INTELLIGENCE_READ_CONTRACT.md), [actual tests and remaining acceptance](testing/HAVEN_RESOURCE_AND_SOCIAL_IMPACT_INTELLIGENCE_VERIFICATION.md).

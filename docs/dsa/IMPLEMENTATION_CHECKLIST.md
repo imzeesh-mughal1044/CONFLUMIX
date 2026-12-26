@@ -226,8 +226,3 @@ RELAY uses parameterized PostgreSQL owner/filter/order operations with explicit 
 ## FORGE Skill & Opportunity Intelligence — Prompt04 (25 December 2026)
 
 Prompt04 actual FORGE DSA evidence: C# hash-set parameter membership and immutable ownership predicates; indexed parameterized SQL filtering/join/order with overflow sentinels; two-reader semaphore; Python dictionaries/sets/Counter for ID/key deduplication, grouping, pair linkage and frequency; bounded top-ten binary skill outer products; frontend scoped search/sort/pagination5/10/20. No artificial solver ranking/matching algorithm, predictive model or unmeasured complexity claim. [Academic and test traceability](../data-science/FORGE_SKILL_AND_OPPORTUNITY_INTELLIGENCE.md).
-
-
-## HAVEN intelligence Prompt05 — 26 December 2026
-
-HAVEN Prompt05 uses C# HashSet query allowlists, authenticated ownership predicates, bounded List/reader materialization and existing SQL indexes/joins. Python dictionaries/sets deduplicate natural `(kind,id)` and underlying resource pools; Pandas cross-tabulation counts needs rather than mixed quantities. The UI searches/paginates compact comparisons. Existing deterministic matching weights/mandatory eligibility are preserved, with no optimizer/ML/ranking change. No performance complexity or throughput result is claimed without measurement. [Methods/security/network/DB traceability](../data-science/HAVEN_RESOURCE_AND_SOCIAL_IMPACT_INTELLIGENCE.md).

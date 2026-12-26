@@ -38,11 +38,6 @@ app = FastAPI(
 )
 app.add_middleware(AnalyticsAccess)
 
-
-@app.post("/v1/haven/resource-social-intelligence")
-def haven_resource_social_intelligence(payload: HavenIntelligenceRequest) -> dict:
-    return analyze_haven_intelligence(payload)
-
 from .marketplace_intelligence import IntelligenceRequest, analyze_intelligence
 
 

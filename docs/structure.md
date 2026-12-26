@@ -657,8 +657,3 @@ Added Publisher/Solver analytics route adapters under apps/web/src/app/dashboard
 ## Semantic FORGE/main merge reconciliation — 25 December 2026
 
 Reviewed and resolved 25 files / 30 hunks while preserving Prompt01–04, shared contracts, private ownership boundaries, two-reader FORGE backpressure, connection release and existing HAVEN. No migration, grant, credential, payment, deployment or Git write operation. Earlier reports and the 28-case RELAY/FORGE manual checklist remain preserved; lead sign-off remains pending. [Complete semantic inventory, fresh verification, limitations and merge handover](testing/FORGE_MAIN_MERGE_RESOLUTION_20261225.md). Runtime overlap acceptance remains limited by observed four-connection pool exhaustion; the linked handover distinguishes passed, partial, failed and unavailable checks.
-
-
-## HAVEN intelligence Prompt05 — 26 December 2026
-
-HAVEN intelligence adds `apps/api/HavenIntelligenceEndpoints.cs`, `services/analytics/src/haven_intelligence.py`, typed web `services/haven-intelligence.ts`, scoped `components/donations/haven-intelligence.tsx`/CSS and targeted tests. Existing organization/contributor routes host it; no new route family, dependency or migration. Legacy operational analytics remain available through lazy disclosures. Root `scripts/demo_haven_intelligence.py` is isolated academic EDA only. [Methods](data-science/HAVEN_RESOURCE_AND_SOCIAL_IMPACT_INTELLIGENCE.md), [final traceability](data-science/FINAL_DATA_SCIENCE_IMPLEMENTATION_TRACEABILITY.md).

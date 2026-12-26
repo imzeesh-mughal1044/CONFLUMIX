@@ -765,8 +765,3 @@ Publisher Studio → Audience & Engagement → /dashboard/tasks/publisher/analyt
 ## Semantic FORGE/main merge reconciliation — 25 December 2026
 
 Reviewed and resolved 25 files / 30 hunks while preserving Prompt01–04, shared contracts, private ownership boundaries, two-reader FORGE backpressure, connection release and existing HAVEN. No migration, grant, credential, payment, deployment or Git write operation. Earlier reports and the 28-case RELAY/FORGE manual checklist remain preserved; lead sign-off remains pending. [Complete semantic inventory, fresh verification, limitations and merge handover](testing/FORGE_MAIN_MERGE_RESOLUTION_20261225.md). Runtime overlap acceptance remains limited by observed four-connection pool exhaustion; the linked handover distinguishes passed, partial, failed and unavailable checks.
-
-
-## HAVEN intelligence Prompt05 — 26 December 2026
-
-Organization Studio Analytics now hosts seven HAVEN analytical sections; sidebar Reach & Engagement and owned need management deep-link to `/dashboard/donations/analytics?section=audience&entityId=<owned UUID>`. The existing independent contributor Impact Analytics tab hosts the separate resource report; contextual seller/FORGE workspaces retain their scopes. Secondary filters expand, current snapshots are labelled separately from event periods, shared abort/sequence guards and a deadline prevent stale/unbounded UI. A Suspense boundary covers query-driven OrganizationShell navigation. Existing summaries load only when their disclosure opens. [Methods](data-science/HAVEN_RESOURCE_AND_SOCIAL_IMPACT_INTELLIGENCE.md); [manual instructions](testing/FINAL_MARKETPLACE_INTELLIGENCE_MANUAL_ACCEPTANCE.md).

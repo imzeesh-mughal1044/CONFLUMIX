@@ -640,8 +640,3 @@ GET /api/tasks/analytics/intelligence authenticates active accounts, selects pub
 ## Semantic FORGE/main merge reconciliation — 25 December 2026
 
 Reviewed and resolved 25 files / 30 hunks while preserving Prompt01–04, shared contracts, private ownership boundaries, two-reader FORGE backpressure, connection release and existing HAVEN. No migration, grant, credential, payment, deployment or Git write operation. Earlier reports and the 28-case RELAY/FORGE manual checklist remain preserved; lead sign-off remains pending. [Complete semantic inventory, fresh verification, limitations and merge handover](testing/FORGE_MAIN_MERGE_RESOLUTION_20261225.md). Runtime overlap acceptance remains limited by observed four-connection pool exhaustion; the linked handover distinguishes passed, partial, failed and unavailable checks.
-
-
-## HAVEN intelligence Prompt05 — 26 December 2026
-
-GET `/api/haven/intelligence` resolves the authenticated actor, checks current organization/resource ownership, materializes bounded natural-grain records in a read-only repeatable-read transaction, releases SQL/source admission and calls private `/v1/haven/resource-social-intelligence`. No business mutation, Python DB access or browser-table access. Two-reader HAVEN backpressure/Retry-After2 preserves pool4 and separate FORGE cap2. Existing HAVEN need-progress/impact readers also release committed database leases before analytical HTTP. [Read contract and actual schema audit](database/HAVEN_INTELLIGENCE_READ_CONTRACT.md), [verification](testing/HAVEN_RESOURCE_AND_SOCIAL_IMPACT_INTELLIGENCE_VERIFICATION.md).
