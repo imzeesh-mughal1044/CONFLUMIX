@@ -836,8 +836,3 @@ Configuration06 changes no UI/authentication/marketplace flow. Recovery must pre
 ## Security hardening merge resolution - 30 December2026
 
 Merge preserves incoming HAVEN/FORGE analytical navigation alongside persistent analytical appearance, deferred organization charts, workspace identity and keyboard/mobile drawer behavior. No shared CSS redesign or API contract change. Genuine read-only sidebar and production-CSP acceptance is in testing/SECURITY_HARDENING_MERGE_RESOLUTION.md.
-
-
-## Configuration07 boundary — 30 December2026
-
-No frontend routes, CSS, workspace/sidebar, forms, cookies or account-switching flows changed. Business data remains API-mediated; private media uses existing authorized proxies. The new backend revocation marker is not attached to live routes; no new frontend logout/global BFF path is activated. A future pilot must explicitly preserve local current-session logout and independent devices, and handle401/503 accurately. See docs/security/CONFIGURATION_07_SESSION_REVOCATION.md. UI/browser layout reacceptance is not claimed for an unchanged frontend.

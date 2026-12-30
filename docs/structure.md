@@ -725,8 +725,3 @@ Added docs/security/CONFIGURATION_06_BACKUP_AND_RECOVERY.md and sanitized eviden
 ## Security hardening merge resolution - 30 December2026
 
 Security merge retains existing architecture; adds sanitized merge inventory/report and tests/frontend/security-merge-acceptance.cjs. Removed one identical duplicate analytics route, added registered-route uniqueness regression, retained all four marketplace contracts. See testing/SECURITY_HARDENING_MERGE_RESOLUTION.md.
-
-
-## Configuration07 additions — 30 December2026
-
-apps/api/DatabaseActorTransaction.cs and ImmediateSessionRevocation.cs contain unrouted/default-off isolation integration. tests/backend/AccessIsolation.Tests exercises actual JWT/middleware with synthetic authority and recording-ADO protocol; tests/backend/configuration07_readonly.py performs bounded current-account GET/Storage-denial checks. Versioned SQL/rollback/preflight/postflight/isolated acceptance live in docs/database/proposals/configuration-07 (NOT applied migrations). Reports and metadata/classification/results are in docs/security/CONFIGURATION_07_* and evidence/CONFIGURATION_07_*. No marketplace UI, hosted schema or service topology change.

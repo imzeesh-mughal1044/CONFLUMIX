@@ -664,8 +664,3 @@ See [Configuration06](CONFIGURATION_06_BACKUP_AND_RECOVERY.md).
 Security hardening merge preserves nonce CSP, password/MFA boundaries, scoped caches, ownership, VerifyFull/pool4 and DPAPI/backup preparation.96/247totals unchanged. Read-only tests and bounded source/compiled secret scans are recorded in ../testing/SECURITY_HARDENING_MERGE_RESOLUTION.md; no production-wide compliance claim.
 
 Final merge acceptance qualification: source conflicts/builds/security checks pass; an independent owner matching GET returns503 under the unchanged120second freshness gate (observed age224seconds). No stale-data bypass or genuine reevaluation write. Full operational sign-off remains withheld;96/247counts unchanged.
-
-
-## Configuration07 — 30 December2026
-
-Fresh bounded MCP audit reconfirms90app tables without RLS; effective app/ref browser schema/table/column access remains denied.167tables plus18application/analytics views classified. Narrow user_setting FORCE-RLS and dedicated-definer persistent revocation SQL/rollback/preflight/postflight prepared, not applied. Actual ASP.NET/JWT middleware207 and recording-ADO18 assertions; real PostgreSQL policy/function/pool verification blocked by missing isolated instance. Live routes remain unmarked/default-off; no genuine invalidation or new role/grant. See [RLS](CONFIGURATION_07_ROW_LEVEL_SECURITY.md), [revocation](CONFIGURATION_07_SESSION_REVOCATION.md), and sanitized evidence. Both ledgers retain their exact totals. Configuration06 operational backup deferred; no Config08.
