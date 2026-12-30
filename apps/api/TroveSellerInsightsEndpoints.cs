@@ -45,7 +45,7 @@ public static class TroveSellerInsightsEndpoints
         var productId = productText.Length > 0 ? Guid.Parse(productText) : (Guid?)null;
         var storeId = seller.Value!.Value.StoreId;
         if (db.DataSource is null) return Results.Json(new { status="unavailable", error="Database is not configured." }, statusCode:503);
-        await using var connection = await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection = await db.DataSource!.OpenObservedConnectionAsync(ct);
         await using var snapshot = await connection.BeginTransactionAsync(IsolationLevel.RepeatableRead, ct);
         await using (var readOnly = new NpgsqlCommand("SET TRANSACTION READ ONLY", connection, snapshot))
             await readOnly.ExecuteNonQueryAsync(ct);

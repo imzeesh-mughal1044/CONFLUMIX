@@ -19,7 +19,7 @@ from conflumix_demo import ApiError, Client  # noqa: E402
 
 def main() -> None:
     client = Client().login()
-    relay_credentials = json.loads((demo_dir / "relay" / "credentials.local.json").read_text(encoding="utf-8"))
+    relay_credentials = __import__("conflumix_demo").load_demo_credentials("professional")
     seller = Client(env={**client.env, **relay_credentials}).login()
     assert client.email.lower() != seller.email.lower()
     account = client.api_ok("/api/auth/me")

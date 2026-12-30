@@ -1,0 +1,63 @@
+﻿{
+    "MeasuredUtc":  "2026-12-30T15:55:22.8409769Z",
+    "Checks":  [
+                   {
+                       "Url":  "http://localhost:3000",
+                       "Status":  200,
+                       "ElapsedMs":  3061.1471
+                   },
+                   {
+                       "Url":  "http://localhost:5000/health",
+                       "Status":  200,
+                       "ElapsedMs":  63.775400000000005
+                   },
+                   {
+                       "Url":  "http://localhost:5000/health/db",
+                       "Status":  200,
+                       "ElapsedMs":  231.15910000000002
+                   },
+                   {
+                       "Url":  "http://localhost:8000/health",
+                       "Status":  200,
+                       "ElapsedMs":  2259.6242
+                   }
+               ],
+    "Listeners":  [
+                      {
+                          "LocalPort":  5000,
+                          "OwningProcess":  6844
+                      },
+                      {
+                          "LocalPort":  3000,
+                          "OwningProcess":  13396
+                      },
+                      {
+                          "LocalPort":  8000,
+                          "OwningProcess":  21024
+                      },
+                      {
+                          "LocalPort":  5000,
+                          "OwningProcess":  6844
+                      }
+                  ],
+    "ProcessObservations":  [
+                                {
+                                    "ProcessId":  6844,
+                                    "Name":  "Conflumix.Api",
+                                    "WorkingSetBytes":  77316096,
+                                    "CumulativeCpuSeconds":  96.890625
+                                },
+                                {
+                                    "ProcessId":  13396,
+                                    "Name":  "node",
+                                    "WorkingSetBytes":  151236608,
+                                    "CumulativeCpuSeconds":  787.171875
+                                },
+                                {
+                                    "ProcessId":  21024,
+                                    "Name":  "python",
+                                    "WorkingSetBytes":  18243584,
+                                    "CumulativeCpuSeconds":  22.125
+                                }
+                            ]
+}

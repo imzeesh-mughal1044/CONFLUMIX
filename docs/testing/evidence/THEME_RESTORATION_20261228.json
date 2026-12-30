@@ -1,0 +1,114 @@
+{
+  "dateLocal": "2026-12-28",
+  "widths": [
+    1920,
+    1440,
+    1024,
+    768,
+    390
+  ],
+  "devicePreferences": [
+    "light",
+    "dark"
+  ],
+  "navigationPolicy": "original TROVE light design under both OS preferences; existing analytical themes remain local",
+  "workspaces": {
+    "community": 10,
+    "contributor": 10,
+    "organization": 10,
+    "publisher": 10,
+    "relay": 10,
+    "resource": 10,
+    "solver": 10,
+    "trove": 10
+  },
+  "checks": 80,
+  "failures": [],
+  "pageErrors": [],
+  "minimumNavigationContrast": 7.6083089361682,
+  "documentOverflow": 0,
+  "brokenIdentityImages": 0,
+  "additionalBatches": [
+    {
+      "group": "analytics",
+      "checks": 27,
+      "failures": [],
+      "consoleOrPageErrors": [],
+      "documentOverflow": 0,
+      "remainingLoadingStates": 0,
+      "pages": [
+        "/dashboard/donations/analytics",
+        "/dashboard/tasks/publisher/analytics",
+        "cross-marketplace-theme-persistence",
+        "forge-analytics",
+        "haven-analytics"
+      ]
+    },
+    {
+      "group": "public1",
+      "checks": 30,
+      "failures": [],
+      "consoleOrPageErrors": [],
+      "documentOverflow": 0,
+      "remainingLoadingStates": 0,
+      "pages": [
+        "home",
+        "relay-public",
+        "trove-public"
+      ]
+    },
+    {
+      "group": "public2",
+      "checks": 40,
+      "failures": [],
+      "consoleOrPageErrors": [],
+      "documentOverflow": 0,
+      "remainingLoadingStates": 0,
+      "pages": [
+        "forge-public",
+        "haven-public",
+        "trove-browse",
+        "trove-browse-detail"
+      ]
+    },
+    {
+      "group": "public3",
+      "checks": 40,
+      "failures": [],
+      "consoleOrPageErrors": [
+        {
+          "page": "/auth/login",
+          "message": "A tree hydrated but some attributes of the server rendered HTML didn't match the client properties. This won't be patched up. This can happen if a SSR-ed Client Component used:"
+        }
+      ],
+      "documentOverflow": 0,
+      "remainingLoadingStates": 0,
+      "pages": [
+        "login-form",
+        "relay-browse",
+        "relay-browse-detail",
+        "resources-public"
+      ]
+    },
+    {
+      "group": "account",
+      "checks": 21,
+      "failures": [],
+      "consoleOrPageErrors": [],
+      "documentOverflow": 0,
+      "remainingLoadingStates": 0,
+      "pages": [
+        "account-profile",
+        "mobile-dialog-and-account-dropdown",
+        "notifications"
+      ]
+    }
+  ],
+  "totalRecordedBrowserChecks": 238,
+  "limitations": [
+    "One intermittent hydration attribute warning on unchanged anonymous /auth/login; three focused fresh login loads did not reproduce it. Public3 warning gate returned exit1.",
+    "Existing RELAY 390px listing-count wrapping issue; all12 toolbar CSS rules match the saved pre-refinement reference after line-ending normalization.",
+    "Chrome viewport sampling, not every transactional state or physical browser/device.",
+    "HAVEN organization contract has no logo field; genuine organization initials remain."
+  ]
+}

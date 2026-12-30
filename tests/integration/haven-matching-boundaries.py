@@ -3,7 +3,7 @@ import json,os,sys,time
 from pathlib import Path
 import httpx
 demo=Path(os.environ['CONFLUMIX_DEMO_DIR']);sys.path.insert(0,str(demo/'scripts'));from conflumix_demo import Client
-a=Client();other=json.loads((demo/'relay/credentials.local.json').read_text());b=Client(env={**a.env,**other});h=httpx.Client(timeout=90,trust_env=False)
+a=Client();other=__import__("conflumix_demo").load_demo_credentials("professional");b=Client(env={**a.env,**other});h=httpx.Client(timeout=90,trust_env=False)
 m=json.loads(Path('.tmp/haven-g6-live.json').read_text());need=next(n['id'] for n in m['needs'] if n['organizationId']==m['organizations'][1]);listing=next(l['id'] for l in m['listings'] if l['mode']=='trove' and l['label']=='eligible')
 for c in [a,b]:
  r=h.post(c.sb_url+'/auth/v1/token?grant_type=password',headers={'apikey':c.sb_key},json={'email':c.email,'password':c.password});r.raise_for_status();c.token=r.json()['access_token']

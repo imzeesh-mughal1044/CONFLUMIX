@@ -1,0 +1,35 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const ts = require('../../apps/web/node_modules/typescript');
+require.extensions['.ts'] = (module, filename) => module._compile(ts.transpileModule(fs.readFileSync(filename,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,filename);
+const {forwardSessionRequest,bffCookiePolicy,sensitiveSessionDecision}=require('../prototypes/bff-session-boundary.ts');
+let checks=0;function check(value,label){assert.ok(value,label);checks++;}
+const client={auth:{getUser:async()=>({data:{user:{id:'a'}}}),getSession:async()=>({data:{session:{user:{id:'a'},access_token:'server-only-fixture-token'}}})}};
+const request=(method='GET',extra={})=>new Request('https://web.example/bff/api/auth/me',{method,headers:{origin:'https://web.example',authorization:'Bearer attacker',cookie:'private-cookie',...extra}});
+(async()=>{
+ let forwarded;
+ const fetcher=async(url,options)=>{forwarded={url:String(url),options};return new Response('{}',{headers:{'content-type':'application/json','set-cookie':'never-forward','location':'https://unapproved.invalid','x-secret':'hidden'}})};
+ let r=await forwardSessionRequest(request(),'https://api.example',client,fetcher);
+ check(r.status===200,'Server verified read forwarded');
+ check(forwarded.url==='https://api.example/api/auth/me','Fixed API origin and adapter prefix');
+ check(forwarded.options.headers.get('authorization')==='Bearer server-only-fixture-token','Only server session token forwarded');
+ check(!forwarded.options.headers.has('cookie'),'Browser cookies not sent downstream');
+ check(forwarded.options.redirect==='manual','Redirect cannot exfiltrate bearer');
+ check(!r.headers.has('set-cookie')&&!r.headers.has('x-secret')&&!r.headers.has('location'),'Sensitive upstream headers excluded');
+ check(r.headers.get('cache-control')==='private, no-store','Private response cache prevented');
+ check((await forwardSessionRequest(request('POST',{origin:'https://attacker.invalid'}),'https://api.example',client,fetcher)).status===403,'Cross-origin mutation rejected');
+ check((await forwardSessionRequest(request('POST',{'sec-fetch-site':'cross-site'}),'https://api.example',client,fetcher)).status===403,'Fetch metadata mismatch rejected');
+ check((await forwardSessionRequest(request(),'http://api.example',client,fetcher)).status===503,'Plaintext upstream rejected');
+ check((await forwardSessionRequest(request(),'https://api.example/path',client,fetcher)).status===503,'Configured origin cannot contain arbitrary path');
+ check((await forwardSessionRequest(request(),'https://api.example',{auth:{getUser:async()=>({data:{user:null},error:{}})}},fetcher)).status===401,'Unauthenticated identity rejected');
+ check((await forwardSessionRequest(request(),'https://api.example',client,async()=>new Response(null,{status:302,headers:{location:'https://evil.invalid'}}))).status===502,'Downstream redirect rejected');
+ check(bffCookiePolicy(true,true).httpOnly&&bffCookiePolicy(true,true).secure&&bffCookiePolicy(true,true).sameSite==='lax','HTTPS cookie policy');
+ check(!('maxAge'in bffCookiePolicy(false,false)),'Session-only persistence preserved');
+ const claims={exp:200,session_id:'fixture-session'};
+ check(sensitiveSessionDecision(claims,false,100)==='allow','Active registry entry');
+ check(sensitiveSessionDecision(claims,true,100)==='reject','Immediate registry rejection');
+ check(sensitiveSessionDecision(claims,undefined,100)==='unavailable','Registry outage is not approval');
+ check(sensitiveSessionDecision(claims,false,201)==='reject','Expired access token rejected');
+ check(sensitiveSessionDecision({exp:200},false,100)==='reject','Missing session identity rejected');
+ console.log(`PASS: ${checks} isolated BFF/HttpOnly/revocation architecture assertions; no active auth migration.`);
+})().catch(error=>{console.error(error.message);process.exitCode=1});

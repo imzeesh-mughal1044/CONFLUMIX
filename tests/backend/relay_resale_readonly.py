@@ -6,7 +6,7 @@ from conflumix_demo import Client,load_env
 root=Path('.tmp/relay-intelligence');root.mkdir(exist_ok=True,parents=True)
 phase=sys.argv[1] if len(sys.argv)>1 else 'probe'
 env=load_env('F:/CONFLUMIX-DEMO/.env')
-accounts={'community':env,'professional':env|json.loads(Path('F:/CONFLUMIX-DEMO/relay/credentials.local.json').read_text())}
+accounts={'community':env,'professional':env|__import__("conflumix_demo").load_demo_credentials("professional")}
 checks=[]
 def check(name,ok):
  checks.append({'name':name,'pass':bool(ok)})

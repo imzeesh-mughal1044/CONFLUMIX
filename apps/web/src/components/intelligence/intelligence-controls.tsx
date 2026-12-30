@@ -1,4 +1,5 @@
 "use client";
+import { withRequestDeadline } from "@/lib/request-deadline";
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import "./intelligence.css";
@@ -28,17 +29,17 @@ export function reportingDates(filters: IntelligenceFilters, now = new Date(), c
   return { from, to: today };
 }
 
-export function IntelligenceControls({ value, onChange, onRefresh, busy = false, children }: {
+export function IntelligenceControls({ value, onChange, onRefresh, busy = false, groupActions = false, children }: {
   value: IntelligenceFilters; onChange: (next: IntelligenceFilters) => void; onRefresh: () => void;
-  busy?: boolean; children?: React.ReactNode }) {
+  busy?: boolean; groupActions?: boolean; children?: React.ReactNode }) {
+  const actions = <><button type="button" disabled={busy} onClick={onRefresh} aria-label={groupActions ? "Refresh analysis" : undefined}>{busy ? "Refreshing…" : groupActions ? "Refresh" : "Refresh analysis"}</button><button type="button" onClick={() => onChange(defaultIntelligenceFilters)} aria-label={groupActions ? "Clear filters" : undefined}>{groupActions ? "Clear" : "Clear filters"}</button></>;
   return <div className="intelligence-filters" aria-label="Analytical reporting filters">
     <label>Reporting period<select value={value.period} onChange={e => onChange({ ...value, period: e.target.value as IntelligenceFilters["period"] })}>
       <option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="all">All available history</option><option value="custom">Custom dates</option>
     </select></label>
     {value.period === "custom" && <><label>From<input type="date" value={value.from} onChange={e => onChange({ ...value, from: e.target.value })}/></label><label>Through<input type="date" value={value.to} onChange={e => onChange({ ...value, to: e.target.value })}/></label></>}
     <label>Group by<select value={value.frequency} onChange={e => onChange({ ...value, frequency: e.target.value as IntelligenceFilters["frequency"] })}><option value="daily">Day</option><option value="weekly">Week</option><option value="monthly">Month</option></select></label>
-    {children}<button type="button" disabled={busy} onClick={onRefresh}>{busy ? "Refreshing…" : "Refresh analysis"}</button>
-    <button type="button" onClick={() => onChange(defaultIntelligenceFilters)}>Clear filters</button>
+    {children}{groupActions ? <div className="intelligence-filter-actions">{actions}</div> : actions}
   </div>;
 }
 
@@ -52,7 +53,7 @@ export function useIntelligence<T>(key: string, load: (signal: AbortSignal) => P
   useEffect(() => {
     const controller = new AbortController(), current = ++sequence.current;
     queueMicrotask(() => { if (!controller.signal.aborted) setState({ status: "loading", data: null, error: "" }); });
-    void load(controller.signal).then(data => {
+    void withRequestDeadline(load, controller.signal, 30000, "Analysis took too long to load. Please retry.").then(data => {
       if (!controller.signal.aborted && current === sequence.current) setState({ status: "available", data, error: "" });
     }).catch((error: unknown) => {
       if (!controller.signal.aborted && current === sequence.current) setState({ status: "unavailable", data: null, error: error instanceof Error ? error.message : "Analysis unavailable." });

@@ -1,3 +1,4 @@
+import __demoCredentialProtection from '../local-demo-credentials.cjs';
 // UI contract tests use explicitly mocked HAVEN responses, never hosted organization writes.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -7,7 +8,7 @@ const require=createRequire(path.resolve(process.env.PLAYWRIGHT_PACKAGE_ROOT||'.
 const {chromium}=require('playwright');
 const demo=process.env.CONFLUMIX_DEMO_DIR;
 if(!demo)throw new Error('Set CONFLUMIX_DEMO_DIR to the approved local test configuration.');
-const env=Object.fromEntries(fs.readFileSync(path.join(demo,'.env'),'utf8').split(/\r?\n/).filter(s=>s&&!s.startsWith('#')&&s.includes('=')).map(s=>[s.slice(0,s.indexOf('=')).trim(),s.slice(s.indexOf('=')+1).trim()]));
+const env=__demoCredentialProtection.loadDemoEnvironment('community');
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe'});
 const results=[],errors=[];
 try {

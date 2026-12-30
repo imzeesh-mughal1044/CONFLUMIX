@@ -53,7 +53,7 @@ public static class OwnedItemEndpoints
         if(!config.GetValue<bool>("SharedLifecycle:EnableTransitions"))return Unavailable();
         if(input.Destination is not("reuse" or "haven")||input.Quantity is <1 or >100000||input.ClientRequestId==Guid.Empty)return Results.BadRequest();
         if(db.DataSource is null)return Unavailable();
-        await using var c=await db.DataSource.OpenConnectionAsync(ct);await using var tx=await c.BeginTransactionAsync(ct);await Actor(c,tx,actor.AccountId,ct);
+        await using var c=await db.DataSource.OpenObservedConnectionAsync(ct);await using var tx=await c.BeginTransactionAsync(ct);await Actor(c,tx,actor.AccountId,ct);
         if(!await Ready(c,tx,ct))return Unavailable();
         try
         {
@@ -90,7 +90,7 @@ public static class OwnedItemEndpoints
     private static async Task<IResult> Transition(Guid id,ClaimsPrincipal user,ProfileStore profiles,ConflumixDatabase db,CancellationToken ct)
     {
         var actor=await profiles.EnsureAsync(user,ct);if(actor is not{Status:"active"})return Results.Unauthorized();if(db.DataSource is null)return Unavailable();
-        await using var c=await db.DataSource.OpenConnectionAsync(ct);await using var tx=await c.BeginTransactionAsync(ct);await Actor(c,tx,actor.AccountId,ct);if(!await Ready(c,tx,ct))return Unavailable();
+        await using var c=await db.DataSource.OpenObservedConnectionAsync(ct);await using var tx=await c.BeginTransactionAsync(ct);await Actor(c,tx,actor.AccountId,ct);if(!await Ready(c,tx,ct))return Unavailable();
         await using var q=new NpgsqlCommand("SELECT jsonb_build_object('id',id,'sourceId',source_id,'sourceMode',source_mode,'targetMode',target_mode,'quantity',quantity,'state',state,'destinationId',destination_id,'source',source_snapshot)::text FROM app.acquisition_transition WHERE id=@id AND owner_user_id=@actor",c,tx);
         q.Parameters.AddWithValue("id",id);q.Parameters.AddWithValue("actor",actor.AccountId);
         return await q.ExecuteScalarAsync(ct)is string json?Results.Ok(JsonSerializer.Deserialize<JsonElement>(json)):Results.NotFound();
@@ -98,7 +98,7 @@ public static class OwnedItemEndpoints
     private static async Task<IResult> Cancel(Guid id,ClaimsPrincipal user,ProfileStore profiles,ConflumixDatabase db,CancellationToken ct)
     {
         var actor=await profiles.EnsureAsync(user,ct);if(actor is not{Status:"active"})return Results.Unauthorized();if(db.DataSource is null)return Unavailable();
-        await using var c=await db.DataSource.OpenConnectionAsync(ct);await using var tx=await c.BeginTransactionAsync(ct);await Actor(c,tx,actor.AccountId,ct);if(!await Ready(c,tx,ct))return Unavailable();
+        await using var c=await db.DataSource.OpenObservedConnectionAsync(ct);await using var tx=await c.BeginTransactionAsync(ct);await Actor(c,tx,actor.AccountId,ct);if(!await Ready(c,tx,ct))return Unavailable();
         await using var q=new NpgsqlCommand("UPDATE app.acquisition_transition SET state='cancelled' WHERE id=@id AND owner_user_id=@actor AND state='pending'",c,tx);q.Parameters.AddWithValue("id",id);q.Parameters.AddWithValue("actor",actor.AccountId);
         if(await q.ExecuteNonQueryAsync(ct)!=1)return Results.Conflict(new{error="Only an unlinked pending transition can be cancelled. Existing destination workflows retain their own cancellation rules."});await tx.CommitAsync(ct);return Results.Ok(new{state="cancelled"});
     }
@@ -123,7 +123,7 @@ public static class OwnedItemEndpoints
         if(actor is not {Status:"active"})return Results.Unauthorized();
         context.Response.Headers.CacheControl="private,no-store";
         if(db.DataSource is null)return Results.Problem(statusCode:503,title:"Ownership records unavailable");
-        await using var connection=await db.DataSource.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource.OpenObservedConnectionAsync(ct);
         await using var tx=await connection.BeginTransactionAsync(ct);await Actor(connection,tx,actor.AccountId,ct);
         var ready=await Ready(connection,tx,ct)&&context.RequestServices.GetRequiredService<IConfiguration>().GetValue<bool>("SharedLifecycle:EnableTransitions");
         var sql="WITH acquired AS ("+Acquisitions+") SELECT jsonb_build_object('id',id,'mode',mode,'listingId',listing_id,'title',title,'quantity',quantity,'acquiredAt',acquired_at,'reference',reference,'transactionHref',transaction_href)::text FROM acquired"+

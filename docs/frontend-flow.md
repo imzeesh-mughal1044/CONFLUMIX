@@ -770,3 +770,65 @@ Reviewed and resolved 25 files / 30 hunks while preserving Prompt01–04, shared
 ## HAVEN intelligence Prompt05 — 26 December 2026
 
 Organization Studio Analytics now hosts seven HAVEN analytical sections; sidebar Reach & Engagement and owned need management deep-link to `/dashboard/donations/analytics?section=audience&entityId=<owned UUID>`. The existing independent contributor Impact Analytics tab hosts the separate resource report; contextual seller/FORGE workspaces retain their scopes. Secondary filters expand, current snapshots are labelled separately from event periods, shared abort/sequence guards and a deadline prevent stale/unbounded UI. A Suspense boundary covers query-driven OrganizationShell navigation. Existing summaries load only when their disclosure opens. [Methods](data-science/HAVEN_RESOURCE_AND_SOCIAL_IMPACT_INTELLIGENCE.md); [manual instructions](testing/FINAL_MARKETPLACE_INTELLIGENCE_MANUAL_ACCEPTANCE.md).
+
+## TROVE/RELAY report recovery — 26 December 2026
+
+Existing report routes/layouts stay intact. TROVE dashboard/commercial and RELAY seller/model-specific service readers use bounded GET-only transient recovery, no-store, cancellation and a 30second transport deadline. Authorization/validation failures and writes are not retried; no fake zero or cached private response fallback. [Acceptance and limitations](testing/ANALYTICS_RELIABILITY_20261226.md).
+
+Whole-load analytical deadlines include session lookup and JSON, retaining sequence guards and existing layouts. TROVE/RELAY report429 now asks the user to wait; it is never auto-retried.
+
+
+## RELAY analytical GUI consistency — 26 December 2026
+
+RELAY analytics changes only the section URL through native history, reusing the current authenticated report and filters. Data-filter changes still call the existing service. Store Settings retains /dashboard/reuse#reuse-shop-configuration, which now exposes an explicit Edit shop details dialog rather than an embedded disclosure form. [Actual checks, limits and manual steps](testing/RELAY_ANALYTICS_GUI_20261226.md).
+
+
+## Marketplace workspace navigation refinement — 28 December 2026
+
+Marketplace management navigation reuses a shared teal identity/header presentation. TROVE/RELAY read their existing owned store/logo, FORGE its existing profile/photo, HAVEN its owned organization name (no logo field), and Community/contributor pages their existing account profile/photo. Routes, role eligibility and analytical flow remain unchanged; seller/FORGE drawers add keyboard containment and focus return. [Sidebar handover](testing/WORKSPACE_SIDEBARS_20261228.md).
+
+
+HAVEN local acceptance authentication is now reusable: owner-entered password is DPAPI-encrypted outside the repository with owner/SYSTEM-only ACL. The existing Python and browser login methods load it privately in memory; genuine API identity/organization ownership and two fresh browser sign-ins passed. No password reset, account creation, auth-policy change, cookie/token export or Git write occurred. Final sidebar evidence is recorded in the 28 December sidebar handover.
+
+
+## Corrective theme restoration — 28 December 2026
+
+Removed the unintended device-dark management navigation override and restored original TROVE tokens/proportions. Preserved identities, semantic icons, existing local analytical dark palettes and all domain contracts. Analytical appearance now persists through the existing panel selectors using a non-sensitive local preference. No API, schema, dataset, calculation, privilege or deployment change. This supersedes earlier sidebar dark-mode acceptance claims. [Evidence and verification](testing/THEME_RESTORATION_20261228.md).
+
+
+## Non-functional boundary update — 29 December 2026
+
+Registration/reset share the approved eight-character prospective validator; login is unchanged. Local-scope logout preserves other sessions. GeographicLink prefetch starts on pointer/keyboard intent; public location reads use bounded single-flight/LRU/TTL caching. Private auth responses remain no-store. Basic CSP restrictions are enforced, full script CSP is report-only. No UI theme/chart redesign. See testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md.
+
+
+## Non-functional continuation checkpoint — 29 December 2026
+
+Current verified continuation supersedes the initial non-functional handover: enforced production script nonce CSP; optional provider TOTP and recent-AMR account-security actions; actual JWT-policy fixtures; bounded account/reference read coalescing and owner-only media-signing batches; account/input-scoped Python result caching; safe telemetry and actual Npgsql pool observations; fail-closed local clamd adapter with simulated protocol coverage. Media and selected analytical handlers release read-only DB leases before external I/O; upload/mutation transaction boundaries remain unchanged.
+
+The [final handover](testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md), [96-point ledger](testing/NON_FUNCTIONAL_96_POINT_ACCEPTANCE_LEDGER.md), [247-control matrix](security/SECURITY_CONTROL_COMPLIANCE_MATRIX.csv), [performance measurements](performance/FINAL_PERFORMANCE_BENCHMARKS.md) and [read-only database audit](database/NON_FUNCTIONAL_READONLY_AUDIT_20261229.md) distinguish evidence from incomplete coverage. The explicit password minimum is8characters; existing login unchanged. No Git writes, migrations, provider settings, new payments, genuine record deletion or BFF activation. Production approval is not granted.
+
+## Verified continuation flow - 30 December 2026
+
+Root server route resolves location search parameters before rendering HomePage, avoiding whole-hero client suspension. Four public discovery sources publish progressively with at most2 in flight; the exact global date/mode/ID top4 derives from existing samples rather than a fifth federation. Mode-tab selection does not refetch all sources. Product/RELAY card and seller identity links use existing intent prefetch. Only first2 RELAY browse card images become eager/high priority; dimensions, image byte optimization, default lazy behavior elsewhere and CSS remain.
+
+SellerRouteGuard obtains only version/completedAt through authenticated same-mode categories/status; full category authoring remains unchanged. Password interfaces keep shared8Unicode/72UTF8-byte policy and advisory accessibility controls. Normal Supabase cookie ownership stays unchanged; the BFF laboratory has its own origin/cookie and requires lead-approved rollout. Latest production content acceptance:10 routes/50 widths,3 existing accounts, both FORGE roles and HAVEN legacy disclosure, no failures. Details and caveats: testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md.
+
+
+## Configuration 01 preservation - 30 December 2026
+
+No UI, route, branding, authentication contract or browser credential ownership change. The native API database connection now verifies its server certificate; browser and Python service paths remain unchanged. Genuine existing-account/read/analytical verification is recorded in the Configuration01 report; this does not certify every domain mutation.
+
+
+## Configuration 03 preservation - 30 December 2026
+
+No route, component, theme, sidebar, pricing display or browser auth behavior was changed. No post-removal browser acceptance occurred because index removal is gated before execution. Lead-reported hosted settings do not establish genuine MFA or pricing acceptance. See database/CONFIGURATION_03_INDEXING_HANDOVER.md.
+
+
+## Configurations 04/05 authentication preservation - 30 December 2026
+
+Existing normal browser-to-API/JWT/Supabase flow remains; no global BFF rewrite or application-cookie change. Login/Google callbacks/profile synchronization, new-password validator/manager controls, optional security UI and four-mode shells are preserved. All credential adapters stay in scripts/tests, never imported into application bundles. Real3account/10workspace observations and current-session logout/switching are distinct from isolated password/MFA/rate-limit fixtures and unperformed genuine Google/MFA/recovery. See security/CONFIGURATION_04_AUTHENTICATION_VERIFICATION.md.
+
+
+## Configuration06 backup/recovery preparation - 30 December 2026
+
+Configuration06 changes no UI/authentication/marketplace flow. Recovery must preserve existing callbacks/UUID ownership/private media and independently restore approved frontend configuration. No cookie/session export or source-theme change; isolated acceptance remains future work.

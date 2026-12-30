@@ -14,13 +14,13 @@ public static class TroveAnalyticsEndpoints
         group.MapGet("/browse", BrowseAsync);
         group.MapGet("/products/{identifier}", ProductAsync);
         app.MapGet("/api/seller/trove/dashboard/analytics", SellerDashboardAsync)
-            .RequireAuthorization().RequireRateLimiting("seller");
+            .RequireAuthorization().RequireRateLimiting(AnalyticsRateLimiting.Policy);
         app.MapPost("/api/seller/trove/import-quality", ImportQualityAsync)
             .RequireAuthorization().RequireRateLimiting("seller");
         app.MapGet("/api/seller/trove/orders/analytics", OrderAnalysisAsync)
-            .RequireAuthorization().RequireRateLimiting("seller");
+            .RequireAuthorization().RequireRateLimiting(AnalyticsRateLimiting.Policy);
         app.MapGet("/api/seller/trove/returns/analytics", ReturnAnalysisAsync)
-            .RequireAuthorization().RequireRateLimiting("seller");
+            .RequireAuthorization().RequireRateLimiting(AnalyticsRateLimiting.Policy);
         return app;
     }
 
@@ -40,7 +40,7 @@ public static class TroveAnalyticsEndpoints
         var from=fromText.Length>0?DateOnly.Parse(fromText):(DateOnly?)null;
         var to=toText.Length>0?DateOnly.Parse(toText):(DateOnly?)null;
         if(from>to)return Results.BadRequest(new{error="End date must not precede start date."});
-        await using var connection=await database.DataSource!.OpenConnectionAsync(ct);
+        await using var connection=await database.DataSource!.OpenObservedConnectionAsync(ct);
         var completed=new List<object>();
         await using(var command=new NpgsqlCommand("""
             SELECT DISTINCT o.id,i.category_name_snapshot
@@ -82,6 +82,7 @@ public static class TroveAnalyticsEndpoints
                 requested_at=reader.GetDateTime(5).ToUniversalTime().ToString("O"),
                 category=reader.GetString(6),product_id=reader.IsDBNull(7)?null:reader.GetGuid(7).ToString()});
         }
+        await connection.DisposeAsync();
         return await ForwardAsync(clients,configuration,"/v1/trove/return-analysis",
             new{completed_orders=completed,returns},ct);
     }
@@ -94,7 +95,7 @@ public static class TroveAnalyticsEndpoints
     {
         var seller = await TroveProductEndpoints.ResolveSeller(principal, profiles, database, ct);
         if (seller.Error is not null) return seller.Error;
-        await using var connection = await database.DataSource!.OpenConnectionAsync(ct);
+        await using var connection = await database.DataSource!.OpenObservedConnectionAsync(ct);
         await using var command = new NpgsqlCommand("""
             SELECT o.id,o.placed_at,o.status,o.total,COALESCE(sum(i.quantity),0)
             FROM app.sales_order o LEFT JOIN app.sales_order_item i ON i.order_id=o.id
@@ -108,6 +109,8 @@ public static class TroveAnalyticsEndpoints
                 orders.Add(new { id=reader.GetGuid(0).ToString(),
                     placed_at=reader.GetDateTime(1).ToUniversalTime().ToString("O"),
                     status=reader.GetString(2),total=reader.GetDecimal(3),quantity=reader.GetInt64(4) });
+        await command.DisposeAsync();
+        await connection.DisposeAsync();
         return await ForwardAsync(clients, configuration, "/v1/trove/order-analysis", new { orders }, ct);
     }
 
@@ -144,7 +147,7 @@ public static class TroveAnalyticsEndpoints
         if (from > to || (from is not null && to is not null && to - from > TimeSpan.FromDays(731)) || category?.Length > 120)
             return Results.BadRequest(new { status = "invalid_request", error = "Invalid dashboard filters." });
 
-        await using var connection = await database.DataSource.OpenConnectionAsync(cancellationToken);
+        await using var connection = await database.DataSource.OpenObservedConnectionAsync(cancellationToken);
         Guid storeId;
         await using (var command = connection.CreateCommand())
         {
@@ -249,6 +252,7 @@ public static class TroveAnalyticsEndpoints
                 returns.Add(new { id = reader.GetGuid(0).ToString(), order_id = reader.GetGuid(1).ToString(), status = reader.GetString(2) });
         }
 
+        await connection.DisposeAsync();
         return await ForwardAsync(clients, configuration, "/v1/trove/seller-dashboard-analysis", new {
             orders, items, products, returns,
             filters = new { from = from?.ToString("O"), to = to?.ToString("O"), category = category?.Trim() }
@@ -325,22 +329,27 @@ public static class TroveAnalyticsEndpoints
             LIMIT 10000;
             """;
         var records = new List<object>();
-        await using var connection = await database.DataSource.OpenConnectionAsync(cancellationToken);
-        await using var command = new NpgsqlCommand(GeographicScope.InsertPredicate(sql,"AND (@locality IS NULL OR locality.name = @locality)","listing"), connection);
-        command.CommandText=SpecificationRange.Insert(command.CommandText,"AND (@locality IS NULL OR locality.name = @locality)",SpecificationRange.Trove("listing"));
-        if(!SpecificationRange.Bind(request.Query,command))return Results.BadRequest(new{error="Invalid numeric specification filter."});
-        if(!GeographicScope.Bind(request.Query,command))return Results.BadRequest(new{error="Invalid location identifier."});
-        if(!await GeographicScope.Valid(command,cancellationToken))return Results.NotFound(new{error="Unknown or retired location."});
-        q = q is null ? null : System.Text.RegularExpressions.Regex.Replace(q.Trim(), @"\s+", " ");
-        AddNullable(command, "q", NpgsqlDbType.Text, q);
-        AddNullable(command, "pattern", NpgsqlDbType.Text, q is null ? null : "%" + q.Replace("\\", "\\\\").Replace("%", "\\%").Replace("_", "\\_") + "%");
-        AddNullable(command, "category", NpgsqlDbType.Text, category?.Trim());
-        AddNullable(command, "min", NpgsqlDbType.Numeric, min); AddNullable(command, "max", NpgsqlDbType.Numeric, max);
-        AddNullable(command, "availability", NpgsqlDbType.Text, availability); AddNullable(command, "seller", NpgsqlDbType.Text, seller?.Trim());
-        AddNullable(command, "locality", NpgsqlDbType.Text, locality?.Trim()); AddNullable(command, "attribute", NpgsqlDbType.Text, attribute?.Trim());
-        await using var reader = await command.ExecuteReaderAsync(cancellationToken);
-        while (await reader.ReadAsync(cancellationToken))
-            records.Add(new { id = reader.GetGuid(0).ToString(), price = reader.GetDecimal(1), category = reader.GetString(2), available = reader.GetBoolean(3) });
+        {
+            await using var connection = await database.DataSource.OpenObservedConnectionAsync(cancellationToken);
+            await using var command = new NpgsqlCommand(GeographicScope.InsertPredicate(sql,"AND (@locality IS NULL OR locality.name = @locality)","listing"), connection);
+            command.CommandText=SpecificationRange.Insert(command.CommandText,"AND (@locality IS NULL OR locality.name = @locality)",SpecificationRange.Trove("listing"));
+            if(!SpecificationRange.Bind(request.Query,command))return Results.BadRequest(new{error="Invalid numeric specification filter."});
+            if(!GeographicScope.Bind(request.Query,command))return Results.BadRequest(new{error="Invalid location identifier."});
+            if(!await GeographicScope.Valid(command,cancellationToken))return Results.NotFound(new{error="Unknown or retired location."});
+            q = q is null ? null : System.Text.RegularExpressions.Regex.Replace(q.Trim(), @"\s+", " ");
+            AddNullable(command, "q", NpgsqlDbType.Text, q);
+            AddNullable(command, "pattern", NpgsqlDbType.Text, q is null ? null : "%" + q.Replace("\\", "\\\\").Replace("%", "\\%").Replace("_", "\\_") + "%");
+            AddNullable(command, "category", NpgsqlDbType.Text, category?.Trim());
+            AddNullable(command, "min", NpgsqlDbType.Numeric, min); AddNullable(command, "max", NpgsqlDbType.Numeric, max);
+            AddNullable(command, "availability", NpgsqlDbType.Text, availability); AddNullable(command, "seller", NpgsqlDbType.Text, seller?.Trim());
+            AddNullable(command, "locality", NpgsqlDbType.Text, locality?.Trim()); AddNullable(command, "attribute", NpgsqlDbType.Text, attribute?.Trim());
+            await using var reader = await command.ExecuteReaderAsync(cancellationToken);
+            while (await reader.ReadAsync(cancellationToken))
+                records.Add(new { id = reader.GetGuid(0).ToString(), price = reader.GetDecimal(1), category = reader.GetString(2), available = reader.GetBoolean(3) });
+            // Dispose each reader exactly once before returning the connection to
+            // the pool. Npgsql can reuse a reader on that connector; a later second
+            // disposal must not close a different request's active reader.
+        }
         return await ForwardAsync(clients, configuration, "/v1/trove/browse-analysis", new {
             records, filters = new { q, category, min, max, availability, seller, locality, attribute }
         }, cancellationToken);
@@ -365,7 +374,7 @@ public static class TroveAnalyticsEndpoints
               AND (listing.slug = @identifier OR listing.id = @listing_id)
             LIMIT 1;
             """;
-        await using var connection = await database.DataSource.OpenConnectionAsync(cancellationToken);
+        await using var connection = await database.DataSource.OpenObservedConnectionAsync(cancellationToken);
         Guid listingId;
         Dictionary<string, bool> fields;
         await using (var command = new NpgsqlCommand(listingSql, connection))
@@ -401,6 +410,7 @@ public static class TroveAnalyticsEndpoints
                 if (!reader.IsDBNull(1)) reasons.Add(reader.GetString(1));
             }
         }
+        await connection.DisposeAsync();
         return await ForwardAsync(clients, configuration, "/v1/trove/product-analysis", new {
             product_id = listingId, applicable_fields = fields, ratings, return_reasons = reasons
         }, cancellationToken);

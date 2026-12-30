@@ -231,3 +231,19 @@ Prompt04 actual FORGE DSA evidence: C# hash-set parameter membership and immutab
 ## HAVEN intelligence Prompt05 — 26 December 2026
 
 HAVEN Prompt05 uses C# HashSet query allowlists, authenticated ownership predicates, bounded List/reader materialization and existing SQL indexes/joins. Python dictionaries/sets deduplicate natural `(kind,id)` and underlying resource pools; Pandas cross-tabulation counts needs rather than mixed quantities. The UI searches/paginates compact comparisons. Existing deterministic matching weights/mandatory eligibility are preserved, with no optimizer/ML/ranking change. No performance complexity or throughput result is claimed without measurement. [Methods/security/network/DB traceability](../data-science/HAVEN_RESOURCE_AND_SOCIAL_IMPACT_INTELLIGENCE.md).
+
+
+## Non-functional bounded-data checkpoint — 29 December 2026
+
+Public geographic reference caching adds exact-key Map lookup, bounded LRU eviction, shared pending promise deduplication and isolated clones; tests cover expiry/cancellation/error/capacity. Existing C#/SQL filtering, hierarchy and ownership algorithms remain unchanged. No invented complexity, ranking or query-speed claim; no plan-backed index migration. See ../performance/CACHING_ARCHITECTURE.md.
+
+
+## Non-functional continuation checkpoint — 29 December 2026
+
+Current verified continuation supersedes the initial non-functional handover: enforced production script nonce CSP; optional provider TOTP and recent-AMR account-security actions; actual JWT-policy fixtures; bounded account/reference read coalescing and owner-only media-signing batches; account/input-scoped Python result caching; safe telemetry and actual Npgsql pool observations; fail-closed local clamd adapter with simulated protocol coverage. Media and selected analytical handlers release read-only DB leases before external I/O; upload/mutation transaction boundaries remain unchanged.
+
+The [final handover](../testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md), [96-point ledger](../testing/NON_FUNCTIONAL_96_POINT_ACCEPTANCE_LEDGER.md), [247-control matrix](../security/SECURITY_CONTROL_COMPLIANCE_MATRIX.csv), [performance measurements](../performance/FINAL_PERFORMANCE_BENCHMARKS.md) and [read-only database audit](../database/NON_FUNCTIONAL_READONLY_AUDIT_20261229.md) distinguish evidence from incomplete coverage. The explicit password minimum is8characters; existing login unchanged. No Git writes, migrations, provider settings, new payments, genuine record deletion or BFF activation. Production approval is not granted.
+
+## Measured continuation algorithms - 30 December 2026
+
+Homepage uses a bounded2-worker queue and exact date/mode/ID sort to derive global top4 from4 existing per-mode top5samples.204 assertions compare40 generated populations across5mode selections and cover cancellation/partial failure. SQL category selection batching eliminates a category-times-attribute cross product;3 persisted configurations retain exact sets. Initialized-profile CTE reduces network round trips without replacing fresh server ownership. Index selection evaluation covers actual Btree/GIN/partial/expression/composite/FK/covering tradeoffs; no speculative index or asymptotic claim. Three read-only profile/seller projections match. See ../testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md.

@@ -40,7 +40,9 @@ css.walkRules(rule=>{const declarations=Object.fromEntries((rule.nodes??[]).filt
  if(rule.selector==='.execution-files__selection'){assert.equal(declarations.display,"inline-flex");assert.equal(declarations['min-height'],"44px");touch=true;}
 });assert.ok(checkbox&&file&&touch&&formRule);
 const shell=fs.readFileSync(path.join(web,"src/components/public/public-shell.tsx"),"utf8");
-assert.equal((shell.match(/<Image unoptimized=\{isForgeContext\} src="\/CONFLUMIX_nav\.png"/g)||[]).length,2);
+// PublicShell now serves both existing platform logos unoptimized in every mode.
+// Keep checking both direct image declarations rather than the obsolete conditional.
+assert.equal((shell.match(/<Image unoptimized src="\/CONFLUMIX_nav\.png"/g)||[]).length,2);
 const {getImageProps}=installed("next/image");const image=getImageProps({src:"/CONFLUMIX_nav.png",alt:"CONFLUMIX",width:990,height:185,unoptimized:true}).props;
 assert.equal(image.src,"/CONFLUMIX_nav.png");assert.equal(image.srcSet,undefined);
 console.log("PASS: Studio headings, four redundant-row removals, preserved file controls/download markup, scoped checkbox/upload CSS and actual Next Image direct-logo props. Markup/CSS checks, not signed-in browser viewport acceptance.");

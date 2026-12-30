@@ -27,7 +27,7 @@ public static class TroveSavedEndpoints
     {
         var buyer=await Buyer(principal,profiles,db,ct);
         if(buyer.Error is not null)return buyer.Error;
-        await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource!.OpenObservedConnectionAsync(ct);
         await using var command=new NpgsqlCommand("""
             SELECT si.product_listing_id,si.saved_at,p.title,p.price,
               CASE WHEN p.status='sold_out' THEN 0 ELSE coalesce((SELECT sum(v.stock_quantity)::integer FROM app.listing_variant v
@@ -49,7 +49,7 @@ public static class TroveSavedEndpoints
     {
         var buyer=await Buyer(principal,profiles,db,ct);
         if(buyer.Error is not null)return buyer.Error;
-        await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource!.OpenObservedConnectionAsync(ct);
         await using var command=new NpgsqlCommand("""
             INSERT INTO app.saved_item(user_id,product_listing_id)
             SELECT @buyer,p.id FROM app.product_listing p JOIN app.store s ON s.id=p.store_id
@@ -70,7 +70,7 @@ public static class TroveSavedEndpoints
     {
         var buyer=await Buyer(principal,profiles,db,ct);
         if(buyer.Error is not null)return buyer.Error;
-        await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource!.OpenObservedConnectionAsync(ct);
         await using var command=new NpgsqlCommand("DELETE FROM app.saved_item WHERE user_id=@buyer AND product_listing_id=@id",connection);
         command.Parameters.AddWithValue("buyer",buyer.Id!.Value);
         command.Parameters.AddWithValue("id",id);
@@ -87,7 +87,7 @@ public static class TroveSavedEndpoints
         var start=TimeZoneInfo.ConvertTimeToUtc(day.ToDateTime(TimeOnly.MinValue),
             TimeZoneInfo.FindSystemTimeZoneById("Asia/Karachi"));
         var end=start.AddDays(1);
-        await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource!.OpenObservedConnectionAsync(ct);
         await using var tx=await connection.BeginTransactionAsync(ct);
         await using var command=new NpgsqlCommand("""
             SELECT p.id,p.title,coalesce(cart.people,0),coalesce(saves.people,0)

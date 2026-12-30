@@ -1,7 +1,8 @@
+import __demoCredentialProtection from '../local-demo-credentials.cjs';
 // Authenticated browser UI acceptance with controlled HAVEN API responses. All real API writes blocked.
 import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';import {createRequire} from 'node:module';
 const require=createRequire(path.resolve('.tmp/playwright/package.json'));const {chromium}=require('playwright');
-const env=Object.fromEntries(fs.readFileSync(path.join(process.env.CONFLUMIX_DEMO_DIR,'.env'),'utf8').split(/\r?\n/).filter(s=>s&&!s.startsWith('#')&&s.includes('=')).map(s=>[s.slice(0,s.indexOf('=')).trim(),s.slice(s.indexOf('=')+1).trim().replace(/^["']|["']$/g,'')]));
+const env=__demoCredentialProtection.loadDemoEnvironment('community');
 const widths=[1920,1440,1024,768,390],results=[],browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe'});
 let debugPage;results.push=(...items)=>{for(const item of items)console.log('PASS:',item);return Array.prototype.push.apply(results,items);};const base=process.env.HAVEN_TEST_WEB??'http://localhost:3000';const id='11111111-1111-1111-1111-111111111111';
 const profile={name:'Community Learning Organization',organizationType:'ngo',mission:'Support community learning and access to education.',description:'Community support for educational needs and practical local resources.',establishmentYear:null,registrationNumber:'',email:'organization@example.invalid',phone:'+923001234567',whatsapp:'',address:'Central community office',city:'Lahore',operationalArea:'Central Lahore',representative:'Organization Representative',designation:'Coordinator',website:'',socialLinks:[],beneficiaryGroups:['Students'],previousActivities:''};

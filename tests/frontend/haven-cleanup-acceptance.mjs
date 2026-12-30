@@ -1,8 +1,9 @@
+import __demoCredentialProtection from '../local-demo-credentials.cjs';
 // Post-cleanup acceptance uses existing real records only; all business writes blocked.
 import fs from 'node:fs';import path from 'node:path';import{createRequire}from'node:module';
 const require=createRequire(path.resolve('.tmp/playwright/package.json'));const{chromium}=require('playwright');
-const env=Object.fromEntries(fs.readFileSync('F:/CONFLUMIX-DEMO/.env','utf8').split(/\r?\n/).filter(l=>l.includes('=')&&!l.startsWith('#')).map(l=>[l.slice(0,l.indexOf('=')).trim(),l.slice(l.indexOf('=')+1).trim().replace(/^["']|["']$/g,'')]));
-const secondary={...env,...JSON.parse(fs.readFileSync('F:/CONFLUMIX-DEMO/relay/credentials.local.json','utf8'))};
+const env=__demoCredentialProtection.loadDemoEnvironment('community');
+const secondary={...env,...__demoCredentialProtection.readDemoCredential('professional')};
 const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'}),results=[],blocked=[];
 function check(ok,label){if(!ok)throw new Error(label);results.push(label);console.log('PASS',label);fs.writeFileSync('.tmp/haven-final/browser-cleaned-roles.json',JSON.stringify(results,null,2));}
 try{for(const[role,creds]of[['contributor',env],['former-temporary-organization',secondary]]){

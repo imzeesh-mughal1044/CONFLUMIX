@@ -29,7 +29,7 @@ public static class AddressEndpoints
         context.Response.Headers.CacheControl="private, no-store";
         var user=await User(principal,profiles,db,ct);
         if(user.Error is not null)return user.Error;
-        await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource!.OpenObservedConnectionAsync(ct);
         var archive=await AccountAddressManagement.ArchiveReady(connection,null,ct)?" AND archived_at IS NULL":"";
         await using var command=new NpgsqlCommand($"""
             SELECT id,label,recipient_name,contact_email,contact_phone,line1,area,city,
@@ -68,7 +68,7 @@ public static class AddressEndpoints
             input.Country!="Pakistan"||input.PostalCode?.Length>20||
             input.Landmark?.Length>160||input.DeliveryInstructions?.Length>500)
             return Results.BadRequest(new{error="Provide a complete valid Pakistan address."});
-        await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource!.OpenObservedConnectionAsync(ct);
         await using var tx=await connection.BeginTransactionAsync(ct);
         if(await GeographicSelection.Validate(connection,tx,input.LocationId,ct) is {} geographyError)return Results.BadRequest(new{error=geographyError});
         await AccountAddressManagement.Lock(connection,tx,user.Id!.Value,ct);

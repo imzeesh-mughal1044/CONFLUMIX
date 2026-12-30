@@ -27,7 +27,7 @@ def expect_status(call, status: int) -> None:
 
 def main() -> None:
     buyer = Client().login()
-    credentials = json.loads((demo_dir / "relay" / "credentials.local.json").read_text(encoding="utf-8"))
+    credentials = __import__("conflumix_demo").load_demo_credentials("professional")
     seller = Client(env={**buyer.env, **credentials}).login()
     assert buyer.auth_user_id() != seller.auth_user_id()
     before = {order["id"] for order in buyer.api_ok("/api/reuse/orders")["items"]}

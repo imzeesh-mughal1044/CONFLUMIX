@@ -36,7 +36,7 @@ public static class SellerShopEndpoints
             return Results.Problem(statusCode: 503, title: "Shop media unavailable");
         }
         if (media is null) return Results.BadRequest(new { error = "The uploaded image could not be verified." });
-        await using var connection = await database.DataSource.OpenConnectionAsync(cancellationToken);
+        await using var connection = await database.DataSource.OpenObservedConnectionAsync(cancellationToken);
         await using var transaction = await connection.BeginTransactionAsync(cancellationToken);
         var storeId = await LockOwnStore(connection, transaction, profile.AccountId, cancellationToken, mode);
         if (storeId is null) return Results.NotFound();
@@ -91,7 +91,7 @@ public static class SellerShopEndpoints
         CancellationToken cancellationToken)
     {
         if (database.DataSource is null) return Unavailable();
-        await using var connection = await database.DataSource.OpenConnectionAsync(cancellationToken);
+        await using var connection = await database.DataSource.OpenObservedConnectionAsync(cancellationToken);
         await using var command = connection.CreateCommand();
         command.CommandText = """
             SELECT section.id, section.name, section.sort_order
@@ -116,7 +116,7 @@ public static class SellerShopEndpoints
     public static void MapSellerShopEndpoints(this IEndpointRouteBuilder app)
     {
         var seller = app.MapGroup("/api/seller/trove").RequireAuthorization().RequireRateLimiting("seller");
-        seller.MapGet("/store", GetOwnStore);
+        seller.MapGet("/store", GetOwnStore).RequireRateLimiting(AnalyticsRateLimiting.WorkspacePolicy);
         seller.MapPatch("/store", UpdateOwnStore);
         seller.MapPost("/store/media", AttachTroveStoreMedia);
         seller.MapGet("/sections", GetSections);
@@ -125,12 +125,12 @@ public static class SellerShopEndpoints
         seller.MapPut("/sections/order", ReorderSections);
         seller.MapDelete("/sections/{sectionId:guid}", DeleteSection);
         var reuse = app.MapGroup("/api/seller/reuse").RequireAuthorization().RequireRateLimiting("seller");
-        reuse.MapGet("/store", GetOwnReuseStore);
+        reuse.MapGet("/store", GetOwnReuseStore).RequireRateLimiting(AnalyticsRateLimiting.WorkspacePolicy);
         reuse.MapPatch("/store", UpdateOwnReuseStore);
         reuse.MapPost("/store/media", AttachReuseStoreMedia);
         var marketplaces = app.MapGroup("/api/seller/marketplaces")
             .RequireAuthorization().RequireRateLimiting("seller");
-        marketplaces.MapGet("", GetSellerMarketplaces);
+        marketplaces.MapGet("", GetSellerMarketplaces).RequireRateLimiting(AnalyticsRateLimiting.WorkspacePolicy);
         marketplaces.MapPost("/{mode}/activate", ActivateAdditionalMarketplace);
         app.MapGet("/api/stores/{storeId:guid}", GetPublicStore);
         app.MapGet("/api/stores/{storeId:guid}/sections", GetPublicSections);
@@ -146,7 +146,7 @@ public static class SellerShopEndpoints
         var profile = await profiles.EnsureAsync(user, cancellationToken);
         if (profile is null) return Results.Unauthorized();
         if (database.DataSource is null) return Unavailable();
-        await using var connection = await database.DataSource.OpenConnectionAsync(cancellationToken);
+        await using var connection = await database.DataSource.OpenObservedConnectionAsync(cancellationToken);
         await using var command = connection.CreateCommand();
         command.CommandText = """
             SELECT participation.mode FROM app.seller_profile seller
@@ -176,7 +176,7 @@ public static class SellerShopEndpoints
         if (profile.Status is "suspended" or "deleted" || !profile.SellerAccess.HasSellerWorkspace)
             return Results.Forbid();
         if (database.DataSource is null) return Unavailable();
-        await using var connection = await database.DataSource.OpenConnectionAsync(cancellationToken);
+        await using var connection = await database.DataSource.OpenObservedConnectionAsync(cancellationToken);
         await using var transaction = await connection.BeginTransactionAsync(cancellationToken);
         Guid sellerId;
         await using (var command = connection.CreateCommand())
@@ -257,7 +257,7 @@ public static class SellerShopEndpoints
         if (profile is null) return Results.Unauthorized();
         if (!profile.SellerAccess.HasSellerWorkspace) return Results.Forbid();
         if (database.DataSource is null) return Unavailable();
-        await using var connection = await database.DataSource.OpenConnectionAsync(cancellationToken);
+        await using var connection = await database.DataSource.OpenObservedConnectionAsync(cancellationToken);
         var store = await ReadOwnStore(connection, profile.AccountId, cancellationToken, mode);
         return store is null ? Results.NotFound() : Results.Ok(store);
     }
@@ -278,7 +278,7 @@ public static class SellerShopEndpoints
         if (!profile.SellerAccess.HasSellerWorkspace) return Results.Forbid();
         if (database.DataSource is null) return Unavailable();
         if (!ValidStoreUpdate(input)) return Results.BadRequest(new { error = "Invalid store information." });
-        await using var connection = await database.DataSource.OpenConnectionAsync(cancellationToken);
+        await using var connection = await database.DataSource.OpenObservedConnectionAsync(cancellationToken);
         if(await GeographicSelection.Validate(connection,null,input.LocationId,cancellationToken) is {} geoError)return Results.BadRequest(new{error=geoError});
         await using var command = connection.CreateCommand();
         command.CommandText = """
@@ -325,7 +325,7 @@ public static class SellerShopEndpoints
         if (profile is null) return Results.Unauthorized();
         if (!profile.SellerAccess.HasSellerWorkspace) return Results.Forbid();
         if (database.DataSource is null) return Unavailable();
-        await using var connection = await database.DataSource.OpenConnectionAsync(cancellationToken);
+        await using var connection = await database.DataSource.OpenObservedConnectionAsync(cancellationToken);
         var store = await ReadOwnStore(connection, profile.AccountId, cancellationToken);
         if (store is null) return Results.NotFound();
         return Results.Ok(await ReadSections(connection, store.Id, cancellationToken));
@@ -342,7 +342,7 @@ public static class SellerShopEndpoints
         if (string.IsNullOrWhiteSpace(name) || name.Length > 50)
             return Results.BadRequest(new { error = "Section names must contain 1 to 50 characters." });
 
-        await using var connection = await database.DataSource.OpenConnectionAsync(cancellationToken);
+        await using var connection = await database.DataSource.OpenObservedConnectionAsync(cancellationToken);
         await using var transaction = await connection.BeginTransactionAsync(cancellationToken);
         var storeId = await LockOwnStore(connection, transaction, profile.AccountId, cancellationToken);
         if (storeId is null) return Results.NotFound();
@@ -385,7 +385,7 @@ public static class SellerShopEndpoints
         var name = input.Name?.Trim();
         if (string.IsNullOrWhiteSpace(name) || name.Length > 50)
             return Results.BadRequest(new { error = "Section names must contain 1 to 50 characters." });
-        await using var connection = await database.DataSource.OpenConnectionAsync(cancellationToken);
+        await using var connection = await database.DataSource.OpenObservedConnectionAsync(cancellationToken);
         await using var command = connection.CreateCommand();
         command.CommandText = """
             UPDATE app.shop_section AS section SET name = @name, updated_at = now()
@@ -423,7 +423,7 @@ public static class SellerShopEndpoints
         if (profile is null) return Results.Unauthorized();
         if (!profile.SellerAccess.HasSellerWorkspace) return Results.Forbid();
         if (database.DataSource is null) return Unavailable();
-        await using var connection = await database.DataSource.OpenConnectionAsync(cancellationToken);
+        await using var connection = await database.DataSource.OpenObservedConnectionAsync(cancellationToken);
         await using var transaction = await connection.BeginTransactionAsync(cancellationToken);
         var storeId = await LockOwnStore(connection, transaction, profile.AccountId, cancellationToken);
         if (storeId is null) return Results.NotFound();
@@ -447,7 +447,7 @@ public static class SellerShopEndpoints
         if (input.OrderedIds is null || input.OrderedIds.Length > 30 ||
             input.OrderedIds.Distinct().Count() != input.OrderedIds.Length)
             return Results.BadRequest(new { error = "Provide each shop section exactly once." });
-        await using var connection = await database.DataSource.OpenConnectionAsync(cancellationToken);
+        await using var connection = await database.DataSource.OpenObservedConnectionAsync(cancellationToken);
         await using var transaction = await connection.BeginTransactionAsync(cancellationToken);
         var storeId = await LockOwnStore(connection, transaction, profile.AccountId, cancellationToken);
         if (storeId is null) return Results.NotFound();
@@ -475,7 +475,7 @@ public static class SellerShopEndpoints
         CancellationToken cancellationToken)
     {
         if (database.DataSource is null) return Unavailable();
-        await using var connection = await database.DataSource.OpenConnectionAsync(cancellationToken);
+        await using var connection = await database.DataSource.OpenObservedConnectionAsync(cancellationToken);
         await using var command = connection.CreateCommand();
         command.CommandText = """
             SELECT store.id, store.name, store.description, store.public_contact,

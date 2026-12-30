@@ -1,4 +1,5 @@
 "use client";
+import "./reuse-workspace-polish.css";
 import {ThemeSelect} from "@/components/system/theme-select";
 
 import Link from "next/link";
@@ -70,7 +71,13 @@ export function ReuseAnalyticsPanel({ full = false }: { full?: boolean }) {
       <ConditionChart rows={data?.charts.conditionDistribution ?? []} message={error ? "Analytics unavailable" : "No active conditions recorded"} />
     </div>
     {full && !loading && !error && <ReuseAdvancedAnalytics data={data} />}
-    {full && <p className="reuse-insights__footnote">{data?.definitions.activity ?? "Listing activity is grouped by Pakistan-local week."} {data?.definitions.askingPrice ?? "Asking prices are not completed transaction values."} {data?.offerAnalysis?.definition ?? "Offer analysis requires persisted negotiation records."} {data?.completedTransactions?.definition ?? "Completed transaction analysis requires persisted records."} Return requests in this period: {data?.completedTransactions?.returnRequestCount ?? "—"}.</p>}
+    {full && <details className="reuse-insights__method"><summary>Professional report definitions</summary><dl>
+      <div><dt>Listing activity</dt><dd>{data?.definitions.activity ?? "Listing activity is grouped by Pakistan-local week."}</dd></div>
+      <div><dt>Asking prices</dt><dd>{data?.definitions.askingPrice ?? "Asking prices are not completed transaction values."}</dd></div>
+      <div><dt>Negotiations</dt><dd>{data?.offerAnalysis?.definition ?? "Offer analysis requires persisted negotiation records."}</dd></div>
+      <div><dt>Completed transactions</dt><dd>{data?.completedTransactions?.definition ?? "Completed transaction analysis requires persisted records."}</dd></div>
+      <div><dt>Return requests in this period</dt><dd>{data?.completedTransactions?.returnRequestCount ?? "—"}</dd></div>
+    </dl></details>}
   </section>;
 }
 
@@ -89,7 +96,7 @@ function StatusChart({ rows, message }: { rows: CountRow[]; message: string }) {
 
 function CategoryChart({ rows, message }: { rows: CountRow[]; message: string }) {
   const used = rows.filter((row) => row.count > 0);
-  return <figure className="reuse-insights__chart"><h3>Listings by category</h3><p className="reuse-insights__chart-subtitle">Current published listings</p><div className="reuse-insights__plot reuse-insights__plot--scroll" role="img" aria-label={`Categories: ${used.map((row) => `${row.label} ${row.count}`).join(", ") || message}`}><div style={{ minWidth: used.length > 6 ? used.length * 78 : "100%", height: 195 }}><ResponsiveContainer width="100%" height="100%"><BarChart data={used} margin={{ top: 24, right: 10, left: -14, bottom: 0 }} barCategoryGap={used.length === 1 ? "76%" : "22%"}><CartesianGrid stroke="#e4eaeb" strokeDasharray="3 5" vertical={false}/><XAxis dataKey="label" tick={{ fontSize: 10, fill: "#607173" }} tickLine={false} axisLine={false} interval={0} tickFormatter={(value: string) => value.length > 12 ? `${value.slice(0, 11)}…` : value}/><YAxis allowDecimals={false} domain={[0, Math.max(1, ...used.map((row) => row.count))]} allowDataOverflow ticks={used.length === 1 && used[0].count === 1 ? [0, 1] : undefined} tick={{ fontSize: 11, fill: "#607173" }} tickLine={false} axisLine={false} width={35}/><Tooltip formatter={(value) => [`${value} listings`, "Published"]} contentStyle={{ borderRadius: 10, border: "1px solid #dde4e5" }}/><Bar isAnimationActive={false} dataKey="count" radius={[6, 6, 0, 0]} barSize={used.length === 1 ? 52 : undefined} maxBarSize={56} label={{ position: "top", fill: "#33494a", fontSize: 11 }}>{used.map((row, index) => <Cell key={row.label} fill={categoryColors[index % categoryColors.length]}/>)}</Bar></BarChart></ResponsiveContainer></div>{!used.length && <EmptyOverlay message={message}/>}</div><figcaption>{used.length > 6 ? "Scroll horizontally to see all categories" : "Actual published listing counts"}</figcaption></figure>;
+  return <figure className="reuse-insights__chart"><h3>Listings by category</h3><p className="reuse-insights__chart-subtitle">Current published listings</p><div className="reuse-insights__plot reuse-insights__plot--scroll" role="img" aria-label={`Categories: ${used.map((row) => `${row.label} ${row.count}`).join(", ") || message}`}><div style={{ minWidth: used.length > 6 ? used.length * 78 : "100%", height: 195 }}><ResponsiveContainer width="100%" height="100%"><BarChart data={used} margin={{ top: 24, right: 10, left: -14, bottom: 0 }} barCategoryGap={used.length === 1 ? "76%" : "22%"}><CartesianGrid stroke="#e4eaeb" strokeDasharray="3 5" vertical={false}/><XAxis dataKey="label" tick={{ fontSize: 10, fill: "#607173" }} tickLine={false} axisLine={false} interval={0} tickFormatter={(value: string) => value.length > 12 ? `${value.slice(0, 11)}…` : value}/><YAxis allowDecimals={false} domain={[0, Math.max(1, ...used.map((row) => row.count))]} allowDataOverflow ticks={used.length === 1 && used[0].count === 1 ? [0, 1] : undefined} tick={{ fontSize: 11, fill: "#607173" }} tickLine={false} axisLine={false} width={35}/><Tooltip formatter={(value) => [`${value} listings`, "Published"]} contentStyle={{ borderRadius: 10, border: "1px solid #dde4e5" }}/><Bar isAnimationActive={false} dataKey="count" radius={[6, 6, 0, 0]} barSize={used.length === 1 ? 48 : undefined} maxBarSize={48} label={{ position: "top", fill: "#33494a", fontSize: 11 }}>{used.map((row, index) => <Cell key={row.label} fill={categoryColors[index % categoryColors.length]}/>)}</Bar></BarChart></ResponsiveContainer></div>{!used.length && <EmptyOverlay message={message}/>}</div><figcaption>{used.length > 6 ? "Scroll horizontally to see all categories" : "Actual published listing counts"}</figcaption></figure>;
 }
 
 function ConditionChart({ rows, message }: { rows: CountRow[]; message: string }) {

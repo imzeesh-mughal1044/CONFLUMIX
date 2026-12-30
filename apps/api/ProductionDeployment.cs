@@ -8,11 +8,14 @@ public static class ProductionDeployment
 
     public static void ConfigureAnalytics(IServiceCollection services, IConfiguration configuration)
     {
+        services.AddHttpContextAccessor();
+        services.AddTransient<AnalyticsContextHandler>();
         services.AddHttpClient(AnalyticsClient, client =>
         {
             var key = configuration["Analytics:ApiKey"];
             if (!string.IsNullOrWhiteSpace(key)) client.DefaultRequestHeaders.Add("X-Conflumix-Analytics-Key", key);
-        }).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false });
+        }).ConfigurePrimaryHttpMessageHandler(() => new HttpClientHandler { AllowAutoRedirect = false })
+          .AddHttpMessageHandler<AnalyticsContextHandler>();
     }
 
     public static void Validate(IConfiguration configuration, IHostEnvironment environment)

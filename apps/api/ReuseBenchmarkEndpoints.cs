@@ -61,7 +61,7 @@ public static class ReuseBenchmarkEndpoints
             daysText is not ("90" or "365" or "0"))
             return Results.BadRequest(new { error = "Invalid benchmark filters." });
         if (database.DataSource is null) return Results.StatusCode(503);
-        await using var db = await database.DataSource.OpenConnectionAsync(ct);
+        await using var db = await database.DataSource.OpenObservedConnectionAsync(ct);
         const string targetSql = """
             select l.asking_price,l.category_id,l.custom_category_id,l.brand,l.model,l.condition,
               (l.attributes - ARRAY(SELECT id::text FROM ref.category_attribute_definition WHERE key='condition')

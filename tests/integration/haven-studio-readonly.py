@@ -1,3 +1,5 @@
+import sys as __credential_sys, os as __credential_os
+__credential_sys.path.insert(0,__credential_os.path.join(__credential_os.environ.get("CONFLUMIX_DEMO_DIR","F:/CONFLUMIX-DEMO"),"scripts"))
 # Read-only HAVEN acceptance against existing approved accounts. No operational writes.
 import json, os, pathlib, urllib.request, urllib.error
 
@@ -15,10 +17,10 @@ def request(url,headers=None,body=None):
     except urllib.error.HTTPError as e:
         return e.code,None
 
-web=env_file('apps/web/.env.local');creds=env_file(pathlib.Path(os.environ['CONFLUMIX_DEMO_DIR'])/'.env');api=web['NEXT_PUBLIC_API_BASE_URL'].rstrip('/');url=web['NEXT_PUBLIC_SUPABASE_URL'].rstrip('/');key=web.get('NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY') or web.get('NEXT_PUBLIC_SUPABASE_ANON_KEY');results=[]
+web=env_file('apps/web/.env.local');creds=__import__("conflumix_demo").load_env();api=web['NEXT_PUBLIC_API_BASE_URL'].rstrip('/');url=web['NEXT_PUBLIC_SUPABASE_URL'].rstrip('/');key=web.get('NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY') or web.get('NEXT_PUBLIC_SUPABASE_ANON_KEY');results=[]
 for path in ['/api/haven/organization/me','/api/haven/organization/needs']:
     status,_=request(api+path);assert status==401,(path,status);results.append({'check':'anonymous '+path,'status':status})
-other={**creds,**json.loads((pathlib.Path(os.environ['CONFLUMIX_DEMO_DIR'])/'relay/credentials.local.json').read_text())}
+other={**creds,**__import__("conflumix_demo").load_demo_credentials("professional")}
 for label,account in [('approved-account-A',creds),('approved-account-B',other)]:
     status,session=request(url+'/auth/v1/token?grant_type=password',{'apikey':key,'Content-Type':'application/json'},json.dumps({'email':account['DEMO_EMAIL'],'password':account['DEMO_PASSWORD']}).encode());assert status==200,(label,'authentication',status)
     headers={'Authorization':'Bearer '+session['access_token']}

@@ -45,7 +45,7 @@ public static class TaskPublisherEndpoints
     {
         var profile=await profiles.EnsureAsync(user,ct); if(profile is null)return Results.Unauthorized();
         if(db.DataSource is null)return Results.StatusCode(503);
-        await using var connection=await db.DataSource.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource.OpenObservedConnectionAsync(ct);
         return Results.Ok(await Read(connection,profile.AccountId,ct));
     }
 
@@ -54,7 +54,7 @@ public static class TaskPublisherEndpoints
         var profile=await profiles.EnsureAsync(user,ct); if(profile is null)return Results.Unauthorized();
         if(profile.Status is "suspended" or "deleted")return Results.Forbid();
         if(db.DataSource is null)return Results.StatusCode(503);
-        await using var connection=await db.DataSource.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource.OpenObservedConnectionAsync(ct);
         await using var transaction=await connection.BeginTransactionAsync(ct);
         await using var check=connection.CreateCommand();check.Transaction=transaction;
         check.CommandText="SELECT status,version,EXISTS(SELECT 1 FROM app.task_assignment a WHERE a.task_id=t.id) FROM app.task t WHERE id=@id AND owner_user_id=@owner FOR UPDATE;";
@@ -82,7 +82,7 @@ public static class TaskPublisherEndpoints
         if(db.DataSource is null)return Results.StatusCode(503);
         var baseUrl=config["Analytics:BaseUrl"];
         if(!Uri.TryCreate(baseUrl,UriKind.Absolute,out var uri) || uri.Scheme is not ("http" or "https")) { logger.LogWarning("Analytics:BaseUrl is missing or invalid."); return Results.Problem(statusCode:503,title:"Publisher analytics is not configured"); }
-        await using var connection=await db.DataSource.OpenConnectionAsync(ct);var tasks=await Read(connection,profile.AccountId,ct);
+        await using var connection=await db.DataSource.OpenObservedConnectionAsync(ct);var tasks=await Read(connection,profile.AccountId,ct);
         await connection.CloseAsync();
         using var http=clients.CreateClient(ProductionDeployment.AnalyticsClient);http.Timeout=TimeSpan.FromSeconds(15);
         try {

@@ -1,4 +1,5 @@
 import { getAuthClient } from "@/lib/auth";
+import { accountMetadataRead, invalidateAccountMetadata } from "@/lib/account-metadata-reads";
 import type { SellerSetup } from "@/types/seller-setup";
 import type { ShopSection } from "@/types/shop-section";
 
@@ -55,6 +56,7 @@ async function sellerRequest<T>(path: string, init: RequestInit = {}): Promise<T
     } catch { /* The status remains authoritative. */ }
     throw new SellerApiError(detail || (response.status === 401 ? "Sign in again to continue." : "The seller request could not be completed."), response.status);
   }
+  if (init.method && !["GET","HEAD"].includes(init.method.toUpperCase())) invalidateAccountMetadata();
   return await response.json() as T;
 }
 
@@ -90,6 +92,7 @@ export async function activateAdditionalMarketplace(mode: "trove" | "reuse", inp
     const body = await response.json().catch(() => ({})) as { error?: string };
     throw new SellerApiError(body.error ?? "The additional marketplace could not be activated.", response.status);
   }
+  invalidateAccountMetadata();
   return response.json() as Promise<{ id: string }>;
 }
 
@@ -97,11 +100,13 @@ export async function getActiveSellerMarketplaces(): Promise<Array<"trove" | "re
   if (!apiBaseUrl) throw new Error("The seller service is not configured.");
   const { data, error } = await getAuthClient().auth.getSession();
   if (error || !data.session?.access_token) throw new Error("Sign in to view seller workspaces.");
-  const response = await fetch(`${apiBaseUrl}/api/seller/marketplaces`, {
-    cache: "no-store", headers: { Authorization: `Bearer ${data.session.access_token}` },
+  return accountMetadataRead("/api/seller/marketplaces", data.session.user.id, async (signal) => {
+    const response = await fetch(`${apiBaseUrl}/api/seller/marketplaces`, {
+      cache: "no-store", signal, headers: { Authorization: `Bearer ${data.session.access_token}` },
+    });
+    if (!response.ok) throw new SellerApiError("Seller workspaces could not be loaded.", response.status);
+    return response.json() as Promise<Array<"trove" | "reuse">>;
   });
-  if (!response.ok) throw new SellerApiError("Seller workspaces could not be loaded.", response.status);
-  return response.json() as Promise<Array<"trove" | "reuse">>;
 }
 
 export function draftDataFromSetup(setup: SellerSetup): SellerDraftData {
@@ -173,8 +178,9 @@ export async function sellerShopRequest<T>(path: string, init: RequestInit = {},
   if (!apiBaseUrl) throw new Error("The seller service is not configured.");
   const { data, error } = await getAuthClient().auth.getSession();
   if (error || !data.session?.access_token) throw new Error("Sign in to manage your store.");
+  const perform = async (signal?: AbortSignal) => {
   const response = await fetch(`${apiBaseUrl}/api/seller/${mode}${path}`, {
-    ...init, cache: "no-store",
+    ...init, signal: signal ?? init.signal, cache: "no-store",
     headers: { Accept: "application/json", Authorization: `Bearer ${data.session.access_token}`,
       ...(init.body ? { "Content-Type": "application/json" } : {}), ...init.headers },
   });
@@ -183,7 +189,11 @@ export async function sellerShopRequest<T>(path: string, init: RequestInit = {},
     try { detail = ((await response.json()) as { error?: string }).error || ""; } catch { /* Preserve status. */ }
     throw new SellerApiError(detail || "The store request could not be completed.", response.status);
   }
+  if (init.method && !["GET","HEAD"].includes(init.method.toUpperCase())) invalidateAccountMetadata();
   return response.status === 204 ? undefined as T : await response.json() as T;
+  };
+  return path === "/store" && (!init.method || init.method.toUpperCase() === "GET") && !init.signal
+    ? accountMetadataRead(`/api/seller/${mode}/store`, data.session.user.id, perform) : perform();
 }
 export const getOwnStore = () => sellerShopRequest<SellerStore>("/store");
 export const getOwnReuseStore = () => sellerShopRequest<SellerStore>("/store", {}, "reuse");

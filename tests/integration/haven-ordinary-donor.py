@@ -1,7 +1,9 @@
 """Create one confirmed temporary ordinary account, exercise donor paths, retain guarded cleanup IDs."""
+import sys as __credential_sys, os as __credential_os
+__credential_sys.path.insert(0,__credential_os.path.join(__credential_os.environ.get("CONFLUMIX_DEMO_DIR","F:/CONFLUMIX-DEMO"),"scripts"))
 import json, os, pathlib, secrets, urllib.request, urllib.error, uuid
 root=pathlib.Path(__file__).resolve().parents[2]
-env=dict(line.split('=',1) for line in (root/'apps/web/.env.local').read_text(encoding='utf-8-sig').splitlines() if '=' in line and not line.startswith('#'))
+env=__import__("conflumix_demo").load_env()
 config=json.loads((pathlib.Path(os.environ['APPDATA'])/'Microsoft/UserSecrets/358379f0-303c-4c1f-93b2-43f9d9d8cb9e/secrets.json').read_text(encoding='utf-8-sig'))
 secret=config.get('Supabase:SecretKey') or config['Supabase']['SecretKey'];sb=env['NEXT_PUBLIC_SUPABASE_URL'].strip('"').rstrip('/');key=env['NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY'].strip('"');api=os.environ.get('HAVEN_TEST_API','http://localhost:5001')
 manifest={'prefix':'HAVEN Task1 ordinary '+uuid.uuid4().hex,'resources':[]};file=root/'.tmp/haven-task1-ordinary.json'

@@ -144,7 +144,7 @@ public static class ReuseCheckoutEndpoints
             return Results.BadRequest(new{error="Professional RELAY checkout uses seller delivery."});
         var buyer=await Buyer(principal,profiles,database,ct);
         if(buyer.Error is not null)return buyer.Error;
-        await using var db=await database.DataSource!.OpenConnectionAsync(ct);
+        await using var db=await database.DataSource!.OpenObservedConnectionAsync(ct);
         if((reservationId is null)==(listingId is null)||quantity is < 1 or > 100)
             return Results.BadRequest(new{error="Choose a listing or reservation and valid quantity."});
         var direct=listingId is not null;
@@ -222,7 +222,7 @@ public static class ReuseCheckoutEndpoints
         var buyerId=buyer.Id!.Value;
         var digest=Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(
             JsonSerializer.Serialize(request)))).ToLowerInvariant();
-        await using var db=await database.DataSource!.OpenConnectionAsync(ct);
+        await using var db=await database.DataSource!.OpenObservedConnectionAsync(ct);
         await using var tx=await db.BeginTransactionAsync(System.Data.IsolationLevel.Serializable,ct);
         try
         {

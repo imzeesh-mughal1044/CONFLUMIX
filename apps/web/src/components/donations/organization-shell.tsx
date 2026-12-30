@@ -3,6 +3,7 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { PublicShell } from "@/components/public/public-shell";
+import { AccountWorkspaceIdentity } from "@/components/system/workspace-identity";
 import { Icon } from "@/components/public/icons";
 import { ErrorState, PageLoadingState } from "@/components/system/async-state";
 import { useHavenNavigation } from "./haven-navigation-state";
@@ -12,23 +13,23 @@ import "./organization-workspace.css";
 type Entry = { label: string; href?: string; icon: React.ComponentProps<typeof Icon>["name"] };
 export const organizationMenu: { label: string; items: Entry[] }[] = [
   { label: "Workspace", items: [
-    { label: "Overview", href: "/dashboard/donations", icon: "shop" },
-    { label: "Organization Profile", href: "/dashboard/donations/profile", icon: "user" },
+    { label: "Overview", href: "/dashboard/donations", icon: "dashboard" },
+    { label: "Organization Profile", href: "/dashboard/donations/profile", icon: "building" },
   ] },
   { label: "Resource needs", items: [
-    { label: "Publish Need", href: "/donations/needs/new", icon: "plus" },
-    { label: "Manage Needs", href: "/dashboard/donations/needs", icon: "package" },
-    { label: "Matched Listings", href: "/dashboard/donations/matching", icon: "search" },
+    { label: "Publish Need", href: "/donations/needs/new", icon: "listPlus" },
+    { label: "Manage Needs", href: "/dashboard/donations/needs", icon: "listTree" },
+    { label: "Matched Listings", href: "/dashboard/donations/matching", icon: "packageSearch" },
   ] },
   { label: "Contributions and delivery", items: [
-    { label: "Contributions", href:"/dashboard/donations/contributions", icon: "heart" },
-    { label: "Claims and Allocation", href:"/dashboard/donations/claims", icon: "package" },
-    { label: "Handover and Delivery", href:"/dashboard/donations/handovers", icon: "arrow" },
+    { label: "Contributions", href:"/dashboard/donations/contributions", icon: "handHeart" },
+    { label: "Claims and Allocation", href:"/dashboard/donations/claims", icon: "workflow" },
+    { label: "Handover and Delivery", href:"/dashboard/donations/handovers", icon: "truck" },
   ] },
   { label: "Insights", items: [
-    { label: "Analytics", href: "/dashboard/donations/analytics", icon: "spark" },
-    { label: "Reach & Engagement", href: "/dashboard/donations/analytics?section=audience", icon: "search" },
-    { label: "History", href: "/dashboard/donations/history", icon: "bell" },
+    { label: "Analytics", href: "/dashboard/donations/analytics", icon: "chart" },
+    { label: "Reach & Engagement", href: "/dashboard/donations/analytics?section=audience", icon: "users" },
+    { label: "History", href: "/dashboard/donations/history", icon: "history" },
   ] },
 ];
 
@@ -84,11 +85,11 @@ function OrganizationShellContent({ children }: { children: ReactNode }) {
           if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first?.focus(); }
         }
       }}>
-      <div className="seller-sidebar__identity"><span>HAVEN</span><strong>Organization Studio</strong><button className="haven-studio-close" type="button" aria-label="Close Organization Studio menu" onClick={() => setOpen(false)}><Icon name="close"/></button></div>
+      <AccountWorkspaceIdentity designation="HAVEN Organization Studio" organization><button className="haven-studio-close" type="button" aria-label="Close Organization Studio menu" onClick={() => setOpen(false)}><Icon name="close"/></button></AccountWorkspaceIdentity>
       <nav aria-label="Organization management">{organizationMenu.map(group => <section key={group.label}><h2>{group.label}</h2>{group.items.map(item => item.href
         ? <Link key={item.label} href={item.href} className={selected(item.href) ? "is-active" : ""} aria-current={selected(item.href) ? "page" : undefined} onClick={() => setOpen(false)}><Icon name={item.icon}/><span>{item.label}</span></Link>
         : <div key={item.label} className="haven-studio-pending" aria-disabled="true"><Icon name={item.icon}/><span>{item.label}<small>Not yet available</small></span></div>)}</section>)}</nav>
-      <Link className="seller-sidebar__marketplace" href="/donations" onClick={() => setOpen(false)}><Icon name="arrow"/><span>Back to HAVEN</span></Link>
+      <Link className="seller-sidebar__marketplace" href="/donations" onClick={() => setOpen(false)}><Icon name="compass"/><span>Back to HAVEN</span></Link>
     </aside>
     <div className="seller-workspace__content" inert={open && mobile}><PublicShell><div className="page-container haven-main haven-studio-content"><WorkspaceContent>{children}</WorkspaceContent></div></PublicShell></div>
   </div>;

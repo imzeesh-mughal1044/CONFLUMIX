@@ -94,7 +94,7 @@ public static class SafepayWebhookEndpoints
         var payload = Encoding.UTF8.GetString(body);
         try
         {
-            await using var connection = await database.DataSource.OpenConnectionAsync(cancellationToken);
+            await using var connection = await database.DataSource.OpenObservedConnectionAsync(cancellationToken);
             await using var command = new NpgsqlCommand("""
                 INSERT INTO app.payment_provider_event
                     (event_token, event_type, tracker_token, payload)

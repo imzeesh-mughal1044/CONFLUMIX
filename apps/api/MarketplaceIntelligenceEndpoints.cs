@@ -63,7 +63,7 @@ public static class MarketplaceIntelligenceEndpoints
         if (profile is null && (input.BrowserId is null || input.BrowserId == Guid.Empty))
             return Results.BadRequest(new { error = "A first-party browser identifier is required for anonymous observations." });
         var visitor = profile is null ? $"a:{input.BrowserId}" : $"u:{profile.AccountId}";
-        await using var connection = await database.DataSource.OpenConnectionAsync(ct);
+        await using var connection = await database.DataSource.OpenObservedConnectionAsync(ct);
         await using var tx = await connection.BeginTransactionAsync(ct);
         try
         {
@@ -213,7 +213,7 @@ public static class MarketplaceIntelligenceEndpoints
         var previousStart = start - (end - start);
         var events = new List<object>();
         DateTimeOffset? collectionStart;
-        await using (var connection = await database.DataSource.OpenConnectionAsync(ct))
+        await using (var connection = await database.DataSource.OpenObservedConnectionAsync(ct))
         await using (var tx = await connection.BeginTransactionAsync(System.Data.IsolationLevel.RepeatableRead, ct))
         {
             await Context(connection, tx, actor.AccountId, ct);

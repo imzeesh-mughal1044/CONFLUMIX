@@ -1,3 +1,4 @@
+import __demoCredentialProtection from '../local-demo-credentials.cjs';
 // Actual persisted organization browser reads/edits, using only the labelled acceptance fixture.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -6,7 +7,7 @@ import {createRequire} from 'node:module';
 const require=createRequire(path.resolve(process.env.PLAYWRIGHT_PACKAGE_ROOT||'.tmp/playwright','package.json'));
 const {chromium}=require('playwright');
 const demo=process.env.CONFLUMIX_DEMO_DIR;
-const env=Object.fromEntries(fs.readFileSync(path.join(demo,'.env'),'utf8').split(/\r?\n/).filter(s=>s&&!s.startsWith('#')&&s.includes('=')).map(s=>[s.slice(0,s.indexOf('=')).trim(),s.slice(s.indexOf('=')+1).trim()]));
+const env=__demoCredentialProtection.loadDemoEnvironment('community');
 const manifest=JSON.parse(fs.readFileSync(process.env.HAVEN_TEST_MANIFEST||'.tmp/haven-live-manifest.json','utf8'));
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe'});
 const results=[],errors=[];

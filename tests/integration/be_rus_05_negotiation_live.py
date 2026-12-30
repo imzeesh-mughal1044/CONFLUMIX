@@ -28,7 +28,7 @@ def rejected(call, expected: int) -> None:
 
 def main() -> None:
     buyer = Client().login()
-    seller_credentials = json.loads((demo_dir / "relay" / "credentials.local.json").read_text(encoding="utf-8"))
+    seller_credentials = __import__("conflumix_demo").load_demo_credentials("professional")
     seller = Client(env={**buyer.env, **seller_credentials}).login()
     listing = next(item for item in seller.api_ok("/api/seller/reuse/listings")
                    if item["status"] == "active" and item["availability"] == "available" and item["negotiable"])

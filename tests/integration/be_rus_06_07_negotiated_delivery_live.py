@@ -18,7 +18,7 @@ from be_rus_06_07_commercial_live import create_item, rejected, save  # noqa: E4
 
 def main() -> None:
     buyer = Client().login()
-    creds = json.loads((demo / "relay" / "credentials.local.json").read_text(encoding="utf-8"))
+    creds = __import__("conflumix_demo").load_demo_credentials("professional")
     seller = Client(env={**buyer.env, **creds}).login()
     template = next(item for item in seller.api_ok("/api/seller/reuse/listings")
                     if item["status"] == "active" and item["categoryId"] and item["media"])

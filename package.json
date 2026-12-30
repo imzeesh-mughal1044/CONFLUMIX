@@ -1,6 +1,7 @@
 {
   "scripts": {
-    "dev": "concurrently -k -n WEB,API,ANALYTICS -c blue,green,magenta \"npm --prefix apps/web run dev\" \"powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Start-ConflumixApi.ps1 -Foreground\" \"services\\analytics\\.venv\\Scripts\\python.exe -m uvicorn src.main:app --app-dir services/analytics --reload --host 127.0.0.1 --port 8000\""
+    "dev": "concurrently -k -n WEB,API,ANALYTICS -c blue,green,magenta \"npm --prefix apps/web run dev\" \"powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Start-ConflumixApi.ps1 -Foreground\" \"powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Start-ConflumixAnalytics.ps1\"",
+    "dev:analytics": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Start-ConflumixAnalytics.ps1"
   },
   "devDependencies": {
     "concurrently": "^10.1.0"

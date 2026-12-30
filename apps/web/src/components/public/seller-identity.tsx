@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import Link from "next/link";
+import {GeographicLink as Link} from "@/components/system/geographic-link";
 import {useState} from "react";
 export function SellerIdentity({name,href,logo}:{name:string;href?:string;logo?:string}){
  const [failed,setFailed]=useState(false);

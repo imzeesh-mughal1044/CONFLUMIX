@@ -1,0 +1,86 @@
+{
+  "status": "historical-dark-sidebar-policy-superseded",
+  "supersededBy": "../THEME_RESTORATION_20261228.md",
+  "dateLocal": "2026-12-28",
+  "viewportThemeChecks": 80,
+  "workspaces": {
+    "trove": 10,
+    "relay": 10,
+    "community": 10,
+    "publisher": 10,
+    "solver": 10,
+    "organization": 10,
+    "resource": 10,
+    "contributor": 10
+  },
+  "widths": [
+    1920,
+    1440,
+    1024,
+    768,
+    390
+  ],
+  "themes": [
+    "light",
+    "dark"
+  ],
+  "documentOverflowFailures": 0,
+  "brokenVisibleIdentityImages": 0,
+  "navigationEntriesInventoried": 100,
+  "groupedLabelsAndDestinationsPreserved": 69,
+  "unexpectedDuplicateIcons": 0,
+  "normalSupabaseHavenApiAuth": "PASS",
+  "freshHavenBrowserSignIns": 2,
+  "expectedOrganizationOwnership": "PASS",
+  "identityImageFallback": {
+    "brokenLogoFallback": "PASS",
+    "correctInitials": "PASS",
+    "persistedLogoAfterReload": "PASS",
+    "businessWrites": false
+  },
+  "sharedPaletteMinimumContrast": 6.303616758956356,
+  "browserHavenNavMinimumContrast": {
+    "resource": 8.212330898162676,
+    "contributor": 8.212330898162676
+  },
+  "credentialStorage": "Windows DPAPI and owner/SYSTEM-only NTFS ACL outside repository",
+  "businessWorkflowCoverage": "Representative navigation plus source route coverage; no comprehensive marketplace retest",
+  "secretsOrSessionsExported": false,
+  "productionBuild": {
+    "status": "PASS",
+    "staticPages": 123,
+    "isolated": true,
+    "existingWarning": "Multiple lockfiles / inferred workspace root"
+  },
+  "finalServices": {
+    "checkedAt": "2026-12-28T09:44:28.9411565+05:00",
+    "services": [
+      {
+        "port": 3000,
+        "processId": 17012,
+        "httpStatus": 200,
+        "leftRunning": true
+      },
+      {
+        "port": 5000,
+        "processId": 5344,
+        "httpStatus": 200,
+        "leftRunning": true
+      },
+      {
+        "port": 8000,
+        "processId": 7212,
+        "httpStatus": 200,
+        "leftRunning": true
+      }
+    ]
+  },
+  "typecheck": "PASS",
+  "targetedEslint": "PASS",
+  "existingFocusedRegressions": {
+    "forge-role-navigation": "PASS",
+    "forge-studio-ui": "PASS",
+    "account-navigation": "PASS",
+    "haven-navigation": "PASS"
+  }
+}

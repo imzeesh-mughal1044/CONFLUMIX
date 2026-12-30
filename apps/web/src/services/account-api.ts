@@ -1,4 +1,5 @@
 import { getAuthClient } from "@/lib/auth";
+import { invalidateAccountMetadata } from "@/lib/account-metadata-reads";
 
 export const accountChanged = "conflumix-account-changed";
 export const accountApiBase = process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/+$/, "") ?? "";
@@ -27,6 +28,7 @@ export async function accountRequest<T>(path: string, init?: RequestInit, authen
   return (await accountResponse(path, init, authenticated)).json() as Promise<T>;
 }
 export function announceAccountChange() {
+  invalidateAccountMetadata();
   window.dispatchEvent(new Event(accountChanged));
   window.dispatchEvent(new Event("conflumix-account-profile"));
   window.dispatchEvent(new Event("conflumix-forge-profile-changed"));

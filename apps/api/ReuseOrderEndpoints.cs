@@ -35,7 +35,7 @@ public static class ReuseOrderEndpoints
     {
         var actor=await Account(principal,profiles,database,ct);
         if(actor.Error is not null)return actor.Error;
-        await using var db=await database.DataSource!.OpenConnectionAsync(ct);
+        await using var db=await database.DataSource!.OpenObservedConnectionAsync(ct);
         var column=sellerView?"seller_user_id":"buyer_user_id";
         var professionalOnly=sellerView?"AND store_id IS NOT NULL":"";
         await using var cmd=new NpgsqlCommand($"""
@@ -91,7 +91,7 @@ public static class ReuseOrderEndpoints
     {
         var actor=await Account(principal,profiles,database,ct);
         if(actor.Error is not null)return actor.Error;
-        await using var db=await database.DataSource!.OpenConnectionAsync(ct);
+        await using var db=await database.DataSource!.OpenObservedConnectionAsync(ct);
         var column=sellerView?"seller_user_id":"buyer_user_id";
         var privateBeneficiary=!sellerView&&await HavenContributionEndpoints.IsSponsoredOrder(db,id,ct);
         await using var cmd=new NpgsqlCommand($"""
@@ -152,7 +152,7 @@ public static class ReuseOrderEndpoints
             return Results.BadRequest(new{error="Give a cancellation reason of 5–500 characters and current version."});
         var actor=await Account(principal,profiles,database,ct);
         if(actor.Error is not null)return actor.Error;
-        await using var db=await database.DataSource!.OpenConnectionAsync(ct);
+        await using var db=await database.DataSource!.OpenObservedConnectionAsync(ct);
         await using var tx=await db.BeginTransactionAsync(ct);
         Guid listingId,buyerId,sellerId;string status,paymentState;int quantity,version;
         await using(var cmd=new NpgsqlCommand("""
@@ -220,7 +220,7 @@ public static class ReuseOrderEndpoints
     {
         var actor=await Account(principal,profiles,database,ct);
         if(actor.Error is not null)return actor.Error;
-        await using var db=await database.DataSource!.OpenConnectionAsync(ct);
+        await using var db=await database.DataSource!.OpenObservedConnectionAsync(ct);
         await using var tx=await db.BeginTransactionAsync(ct);
         await using var cmd=new NpgsqlCommand("""
             UPDATE app.reuse_transaction SET payment_state='offline_recorded',
@@ -251,7 +251,7 @@ public static class ReuseOrderEndpoints
         var actor=await Account(principal,profiles,database,ct);
         if(actor.Error is not null)return actor.Error;
         if(!safepay.IsConfigured)return Results.StatusCode(503);
-        await using var db=await database.DataSource!.OpenConnectionAsync(ct);
+        await using var db=await database.DataSource!.OpenObservedConnectionAsync(ct);
         try
         {
             var result=await ReuseSafepayLifecycle.VerifyForBuyer(db,safepay,id,actor.Id!.Value,ct);
@@ -268,7 +268,7 @@ public static class ReuseOrderEndpoints
         var actor=await Account(principal,profiles,database,ct);
         if(actor.Error is not null)return actor.Error;
         if(!safepay.IsConfigured)return Results.StatusCode(503);
-        await using var db=await database.DataSource!.OpenConnectionAsync(ct);
+        await using var db=await database.DataSource!.OpenObservedConnectionAsync(ct);
         await using var cmd=new NpgsqlCommand("""
             SELECT a.tracker_token FROM app.payment_attempt a
             JOIN app.reuse_transaction t ON t.id=a.reuse_transaction_id

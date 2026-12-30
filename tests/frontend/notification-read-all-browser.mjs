@@ -1,10 +1,11 @@
+import __demoCredentialProtection from '../local-demo-credentials.cjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 const require=createRequire(path.resolve(process.env.PLAYWRIGHT_PACKAGE_ROOT,'package.json'));
 const {chromium}=require('playwright');
-const env=Object.fromEntries(fs.readFileSync(path.join(process.env.CONFLUMIX_DEMO_DIR,'.env'),'utf8').split(/\r?\n/).filter(x=>x&&!x.startsWith('#')&&x.includes('=')).map(x=>[x.slice(0,x.indexOf('=')).trim(),x.slice(x.indexOf('=')+1).trim()]));
+const env=__demoCredentialProtection.loadDemoEnvironment('community');
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe'});
 const results=[];
 try{

@@ -1,8 +1,9 @@
+import __demoCredentialProtection from '../local-demo-credentials.cjs';
 // Authenticated browser acceptance. Controlled visual populations never persist records.
 import fs from 'node:fs';import path from 'node:path';import {createRequire} from 'node:module';
 const require=createRequire(path.resolve('.tmp/playwright/package.json'));const{chromium}=require('playwright');
-const env=Object.fromEntries(fs.readFileSync('F:/CONFLUMIX-DEMO/.env','utf8').split(/\r?\n/).filter(l=>l&&!l.startsWith('#')&&l.includes('=')).map(l=>[l.slice(0,l.indexOf('=')).trim(),l.slice(l.indexOf('=')+1).trim().replace(/^["']|["']$/g,'')]));
-const other={...env,...JSON.parse(fs.readFileSync('F:/CONFLUMIX-DEMO/relay/credentials.local.json','utf8'))};
+const env=__demoCredentialProtection.loadDemoEnvironment('community');
+const other={...env,...__demoCredentialProtection.readDemoCredential('professional')};
 const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});const results=[];const widths=[1920,1440,1024,768,390];let blockedWrites=0;
 function check(ok,label){if(!ok)throw new Error(label);results.push(label);fs.writeFileSync('.tmp/forge-haven/browser-progress.json',JSON.stringify(results,null,2));console.log('PASS',label);}
 const fixtureId='a0000000-0000-4000-8000-000000000001';

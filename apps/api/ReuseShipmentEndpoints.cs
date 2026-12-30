@@ -35,7 +35,7 @@ public static class ReuseShipmentEndpoints
         var profile=await profiles.EnsureAsync(principal,ct);
         if(profile is not {Status:"active"})return Results.Unauthorized();
         var scope=seller?"t.seller_user_id":"t.buyer_user_id";
-        await using var db=await database.DataSource.OpenConnectionAsync(ct);
+        await using var db=await database.DataSource.OpenObservedConnectionAsync(ct);
         await using var cmd=new NpgsqlCommand($"""
             SELECT t.reference,t.status,t.payment_state,t.delivery_method,
               COALESCE(s.original_estimate_from,t.original_delivery_from),
@@ -103,7 +103,7 @@ public static class ReuseShipmentEndpoints
                 input.RevisedTo<input.RevisedFrom))||
             (input.NextStatus=="dispatched"&&string.IsNullOrWhiteSpace(input.Note)))
             return Results.BadRequest(new{error="Enter a valid next status, version and delivery details."});
-        await using var db=await database.DataSource.OpenConnectionAsync(ct);
+        await using var db=await database.DataSource.OpenObservedConnectionAsync(ct);
         await using var tx=await db.BeginTransactionAsync(ct);
         await using var cmd=new NpgsqlCommand("""
             UPDATE app.shipment s SET status=CASE WHEN @delay THEN s.status ELSE @next END,

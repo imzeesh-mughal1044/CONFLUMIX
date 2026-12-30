@@ -45,7 +45,7 @@ public static class TroveShippingEndpoints
         var profile=await profiles.EnsureAsync(principal,ct);
         if(profile is null)return(null,Results.Unauthorized());
         if(profile.Status!="active"||!profile.SellerAccess.HasSellerWorkspace)return(null,Results.Forbid());
-        await using var connection=await db.DataSource.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource.OpenObservedConnectionAsync(ct);
         await using var cmd=new NpgsqlCommand("""
             SELECT seller.id,store.id FROM app.seller_profile seller
             JOIN app.seller_participation p ON p.seller_profile_id=seller.id
@@ -65,7 +65,7 @@ public static class TroveShippingEndpoints
     {
         var seller=await TroveProductEndpoints.ResolveSeller(principal,profiles,db,ct);
         if(seller.Error is not null)return seller.Error;
-        await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource!.OpenObservedConnectionAsync(ct);
         await using var command=new NpgsqlCommand("""
             SELECT id,low_stock_threshold FROM app.product_listing
             WHERE store_id=@store AND seller_profile_id=@seller ORDER BY id LIMIT 500
@@ -83,7 +83,7 @@ public static class TroveShippingEndpoints
         if(input.Threshold is < 1 or > 100000)return Results.BadRequest(new{error="Threshold must be 1–100000 or empty."});
         var seller=await TroveProductEndpoints.ResolveSeller(principal,profiles,db,ct);
         if(seller.Error is not null)return seller.Error;
-        await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource!.OpenObservedConnectionAsync(ct);
         await using var command=new NpgsqlCommand("""
             UPDATE app.product_listing SET low_stock_threshold=@threshold,updated_at=now()
             WHERE id=@id AND store_id=@store AND seller_profile_id=@seller RETURNING id
@@ -99,7 +99,7 @@ public static class TroveShippingEndpoints
     {
         var seller=await ShippingSeller(principal,profiles,db,ct,mode);
         if(seller.Error is not null)return seller.Error;
-        await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource!.OpenObservedConnectionAsync(ct);
         await using var command=new NpgsqlCommand("""
             SELECT p.method,p.coverage,p.selected_city_ids,p.processing_min_days,p.processing_max_days,
               p.transit_min_days,p.transit_max_days,p.delivery_charge,p.free_delivery,p.version
@@ -119,7 +119,7 @@ public static class TroveShippingEndpoints
     {
         var seller=await ShippingSeller(principal,profiles,db,ct,mode);
         if(seller.Error is not null)return seller.Error;
-        await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource!.OpenObservedConnectionAsync(ct);
         await using var command=new NpgsqlCommand("SELECT DISTINCT ON (lower(city)) id,city FROM ref.locality WHERE is_active AND country='Pakistan' AND city IS NOT NULL ORDER BY lower(city),id",connection);
         var rows=new List<object>();
         await using var reader=await command.ExecuteReaderAsync(ct);
@@ -141,7 +141,7 @@ public static class TroveShippingEndpoints
             return Results.BadRequest(new{error="Invalid shipping settings."});
         var seller=await ShippingSeller(principal,profiles,db,ct,mode);
         if(seller.Error is not null)return seller.Error;
-        await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource!.OpenObservedConnectionAsync(ct);
         await using var tx=await connection.BeginTransactionAsync(ct);
         if(input.Coverage=="city")
         {

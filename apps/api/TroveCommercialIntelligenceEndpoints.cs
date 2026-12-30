@@ -10,7 +10,7 @@ namespace Conflumix.Api;
 public static class TroveCommercialIntelligenceEndpoints
 {
     public static void MapTroveCommercialIntelligenceEndpoints(this IEndpointRouteBuilder app) =>
-        app.MapGet("/api/seller/trove/intelligence", Get).RequireAuthorization().RequireRateLimiting("seller");
+        app.MapGet("/api/seller/trove/intelligence", Get).RequireAuthorization().RequireRateLimiting(AnalyticsRateLimiting.Policy);
 
     public static bool ValidFilters(string status, string frequency, string category, string region) =>
         status is "all" or "published" or "sold_out" or "draft" or "deactivated" or "archived" &&
@@ -41,7 +41,7 @@ public static class TroveCommercialIntelligenceEndpoints
         var end = new DateTimeOffset(to.AddDays(1).ToDateTime(TimeOnly.MinValue), TimeSpan.FromHours(5)).ToUniversalTime();
         var previous = start - (end - start);
         var source = new Dictionary<string, object>();
-        await using (var connection = await db.DataSource.OpenConnectionAsync(ct))
+        await using (var connection = await db.DataSource.OpenObservedConnectionAsync(ct))
         await using (var tx = await connection.BeginTransactionAsync(System.Data.IsolationLevel.RepeatableRead, ct))
         {
             await using (var readOnly = new NpgsqlCommand("SET TRANSACTION READ ONLY", connection, tx)) await readOnly.ExecuteNonQueryAsync(ct);

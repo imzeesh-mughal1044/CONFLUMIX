@@ -1,3 +1,4 @@
+const __demoCredentialProtection=require('../local-demo-credentials.cjs');
 /* Remaining genuine owner acceptance. The user enters their password in Chrome.
  * No password/token/session is read from browser storage or written to evidence.
  * Only normal UI events are submitted; no fixture events or business writes.
@@ -68,8 +69,8 @@ function snapshot(data){return {totals:data.totals,associatedClicks:data.associa
   const prior=JSON.parse(fs.readFileSync(path.join(directory,'browser.private.json'),'utf8'));
   let foreign=await request(route,prior.tokens.visitor);
   if(foreign.status===401){
-   const env=Object.fromEntries(fs.readFileSync('F:/CONFLUMIX-DEMO/.env','utf8').split(/\r?\n/).filter(l=>l&&!l.startsWith('#')&&l.includes('=')).map(l=>[l.slice(0,l.indexOf('=')),l.slice(l.indexOf('=')+1).trim()]));
-   const credentials=JSON.parse(fs.readFileSync('F:/CONFLUMIX-DEMO/relay/credentials.local.json','utf8'));
+   const env=__demoCredentialProtection.loadDemoEnvironment('community');
+   const credentials=__demoCredentialProtection.readDemoCredential('professional');
    const response=await fetch(env.SUPABASE_URL+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:env.SUPABASE_PUBLISHABLE_KEY,'Content-Type':'application/json'},body:JSON.stringify({email:credentials.DEMO_EMAIL,password:credentials.DEMO_PASSWORD}),signal:AbortSignal.timeout(40000)});
    const session=await response.json();
    if(!response.ok||!session.access_token||session.user?.email?.toLowerCase()===expectedEmail)throw new Error('Existing foreign test-account authentication unavailable.');

@@ -19,7 +19,7 @@ public static class ReuseReviewEndpoints
     private static async Task<IResult> Public(Guid listingId,ConflumixDatabase database,CancellationToken ct)
     {
         if(database.DataSource is null)return Results.StatusCode(503);
-        await using var db=await database.DataSource.OpenConnectionAsync(ct);
+        await using var db=await database.DataSource.OpenObservedConnectionAsync(ct);
         await using(var exists=new NpgsqlCommand("""
             SELECT 1 FROM app.reuse_listing WHERE id=@id AND status IN ('active','reserved','sold')
             """,db))
@@ -62,7 +62,7 @@ public static class ReuseReviewEndpoints
         if(database.DataSource is null)return Results.StatusCode(503);
         var user=await profiles.EnsureAsync(principal,ct);
         if(user is not {Status:"active"})return Results.Unauthorized();
-        await using var db=await database.DataSource.OpenConnectionAsync(ct);
+        await using var db=await database.DataSource.OpenObservedConnectionAsync(ct);
         await using var cmd=new NpgsqlCommand("""
             SELECT t.status,r.id,r.rating,r.comment,r.created_at FROM app.reuse_transaction t
             LEFT JOIN app.review r ON r.reuse_transaction_id=t.id AND r.mode='reuse'
@@ -83,7 +83,7 @@ public static class ReuseReviewEndpoints
         if(database.DataSource is null)return Results.StatusCode(503);
         var user=await profiles.EnsureAsync(principal,ct);
         if(user is not {Status:"active"})return Results.Unauthorized();
-        await using var db=await database.DataSource.OpenConnectionAsync(ct);
+        await using var db=await database.DataSource.OpenObservedConnectionAsync(ct);
         await using var tx=await db.BeginTransactionAsync(ct);
         Guid? seller=null;
         await using(var cmd=new NpgsqlCommand("""
@@ -118,7 +118,7 @@ public static class ReuseReviewEndpoints
         if(database.DataSource is null)return Results.StatusCode(503);
         var user=await profiles.EnsureAsync(principal,ct);
         if(user is not {Status:"active"})return Results.Unauthorized();
-        await using var db=await database.DataSource.OpenConnectionAsync(ct);
+        await using var db=await database.DataSource.OpenObservedConnectionAsync(ct);
         var items=new List<object>();
         await using var cmd=new NpgsqlCommand("""
             SELECT r.id,r.rating,r.comment,r.created_at,t.id,t.title_snapshot,

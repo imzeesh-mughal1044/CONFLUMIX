@@ -12,7 +12,7 @@ from conflumix_demo import Client, load_env
 root=Path('.tmp/forge-intelligence');root.mkdir(parents=True,exist_ok=True)
 phase=sys.argv[1] if len(sys.argv)>1 else 'probe'
 env=load_env('F:/CONFLUMIX-DEMO/.env')
-accounts={'publisher':env,'solver':env|json.loads(Path('F:/CONFLUMIX-DEMO/relay/credentials.local.json').read_text())}
+accounts={'publisher':env,'solver':env|__import__("conflumix_demo").load_demo_credentials("professional")}
 checks=[]
 def check(name,passed,detail=None):
     checks.append({'name':name,'pass':bool(passed),'detail':detail})

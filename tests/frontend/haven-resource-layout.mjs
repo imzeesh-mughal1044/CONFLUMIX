@@ -1,7 +1,8 @@
+import __demoCredentialProtection from '../local-demo-credentials.cjs';
 // Real authenticated browser + task API; no mocked business responses or payments.
 import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';import {createRequire} from 'node:module';
 const require=createRequire(path.resolve('.tmp/playwright/package.json'));const {chromium}=require('playwright');
-const creds=Object.fromEntries(fs.readFileSync(path.join(process.env.CONFLUMIX_DEMO_DIR,'.env'),'utf8').split(/\r?\n/).filter(l=>l.includes('=')&&!l.startsWith('#')).map(l=>[l.slice(0,l.indexOf('=')).trim(),l.slice(l.indexOf('=')+1).trim().replace(/^["']|["']$/g,'')]));
+const creds=__demoCredentialProtection.loadDemoEnvironment('community');
 const base=process.env.HAVEN_TEST_WEB??'http://localhost:3000',api='http://localhost:5001',widths=[1920,1440,1024,768,390],results=[],resume=true,manifest=resume?JSON.parse(fs.readFileSync('.tmp/haven-task1-browser.json','utf8')):{prefix:'HAVEN Task1 browser '+Date.now(),resources:[]};const remember=()=>fs.writeFileSync('.tmp/haven-task1-browser.json',JSON.stringify(manifest,null,2));remember();
 const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});let page;
 async function go(url){for(let attempt=0;attempt<3;attempt++){const response=await page.goto(url);if(response?.status()!==503)return response;console.log('Retry shared session/service availability',new URL(url).pathname);await page.waitForTimeout(1500);}throw new Error('Shared middleware unavailable after three read-only navigation attempts');}

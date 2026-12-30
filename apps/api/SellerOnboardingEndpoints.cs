@@ -14,7 +14,7 @@ public static class SellerOnboardingEndpoints
     public static void MapSellerOnboardingEndpoints(this IEndpointRouteBuilder app)
     {
         var group = app.MapGroup("/api/seller/onboarding").RequireAuthorization().RequireRateLimiting("seller");
-        group.MapGet("", GetDraft);
+        group.MapGet("", GetDraft).RequireRateLimiting(AnalyticsRateLimiting.WorkspacePolicy);
         group.MapPost("/intent", SaveIntent);
         group.MapPatch("", SaveDraft);
         group.MapPost("/documents", AttachDocuments);
@@ -29,7 +29,7 @@ public static class SellerOnboardingEndpoints
         if (profile is null) return Results.Unauthorized();
         if (profile.Status is "suspended" or "deleted") return Results.Forbid();
         if (database.DataSource is null) return Unavailable();
-        await using var connection = await database.DataSource.OpenConnectionAsync(cancellationToken);
+        await using var connection = await database.DataSource.OpenObservedConnectionAsync(cancellationToken);
         await using var command = connection.CreateCommand();
         command.CommandText = """
             SELECT draft.intent, draft.current_step, draft.data, draft.status, draft.version,
@@ -68,7 +68,7 @@ public static class SellerOnboardingEndpoints
         if (profile.SellerAccess.HasSellerProfile)
             return Results.Conflict(new { error = "A seller profile already exists. Resume its current workflow." });
         if (database.DataSource is null) return Unavailable();
-        await using var connection = await database.DataSource.OpenConnectionAsync(cancellationToken);
+        await using var connection = await database.DataSource.OpenObservedConnectionAsync(cancellationToken);
         await using var command = connection.CreateCommand();
         command.CommandText = """
             INSERT INTO app.seller_onboarding_draft (user_id, intent)
@@ -97,7 +97,7 @@ public static class SellerOnboardingEndpoints
         if (database.DataSource is null) return Unavailable();
         var json = JsonSerializer.Serialize(input.Data, JsonOptions);
         if (json.Length > 32768) return Results.BadRequest(new { error = "Seller draft is too large." });
-        await using var connection = await database.DataSource.OpenConnectionAsync(cancellationToken);
+        await using var connection = await database.DataSource.OpenObservedConnectionAsync(cancellationToken);
         if(await GeographicSelection.Validate(connection,null,input.Data.LocationId,cancellationToken) is {} geoError)return Results.BadRequest(new{error=geoError});
         await using var command = connection.CreateCommand();
         command.CommandText = """
@@ -170,7 +170,7 @@ public static class SellerOnboardingEndpoints
         if ((input.FrontPath is not null && front is null) || (input.BackPath is not null && back is null))
             return Results.BadRequest(new { error = "A private image could not be verified. Try again." });
 
-        await using var connection = await database.DataSource.OpenConnectionAsync(cancellationToken);
+        await using var connection = await database.DataSource.OpenObservedConnectionAsync(cancellationToken);
         await using var transaction = await connection.BeginTransactionAsync(cancellationToken);
         await using (var lockDraft = connection.CreateCommand())
         {
@@ -239,7 +239,7 @@ public static class SellerOnboardingEndpoints
         if (input.Version < 1 || !Regex.IsMatch(input.CnicNumber ?? "", @"\A\d{5}-\d{7}-\d\z"))
             return Results.BadRequest(new { error = "Enter a valid CNIC number before submitting." });
 
-        await using var connection = await database.DataSource.OpenConnectionAsync(cancellationToken);
+        await using var connection = await database.DataSource.OpenObservedConnectionAsync(cancellationToken);
         await using var transaction = await connection.BeginTransactionAsync(cancellationToken);
         string intent;
         SellerDraftData data;
@@ -416,7 +416,7 @@ public static class SellerOnboardingEndpoints
         if (profile.SellerAccess.IdentityStatus != "requires_changes")
             return Results.Conflict(new { error = "No correction request is open for this seller." });
         if (database.DataSource is null) return Unavailable();
-        await using var connection = await database.DataSource.OpenConnectionAsync(cancellationToken);
+        await using var connection = await database.DataSource.OpenObservedConnectionAsync(cancellationToken);
         await using var command = connection.CreateCommand();
         command.CommandText = """
             UPDATE app.seller_onboarding_draft AS draft

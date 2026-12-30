@@ -14,7 +14,7 @@ public static class TroveProductEndpoints
     {
         var group = app.MapGroup("/api/seller/trove/products").RequireAuthorization().RequireRateLimiting("seller");
         group.MapPost("", Create);
-        group.MapGet("", ListOwned);
+        group.MapGet("", ListOwned).RequireRateLimiting(AnalyticsRateLimiting.WorkspacePolicy);
         group.MapGet("/section-counts", SectionCounts);
         group.MapGet("/{id:guid}", Get);
         group.MapDelete("/{id:guid}",DeleteDraft);
@@ -43,7 +43,7 @@ public static class TroveProductEndpoints
         if (request.Operation is not ("set_price" or "set_quantity" or "deactivate" or "archive")) return Bad("Unsupported bulk operation.");
         if (request.Operation == "set_price" && (!request.Value.HasValue || request.Value < 0 || !ValidAdjustment(request.Adjustment))) return Bad("Invalid price adjustment.");
         if (request.Operation == "set_quantity" && (!request.Value.HasValue || request.Value < 0 || request.Value > 100000 || request.Value != decimal.Truncate(request.Value.Value))) return Bad("Quantity must be a whole number from 0 to 100,000.");
-        await using var connection = await database.DataSource!.OpenConnectionAsync(ct);
+        await using var connection = await database.DataSource!.OpenObservedConnectionAsync(ct);
         await using var command = connection.CreateCommand();
         command.CommandText = "select id,title,price,stock_quantity,status,version from app.product_listing where id=any(@ids) and seller_profile_id=@seller and store_id=@store order by id";
         command.Parameters.AddWithValue("ids", request.ProductIds); command.Parameters.AddWithValue("seller", seller.Value!.Value.SellerId); command.Parameters.AddWithValue("store", seller.Value.Value.StoreId);
@@ -60,7 +60,7 @@ public static class TroveProductEndpoints
         if (request.Operation == "set_price" && (!request.Value.HasValue || request.Value < 0 || !ValidAdjustment(request.Adjustment))) return Bad("Invalid price adjustment.");
         if (request.Operation == "set_quantity" && (!request.Value.HasValue || request.Value < 0 || request.Value > 100000 || request.Value != decimal.Truncate(request.Value.Value))) return Bad("Quantity must be a whole number from 0 to 100,000.");
         if (!request.OperationId.HasValue || request.OperationId==Guid.Empty || request.Versions is null || request.ProductIds.Any(id=>!request.Versions.ContainsKey(id))) return Bad("A preview operation ID and current product versions are required.");
-        await using var connection = await database.DataSource!.OpenConnectionAsync(ct); await using var tx = await connection.BeginTransactionAsync(ct);
+        await using var connection = await database.DataSource!.OpenObservedConnectionAsync(ct); await using var tx = await connection.BeginTransactionAsync(ct);
         var operationId = request.OperationId.Value;
         await LockOperation(connection, tx, operationId, ct);
         await using (var check=connection.CreateCommand()) { check.Transaction=tx; check.CommandText="select actor_user_id,store_id,status from app.bulk_operation where id=@id for update"; check.Parameters.AddWithValue("id",operationId); await using var existing=await check.ExecuteReaderAsync(ct); if(await existing.ReadAsync(ct)){if(existing.GetGuid(0)!=seller.Value!.Value.UserId || existing.GetGuid(1)!=seller.Value.Value.StoreId)return Results.Forbid();return Results.Ok(new { operationId,changed=0,selected=request.ProductIds.Length,status=existing.GetString(2),alreadyExecuted=true });} }
@@ -74,7 +74,7 @@ public static class TroveProductEndpoints
     private static async Task<IResult> BulkHistory(ClaimsPrincipal principal, ProfileStore profiles, ConflumixDatabase database, CancellationToken ct)
     {
         var seller = await ResolveSeller(principal, profiles, database, ct); if (seller.Error is not null) return seller.Error;
-        await using var connection = await database.DataSource!.OpenConnectionAsync(ct);
+        await using var connection = await database.DataSource!.OpenObservedConnectionAsync(ct);
         await using var command = connection.CreateCommand();
         command.CommandText = """
             select operation.id,operation.operation_type,operation.status,operation.parameters,
@@ -98,7 +98,7 @@ public static class TroveProductEndpoints
     {
         var seller = await ResolveSeller(principal, profiles, database, ct);
         if (seller.Error is not null) return seller.Error;
-        await using var connection = await database.DataSource!.OpenConnectionAsync(ct);
+        await using var connection = await database.DataSource!.OpenObservedConnectionAsync(ct);
         var operation = await ReadBulkOperation(connection, null, operationId, seller.Value!.Value, false, ct);
         if (operation is null) return Results.NotFound();
         await using var command = connection.CreateCommand();
@@ -134,7 +134,7 @@ public static class TroveProductEndpoints
     {
         var seller = await ResolveSeller(principal, profiles, database, ct);
         if (seller.Error is not null) return seller.Error;
-        await using var connection = await database.DataSource!.OpenConnectionAsync(ct);
+        await using var connection = await database.DataSource!.OpenObservedConnectionAsync(ct);
         var operation = await ReadBulkOperation(connection, null, operationId, seller.Value!.Value, false, ct);
         if (operation is null) return Results.NotFound();
         if (operation.Value.Type is not ("set_price" or "set_quantity" or "deactivate" or "archive") || operation.Value.Status != "completed")
@@ -160,7 +160,7 @@ public static class TroveProductEndpoints
             return Bad("A unique rollback operation ID is required.");
         var seller = await ResolveSeller(principal, profiles, database, ct);
         if (seller.Error is not null) return seller.Error;
-        await using var connection = await database.DataSource!.OpenConnectionAsync(ct);
+        await using var connection = await database.DataSource!.OpenObservedConnectionAsync(ct);
         await using var tx = await connection.BeginTransactionAsync(ct);
         await LockOperation(connection, tx, request.RollbackOperationId, ct);
         var existing = await ReadBulkOperation(connection, tx, request.RollbackOperationId, seller.Value!.Value, false, ct);
@@ -296,7 +296,7 @@ public static class TroveProductEndpoints
         if (seller.Error is not null) return seller.Error;
         if (request.ClientId == Guid.Empty) return Bad("A valid client product identifier is required.");
         if (ValidateDraft(request) is { } error) return Bad(error);
-        await using var connection = await database.DataSource!.OpenConnectionAsync(cancellationToken);
+        await using var connection = await database.DataSource!.OpenObservedConnectionAsync(cancellationToken);
         await using var transaction = await connection.BeginTransactionAsync(cancellationToken);
         var existing = await Read(connection, transaction, seller.Value!.Value, request.ClientId, cancellationToken);
         if (existing is not null) { await transaction.CommitAsync(cancellationToken); return Results.Ok(existing); }
@@ -322,7 +322,7 @@ public static class TroveProductEndpoints
     {
         var seller = await ResolveSeller(principal, profiles, database, cancellationToken);
         if (seller.Error is not null) return seller.Error;
-        await using var connection = await database.DataSource!.OpenConnectionAsync(cancellationToken);
+        await using var connection = await database.DataSource!.OpenObservedConnectionAsync(cancellationToken);
         await using var command = connection.CreateCommand();
         var search = request.Query["search"].ToString().Trim();
         var status = request.Query["status"].ToString().Trim().ToLowerInvariant();
@@ -376,7 +376,7 @@ public static class TroveProductEndpoints
     {
         var seller=await ResolveSeller(principal,profiles,database,ct);
         if(seller.Error is not null)return seller.Error;
-        await using var connection=await database.DataSource!.OpenConnectionAsync(ct);
+        await using var connection=await database.DataSource!.OpenObservedConnectionAsync(ct);
         await using var command=new NpgsqlCommand("""
             SELECT count(*),count(*) FILTER(WHERE status='published' AND stock_quantity>0),
               count(*) FILTER(WHERE status='draft'),
@@ -397,7 +397,7 @@ public static class TroveProductEndpoints
     {
         var seller = await ResolveSeller(principal, profiles, database, cancellationToken);
         if (seller.Error is not null) return seller.Error;
-        await using var connection = await database.DataSource!.OpenConnectionAsync(cancellationToken);
+        await using var connection = await database.DataSource!.OpenObservedConnectionAsync(cancellationToken);
         var product = await Read(connection, null, seller.Value!.Value, id, cancellationToken);
         return product is null ? Results.NotFound() : Results.Ok(product);
     }
@@ -408,7 +408,7 @@ public static class TroveProductEndpoints
         if(version<1)return Bad("A valid listing version is required.");
         var seller=await ResolveSeller(principal,profiles,database,ct);
         if(seller.Error is not null)return seller.Error;
-        await using var connection=await database.DataSource!.OpenConnectionAsync(ct);
+        await using var connection=await database.DataSource!.OpenObservedConnectionAsync(ct);
         await using var tx=await connection.BeginTransactionAsync(ct);
         await using var guard=new NpgsqlCommand("""
             SELECT 1 FROM app.product_listing p WHERE p.id=@id AND p.store_id=@store
@@ -446,7 +446,7 @@ public static class TroveProductEndpoints
         if (seller.Error is not null) return seller.Error;
         if (ValidateDraft(request) is { } error) return Bad(error);
         if (request.Version < 1) return Bad("A valid listing version is required.");
-        await using var connection = await database.DataSource!.OpenConnectionAsync(cancellationToken);
+        await using var connection = await database.DataSource!.OpenObservedConnectionAsync(cancellationToken);
         await using var transaction = await connection.BeginTransactionAsync(cancellationToken);
         var before = await Read(connection, transaction, seller.Value!.Value, id, cancellationToken, lockRow: true);
         if (before is null) return Results.NotFound();
@@ -477,7 +477,7 @@ public static class TroveProductEndpoints
     private static async Task<IResult> UpdateSection(Guid id, SectionUpdate request, ClaimsPrincipal principal, ProfileStore profiles, ConflumixDatabase database, CancellationToken ct)
     {
         var seller = await ResolveSeller(principal, profiles, database, ct); if (seller.Error is not null) return seller.Error;
-        await using var connection = await database.DataSource!.OpenConnectionAsync(ct);
+        await using var connection = await database.DataSource!.OpenObservedConnectionAsync(ct);
         await using var command = connection.CreateCommand();
         command.CommandText = "update app.product_listing set section_id=@section,version=version+1,updated_at=now() where id=@id and seller_profile_id=@seller and store_id=@store and version=@version returning version;";
         AddNullable(command, "section", NpgsqlDbType.Uuid, request.SectionId); command.Parameters.AddWithValue("id", id); command.Parameters.AddWithValue("seller", seller.Value!.Value.SellerId); command.Parameters.AddWithValue("store", seller.Value.Value.StoreId); command.Parameters.AddWithValue("version", request.Version);
@@ -490,7 +490,7 @@ public static class TroveProductEndpoints
     {
         if (request.Status is not ("draft" or "published" or "deactivated" or "archived" or "sold_out")) return Bad("Unsupported listing status.");
         var seller = await ResolveSeller(principal, profiles, database, ct); if (seller.Error is not null) return seller.Error;
-        await using var connection = await database.DataSource!.OpenConnectionAsync(ct);
+        await using var connection = await database.DataSource!.OpenObservedConnectionAsync(ct);
         if (request.Status == "published")
         {
             var current = await Read(connection, null, seller.Value!.Value, id, ct);
@@ -509,7 +509,7 @@ public static class TroveProductEndpoints
     {
         if (!valid || version < 1) return Bad("The supplied value or version is invalid.");
         var seller = await ResolveSeller(principal, profiles, database, ct); if (seller.Error is not null) return seller.Error;
-        await using var connection = await database.DataSource!.OpenConnectionAsync(ct); await using var command=connection.CreateCommand();
+        await using var connection = await database.DataSource!.OpenObservedConnectionAsync(ct); await using var command=connection.CreateCommand();
         var reactivateLegacySoldOut=column=="stock_quantity"?"status=case when status='sold_out' and @value>0 then 'published' else status end,":"";
         command.CommandText=$"update app.product_listing set {column}=@value,{reactivateLegacySoldOut}version=version+1,updated_at=now() where id=@id and seller_profile_id=@seller and store_id=@store and version=@version returning version;";
         command.Parameters.AddWithValue("value",value); command.Parameters.AddWithValue("id",id); command.Parameters.AddWithValue("seller",seller.Value!.Value.SellerId); command.Parameters.AddWithValue("store",seller.Value.Value.StoreId); command.Parameters.AddWithValue("version",version);
@@ -522,7 +522,7 @@ public static class TroveProductEndpoints
     {
         var seller = await ResolveSeller(principal, profiles, database, cancellationToken);
         if (seller.Error is not null) return seller.Error;
-        await using var connection = await database.DataSource!.OpenConnectionAsync(cancellationToken);
+        await using var connection = await database.DataSource!.OpenObservedConnectionAsync(cancellationToken);
         var product = await Read(connection, null, seller.Value!.Value, id, cancellationToken);
         return product is null ? Results.NotFound() : Results.Ok(await Assess(connection, null, product, cancellationToken));
     }
@@ -532,7 +532,7 @@ public static class TroveProductEndpoints
     {
         var seller = await ResolveSeller(principal, profiles, database, cancellationToken);
         if (seller.Error is not null) return seller.Error;
-        await using var connection = await database.DataSource!.OpenConnectionAsync(cancellationToken);
+        await using var connection = await database.DataSource!.OpenObservedConnectionAsync(cancellationToken);
         await using var transaction = await connection.BeginTransactionAsync(cancellationToken);
         var product = await Read(connection, transaction, seller.Value!.Value, id, cancellationToken, lockRow: true);
         if (product is null) return Results.NotFound();
@@ -565,7 +565,7 @@ public static class TroveProductEndpoints
         var token = httpContext.Request.Headers.Authorization.ToString().Replace("Bearer ", "", StringComparison.OrdinalIgnoreCase);
         var verified = await verifier.VerifyProductMediaAsync(authUserId, request.ObjectPath.Trim(), token, cancellationToken);
         if (verified is null) return Bad("The uploaded product image could not be verified.");
-        await using var connection = await database.DataSource!.OpenConnectionAsync(cancellationToken);
+        await using var connection = await database.DataSource!.OpenObservedConnectionAsync(cancellationToken);
         await using var transaction = await connection.BeginTransactionAsync(cancellationToken);
         if (await Read(connection, transaction, seller.Value!.Value, id, cancellationToken, lockRow: true) is null) return Results.NotFound();
         await using var count = connection.CreateCommand(); count.Transaction = transaction;
@@ -612,7 +612,7 @@ public static class TroveProductEndpoints
             return Bad("Provide every product image exactly once in the intended display order.");
         var seller = await ResolveSeller(principal, profiles, database, cancellationToken);
         if (seller.Error is not null) return seller.Error;
-        await using var connection = await database.DataSource!.OpenConnectionAsync(cancellationToken);
+        await using var connection = await database.DataSource!.OpenObservedConnectionAsync(cancellationToken);
         await using var transaction = await connection.BeginTransactionAsync(cancellationToken);
         if (!await Exists(connection, transaction, seller.Value!.Value, id, cancellationToken)) return Results.NotFound();
         await using var guard = connection.CreateCommand(); guard.Transaction = transaction;
@@ -636,7 +636,7 @@ public static class TroveProductEndpoints
     {
         var seller = await ResolveSeller(principal, profiles, database, cancellationToken);
         if (seller.Error is not null) return seller.Error;
-        await using var connection = await database.DataSource!.OpenConnectionAsync(cancellationToken);
+        await using var connection = await database.DataSource!.OpenObservedConnectionAsync(cancellationToken);
         await using var transaction = await connection.BeginTransactionAsync(cancellationToken);
         await using var delete = connection.CreateCommand(); delete.Transaction = transaction;
         delete.CommandText = """
@@ -678,7 +678,7 @@ public static class TroveProductEndpoints
         var profile = await profiles.EnsureAsync(principal, cancellationToken);
         if (profile is null) return (null, Results.Unauthorized());
         if (!profile.SellerAccess.CanPublishProducts) return (null, Results.Forbid());
-        await using var connection = await database.DataSource.OpenConnectionAsync(cancellationToken);
+        await using var connection = await database.DataSource.OpenObservedConnectionAsync(cancellationToken);
         await using var command = connection.CreateCommand();
         command.CommandText = """
             select seller.id,store.id from app.seller_profile seller

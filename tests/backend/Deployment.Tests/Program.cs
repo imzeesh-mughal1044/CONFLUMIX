@@ -44,6 +44,31 @@ while(handler is DelegatingHandler delegated)handler=delegated.InnerHandler!;
 if(handler is not HttpClientHandler transport||transport.AllowAutoRedirect)throw new Exception("Analytical client must refuse redirects");checks++;
 Console.WriteLine($"PASS {checks} deployment configuration checks; no network or database writes.");
 
+var accessor = new Microsoft.AspNetCore.Http.HttpContextAccessor();
+var scopeSink = new ScopeSink();
+using var scopeHandler = new AnalyticsContextHandler(accessor, Microsoft.Extensions.Logging.Abstractions.NullLogger<AnalyticsContextHandler>.Instance) { InnerHandler = scopeSink };
+using var scopedClient = new HttpClient(scopeHandler);
+foreach(var subject in new[]{"11111111-1111-4111-8111-111111111111","22222222-2222-4222-8222-222222222222"}) {
+    accessor.HttpContext=new Microsoft.AspNetCore.Http.DefaultHttpContext { User = new System.Security.Claims.ClaimsPrincipal(new System.Security.Claims.ClaimsIdentity([new System.Security.Claims.Claim("sub",subject)],"fixture")) };
+    using var request = new HttpRequestMessage(HttpMethod.Post,"https://analytics.example.invalid/fixture");
+    request.Headers.Add("X-Conflumix-Analytics-Scope","caller-forgery");using var result=await scopedClient.SendAsync(request);
+    if(scopeSink.Scope!=subject)throw new Exception("Analytics account scope was not server derived");checks++;
+}
+accessor.HttpContext=null;
+using(var request=new HttpRequestMessage(HttpMethod.Post,"https://analytics.example.invalid/fixture")) {
+    request.Headers.Add("X-Conflumix-Analytics-Scope","caller-forgery");using var result=await scopedClient.SendAsync(request);
+    if(scopeSink.Scope!="public")throw new Exception("Anonymous scope was forged");checks++;
+}
+Console.WriteLine($"PASS {checks} total deployment and server-derived analytics scope checks.");
+
+sealed class ScopeSink:HttpMessageHandler {
+    public string? Scope {get;private set;}
+    protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request,CancellationToken ct) {
+        Scope=request.Headers.GetValues("X-Conflumix-Analytics-Scope").Single();
+        return Task.FromResult(new HttpResponseMessage(System.Net.HttpStatusCode.OK));
+    }
+}
+
 sealed class Host:IHostEnvironment {
     public string EnvironmentName{get;set;}="Production";
     public string ApplicationName{get;set;}="Deployment.Tests";

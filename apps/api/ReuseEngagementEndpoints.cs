@@ -19,7 +19,7 @@ public static class ReuseEngagementEndpoints
         if (database.DataSource is null) return Results.StatusCode(503);
         var profile = await profiles.EnsureAsync(principal, ct);
         if (profile is not { Status: "active" }) return Results.Unauthorized();
-        await using var db = await database.DataSource.OpenConnectionAsync(ct);
+        await using var db = await database.DataSource.OpenObservedConnectionAsync(ct);
         await using var tx = await db.BeginTransactionAsync(ct);
         if (!await MarketplaceIntelligenceEndpoints.CanObserve(db, tx, "reuse_listing", id, profile.AccountId, ct))
             return Results.NoContent();

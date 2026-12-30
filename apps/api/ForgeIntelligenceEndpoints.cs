@@ -47,7 +47,7 @@ public static class ForgeIntelligenceEndpoints
             if(actor is null)return Results.Unauthorized();
             if(actor.Status!="active")return Results.Forbid();
             if(database.DataSource is null)return Unavailable();
-            await using var connection=await database.DataSource.OpenConnectionAsync(ct);
+            await using var connection=await database.DataSource.OpenObservedConnectionAsync(ct);
             await using var tx=await connection.BeginTransactionAsync(System.Data.IsolationLevel.RepeatableRead,ct);
             await using(var ro=new NpgsqlCommand("SET TRANSACTION READ ONLY",connection,tx))await ro.ExecuteNonQueryAsync(ct);
             async Task<List<JsonElement>> Rows(string sql)

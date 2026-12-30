@@ -3,7 +3,7 @@ import json, os, sys, time
 from pathlib import Path
 sys.path.insert(0,str(Path(os.environ.get('CONFLUMIX_DEMO_DIR','F:/CONFLUMIX-DEMO'))/'scripts'))
 from conflumix_demo import Client,load_env,ApiError
-base=load_env();other={**base,**json.loads(Path('F:/CONFLUMIX-DEMO/relay/credentials.local.json').read_text())}
+base=load_env();other={**base,**__import__("conflumix_demo").load_demo_credentials("professional")}
 class SafeClient(Client):
     def api(self,*args,**kw):
         for attempt in range(3):

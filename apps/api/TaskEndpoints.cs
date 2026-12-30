@@ -16,7 +16,7 @@ public static class TaskEndpoints
         tasks.MapGet("/skills", GetSkills);
         tasks.MapGet("/skill-entry", async (ConflumixDatabase db, CancellationToken ct) => {
             if (db.DataSource is null) return Results.StatusCode(503);
-            await using var c = await db.DataSource.OpenConnectionAsync(ct);
+            await using var c = await db.DataSource.OpenObservedConnectionAsync(ct);
             await using var q = c.CreateCommand(); q.CommandText = "SELECT to_regclass('app.task_custom_skill') IS NOT NULL AND to_regclass('app.task_required_skill') IS NOT NULL";
             return Results.Ok(new { customSkills = (bool)(await q.ExecuteScalarAsync(ct))! });
         });
@@ -29,7 +29,7 @@ public static class TaskEndpoints
     private static async Task<IResult> GetCategories(ConflumixDatabase database, CancellationToken cancellationToken)
     {
         if (database.DataSource is null) return Unavailable();
-        await using var connection = await database.DataSource.OpenConnectionAsync(cancellationToken);
+        await using var connection = await database.DataSource.OpenObservedConnectionAsync(cancellationToken);
         await using var command = connection.CreateCommand();
         command.CommandText = """
             SELECT c.id,c.name,c.slug,c.parent_id,c.sort_order,
@@ -49,7 +49,7 @@ public static class TaskEndpoints
     private static async Task<IResult> GetSkills(ConflumixDatabase database, CancellationToken cancellationToken)
     {
         if (database.DataSource is null) return Unavailable();
-        await using var connection = await database.DataSource.OpenConnectionAsync(cancellationToken);
+        await using var connection = await database.DataSource.OpenObservedConnectionAsync(cancellationToken);
         await using var command = connection.CreateCommand();
         command.CommandText = "SELECT id, name, slug, group_name FROM ref.skill WHERE is_active ORDER BY group_name, name;";
         await using var reader = await command.ExecuteReaderAsync(cancellationToken);
@@ -71,7 +71,7 @@ public static class TaskEndpoints
         var error = Validate(input, false);
         if (error is not null) return Results.ValidationProblem(error);
 
-        await using var connection = await database.DataSource.OpenConnectionAsync(cancellationToken);
+        await using var connection = await database.DataSource.OpenObservedConnectionAsync(cancellationToken);
         await using var transaction = await connection.BeginTransactionAsync(cancellationToken);
         try
         {
@@ -94,7 +94,7 @@ public static class TaskEndpoints
         var profile = await profiles.EnsureAsync(user, cancellationToken);
         if (profile is null) return Results.Unauthorized();
         if (database.DataSource is null) return Unavailable();
-        await using var connection = await database.DataSource.OpenConnectionAsync(cancellationToken);
+        await using var connection = await database.DataSource.OpenObservedConnectionAsync(cancellationToken);
         var task = await ReadTask(connection, null, taskId, profile.AccountId, cancellationToken);
         return task is null ? Results.NotFound() : Results.Ok(task with{CategoryFields=JsonAttributeValues.WireMap(task.CategoryFields)});
     }
@@ -107,7 +107,7 @@ public static class TaskEndpoints
         if (profile.Status is "suspended" or "deleted") return Results.Forbid();
         if (database.DataSource is null) return Unavailable();
         Dictionary<string, string[]>? error;
-        await using var connection = await database.DataSource.OpenConnectionAsync(cancellationToken);
+        await using var connection = await database.DataSource.OpenObservedConnectionAsync(cancellationToken);
         await using var transaction = await connection.BeginTransactionAsync(cancellationToken);
         try
         {

@@ -3,7 +3,8 @@
 import {engagementAttributes} from "@/services/engagement-tracking";
 import {useState} from "react";
 import Image from "next/image";
-import Link from "next/link";
+import { canOptimizePublicMedia } from "@/lib/public-media-optimization";
+import {GeographicLink as Link} from "@/components/system/geographic-link";
 import {SellerIdentity} from "@/components/public/seller-identity";
 import { Icon } from "@/components/public/icons";
 import { SaveItemButton } from "@/components/account/save-item-button";
@@ -11,11 +12,11 @@ import type { ReuseListing } from "@/types/reuse";
 
 const money = new Intl.NumberFormat("en-PK", { style: "currency", currency: "PKR", maximumFractionDigits: 0 });
 
-export function ReuseCard({ listing }: { listing: ReuseListing }) {
+export function ReuseCard({ listing, eagerImage = false }: { listing: ReuseListing; eagerImage?: boolean }) {
   const [failedSource,setFailedSource]=useState<string|null>(null);
   return <article {...engagementAttributes("reuse_listing",listing.id,`/reuse/${listing.id}`)} className="reuse-card">
     <Link className="reuse-card__image" href={`/reuse/${listing.id}`} aria-label={`View ${listing.title}`}>
-      {listing.image&&failedSource!==listing.image ? <Image src={listing.image} alt={listing.title} fill onError={()=>setFailedSource(listing.image??null)} sizes="(max-width: 767px) 50vw, 240px" unoptimized={!listing.demo}/> : <span><Icon name="package" size={34}/><small>Image unavailable</small></span>}
+      {listing.image&&failedSource!==listing.image ? <Image src={listing.image} alt={listing.title} fill loading={eagerImage?"eager":"lazy"} fetchPriority={eagerImage?"high":"auto"} onError={()=>setFailedSource(listing.image??null)} sizes="(max-width: 767px) 50vw, 240px" unoptimized={!listing.demo && !canOptimizePublicMedia(listing.image)}/> : <span><Icon name="package" size={34}/><small>Image unavailable</small></span>}
       {listing.demo && <b>Demo</b>}
     </Link>
     <div className="reuse-card__body">

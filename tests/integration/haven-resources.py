@@ -1,11 +1,13 @@
 """Bounded resource acceptance. Credentials stay in memory; exact fixture IDs recorded for guarded cleanup."""
+import sys as __credential_sys, os as __credential_os
+__credential_sys.path.insert(0,__credential_os.path.join(__credential_os.environ.get("CONFLUMIX_DEMO_DIR","F:/CONFLUMIX-DEMO"),"scripts"))
 import base64, json, os, pathlib, time, urllib.request, urllib.error, uuid
 
 ROOT=pathlib.Path(__file__).resolve().parents[2]
 def env(path):
     return dict((k.strip(),v.strip().strip('"').strip("'")) for line in path.read_text(encoding='utf-8-sig').splitlines() if line.strip() and not line.lstrip().startswith('#') and '=' in line for k,v in [line.split('=',1)])
-web=env(ROOT/'apps/web/.env.local'); credentials=env(pathlib.Path(os.environ['CONFLUMIX_DEMO_DIR'])/'.env')
-other={**credentials,**json.loads((pathlib.Path(os.environ['CONFLUMIX_DEMO_DIR'])/'relay/credentials.local.json').read_text())}
+web=env(ROOT/'apps/web/.env.local'); credentials=__import__("conflumix_demo").load_env()
+other={**credentials,**__import__("conflumix_demo").load_demo_credentials("professional")}
 api=os.environ.get('HAVEN_TEST_API','http://localhost:5001'); sb=web['NEXT_PUBLIC_SUPABASE_URL'].rstrip('/'); key=web['NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY']
 results=[]; manifest={'prefix':'HAVEN Task1 acceptance '+str(uuid.uuid4()),'resources':[],'images':[]}
 manifest_path=ROOT/'.tmp/haven-task1-live.json'

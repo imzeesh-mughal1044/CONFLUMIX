@@ -26,7 +26,7 @@ public static class ReusePublicListingEndpoints
         if (account is not { Status: "active" }) return Results.Unauthorized();
         if (request.Reason is not ("fraud" or "misleading" or "inappropriate" or "other") || request.Details?.Length > 400)
             return Results.BadRequest(new { error = "Choose a valid report reason and keep details below 400 characters." });
-        await using var connection = await db.DataSource.OpenConnectionAsync(ct);
+        await using var connection = await db.DataSource.OpenObservedConnectionAsync(ct);
         await using var command = new NpgsqlCommand("""
             insert into app.moderation_record(target_type,target_id,reporter_user_id,reason,status)
             select 'reuse_listing',l.id,@reporter,@reason,'open'
@@ -48,7 +48,7 @@ public static class ReusePublicListingEndpoints
         SafepaySandboxClient safepay, CancellationToken ct)
     {
         if (db.DataSource is null) return Results.Problem(statusCode: 503);
-        await using var connection = await db.DataSource.OpenConnectionAsync(ct);
+        await using var connection = await db.DataSource.OpenObservedConnectionAsync(ct);
         await using var cmd = new NpgsqlCommand("""
             select l.id,l.title,l.description,l.asking_price,l.condition,l.classification,l.status,l.availability,
                    l.brand,l.model,l.purchase_date,l.usage_duration,l.reason_for_selling,l.warranty_status,
@@ -153,7 +153,8 @@ public static class ReusePublicListingEndpoints
         IConfiguration configuration, IHttpClientFactory clients, HttpContext context, CancellationToken ct)
     {
         if (db.DataSource is null) return Results.StatusCode(503);
-        await using var connection = await db.DataSource.OpenConnectionAsync(ct);
+        string path,mime;
+        await using (var connection = await db.DataSource.OpenObservedConnectionAsync(ct)) {
         await using var command = new NpgsqlCommand("""
             select asset.object_path,asset.mime_type from app.app_user owner
             join app.user_setting setting on setting.user_id=owner.id and setting.public_profile_enabled
@@ -166,7 +167,8 @@ public static class ReusePublicListingEndpoints
         command.Parameters.AddWithValue("id", userId);
         await using var row = await command.ExecuteReaderAsync(ct);
         if (!await row.ReadAsync(ct)) return Results.NotFound();
-        var path = row.GetString(0); var mime = row.GetString(1);
+        path = row.GetString(0); mime = row.GetString(1);
+        }
         if (mime is not ("image/jpeg" or "image/png" or "image/webp")) return Results.NotFound();
         using var request = ForgePrivateStorage.CreateRequest(configuration, HttpMethod.Get, path,
             bucket: "forge-profile-media");
@@ -188,7 +190,7 @@ public static class ReusePublicListingEndpoints
     private static async Task<IResult> PersonalSeller(Guid userId, ConflumixDatabase db, CancellationToken ct)
     {
         if (db.DataSource is null) return Results.Problem(statusCode: 503);
-        await using var connection = await db.DataSource.OpenConnectionAsync(ct);
+        await using var connection = await db.DataSource.OpenObservedConnectionAsync(ct);
         await using (var profile = new NpgsqlCommand("""
             select coalesce(nullif(p.display_name,''),'Individual Seller'),p.bio,p.city,loc.name
             from app.app_user u join app.user_setting settings on settings.user_id=u.id and settings.public_profile_enabled
@@ -226,7 +228,8 @@ public static class ReusePublicListingEndpoints
     private static async Task<IResult> Image(Guid id, Guid mediaId, ConflumixDatabase db, IConfiguration config, IHttpClientFactory clients, HttpContext context, CancellationToken ct)
     {
         if (db.DataSource is null) return Results.Problem(statusCode:503);
-        await using var connection=await db.DataSource.OpenConnectionAsync(ct);
+        string path,mime;bool community;
+        await using (var connection=await db.DataSource.OpenObservedConnectionAsync(ct)) {
         await using var cmd=new NpgsqlCommand("""
             select a.object_path,a.mime_type,l.owner_user_id is not null from app.reuse_media m
             join app.uploaded_asset a on a.id=m.asset_id and a.deleted_at is null and a.bucket='product-media'
@@ -238,7 +241,8 @@ public static class ReusePublicListingEndpoints
             """,connection);
         cmd.Parameters.AddWithValue("id",id);cmd.Parameters.AddWithValue("media",mediaId);
         await using var row=await cmd.ExecuteReaderAsync(ct);if(!await row.ReadAsync(ct))return Results.NotFound();
-        var path=row.GetString(0);var mime=row.GetString(1);var community=row.GetBoolean(2);
+        path=row.GetString(0);mime=row.GetString(1);community=row.GetBoolean(2);
+        }
         if(!SellerDocumentVerifier.ValidProductMediaPath(path)||
             (mime is not("image/jpeg" or "image/png" or "image/webp") && !(community && mime=="video/mp4")))return Results.NotFound();
         var key=config.GetSection(SupabaseOptions.SectionName).Get<SupabaseOptions>()?.SecretKey;

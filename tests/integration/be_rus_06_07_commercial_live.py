@@ -70,7 +70,7 @@ def main() -> None:
     assert not previous or set(previous)=={"listing_direct","object_direct","cart_item","reservation_initial"}, \
         "Clean up or complete the prior bounded run before creating more records"
     buyer = Client().login()
-    seller_credentials = json.loads((demo_dir / "relay" / "credentials.local.json").read_text(encoding="utf-8"))
+    seller_credentials = __import__("conflumix_demo").load_demo_credentials("professional")
     seller = Client(env={**buyer.env, **seller_credentials}).login()
     assert buyer.auth_user_id() != seller.auth_user_id()
     template = next(item for item in seller.api_ok("/api/seller/reuse/listings")

@@ -7,6 +7,7 @@ import Link from "next/link";
 import {useCallback,useEffect,useState} from "react";
 import {useSearchParams} from "next/navigation";
 import {getAuthClient} from "@/lib/auth";
+import {signedProductMedia} from "@/services/private-product-media";
 import {getOwnStore} from "@/lib/seller-api";
 import {deleteUnpublishedDraft,getProductSectionCounts,listOwnedProducts,publishProduct,updateProductQuantity,updateProductStatus,type ApiProduct,type ProductListFilters,type ProductSectionCounts} from "@/services/product-api";
 import {listTroveStockAlerts,setTroveStockAlert} from "@/services/trove-commerce-api";
@@ -22,7 +23,7 @@ export function SellerProductsLive(){
   const [thresholds,setThresholds]=useState<Record<string,string>>({}),[alertNotice,setAlertNotice]=useState("");
   const refresh=useCallback(async()=>{setLoading(true);setError("");try{
     const [products,store,alerts,sections]=await Promise.all([listOwnedProducts(filters),getOwnStore(),listTroveStockAlerts(),getProductSectionCounts()]);setStoreId(store.id);setCounts(sections);setThresholds(Object.fromEntries(alerts.items.map(item=>[item.id,item.threshold?.toString()??""])));
-    const client=getAuthClient();const mapped=await Promise.all(products.map(async(product)=>{const media=product.media.find(item=>item.isPrimary)??product.media[0];const signed=media?await client.storage.from("product-media").createSignedUrl(media.objectPath,3600):null;return{product,image:signed?.data?.signedUrl??"/products/home.jpg"};}));setRows(mapped);
+    const urls=await signedProductMedia(getAuthClient(),products.flatMap(product=>{const media=product.media.find(item=>item.isPrimary)??product.media[0];return media?[media.objectPath]:[]}));const mapped=products.map(product=>{const media=product.media.find(item=>item.isPrimary)??product.media[0];return{product,image:(media?urls.get(media.objectPath):undefined)??"/products/home.jpg"};});setRows(mapped);
   }catch(e){setError(e instanceof Error?e.message:"Products could not be loaded.");}finally{setLoading(false);}},[filters]);
   useEffect(()=>{const timer=window.setTimeout(()=>void refresh(),0);return()=>window.clearTimeout(timer);},[refresh]);
   useEffect(()=>{const onFocus=()=>{if(!document.hidden)void refresh()};window.addEventListener("focus",onFocus);return()=>window.removeEventListener("focus",onFocus)},[refresh]);

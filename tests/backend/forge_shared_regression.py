@@ -4,7 +4,7 @@ from pathlib import Path
 sys.path.insert(0,'F:/CONFLUMIX-DEMO/scripts')
 from conflumix_demo import Client,load_env
 root=Path('.tmp/forge-intelligence');env=load_env('F:/CONFLUMIX-DEMO/.env')
-accounts={'rehan':env,'zeeshan':env|json.loads(Path('F:/CONFLUMIX-DEMO/relay/credentials.local.json').read_text())}
+accounts={'rehan':env,'zeeshan':env|__import__("conflumix_demo").load_demo_credentials("professional")}
 checks=[];clients={}
 def check(name,passed):
     checks.append({'name':name,'pass':bool(passed)})

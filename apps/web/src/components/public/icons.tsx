@@ -1,10 +1,11 @@
 import type {ReactNode} from "react";
 export type CategoryIconName=keyof typeof categoryPaths;
-type IconProps = { name: CategoryIconName | "search" | "pin" | "menu" | "close" | "arrow" | "user" | "chevron" | "heart" | "bell" | "package" | "cart" | "spark" | "plus" | "shop" | "logout"; size?: number; className?:string; "data-category-icon"?:string };
+type IconProps = { name: CategoryIconName | keyof typeof navigationPaths | "search" | "pin" | "menu" | "close" | "arrow" | "user" | "chevron" | "heart" | "bell" | "package" | "cart" | "spark" | "plus" | "shop" | "logout"; size?: number; className?:string; "data-category-icon"?:string };
 
 export function Icon({ name, size = 20, ...props }: IconProps) {
   const paths:Record<string,ReactNode> = {
     ...Object.fromEntries(Object.entries(categoryPaths).map(([key,d])=>[key,<path key={key} d={d}/>])),
+    ...Object.fromEntries(Object.entries(navigationPaths).map(([key,d])=>[key,<path key={key} d={d}/>])),
     search: <><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></>,
     pin: <><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></>,
     menu: <><path d="M4 7h16M4 12h16M4 17h16"/></>,
@@ -24,6 +25,45 @@ export function Icon({ name, size = 20, ...props }: IconProps) {
   return <svg {...props} focusable="false" aria-hidden="true" viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">{paths[name]}</svg>;
 }
 
+
+// Management navigation extends the existing 24px, 1.8-stroke SVG library.
+export const navigationPaths = {
+ dashboard: "M3 3h7v7H3Zm11 0h7v11h-7ZM3 14h7v7H3Zm11 4h7v3h-7Z",
+ packagePlus: "m12 3-8 4.5v9L12 21l2-1M4 7.5l8 4.5 8-4.5L12 3m0 9v9M19 14v8m-4-4h8M20 7.5V11",
+ boxes: "m7 3 5 3-5 3-5-3Zm-5 3v6l5 3 5-3V6m0 6 5-3 5 3-5 3Zm0 0v6l5 3 5-3v-6M7 9v6m10 0v6",
+ spreadsheet: "M4 2h11l5 5v15H4Zm11 0v6h5M7 12h10M7 16h10M11 10v10",
+ handshake: "m2 10 4-5 5 2 3-2 8 5-4 8-4 3-8-6Zm5-3 5 5 3-3m-5 8 3 2m0-5 4 3M2 10l4 5m16-5-4 8",
+ calendarClock: "M3 5h14v8M3 5v16h9M3 10h14M7 2v6m6-6v6m9 11a6 6 0 1 1-12 0 6 6 0 0 1 12 0Zm-6-4v4l3 1",
+ undo: "M9 4 3 10l6 6M3 10h11a6 6 0 0 1 0 12",
+ feedback: "M3 3h18v14H9l-6 4Zm9 3 1.2 2.5L16 9l-2 2 .5 2.8-2.5-1.3-2.5 1.3L10 11 8 9l2.8-.5Z",
+ handHeart: "M2 15h4l4-3h5a2 2 0 0 1 0 4h-4m-5-1 4 6h6l6-6-2-2-5 3M6 15v7H2v-7M12 4c-4-4-8 2 0 7 8-5 4-11 0-7Z",
+ history: "M3 10a9 9 0 1 1 1 8M3 3v7h7m2-4v6l4 2",
+ layers: "m12 2 10 5-10 5L2 7Zm-10 10 10 5 10-5M2 17l10 5 10-5",
+ truck: "M2 5h12v13H2Zm12 5h4l4 4v4h-8M6 21a2 2 0 1 0 0-4 2 2 0 0 0 0 4Zm12 0a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z",
+ lightbulb: "M8 16c0-3-3-4-3-8a7 7 0 0 1 14 0c0 4-3 5-3 8Zm0 3h8m-6 3h4",
+ storefront: "M3 10V4h14v6M3 10v11h9M3 7h14M7 21v-7h5m3-1h7v7m0-7-9 9",
+ compass: "M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0Zm-7-3-2 5-5 2 2-5Z",
+ appPlus: "M3 3h6v6H3Zm12 0h6v6h-6ZM3 15h6v6H3Zm15-1v8m-4-4h8",
+ clipboardPlus: "M8 5H4v17h16V5h-4M8 2h8v6H8Zm4 10v7m-3-3.5h6",
+ fileUser: "M4 2h11l5 5v15H4Zm11 0v6h5M14 12a2 2 0 1 1-4 0 2 2 0 0 1 4 0Zm-6 7c0-4 8-4 8 0",
+ fileClock: "M4 2h11l5 5v6M4 2v20h7M15 2v6h5m3 10a6 6 0 1 1-12 0 6 6 0 0 1 12 0Zm-6-3v3l2 1",
+ listChecks: "m2 6 2 2 4-5m3 3h11M2 14l2 2 4-5m3 3h11M4 22l2-2m5 2h11",
+ gauge: "M3 18a10 10 0 1 1 18 0ZM12 14l5-7M5 11l2 1m10 0 2-1M12 3v3",
+ badgeStar: "m12 2 3 2 4 1 1 4 2 3-2 3-1 4-4 1-3 2-3-2-4-1-1-4-2-3 2-3 1-4 4-1Zm0 5 1.5 3 3.5.5-2.5 2.5.5 3.5-3-1.5-3 1.5.5-3.5L7 10.5l3.5-.5Z",
+ swap: "M3 7h18l-4-4M21 17H3l4 4M21 7l-4 4M3 17l4-4",
+ building: "M5 22V2h14v20M2 22h20M9 6h1m4 0h1M9 10h1m4 0h1M9 14h1m4 0h1M10 22v-4h4v4",
+ listPlus: "M3 5h13M3 10h13M3 15h7m7-1v8m-4-4h8M3 20h5",
+ listTree: "M3 3v14h5M3 7h5m0-3h12v6H8Zm0 10h12v6H8Z",
+ packageSearch: "m11 3-8 4v10l7 4M3 7l8 4 8-4-8-4m0 8v3m8-7v4m2 6a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm-1 3 3 3",
+ workflow: "M2 2h7v7H2Zm13 13h7v7h-7ZM9 5h9v10M5 9v9h10",
+ packageCheck: "m12 3-8 4v10l8 4 2-1M4 7l8 5 8-5-8-4m0 9v9m8-14v5M15 17l3 3 5-6",
+ wallet: "M3 6V3h15v3M3 6h18v15H3Zm12 5h6v6h-6Zm2 3h.01",
+ gift: "M3 8h18v5H3Zm2 5v9h14v-9M12 8v14m0-14C1 8 7-3 12 8c5-11 11 0 0 0Z",
+ heartPlus: "M12 19 4 11C-2 5 6-2 12 5c6-7 14 0 8 6m-3 3v8m-4-4h8",
+ receipt: "M4 2v20l4-2 4 2 4-2 4 2V2l-4 2-4-2-4 2Zm4 6h8m-8 5h8m-8 4h4",
+ bookmark: "M5 2h14v20l-7-5-7 5Z",
+ exchange: "M3 7h14l-4-4m4 4-4 4M21 17H7l4-4m-4 4 4 4",
+} as const;
 
 export const categoryPaths={
  tablet:"M5 2h14v20H5Zm6 17h2",

@@ -115,3 +115,14 @@ FORGE v1 GET /api/tasks/analytics/intelligence: role publisher|solver; shared da
 ## HAVEN intelligence Prompt05 — 26 December 2026
 
 HAVEN adds private/no-store GET `/api/haven/intelligence?role=organization|resource` → protected POST `/v1/haven/resource-social-intelligence`. Strict from/to/frequency/entityId/category/status/locationId/unit/mechanism allowlist, max366inclusive local dates. Actor selected on server; completed active organization owner or direct resource owner. Response includes options/audience/trends/sources, current entities/compatible quantities, current matching/consent/freshness, mechanism-specific contributions/exact minor totals, durations/geography/insights and explicit unavailable fields. Mechanism narrows business activity only; dates do not turn current cumulative quantities into historical snapshots. Caps fail503; two source readers, Retry-After2, SQL released before Python. Shared collection/migration remains unchanged. [Complete contract](../database/HAVEN_INTELLIGENCE_READ_CONTRACT.md), [methods](HAVEN_RESOURCE_AND_SOCIAL_IMPACT_INTELLIGENCE.md).
+
+## Runtime reliability amendment — 26 December 2026
+
+Existing schemas, ownership and numerical contracts are unchanged. Local analytics must use the existing shared service key through the canonical launcher. Legacy TROVE/RELAY readers release database connections before Python; report GET consumers may make at most3bounded transient attempts, never retrying authorization/validation failures or writes. Failures remain unavailable rather than zero. [Implementation/tests/limits](../testing/ANALYTICS_RELIABILITY_20261226.md).
+
+TROVE/RELAY analytical GETs have a separate20/account/minute quota and explicit429 wait guidance, preserving seller command limits. Shared whole-load deadlines cover session/JSON stalls too. Ownership/statistical output contracts are unchanged.
+
+
+## RELAY analytical GUI consistency — 26 December 2026
+
+RELAY presentation contract is unchanged for data: actual reporting-filter changes request existing owner-scoped intelligence; section-only URL changes reuse the same response. Professional legacy reports retain separate filters/event definitions. Unavailable, insufficient and zero states remain distinct. Optional chart bar caps and grouped controls are enabled for RELAY only. [Actual checks, limits and manual steps](../testing/RELAY_ANALYTICS_GUI_20261226.md).
