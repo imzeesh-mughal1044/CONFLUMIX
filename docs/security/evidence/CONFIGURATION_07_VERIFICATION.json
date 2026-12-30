@@ -1,0 +1,122 @@
+{
+  "integration_baseline": {
+    "branch": "feature/security-and-nonfunctional-hardening",
+    "commit": "2bac936",
+    "entry_worktree": "clean",
+    "git_writes": false
+  },
+  "api_release_build": {
+    "command": "dotnet build apps/api/Conflumix.Api.csproj --artifacts-path .tmp/config07-build --configuration Release --no-restore",
+    "passed": true,
+    "warnings": 0,
+    "errors": 0
+  },
+  "isolated_application": {
+    "assertions": 207,
+    "actorProtocolAssertions": 18,
+    "loopbackFixtureLatency": {
+      "/ordinary": {
+        "samples": 50,
+        "medianMs": 0.4547,
+        "p95Ms": 0.6314,
+        "authorityCalls": 0
+      },
+      "/protected": {
+        "samples": 50,
+        "medianMs": 0.4243,
+        "p95Ms": 0.7423,
+        "authorityCalls": 50
+      }
+    },
+    "scope": "Actual production middleware/JWT pipeline with file-persisted synthetic authority; ADO protocol tests use recording doubles. No genuine provider session, database, RLS, production performance or global activation claim."
+  },
+  "existing_regression": {
+    "actual_jwt_policy_assertions": 14,
+    "request_protection_assertions": 39,
+    "legacy_revocation_fixture_assertions": 61,
+    "analytics_cache_pytest_cases": 12,
+    "forge_shared_readonly_assertions": 27,
+    "forge_readonly_assertions": 48,
+    "haven_readonly_assertions": 50
+  },
+  "runtime_report": "CONFIGURATION_07_RUNTIME.json",
+  "database_execution": {
+    "hosted_mutation": false,
+    "isolated_postgresql_available": false,
+    "actual_new_rls_or_function_execution": "BLOCKED",
+    "normal_routes_opted_in": 0,
+    "genuine_session_invalidation": false
+  },
+  "changed_files": [
+    "apps/api/DatabaseActorTransaction.cs",
+    "apps/api/ImmediateSessionRevocation.cs",
+    "apps/api/Program.cs",
+    "docs/CONFLUMIX_SECURITY.md",
+    "docs/backend-flow.md",
+    "docs/data-science/IMPLEMENTATION_CHECKLIST.md",
+    "docs/database/DATABASE_ARCHITECTURE.md",
+    "docs/database/SECURITY_AND_RLS.md",
+    "docs/database/proposals/configuration-07/ISOLATED_ACCEPTANCE.md",
+    "docs/database/proposals/configuration-07/v01_operator_writes.sql",
+    "docs/database/proposals/configuration-07/v01_postflight.sql",
+    "docs/database/proposals/configuration-07/v01_preflight.sql",
+    "docs/database/proposals/configuration-07/v01_session_revocation.rollback.sql",
+    "docs/database/proposals/configuration-07/v01_session_revocation.sql",
+    "docs/database/proposals/configuration-07/v01_user_setting_rls.rollback.sql",
+    "docs/database/proposals/configuration-07/v01_user_setting_rls.sql",
+    "docs/frontend-flow.md",
+    "docs/security/CONFIGURATION_07_ROW_LEVEL_SECURITY.md",
+    "docs/security/CONFIGURATION_07_SESSION_REVOCATION.md",
+    "docs/security/SECURITY_CONTROL_COMPLIANCE_MATRIX.csv",
+    "docs/security/SECURITY_IMPLEMENTATION_TRACKER.md",
+    "docs/security/SESSION_AND_TOKEN_SECURITY.md",
+    "docs/security/SESSION_REVOCATION_EXACT_PROPOSAL.md",
+    "docs/security/evidence/CONFIGURATION_07_ANALYTICS_VIEWS.json",
+    "docs/security/evidence/CONFIGURATION_07_APPLICATION_TESTS.json",
+    "docs/security/evidence/CONFIGURATION_07_DATABASE_AUDIT.json",
+    "docs/security/evidence/CONFIGURATION_07_DATABASE_SUPPLEMENT.json",
+    "docs/security/evidence/CONFIGURATION_07_FINAL_CATALOGUE_CHECK.json",
+    "docs/security/evidence/CONFIGURATION_07_FINAL_HEALTH.json",
+    "docs/security/evidence/CONFIGURATION_07_LEDGER_RECONCILIATION.json",
+    "docs/security/evidence/CONFIGURATION_07_RUNTIME.json",
+    "docs/security/evidence/CONFIGURATION_07_RUNTIME_CONFIGURATION.json",
+    "docs/security/evidence/CONFIGURATION_07_SCHEMA_PRIVILEGES.json",
+    "docs/security/evidence/CONFIGURATION_07_SECRET_SCAN.json",
+    "docs/security/evidence/CONFIGURATION_07_TABLE_CLASSIFICATION.csv",
+    "docs/security/evidence/CONFIGURATION_07_VERIFICATION.json",
+    "docs/structure.md",
+    "docs/testing/CONFIGURATION_07_HANDOVER.md",
+    "docs/testing/NON_FUNCTIONAL_96_POINT_ACCEPTANCE_LEDGER.md",
+    "docs/testing/NON_FUNCTIONAL_LEAD_ACTIONS.md",
+    "docs/testing/NON_FUNCTIONAL_PENDING_APPROVALS.md",
+    "docs/testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md",
+    "scripts/Classify-Configuration07.py",
+    "tests/backend/AccessIsolation.Tests/AccessIsolation.Tests.csproj",
+    "tests/backend/AccessIsolation.Tests/ActorProtocolTests.cs",
+    "tests/backend/AccessIsolation.Tests/Program.cs",
+    "tests/backend/configuration07_readonly.py",
+    "workflow.md"
+  ],
+  "scope_limitations": [
+    "No hosted global immediate revocation acceptance",
+    "RLS consumer/writer/provider integration incomplete",
+    "No actual PostgreSQL pooled-context or SQL plan/latency proof",
+    "Configuration06 operational backup deferred",
+    "Existing HAVEN matching freshness GET503 remains",
+    "Frontend unchanged; no new UI/build/visual acceptance claimed"
+  ],
+  "secret_scan": {
+    "reviewed_text_files": 1628,
+    "findings": [],
+    "limitation": "Pattern guard only; no values printed. Does not certify history, arbitrary passwords, provider logs, or all secret formats."
+  },
+  "final_health": "CONFIGURATION_07_FINAL_HEALTH.json",
+  "runtime_configuration": "CONFIGURATION_07_RUNTIME_CONFIGURATION.json",
+  "ledger_reconciliation": "CONFIGURATION_07_LEDGER_RECONCILIATION.json",
+  "classification": {
+    "tables": 167,
+    "ordinary_views": 15,
+    "materialized_views": 3,
+    "relations": 185
+  }
+}

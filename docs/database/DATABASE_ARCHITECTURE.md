@@ -226,3 +226,8 @@ deliveries. See [`ANALYTICS_DATA_DESIGN.md`](./ANALYTICS_DATA_DESIGN.md).
 | [`ANALYTICS_DATA_DESIGN.md`](./ANALYTICS_DATA_DESIGN.md) | Read models and metric definitions |
 | [`DATABASE_DECISIONS.md`](./DATABASE_DECISIONS.md) | Decision register and rationale |
 | [`MIGRATION_PLAN.md`](./MIGRATION_PLAN.md) | Phased rollout, validation, rollback |
+
+
+## Configuration07 architecture preservation — 30 December2026
+
+Browser → API modular monolith → restricted Npgsql datasource remains the business-data boundary. New unrouted DatabaseActorTransaction maps verified Auth sub to active internal app_user in one transaction, sets a parameterized local actor, and closes after commit/rollback. It does not replace public/background or existing domain actor paths. Proposed optional marked-route revocation middleware uses the same pool, one fresh private boolean authority call, no runtime direct Auth grant. Live routes remain unmarked; no SQL applied. [RLS](../security/CONFIGURATION_07_ROW_LEVEL_SECURITY.md) / [revocation](../security/CONFIGURATION_07_SESSION_REVOCATION.md). VerifyFull/max4 unchanged; actual SQL pool-reset/latency acceptance blocked on an isolated instance.

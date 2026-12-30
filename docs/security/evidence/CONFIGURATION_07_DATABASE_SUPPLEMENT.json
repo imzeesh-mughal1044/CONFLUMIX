@@ -1,0 +1,81 @@
+{
+  "views": [
+    {
+      "name": "task_required_skill",
+      "owner": "postgres",
+      "schema": "app",
+      "options": [
+        "security_invoker=true"
+      ]
+    }
+  ],
+  "captured_at": "2026-12-30T17:55:09.903188+00:00",
+  "migration_count": 83,
+  "session_columns": [
+    {
+      "name": "id",
+      "type": "uuid"
+    },
+    {
+      "name": "user_id",
+      "type": "uuid"
+    },
+    {
+      "name": "created_at",
+      "type": "timestamp with time zone"
+    },
+    {
+      "name": "updated_at",
+      "type": "timestamp with time zone"
+    },
+    {
+      "name": "factor_id",
+      "type": "uuid"
+    },
+    {
+      "name": "aal",
+      "type": "USER-DEFINED"
+    },
+    {
+      "name": "not_after",
+      "type": "timestamp with time zone"
+    },
+    {
+      "name": "refreshed_at",
+      "type": "timestamp without time zone"
+    },
+    {
+      "name": "user_agent",
+      "type": "text"
+    },
+    {
+      "name": "ip",
+      "type": "inet"
+    },
+    {
+      "name": "tag",
+      "type": "text"
+    },
+    {
+      "name": "oauth_client_id",
+      "type": "uuid"
+    },
+    {
+      "name": "refresh_token_hmac_key",
+      "type": "text"
+    },
+    {
+      "name": "refresh_token_counter",
+      "type": "bigint"
+    },
+    {
+      "name": "scopes",
+      "type": "text"
+    }
+  ],
+  "browser_column_access": [],
+  "proposal_objects_present": {
+    "role": false,
+    "schema": false
+  }
+}

@@ -221,3 +221,8 @@ Migration20261224172243 was approved, reviewed against actual hosted history/sch
 ## TROVE Prompt02 reader — 25 December 2026
 
 No schema or grant changes. Hosted history still ends with approved 20261224172243 shared engagement. Only existing API SELECT/INSERT grants remain on that event table; browser roles remain denied. New commercial extraction is explicitly read-only, store-scoped, and never returns raw audience keys. [Actual access checks/coverage](../testing/TROVE_COMMERCIAL_INTELLIGENCE_VERIFICATION.md).
+
+
+## Configuration07 current security inventory — 30 December2026
+
+See [RLS report](../security/CONFIGURATION_07_ROW_LEVEL_SECURITY.md):115app/15ref/27auth/10storage tables; app25RLS/90without, ref7RLS, FORCE0. No effective browser app/ref schema+table or column grants. All167tables plus18application/analytics views classified. Narrow user_setting pilot uses internal actor UUID in parameterized transaction-local context; auth.uid() is not assumed in Npgsql. No hosted RLS/grants/policies/migrations changed. Exact v01 files are proposals outside automatic migrations. PostgreSQL execution blocked by no isolated instance. Original83history entries/twoindexes/fivediscrepancies retained; operational backup deferred.

@@ -1,0 +1,186 @@
+{
+  "captured_at": "2026-12-30T18:11:52.884606+00:00",
+  "schema_privileges": [
+    {
+      "role": "conflumix_app",
+      "usage": true,
+      "create": false,
+      "schema": "public"
+    },
+    {
+      "role": "authenticated",
+      "usage": true,
+      "create": false,
+      "schema": "public"
+    },
+    {
+      "role": "anon",
+      "usage": true,
+      "create": false,
+      "schema": "public"
+    },
+    {
+      "role": "conflumix_analytics",
+      "usage": true,
+      "create": false,
+      "schema": "public"
+    },
+    {
+      "role": "conflumix_api_login",
+      "usage": true,
+      "create": false,
+      "schema": "public"
+    },
+    {
+      "role": "conflumix_app",
+      "usage": false,
+      "create": false,
+      "schema": "auth"
+    },
+    {
+      "role": "authenticated",
+      "usage": true,
+      "create": false,
+      "schema": "auth"
+    },
+    {
+      "role": "anon",
+      "usage": true,
+      "create": false,
+      "schema": "auth"
+    },
+    {
+      "role": "conflumix_analytics",
+      "usage": false,
+      "create": false,
+      "schema": "auth"
+    },
+    {
+      "role": "conflumix_api_login",
+      "usage": false,
+      "create": false,
+      "schema": "auth"
+    },
+    {
+      "role": "conflumix_app",
+      "usage": false,
+      "create": false,
+      "schema": "storage"
+    },
+    {
+      "role": "authenticated",
+      "usage": true,
+      "create": false,
+      "schema": "storage"
+    },
+    {
+      "role": "anon",
+      "usage": true,
+      "create": false,
+      "schema": "storage"
+    },
+    {
+      "role": "conflumix_analytics",
+      "usage": false,
+      "create": false,
+      "schema": "storage"
+    },
+    {
+      "role": "conflumix_api_login",
+      "usage": false,
+      "create": false,
+      "schema": "storage"
+    },
+    {
+      "role": "conflumix_app",
+      "usage": true,
+      "create": false,
+      "schema": "ref"
+    },
+    {
+      "role": "authenticated",
+      "usage": false,
+      "create": false,
+      "schema": "ref"
+    },
+    {
+      "role": "anon",
+      "usage": false,
+      "create": false,
+      "schema": "ref"
+    },
+    {
+      "role": "conflumix_analytics",
+      "usage": false,
+      "create": false,
+      "schema": "ref"
+    },
+    {
+      "role": "conflumix_api_login",
+      "usage": true,
+      "create": false,
+      "schema": "ref"
+    },
+    {
+      "role": "conflumix_app",
+      "usage": true,
+      "create": false,
+      "schema": "app"
+    },
+    {
+      "role": "authenticated",
+      "usage": false,
+      "create": false,
+      "schema": "app"
+    },
+    {
+      "role": "anon",
+      "usage": false,
+      "create": false,
+      "schema": "app"
+    },
+    {
+      "role": "conflumix_analytics",
+      "usage": false,
+      "create": false,
+      "schema": "app"
+    },
+    {
+      "role": "conflumix_api_login",
+      "usage": true,
+      "create": false,
+      "schema": "app"
+    },
+    {
+      "role": "conflumix_app",
+      "usage": false,
+      "create": false,
+      "schema": "analytics"
+    },
+    {
+      "role": "authenticated",
+      "usage": false,
+      "create": false,
+      "schema": "analytics"
+    },
+    {
+      "role": "anon",
+      "usage": false,
+      "create": false,
+      "schema": "analytics"
+    },
+    {
+      "role": "conflumix_analytics",
+      "usage": true,
+      "create": false,
+      "schema": "analytics"
+    },
+    {
+      "role": "conflumix_api_login",
+      "usage": false,
+      "create": false,
+      "schema": "analytics"
+    }
+  ],
+  "analytics_security_definers": 0
+}
