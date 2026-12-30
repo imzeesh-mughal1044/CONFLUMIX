@@ -75,7 +75,7 @@ public static class TaskAnalyticsEndpoints
         if((from.HasValue&&to.HasValue&&from>to)||to==DateOnly.MaxValue)return Results.BadRequest(new {error="Choose a supported start and end date."});
         if((category?.Length??0)>100||(skill?.Length??0)>100||(locality?.Length??0)>100)return Results.BadRequest(new {error="Analytical filters must be at most 100 characters."});
         if(status is not (null or "" or "published" or "receiving_proposals" or "under_review" or "solver_selected" or "in_progress" or "submitted" or "revision" or "completed" or "closed" or "expired"))return Results.BadRequest(new {error="Unsupported analytical task status."});
-        await using var c=await db.DataSource.OpenConnectionAsync(ct);await using var q=c.CreateCommand();
+        await using var c=await db.DataSource.OpenObservedConnectionAsync(ct);await using var q=c.CreateCommand();
         if(!GeographicScope.Bind(request.Query,q))return Results.BadRequest(new{error="Invalid geographic filter."});if(!await GeographicScope.Valid(q,ct))return Results.BadRequest(new{error="Unknown or retired location."});
         var clauses=new List<string>{"t.published_at IS NOT NULL","t.status IN ('published','receiving_proposals','under_review','solver_selected','in_progress','submitted','revision','completed','closed','expired')"};
         if(from.HasValue){clauses.Add("t.published_at>=@from");q.Parameters.AddWithValue("from",new DateTimeOffset(from.Value.ToDateTime(TimeOnly.MinValue),TimeSpan.Zero));}
@@ -97,7 +97,7 @@ public static class TaskAnalyticsEndpoints
     private static async Task<IResult> Proposals(Guid? taskId,ClaimsPrincipal user,ProfileStore profiles,ConflumixDatabase db,IConfiguration config,IHttpClientFactory clients,CancellationToken ct)
     {
         var profile=await profiles.EnsureAsync(user,ct);if(profile is null)return Results.Unauthorized();if(profile.Status is "suspended" or "deleted")return Results.Forbid();if(db.DataSource is null)return Unavailable();
-        await using var c=await db.DataSource.OpenConnectionAsync(ct);await using var q=c.CreateCommand();q.Parameters.AddWithValue("actor",profile.AccountId);
+        await using var c=await db.DataSource.OpenObservedConnectionAsync(ct);await using var q=c.CreateCommand();q.Parameters.AddWithValue("actor",profile.AccountId);
         if(taskId.HasValue)
         {
             q.CommandText="SELECT EXISTS(SELECT 1 FROM app.task WHERE id=@task AND owner_user_id=@actor);";q.Parameters.AddWithValue("task",taskId.Value);
@@ -115,7 +115,7 @@ public static class TaskAnalyticsEndpoints
         if(role is not ("publisher" or "solver"))return Results.BadRequest(new{error="Choose a FORGE role."});
         var actor=await profiles.EnsureAsync(user,ct);if(actor is not {Status:"active"})return Results.Unauthorized();
         if(db.DataSource is null)return Unavailable();
-        await using var c=await db.DataSource.OpenConnectionAsync(ct);
+        await using var c=await db.DataSource.OpenObservedConnectionAsync(ct);
         await using var q=new NpgsqlCommand("""
             SELECT jsonb_build_object('id',a.id,'status',a.status,'currency',a.currency,
               'agreedAmount',a.agreed_compensation,'paymentState',p.state,'amountMinor',p.amount_minor)::text

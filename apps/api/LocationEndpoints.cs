@@ -58,7 +58,7 @@ public static class LocationEndpoints
     {
         if(!Guid.TryParse(id,out var key))return Results.BadRequest(new{error="Invalid location identifier."});
         if(db.DataSource is null)return Results.Problem(statusCode:503,title:"Location catalogue unavailable");
-        await using var c=await db.DataSource.OpenConnectionAsync(ct);
+        await using var c=await db.DataSource.OpenObservedConnectionAsync(ct);
         await using var q=new NpgsqlCommand("SELECT "+Projection+" FROM ref.geo_location g WHERE g.id=@id AND g.status='active'",c);
         q.Parameters.AddWithValue("id",key);var json=await q.ExecuteScalarAsync(ct) as string;
         return json is null?Results.NotFound(new{error="Location not found or retired. Clear the location and choose again."}):Results.Ok(JsonSerializer.Deserialize<JsonElement>(json));
@@ -68,7 +68,7 @@ public static class LocationEndpoints
         var input=Parse(request.Query);if(input is null)return Results.BadRequest(new{error="Invalid location filters."});
         Guid? parentId=null;if(parent is not null){if(!Guid.TryParse(parent,out var id))return Results.BadRequest();parentId=id;}
         if(db.DataSource is null)return Results.Problem(statusCode:503,title:"Location catalogue unavailable");
-        await using var c=await db.DataSource.OpenConnectionAsync(ct);
+        await using var c=await db.DataSource.OpenObservedConnectionAsync(ct);
         foreach(var key in new[]{parentId,input.Region,input.Scope}.OfType<Guid>())if(!await Exists(c,key,ct))return Results.NotFound(new{error="Unknown or retired location scope."});
         await using var q=new NpgsqlCommand("SELECT "+Projection+"""
              FROM ref.geo_location g

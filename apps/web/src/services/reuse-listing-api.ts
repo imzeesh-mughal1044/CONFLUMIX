@@ -2,6 +2,7 @@ import type {TypedValue} from "@/components/system/dynamic-attribute-fields";
 import {attributeCaption,attributePayload,attributeSpec} from "./attribute-contract";
 import {getAcquisitionTransition} from "./item-lifecycle";
 import { getAuthClient } from "@/lib/auth";
+import { signedProductMedia } from "./private-product-media";
 import { getCategoryConfiguration, getEffectiveReuseAttributes } from "@/services/category-configuration";
 import type { CategoryConfigurationResponse } from "@/types/category-configuration";
 import type { CategoryAttribute } from "@/types/category-configuration";
@@ -72,11 +73,12 @@ export async function toReuseListing(item: ApiReuseListing, config: CategoryConf
   const categoryId = item.categoryId ?? item.customCategoryId;
   const definitions = categoryId ? Array.isArray(config) ? personalDefinitions(config, categoryId) : await getEffectiveReuseAttributes(categoryId) : [];
   const attributes = definitions.flatMap((definition) => item.attributes[definition.id] === undefined ? [] : [{ label: definition.label, value: attributeCaption(item.attributes[definition.id]) }]);
-  const media: ReuseMedia[] = await Promise.all(item.media.map(async (image) => {
-    const signed = await client.storage.from("product-media").createSignedUrl(image.objectPath, 3600);
-    if (!signed.data?.signedUrl) throw new ReuseApiError("Saved images could not be loaded. Try again before editing this listing.", 503);
-    return { id: image.id, src: signed.data.signedUrl, alt: image.originalFilename ?? item.title, type: image.mimeType === "video/mp4" ? "video" as const : "image" as const, objectPath: image.objectPath };
-  }));
+  const signed = await signedProductMedia(client,item.media.map(image=>image.objectPath));
+  const media: ReuseMedia[] = item.media.map(image => {
+    const src = signed.get(image.objectPath);
+    if (!src) throw new ReuseApiError("Saved images could not be loaded. Try again before editing this listing.", 503);
+    return { id: image.id, src, alt: image.originalFilename ?? item.title, type: image.mimeType === "video/mp4" ? "video" as const : "image" as const, objectPath: image.objectPath };
+  });
   const repairHistory: ReuseRepairDisclosure[] = item.repairs.map((value) => ({ id: value.id, date: value.date, component: value.component, type: value.type === "third_party" ? "Third-party" : value.type === "authorized" ? "Authorized" : "DIY", notes: value.notes ?? "", partsWarranty: value.partsWarranty ?? undefined }));
   const status = ({ draft: "Draft", active: "Active", reserved: "Reserved", sold: "Sold", expired: "Expired", removed: "Removed", transitioned: "Transitioned" } as const)[item.status as "draft" | "active" | "reserved" | "sold" | "expired" | "removed" | "transitioned"] ?? "Removed";
   const availability = ({ available: "Available", temporarily_unavailable: "Temporarily unavailable", unavailable: "Unavailable" } as const)[item.availability as "available" | "temporarily_unavailable" | "unavailable"] ?? "Unavailable";

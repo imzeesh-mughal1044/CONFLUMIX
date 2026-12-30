@@ -36,7 +36,19 @@ app = FastAPI(
     version="0.1.0",
     description="Approved FORGE descriptive calculations on API-scoped records.",
 )
+from .result_cache import AnalyticalResultCache
+
+# Last-added middleware executes first: shared-key/body/admission protections
+# must precede cache lookup even for a previously computed private response.
+app.add_middleware(AnalyticalResultCache)
 app.add_middleware(AnalyticsAccess)
+from .telemetry import AnalyticsTelemetry
+app.add_middleware(AnalyticsTelemetry)
+
+
+@app.post("/v1/haven/resource-social-intelligence")
+def haven_resource_social_intelligence(payload: HavenIntelligenceRequest) -> dict:
+    return analyze_haven_intelligence(payload)
 
 from .marketplace_intelligence import IntelligenceRequest, analyze_intelligence
 

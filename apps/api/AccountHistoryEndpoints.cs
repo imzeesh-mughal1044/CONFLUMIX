@@ -65,7 +65,7 @@ public static class AccountHistoryEndpoints
     {
         if(db.DataSource is null)return Results.StatusCode(503);var actor=await AccountProfileEndpoints.Identity(user,profiles,ct);if(actor is null)return Results.Unauthorized();
         context.Response.Headers.CacheControl="private, no-store";
-        await using var c=await db.DataSource.OpenConnectionAsync(ct);await using var tx=await c.BeginTransactionAsync(IsolationLevel.RepeatableRead,ct);
+        await using var c=await db.DataSource.OpenObservedConnectionAsync(ct);await using var tx=await c.BeginTransactionAsync(IsolationLevel.RepeatableRead,ct);
         await HavenOrganizationEndpoints.Actor(c,tx,actor.AccountId,ct);
         if(source==AccountReadModels.Activity&&await OwnedItemEndpoints.Ready(c,tx,ct)){
             await OwnedItemEndpoints.Actor(c,tx,actor.AccountId,ct);
@@ -124,7 +124,7 @@ public static class AccountHistoryEndpoints
     static async Task<IResult> Summary(ClaimsPrincipal user,ProfileStore profiles,ConflumixDatabase db,HttpContext context,CancellationToken ct)
     {
         if(db.DataSource is null)return Results.StatusCode(503);var actor=await AccountProfileEndpoints.Identity(user,profiles,ct);if(actor is null)return Results.Unauthorized();
-        context.Response.Headers.CacheControl="private, no-store";await using var c=await db.DataSource.OpenConnectionAsync(ct);
+        context.Response.Headers.CacheControl="private, no-store";await using var c=await db.DataSource.OpenObservedConnectionAsync(ct);
         await using var tx=await c.BeginTransactionAsync(IsolationLevel.RepeatableRead,ct);await HavenOrganizationEndpoints.Actor(c,tx,actor.AccountId,ct);
         var json=await ReadJson(c,tx,SummarySql,actor.AccountId,new(1,20,"","","","",null,null,"received"),ct);
         await tx.CommitAsync(ct);
@@ -149,7 +149,7 @@ public static class AccountHistoryEndpoints
     static async Task<IResult> Analytics(ClaimsPrincipal user,ProfileStore profiles,ConflumixDatabase db,HttpContext context,IHttpClientFactory clients,IConfiguration config,CancellationToken ct)
     {
         if(db.DataSource is null)return Results.StatusCode(503);var actor=await AccountProfileEndpoints.Identity(user,profiles,ct);if(actor is null)return Results.Unauthorized();
-        context.Response.Headers.CacheControl="private, no-store";await using var c=await db.DataSource.OpenConnectionAsync(ct);
+        context.Response.Headers.CacheControl="private, no-store";await using var c=await db.DataSource.OpenObservedConnectionAsync(ct);
         await using var tx=await c.BeginTransactionAsync(IsolationLevel.RepeatableRead,ct);await HavenOrganizationEndpoints.Actor(c,tx,actor.AccountId,ct);
         var json=await ReadJson(c,tx,AnalyticsSql,actor.AccountId,new(1,20,"","","","",null,null,"received"),ct);await tx.CommitAsync(ct);
         return await TroveAnalyticsEndpoints.ForwardAsync(clients,config,"/v1/account/analysis",JsonSerializer.Deserialize<JsonElement>(json!),ct);

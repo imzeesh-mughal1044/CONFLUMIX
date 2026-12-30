@@ -1,7 +1,8 @@
+import __demoCredentialProtection from '../local-demo-credentials.cjs';
 // Real authenticated read/preview acceptance. Operational writes are blocked.
 import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';import {createRequire} from 'node:module';
 const require=createRequire(path.resolve('.tmp/playwright/package.json'));const{chromium}=require('playwright');
-const env=Object.fromEntries(fs.readFileSync(path.join(process.env.CONFLUMIX_DEMO_DIR,'.env'),'utf8').split(/\r?\n/).filter(s=>s&&!s.startsWith('#')&&s.includes('=')).map(s=>[s.slice(0,s.indexOf('=')).trim(),s.slice(s.indexOf('=')+1).trim().replace(/^["']|["']$/g,'')]));
+const env=__demoCredentialProtection.loadDemoEnvironment('community');
 const web=process.env.HAVEN_TEST_WEB??'http://localhost:3000';
 const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});const page=await browser.newPage({viewport:{width:1440,height:1000}});page.setDefaultTimeout(90000);page.on('requestfailed',r=>{const u=new URL(r.url());console.log('Acceptance request failed',u.origin+u.pathname,r.failure()?.errorText);});page.on('response',r=>{if(r.status()>=400){const u=new URL(r.url());console.log('Acceptance HTTP',r.status(),u.origin+u.pathname);}});const errors=[];page.on('pageerror',e=>errors.push(e.message));let writes=0,engagementRefreshes=0;const home='/dashboard/new-products/haven';
 try{

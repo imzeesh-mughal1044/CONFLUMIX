@@ -1,4 +1,5 @@
 import { getAuthClient } from "@/lib/auth";
+import { fetchAnalytics } from "@/lib/analytics-fetch";
 import type { EntityIntelligence } from "./marketplace-intelligence";
 import type { StatisticalInsight } from "@/components/intelligence/intelligence-controls";
 import type { RangeObservation, TrendPoint } from "@/components/intelligence/intelligence-charts";
@@ -29,7 +30,7 @@ export async function readTroveCommercial(filters: Record<string,string>, signal
   if(error||!data.session)throw new Error("Sign in with an active TROVE seller account.");
   const base=process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/+$/,"");
   if(!base)throw new Error("Analytics gateway is not configured.");
-  const response=await fetch(`${base}/api/seller/trove/intelligence?${new URLSearchParams(filters)}`,{signal,cache:"no-store",headers:{Authorization:`Bearer ${data.session.access_token}`}});
-  if(!response.ok)throw new Error(response.status===404?"This product does not belong to your TROVE shop.":response.status===401||response.status===403?"Your account is not authorized for TROVE seller analytics.":response.status===400?"Choose valid filters and an ordered period of at most 366 days.":"Commercial intelligence is temporarily unavailable. Retry shortly; unavailable data is not zero activity.");
+  const response=await fetchAnalytics(`${base}/api/seller/trove/intelligence?${new URLSearchParams(filters)}`,{signal,cache:"no-store",headers:{Authorization:`Bearer ${data.session.access_token}`}});
+  if(!response.ok)throw new Error(response.status===429?"Too many reports requested. Wait one minute before retrying.":response.status===404?"This product does not belong to your TROVE shop.":response.status===401||response.status===403?"Your account is not authorized for TROVE seller analytics.":response.status===400?"Choose valid filters and an ordered period of at most 366 days.":"Commercial intelligence is temporarily unavailable. Retry shortly; unavailable data is not zero activity.");
   return response.json();
 }

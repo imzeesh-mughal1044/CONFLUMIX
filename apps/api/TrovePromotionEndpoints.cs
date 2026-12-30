@@ -44,7 +44,7 @@ public static class TrovePromotionEndpoints
         if (search.Length > 80) return Bad("Search cannot exceed 80 characters.");
         var page = int.TryParse(request.Query["page"], out var p) ? Math.Clamp(p, 1, 10000) : 1;
         var size = int.TryParse(request.Query["pageSize"], out var s) ? Math.Clamp(s, 1, 100) : 20;
-        await using var connection = await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection = await db.DataSource!.OpenObservedConnectionAsync(ct);
         await using var command = connection.CreateCommand();
         command.CommandText = "select id from app.promotion where store_id=@store and (@search='' or name ilike @pattern) order by created_at desc,id desc limit @limit offset @offset";
         command.Parameters.AddWithValue("store", seller.Value!.Value.StoreId);
@@ -66,7 +66,7 @@ public static class TrovePromotionEndpoints
     {
         var seller = await TroveProductEndpoints.ResolveSeller(principal, profiles, db, ct);
         if (seller.Error is not null) return seller.Error;
-        await using var connection = await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection = await db.DataSource!.OpenObservedConnectionAsync(ct);
         var row = await Read(connection, null, seller.Value!.Value.StoreId, id, ct);
         return row is null ? Results.NotFound() : Results.Ok(Response(row));
     }
@@ -79,7 +79,7 @@ public static class TrovePromotionEndpoints
         var search = request.Query["search"].ToString().Trim();
         if (search.Length > 80) return Bad("Search cannot exceed 80 characters.");
         var page = int.TryParse(request.Query["page"], out var p) ? Math.Clamp(p, 1, 10000) : 1;
-        await using var connection = await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection = await db.DataSource!.OpenObservedConnectionAsync(ct);
         await using var command = connection.CreateCommand();
         command.CommandText = """
             select p.id,p.title,p.sku,p.price,p.stock_quantity,p.status,p.version,p.category_id,
@@ -123,7 +123,7 @@ public static class TrovePromotionEndpoints
         var seller = await TroveProductEndpoints.ResolveSeller(principal, profiles, db, ct);
         if (seller.Error is not null) return seller.Error;
         if (Validate(request) is { } error) return Bad(error);
-        await using var connection = await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection = await db.DataSource!.OpenObservedConnectionAsync(ct);
         return await BuildPreview(connection, null, seller.Value!.Value, request, ct);
     }
 
@@ -141,7 +141,7 @@ public static class TrovePromotionEndpoints
         if (Validate(request) is { } error) return Bad(error);
         if (routeId.HasValue && routeId.Value != request.Id) return Bad("Promotion identifier mismatch.");
         if (string.IsNullOrWhiteSpace(request.PreviewToken)) return Bad("Preview this promotion before confirming it.");
-        await using var connection = await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection = await db.DataSource!.OpenObservedConnectionAsync(ct);
         await using var tx = await connection.BeginTransactionAsync(ct);
         await LockStore(connection, tx, seller.Value!.Value.StoreId, ct);
         var old = await Read(connection, tx, seller.Value.Value.StoreId, request.Id, ct);
@@ -190,7 +190,7 @@ public static class TrovePromotionEndpoints
     {
         var seller = await TroveProductEndpoints.ResolveSeller(principal, profiles, db, ct);
         if (seller.Error is not null) return seller.Error;
-        await using var connection = await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection = await db.DataSource!.OpenObservedConnectionAsync(ct);
         await using var tx = await connection.BeginTransactionAsync(ct);
         await LockStore(connection, tx, seller.Value!.Value.StoreId, ct);
         var old = await Read(connection, tx, seller.Value.Value.StoreId, id, ct);
@@ -217,7 +217,7 @@ public static class TrovePromotionEndpoints
     {
         var seller = await TroveProductEndpoints.ResolveSeller(principal, profiles, db, ct);
         if (seller.Error is not null) return seller.Error;
-        await using var connection = await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection = await db.DataSource!.OpenObservedConnectionAsync(ct);
         var promotions = new List<object>();
         await using (var command = connection.CreateCommand())
         {
@@ -276,7 +276,7 @@ public static class TrovePromotionEndpoints
     {
         var seller = await TroveProductEndpoints.ResolveSeller(principal, profiles, db, ct);
         if (seller.Error is not null) return seller.Error;
-        await using var connection = await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection = await db.DataSource!.OpenObservedConnectionAsync(ct);
         if (await Read(connection, null, seller.Value!.Value.StoreId, id, ct) is null) return Results.NotFound();
         await using var command = connection.CreateCommand();
         command.CommandText = "select id,action,created_at from app.promotion_event where promotion_id=@id and store_id=@store order by created_at desc,id desc limit 100";

@@ -42,7 +42,7 @@ public static class TaskDiscoveryEndpoints
     private static async Task<IResult> References(ConflumixDatabase db,CancellationToken ct)
     {
         if(db.DataSource is null)return Results.StatusCode(503);
-        await using var connection=await db.DataSource.OpenConnectionAsync(ct);await using var cmd=connection.CreateCommand();
+        await using var connection=await db.DataSource.OpenObservedConnectionAsync(ct);await using var cmd=connection.CreateCommand();
         cmd.CommandText="""
             SELECT jsonb_build_object(
               'categories',(SELECT COALESCE(jsonb_agg(jsonb_build_object('id',id,'name',name,'slug',slug,'parentId',parent_id) ORDER BY sort_order,name),'[]') FROM ref.category WHERE mode='forge' AND is_active),
@@ -57,7 +57,7 @@ public static class TaskDiscoveryEndpoints
         response.Headers.CacheControl="private, no-store";
         if(db.DataSource is null)return Results.StatusCode(503);
         if(identifier.Length>160)return Results.NotFound();
-        await using var connection=await db.DataSource.OpenConnectionAsync(ct);await using var cmd=connection.CreateCommand();
+        await using var connection=await db.DataSource.OpenObservedConnectionAsync(ct);await using var cmd=connection.CreateCommand();
         cmd.CommandText="SELECT "+Projection+From+" WHERE "+PublicWhere+" AND (t.id::text=@identifier OR t.slug=@identifier) ORDER BY t.id LIMIT 2;";
         cmd.Parameters.AddWithValue("identifier",identifier);cmd.Parameters.AddWithValue("auth",user.FindFirstValue("sub")??"");
         var rows=await Rows(cmd,ct);return rows.Count==1?Results.Ok(rows[0]):Results.NotFound();
@@ -67,7 +67,7 @@ public static class TaskDiscoveryEndpoints
     {
         request.HttpContext.Response.Headers.CacheControl="private, no-store";
         if(db.DataSource is null)return Results.StatusCode(503);
-        await using var connection=await db.DataSource.OpenConnectionAsync(ct);await using var cmd=connection.CreateCommand();
+        await using var connection=await db.DataSource.OpenObservedConnectionAsync(ct);await using var cmd=connection.CreateCommand();
         var filter=BuildFilter(request,cmd);if(filter.Error is not null)return Results.BadRequest(new {error=filter.Error});
         var referenceError=await ValidateReferences(cmd,ct);if(referenceError is not null)return Results.BadRequest(new {error=referenceError});
         cmd.Parameters.AddWithValue("auth",user.FindFirstValue("sub")??"");
@@ -83,11 +83,14 @@ public static class TaskDiscoveryEndpoints
     private static async Task<IResult> Analytics(HttpRequest request,ConflumixDatabase db,IConfiguration config,IHttpClientFactory clients,CancellationToken ct)
     {
         if(db.DataSource is null)return Results.StatusCode(503);
-        await using var connection=await db.DataSource.OpenConnectionAsync(ct);await using var cmd=connection.CreateCommand();
+        List<JsonElement> rows;
+        {
+        await using var connection=await db.DataSource.OpenObservedConnectionAsync(ct);await using var cmd=connection.CreateCommand();
         var filter=BuildFilter(request,cmd);if(filter.Error is not null)return Results.BadRequest(new {error=filter.Error});
         var referenceError=await ValidateReferences(cmd,ct);if(referenceError is not null)return Results.BadRequest(new {error=referenceError});
         cmd.CommandText="SELECT jsonb_build_object('id',t.id,'budget',t.budget_amount,'budgetType',t.budget_type,'currency',t.currency,'category',c.name,'skills',COALESCE((SELECT jsonb_agg(DISTINCT s.name) FROM app.task_required_skill s WHERE s.task_id=t.id),'[]'),'skillDeclarations',COALESCE((SELECT jsonb_agg(jsonb_build_object('key',s.skill_key,'label',s.name)) FROM app.task_required_skill s WHERE s.task_id=t.id),'[]'))::text"+From+" WHERE "+filter.Where+" LIMIT 10001;";
-        var rows=await Rows(cmd,ct);if(rows.Count>10000)return Results.Problem(statusCode:503,title:"Refine filters for analytical processing");
+        rows=await Rows(cmd,ct);if(rows.Count>10000)return Results.Problem(statusCode:503,title:"Refine filters for analytical processing");
+        }
         if(!Uri.TryCreate(config["Analytics:BaseUrl"],UriKind.Absolute,out var uri))return Results.Problem(statusCode:503,title:"Discovery analytics is not configured");
         using var http=clients.CreateClient(ProductionDeployment.AnalyticsClient);http.Timeout=TimeSpan.FromSeconds(15);
         try {using var response=await http.PostAsJsonAsync(new Uri(uri,"/forge/discovery-summary"),new {tasks=rows},ct);

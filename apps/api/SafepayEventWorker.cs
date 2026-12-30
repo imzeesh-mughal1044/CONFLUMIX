@@ -33,7 +33,7 @@ public sealed class SafepayEventWorker(
         var configuration=scope.ServiceProvider.GetRequiredService<IConfiguration>();
         if (db.DataSource is null || !safepay.IsConfigured ||
             string.IsNullOrWhiteSpace(configuration["Safepay:WebhookSecret"])) return;
-        await using var connection=await db.DataSource.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource.OpenObservedConnectionAsync(ct);
         Guid eventId;
         string eventType;
         string? tracker;
@@ -199,7 +199,7 @@ public sealed class SafepayEventWorker(
         var db=scope.ServiceProvider.GetRequiredService<ConflumixDatabase>();
         var safepay=scope.ServiceProvider.GetRequiredService<SafepaySandboxClient>();
         if (db.DataSource is null || !safepay.IsConfigured) return;
-        await using var connection=await db.DataSource.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource.OpenObservedConnectionAsync(ct);
         await ReuseSafepayLifecycle.ProcessDue(connection,safepay,ct);
         Guid orderId;
         Guid attemptId;

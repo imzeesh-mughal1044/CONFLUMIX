@@ -1,0 +1,42 @@
+/* Scoped RELAY dashboard/legacy reports; shared marketplace shells stay unchanged. */
+.reuse-dashboard__settings{scroll-margin-top:100px}
+.reuse-shop-settings__summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px}
+.reuse-shop-settings__summary h2{margin:0 0 5px;font-size:20px;line-height:1.3}
+.reuse-shop-settings__summary p{margin:0;color:var(--text-secondary);font-size:14px;line-height:1.6}
+.reuse-shop-settings__summary>.button{flex-shrink:0}
+.reuse-shop-dialog{box-sizing:border-box;width:min(720px,calc(100% - 32px));max-height:calc(100dvh - 48px);margin:auto;padding:24px;border:1px solid var(--border);border-radius:16px;color:var(--text);background:#fff;box-shadow:0 20px 70px #14201f26;overflow-y:auto}
+.reuse-shop-dialog::backdrop{background:#14201f80}
+.reuse-shop-dialog__heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+.reuse-shop-dialog__heading h2{margin:5px 0 0;font-size:24px;line-height:1.3}
+.reuse-shop-dialog__heading .section-kicker{margin:0;font-size:12px}
+.reuse-shop-dialog .reuse-shop-form{gap:20px}
+.reuse-shop-dialog .reuse-shop-form__fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.reuse-shop-dialog .setup-field{display:flex;flex-direction:column;min-width:0;font-size:14px;gap:7px}
+.reuse-shop-dialog .reuse-shop-form__fields>.setup-field:nth-child(2){grid-column:1/-1;grid-row:2}
+.reuse-shop-dialog .setup-field input,.reuse-shop-dialog .setup-field textarea{box-sizing:border-box;width:100%;max-width:100%;padding:10px 12px;font-size:15px;line-height:1.5;border:1px solid var(--border);border-radius:8px}
+.reuse-shop-dialog .setup-field textarea{resize:vertical;min-height:120px}
+.reuse-shop-dialog .setup-field>small{font-size:12px;font-weight:400;line-height:1.5;color:var(--text-secondary)}
+.reuse-shop-dialog .reuse-shop-form__intro,.reuse-shop-dialog .reuse-shop-form__media>p{font-size:13px;line-height:1.6}
+.reuse-shop-dialog :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.reuse-dashboard .reuse-insights,.rr-intelligence .reuse-insights{padding:20px;border-radius:12px}
+.reuse-dashboard .reuse-insights h2,.rr-intelligence .reuse-insights h2{font-size:22px;line-height:1.3}
+.reuse-dashboard .reuse-insights__description,.rr-intelligence .reuse-insights__description{font-size:14px}
+.reuse-dashboard .reuse-insights__kpis article,.rr-intelligence .reuse-insights__kpis article,.rr-intelligence .reuse-advanced__metric{min-height:132px;box-sizing:border-box;padding:16px;border:1px solid var(--border);border-top:3px solid var(--brand);border-radius:12px;background:#fff}
+.reuse-dashboard .reuse-insights__kpis span,.rr-intelligence .reuse-insights__kpis span,.rr-intelligence .reuse-advanced__metric span{font-size:13px;line-height:1.45}
+.reuse-dashboard .reuse-insights__kpis strong,.rr-intelligence .reuse-insights__kpis strong,.rr-intelligence .reuse-advanced__metric strong{font-size:24px;line-height:1.25;color:var(--brand);margin-block:6px;overflow-wrap:normal}
+.reuse-dashboard .reuse-insights__kpis small,.rr-intelligence .reuse-insights__kpis small{font-size:12px;line-height:1.5}
+.rr-intelligence .reuse-insights__filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;padding:14px;background:var(--surface-subtle);border:1px solid var(--border);border-radius:10px;gap:12px}
+.rr-intelligence .reuse-insights__filters label{min-width:0;font-size:13px}
+.rr-intelligence .reuse-insights__filters input,.rr-intelligence .reuse-insights__filters select{min-width:0;width:100%;box-sizing:border-box}
+.rr-intelligence .reuse-advanced__tabs{flex-wrap:wrap;overflow:visible;gap:8px}
+.rr-intelligence .reuse-advanced__tabs button{font-size:13px;padding:8px 12px}
+.rr-intelligence .reuse-advanced__card h3{font-size:17px;line-height:1.4}
+.rr-intelligence .reuse-advanced__card>p{font-size:13px;line-height:1.6}
+.rr-intelligence .reuse-advanced__card>.reuse-advanced__empty{position:static;min-height:100px;padding:16px;border:1px dashed var(--border);border-radius:8px;margin-top:12px;font-size:13px}
+.rr-intelligence .reuse-insights__method{border-top:1px solid var(--border);margin-top:20px;padding-top:8px}
+.rr-intelligence .reuse-insights__method dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 24px;margin:12px 0 0}
+.rr-intelligence .reuse-insights__method dt{font-size:13px;font-weight:600;color:var(--text)}
+.rr-intelligence .reuse-insights__method dd{margin:5px 0 0;font-size:13px;line-height:1.65;color:var(--text-secondary)}
+@media(max-width:600px){.rr-intelligence .reuse-insights__method dl{grid-template-columns:1fr}}
+@media(max-width:1100px){.rr-intelligence .reuse-insights__charts,.rr-intelligence .reuse-advanced__charts,.rr-intelligence .reuse-advanced__cards{grid-template-columns:1fr}}
+@media(max-width:600px){.reuse-shop-settings__summary{align-items:start;flex-direction:column;padding:16px;gap:12px}.reuse-shop-settings__summary>.button{width:100%}.reuse-shop-dialog{padding:16px;max-height:calc(100dvh - 24px)}.reuse-shop-dialog__heading h2{font-size:21px}.reuse-shop-dialog .reuse-shop-form__fields,.reuse-shop-dialog .reuse-shop-form__media .setup-fields{grid-template-columns:1fr}.reuse-shop-dialog .reuse-shop-form__fields>.setup-field:nth-child(2){grid-column:auto;grid-row:auto}.reuse-dashboard .reuse-insights,.rr-intelligence .reuse-insights{padding:14px}.rr-intelligence .reuse-insights__filters{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px}.rr-intelligence .reuse-insights__filters>.button{grid-column:1/-1}.rr-intelligence .reuse-insights__kpis,.rr-intelligence .reuse-advanced__metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.rr-intelligence .reuse-insights__kpis article,.rr-intelligence .reuse-advanced__metric{padding:12px;min-height:124px}.rr-intelligence .reuse-insights__kpis strong,.rr-intelligence .reuse-advanced__metric strong{font-size:20px}.rr-intelligence .reuse-advanced__table-controls label{width:100%}.rr-intelligence .reuse-advanced__table-controls input,.rr-intelligence .reuse-advanced__table-controls select{width:100%;min-width:0}.rr-intelligence .reuse-advanced__card{padding:14px}}

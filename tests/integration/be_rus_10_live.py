@@ -33,7 +33,7 @@ def main() -> None:
     owner = Client(min_interval=1.2)
     owner.api_base = api_base
     owner.login()
-    credentials = json.loads((demo_dir / "relay" / "credentials.local.json").read_text(encoding="utf-8"))
+    credentials = __import__("conflumix_demo").load_demo_credentials("professional")
     buyer = Client(env={**owner.env, **credentials}, min_interval=1.2)
     buyer.api_base = api_base
     buyer.login()

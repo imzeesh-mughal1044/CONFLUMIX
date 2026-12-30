@@ -14,16 +14,19 @@ parser.add_argument('entity_type',choices=['product','reuse_listing','task','nee
 parser.add_argument('entity_id',type=uuid.UUID)
 parser.add_argument('--accounts-directory',type=pathlib.Path,required=True)
 parser.add_argument('--account',choices=['owner','visitor'],default='owner')
-parser.add_argument('--credentials-file',type=pathlib.Path,help='Existing approved JSON account configuration; no file is created.')
+parser.add_argument('--credentials-file',type=pathlib.Path,help='Existing approved non-secret role manifest; plaintext passwords are not accepted.')
 parser.add_argument('--api',default='http://localhost:5000')
 args=parser.parse_args()
 sys.path.insert(0,str(args.accounts_directory/'scripts'))
 from conflumix_demo import Client, load_env  # Existing authorized local toolkit.
 env=load_env(str(args.accounts_directory/'.env'))
 if args.account=='visitor':
-    env.update(json.loads((args.accounts_directory/'relay/credentials.local.json').read_text()))
+    env.update(__import__("conflumix_demo").load_demo_credentials("professional"))
 if args.credentials_file:
-    env.update(json.loads(args.credentials_file.read_text()))
+    manifest=json.loads(args.credentials_file.read_text())
+    if 'DEMO_PASSWORD' in manifest:
+        raise SystemExit('Plaintext credentials are retired; use an approved role manifest.')
+    env.update(__import__("conflumix_demo").load_demo_credentials(manifest.get('credentialRole','professional')))
 client=Client(env=env,min_interval=0)
 try:
     client.login()

@@ -10,7 +10,7 @@ public static partial class HavenContributionEndpoints
 {
  static async Task<IResult> ChangeMoneyPayment(Guid id,string operation,HttpRequest request,ClaimsPrincipal user,ProfileStore profiles,ConflumixDatabase db,SafepaySandboxClient provider,CancellationToken ct){
   if(operation is not("checkout" or "verify"))return Results.NotFound();if(request.ContentLength is >0||request.Query.Keys.Any(k=>k!="workspace")||request.Headers.ContainsKey("Transfer-Encoding"))return Results.BadRequest();
-  var actor=await ContributionActor(user,profiles,ct);if(actor is null)return Results.Unauthorized();if(db.DataSource is null||!provider.IsConfigured)return Unavailable();await using var c=await db.DataSource.OpenConnectionAsync(ct);if(!await Ready(c,ct))return Unavailable();
+  var actor=await ContributionActor(user,profiles,ct);if(actor is null)return Results.Unauthorized();if(db.DataSource is null||!provider.IsConfigured)return Unavailable();await using var c=await db.DataSource.OpenObservedConnectionAsync(ct);if(!await Ready(c,ct))return Unavailable();
   Guid contributor;long amount;
   await using(var tx=await c.BeginTransactionAsync(ct)){
    await Context(c,tx,actor.AccountId,ct);await using var q=new NpgsqlCommand("SELECT contributor_user_id,amount_minor FROM app.haven_financial_contribution WHERE id=@id AND (contributor_user_id=@actor OR recipient_user_id=@actor)",c,tx);q.Parameters.AddWithValue("id",id);q.Parameters.AddWithValue("actor",actor.AccountId);await using var r=await q.ExecuteReaderAsync(ct);if(!await r.ReadAsync(ct))return Results.NotFound();contributor=r.GetGuid(0);amount=r.GetInt64(1);

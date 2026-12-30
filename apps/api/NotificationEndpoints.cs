@@ -57,7 +57,7 @@ public static class NotificationEndpoints
         var unread=request.Query["unread"].ToString();
         if(page<1||page>10000||size<1||size>50||unread is not ("" or "true" or "false")||mode is not ("" or "trove" or "reuse" or "forge" or "haven" or "account"))
             return Results.BadRequest(new{error="Invalid notification filter."});
-        await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource!.OpenObservedConnectionAsync(ct);
         await using var command=new NpgsqlCommand("""
             SELECT id,CASE WHEN mode IS NULL AND entity_type IN ('task','task_proposal','task_assignment','task_submission','task_completion','task_price_confirmation') THEN 'forge' ELSE coalesce(mode,'account') END AS source_mode,type_code,title,body,entity_type,entity_id,deep_link,read_at,created_at,
               count(*) OVER(),seen_at FROM app.notification
@@ -95,7 +95,7 @@ public static class NotificationEndpoints
     {
         var resolved=await Resolve(principal,profiles,db,ct);
         if(resolved.Error is not null)return resolved.Error;
-        await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource!.OpenObservedConnectionAsync(ct);
         await using var command=new NpgsqlCommand("""
             SELECT count(*) FILTER (WHERE read_at IS NULL),count(*) FILTER (WHERE seen_at IS NULL)
             FROM app.notification WHERE recipient_user_id=@recipient
@@ -110,7 +110,7 @@ public static class NotificationEndpoints
     {
         var resolved=await Resolve(principal,profiles,db,ct);
         if(resolved.Error is not null)return resolved.Error;
-        await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource!.OpenObservedConnectionAsync(ct);
         await using var command=new NpgsqlCommand("""
             UPDATE app.notification SET read_at=coalesce(read_at,now()),seen_at=coalesce(seen_at,read_at,now())
             WHERE id=@id AND recipient_user_id=@recipient RETURNING id
@@ -145,7 +145,7 @@ public static class NotificationEndpoints
     {
         var resolved=await Resolve(principal,profiles,db,ct);
         if(resolved.Error is not null)return resolved.Error;
-        await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource!.OpenObservedConnectionAsync(ct);
         await using var command=new NpgsqlCommand(ReadAllSql,connection);
         command.Parameters.AddWithValue("recipient",resolved.User!.Value);
         await using var reader=await command.ExecuteReaderAsync(ct);
@@ -160,7 +160,7 @@ public static class NotificationEndpoints
             return Results.BadRequest(new{error="Supply between 1 and 50 notification IDs from the retrieved batch."});
         var resolved=await Resolve(principal,profiles,db,ct);
         if(resolved.Error is not null)return resolved.Error;
-        await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource!.OpenObservedConnectionAsync(ct);
         await using var command=new NpgsqlCommand("""
             UPDATE app.notification SET seen_at=coalesce(seen_at,read_at,now()),
               read_at=CASE WHEN @read THEN coalesce(read_at,now()) ELSE read_at END

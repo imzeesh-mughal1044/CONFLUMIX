@@ -27,7 +27,7 @@ def private(value):
     forbidden={'visitor','visitor_key','contributor','donor_user_id','beneficiaries','paymentReference','events','observations'}
     return any(k in forbidden and v is not None for k,v in value.items()) or any(private(v) for v in value.values()) if isinstance(value,dict) else any(private(v) for v in value) if isinstance(value,list) else False
 env=load_env(str(demo_root/'.env'))
-settings={'rehan':env,'zeeshan':env|json.loads((demo_root/'relay/credentials.local.json').read_text())}
+settings={'rehan':env,'zeeshan':env|__import__("conflumix_demo").load_demo_credentials("professional")}
 data={};clients={}
 for name,configuration in settings.items():
     client=Client(env=configuration,min_interval=0);client.login();clients[name]=client

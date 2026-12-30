@@ -33,7 +33,7 @@ public static class TroveCartEndpoints
     {
         var buyer = await Buyer(principal, profiles, db, ct);
         if (buyer.Error is not null) return buyer.Error;
-        await using var connection = await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection = await db.DataSource!.OpenObservedConnectionAsync(ct);
         await using var command = new NpgsqlCommand("""
             SELECT ci.id,ci.listing_id,ci.variant_id,ci.quantity,ci.unit_price_snapshot,
                    p.title,p.store_id,s.name,p.status,p.stock_quantity,p.price,
@@ -77,7 +77,7 @@ public static class TroveCartEndpoints
             return Results.BadRequest(new { error="Quantity must be between 1 and 100." });
         var buyer = await Buyer(principal, profiles, db, ct);
         if (buyer.Error is not null) return buyer.Error;
-        await using var connection = await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection = await db.DataSource!.OpenObservedConnectionAsync(ct);
         await using var transaction = await connection.BeginTransactionAsync(ct);
         await using var product = new NpgsqlCommand("""
             SELECT COALESCE(v.price,p.price),
@@ -162,7 +162,7 @@ public static class TroveCartEndpoints
         if (request.Quantity is < 1 or > 100) return Results.BadRequest();
         var buyer = await Buyer(principal, profiles, db, ct);
         if (buyer.Error is not null) return buyer.Error;
-        await using var connection = await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection = await db.DataSource!.OpenObservedConnectionAsync(ct);
         await using var command = new NpgsqlCommand("""
             UPDATE app.cart_item ci SET quantity=@qty FROM app.cart c
             WHERE ci.id=@item AND ci.cart_id=c.id AND c.buyer_user_id=@buyer
@@ -186,7 +186,7 @@ public static class TroveCartEndpoints
     {
         var buyer = await Buyer(principal, profiles, db, ct);
         if (buyer.Error is not null) return buyer.Error;
-        await using var connection = await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection = await db.DataSource!.OpenObservedConnectionAsync(ct);
         await using var command = new NpgsqlCommand("""
             DELETE FROM app.cart_item ci USING app.cart c
             WHERE ci.id=@item AND ci.cart_id=c.id AND c.buyer_user_id=@buyer AND c.status='active'

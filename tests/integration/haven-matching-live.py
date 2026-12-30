@@ -3,7 +3,7 @@ import json,os,sys,time,uuid
 from pathlib import Path
 import httpx
 demo=Path(os.environ['CONFLUMIX_DEMO_DIR']);sys.path.insert(0,str(demo/'scripts'));from conflumix_demo import Client
-a=Client();other=json.loads((demo/'relay/credentials.local.json').read_text());b=Client(env={**a.env,**other});h=httpx.Client(timeout=90,trust_env=False);base='http://localhost:5000'
+a=Client();other=__import__("conflumix_demo").load_demo_credentials("professional");b=Client(env={**a.env,**other});h=httpx.Client(timeout=90,trust_env=False);base='http://localhost:5000'
 manifest=Path('.tmp/haven-g6-live.json');m=json.loads(manifest.read_text());checks=[]
 for c in [a,b]:
  r=h.post(c.sb_url+'/auth/v1/token?grant_type=password',headers={'apikey':c.sb_key},json={'email':c.email,'password':c.password});r.raise_for_status();c.access_token=r.json()['access_token']

@@ -52,7 +52,7 @@ public static class ForgePaymentEndpoints
         var actor=await profiles.EnsureAsync(user,ct);
         if(actor is not {Status:"active"})return Results.Unauthorized();
         if(database.DataSource is null)return Unavailable();
-        await using var db=await database.DataSource.OpenConnectionAsync(ct);
+        await using var db=await database.DataSource.OpenObservedConnectionAsync(ct);
         var a=await Gate(db,null,taskId,actor.AccountId,false,ct);
         return a is null?Results.NotFound():await Snapshot(db,a,actor.AccountId,provider.IsConfigured,ct);
     }
@@ -93,7 +93,7 @@ public static class ForgePaymentEndpoints
         var actor=await profiles.EnsureAsync(user,ct);
         if(actor is not {Status:"active"})return Results.Unauthorized();
         if(database.DataSource is null||!provider.IsConfigured)return Unavailable();
-        await using var db=await database.DataSource.OpenConnectionAsync(ct);
+        await using var db=await database.DataSource.OpenObservedConnectionAsync(ct);
         var a=await Gate(db,null,taskId,actor.AccountId,false,ct);
         if(a is null)return Results.NotFound();
         if(operation=="checkout"&&actor.AccountId!=a.Owner)return Results.Forbid();

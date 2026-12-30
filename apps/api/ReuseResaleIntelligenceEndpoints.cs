@@ -39,7 +39,7 @@ public static class ReuseResaleIntelligenceEndpoints
         // This predicate is selected by server authorization, never accepted from the caller.
         var predicate = owner.Personal ? "l.owner_user_id=@owner AND l.seller_profile_id IS NULL" : "l.seller_profile_id=@seller AND l.owner_user_id IS NULL";
         var source = new Dictionary<string, object>();
-        await using (var connection = await database.DataSource.OpenConnectionAsync(ct))
+        await using (var connection = await database.DataSource.OpenObservedConnectionAsync(ct))
         await using (var tx = await connection.BeginTransactionAsync(System.Data.IsolationLevel.RepeatableRead, ct))
         {
             await using (var ro = new NpgsqlCommand("SET TRANSACTION READ ONLY", connection, tx)) await ro.ExecuteNonQueryAsync(ct);

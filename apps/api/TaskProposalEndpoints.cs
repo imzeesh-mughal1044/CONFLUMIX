@@ -23,7 +23,7 @@ public static partial class TaskProposalEndpoints
         var profile = await ActiveProfile(profiles, user, ct); if (profile is null) return Results.Unauthorized();
         if (db.DataSource is null) return Unavailable();
         var errors = Validate(input); if (errors is not null) return Results.ValidationProblem(errors);
-        await using var connection = await db.DataSource.OpenConnectionAsync(ct);
+        await using var connection = await db.DataSource.OpenObservedConnectionAsync(ct);
         await using var transaction = await connection.BeginTransactionAsync(ct);
         try
         {
@@ -62,7 +62,7 @@ public static partial class TaskProposalEndpoints
         var profile = await ActiveProfile(profiles, user, ct); if (profile is null) return Results.Unauthorized(); if (db.DataSource is null) return Unavailable();
         if (!TaskProposalRules.IsFilter(status)) return Results.BadRequest(new { error = "Unsupported proposal status filter." });
         var take = Math.Clamp(pageSize ?? 20, 1, 50); var skip = (Math.Max(page ?? 1, 1) - 1) * take;
-        await using var connection = await db.DataSource.OpenConnectionAsync(ct);
+        await using var connection = await db.DataSource.OpenObservedConnectionAsync(ct);
         var total = await Count(connection, "p.solver_user_id=@user" + (status is null or "all" ? "" : " AND p.status=@status"), profile.AccountId, status, ct);
         var rows = await ReadList(connection, "p.solver_user_id=@user" + (status is null or "all" ? "" : " AND p.status=@status"), profile.AccountId, status, take, skip, false, ct);
         return Results.Ok(new ProposalPage(rows, total, Math.Max(page ?? 1, 1), take, await ReadSummary(connection,"p.solver_user_id=@user",profile.AccountId,ct)));
@@ -71,7 +71,7 @@ public static partial class TaskProposalEndpoints
     private static async Task<IResult> Withdraw(Guid proposalId, ClaimsPrincipal user, ProfileStore profiles, ConflumixDatabase db, CancellationToken ct)
     {
         var profile = await ActiveProfile(profiles, user, ct); if (profile is null) return Results.Unauthorized(); if (db.DataSource is null) return Unavailable();
-        await using var connection = await db.DataSource.OpenConnectionAsync(ct); await using var tx = await connection.BeginTransactionAsync(ct);
+        await using var connection = await db.DataSource.OpenObservedConnectionAsync(ct); await using var tx = await connection.BeginTransactionAsync(ct);
         await using var find=connection.CreateCommand();find.Transaction=tx;find.CommandText="SELECT task_id FROM app.task_proposal WHERE id=@id AND solver_user_id=@solver;";find.Parameters.AddWithValue("id",proposalId);find.Parameters.AddWithValue("solver",profile.AccountId);
         if(await find.ExecuteScalarAsync(ct) is not Guid taskId)return Results.NotFound();
         await LockedTask(connection,tx,taskId,ct);
@@ -88,7 +88,7 @@ public static partial class TaskProposalEndpoints
     {
         var profile = await ActiveProfile(profiles, user, ct); if (profile is null) return Results.Unauthorized(); if (db.DataSource is null) return Unavailable();
         if (!TaskProposalRules.IsFilter(status)) return Results.BadRequest(new { error = "Unsupported proposal status filter." });
-        await using var connection = await db.DataSource.OpenConnectionAsync(ct); if (!await IsOwner(connection, taskId, profile.AccountId, ct)) return Results.NotFound();
+        await using var connection = await db.DataSource.OpenObservedConnectionAsync(ct); if (!await IsOwner(connection, taskId, profile.AccountId, ct)) return Results.NotFound();
         var take=Math.Clamp(pageSize??20,1,50);var skip=(Math.Max(page??1,1)-1)*take; var where="p.task_id=@task"+(status is null or "all" ? "" : " AND p.status=@status");
         var total=await Count(connection,where,profile.AccountId,status,ct,taskId);var rows=await ReadList(connection,where,profile.AccountId,status,take,skip,true,ct,taskId);
         return Results.Ok(new ProposalPage(rows,total,Math.Max(page??1,1),take,await ReadSummary(connection,"p.task_id=@task",profile.AccountId,ct,taskId)));
@@ -100,7 +100,7 @@ public static partial class TaskProposalEndpoints
     private static async Task<IResult> Resolve(Guid taskId, Guid proposalId, bool select, ProposalSelectionInput? input, ClaimsPrincipal user, ProfileStore profiles, ConflumixDatabase db, CancellationToken ct)
     {
         var profile=await ActiveProfile(profiles,user,ct);if(profile is null)return Results.Unauthorized();if(db.DataSource is null)return Unavailable();
-        await using var connection=await db.DataSource.OpenConnectionAsync(ct);await using var tx=await connection.BeginTransactionAsync(ct);
+        await using var connection=await db.DataSource.OpenObservedConnectionAsync(ct);await using var tx=await connection.BeginTransactionAsync(ct);
         try {
             var task=await LockedTask(connection,tx,taskId,ct);if(task is null || task.OwnerId!=profile.AccountId)return Results.NotFound();
             if (!TaskProposalRules.CanReview(task.Status,task.Deadline,task.HasAssignment)) return Results.Conflict(new {error="This task cannot be reviewed in its current state."});

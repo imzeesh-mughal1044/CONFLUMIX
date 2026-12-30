@@ -4,7 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 import httpx
 mfile=Path('.tmp/haven-g2-live.json');m=json.loads(mfile.read_text());assert m['prefix'].startswith('HAVEN G2 acceptance ')
 demo=Path(os.environ['CONFLUMIX_DEMO_DIR']);sys.path.insert(0,str(demo/'scripts'));from conflumix_demo import Client
-a=Client();b=Client(env={**a.env,**json.loads((demo/'relay/credentials.local.json').read_text())});http=httpx.Client(timeout=60,trust_env=False)
+a=Client();b=Client(env={**a.env,**__import__("conflumix_demo").load_demo_credentials("professional")});http=httpx.Client(timeout=60,trust_env=False)
 for c in [a,b]:
  r=http.post(c.sb_url+'/auth/v1/token?grant_type=password',headers={'apikey':c.sb_key},json={'email':c.email,'password':c.password});r.raise_for_status();c.access_token=r.json()['access_token'];c.auth_user=r.json()['user']
 root='/api/haven/organization/needs';id=[n['id'] for n in m['needs'] if n['title'].endswith('browser desks')][-1];path=root+'/'+id;checks=[]

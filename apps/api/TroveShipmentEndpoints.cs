@@ -47,7 +47,7 @@ public static class TroveShipmentEndpoints
             scope=profile.AccountId;
         }
         var column=sellerView?"o.store_id":"o.buyer_user_id";
-        await using var connection=await db.DataSource.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource.OpenObservedConnectionAsync(ct);
         var privateBeneficiary=!sellerView&&await HavenContributionEndpoints.IsSponsoredOrder(connection,orderId,ct);
         await using var command=new NpgsqlCommand($"""
             SELECT o.reference,o.status,o.payment_state,o.delivery_method_snapshot,
@@ -114,7 +114,7 @@ public static class TroveShipmentEndpoints
                 string.IsNullOrWhiteSpace(input.Note)||input.RevisedFrom is null||
                 input.RevisedTo<input.RevisedFrom)))
             return Results.BadRequest(new{error="Invalid fulfillment update or missing evidence."});
-        await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource!.OpenObservedConnectionAsync(ct);
         await using var tx=await connection.BeginTransactionAsync(ct);
         await using var update=new NpgsqlCommand("""
             UPDATE app.shipment s SET status=CASE WHEN @delay THEN s.status ELSE @next END,

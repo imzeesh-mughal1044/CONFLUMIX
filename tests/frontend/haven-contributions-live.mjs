@@ -1,8 +1,9 @@
+import __demoCredentialProtection from '../local-demo-credentials.cjs';
 // Real authentication and API reads/previews. Every persistent HAVEN browser write is blocked.
 import fs from 'node:fs';import path from 'node:path';import assert from 'node:assert/strict';import {createRequire} from 'node:module';
 const require=createRequire(path.resolve('.tmp/playwright/package.json'));const{chromium}=require('playwright');
-const credentials=Object.fromEntries(fs.readFileSync(path.join(process.env.CONFLUMIX_DEMO_DIR??'F:/CONFLUMIX-DEMO','.env'),'utf8').split(/\r?\n/).filter(l=>l.includes('=')&&!l.startsWith('#')).map(l=>[l.slice(0,l.indexOf('=')).trim(),l.slice(l.indexOf('=')+1).trim().replace(/^["']|["']$/g,'')]));
-const donorCredentials={...credentials,...JSON.parse(fs.readFileSync(path.join(process.env.CONFLUMIX_DEMO_DIR??'F:/CONFLUMIX-DEMO','relay/credentials.local.json'),'utf8'))};
+const credentials=__demoCredentialProtection.loadDemoEnvironment('community');
+const donorCredentials={...credentials,...__demoCredentialProtection.readDemoCredential('professional')};
 const fixture=JSON.parse(fs.readFileSync('.tmp/haven-task2-live.json','utf8'));const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});const page=await browser.newPage();page.setDefaultTimeout(60000);const checks=[];checks.push=(...labels)=>{for(const label of labels)console.log("PASS",label);return Array.prototype.push.apply(checks,labels);};let blocked=0;
 try{
  await page.route('**/api/haven/**',async route=>{const request=route.request(),url=new URL(request.url());if(request.method()!=='GET'&&!url.pathname.endsWith('/preview')){blocked++;return route.abort();}const target=new URL(process.env.HAVEN_TEST_API??'http://127.0.0.1:5000');url.host=target.host;try{const response=await route.fetch({url:url.toString(),timeout:60000});return await route.fulfill({response});}catch{await route.fulfill({status:503,json:{title:'Acceptance transport unavailable'}}).catch(()=>{});}});

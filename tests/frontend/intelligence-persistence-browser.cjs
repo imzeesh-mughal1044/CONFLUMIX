@@ -1,3 +1,4 @@
+const __demoCredentialProtection=require('../local-demo-credentials.cjs');
 /* Real read-only UI acceptance. No synthetic events are submitted by this runner. */
 const fs = require('node:fs');
 const path = require('node:path');
@@ -8,8 +9,8 @@ const selectedIdentity=process.argv.find(a=>a.startsWith('--identity='))?.split(
 const resume=process.argv.includes('--authenticated')||!!selectedSurface;
 const evidence = resume?JSON.parse(fs.readFileSync(path.join(dir,'browser-results.json'),'utf8')):{ startedAt: new Date().toISOString(), surfaces: [], checks: [], errors: [] };
 const privateData = resume?JSON.parse(fs.readFileSync(path.join(dir,'browser.private.json'),'utf8')):{ batches: [], tokens: {}, entities: [] };
-const env = Object.fromEntries(fs.readFileSync('F:/CONFLUMIX-DEMO/.env','utf8').split(/\r?\n/).filter(l=>l && !l.startsWith('#') && l.includes('=')).map(l=>[l.slice(0,l.indexOf('=')),l.slice(l.indexOf('=')+1).trim()]));
-const accounts = { owner: env, visitor: {...env, ...JSON.parse(fs.readFileSync('F:/CONFLUMIX-DEMO/relay/credentials.local.json','utf8'))} };
+const env = __demoCredentialProtection.loadDemoEnvironment('community');
+const accounts = { owner: env, visitor: {...env, ...__demoCredentialProtection.readDemoCredential('professional')} };
 const routes = [['TROVE','/new-products/browse'],['RELAY Professional','/reuse/browse'],['RELAY Community','/reuse/community'],['FORGE','/tasks/browse'],['HAVEN needs','/donations/needs'],['HAVEN resources','/donations/resources']];
 function persist(){fs.mkdirSync(dir,{recursive:true});fs.writeFileSync(path.join(dir,'browser.private.json'),JSON.stringify(privateData));fs.writeFileSync(path.join(dir,'browser-results.json'),JSON.stringify(evidence,null,2));}
 function check(name,pass,detail){evidence.checks.push({name,pass,detail});persist();}

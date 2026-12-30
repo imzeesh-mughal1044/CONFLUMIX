@@ -1,4 +1,6 @@
 import { getAuthClient } from "@/lib/auth";
+import { fetchAnalytics } from "@/lib/analytics-fetch";
+import { withRequestDeadline } from "@/lib/request-deadline";
 
 export type ReuseDashboardAnalytics = {
   status: "available" | "no_data";
@@ -19,6 +21,7 @@ export type ReuseDashboardAnalytics = {
 
 export type ReuseAnalyticsFilters = { from?: string; to?: string; category?: string; condition?: string; listingStatus?: string; productId?: string };
 export async function getReuseDashboardAnalytics(filters: ReuseAnalyticsFilters = {}): Promise<ReuseDashboardAnalytics> {
+  return withRequestDeadline(async signal => {
   const base = process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/+$/, "");
   if (!base) throw new Error("The analytics gateway is not configured.");
   const { data } = await getAuthClient().auth.getSession();
@@ -31,12 +34,14 @@ export async function getReuseDashboardAnalytics(filters: ReuseAnalyticsFilters 
   if (filters.listingStatus) query.set("listingStatus", filters.listingStatus);
   if (filters.productId) query.set("productId", filters.productId);
   let response: Response;
-  try { response = await fetch(`${base}/api/seller/reuse/listings/analytics${query.size ? `?${query}` : ""}`, { headers: { Accept: "application/json", Authorization: `Bearer ${data.session.access_token}` }, cache: "no-store" }); }
+  try { response = await fetchAnalytics(`${base}/api/seller/reuse/listings/analytics${query.size ? `?${query}` : ""}`, { signal, headers: { Accept: "application/json", Authorization: `Bearer ${data.session.access_token}` }, cache: "no-store" }); }
   catch { throw new Error("RELAY analytics could not be reached."); }
   if (!response.ok) {
+    if (response.status === 429) throw new Error("Too many reports requested. Wait one minute before retrying.");
     if (response.status === 401 || response.status === 403) throw new Error("This account is not authorized for RELAY seller analytics.");
     if (response.status === 400) throw new Error("Choose a valid date range of at most two years.");
     throw new Error("RELAY analytics are temporarily unavailable.");
   }
   return await response.json() as ReuseDashboardAnalytics;
+  }, undefined, 30000, "RELAY analytics took too long to load. Please retry.");
 }

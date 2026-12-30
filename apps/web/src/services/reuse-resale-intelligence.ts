@@ -1,4 +1,5 @@
 import { getAuthClient } from "@/lib/auth";
+import { fetchAnalytics } from "@/lib/analytics-fetch";
 import type { EntityIntelligence, AnalyticalValue } from "./marketplace-intelligence";
 import type { FunnelData, TrendPoint } from "@/components/intelligence/intelligence-charts";
 import type { StatisticalInsight } from "@/components/intelligence/intelligence-controls";
@@ -32,8 +33,8 @@ export async function readResaleIntelligence(model: ResaleModel, filters: Record
   const { data, error } = await getAuthClient().auth.getSession();
   if (error || !data.session) throw new Error("Sign in to view your RELAY listing intelligence.");
   if (!base) throw new Error("The analytical gateway is not configured.");
-  const response = await fetch(`${base}/api/${model === "community" ? "account" : "seller"}/reuse/listings/intelligence?${new URLSearchParams(filters)}`,
+  const response = await fetchAnalytics(`${base}/api/${model === "community" ? "account" : "seller"}/reuse/listings/intelligence?${new URLSearchParams(filters)}`,
     { signal, cache: "no-store", headers: { Authorization: `Bearer ${data.session.access_token}` } });
-  if (!response.ok) throw new Error(response.status === 404 ? "This listing is not available in your selected RELAY workspace." : response.status === 400 ? "Choose valid filters and a period of at most 366 days." : response.status === 401 || response.status === 403 ? "Sign in with an authorized listing owner account." : "RELAY intelligence is unavailable. Retry shortly.");
+  if (!response.ok) throw new Error(response.status === 429 ? "Too many reports requested. Wait one minute before retrying." : response.status === 404 ? "This listing is not available in your selected RELAY workspace." : response.status === 400 ? "Choose valid filters and a period of at most 366 days." : response.status === 401 || response.status === 403 ? "Sign in with an authorized listing owner account." : "RELAY intelligence is unavailable. Retry shortly.");
   return response.json() as Promise<ResaleIntelligence>;
 }

@@ -573,6 +573,8 @@ CREATE TABLE app.promotion (
     CONSTRAINT ck_promotion_percent CHECK (discount_type <> 'percentage' OR discount_value <= 100),
     CONSTRAINT ck_promotion_dates CHECK (end_date >= start_date)
 );
+-- Configuration03 (2026-12-30): no DROP executed. Hosted catalogue also has the
+-- equivalent ix_promotion_store_schedule; both remain. See CONFIGURATION_03_INDEXING_HANDOVER.md.
 CREATE INDEX idx_promotion_store_enabled ON app.promotion (store_id, enabled, start_date, end_date);
 
 CREATE TABLE app.promotion_scope (

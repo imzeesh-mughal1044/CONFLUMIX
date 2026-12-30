@@ -6,7 +6,7 @@ namespace Conflumix.Api;
 public sealed record VerifiedSellerDocument(string ObjectPath, string MimeType, long ByteSize);
 
 // Uses the caller's validated JWT and the publishable project key. No service key is used.
-public sealed class SellerDocumentVerifier(HttpClient http, IConfiguration configuration)
+public sealed class SellerDocumentVerifier(HttpClient http, IConfiguration configuration, UploadMalwareScanner? scanner = null)
 {
     private const long MaximumBytes = 5 * 1024 * 1024;
     private static readonly Regex ObjectPathPattern = new(
@@ -80,6 +80,22 @@ public sealed class SellerDocumentVerifier(HttpClient http, IConfiguration confi
         if (expectedMime == "video/mp4"
             ? read < 12 || !header.AsSpan(4, 4).SequenceEqual("ftyp"u8)
             : !HasImageSignature(expectedMime, header.AsSpan(0, read))) return null;
+
+        var malware = scanner ?? new UploadMalwareScanner(configuration);
+        if (malware.Enabled) {
+            using var pending = new MemoryStream();
+            pending.Write(header, 0, read);
+            var chunk = new byte[16384];
+            int received;
+            while ((received = await stream.ReadAsync(chunk, cancellationToken)) > 0) {
+                if (pending.Length + received > MaximumBytes) return null;
+                pending.Write(chunk, 0, received);
+            }
+            if (length is long declared && pending.Length != declared) return null;
+            pending.Position = 0;
+            if (await malware.ScanAsync(pending, cancellationToken) != MalwareVerdict.Clean) return null;
+            return new VerifiedSellerDocument(objectPath, expectedMime, pending.Length);
+        }
 
         long byteSize;
         if (length is long knownLength)

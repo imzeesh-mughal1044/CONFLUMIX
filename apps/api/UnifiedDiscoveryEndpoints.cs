@@ -26,7 +26,7 @@ public static class UnifiedDiscoveryEndpoints
     private static async Task<IResult> References(ConflumixDatabase db,CancellationToken ct)
     {
         if(db.DataSource is null)return Results.Problem(statusCode:503,title:"Discovery references unavailable");
-        await using var c=await db.DataSource.OpenConnectionAsync(ct);
+        await using var c=await db.DataSource.OpenObservedConnectionAsync(ct);
         await using var q=new NpgsqlCommand("""
             SELECT jsonb_build_object('localities',coalesce((SELECT jsonb_agg(jsonb_build_object('id',id,'name',name,'slug',slug,'city',city) ORDER BY name,id) FROM ref.locality WHERE is_active),'[]'::jsonb))::text
             """,c);
@@ -97,7 +97,7 @@ public static class UnifiedDiscoveryEndpoints
         if(min>max)return Results.BadRequest();
         if(q.ContainsKey("locationId")){
             if(db.DataSource is null)return Results.Problem(statusCode:503,title:"Location service unavailable");
-            await using var geoConnection=await db.DataSource.OpenConnectionAsync(ct);
+            await using var geoConnection=await db.DataSource.OpenObservedConnectionAsync(ct);
             await using var geoCommand=new NpgsqlCommand("SELECT 1",geoConnection);
             if(!GeographicScope.Bind(q,geoCommand))return Results.BadRequest(new{error="Invalid location identifier."});
             if(!await GeographicScope.Valid(geoCommand,ct))return Results.NotFound(new{error="Unknown or retired location."});
@@ -135,7 +135,7 @@ public static class UnifiedDiscoveryEndpoints
                 }
             }
             if(sort=="distance"){
-                await using var distanceConnection=await db.DataSource!.OpenConnectionAsync(ct);
+                await using var distanceConnection=await db.DataSource!.OpenObservedConnectionAsync(ct);
                 var points=await GeographicDistance.Orderable(distanceConnection,Guid.Parse(Value("locationId")),all,ct);
                 if(points is null)return Results.BadRequest(new{error="Choose a city, town or village with published coordinates for approximate straight-line ordering. Broad administrative scopes still support normal filtering."});
                 all=points.ToList();

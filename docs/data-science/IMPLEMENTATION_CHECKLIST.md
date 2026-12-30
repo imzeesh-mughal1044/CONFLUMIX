@@ -602,3 +602,73 @@ Final Prompt04 targeted gates passed:104Python tests(54new/50focused existing),2
 ## Semantic FORGE/main merge reconciliation — 25 December 2026
 
 Reviewed and resolved 25 files / 30 hunks while preserving Prompt01–04, shared contracts, private ownership boundaries, two-reader FORGE backpressure, connection release and existing HAVEN. No migration, grant, credential, payment, deployment or Git write operation. Earlier reports and the 28-case RELAY/FORGE manual checklist remain preserved; lead sign-off remains pending. [Complete semantic inventory, fresh verification, limitations and merge handover](../testing/FORGE_MAIN_MERGE_RESOLUTION_20261225.md). Runtime overlap acceptance remains limited by observed four-connection pool exhaustion; the linked handover distinguishes passed, partial, failed and unavailable checks.
+
+
+## HAVEN intelligence Prompt05 — 26 December 2026
+
+- [x] Implemented Prompt05 HAVEN DON-03/06/07/09/11/12 and DS-05 adapter: dedicated organization reach/drill, separate resource report, compatible-unit demand/native gaps, deterministic matching/consent, separate contribution/Sandbox/receipt grains, durations/flow/geography and shared Python statistics. No invented new page ID; older Enhancement document lacks a separate HAVEN intelligence identifier.
+- [x] Isolated HAVEN numerical/EDA implementation and final pipeline/CSV/library source evidence added. Existing all-mode regression and fresh acceptance results are recorded in the linked report; do not substitute source presence for acceptance.
+- [ ] Complete genuine organization-owner browser/persistence/manual acceptance and lead sign-off; current status belongs in [HAVEN verification](../testing/HAVEN_RESOURCE_AND_SOCIAL_IMPACT_INTELLIGENCE_VERIFICATION.md) and [final verification](../testing/FINAL_MARKETPLACE_INTELLIGENCE_VERIFICATION.md).
+
+## Analytical availability correction — 26 December 2026
+
+NPM-08/DS-02, NPM-14/15 and RUS-10/12/DS-03 reuse their existing Python calculations with shorter SQL leases, canonical private-key startup and bounded report recovery. No metric/diagram/fixture/ML change. Focused24Python,11transport,3launcher,13database-startup checks and20actual read-only API checks passed; operational and browser qualifications remain explicit in the [reliability report](../testing/ANALYTICS_RELIABILITY_20261226.md).
+
+Additional targeted acceptance:8whole-load TROVE/RELAY checks,19existing HAVEN recovery groups and32analytical quota/account-isolation assertions passed. Final browser source/refresh qualifications remain in the reliability report.
+
+
+## RELAY analytical GUI consistency — 26 December 2026
+
+RUS-10/RUS-12 and DS-03 presentation: consistent KPIs/controls, capped sparse bars, bounded ranges and structured methodology, preserving Python populations/denominators/thresholds and distinct failure states. No new DS criterion, outcome or environmental metric is claimed. [Actual checks, limits and manual steps](../testing/RELAY_ANALYTICS_GUI_20261226.md).
+
+
+## Marketplace workspace navigation refinement — 28 December 2026
+
+Presentation-only navigation trace: TROVE NPM-08/09/13/14/15 and DS-02; RELAY RUS-10/12 and DS-03; FORGE TSM-07/08/09 and DS-04; HAVEN DON-06/07/09/11/12 and DS-05. Existing analytics entries, cohorts, calculations, statuses, academic figures and source contracts remain intact. Community/intelligence extension routes reuse the existing documented identifiers; no new Blueprint page ID or numerical acceptance is invented. [Sidebar handover](../testing/WORKSPACE_SIDEBARS_20261228.md).
+
+
+## Corrective theme restoration — 28 December 2026
+
+Removed the unintended device-dark management navigation override and restored original TROVE tokens/proportions. Preserved identities, semantic icons, existing local analytical dark palettes and all domain contracts. Analytical appearance now persists through the existing panel selectors using a non-sensitive local preference. No API, schema, dataset, calculation, privilege or deployment change. This supersedes earlier sidebar dark-mode acceptance claims. [Evidence and verification](../testing/THEME_RESTORATION_20261228.md).
+
+
+## Non-functional preservation checkpoint — 29 December 2026
+
+TROVE DS-02, RELAY DS-03, FORGE DS-04 and HAVEN DS-05 keep their existing source contracts, chart structures, statistical definitions and eleven academic figures. Python admission limits protect analytical computation without replacing failures with zero activity. Full numerical regression: 372 passed; latest access/protection subset: 11 passed (overlapping). Read-only workspace navigation is not numerical acceptance. See ../testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md.
+
+
+## Non-functional continuation checkpoint — 29 December 2026
+
+Current verified continuation supersedes the initial non-functional handover: enforced production script nonce CSP; optional provider TOTP and recent-AMR account-security actions; actual JWT-policy fixtures; bounded account/reference read coalescing and owner-only media-signing batches; account/input-scoped Python result caching; safe telemetry and actual Npgsql pool observations; fail-closed local clamd adapter with simulated protocol coverage. Media and selected analytical handlers release read-only DB leases before external I/O; upload/mutation transaction boundaries remain unchanged.
+
+The [final handover](../testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md), [96-point ledger](../testing/NON_FUNCTIONAL_96_POINT_ACCEPTANCE_LEDGER.md), [247-control matrix](../security/SECURITY_CONTROL_COMPLIANCE_MATRIX.csv), [performance measurements](../performance/FINAL_PERFORMANCE_BENCHMARKS.md) and [read-only database audit](../database/NON_FUNCTIONAL_READONLY_AUDIT_20261229.md) distinguish evidence from incomplete coverage. The explicit password minimum is8characters; existing login unchanged. No Git writes, migrations, provider settings, new payments, genuine record deletion or BFF activation. Production approval is not granted.
+
+## Four-mode continuation preservation - 30 December 2026
+
+TROVE DS-02, RELAY DS-03, FORGE DS-04 and HAVEN DS-05 preserve their authorized persisted analytical sources, denominator/time/insufficient-data rules, React chart definitions and eleven academic figure calculations. Full Python415passed includes numerical/computation cache equivalence and all protected route key rejection. No predictive model or statistical rewrite was introduced. RELAY public browse computation joins the existing full-input bounded cache; observedThrough differences still miss, intentionally. Cache failures are not zeros.
+
+Real production account acceptance covers TROVE analytics, both RELAY pathways, FORGE publisher/solver and HAVEN analytics/legacy disclosure across5widths. This is access/render coverage, not all authoring/financial/fulfillment mutation acceptance. Retention dry-run preserves every current December observation/history. Query/network/processing timings and missing historical benchmark distributions are distinct. See ../testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md.
+
+
+## Configuration 01 analytical preservation - 30 December 2026
+
+TROVE DS-02, RELAY DS-03, FORGE DS-04 and HAVEN DS-05 keep their SQL source scopes, statistical definitions and existing API-to-Python computation. Native database certificate verification changes only transport. Real analytical account requests are checked in the Configuration01 acceptance report; no predictive model, denominator or academic chart change.
+
+
+## Configuration 03 analytical preservation - 30 December 2026
+
+TROVE DS-02 promotion/price consumers and the RELAY/FORGE/HAVEN analytical contracts remain unchanged. Fresh structural promotion plan uses the retained schedule index; no statistical calculation, source scope, denominator, predictive model or academic figure changed. This is catalogue/plan evidence, not new numerical/analytical or post-removal acceptance. See ../database/CONFIGURATION_03_INDEXING_HANDOVER.md.
+
+
+## Configurations 04/05 analytical identity preservation - 30 December 2026
+
+TROVE DS-02, RELAY DS-03, FORGE DS-04 and HAVEN DS-05 retain existing immutable identity/owner scopes, Python statistics and React chart definitions. Credentials now use external DPAPI; no fixture count or synthetic analytic record is persisted as business data. Seven bounded live synthetic analytical cache checks verify separate scopes, not new statistical/numerical acceptance. Normal authenticated role access and privacy/remaining provider gaps are in ../security/CONFIGURATION_04_AUTHENTICATION_VERIFICATION.md.
+
+
+## Configuration06 backup/recovery preparation - 30 December 2026
+
+Configuration06 recovery preserves four-mode source records, engagement history, cohorts/windows/denominators and Python method/source versions.11synthetic invariants include simple descriptive reproducibility; no genuine analytical source export or complete Python marketplace formula recovery acceptance. Full isolated comparison needs approved backup/target.
+
+## Security hardening merge resolution - 30 December2026
+
+Security merge retains TROVE, professional/community RELAY, FORGE and HAVEN natural-grain sources/statistical formulas.416Python fixtures pass; read-only live owner/private-scope checks and independent current FORGE cohort36replace obsolete fixture-size assumptions without changing genuine data. See ../testing/SECURITY_HARDENING_MERGE_RESOLUTION.md.

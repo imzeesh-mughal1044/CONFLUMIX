@@ -3,7 +3,7 @@ import json,os,sys
 from pathlib import Path
 demo=Path(os.environ["CONFLUMIX_DEMO_DIR"]);sys.path.insert(0,str(demo/"scripts"))
 from conflumix_demo import Client  # noqa: E402
-base=Client();creds=json.loads((demo/"relay"/"credentials.local.json").read_text(encoding="utf-8"))
+base=Client();creds=__import__("conflumix_demo").load_demo_credentials("professional")
 seller=Client(env={**base.env,**creds}).login()
 policy=seller.api_ok("/api/seller/reuse/shipping")
 print(f"relay_shipping_configured={policy['configured']}")

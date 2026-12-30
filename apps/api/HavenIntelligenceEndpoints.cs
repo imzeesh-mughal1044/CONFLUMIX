@@ -38,7 +38,7 @@ public static class HavenIntelligenceEndpoints
         {
             var actor=await profiles.EnsureAsync(user,ct);if(actor is null)return Results.Unauthorized();if(actor.Status!="active")return Results.Forbid();
             if(database.DataSource is null)return Unavailable();
-            await using var c=await database.DataSource.OpenConnectionAsync(ct);
+            await using var c=await database.DataSource.OpenObservedConnectionAsync(ct);
             await using var tx=await c.BeginTransactionAsync(System.Data.IsolationLevel.RepeatableRead,ct);
             await using(var ro=new NpgsqlCommand("SET TRANSACTION READ ONLY",c,tx))await ro.ExecuteNonQueryAsync(ct);
             await HavenOrganizationEndpoints.Actor(c,tx,actor.AccountId,ct);

@@ -1,5 +1,6 @@
 import {withRequestDeadline} from "@/lib/request-deadline";
 import { getAuthClient } from "@/lib/auth";
+import { accountMetadataRead, invalidateAccountMetadata } from "@/lib/account-metadata-reads";
 
 export type HavenProfile = {
   locationId?:string|null;clearLocation?:boolean;
@@ -22,10 +23,17 @@ async function response(path:string,init?:RequestInit){return withRequestDeadlin
   if(error||!data.session?.access_token)throw new HavenApiError("Sign in to manage your organization.",401);
   const r=await fetch(`${base}/api/haven/organization${path}`,{...init,signal:requestSignal,headers:{Authorization:`Bearer ${data.session.access_token}`,...init?.headers},cache:"no-store"});
   if(!r.ok){const body=await r.json().catch(()=>({}));throw new HavenApiError(body.detail??body.error??body.title??"Organization request failed. Please retry.",r.status,body.errors);}
+  if(init?.method && !["GET","HEAD"].includes(init.method.toUpperCase()))invalidateAccountMetadata();
   return r;
 },init?.signal??undefined,!init?.method||["GET","HEAD"].includes(init.method.toUpperCase())?25000:0);}
 
-export async function getHavenOrganization(signal?:AbortSignal):Promise<HavenOrganizationState>{return (await response("/me",{signal})).json();}
+export async function getHavenOrganization(signal?:AbortSignal):Promise<HavenOrganizationState>{
+  return withRequestDeadline(async requestSignal=>{
+  const {data,error}=await getAuthClient().auth.getSession();
+  if(error||!data.session)throw new HavenApiError("Sign in to manage your organization.",401);
+  return accountMetadataRead("/api/haven/organization/me",data.session.user.id,async sharedSignal=>(await response("/me",{signal:sharedSignal})).json(),requestSignal);
+  },signal,25000);
+}
 export async function saveHavenOrganization(profile:HavenProfile,version:number,complete:boolean){const result=await (await response("/me",{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify({profile,version,complete})})).json() as {id:string;version:number;complete:boolean};if(typeof window!=="undefined")window.dispatchEvent(new Event(havenProfileChanged));return result;}
 export async function uploadHavenDocument(kind:string,file:File){const body=new FormData();body.append("file",file);return (await response(`/documents/${kind}`,{method:"POST",body})).json() as Promise<HavenDocument>;}
 export async function deleteHavenDocument(id:string){await response(`/documents/${encodeURIComponent(id)}`,{method:"DELETE"});}

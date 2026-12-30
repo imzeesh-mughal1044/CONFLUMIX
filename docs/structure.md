@@ -657,3 +657,71 @@ Added Publisher/Solver analytics route adapters under apps/web/src/app/dashboard
 ## Semantic FORGE/main merge reconciliation — 25 December 2026
 
 Reviewed and resolved 25 files / 30 hunks while preserving Prompt01–04, shared contracts, private ownership boundaries, two-reader FORGE backpressure, connection release and existing HAVEN. No migration, grant, credential, payment, deployment or Git write operation. Earlier reports and the 28-case RELAY/FORGE manual checklist remain preserved; lead sign-off remains pending. [Complete semantic inventory, fresh verification, limitations and merge handover](testing/FORGE_MAIN_MERGE_RESOLUTION_20261225.md). Runtime overlap acceptance remains limited by observed four-connection pool exhaustion; the linked handover distinguishes passed, partial, failed and unavailable checks.
+
+
+## HAVEN intelligence Prompt05 — 26 December 2026
+
+HAVEN intelligence adds `apps/api/HavenIntelligenceEndpoints.cs`, `services/analytics/src/haven_intelligence.py`, typed web `services/haven-intelligence.ts`, scoped `components/donations/haven-intelligence.tsx`/CSS and targeted tests. Existing organization/contributor routes host it; no new route family, dependency or migration. Legacy operational analytics remain available through lazy disclosures. Root `scripts/demo_haven_intelligence.py` is isolated academic EDA only. [Methods](data-science/HAVEN_RESOURCE_AND_SOCIAL_IMPACT_INTELLIGENCE.md), [final traceability](data-science/FINAL_DATA_SCIENCE_IMPLEMENTATION_TRACEABILITY.md).
+
+## Analytics runtime reliability — 26 December 2026
+
+Canonical Python startup is scripts/Start-ConflumixAnalytics.ps1 (root dev/dev:analytics); bounded read recovery lives in apps/web/src/lib/analytics-fetch.ts. Read-only acceptance and startup tests are in tests/frontend/analytics-reliability-live.cjs, analytics-fetch.cjs and tests/integration/analytics-startup.ps1. No new domain/schema/dependency. [Verified correction and limits](testing/ANALYTICS_RELIABILITY_20261226.md).
+
+apps/api/AnalyticsRateLimiting.cs owns report-budget isolation; tests/backend/AnalyticsRuntime.Tests provides dependency-free runtime assertions. tests/frontend/analytics-load-deadline.cjs covers whole-load boundaries.
+
+The runtime rate helper also owns the distinct seller-workspace GET budget. Canonical standalone Python startup is documented in services/analytics/README.md.
+
+
+## RELAY analytical GUI consistency — 26 December 2026
+
+RELAY report presentation remains in components/reuse/reuse-resale-intelligence.tsx/.css; reuse-workspace-polish.css scopes the dashboard/editor/legacy report corrections. tests/frontend/relay-analytics-layout.cjs supplies read-only responsive/interaction acceptance. [Actual checks, limits and manual steps](testing/RELAY_ANALYTICS_GUI_20261226.md).
+
+
+## Marketplace workspace navigation refinement — 28 December 2026
+
+Shared management presentation now lives in `apps/web/src/components/system/workspace-identity.tsx`, `workspace-navigation.css` and `use-workspace-drawer.ts`; semantic paths extend the existing public Icon library. Existing marketplace sidebar and horizontal management structures are preserved. [Sidebar handover](testing/WORKSPACE_SIDEBARS_20261228.md).
+
+
+## Corrective theme restoration — 28 December 2026
+
+Removed the unintended device-dark management navigation override and restored original TROVE tokens/proportions. Preserved identities, semantic icons, existing local analytical dark palettes and all domain contracts. Analytical appearance now persists through the existing panel selectors using a non-sensitive local preference. No API, schema, dataset, calculation, privilege or deployment change. This supersedes earlier sidebar dark-mode acceptance claims. [Evidence and verification](testing/THEME_RESTORATION_20261228.md).
+
+
+## Non-functional source inventory — 29 December 2026
+
+Added API request protection, public-only location caching, shared password/key/header guards, Python admission/body limits, focused verification scripts, docs/performance reports and docs/security control reconciliation. Existing source is authoritative over historical scaffold descriptions. No database migration or deployment occurred. See testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md.
+
+
+## Non-functional continuation checkpoint — 29 December 2026
+
+Current verified continuation supersedes the initial non-functional handover: enforced production script nonce CSP; optional provider TOTP and recent-AMR account-security actions; actual JWT-policy fixtures; bounded account/reference read coalescing and owner-only media-signing batches; account/input-scoped Python result caching; safe telemetry and actual Npgsql pool observations; fail-closed local clamd adapter with simulated protocol coverage. Media and selected analytical handlers release read-only DB leases before external I/O; upload/mutation transaction boundaries remain unchanged.
+
+The [final handover](testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md), [96-point ledger](testing/NON_FUNCTIONAL_96_POINT_ACCEPTANCE_LEDGER.md), [247-control matrix](security/SECURITY_CONTROL_COMPLIANCE_MATRIX.csv), [performance measurements](performance/FINAL_PERFORMANCE_BENCHMARKS.md) and [read-only database audit](database/NON_FUNCTIONAL_READONLY_AUDIT_20261229.md) distinguish evidence from incomplete coverage. The explicit password minimum is8characters; existing login unchanged. No Git writes, migrations, provider settings, new payments, genuine record deletion or BFF activation. Production approval is not granted.
+
+## Current continuation source - 30 December 2026
+
+New `apps/api/DatabaseConnectionTelemetry.cs` instruments existing rentals; ProfileStore and SellerCategoryEndpoints contain the exact projection/batch/status optimizations. New `services/homepage-discovery.ts` bounds progressive four-mode reads. `tests/prototypes/bff-session-server.cjs`/`bff-provider.cjs`/`session-revocation.cjs` and `scripts/Start-BffLaboratory.cjs` are isolated executable laboratories, never imported into normal app routes. `scripts/Measure-LcpBreakdown.cjs` captures sanitized production LCP/cache evidence; `NonFunctionalAudit/ContinuationPreflight.cs` and `ProfileProjection.cs` implement read-only diagnostics. Exact lead gates, the75-point scope review and all current results are linked from testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md. No deployment/migration/Git operation occurred.
+
+
+## Configuration 01 verification tools - 30 December 2026
+
+`scripts/Set-ConflumixLocalTls.ps1` manages only the existing private local connection TLS parameters with external DPAPI rollback. `tests/backend/NonFunctionalAudit/TlsConfigurationAcceptance.cs` provides read-only CA/hostname/negative/latency/client-segment diagnostics via --tls-configuration. Report: security/CONFIGURATION_01_DATABASE_TLS.md. No certificate path, connection string or rollback payload is stored in shared configuration.
+
+
+## Configuration 03 diagnostic source - 30 December 2026
+
+`tests/backend/NonFunctionalAudit/IndexConfigurationPreflight.cs` and --index-preflight add bounded repeatable-read READ ONLY catalogue/constraint/plan/latency checks over the existing restricted VerifyFull connection. No DDL/history writer, migration file, library, application endpoint or UI change. `database/CONFIGURATION_03_INDEXING_HANDOVER.md` contains actual evidence and the unapproved standalone execution/history procedure. Original96/247 requirement bodies/status totals remain.
+
+
+## Configurations 04/05 credential source - 30 December 2026
+
+New scripts/Conflumix.LocalCredentials.psm1, Read-ConflumixDemoCredential.ps1 and Set-ConflumixDemoCredential.ps1 centralize the existing external HAVEN DPAPI format. tests/local-demo-credentials.cjs and tests/LocalDemoCredentials.cs are language adapters; existing external Python toolkit delegates to the same reader. Credential read expressions in test scripts changed; no product UI/API contract or database schema changed. New provider/browser/reader-only tests and requested security/CONFIGURATION_04_AUTHENTICATION_VERIFICATION.md / CONFIGURATION_05_LOCAL_CREDENTIAL_PROTECTION.md hold evidence. Original96/247 bodies/counts preserved.
+
+
+## Configuration06 backup/recovery preparation - 30 December 2026
+
+Added docs/security/CONFIGURATION_06_BACKUP_AND_RECOVERY.md and sanitized evidence JSON; tests/backend/backup_recovery_synthetic.py exercises11synthetic recovery invariants. No runtime architecture/schema change or genuine backup. Existing source/secret/Storage recovery remain separate gated components.
+
+## Security hardening merge resolution - 30 December2026
+
+Security merge retains existing architecture; adds sanitized merge inventory/report and tests/frontend/security-merge-acceptance.cjs. Removed one identical duplicate analytics route, added registered-route uniqueness regression, retained all four marketplace contracts. See testing/SECURITY_HARDENING_MERGE_RESOLUTION.md.

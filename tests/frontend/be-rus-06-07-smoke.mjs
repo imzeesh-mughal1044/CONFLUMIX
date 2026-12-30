@@ -1,3 +1,4 @@
+import __demoCredentialProtection from '../local-demo-credentials.cjs';
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
@@ -8,10 +9,8 @@ const { chromium } = require("playwright");
 const base = "http://localhost:3000";
 const demo = process.env.CONFLUMIX_DEMO_DIR;
 if (!demo) throw new Error("Set CONFLUMIX_DEMO_DIR to the approved demo directory.");
-const values = Object.fromEntries(fs.readFileSync(path.join(demo, ".env"), "utf8")
-  .split(/\r?\n/).filter((line) => /^[A-Z_]+=/.test(line))
-  .map((line) => { const index = line.indexOf("="); return [line.slice(0, index), line.slice(index + 1)]; }));
-const seller = JSON.parse(fs.readFileSync(path.join(demo, "relay/credentials.local.json"), "utf8"));
+const values = __demoCredentialProtection.loadDemoEnvironment('community');
+const seller = __demoCredentialProtection.readDemoCredential('professional');
 const browser = await chromium.launch({ headless: true, executablePath: "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe" });
 
 async function check(page, route, heading) {

@@ -459,8 +459,8 @@ export function ReuseBrowser({ pathway = "professional" }: { pathway?: "professi
               ) : items.length ? (
                 <>
                   <div className="reuse-grid">
-                    {items.map((item) => (
-                      <ReuseCard key={item.id} listing={item} />
+                    {items.map((item, index) => (
+                      <ReuseCard key={item.id} listing={item} eagerImage={index < 2} />
                     ))}
                   </div>
                   <nav className="reuse-browse__pagination" aria-label="Listing pages">

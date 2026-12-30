@@ -1,6 +1,5 @@
 "use client";
-import {HavenImpactAnalytics} from "./haven-impact-analytics";
-import {HavenIntelligencePanel} from "./haven-intelligence";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
 import { Icon } from "@/components/public/icons";
@@ -8,9 +7,15 @@ import { EmptyState, ErrorState, PageLoadingState } from "@/components/system/as
 import { getNeeds, type NeedRecord } from "@/services/haven-needs";
 import { getMatching, type MatchingData } from "@/services/haven-matching";
 import { OrganizationShell } from "./organization-shell";
-import { OrganizationAnalytics } from "./organization-analytics";
-import { NeedSummaryCharts } from "./haven-needs";
 import { useHavenNavigation } from "./haven-navigation-state";
+
+// Studio overview does not render analytics. Keep the chart/authoring modules
+// out of its initial route chunks, and load legacy charts only on disclosure.
+const chartLoading = () => <PageLoadingState label="Loading organization analytics"/>;
+const HavenIntelligencePanel = dynamic(() => import("./haven-intelligence").then(module => module.HavenIntelligencePanel), {loading: chartLoading});
+const HavenImpactAnalytics = dynamic(() => import("./haven-impact-analytics").then(module => module.HavenImpactAnalytics), {loading: chartLoading});
+const OrganizationAnalytics = dynamic(() => import("./organization-analytics").then(module => module.OrganizationAnalytics), {loading: chartLoading});
+const NeedSummaryCharts = dynamic(() => import("./haven-needs").then(module => module.NeedSummaryCharts), {loading: chartLoading});
 
 export function OrganizationGate({children}:{children:ReactNode}){
   const {state,retry}=useHavenNavigation();

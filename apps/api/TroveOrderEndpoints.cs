@@ -66,7 +66,7 @@ public static class TroveOrderEndpoints
         var pageSize=int.TryParse(request.Query["pageSize"],out var parsedSize) ? parsedSize : 25;
         if (page is < 1 or > 10000 || pageSize is < 1 or > 50)
             return Results.BadRequest(new { error="Invalid page or page size." });
-        await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource!.OpenObservedConnectionAsync(ct);
         var predicate=$"{scopeColumn}=@scope AND (@status='' OR status=@status) AND " +
             "(@pattern='' OR reference ILIKE @pattern OR store_name_snapshot ILIKE @pattern OR EXISTS " +
             "(SELECT 1 FROM app.sales_order_item item WHERE item.order_id=app.sales_order.id " +
@@ -126,7 +126,7 @@ public static class TroveOrderEndpoints
     private static async Task<IResult> Get(ConflumixDatabase db,Guid orderId,string scopeColumn,
         Guid scope,bool sellerView,IConfiguration configuration,CancellationToken ct)
     {
-        await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource!.OpenObservedConnectionAsync(ct);
         var privateBeneficiary=!sellerView&&await HavenContributionEndpoints.IsSponsoredOrder(connection,orderId,ct);
         await using var command=new NpgsqlCommand($"""
             SELECT reference,store_name_snapshot,status,payment_method,payment_state,
@@ -220,7 +220,7 @@ public static class TroveOrderEndpoints
     {
         var seller=await TroveProductEndpoints.ResolveSeller(principal,profiles,db,ct);
         if(seller.Error is not null)return seller.Error;
-        await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource!.OpenObservedConnectionAsync(ct);
         await using var command=new NpgsqlCommand("""
             SELECT count(*) FROM app.sales_order o
             WHERE o.store_id=@store AND
@@ -241,7 +241,7 @@ public static class TroveOrderEndpoints
             ("pending","confirmed") or ("confirmed","processing") or ("processing","completed")) ||
             request.Version<1 || request.Note?.Length>500)
             return Results.BadRequest(new { error="Unsupported order status change." });
-        await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource!.OpenObservedConnectionAsync(ct);
         await using var tx=await connection.BeginTransactionAsync(ct);
         await using var update=new NpgsqlCommand("""
             UPDATE app.sales_order SET status=@next,version=version+1,updated_at=now(),
@@ -279,7 +279,7 @@ public static class TroveOrderEndpoints
     {
         var seller=await TroveProductEndpoints.ResolveSeller(principal,profiles,db,ct);
         if (seller.Error is not null) return seller.Error;
-        await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource!.OpenObservedConnectionAsync(ct);
         await using var tx=await connection.BeginTransactionAsync(ct);
         await using var order=new NpgsqlCommand("""
             UPDATE app.sales_order SET payment_state='offline_recorded',
@@ -315,7 +315,7 @@ public static class TroveOrderEndpoints
         var buyer=await Buyer(principal,profiles,db,ct);
         if (buyer.Error is not null) return buyer.Error;
         if (!safepay.IsConfigured) return Results.StatusCode(503);
-        await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource!.OpenObservedConnectionAsync(ct);
         string tracker;
         long amount;
         Guid attemptId;
@@ -417,7 +417,7 @@ public static class TroveOrderEndpoints
         var buyer=await Buyer(principal,profiles,db,ct);
         if (buyer.Error is not null) return buyer.Error;
         if (!safepay.IsConfigured) return Results.StatusCode(503);
-        await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource!.OpenObservedConnectionAsync(ct);
         await using var command=new NpgsqlCommand("""
             SELECT a.tracker_token FROM app.sales_order o JOIN app.payment_attempt a ON a.order_id=o.id
             WHERE o.id=@order AND o.buyer_user_id=@buyer AND o.payment_method='safepay_sandbox'

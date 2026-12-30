@@ -5,7 +5,7 @@ import {useCallback,useRef,useState} from "react";
 import {usePathname,useRouter,useSearchParams} from "next/navigation";
 import {Bar,BarChart,CartesianGrid,ResponsiveContainer,Scatter,ScatterChart,Tooltip,XAxis,YAxis} from "recharts";
 import {PublicShell} from "@/components/public/public-shell";
-import {ThemeSelect} from "@/components/system/theme-select";
+import {ThemeSelect,useAnalyticalTheme} from "@/components/system/theme-select";
 import {ActivityHeatmap,CategoryChart,ChartFrame,ComparativeRange,ConversionStages,Histogram,PerformanceMatrix,TrendChart,type AnalyticalState,type ChartContext,type RangeObservation} from "@/components/intelligence/intelligence-charts";
 import {defaultIntelligenceFilters,IntelligenceControls,reportingDates,useIntelligence,type IntelligenceFilters} from "@/components/intelligence/intelligence-controls";
 import {getForgeIntelligence,type ForgeIntelligence,type ForgeIntelligenceRole,type ForgeStatistics,type ForgeTaskIntelligence} from "@/services/forge-intelligence";
@@ -23,7 +23,8 @@ export function ForgeIntelligencePage({role}:{role:ForgeIntelligenceRole}){
  const [filters,setFilters]=useState<IntelligenceFilters>({...defaultIntelligenceFilters,entityId:params.get("taskId")??"",categoryId:params.get("category")??""});
  const [skill,setSkill]=useState(""),[status,setStatus]=useState("all"),[arrangement,setArrangement]=useState(""),[mySkills,setMySkills]=useState(false);
  const [catalog,setCatalog]=useState<ForgeIntelligence["options"]>([]),[metric,setMetric]=useState("detail_view"),[sourceMetric,setSourceMetric]=useState("impression");
- const [rolling,setRolling]=useState(false),[previous,setPrevious]=useState(false),[theme,setTheme]=useState("auto");
+ const [rolling,setRolling]=useState(false),[previous,setPrevious]=useState(false);
+ const [theme,setTheme]=useAnalyticalTheme();
  const history=useRef<string|undefined>(undefined);
  const loader=useCallback(async(signal:AbortSignal)=>{
   const dates=reportingDates(filters,new Date(),history.current);const q=new URLSearchParams({...dates,role,frequency:filters.frequency});

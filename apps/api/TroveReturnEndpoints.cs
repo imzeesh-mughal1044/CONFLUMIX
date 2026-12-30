@@ -33,7 +33,7 @@ public static class TroveReturnEndpoints
         if(string.IsNullOrWhiteSpace(input.ReasonCode)||input.ReasonCode.Length>80||input.Quantity<1||explanation?.Length>2000||
             (input.ReasonCode=="other"&&string.IsNullOrWhiteSpace(explanation)))
             return Results.BadRequest(new{error="Choose a reason, valid quantity and explanation of at most 2000 characters."});
-        await using var connection=await db.DataSource.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource.OpenObservedConnectionAsync(ct);
         await using var tx=await connection.BeginTransactionAsync(ct);
         Guid? sellerId=null;int available=0;DateTime? deliveredAt=null;
         await using(var command=new NpgsqlCommand("""
@@ -120,7 +120,7 @@ public static class TroveReturnEndpoints
     }
     private static async Task<IResult> List(ConflumixDatabase db,string scopeColumn,Guid scope,CancellationToken ct)
     {
-        await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource!.OpenObservedConnectionAsync(ct);
         await using var command=new NpgsqlCommand($"""
             SELECT rr.id,rr.order_id,rr.order_item_id,i.title_snapshot,rr.quantity,
               rr.reason_code,rr.explanation,rr.status,rr.decision_reason,
@@ -163,7 +163,7 @@ public static class TroveReturnEndpoints
         if(input.Decision is not ("approved" or "rejected")||
             string.IsNullOrWhiteSpace(input.Reason)||input.Reason.Trim().Length>1000||input.Instructions?.Length>2000)
             return Results.BadRequest(new{error="Choose approve or reject and explain the decision."});
-        await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource!.OpenObservedConnectionAsync(ct);
         await using var tx=await connection.BeginTransactionAsync(ct);
         Guid? buyer=null;
         await using(var command=new NpgsqlCommand("""
@@ -201,7 +201,7 @@ public static class TroveReturnEndpoints
         var courier=input.CourierName?.Trim();var reference=input.TrackingReference?.Trim();
         if(string.IsNullOrWhiteSpace(courier)||courier.Length>100||string.IsNullOrWhiteSpace(reference)||reference.Length>120)
             return Results.BadRequest(new{error="Enter a courier name and tracking reference."});
-        await using var connection=await db.DataSource.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource.OpenObservedConnectionAsync(ct);
         await using var tx=await connection.BeginTransactionAsync(ct);
         await using var update=new NpgsqlCommand("""
             UPDATE app.return_request r SET return_courier_name=@courier,return_tracking_reference=@reference
@@ -232,7 +232,7 @@ public static class TroveReturnEndpoints
         var note=input.Note?.Trim();
         if(input.Disposition is not ("restockable" or "damaged")||note?.Length>1000)
             return Results.BadRequest(new{error="Assess the received product as restockable or damaged."});
-        await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource!.OpenObservedConnectionAsync(ct);
         await using var tx=await connection.BeginTransactionAsync(ct);
         await using var update=new NpgsqlCommand("""
             UPDATE app.return_request r SET status='received',received_at=now(),received_by=@seller,
@@ -310,7 +310,7 @@ public static class TroveReturnEndpoints
     {
         var seller=await TroveProductEndpoints.ResolveSeller(principal,profiles,db,ct);
         if(seller.Error is not null)return seller.Error;
-        await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource!.OpenObservedConnectionAsync(ct);
         await using var tx=await connection.BeginTransactionAsync(ct);
         await using var update=new NpgsqlCommand("""
             UPDATE app.return_request r SET status='completed'

@@ -34,7 +34,7 @@ public static class TroveTransferEndpoints
             return Results.BadRequest(new { error = "Provide an operation ID and between one and 500 rows." });
         var (imputedRows, imputation, imputationError) = ApplyImputation(request);
         if (imputationError is not null) return Results.BadRequest(new { error = imputationError });
-        await using var connection = await database.DataSource!.OpenConnectionAsync(ct);
+        await using var connection = await database.DataSource!.OpenObservedConnectionAsync(ct);
         var checkedRows = await CheckRows(connection, seller.Value!.Value, imputedRows, ct);
         return Results.Ok(new { operationId = request.OperationId, rows = checkedRows.Select(x => new {
             rowNumber = x.Source.RowNumber, status = x.Duplicate ? "duplicate" : x.Issues.Length == 0 ? "valid" : "invalid",
@@ -52,7 +52,7 @@ public static class TroveTransferEndpoints
             return Results.BadRequest(new { error = "Provide an operation ID and between one and 500 rows." });
         var (imputedRows, imputation, imputationError) = ApplyImputation(request);
         if (imputationError is not null) return Results.BadRequest(new { error = imputationError });
-        await using var connection = await database.DataSource!.OpenConnectionAsync(ct);
+        await using var connection = await database.DataSource!.OpenObservedConnectionAsync(ct);
         if (!await ImportSchemaReady(connection, ct))
             return Results.Problem(statusCode: 503, title: "The import-draft database migration has not been applied.");
         await using var transaction = await connection.BeginTransactionAsync(ct);
@@ -287,7 +287,7 @@ public static class TroveTransferEndpoints
         var search = request.Query["search"].ToString().Trim();
         if (status is not ("" or "all" or "draft" or "published" or "deactivated" or "archived" or "sold_out") || search.Length > 120)
             return Results.BadRequest(new { error = "Invalid export filters." });
-        await using var connection = await database.DataSource!.OpenConnectionAsync(ct);
+        await using var connection = await database.DataSource!.OpenObservedConnectionAsync(ct);
         await using var command = connection.CreateCommand();
         command.CommandText = """
             select listing.id,listing.sku,listing.title,listing.description,

@@ -1621,3 +1621,17 @@ Approved HAVEN Task 2 implementation: physical requests/offers; direct monetary 
 ## Approved shared marketplace intelligence initiative — 24 December 2026
 
 Prompt01 of five establishes prospective shared engagement, explainable descriptive analytical/statistical/visual foundations and integration contracts; Prompts02–05 cover TROVE/RELAY/FORGE/HAVEN-specific intelligence. No ML/external AI, fabricated history, new commercial mechanism or changed marketplace lifecycle. Impressions/clicks/detail views are distinct; only persisted authoritative records establish business outcomes. Shared collection requires exact migration approval and server eligibility/privacy boundaries. [Scope/methodology/contracts and verified implementation status](../data-science/SHARED_MARKETPLACE_INTELLIGENCE.md). Approved migration 20261224172243 is applied and verified local collection is enabled; deployed activation remains explicit. A reusable chart alone does not complete a marketplace DS requirement. TROVE Prompt02 consumes this foundation through its read-only seller intelligence contract (see docs/data-science/TROVE_COMMERCIAL_INTELLIGENCE.md).
+
+
+## Approved password minimum — 29 December 2026
+
+The project lead explicitly requires a minimum of 8 characters for prospective registration and reset/change passwords, superseding the proposed fifteen-character minimum. Count Unicode code points; visibly reject values exceeding the provider 72 UTF-8-byte bound without truncation. Preserve existing-account login, paste, Unicode, spaces, password-manager support and current authentication/ownership checks. Hosted Auth setting activation remains separately gated. See ../security/AUTHENTICATION_AND_PASSWORD_SECURITY.md.
+
+
+### Prospective password clarification and non-functional acceptance — 29 December 2026
+
+The lead reconfirmed8 Unicode-code-point minimum,72 UTF-8-byte maximum for new registration/reset/change passwords. Existing login remains accepted. Optional MFA/security controls do not imply mandatory MFA, immediate access-token revocation or HttpOnly BFF deployment. See [final scoped acceptance](../testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md); full 247-control compliance and all 96 whole points are not claimed. Analytical cached and fresh outputs must remain equal; failed services must remain distinct from zero activity.
+
+## Non-functional verification clarification - 30 December 2026
+
+Prospective password minimum remains the explicitly approved8Unicode code points with72UTF8-byte maximum; this does not invalidate existing sign-in passwords or authorize provider/email-confirmation changes. Existing marketplace business rules, four-mode presentation, ownership, financial states and analytical definitions remain. The current implementation/verification limits and23complete/71partial/2blocked original assignment counts are in ../testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md; the separate247-control security matrix is not a combined score. Isolated BFF/revocation testing is authorized; global activation, hosted DDL/settings, real factor writes, engine enforcement, backups/retention/deployment remain governed by the specific gates.

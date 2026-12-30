@@ -1,0 +1,24 @@
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const ts=require('../../apps/web/node_modules/typescript');
+require.extensions['.ts']=(module,filename)=>module._compile(ts.transpileModule(fs.readFileSync(filename,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,filename);
+const {accountMetadataRead:read,invalidateAccountMetadata:clear}=require('../../apps/web/src/lib/account-metadata-reads.ts');
+const {IdentityReadCoordinator}=require('../../apps/web/src/lib/identity-read-coordinator.ts');
+global.window={};let checks=0;const check=(value,label)=>{assert.ok(value,label);checks++};
+(async()=>{
+ let release,calls=0;const pending=new Promise(resolve=>release=resolve);
+ const load=async()=>{calls++;return pending};
+ const a=read('/api/seller/marketplaces','owner-a',load),b=read('/api/seller/marketplaces','owner-a',load);
+ release(['trove']);const one=await a,two=await b;
+ check(calls===1,'Concurrent same-account reads coalesce');one.push('reuse');check(two.length===1,'Consumers receive independent clones');
+ await read('/api/seller/marketplaces','owner-a',async()=>{calls++;return[]});check(calls===2,'No completed-value authorization TTL');
+ await Promise.all(['a','b'].map(id=>read('/api/seller/marketplaces',id,async()=>{calls++;return[]})));check(calls===4,'Accounts do not share reads');
+ await assert.rejects(read('/api/payments','a',async()=>[]),/Unsupported/);checks++;
+ let finish;const old=read('/api/haven/organization/me','old',()=>new Promise(resolve=>finish=resolve));await new Promise(setImmediate);clear();finish({owner:'old'});await assert.rejects(old,/account changed/);checks++;
+ const controller=new AbortController();let done;const shared=()=>new Promise(resolve=>done=resolve);
+ const cancelled=read('/api/seller/trove/store','a',shared,controller.signal);
+ const survivor=read('/api/seller/trove/store','a',()=>{throw Error('duplicate')});await new Promise(setImmediate);controller.abort();await assert.rejects(cancelled,{name:'AbortError'});checks++;done({name:'shop'});check((await survivor).name==='shop','One cancellation does not abort another consumer');
+ const bounded=new IdentityReadCoordinator(1);let free;const first=bounded.run('a',()=>new Promise(resolve=>free=resolve));await Promise.resolve();await assert.rejects(bounded.run('b',async()=>2),/busy/);checks++;free(1);await first;check(await bounded.run('b',async()=>2)===2,'Pending capacity released');
+ delete global.window;let serverCalls=0;await Promise.all([1,2].map(()=>read('/api/account/profile','a',async()=>{serverCalls++;return{}})));check(serverCalls===2,'Server requests never share module-level private values');
+ console.log(`PASS: ${checks} private metadata isolation, no-TTL, cancellation, mutation/account invalidation and capacity assertions.`);
+})().catch(error=>{console.error(error.message);process.exitCode=1});

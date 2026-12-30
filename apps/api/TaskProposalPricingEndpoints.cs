@@ -82,7 +82,7 @@ public static partial class TaskProposalEndpoints
     private static async Task<IResult> ConfirmPrice(Guid taskId,Guid proposalId,PriceDecisionInput input,ClaimsPrincipal user,ProfileStore profiles,ConflumixDatabase db,CancellationToken ct)
     {
         var profile=await ActiveProfile(profiles,user,ct);if(profile is null)return Results.Unauthorized();if(db.DataSource is null)return Unavailable();
-        await using var c=await db.DataSource.OpenConnectionAsync(ct);await using var tx=await c.BeginTransactionAsync(ct);
+        await using var c=await db.DataSource.OpenObservedConnectionAsync(ct);await using var tx=await c.BeginTransactionAsync(ct);
         try {
             var task=await LockedTask(c,tx,taskId,ct);if(task is null)return Results.NotFound();
             var proposal=await LockedProposal(c,tx,proposalId,ct);if(proposal is null||proposal.TaskId!=taskId||proposal.SolverId!=profile.AccountId)return Results.NotFound();

@@ -15,7 +15,7 @@ from conflumix_demo import Client
 
 base=os.environ.get("CONFLUMIX_API_URL","http://localhost:5000")
 a=Client(min_interval=0);a.api_base=base;a.login()
-b=Client(env={**a.env,**json.loads((demo/"relay/credentials.local.json").read_text())},min_interval=0);b.api_base=base;b.login()
+b=Client(env={**a.env,**__import__("conflumix_demo").load_demo_credentials("professional")},min_interval=0);b.api_base=base;b.login()
 clients=[a,b]
 manifest_path=Path(os.environ.get("HAVEN_TEST_MANIFEST",".tmp/haven-live-manifest.json"))
 manifest={"prefix":"HAVEN acceptance "+uuid.uuid4().hex[:12],"organizations":[],"documents":[],"checks":[]}

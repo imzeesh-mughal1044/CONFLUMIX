@@ -31,7 +31,7 @@ public static class ReuseCartEndpoints
     {
         var buyer = await Buyer(principal, profiles, database, ct);
         if (buyer.Error is not null) return buyer.Error;
-        await using var db = await database.DataSource!.OpenConnectionAsync(ct);
+        await using var db = await database.DataSource!.OpenObservedConnectionAsync(ct);
         await using var cmd = new NpgsqlCommand("""
             SELECT ci.id,l.id,ci.quantity,ci.unit_price_snapshot,l.asking_price,l.title,
               l.condition,l.status,l.availability,l.quantity,s.id,s.name,
@@ -65,7 +65,7 @@ public static class ReuseCartEndpoints
             return Results.BadRequest(new { error="Choose a valid quantity." });
         var buyer = await Buyer(principal, profiles, database, ct);
         if (buyer.Error is not null) return buyer.Error;
-        await using var db = await database.DataSource!.OpenConnectionAsync(ct);
+        await using var db = await database.DataSource!.OpenObservedConnectionAsync(ct);
         await using var tx = await db.BeginTransactionAsync(ct);
         decimal price; int available;
         await using (var cmd = new NpgsqlCommand("""
@@ -116,7 +116,7 @@ public static class ReuseCartEndpoints
     {
         var buyer = await Buyer(principal, profiles, database, ct);
         if (buyer.Error is not null) return buyer.Error;
-        await using var db = await database.DataSource!.OpenConnectionAsync(ct);
+        await using var db = await database.DataSource!.OpenObservedConnectionAsync(ct);
         await using var cmd = new NpgsqlCommand("""
             DELETE FROM app.cart_item ci USING app.cart c
             WHERE ci.id=@item AND ci.cart_id=c.id AND ci.reuse_listing_id IS NOT NULL

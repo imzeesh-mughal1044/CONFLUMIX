@@ -62,7 +62,11 @@ public sealed class ProfileStore(NpgsqlDataSource? dataSource)
         var fullName = Normalize(name, 120);
         var displayName = Normalize(name, 80);
 
-        await using var connection = await dataSource.OpenConnectionAsync(cancellationToken);
+        await using var connection = await dataSource.OpenObservedConnectionAsync(cancellationToken);
+        // Existing initialized accounts need one atomic statement, rather than
+        // holding their account-row lock across several network round trips.
+        var initialized = await ReadInitializedAccountAsync(connection, authUserId, email, cancellationToken);
+        if (initialized is not null) return initialized;
         await using var transaction = await connection.BeginTransactionAsync(cancellationToken);
 
         try
@@ -104,6 +108,38 @@ public sealed class ProfileStore(NpgsqlDataSource? dataSource)
             catch (Exception cleanup) when (cleanup is NpgsqlException or InvalidOperationException or OperationCanceledException) { }
             throw;
         }
+    }
+
+    internal static string InitializedAccountSql => """
+        WITH account AS (
+          UPDATE app.app_user u SET email=@email,
+            status=CASE WHEN u.status='pending' THEN 'active' ELSE u.status END,
+            last_seen_at=now(),updated_at=now()
+          WHERE u.auth_user_id=@auth_user_id
+            AND EXISTS(SELECT 1 FROM app.user_profile p WHERE p.user_id=u.id)
+            AND EXISTS(SELECT 1 FROM app.user_setting s WHERE s.user_id=u.id)
+          RETURNING u.id,u.auth_user_id,u.email,u.status
+        )
+        SELECT account.id,account.auth_user_id,account.email,account.status,
+          profile.full_name,profile.display_name,seller_access.*
+        FROM account JOIN app.user_profile profile ON profile.user_id=account.id
+        CROSS JOIN LATERAL (
+        """ + SellerAccessSql.Trim().TrimEnd(';').Replace("@user_id","account.id",StringComparison.Ordinal) + "\n) seller_access";
+
+    private static async Task<AuthProfile?> ReadInitializedAccountAsync(NpgsqlConnection connection,
+        Guid authUserId,string email,CancellationToken ct)
+    {
+        await using var command=new NpgsqlCommand(InitializedAccountSql,connection);
+        command.Parameters.AddWithValue("auth_user_id",authUserId);
+        command.Parameters.AddWithValue("email",email);
+        await using var reader=await command.ExecuteReaderAsync(ct);
+        if(!await reader.ReadAsync(ct))return null;
+        var status=reader.GetString(3);
+        var access=new SellerAccess(reader.GetBoolean(6),reader.GetBoolean(7),reader.GetBoolean(8),reader.GetBoolean(9),
+            reader.IsDBNull(10)?null:reader.GetString(10),reader.IsDBNull(11)?null:reader.GetString(11));
+        if(status is "suspended" or "deleted")access=access with {HasActiveParticipation=false};
+        return new AuthProfile(reader.GetGuid(0),reader.GetGuid(1),reader.GetString(2),status,
+            reader.IsDBNull(4)?"CONFLUMIX user":reader.GetString(4),reader.IsDBNull(5)?"CONFLUMIX user":reader.GetString(5),access);
     }
 
     private static async Task<AccountRow?> ResolveAccountAsync(
@@ -299,15 +335,7 @@ public sealed class ProfileStore(NpgsqlDataSource? dataSource)
         return ("CONFLUMIX user", "CONFLUMIX user");
     }
 
-    private static async Task<SellerAccess> ReadSellerAccessAsync(
-        NpgsqlConnection connection,
-        NpgsqlTransaction transaction,
-        Guid accountId,
-        CancellationToken cancellationToken)
-    {
-        await using var command = connection.CreateCommand();
-        command.Transaction = transaction;
-        command.CommandText = """
+    internal const string SellerAccessSql = """
             SELECT
                 EXISTS (
                     SELECT 1
@@ -365,6 +393,16 @@ public sealed class ProfileStore(NpgsqlDataSource? dataSource)
                    AND store.status IN ('draft', 'active')
                  ORDER BY CASE participation.mode WHEN 'trove' THEN 0 ELSE 1 END LIMIT 1);
             """;
+
+    private static async Task<SellerAccess> ReadSellerAccessAsync(
+        NpgsqlConnection connection,
+        NpgsqlTransaction transaction,
+        Guid accountId,
+        CancellationToken cancellationToken)
+    {
+        await using var command = connection.CreateCommand();
+        command.Transaction = transaction;
+        command.CommandText = SellerAccessSql;
         command.Parameters.AddWithValue("user_id", accountId);
 
         await using var reader = await command.ExecuteReaderAsync(cancellationToken);

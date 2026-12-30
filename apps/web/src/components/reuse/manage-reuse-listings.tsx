@@ -6,6 +6,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { AccountWorkspaceIdentity } from "@/components/system/workspace-identity";
+import { Icon } from "@/components/public/icons";
 import { PublicShell } from "@/components/public/public-shell";
 import {SkeletonTable} from "@/components/system/async-state";
 import { readAuthSession } from "@/lib/auth";
@@ -118,9 +120,10 @@ export function ManageReuseListings({ pathway = "professional" }: { pathway?: Re
   return (
     <PublicShell>
       <main className="reuse-management page-container">
+        {personal && <AccountWorkspaceIdentity designation="RELAY Community Listings" inline/>}
         <header className="reuse-management__header">
           <div><p className="section-kicker">{personal ? "Your account · RELAY" : "Reuse Seller Center"}</p><h1>{personal ? "My Listings" : "Manage Reuse Listings"}</h1><p>Search and review only the RELAY listings owned by this {personal ? "account" : "shop"}.</p></div>
-          <div className="reuse-management__header-actions">{!personal && <Link className="button button--secondary" href="/dashboard/reuse/offers">Incoming offers</Link>}{personal && <><Link className="button button--secondary" href="/account/reuse/listings/analytics">Listing Engagement</Link><Link className="button button--secondary" href="/account/reuse/listings/haven">HAVEN Contributions</Link><Link className="button button--secondary" href="/reuse/community">Explore Community</Link></>}<Link className="button button--primary" href={createHref}>{personal ? "Post an Item" : "Create Reuse listing"}</Link></div>
+          <div className={`reuse-management__header-actions${personal ? " workspace-management-nav" : ""}`}>{!personal && <Link className="button button--secondary" href="/dashboard/reuse/offers">Incoming offers</Link>}{personal && <><Link className="button button--secondary" href="/account/reuse/listings/analytics"><Icon name="chart"/><span>Listing Engagement</span></Link><Link className="button button--secondary" href="/account/reuse/listings/haven"><Icon name="handHeart"/><span>HAVEN Contributions</span></Link><Link className="button button--secondary" href="/reuse/community"><Icon name="compass"/><span>Explore Community</span></Link></>}<Link className="button button--primary" href={createHref}>{personal && <Icon name="packagePlus"/>}<span>{personal ? "Post an Item" : "Create Reuse listing"}</span></Link></div>
         </header>
         {notice && <p className="management-result" role="status">{notice}</p>}
         {!personal && commercialSetup && (!commercialSetup.shippingConfigured || commercialSetup.checkoutSetupNeeded > 0) &&

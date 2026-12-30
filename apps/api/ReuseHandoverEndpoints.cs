@@ -51,7 +51,7 @@ public static class ReuseHandoverEndpoints
         ConflumixDatabase database,CancellationToken ct)
     {
         var account=await Account(p,profiles,database,ct);if(account.Error is not null)return account.Error;
-        await using var db=await database.DataSource!.OpenConnectionAsync(ct);
+        await using var db=await database.DataSource!.OpenObservedConnectionAsync(ct);
         var state=await Load(db,null,id,account.Id!.Value,false,ct);
         if(state is null)return Results.NotFound();
         await using var cmd=new NpgsqlCommand("""
@@ -84,7 +84,7 @@ public static class ReuseHandoverEndpoints
             input.LocationGuidance.Trim().Length is < 5 or > 500)
             return Results.BadRequest(new{error="Provide a time window and suitable meeting guidance."});
         var account=await Account(p,profiles,database,ct);if(account.Error is not null)return account.Error;
-        await using var db=await database.DataSource!.OpenConnectionAsync(ct);
+        await using var db=await database.DataSource!.OpenObservedConnectionAsync(ct);
         await using var tx=await db.BeginTransactionAsync(ct);
         var state=await Load(db,tx,id,account.Id!.Value,true,ct);
         if(state is null)return Results.NotFound();if(state.Seller!=account.Id)return Results.Forbid();
@@ -106,7 +106,7 @@ public static class ReuseHandoverEndpoints
         ProfileStore profiles,ConflumixDatabase database,CancellationToken ct)
     {
         var account=await Account(p,profiles,database,ct);if(account.Error is not null)return account.Error;
-        await using var db=await database.DataSource!.OpenConnectionAsync(ct);
+        await using var db=await database.DataSource!.OpenObservedConnectionAsync(ct);
         await using var tx=await db.BeginTransactionAsync(ct);
         var state=await Load(db,tx,id,account.Id!.Value,true,ct);
         if(state is null)return Results.NotFound();if(state.Buyer!=account.Id)return Results.Forbid();
@@ -130,7 +130,7 @@ public static class ReuseHandoverEndpoints
                input.Reason.Trim().Length is < 5 or > 1000)))
             return Results.BadRequest(new{error="Provide a valid inspection decision and rejection reason."});
         var account=await Account(p,profiles,database,ct);if(account.Error is not null)return account.Error;
-        await using var db=await database.DataSource!.OpenConnectionAsync(ct);
+        await using var db=await database.DataSource!.OpenObservedConnectionAsync(ct);
         await using var tx=await db.BeginTransactionAsync(ct);
         var state=await Load(db,tx,id,account.Id!.Value,true,ct);
         if(state is null)return Results.NotFound();if(state.Buyer!=account.Id)return Results.Forbid();
@@ -182,7 +182,7 @@ public static class ReuseHandoverEndpoints
         ProfileStore profiles,ConflumixDatabase database,CancellationToken ct)
     {
         var account=await Account(p,profiles,database,ct);if(account.Error is not null)return account.Error;
-        await using var db=await database.DataSource!.OpenConnectionAsync(ct);
+        await using var db=await database.DataSource!.OpenObservedConnectionAsync(ct);
         await using var tx=await db.BeginTransactionAsync(ct);
         var state=await Load(db,tx,id,account.Id!.Value,true,ct);
         if(state is null)return Results.NotFound();

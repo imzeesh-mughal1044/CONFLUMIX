@@ -67,12 +67,12 @@ export function ActivityHeatmap({ cells, timezone = "Asia/Karachi", ...context }
 }
 
 export type CategoryPoint = { label: string; count: number; cumulativePercentage?: number; [key: string]: string | number | undefined };
-export function CategoryChart({ points, series = [{ key: "count", label: "Observations" }], pareto = false, ...context }:
-  ChartContext & { points: CategoryPoint[]; series?: { key: string; label: string }[]; pareto?: boolean }) {
+export function CategoryChart({ points, series = [{ key: "count", label: "Observations" }], pareto = false, maxBarSize, ...context }:
+  ChartContext & { points: CategoryPoint[]; series?: { key: string; label: string }[]; pareto?: boolean; maxBarSize?: number }) {
   return <ChartFrame {...context} rows={points.map(p => Object.fromEntries(Object.entries(p).filter(([,v]) => v !== undefined)) as TableRow)}>
     <ResponsiveContainer width="100%" height={280} minWidth={0}><ComposedChart data={points.slice(0, 50)} accessibilityLayer>
       {grid}<XAxis dataKey="label" minTickGap={24}/><YAxis yAxisId="count" allowDecimals={false}/><Tooltip/><Legend/>
-      {series.map((s, i) => <Bar key={s.key} dataKey={s.key} name={s.label} yAxisId="count" stackId="observations" fill={colors[i % colors.length]} isAnimationActive={false}/>)}
+      {series.map((s, i) => <Bar key={s.key} dataKey={s.key} name={s.label} yAxisId="count" stackId="observations" fill={colors[i % colors.length]} maxBarSize={maxBarSize} isAnimationActive={false}/>)}
       {pareto && <><YAxis yAxisId="percent" orientation="right" domain={[0,100]} unit="%"/><Line yAxisId="percent" dataKey="cumulativePercentage" name="Cumulative share (%)" stroke={colors[1]} isAnimationActive={false}/></>}
     </ComposedChart></ResponsiveContainer>
   </ChartFrame>;
@@ -99,16 +99,19 @@ export function PerformanceMatrix({ points, xLabel, yLabel, thresholds, onSelect
   </ChartFrame>;
 }
 
-export function Histogram({ bins, ...context }: ChartContext & { bins: { label: string; count: number }[] }) {
+export function Histogram({ bins, maxBarSize, ...context }: ChartContext & { bins: { label: string; count: number }[]; maxBarSize?: number }) {
   return <ChartFrame {...context} rows={bins.map(b => ({ Range: b.label, Count: b.count }))}>
     <ResponsiveContainer width="100%" height={260} minWidth={0}><BarChart data={bins.slice(0, 50)} barCategoryGap={0} accessibilityLayer>
-      {grid}<XAxis dataKey="label" minTickGap={20}/><YAxis allowDecimals={false}/><Tooltip/><Bar dataKey="count" name="Observations" fill={colors[0]} isAnimationActive={false}/>
+      {grid}<XAxis dataKey="label" minTickGap={20}/><YAxis allowDecimals={false}/><Tooltip/><Bar dataKey="count" name="Observations" fill={colors[0]} maxBarSize={maxBarSize} isAnimationActive={false}/>
     </BarChart></ResponsiveContainer>
   </ChartFrame>;
 }
 
 export type RangeObservation = { label: string; count: number; minimum: number; lower: number; median: number; upper: number; maximum: number; selected?: number; percentileLow?: number; percentileHigh?: number };
 export function ComparativeRange({ ranges, ...context }: ChartContext & { ranges: RangeObservation[] }) {
+  const rangeLabel = (value: number) => value !== 0 && Math.abs(value) < 0.01
+    ? value.toPrecision(3)
+    : value.toLocaleString("en-PK", { maximumFractionDigits: 2 });
   const finiteRanges = ranges.filter(r => [r.minimum,r.lower,r.median,r.upper,r.maximum,r.selected ?? 0,r.percentileLow ?? 0,r.percentileHigh ?? 0].every(Number.isFinite) && r.minimum <= r.lower && r.lower <= r.median && r.median <= r.upper && r.upper <= r.maximum && r.count >= 1 &&
     (r.percentileLow === undefined || r.percentileLow >= r.minimum && r.percentileLow <= r.median) && (r.percentileHigh === undefined || r.percentileHigh >= r.median && r.percentileHigh <= r.maximum));
   const low = Math.min(0, ...finiteRanges.map(r => Math.min(r.minimum, r.selected ?? r.minimum)));
@@ -125,7 +128,7 @@ export function ComparativeRange({ ranges, ...context }: ChartContext & { ranges
         <line x1={x(r.median)} x2={x(r.median)} y1={y-12} y2={y+12} stroke={colors[0]} strokeWidth={3}/>
         {r.percentileLow !== undefined && r.percentileHigh !== undefined && <line x1={x(r.percentileLow)} x2={x(r.percentileHigh)} y1={y+17} y2={y+17} stroke={colors[2]} strokeWidth={2} strokeDasharray="5 3"/>}
         {r.selected !== undefined && <circle cx={x(r.selected)} cy={y} r={5} fill={colors[1]}/>}
-      </g>; })}<text x={20} y={Math.max(90,finiteRanges.length*65+25)} fontSize={20} fill="currentColor">{low}–{high} {context.unit}</text>
+      </g>; })}<text x={20} y={Math.max(90,finiteRanges.length*65+25)} fontSize={20} fill="currentColor">{rangeLabel(low)}–{rangeLabel(high)} {context.unit}</text>
     </svg><p>Box: typical middle half · Line: observed range · Marker: typical value · Dot: selected observation · Dashed line, where present: supplied percentile range. Observed prices do not establish a correct price.</p>
   </ChartFrame>;
 }

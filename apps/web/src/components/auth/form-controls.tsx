@@ -1,8 +1,9 @@
 "use client";
 
-import { forwardRef, useId, useState, type InputHTMLAttributes, type ReactNode } from "react";
+import { forwardRef, useEffect, useId, useRef, useState, type InputHTMLAttributes, type ReactNode } from "react";
 import { LoadingButton } from "@/components/system/async-state";
 import { EyeIcon, EyeOffIcon, GoogleIcon } from "./icons";
+import { passwordFeedback } from "@/lib/password-feedback";
 
 type FieldProps = InputHTMLAttributes<HTMLInputElement> & {
   label: string;
@@ -32,8 +33,16 @@ export const Field = forwardRef<HTMLInputElement, FieldProps>(function Field(
   );
 });
 
-export function PasswordField({ label, error, hint, id, ...props }: FieldProps) {
+export function PasswordField({ label, error, hint, id, onChange, ...props }: FieldProps) {
   const [visible, setVisible] = useState(false);
+  const [guidance, setGuidance] = useState("");
+  const input = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    const form = input.current?.form;
+    const reset = () => { setGuidance(""); setVisible(false); };
+    form?.addEventListener("reset", reset);
+    return () => form?.removeEventListener("reset", reset);
+  }, []);
   const generatedId = useId();
   const inputId = id ?? generatedId;
   const messageId = `${inputId}-message`;
@@ -42,11 +51,16 @@ export function PasswordField({ label, error, hint, id, ...props }: FieldProps) 
       <label htmlFor={inputId}>{label}</label>
       <div className="password-wrap">
         <input
+          ref={input}
           id={inputId}
           type={visible ? "text" : "password"}
           aria-invalid={Boolean(error)}
-          aria-describedby={error || hint ? messageId : undefined}
+          aria-describedby={[error || hint ? messageId : "", guidance ? `${inputId}-guidance` : ""].filter(Boolean).join(" ") || undefined}
           {...props}
+          onChange={event => {
+            if (props.autoComplete === "new-password" && !props.name?.toLowerCase().includes("confirm")) setGuidance(passwordFeedback(event.currentTarget.value));
+            onChange?.(event);
+          }}
         />
         <button
           type="button"
@@ -59,6 +73,7 @@ export function PasswordField({ label, error, hint, id, ...props }: FieldProps) 
         </button>
       </div>
       {(error || hint) && <p id={messageId} className="field-message">{error || hint}</p>}
+      {guidance && <p id={`${inputId}-guidance`} className="field-message" role="status" aria-live="polite">{guidance}</p>}
     </div>
   );
 }

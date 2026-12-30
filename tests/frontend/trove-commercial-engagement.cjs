@@ -1,7 +1,8 @@
+const __demoCredentialProtection=require('../local-demo-credentials.cjs');
 /* Genuine search-card impression/click/detail and refresh, no synthetic events. */
 const fs=require('node:fs'),{chromium}=require('../../tmp/intelligence-testing/node_modules/playwright');
-const env=Object.fromEntries(fs.readFileSync('F:/CONFLUMIX-DEMO/.env','utf8').split(/\r?\n/).filter(l=>l&&!l.startsWith('#')&&l.includes('=')).map(l=>[l.slice(0,l.indexOf('=')),l.slice(l.indexOf('=')+1).trim()]));
-const visitor={...env,...JSON.parse(fs.readFileSync('F:/CONFLUMIX-DEMO/relay/credentials.local.json','utf8'))};
+const env=__demoCredentialProtection.loadDemoEnvironment('community');
+const visitor={...env,...__demoCredentialProtection.readDemoCredential('professional')};
 const target=JSON.parse(fs.readFileSync('.tmp/trove-intelligence/manual-product.json','utf8'));
 let debugPage;const checks=[];function check(name,pass,detail){checks.push({name,pass,detail});fs.writeFileSync('.tmp/trove-intelligence/engagement-results.json',JSON.stringify({target,checks},null,2));}
 async function login(p,a,next){await p.goto(`http://localhost:3000/auth/login?next=${encodeURIComponent(next)}`,{timeout:120000});await p.waitForFunction(()=>{const n=document.querySelector('input[name=email]');return n&&Object.keys(n).some(k=>k.startsWith('__reactProps$'));});await p.locator('input[name=email]').fill(a.DEMO_EMAIL);await p.locator('input[name=password]').fill(a.DEMO_PASSWORD);await p.locator('button[type=submit]').click();await p.waitForURL(`**${next}`,{timeout:90000});}

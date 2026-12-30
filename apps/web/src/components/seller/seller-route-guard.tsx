@@ -4,7 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { readAuthProfile, readAuthSession } from "@/lib/auth";
 import { getActiveSellerMarketplaces, getSellerDraft } from "@/lib/seller-api";
-import { getCategoryConfiguration } from "@/services/category-configuration";
+import { getCategoryConfigurationStatus } from "@/services/category-configuration";
 
 async function retryOnce<T>(read: () => Promise<T>): Promise<T> {
   try { return await read(); }
@@ -76,7 +76,7 @@ export function SellerRouteGuard({
       }
       if (area === "management") {
         try {
-          const categoryConfiguration = await retryOnce(() => getCategoryConfiguration(reuseRoute ? "reuse" : "trove"));
+          const categoryConfiguration = await retryOnce(() => getCategoryConfigurationStatus(reuseRoute ? "reuse" : "trove"));
           if (!categoryConfiguration.configuration.completedAt) {
             router.replace(reuseRoute ? "/dashboard/seller-center/reuse/categories" : "/dashboard/seller-center/new-products/categories");
             return;

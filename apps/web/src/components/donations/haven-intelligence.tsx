@@ -3,7 +3,7 @@
 import Link from "next/link";
 import {useCallback,useRef,useState} from "react";
 import {usePathname,useRouter,useSearchParams} from "next/navigation";
-import {ThemeSelect} from "@/components/system/theme-select";
+import {ThemeSelect,useAnalyticalTheme} from "@/components/system/theme-select";
 import {ActivityHeatmap,CategoryChart,Histogram,TrendChart,type AnalyticalState,type ChartContext} from "@/components/intelligence/intelligence-charts";
 import {defaultIntelligenceFilters,IntelligenceControls,reportingDates,useIntelligence,type IntelligenceFilters} from "@/components/intelligence/intelligence-controls";
 import {getHavenIntelligence,type HavenIntelligence,type HavenIntelligenceEntity} from "@/services/haven-intelligence";
@@ -20,7 +20,8 @@ export function HavenIntelligencePanel({role="organization",embedded=false}:{rol
  const [filters,setFilters]=useState<IntelligenceFilters>({...defaultIntelligenceFilters,entityId:params.get("entityId")??""});
  const [status,setStatus]=useState("all"),[unit,setUnit]=useState(""),[mechanism,setMechanism]=useState("");
  const [options,setOptions]=useState<HavenIntelligence["options"]>([]),[metric,setMetric]=useState("detail_view"),[sourceMetric,setSourceMetric]=useState("impression");
- const [rolling,setRolling]=useState(false),[previous,setPrevious]=useState(false),[theme,setTheme]=useState("auto");
+ const [rolling,setRolling]=useState(false),[previous,setPrevious]=useState(false);
+ const [theme,setTheme]=useAnalyticalTheme();
  const history=useRef<string|undefined>(undefined);
  const load=useCallback(async(signal:AbortSignal)=>{
    const dates=reportingDates(filters,new Date(),history.current),query=new URLSearchParams({...dates,role,frequency:filters.frequency,status});

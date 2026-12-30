@@ -1983,3 +1983,72 @@ FORGE intelligence uses JWT-derived publisher/task ownership and solver particip
 ## Semantic FORGE/main merge reconciliation — 25 December 2026
 
 Reviewed and resolved 25 files / 30 hunks while preserving Prompt01–04, shared contracts, private ownership boundaries, two-reader FORGE backpressure, connection release and existing HAVEN. No migration, grant, credential, payment, deployment or Git write operation. Earlier reports and the 28-case RELAY/FORGE manual checklist remain preserved; lead sign-off remains pending. [Complete semantic inventory, fresh verification, limitations and merge handover](testing/FORGE_MAIN_MERGE_RESOLUTION_20261225.md). Runtime overlap acceptance remains limited by observed four-connection pool exhaustion; the linked handover distinguishes passed, partial, failed and unavailable checks.
+
+
+## HAVEN intelligence Prompt05 — 26 December 2026
+
+Prompt05 HAVEN reports retain server-only identity/ownership and restricted SQL/private-Python boundaries. Browser output omits raw visitor/contributor/payment/beneficiary/address records. No new grants, migration, privileged credential, account or lifecycle write. Current saves and visitor-linked contribution attribution remain unavailable. New read-only source gate2 returns explicit retry guidance; four-connection runtime and prior pressure limits remain visible. [Current contract](database/HAVEN_INTELLIGENCE_READ_CONTRACT.md), [actual tests and remaining acceptance](testing/HAVEN_RESOURCE_AND_SOCIAL_IMPACT_INTELLIGENCE_VERIFICATION.md).
+
+## Analytics startup and recovery — 26 December 2026
+
+Python launcher requires the existing API key, rejects mismatch/short/missing configuration, binds loopback and refuses occupied ports; no secret files/output/browser env. Read recovery is GET-only, at most3attempts, cancellation/deadline bounded, with no retries of authorization failures or business writes. No cache/identity/grant/schema/topology change. [Security and actual verification](testing/ANALYTICS_RELIABILITY_20261226.md).
+
+Analytical reads have a separate bounded20/account/minute quota; seller command quota stays60/minute. Endpoint authorization remains required; Retry-After discloses duration only. Whole-load deadline includes stalled session resolution; stale/cancelled results remain suppressed.
+
+Workspace GETs use a separate bounded60/account/minute policy after real category/management429 diagnosis. Seller commands retain their original policy; only the non-sensitive Retry-After response header is exposed to existing allowed CORS origins. Auth callback code was inspected but not modified.
+
+
+## RELAY analytical GUI consistency — 26 December 2026
+
+RELAY GUI acceptance used existing approved accounts and GET/OPTIONS business API requests only; no record/event/shop/media writes. Native dialog isolates editing controls and preserves explicit save/upload actions. Native-history tab changes do not replace API authorization. No schema, privilege, credential or Storage change. [Actual checks, limits and manual steps](testing/RELAY_ANALYTICS_GUI_20261226.md).
+
+
+## Marketplace workspace navigation refinement — 28 December 2026
+
+Sidebar identities use existing authenticated owner reads and existing shop logo delivery. Auth changes clear old identity; async sequencing prevents stale replacement, object URLs are revoked and auth subscriptions cleaned up. No token/credential export, new privileged client, policy/grant change, migration, business-record mutation or deployment. Sidebar presentation grants no access. [Sidebar handover](testing/WORKSPACE_SIDEBARS_20261228.md).
+
+
+HAVEN local acceptance authentication is now reusable: owner-entered password is DPAPI-encrypted outside the repository with owner/SYSTEM-only ACL. The existing Python and browser login methods load it privately in memory; genuine API identity/organization ownership and two fresh browser sign-ins passed. No password reset, account creation, auth-policy change, cookie/token export or Git write occurred. Final sidebar evidence is recorded in the 28 December sidebar handover.
+
+
+## Corrective theme restoration — 28 December 2026
+
+Removed the unintended device-dark management navigation override and restored original TROVE tokens/proportions. Preserved identities, semantic icons, existing local analytical dark palettes and all domain contracts. Analytical appearance now persists through the existing panel selectors using a non-sensitive local preference. No API, schema, dataset, calculation, privilege or deployment change. This supersedes earlier sidebar dark-mode acceptance claims. [Evidence and verification](testing/THEME_RESTORATION_20261228.md).
+
+
+## Qualified non-functional verification — 29 December 2026
+
+The complete Word-document reconciliation contains 247 controls across 18 sections: 3 locally verified, 2 implemented/not fully verified, 173 partial, 2 not implemented, 36 blocked and 31 justified not applicable. These are whole-control classifications, not an absence of existing JWT/ownership protections. Password minimum is eight; hosted enforcement, current database policies/grants, MFA/BFF/revocation, real malware scanning and operational restore/alerts remain gated. See security/FINAL_SECURITY_VERIFICATION.md and testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md.
+
+
+## Non-functional continuation checkpoint — 29 December 2026
+
+Current verified continuation supersedes the initial non-functional handover: enforced production script nonce CSP; optional provider TOTP and recent-AMR account-security actions; actual JWT-policy fixtures; bounded account/reference read coalescing and owner-only media-signing batches; account/input-scoped Python result caching; safe telemetry and actual Npgsql pool observations; fail-closed local clamd adapter with simulated protocol coverage. Media and selected analytical handlers release read-only DB leases before external I/O; upload/mutation transaction boundaries remain unchanged.
+
+The [final handover](testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md), [96-point ledger](testing/NON_FUNCTIONAL_96_POINT_ACCEPTANCE_LEDGER.md), [247-control matrix](security/SECURITY_CONTROL_COMPLIANCE_MATRIX.csv), [performance measurements](performance/FINAL_PERFORMANCE_BENCHMARKS.md) and [read-only database audit](database/NON_FUNCTIONAL_READONLY_AUDIT_20261229.md) distinguish evidence from incomplete coverage. The explicit password minimum is8characters; existing login unchanged. No Git writes, migrations, provider settings, new payments, genuine record deletion or BFF activation. Production approval is not granted.
+
+## Current security checkpoint - 30 December 2026
+
+The latest A-M handover supersedes stale TLS/BFF/test/count statements above. Ledger A23complete/71partial/2blocked; Word Ledger B5verified/2unverified/174partial/35blocked/31N/A.415 Python tests,433 anonymous protected-endpoint checks,3 genuine existing-account BFF cases,50 isolated BFF assertions and61 isolated revocation decisions pass. Actual category guard owner/mode/query checks pass. Prospective minimum remains8Unicode code points/72UTF8 bytes; existing login/provider settings/factors unchanged.
+
+Restricted VerifyFull succeeds with the official CA in isolation; normal Require policy unchanged. Existing private business Data API exposure is denied, while90 backend-private tables without RLS remain a defense-in-depth gap. Real AV absent; global BFF/revocation, recovery and external alerts not activated. Monitoring uses actual Npgsql metrics and safe code identifiers; no raw SQL/secret/exception message output. See testing/NON_FUNCTIONAL_LEAD_ACTIONS.md for only the genuine lead gates and security/FINAL_SECURITY_VERIFICATION.md for dependency and verification qualifications.
+
+
+## Configuration 01 transport correction - 30 December 2026
+
+This supersedes the earlier normal Require policy statement: local API now uses verified VerifyFull and the downloaded official CA. Both native wrong-CA and wrong-hostname rejection pass. Actual backend segment remains ssl=false; no hosted enforcement change or end-to-end TLS claim. Protected DPAPI rollback and owner/SYSTEM trust-anchor DACLs remain external. Whole-point/control classifications unchanged.
+
+
+## Configuration 03 security preservation - 30 December 2026
+
+MCP maintenance owner access restored; restricted runtime still cannot act as owner/read migration history. No DDL, role expansion, migration entry, provider/password/SSL-enforcement change or genuine business write. Exact duplicate preflight passes; concurrent execution/history procedure requires lead section6 approval. Auth decisions supplied by lead (8/OTP600/TOTP enabled, retained rate/session settings, CAPTCHA deferred, leaked-password unavailable) are recorded as reported, with genuine factor acceptance pending. [Current handover](database/CONFIGURATION_03_INDEXING_HANDOVER.md).
+
+
+## Configurations 04/05 current authentication checkpoint - 30 December 2026
+
+Supersedes earlier local plaintext-demo-credential gaps: community/professional/HAVEN now share the established external CurrentUserDPAPI store, owner/SYSTEM ACLs, private Node/Python/C# adapters and no plaintext fallback. Genuine3account/10workspace acceptance preceded password-field retirement; same passwords/identities preserved. Public Auth settings/normal SDK confirm auto-confirm, provider flags and3600second issued JWTs; other supplied hosted settings remain lead-reported. MFA/Google/recovery mutation acceptance is not inferred from fixtures or enabled flags. Duplicate-index removal deferred, no DDL/history repair. See security/CONFIGURATION_04_AUTHENTICATION_VERIFICATION.md and security/CONFIGURATION_05_LOCAL_CREDENTIAL_PROTECTION.md.
+
+
+## Configuration06 backup/recovery preparation - 30 December 2026
+
+Configuration06 uses read-only metadata/aggregates only:130app/ref tables,420indexes,83hosted migrations,8buckets/203objects; no records/object paths or secrets exported.11synthetic SQLite recovery tests pass, not Supabase acceptance. Exact destination/encryption/sensitive export/isolated target gates remain; no role/provider/schema/security configuration changed. Current services preserved healthy.

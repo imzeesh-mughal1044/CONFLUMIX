@@ -1,11 +1,12 @@
+const __demoCredentialProtection=require('../local-demo-credentials.cjs');
 /* Read-only live acceptance plus clearly labelled isolated response fixtures.
    Fixtures are intercepted in this closed browser context only; no production
    event, business, financial or historical data is written. */
 const fs=require('node:fs'),path=require('node:path');
 const {chromium}=require('../../tmp/intelligence-testing/node_modules/playwright');
 const root=path.resolve('.tmp/trove-intelligence');fs.mkdirSync(root,{recursive:true});
-const env=Object.fromEntries(fs.readFileSync('F:/CONFLUMIX-DEMO/.env','utf8').split(/\r?\n/).filter(l=>l&&!l.startsWith('#')&&l.includes('=')).map(l=>[l.slice(0,l.indexOf('=')),l.slice(l.indexOf('=')+1).trim()]));
-const buyer={...env,...JSON.parse(fs.readFileSync('F:/CONFLUMIX-DEMO/relay/credentials.local.json','utf8'))};
+const env=__demoCredentialProtection.loadDemoEnvironment('community');
+const buyer={...env,...__demoCredentialProtection.readDemoCredential('professional')};
 const conversionOnly=process.argv.includes('--conversion-only');const checks=[],errors=[];const check=(name,pass,detail)=>{checks.push({name,pass,detail});fs.writeFileSync(path.join(root,conversionOnly?'conversion-results.json':'supplement-results.json'),JSON.stringify({checks,errors},null,2));};
 async function login(p,a,next){await p.goto(`http://localhost:3000/auth/login?next=${encodeURIComponent(next)}`,{timeout:120000});await p.waitForFunction(()=>{const n=document.querySelector('input[name=email]');return n&&Object.keys(n).some(k=>k.startsWith('__reactProps$'));});await p.locator('input[name=email]').fill(a.DEMO_EMAIL);await p.locator('input[name=password]').fill(a.DEMO_PASSWORD);await p.locator('button[type=submit]').click();await p.waitForURL(`**${next}`,{timeout:90000});}
 (async()=>{const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});try{

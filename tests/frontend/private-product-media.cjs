@@ -1,0 +1,13 @@
+const assert=require('node:assert/strict');const fs=require('node:fs');const ts=require('../../apps/web/node_modules/typescript');
+require.extensions['.ts']=(module,file)=>module._compile(ts.transpileModule(fs.readFileSync(file,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,file);
+const {signedProductMedia}=require('../../apps/web/src/services/private-product-media.ts');
+(async()=>{let checks=0,calls=[],active=0,peak=0;
+const client={storage:{from:bucket=>{assert.equal(bucket,'product-media');return{createSignedUrls:async(paths,ttl)=>{assert.equal(ttl,3600);active++;peak=Math.max(peak,active);calls.push(paths);await Promise.resolve();active--;return{data:paths.map(path=>({path,signedUrl:'https://fixture.invalid/'+path,error:null})),error:null}}}}}};
+const paths=Array.from({length:20},(_,i)=>'owner/'+i);let result=await signedProductMedia(client,[...paths,paths[0]]);assert.equal(calls.length,1);assert.equal(result.size,20);checks+=2;
+calls=[];await signedProductMedia(client,Array.from({length:221},(_,i)=>'owner/'+i));assert.deepEqual(calls.map(x=>x.length),[100,100,21]);assert.equal(peak,1);checks+=2;
+calls=[];await signedProductMedia(client,[]);assert.equal(calls.length,0);checks++;
+await assert.rejects(signedProductMedia(client,['../private']),/bound/);await assert.rejects(signedProductMedia(client,Array.from({length:1001},(_,i)=>''+i)),/bound/);checks+=2;
+const denied={storage:{from:()=>({createSignedUrls:async()=>({data:[{path:'owner/one',error:'denied',signedUrl:''},{path:'foreign/unrequested',error:null,signedUrl:'unexpected'}]})})}};
+result=await signedProductMedia(denied,['owner/one']);assert.equal(result.size,0);checks++;
+console.log(`PASS: ${checks} bounded signed-media batch, owner SDK, TTL, partial denial and request-count assertions; no provider calls.`);
+})().catch(error=>{console.error(error.message);process.exitCode=1});

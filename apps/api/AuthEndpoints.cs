@@ -49,7 +49,7 @@ public static class AuthEndpoints
             }
             catch (InvalidOperationException error) when (IsConfigurationError(error))
             {
-                logger.LogError(error, "Profile synchronization is unavailable because configuration is incomplete.");
+                logger.LogError("Profile synchronization configuration unavailable; category {Category}.",error.GetType().Name);
                 return Results.Problem(
                     statusCode: StatusCodes.Status503ServiceUnavailable,
                     title: "Profile service unavailable",
@@ -58,7 +58,7 @@ public static class AuthEndpoints
             }
             catch (InvalidOperationException error)
             {
-                logger.LogWarning(error, "Profile synchronization rejected the authenticated identity.");
+                logger.LogWarning("Profile synchronization rejected the identity; category {Category}.",error.GetType().Name);
                 return Results.Problem(
                     statusCode: StatusCodes.Status409Conflict,
                     title: "Profile synchronization conflict",
@@ -68,7 +68,6 @@ public static class AuthEndpoints
             catch (PostgresException error)
             {
                 logger.LogError(
-                    error,
                     "Profile lookup failed with PostgreSQL SQLSTATE {SqlState}.",
                     error.SqlState);
                 return Results.Problem(
@@ -79,7 +78,7 @@ public static class AuthEndpoints
             }
             catch (NpgsqlException error)
             {
-                logger.LogError(error, "Profile lookup failed because the database is unavailable.");
+                logger.LogError("Profile database unavailable; category {Category}.",error.GetType().Name);
                 return Results.Problem(
                     statusCode: StatusCodes.Status503ServiceUnavailable,
                     title: "Profile service unavailable",
@@ -88,7 +87,7 @@ public static class AuthEndpoints
             }
             catch (Exception error)
             {
-                logger.LogError(error, "An unexpected error occurred while synchronizing an authenticated profile.");
+                logger.LogError("Profile synchronization failed; category {Category}.",error.GetType().Name);
                 return Results.Problem(
                     statusCode: StatusCodes.Status500InternalServerError,
                     title: "Profile synchronization failed",
@@ -118,7 +117,7 @@ public static class AuthEndpoints
 
             try
             {
-                await using var connection = await dataSource.OpenConnectionAsync(cancellationToken);
+                await using var connection = await dataSource.OpenObservedConnectionAsync(cancellationToken);
                 await using var command = connection.CreateCommand();
                 command.CommandText = "SELECT 1";
                 var result = await command.ExecuteScalarAsync(cancellationToken);
@@ -126,7 +125,7 @@ public static class AuthEndpoints
             }
             catch (NpgsqlException error)
             {
-                logger.LogError(error, "Database health check failed.");
+                logger.LogError("Database health check failed; category {Category}.",error.GetType().Name);
                 return Results.Problem(
                     statusCode: StatusCodes.Status503ServiceUnavailable,
                     title: "Database unavailable",

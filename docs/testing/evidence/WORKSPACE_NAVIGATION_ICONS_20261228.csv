@@ -1,0 +1,101 @@
+workspace,function,href,before,after
+trove,Dashboard,/dashboard,user,dashboard
+trove,TROVE Seller Overview,/dashboard/new-products,shop,shop
+trove,Create a TROVE Listing,/new-products/sell/new,plus,packagePlus
+trove,Manage TROVE Listings,/dashboard/new-products/products,package,boxes
+trove,Import & Export,/dashboard/new-products/import-export,arrow,spreadsheet
+trove,TROVE Orders,/dashboard/new-products/orders,package,bag
+trove,Customer Feedback,/dashboard/new-products/reviews,heart,feedback
+trove,Returns & Insights,/dashboard/new-products/returns,heart,undo
+trove,Manage Contributions,/dashboard/new-products/haven,heart,handHeart
+trove,Promotions,/dashboard/new-products/promotions,spark,megaphone
+trove,TROVE Analytics,/dashboard/new-products/analytics,spark,chart
+trove,Audience & Engagement,/dashboard/new-products/analytics?section=audience,arrow,users
+trove,Bulk Operations,/dashboard/new-products/bulk-preview,arrow,layers
+trove,Operation History,/dashboard/new-products/activity,arrow,history
+trove,TROVE Shop Sections,/dashboard/new-products/sections,package,layout
+trove,Shipping & Fulfillment,/dashboard/new-products/shipping,arrow,truck
+trove,Store / Profile Settings,/dashboard/seller-center/setup,user,cog
+trove,Category & Attribute Settings,/dashboard/seller-center/new-products/categories,package,network
+relay,Dashboard,/dashboard,user,dashboard
+relay,RELAY Seller Overview,/dashboard/reuse,shop,shop
+relay,Create a RELAY Listing,/reuse/sell/new,plus,packagePlus
+relay,Manage RELAY Listings,/dashboard/reuse/listings,package,boxes
+relay,Incoming Offers,/dashboard/reuse/offers,package,handshake
+relay,RELAY Orders,/dashboard/reuse/orders,package,bag
+relay,Reservations,/dashboard/reuse/reservations,heart,calendarClock
+relay,Returns and Cancellations,/dashboard/reuse/returns,arrow,undo
+relay,Customer Feedback,/dashboard/reuse/reviews,heart,feedback
+relay,Manage Contributions,/dashboard/reuse/haven,heart,handHeart
+relay,Seller Analytics,/dashboard/reuse/analytics,spark,chart
+relay,Reuse Insights,/insights/reuse,arrow,lightbulb
+relay,Categories & Attributes,/dashboard/seller-center/reuse/categories,package,network
+relay,Shipping & Fulfillment,/dashboard/reuse/shipping,arrow,truck
+relay,Store Settings,/dashboard/reuse#reuse-shop-configuration,user,cog
+publisher,Overview,/dashboard/tasks/publisher,arrow,dashboard
+publisher,Publisher Profile,/dashboard/tasks/publisher/profile,user,user
+publisher,Post a Task,/tasks/new,package,clipboardPlus
+publisher,Manage Tasks,/dashboard/tasks/posted,package,clipboard
+publisher,Received Proposals,/dashboard/tasks/posted?view=proposals,arrow,fileUser
+publisher,Active Assignments,/dashboard/tasks/posted?view=active,arrow,briefcase
+publisher,Task History,/dashboard/tasks/posted?status=completed,package,listChecks
+publisher,Voluntary Contributions,/dashboard/tasks/publisher/haven,arrow,handHeart
+publisher,Audience & Engagement,/dashboard/tasks/publisher/analytics?section=audience,arrow,users
+publisher,Task Intelligence,/dashboard/tasks/publisher/analytics?section=performance,package,chart
+publisher,Existing Task Reports,/dashboard/tasks/posted#publisher-analytics,package,table
+publisher,Reviews and Feedback,/dashboard/tasks/publisher/reviews,arrow,feedback
+solver,Overview,/dashboard/tasks/solver,arrow,dashboard
+solver,Solver Profile,/dashboard/tasks/solver/profile,user,user
+solver,Skills and Portfolio,/dashboard/tasks/solver/profile#professional-details,arrow,graduation
+solver,Browse Tasks,/tasks/browse,package,search
+solver,My Proposals,/dashboard/tasks/proposals,arrow,fileUser
+solver,Pending Price Confirmations,/dashboard/tasks/proposals?status=pending_confirmation,arrow,fileClock
+solver,Active Work,/dashboard/tasks/proposals?status=accepted,arrow,briefcase
+solver,Work History,/dashboard/tasks/proposals?status=completed,arrow,listChecks
+solver,Voluntary Contributions,/dashboard/tasks/solver/haven,arrow,handHeart
+solver,Opportunity Intelligence,/dashboard/tasks/solver/analytics?section=opportunities,arrow,chart
+solver,Personal Performance,/dashboard/tasks/solver/analytics?section=proposals,arrow,gauge
+solver,Existing Proposal Reports,/dashboard/tasks/proposals#proposal-analytics,arrow,table
+solver,My Reputation,/dashboard/tasks/solver/reviews,arrow,badgeStar
+organization,Overview,/dashboard/donations,shop,dashboard
+organization,Organization Profile,/dashboard/donations/profile,user,building
+organization,Publish Need,/donations/needs/new,plus,listPlus
+organization,Manage Needs,/dashboard/donations/needs,package,listTree
+organization,Matched Listings,/dashboard/donations/matching,search,packageSearch
+organization,Contributions,/dashboard/donations/contributions,heart,handHeart
+organization,Claims and Allocation,/dashboard/donations/claims,package,workflow
+organization,Handover and Delivery,/dashboard/donations/handovers,arrow,truck
+organization,Analytics,/dashboard/donations/analytics,spark,chart
+organization,Reach & Engagement,/dashboard/donations/analytics?section=audience,search,users
+organization,History,/dashboard/donations/history,bell,history
+trove,Notifications,/account/notifications,bell,bell
+trove,View TROVE Storefront,/stores/[storeId],shop,storefront
+trove,Return to TROVE,/new-products,none,compass
+trove,Add Another Marketplace,/become-a-seller,plus,appPlus
+trove,Return to Marketplace,/marketplace,arrow,globe
+relay,Notifications,/account/notifications,bell,bell
+relay,Return to RELAY,/reuse,none,compass
+relay,Add Another Marketplace,/become-a-seller,plus,appPlus
+relay,Return to Marketplace,/marketplace,arrow,globe
+publisher,Solver Studio,/dashboard/tasks/solver,arrow,swap
+publisher,FORGE marketplace,/tasks,none,compass
+solver,Publisher Studio,/dashboard/tasks/publisher,arrow,swap
+solver,FORGE marketplace,/tasks,none,compass
+organization,Back to HAVEN,/donations,arrow,compass
+community,Listing Engagement,/account/reuse/listings/analytics,none,chart
+community,HAVEN Contributions,/account/reuse/listings/haven,none,handHeart
+community,Explore Community,/reuse/community,none,compass
+community,Post an Item,/account/reuse/listings/new,none,packagePlus
+haven-resource,My contributions,/account/donations/contributions,none,handHeart
+haven-resource,Physical donations,/account/donations/contributions?tab=physical,none,packageCheck
+haven-resource,Matching opportunities,/account/donations/contributions?tab=matched,none,packageSearch
+haven-resource,Bulk management,/dashboard/donations/bulk,none,layers
+haven-resource,Import / Export,/dashboard/donations/import-export,none,spreadsheet
+haven-contributor,Matched HAVEN Needs,?tab=matched,none,packageSearch
+haven-contributor,Physical Donations,?tab=physical,none,handHeart
+haven-contributor,Sponsored Purchases,?tab=sponsorships,none,gift
+haven-contributor,Voluntary Financial Contributions,?tab=financial,none,wallet
+haven-contributor,Handover and Delivery,?tab=handovers,none,truck
+haven-contributor,Impact Analytics,?tab=analytics,none,chart
+haven-contributor,Contribution History,?tab=history,none,history
+haven-contributor,Support a Need,?tab=contribute,none,heartPlus

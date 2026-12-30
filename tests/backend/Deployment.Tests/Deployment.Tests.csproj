@@ -4,6 +4,7 @@
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <PackageReference Include="Npgsql" Version="10.0.0" />
     <Compile Include="../../../apps/api/ProductionDeployment.cs" Link="ProductionDeployment.cs" />
+    <Compile Include="../../../apps/api/AnalyticsContextHandler.cs" Link="AnalyticsContextHandler.cs" />
     <Using Include="Microsoft.Extensions.Configuration" />
     <Using Include="Microsoft.Extensions.Hosting" />
   </ItemGroup>

@@ -2,6 +2,7 @@
 import {engagementAttributes} from "@/services/engagement-tracking";
 
 import Image from "next/image";
+import { canOptimizePublicMedia } from "@/lib/public-media-optimization";
 import {useState} from "react";
 import {SaveItemButton} from "@/components/account/save-item-button";
 import Link from "next/link";
@@ -25,7 +26,7 @@ export function ListingCard({ item }: { item: MarketplaceListing; onOpen?: (item
  const href=item.href;
  if(!href)return null;
  return <article {...engagementAttributes(item.mode==="new-products"?"product":item.mode==="reuse"?"reuse_listing":item.mode==="tasks"?"task":item.kind==="need"?"need":"resource",item.id,href)} className={`listing-card listing-card--${item.mode}`}>
-  <Link href={href} className={`listing-visual visual--${item.visual}`} aria-label={item.title}>{item.image&&failedSource!==item.image?<Image src={item.image} alt={item.title} fill unoptimized onError={()=>setFailedSource(item.image??null)} sizes="(max-width:767px) 50vw,25vw"/>:<><span aria-hidden="true">{item.category.slice(0,1)}</span><small>{modeMeta[item.mode].short}</small></>}</Link>
+  <Link href={href} className={`listing-visual visual--${item.visual}`} aria-label={item.title}>{item.image&&failedSource!==item.image?<Image src={item.image} alt={item.title} fill unoptimized={!canOptimizePublicMedia(item.image)} onError={()=>setFailedSource(item.image??null)} sizes="(max-width:767px) 50vw,25vw"/>:<><span aria-hidden="true">{item.category.slice(0,1)}</span><small>{modeMeta[item.mode].short}</small></>}</Link>
   <div className="listing-card__body"><div className="listing-card__top"><span className="mode-badge">{modeMeta[item.mode].short}</span><span className="listing-status">{item.status.replaceAll("_"," ")}</span></div>
    <h3><Link href={href}>{item.title}</Link></h3><p className="listing-primary">{primaryMeta(item)}</p>
    {item.mode!=="donations"&&!item.hasVariants&&item.availableQuantity!=null&&<p>{item.availableQuantity>0?`${item.availableQuantity} available`:"Out of stock"}</p>}

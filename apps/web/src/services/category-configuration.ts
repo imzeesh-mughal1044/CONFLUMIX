@@ -39,6 +39,8 @@ async function request<T>(mode: "trove" | "reuse", path = "", init: RequestInit 
 }
 
 export const getCategoryConfiguration = (mode: "trove" | "reuse" = "trove") => request<CategoryConfigurationResponse>(mode);
+export const getCategoryConfigurationStatus = (mode: "trove" | "reuse" = "trove") =>
+  request<{configuration:Pick<CategoryConfigurationResponse["configuration"],"version"|"completedAt">}>(mode,"/status");
 export const getEffectiveReuseAttributes = (categoryId: string) =>
   request<CategoryAttribute[]>("reuse", `/effective/${encodeURIComponent(categoryId)}`);
 

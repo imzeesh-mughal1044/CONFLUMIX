@@ -1,3 +1,4 @@
+import { forgeReferenceData } from "./forge-reference-data";
 import type {TypedValue} from "@/components/system/dynamic-attribute-fields";
 import type {CategoryAttribute} from "@/types/category-configuration";
 import { getAuthClient } from "@/lib/auth";
@@ -69,9 +70,9 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 
 export { request as taskRequest };
 
-export function getForgeTaskCategories() { return request<ForgeReferenceOption[]>("/api/tasks/categories"); }
+export function getForgeTaskCategories() { return forgeReferenceData<ForgeReferenceOption[]>("categories"); }
 export function getForgeTaskSkillSupport() { return request<{customSkills:boolean}>("/api/tasks/skill-entry"); }
-export function getForgeSkills() { return request<ForgeReferenceOption[]>("/api/tasks/skills"); }
+export function getForgeSkills() { return forgeReferenceData<ForgeReferenceOption[]>("skills"); }
 export function createForgeTask(input: ForgeTaskWrite) {
   return request<PersistedForgeTask>("/api/tasks", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(input) });
 }

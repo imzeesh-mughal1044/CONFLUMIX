@@ -8,7 +8,7 @@ from conflumix_demo import Client, ApiError
 
 def main():
  a=Client();a.api_base=os.environ.get('CONFLUMIX_API_BASE','http://localhost:5000');a.login()
- credentials=json.loads((Path(os.environ['CONFLUMIX_DEMO_DIR'])/'relay/credentials.local.json').read_text())
+ credentials=__import__("conflumix_demo").load_demo_credentials("professional")
  b=Client(env={**a.env,**credentials});b.api_base=a.api_base;b.login()
  ids=[f'a1a10000-0000-4000-8000-{n:012d}' for n in range(1,4)]
  def call(c,p,body=None): return c.api_ok('/api/notifications'+p,method='POST' if body is not None else 'GET',json_body=body)

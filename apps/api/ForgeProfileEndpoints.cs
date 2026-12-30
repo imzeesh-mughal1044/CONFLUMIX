@@ -25,7 +25,7 @@ public static class ForgeProfileEndpoints
     {
         if(role is not ("publisher" or "solver"))return Results.NotFound();
         var p=await Identity(user,profiles,ct);if(p is null)return Results.Unauthorized();if(db.DataSource is null)return Results.StatusCode(503);
-        await using var c=await db.DataSource.OpenConnectionAsync(ct);await using var q=c.CreateCommand();
+        await using var c=await db.DataSource.OpenObservedConnectionAsync(ct);await using var q=c.CreateCommand();
         q.CommandText="""
             WITH tasks AS (SELECT t.* FROM app.task t WHERE (@publisher AND t.owner_user_id=@id) OR (NOT @publisher AND EXISTS(SELECT 1 FROM app.task_proposal p WHERE p.task_id=t.id AND p.solver_user_id=@id))),
             proposals AS (SELECT p.* FROM app.task_proposal p JOIN tasks t ON t.id=p.task_id WHERE @publisher OR p.solver_user_id=@id),
@@ -69,7 +69,7 @@ public static class ForgeProfileEndpoints
     private static async Task<IResult> Read(ClaimsPrincipal user,ProfileStore profiles,ConflumixDatabase db,CancellationToken ct)
     {
         var p=await Identity(user,profiles,ct);if(p is null)return Results.Unauthorized();if(db.DataSource is null)return Results.StatusCode(503);
-        await using var c=await db.DataSource.OpenConnectionAsync(ct);
+        await using var c=await db.DataSource.OpenObservedConnectionAsync(ct);
         await using var q=c.CreateCommand();q.CommandText="""
             SELECT jsonb_build_object('accountId',p.user_id,'email',u.email,'fullName',p.full_name,'phone',p.phone,'city',p.city,
               'hasPhoto',EXISTS(SELECT 1 FROM app.uploaded_asset a WHERE a.id=p.avatar_asset_id AND a.owner_user_id=p.user_id AND a.purpose='profile_avatar' AND a.deleted_at IS NULL),'roles',coalesce((SELECT jsonb_object_agg(f.role,to_jsonb(f)-'user_id') FROM app.forge_role_profile f WHERE f.user_id=p.user_id),'{}'::jsonb))::text
@@ -100,7 +100,7 @@ public static class ForgeProfileEndpoints
             if(categories.Length+customCategories.Length==0||skills.Length+customSkills.Length==0)E("skills","Choose working categories and declared skills.");
         }
         if(errors.Count>0)return Results.ValidationProblem(errors);
-        await using var c=await db.DataSource.OpenConnectionAsync(ct);await using var tx=await c.BeginTransactionAsync(ct);
+        await using var c=await db.DataSource.OpenObservedConnectionAsync(ct);await using var tx=await c.BeginTransactionAsync(ct);
         if(await GeographicSelection.Validate(c,tx,input.LocationId,ct) is {} geoError)return Results.ValidationProblem(new Dictionary<string,string[]>{{"locationId",[geoError]}});
         await using(var gate=c.CreateCommand()){
             gate.Transaction=tx;gate.CommandText="SELECT avatar_asset_id FROM app.user_profile WHERE user_id=@id FOR UPDATE;";gate.Parameters.AddWithValue("id",p.AccountId);
@@ -138,7 +138,7 @@ public static class ForgeProfileEndpoints
         request.Content=new ByteArrayContent(bytes);request.Content.Headers.ContentType=new MediaTypeHeaderValue(mime);
         using var http=new HttpClient();using var response=await http.SendAsync(request,ct);if(!response.IsSuccessStatusCode)return Results.Problem(statusCode:503,title:"Photograph upload failed");
         try {
-            await using var c=await db.DataSource.OpenConnectionAsync(ct);await using var tx=await c.BeginTransactionAsync(ct);await using var q=c.CreateCommand();q.Transaction=tx;
+            await using var c=await db.DataSource.OpenObservedConnectionAsync(ct);await using var tx=await c.BeginTransactionAsync(ct);await using var q=c.CreateCommand();q.Transaction=tx;
             q.CommandText="INSERT INTO app.uploaded_asset(id,owner_user_id,purpose,bucket,object_path,original_filename,mime_type,byte_size,visibility) VALUES(@id,@owner,'profile_avatar','forge-profile-media',@path,'profile-photo',@mime,@size,'private'); UPDATE app.user_profile SET avatar_asset_id=@id,updated_at=now() WHERE user_id=@owner;";
             q.Parameters.AddWithValue("id",id);q.Parameters.AddWithValue("owner",p.AccountId);q.Parameters.AddWithValue("path",path);q.Parameters.AddWithValue("mime",mime);q.Parameters.AddWithValue("size",file.Length);await q.ExecuteNonQueryAsync(ct);await tx.CommitAsync(ct);
             return Results.Ok(new {hasPhoto=true});
@@ -146,23 +146,25 @@ public static class ForgeProfileEndpoints
             using var cleanup=ForgePrivateStorage.CreateRequest(config,HttpMethod.Delete,path,context.Request.Headers.Authorization.ToString(),"forge-profile-media");if(cleanup is not null)await http.SendAsync(cleanup,CancellationToken.None);throw;
         }
     }
-    private static async Task<IResult> DownloadPhoto(Guid accountId,HttpContext context,ClaimsPrincipal user,ProfileStore profiles,ConflumixDatabase db,IConfiguration config,CancellationToken ct)
+    private static async Task<IResult> DownloadPhoto(Guid accountId,HttpContext context,ClaimsPrincipal user,ProfileStore profiles,ConflumixDatabase db,IConfiguration config,IHttpClientFactory clients,CancellationToken ct)
     {
         var p=await Identity(user,profiles,ct);if(p is null)return Results.Unauthorized();if(db.DataSource is null)return Results.StatusCode(503);
-        await using var c=await db.DataSource.OpenConnectionAsync(ct);await using var q=c.CreateCommand();q.CommandText="""
+        string path,mime;
+        await using(var c=await db.DataSource.OpenObservedConnectionAsync(ct)){await using var q=c.CreateCommand();q.CommandText="""
             SELECT a.object_path,a.mime_type FROM app.user_profile u JOIN app.uploaded_asset a ON a.id=u.avatar_asset_id
             WHERE u.user_id=@id AND a.deleted_at IS NULL AND a.bucket='forge-profile-media' AND
             (@id=@viewer OR EXISTS(SELECT 1 FROM app.task_proposal p JOIN app.task t ON t.id=p.task_id WHERE p.solver_user_id=@id AND t.owner_user_id=@viewer)
              OR EXISTS(SELECT 1 FROM app.task_assignment a WHERE (a.owner_user_id=@id AND a.solver_user_id=@viewer) OR (a.solver_user_id=@id AND a.owner_user_id=@viewer)));
             """;q.Parameters.AddWithValue("id",accountId);q.Parameters.AddWithValue("viewer",p.AccountId);
-        string path,mime;await using(var r=await q.ExecuteReaderAsync(ct)){if(!await r.ReadAsync(ct))return Results.NotFound();path=r.GetString(0);mime=r.GetString(1);}
+        await using(var r=await q.ExecuteReaderAsync(ct)){if(!await r.ReadAsync(ct))return Results.NotFound();path=r.GetString(0);mime=r.GetString(1);}
+        }
         using var request=ForgePrivateStorage.CreateRequest(config,HttpMethod.Get,path,null,"forge-profile-media");if(request is null)return Results.StatusCode(503);
-        using var http=new HttpClient();return await ForgePrivateStorage.DownloadAsync(http,request,mime,"profile-photo",context,ct);
+        return await ForgePrivateStorage.DownloadAsync(clients.CreateClient(),request,mime,"profile-photo",context,ct);
     }
     private static async Task<IResult> Professional(Guid proposalId,ClaimsPrincipal user,ProfileStore profiles,ConflumixDatabase db,CancellationToken ct)
     {
         var p=await Identity(user,profiles,ct);if(p is null)return Results.Unauthorized();if(db.DataSource is null)return Results.StatusCode(503);
-        await using var c=await db.DataSource.OpenConnectionAsync(ct);await using var q=c.CreateCommand();
+        await using var c=await db.DataSource.OpenObservedConnectionAsync(ct);await using var q=c.CreateCommand();
         q.CommandText=$$"""
             WITH solver_feedback AS (SELECT r.* FROM app.review r JOIN app.task_assignment a ON a.task_id=r.task_id
               AND a.status='completed' AND r.subject_user_id=a.solver_user_id AND r.author_user_id=a.owner_user_id)
