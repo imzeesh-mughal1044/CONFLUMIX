@@ -393,3 +393,7 @@ Index selection/evaluation complete; lead deferred removal, preserve both indexe
 ## Configuration06 backup/recovery preparation - 30 December 2026
 
 Configuration06 recovery preparation is documented in docs/security/CONFIGURATION_06_BACKUP_AND_RECOVERY.md. Do not treat11synthetic SQLite tests or metadata inventory as operational recovery. No genuine export before lead approval of exact external destination, encryption and sensitive scope; never restore over shared hosted DB. Five hosted/local migration timestamp mappings remain unrepaired; preserve all83hosted entries and deferred indexes. Current DPAPI files are not portable machine recovery.
+
+## Security hardening merge resolution - 30 December2026
+
+Security hardening/main merge resolved through working-tree edits only;26index conflicts await lead staging. Preserve combined incoming marketplace intelligence and current security/UX/DPAPI/VerifyFull/pool4/backup work. See docs/testing/SECURITY_HARDENING_MERGE_RESOLUTION.md; no Git write or DB mutation authorized by resolution.

@@ -668,3 +668,7 @@ TROVE DS-02, RELAY DS-03, FORGE DS-04 and HAVEN DS-05 retain existing immutable 
 ## Configuration06 backup/recovery preparation - 30 December 2026
 
 Configuration06 recovery preserves four-mode source records, engagement history, cohorts/windows/denominators and Python method/source versions.11synthetic invariants include simple descriptive reproducibility; no genuine analytical source export or complete Python marketplace formula recovery acceptance. Full isolated comparison needs approved backup/target.
+
+## Security hardening merge resolution - 30 December2026
+
+Security merge retains TROVE, professional/community RELAY, FORGE and HAVEN natural-grain sources/statistical formulas.416Python fixtures pass; read-only live owner/private-scope checks and independent current FORGE cohort36replace obsolete fixture-size assumptions without changing genuine data. See ../testing/SECURITY_HARDENING_MERGE_RESOLUTION.md.

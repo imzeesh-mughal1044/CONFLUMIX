@@ -1451,3 +1451,9 @@ Lead deferred index removal: both definitions/83history entries retained, no DDL
 ## Configuration06 backup/recovery preparation - 30 December 2026
 
 Configuration06 completed authorized preparation only. Read-only MCP catalog/aggregates,83hosted/83local SQL counts with five timestamp mismatches,8buckets/203objects/22339800declared bytes and zero Vault secrets.11synthetic SQLite restore/integrity checks pass. No genuine backup/restore/install/provider/Git/business operation. Existing3000/5000/8000health200; no restart. Single lead procedure covers exact encrypted destination/scope/key custody/isolated target/off-machine retention/drill.96/247 classifications unchanged.
+
+## Security hardening merge resolution - 30 December2026
+
+Resolved26security-hardening/main working-tree conflicts with both valid implementations preserved; index staging/merge completion left to lead. Removed one duplicate automatically merged shared FastAPI registration, corrected historical read-only fixture population assumptions through independent SQL/authorized API baselines, preserved all DPAPI/no-secret handling. Builds/regressions/current health and exact manual Git commands: docs/testing/SECURITY_HARDENING_MERGE_RESOLUTION.md. No DDL/migration/history/role/provider/Git write or Configuration07 work.
+
+Final merge verification qualification: all4isolated analytical browser cases7checks each pass, but genuine owner HAVEN matching remains503 because its observed evaluation age224seconds exceeds the existing120second freshness policy; needs200and health200remain. Both branches preserve matching logic except telemetry. No evaluation write/freshness weakening; source review ready, full operational sign-off not ready. See merge report final limitation.

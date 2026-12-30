@@ -721,3 +721,7 @@ New scripts/Conflumix.LocalCredentials.psm1, Read-ConflumixDemoCredential.ps1 an
 ## Configuration06 backup/recovery preparation - 30 December 2026
 
 Added docs/security/CONFIGURATION_06_BACKUP_AND_RECOVERY.md and sanitized evidence JSON; tests/backend/backup_recovery_synthetic.py exercises11synthetic recovery invariants. No runtime architecture/schema change or genuine backup. Existing source/secret/Storage recovery remain separate gated components.
+
+## Security hardening merge resolution - 30 December2026
+
+Security merge retains existing architecture; adds sanitized merge inventory/report and tests/frontend/security-merge-acceptance.cjs. Removed one identical duplicate analytics route, added registered-route uniqueness regression, retained all four marketplace contracts. See testing/SECURITY_HARDENING_MERGE_RESOLUTION.md.

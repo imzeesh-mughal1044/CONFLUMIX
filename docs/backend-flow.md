@@ -709,3 +709,7 @@ ASP.NET JWT/ownership rules, restricted VerifyFull/session5432/pool4, Next verif
 ## Configuration06 backup/recovery preparation - 30 December 2026
 
 Configuration06 changes no backend routes/roles/pool/TLS. Future recovery separates DB/Auth/Storage bytes/history/config and retains restricted privileges, VerifyFull/pool4 and disabled lifecycle writes.11SQLite synthetic checks do not prove native PostgreSQL/RLS/managed-service restoration.
+
+## Security hardening merge resolution - 30 December2026
+
+Merge preserves incoming FORGE/HAVEN/publisher SQL/contracts and observed connection telemetry; normal restricted VerifyFull/pool4 and private Python boundaries retained. Removed identical duplicate shared analytical route only; no formulas/schema/roles/lifecycle activation. See testing/SECURITY_HARDENING_MERGE_RESOLUTION.md.

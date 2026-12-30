@@ -2,7 +2,7 @@
 // never save cookies, storage state, request headers, passwords or signed media URLs.
 const assert=require('node:assert/strict');
 const {fs,path,chromium,login}=require('./relay-resale-browser.cjs');
-const output=path.resolve('.tmp/theme-restoration/workspaces');fs.mkdirSync(output,{recursive:true});
+const output=path.resolve(process.env.CONFLUMIX_WORKSPACE_EVIDENCE||'.tmp/theme-restoration/workspaces');fs.mkdirSync(output,{recursive:true});
 const cases={community:[['trove','/dashboard/new-products'],['publisher','/dashboard/tasks/publisher'],['community','/account/reuse/listings']],professional:[['relay','/dashboard/reuse'],['solver','/dashboard/tasks/solver'],['resource','/account/donations'],['contributor','/account/donations/contributions']]};
 const only=process.argv.find(x=>x.startsWith('--only='))?.slice(7);
 cases.haven=[['organization','/dashboard/donations']];

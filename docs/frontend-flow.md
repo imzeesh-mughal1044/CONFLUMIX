@@ -832,3 +832,7 @@ Existing normal browser-to-API/JWT/Supabase flow remains; no global BFF rewrite 
 ## Configuration06 backup/recovery preparation - 30 December 2026
 
 Configuration06 changes no UI/authentication/marketplace flow. Recovery must preserve existing callbacks/UUID ownership/private media and independently restore approved frontend configuration. No cookie/session export or source-theme change; isolated acceptance remains future work.
+
+## Security hardening merge resolution - 30 December2026
+
+Merge preserves incoming HAVEN/FORGE analytical navigation alongside persistent analytical appearance, deferred organization charts, workspace identity and keyboard/mobile drawer behavior. No shared CSS redesign or API contract change. Genuine read-only sidebar and production-CSP acceptance is in testing/SECURITY_HARDENING_MERGE_RESOLUTION.md.

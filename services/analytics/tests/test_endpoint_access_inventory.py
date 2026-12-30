@@ -10,6 +10,12 @@ from src.access import AnalyticsAccess
 from src.main import app
 
 
+def test_registered_route_methods_are_unique():
+    registered = [(route.path, method) for route in app.routes
+                  for method in (getattr(route, "methods", None) or ())]
+    assert len(registered) == len(set(registered)), "Duplicate analytical route registration"
+
+
 def test_complete_registered_route_access_inventory(monkeypatch):
     monkeypatch.setenv("CONFLUMIX_ENVIRONMENT", "production")
     monkeypatch.setenv("ANALYTICS_API_KEY", "isolated-endpoint-fixture-key-32-bytes")

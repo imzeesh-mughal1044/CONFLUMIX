@@ -658,3 +658,9 @@ Index removal deferred; both indexes/all83migration entries preserved. Services 
 Configuration06 preparation completed: bounded MCP sanitized catalogue/roles/grants/migration/storage counts and11synthetic SQLite recovery tests. No real export/restore, installation or encryption activation. Actual entitlement/usable restore points unknown; five hosted/local timestamp mismatches retained. Exact destination/encryption/export scope, isolated target and off-machine custody/drill require the consolidated lead procedure. Ledger totals unchanged.
 
 See [Configuration06](CONFIGURATION_06_BACKUP_AND_RECOVERY.md).
+
+## Security hardening merge resolution - 30 December2026
+
+Security hardening merge preserves nonce CSP, password/MFA boundaries, scoped caches, ownership, VerifyFull/pool4 and DPAPI/backup preparation.96/247totals unchanged. Read-only tests and bounded source/compiled secret scans are recorded in ../testing/SECURITY_HARDENING_MERGE_RESOLUTION.md; no production-wide compliance claim.
+
+Final merge acceptance qualification: source conflicts/builds/security checks pass; an independent owner matching GET returns503 under the unchanged120second freshness gate (observed age224seconds). No stale-data bypass or genuine reevaluation write. Full operational sign-off remains withheld;96/247counts unchanged.
