@@ -1,0 +1,736 @@
+{
+  "relations": [
+    {
+      "kind": "v",
+      "owner": "postgres",
+      "effective": {
+        "anon": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false,
+          "schema_usage": false,
+          "column_select": false
+        },
+        "authenticated": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false,
+          "schema_usage": false,
+          "column_select": false
+        },
+        "conflumix_analytics": {
+          "delete": false,
+          "insert": false,
+          "select": true,
+          "update": false,
+          "schema_usage": true,
+          "column_select": true
+        },
+        "conflumix_api_login": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false,
+          "schema_usage": false,
+          "column_select": false
+        }
+      },
+      "definition": " SELECT i.id AS item_id,\n    i.canonical_title,\n    i.origin_mode,\n    i.current_mode,\n    i.current_state,\n    t.sequence,\n    t.source_mode,\n    t.source_type,\n    t.source_id,\n    t.target_mode,\n    t.target_type,\n    t.target_id,\n    t.status AS transition_status,\n    t.confirmed_at,\n    t.created_at AS transition_created_at\n   FROM app.item i\n     LEFT JOIN app.item_transition t ON t.item_id = i.id;",
+      "reloptions": null,
+      "table_name": "v_item_lifecycle",
+      "schema_name": "analytics",
+      "explicit_acl": "{postgres=arwdDxtm/postgres,conflumix_migrator=a*r*w*d*D*x*t*m*/postgres,conflumix_analytics=r/postgres}"
+    },
+    {
+      "kind": "v",
+      "owner": "postgres",
+      "effective": {
+        "anon": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false,
+          "schema_usage": false,
+          "column_select": false
+        },
+        "authenticated": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false,
+          "schema_usage": false,
+          "column_select": false
+        },
+        "conflumix_analytics": {
+          "delete": false,
+          "insert": false,
+          "select": true,
+          "update": false,
+          "schema_usage": true,
+          "column_select": true
+        },
+        "conflumix_api_login": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false,
+          "schema_usage": false,
+          "column_select": false
+        }
+      },
+      "definition": " SELECT pl.id AS listing_id,\n    pl.store_id,\n    pl.seller_profile_id,\n    c.name AS category_name,\n    l.name AS locality_name,\n    pl.status,\n    pl.price,\n    pl.currency,\n    pl.stock_quantity,\n    pl.created_at,\n    pl.published_at\n   FROM app.product_listing pl\n     JOIN ref.category c ON c.id = pl.category_id\n     LEFT JOIN ref.locality l ON l.id = pl.locality_id;",
+      "reloptions": null,
+      "table_name": "v_trove_listing_supply",
+      "schema_name": "analytics",
+      "explicit_acl": "{postgres=arwdDxtm/postgres,conflumix_migrator=a*r*w*d*D*x*t*m*/postgres,conflumix_analytics=r/postgres}"
+    },
+    {
+      "kind": "v",
+      "owner": "postgres",
+      "effective": {
+        "anon": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false,
+          "schema_usage": false,
+          "column_select": false
+        },
+        "authenticated": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false,
+          "schema_usage": false,
+          "column_select": false
+        },
+        "conflumix_analytics": {
+          "delete": false,
+          "insert": false,
+          "select": true,
+          "update": false,
+          "schema_usage": true,
+          "column_select": true
+        },
+        "conflumix_api_login": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false,
+          "schema_usage": false,
+          "column_select": false
+        }
+      },
+      "definition": " SELECT o.id AS order_id,\n    o.reference,\n    o.status,\n    o.currency,\n    o.subtotal,\n    o.discount_total,\n    o.total,\n    o.placed_at,\n    o.completed_at,\n    oi.listing_id,\n    oi.title_snapshot,\n    oi.category_name_snapshot,\n    oi.quantity,\n    oi.unit_price,\n    oi.subtotal AS line_subtotal,\n    COALESCE(oi.original_unit_price, oi.unit_price) AS pre_promotion_unit_price\n   FROM app.sales_order o\n     JOIN app.sales_order_item oi ON oi.order_id = o.id;",
+      "reloptions": null,
+      "table_name": "v_trove_order_activity",
+      "schema_name": "analytics",
+      "explicit_acl": "{postgres=arwdDxtm/postgres,conflumix_migrator=a*r*w*d*D*x*t*m*/postgres,conflumix_analytics=r/postgres}"
+    },
+    {
+      "kind": "v",
+      "owner": "postgres",
+      "effective": {
+        "anon": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false,
+          "schema_usage": false,
+          "column_select": false
+        },
+        "authenticated": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false,
+          "schema_usage": false,
+          "column_select": false
+        },
+        "conflumix_analytics": {
+          "delete": false,
+          "insert": false,
+          "select": true,
+          "update": false,
+          "schema_usage": true,
+          "column_select": true
+        },
+        "conflumix_api_login": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false,
+          "schema_usage": false,
+          "column_select": false
+        }
+      },
+      "definition": " SELECT rr.id AS return_request_id,\n    rr.order_id,\n    oi.listing_id,\n    oi.category_name_snapshot,\n    rr.reason_code,\n    rref.label AS reason_label,\n    rr.quantity,\n    rr.status,\n    rr.requested_at,\n    rr.decided_at\n   FROM app.return_request rr\n     JOIN app.sales_order_item oi ON oi.id = rr.order_item_id\n     JOIN ref.return_reason rref ON rref.code = rr.reason_code;",
+      "reloptions": null,
+      "table_name": "v_trove_return_reasons",
+      "schema_name": "analytics",
+      "explicit_acl": "{postgres=arwdDxtm/postgres,conflumix_migrator=a*r*w*d*D*x*t*m*/postgres,conflumix_analytics=r/postgres}"
+    },
+    {
+      "kind": "v",
+      "owner": "postgres",
+      "effective": {
+        "anon": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false,
+          "schema_usage": false,
+          "column_select": false
+        },
+        "authenticated": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false,
+          "schema_usage": false,
+          "column_select": false
+        },
+        "conflumix_analytics": {
+          "delete": false,
+          "insert": false,
+          "select": true,
+          "update": false,
+          "schema_usage": true,
+          "column_select": true
+        },
+        "conflumix_api_login": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false,
+          "schema_usage": false,
+          "column_select": false
+        }
+      },
+      "definition": " SELECT rl.id AS listing_id,\n    rl.seller_profile_id,\n    c.name AS category_name,\n    l.name AS locality_name,\n    rl.condition,\n    rl.classification,\n    rl.seller_type,\n    rl.status,\n    rl.availability,\n    rl.asking_price,\n    rl.currency,\n    rl.created_at,\n    rl.published_at\n   FROM app.reuse_listing rl\n     JOIN ref.category c ON c.id = rl.category_id\n     LEFT JOIN ref.locality l ON l.id = rl.locality_id;",
+      "reloptions": null,
+      "table_name": "v_reuse_supply",
+      "schema_name": "analytics",
+      "explicit_acl": "{postgres=arwdDxtm/postgres,conflumix_migrator=a*r*w*d*D*x*t*m*/postgres,conflumix_analytics=r/postgres}"
+    },
+    {
+      "kind": "v",
+      "owner": "postgres",
+      "effective": {
+        "anon": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false,
+          "schema_usage": false,
+          "column_select": false
+        },
+        "authenticated": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false,
+          "schema_usage": false,
+          "column_select": false
+        },
+        "conflumix_analytics": {
+          "delete": false,
+          "insert": false,
+          "select": true,
+          "update": false,
+          "schema_usage": true,
+          "column_select": true
+        },
+        "conflumix_api_login": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false,
+          "schema_usage": false,
+          "column_select": false
+        }
+      },
+      "definition": " SELECT rt.id AS transaction_id,\n    rt.reference,\n    rt.listing_id,\n    c.name AS category_name,\n    l.name AS locality_name,\n    rl.condition,\n    rl.classification,\n    rl.seller_type,\n    rt.agreed_price,\n    rt.currency,\n    rt.created_at,\n    rt.completed_at,\n    EXTRACT(epoch FROM rt.completed_at - rl.published_at) / 86400.0 AS days_listed\n   FROM app.reuse_transaction rt\n     JOIN app.reuse_listing rl ON rl.id = rt.listing_id\n     JOIN ref.category c ON c.id = rl.category_id\n     LEFT JOIN ref.locality l ON l.id = rl.locality_id\n  WHERE rt.status = 'completed'::text;",
+      "reloptions": null,
+      "table_name": "v_reuse_completed_transactions",
+      "schema_name": "analytics",
+      "explicit_acl": "{postgres=arwdDxtm/postgres,conflumix_migrator=a*r*w*d*D*x*t*m*/postgres,conflumix_analytics=r/postgres}"
+    },
+    {
+      "kind": "v",
+      "owner": "postgres",
+      "effective": {
+        "anon": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false,
+          "schema_usage": false,
+          "column_select": false
+        },
+        "authenticated": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false,
+          "schema_usage": false,
+          "column_select": false
+        },
+        "conflumix_analytics": {
+          "delete": false,
+          "insert": false,
+          "select": true,
+          "update": false,
+          "schema_usage": true,
+          "column_select": true
+        },
+        "conflumix_api_login": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false,
+          "schema_usage": false,
+          "column_select": false
+        }
+      },
+      "definition": " SELECT n.id AS negotiation_id,\n    n.listing_id,\n    n.status AS negotiation_status,\n    n.created_at AS negotiation_started_at,\n    count(o.id) AS offer_count,\n    max(o.amount) AS highest_offer_amount,\n    min(o.created_at) AS first_offer_at,\n    max(o.created_at) AS last_offer_at\n   FROM app.reuse_negotiation n\n     LEFT JOIN app.reuse_offer o ON o.negotiation_id = n.id\n  GROUP BY n.id;",
+      "reloptions": null,
+      "table_name": "v_reuse_offer_conversion",
+      "schema_name": "analytics",
+      "explicit_acl": "{postgres=arwdDxtm/postgres,conflumix_migrator=a*r*w*d*D*x*t*m*/postgres,conflumix_analytics=r/postgres}"
+    },
+    {
+      "kind": "v",
+      "owner": "postgres",
+      "effective": {
+        "anon": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false,
+          "schema_usage": false,
+          "column_select": false
+        },
+        "authenticated": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false,
+          "schema_usage": false,
+          "column_select": false
+        },
+        "conflumix_analytics": {
+          "delete": false,
+          "insert": false,
+          "select": true,
+          "update": false,
+          "schema_usage": true,
+          "column_select": true
+        },
+        "conflumix_api_login": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false,
+          "schema_usage": false,
+          "column_select": false
+        }
+      },
+      "definition": " SELECT t.id AS task_id,\n    c.name AS category_name,\n    l.name AS locality_name,\n    t.status,\n    t.budget_type,\n    t.budget_amount,\n    t.currency,\n    t.deadline,\n    t.created_at,\n    t.published_at\n   FROM app.task t\n     LEFT JOIN ref.category c ON c.id = t.category_id\n     LEFT JOIN ref.locality l ON l.id = t.locality_id;",
+      "reloptions": null,
+      "table_name": "v_forge_task_demand",
+      "schema_name": "analytics",
+      "explicit_acl": "{postgres=arwdDxtm/postgres,conflumix_migrator=a*r*w*d*D*x*t*m*/postgres,conflumix_analytics=r/postgres}"
+    },
+    {
+      "kind": "v",
+      "owner": "postgres",
+      "effective": {
+        "anon": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false,
+          "schema_usage": false,
+          "column_select": false
+        },
+        "authenticated": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false,
+          "schema_usage": false,
+          "column_select": false
+        },
+        "conflumix_analytics": {
+          "delete": false,
+          "insert": false,
+          "select": true,
+          "update": false,
+          "schema_usage": true,
+          "column_select": true
+        },
+        "conflumix_api_login": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false,
+          "schema_usage": false,
+          "column_select": false
+        }
+      },
+      "definition": " SELECT s.id AS skill_id,\n    s.name AS skill_name,\n    s.group_name,\n    count(ts.task_id) AS task_count,\n    count(DISTINCT t.owner_user_id) AS distinct_owners\n   FROM ref.skill s\n     LEFT JOIN app.task_skill ts ON ts.skill_id = s.id\n     LEFT JOIN app.task t ON t.id = ts.task_id\n  GROUP BY s.id;",
+      "reloptions": null,
+      "table_name": "v_forge_skill_demand",
+      "schema_name": "analytics",
+      "explicit_acl": "{postgres=arwdDxtm/postgres,conflumix_migrator=a*r*w*d*D*x*t*m*/postgres,conflumix_analytics=r/postgres}"
+    },
+    {
+      "kind": "v",
+      "owner": "postgres",
+      "effective": {
+        "anon": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false,
+          "schema_usage": false,
+          "column_select": false
+        },
+        "authenticated": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false,
+          "schema_usage": false,
+          "column_select": false
+        },
+        "conflumix_analytics": {
+          "delete": false,
+          "insert": false,
+          "select": true,
+          "update": false,
+          "schema_usage": true,
+          "column_select": true
+        },
+        "conflumix_api_login": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false,
+          "schema_usage": false,
+          "column_select": false
+        }
+      },
+      "definition": " SELECT p.task_id,\n    p.solver_user_id,\n    p.status,\n    p.proposed_compensation,\n    p.currency,\n    p.submitted_at,\n    p.withdrawn_at,\n    ta.status AS assignment_status,\n    tc.outcome AS completion_outcome,\n    tc.completed_at\n   FROM app.task_proposal p\n     LEFT JOIN app.task_assignment ta ON ta.proposal_id = p.id\n     LEFT JOIN app.task_completion tc ON tc.assignment_id = ta.id;",
+      "reloptions": null,
+      "table_name": "v_forge_proposal_outcomes",
+      "schema_name": "analytics",
+      "explicit_acl": "{postgres=arwdDxtm/postgres,conflumix_migrator=a*r*w*d*D*x*t*m*/postgres,conflumix_analytics=r/postgres}"
+    },
+    {
+      "kind": "v",
+      "owner": "postgres",
+      "effective": {
+        "anon": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false,
+          "schema_usage": false,
+          "column_select": false
+        },
+        "authenticated": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false,
+          "schema_usage": false,
+          "column_select": false
+        },
+        "conflumix_analytics": {
+          "delete": false,
+          "insert": false,
+          "select": true,
+          "update": false,
+          "schema_usage": true,
+          "column_select": true
+        },
+        "conflumix_api_login": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false,
+          "schema_usage": false,
+          "column_select": false
+        }
+      },
+      "definition": " SELECT dr.id AS resource_id,\n    c.name AS category_name,\n    l.name AS locality_name,\n    dr.condition,\n    dr.donor_type,\n    dr.urgency,\n    dr.status,\n    dr.availability,\n    dr.total_quantity,\n    dr.available_quantity,\n    dr.unit,\n    dr.created_at,\n    dr.published_at\n   FROM app.donation_resource dr\n     JOIN ref.category c ON c.id = dr.category_id\n     LEFT JOIN ref.locality l ON l.id = dr.locality_id;",
+      "reloptions": null,
+      "table_name": "v_haven_resource_supply",
+      "schema_name": "analytics",
+      "explicit_acl": "{postgres=arwdDxtm/postgres,conflumix_migrator=a*r*w*d*D*x*t*m*/postgres,conflumix_analytics=r/postgres}"
+    },
+    {
+      "kind": "v",
+      "owner": "postgres",
+      "effective": {
+        "anon": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false,
+          "schema_usage": false,
+          "column_select": false
+        },
+        "authenticated": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false,
+          "schema_usage": false,
+          "column_select": false
+        },
+        "conflumix_analytics": {
+          "delete": false,
+          "insert": false,
+          "select": true,
+          "update": false,
+          "schema_usage": true,
+          "column_select": true
+        },
+        "conflumix_api_login": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false,
+          "schema_usage": false,
+          "column_select": false
+        }
+      },
+      "definition": " SELECT n.id AS need_id,\n    c.name AS category_name,\n    l.name AS locality_name,\n    n.status,\n    n.urgency,\n    n.quantity_required,\n    n.quantity_fulfilled,\n    n.unit,\n    n.needed_by,\n    n.created_at,\n    COALESCE(sum(a.quantity) FILTER (WHERE a.status = 'reserved'::text), 0::numeric) AS reserved_quantity,\n    COALESCE(sum(a.quantity) FILTER (WHERE a.status = 'handed_over'::text), 0::numeric) AS handed_over_quantity\n   FROM app.donation_need n\n     JOIN ref.category c ON c.id = n.category_id\n     LEFT JOIN ref.locality l ON l.id = n.locality_id\n     LEFT JOIN app.donation_allocation a ON a.need_id = n.id\n  GROUP BY n.id, c.name, l.name;",
+      "reloptions": null,
+      "table_name": "v_haven_need_coverage",
+      "schema_name": "analytics",
+      "explicit_acl": "{postgres=arwdDxtm/postgres,conflumix_migrator=a*r*w*d*D*x*t*m*/postgres,conflumix_analytics=r/postgres}"
+    },
+    {
+      "kind": "v",
+      "owner": "postgres",
+      "effective": {
+        "anon": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false,
+          "schema_usage": false,
+          "column_select": false
+        },
+        "authenticated": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false,
+          "schema_usage": false,
+          "column_select": false
+        },
+        "conflumix_analytics": {
+          "delete": false,
+          "insert": false,
+          "select": true,
+          "update": false,
+          "schema_usage": true,
+          "column_select": true
+        },
+        "conflumix_api_login": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false,
+          "schema_usage": false,
+          "column_select": false
+        }
+      },
+      "definition": " SELECT id AS handover_id,\n    resource_id,\n    claim_id,\n    quantity,\n    method,\n    status,\n    created_at,\n    completed_at,\n    EXTRACT(epoch FROM completed_at - created_at) / 3600.0 AS hours_to_completion\n   FROM app.donation_handover h;",
+      "reloptions": null,
+      "table_name": "v_haven_handover_activity",
+      "schema_name": "analytics",
+      "explicit_acl": "{postgres=arwdDxtm/postgres,conflumix_migrator=a*r*w*d*D*x*t*m*/postgres,conflumix_analytics=r/postgres}"
+    },
+    {
+      "kind": "v",
+      "owner": "postgres",
+      "effective": {
+        "anon": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false,
+          "schema_usage": false,
+          "column_select": false
+        },
+        "authenticated": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false,
+          "schema_usage": false,
+          "column_select": false
+        },
+        "conflumix_analytics": {
+          "delete": false,
+          "insert": false,
+          "select": true,
+          "update": false,
+          "schema_usage": true,
+          "column_select": true
+        },
+        "conflumix_api_login": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false,
+          "schema_usage": false,
+          "column_select": false
+        }
+      },
+      "definition": " SELECT date_trunc('day'::text, created_at) AS activity_day,\n    entity_type,\n    action,\n    count(*) AS event_count,\n    count(DISTINCT actor_user_id) AS distinct_actors\n   FROM app.activity_record\n  GROUP BY (date_trunc('day'::text, created_at)), entity_type, action;",
+      "reloptions": null,
+      "table_name": "v_platform_activity_daily",
+      "schema_name": "analytics",
+      "explicit_acl": "{postgres=arwdDxtm/postgres,conflumix_migrator=a*r*w*d*D*x*t*m*/postgres,conflumix_analytics=r/postgres}"
+    },
+    {
+      "kind": "m",
+      "owner": "postgres",
+      "effective": {
+        "anon": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false,
+          "schema_usage": false,
+          "column_select": false
+        },
+        "authenticated": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false,
+          "schema_usage": false,
+          "column_select": false
+        },
+        "conflumix_analytics": {
+          "delete": false,
+          "insert": false,
+          "select": true,
+          "update": false,
+          "schema_usage": true,
+          "column_select": true
+        },
+        "conflumix_api_login": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false,
+          "schema_usage": false,
+          "column_select": false
+        }
+      },
+      "definition": " SELECT date_trunc('month'::text, rr.requested_at) AS month,\n    oi.category_name_snapshot AS category_name,\n    oi.listing_id,\n    rr.reason_code,\n    count(*) AS return_count,\n    sum(rr.quantity) AS returned_quantity\n   FROM app.return_request rr\n     JOIN app.sales_order_item oi ON oi.id = rr.order_item_id\n  GROUP BY (date_trunc('month'::text, rr.requested_at)), oi.category_name_snapshot, oi.listing_id, rr.reason_code;",
+      "reloptions": null,
+      "table_name": "mv_trove_return_patterns",
+      "schema_name": "analytics",
+      "explicit_acl": "{postgres=arwdDxtm/postgres,conflumix_migrator=a*r*w*d*D*x*t*m*/postgres,conflumix_analytics=r/postgres}"
+    },
+    {
+      "kind": "m",
+      "owner": "postgres",
+      "effective": {
+        "anon": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false,
+          "schema_usage": false,
+          "column_select": false
+        },
+        "authenticated": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false,
+          "schema_usage": false,
+          "column_select": false
+        },
+        "conflumix_analytics": {
+          "delete": false,
+          "insert": false,
+          "select": true,
+          "update": false,
+          "schema_usage": true,
+          "column_select": true
+        },
+        "conflumix_api_login": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false,
+          "schema_usage": false,
+          "column_select": false
+        }
+      },
+      "definition": " SELECT rt.id AS transaction_id,\n    c.id AS category_id,\n    c.name AS category_name,\n    rl.condition,\n    rt.agreed_price,\n    rt.currency,\n    rt.completed_at\n   FROM app.reuse_transaction rt\n     JOIN app.reuse_listing rl ON rl.id = rt.listing_id\n     JOIN ref.category c ON c.id = rl.category_id\n  WHERE rt.status = 'completed'::text AND rt.agreed_price > 0::numeric;",
+      "reloptions": null,
+      "table_name": "mv_reuse_price_benchmark_inputs",
+      "schema_name": "analytics",
+      "explicit_acl": "{postgres=arwdDxtm/postgres,conflumix_migrator=a*r*w*d*D*x*t*m*/postgres,conflumix_analytics=r/postgres}"
+    },
+    {
+      "kind": "m",
+      "owner": "postgres",
+      "effective": {
+        "anon": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false,
+          "schema_usage": false,
+          "column_select": false
+        },
+        "authenticated": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false,
+          "schema_usage": false,
+          "column_select": false
+        },
+        "conflumix_analytics": {
+          "delete": false,
+          "insert": false,
+          "select": true,
+          "update": false,
+          "schema_usage": true,
+          "column_select": true
+        },
+        "conflumix_api_login": {
+          "delete": false,
+          "insert": false,
+          "select": false,
+          "update": false,
+          "schema_usage": false,
+          "column_select": false
+        }
+      },
+      "definition": " WITH handover_impact AS (\n         SELECT ir.handover_id,\n            sum(\n                CASE\n                    WHEN m.metric_kind = 'recorded'::text THEN m.numeric_value\n                    ELSE 0::numeric\n                END) AS recorded_total,\n            sum(\n                CASE\n                    WHEN m.metric_kind = 'estimated'::text THEN m.numeric_value\n                    ELSE 0::numeric\n                END) AS estimated_total\n           FROM app.donation_impact_record ir\n             LEFT JOIN app.donation_impact_metric m ON m.impact_record_id = ir.id\n          GROUP BY ir.handover_id\n        )\n SELECT date_trunc('month'::text, h.completed_at) AS month,\n    c.name AS category_name,\n    count(DISTINCT h.id) AS completed_handovers,\n    sum(h.quantity) AS total_quantity_handed_over,\n    COALESCE(sum(hi.recorded_total), 0::numeric) AS recorded_metric_total,\n    COALESCE(sum(hi.estimated_total), 0::numeric) AS estimated_metric_total\n   FROM app.donation_handover h\n     JOIN app.donation_resource dr ON dr.id = h.resource_id\n     JOIN ref.category c ON c.id = dr.category_id\n     LEFT JOIN handover_impact hi ON hi.handover_id = h.id\n  WHERE h.status = 'completed'::text\n  GROUP BY (date_trunc('month'::text, h.completed_at)), c.name;",
+      "reloptions": null,
+      "table_name": "mv_haven_impact_summary",
+      "schema_name": "analytics",
+      "explicit_acl": "{postgres=arwdDxtm/postgres,conflumix_migrator=a*r*w*d*D*x*t*m*/postgres,conflumix_analytics=r/postgres}"
+    }
+  ],
+  "captured_at": "2026-12-30T18:07:51.360212+00:00"
+}

@@ -2052,3 +2052,8 @@ Supersedes earlier local plaintext-demo-credential gaps: community/professional/
 ## Configuration06 backup/recovery preparation - 30 December 2026
 
 Configuration06 uses read-only metadata/aggregates only:130app/ref tables,420indexes,83hosted migrations,8buckets/203objects; no records/object paths or secrets exported.11synthetic SQLite recovery tests pass, not Supabase acceptance. Exact destination/encryption/sensitive export/isolated target gates remain; no role/provider/schema/security configuration changed. Current services preserved healthy.
+
+
+## Configuration07 scoped hardening — 30 December2026
+
+Fresh catalogue distinguishes90missing app RLS policies from actual access: browser app/ref schema/table/column privileges remain denied. New actor-transaction helper and optional actual ASP.NET session guard are isolated preparation; no route opt-in/hosted policy or session invalidation. Dedicated-definer persistent denial/cutoff SQL is proposed without runtime Auth/table grants. No positive revocation cache or privilege/pool increase. Actual PostgreSQL acceptance and writer/provider integration remain open, with operational backup deferred. See security/CONFIGURATION_07_ROW_LEVEL_SECURITY.md and security/CONFIGURATION_07_SESSION_REVOCATION.md. Ledger96/247totals unchanged.

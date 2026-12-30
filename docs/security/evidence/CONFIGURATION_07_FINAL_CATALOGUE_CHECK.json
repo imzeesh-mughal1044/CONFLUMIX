@@ -1,0 +1,180 @@
+{
+  "buckets": [
+    {
+      "name": "seller-verification",
+      "public": false
+    },
+    {
+      "name": "seller-shop-media",
+      "public": true
+    },
+    {
+      "name": "forge-task-attachments",
+      "public": false
+    },
+    {
+      "name": "forge-profile-media",
+      "public": false
+    },
+    {
+      "name": "product-media",
+      "public": false
+    },
+    {
+      "name": "haven-organization-documents",
+      "public": false
+    },
+    {
+      "name": "haven-need-documents",
+      "public": false
+    },
+    {
+      "name": "haven-resource-media",
+      "public": false
+    }
+  ],
+  "migrations": 83,
+  "captured_at": "2026-12-30T18:07:30.369331+00:00",
+  "promotion_indexes": [
+    "idx_promotion_store_enabled",
+    "ix_promotion_store_schedule"
+  ],
+  "additional_user_relations": [
+    {
+      "rls": false,
+      "kind": "v",
+      "owner": "postgres",
+      "schema": "analytics",
+      "relation": "v_item_lifecycle",
+      "force_rls": false
+    },
+    {
+      "rls": false,
+      "kind": "v",
+      "owner": "postgres",
+      "schema": "analytics",
+      "relation": "v_trove_listing_supply",
+      "force_rls": false
+    },
+    {
+      "rls": false,
+      "kind": "v",
+      "owner": "postgres",
+      "schema": "analytics",
+      "relation": "v_trove_order_activity",
+      "force_rls": false
+    },
+    {
+      "rls": false,
+      "kind": "v",
+      "owner": "postgres",
+      "schema": "analytics",
+      "relation": "v_trove_return_reasons",
+      "force_rls": false
+    },
+    {
+      "rls": false,
+      "kind": "v",
+      "owner": "postgres",
+      "schema": "analytics",
+      "relation": "v_reuse_supply",
+      "force_rls": false
+    },
+    {
+      "rls": false,
+      "kind": "v",
+      "owner": "postgres",
+      "schema": "analytics",
+      "relation": "v_reuse_completed_transactions",
+      "force_rls": false
+    },
+    {
+      "rls": false,
+      "kind": "v",
+      "owner": "postgres",
+      "schema": "analytics",
+      "relation": "v_reuse_offer_conversion",
+      "force_rls": false
+    },
+    {
+      "rls": false,
+      "kind": "v",
+      "owner": "postgres",
+      "schema": "analytics",
+      "relation": "v_forge_task_demand",
+      "force_rls": false
+    },
+    {
+      "rls": false,
+      "kind": "v",
+      "owner": "postgres",
+      "schema": "analytics",
+      "relation": "v_forge_skill_demand",
+      "force_rls": false
+    },
+    {
+      "rls": false,
+      "kind": "v",
+      "owner": "postgres",
+      "schema": "analytics",
+      "relation": "v_forge_proposal_outcomes",
+      "force_rls": false
+    },
+    {
+      "rls": false,
+      "kind": "v",
+      "owner": "postgres",
+      "schema": "analytics",
+      "relation": "v_haven_resource_supply",
+      "force_rls": false
+    },
+    {
+      "rls": false,
+      "kind": "v",
+      "owner": "postgres",
+      "schema": "analytics",
+      "relation": "v_haven_need_coverage",
+      "force_rls": false
+    },
+    {
+      "rls": false,
+      "kind": "v",
+      "owner": "postgres",
+      "schema": "analytics",
+      "relation": "v_haven_handover_activity",
+      "force_rls": false
+    },
+    {
+      "rls": false,
+      "kind": "v",
+      "owner": "postgres",
+      "schema": "analytics",
+      "relation": "v_platform_activity_daily",
+      "force_rls": false
+    },
+    {
+      "rls": false,
+      "kind": "m",
+      "owner": "postgres",
+      "schema": "analytics",
+      "relation": "mv_trove_return_patterns",
+      "force_rls": false
+    },
+    {
+      "rls": false,
+      "kind": "m",
+      "owner": "postgres",
+      "schema": "analytics",
+      "relation": "mv_reuse_price_benchmark_inputs",
+      "force_rls": false
+    },
+    {
+      "rls": false,
+      "kind": "m",
+      "owner": "postgres",
+      "schema": "analytics",
+      "relation": "mv_haven_impact_summary",
+      "force_rls": false
+    }
+  ]
+}

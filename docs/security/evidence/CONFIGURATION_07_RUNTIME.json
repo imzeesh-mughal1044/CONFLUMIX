@@ -1,0 +1,237 @@
+{
+  "checks": [
+    {
+      "name": "community existing identity",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "community verified expected account",
+      "passed": true,
+      "status": null
+    },
+    {
+      "name": "professional existing identity",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "professional verified expected account",
+      "passed": true,
+      "status": null
+    },
+    {
+      "name": "haven existing identity",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "haven verified expected account",
+      "passed": true,
+      "status": null
+    },
+    {
+      "name": "TROVE owner intelligence",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "TROVE owner intelligence private cache isolation",
+      "passed": true,
+      "status": null
+    },
+    {
+      "name": "Professional RELAY",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Professional RELAY private cache isolation",
+      "passed": true,
+      "status": null
+    },
+    {
+      "name": "Community RELAY",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Community RELAY private cache isolation",
+      "passed": true,
+      "status": null
+    },
+    {
+      "name": "FORGE publisher",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "FORGE publisher private cache isolation",
+      "passed": true,
+      "status": null
+    },
+    {
+      "name": "FORGE solver",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "FORGE solver private cache isolation",
+      "passed": true,
+      "status": null
+    },
+    {
+      "name": "HAVEN organization intelligence",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "HAVEN organization intelligence private cache isolation",
+      "passed": true,
+      "status": null
+    },
+    {
+      "name": "HAVEN organization needs",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "HAVEN contributor",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "HAVEN contributor private cache isolation",
+      "passed": true,
+      "status": null
+    },
+    {
+      "name": "HAVEN contributor claims",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Shared buyer profile",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "HAVEN ownership-scoped organization profile",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "HAVEN organization profile exists after owner check",
+      "passed": true,
+      "status": null
+    },
+    {
+      "name": "HAVEN matching freshness observation",
+      "passed": false,
+      "status": 503
+    },
+    {
+      "name": "Anonymous protected route /api/auth/me",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "name": "Anonymous protected route /api/account/profile",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "name": "Anonymous protected route /api/haven/organization/needs",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "name": "Anonymous protected route /api/haven/intelligence?role=organization",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "name": "anonymous REST schema denied app.user_setting",
+      "passed": true,
+      "status": 406
+    },
+    {
+      "name": "anonymous REST schema denied app.payment",
+      "passed": true,
+      "status": 406
+    },
+    {
+      "name": "anonymous REST schema denied ref.category",
+      "passed": true,
+      "status": 406
+    },
+    {
+      "name": "authenticated REST schema denied app.user_setting",
+      "passed": true,
+      "status": 406
+    },
+    {
+      "name": "authenticated REST schema denied app.payment",
+      "passed": true,
+      "status": 406
+    },
+    {
+      "name": "authenticated REST schema denied ref.category",
+      "passed": true,
+      "status": 406
+    },
+    {
+      "name": "Public TROVE discovery",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Persisted public image candidate exists",
+      "passed": true,
+      "status": null
+    },
+    {
+      "name": "Approved server-only public media proxy",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Private product bucket not public",
+      "passed": true,
+      "status": 400
+    },
+    {
+      "name": "Independent account available for Storage denial",
+      "passed": true,
+      "status": null
+    },
+    {
+      "name": "Foreign direct private Storage object denied",
+      "passed": true,
+      "status": 400
+    },
+    {
+      "name": "Live /health20 bounded samples healthy",
+      "passed": true,
+      "status": null
+    },
+    {
+      "name": "Live /health/db20 bounded samples healthy",
+      "passed": true,
+      "status": null
+    }
+  ],
+  "timings": {
+    "/health": {
+      "samples": 20,
+      "medianMs": 2.2652499901596457,
+      "p95Ms": 14.52880003489554
+    },
+    "/health/db": {
+      "samples": 20,
+      "medianMs": 118.63449998782016,
+      "p95Ms": 414.58520002197474
+    }
+  },
+  "scope": "Existing API read paths, normal approved-account sign-in; no logout, refresh revocation, business mutation, payment, RLS activation or provider setting change. These are not installed RLS/revocation SQL benchmarks."
+}

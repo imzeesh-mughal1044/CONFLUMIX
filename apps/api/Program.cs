@@ -52,6 +52,10 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         }
     });
 builder.Services.AddAuthorization();
+// Configuration07 proposal only: no normal route carries ImmediateSessionRequired.
+builder.Services.Configure<SessionRevocationOptions>(builder.Configuration.GetSection("Security:SessionRevocation"));
+builder.Services.AddSingleton<TimeProvider>(TimeProvider.System);
+builder.Services.AddSingleton<ISessionAuthority,PostgresSessionAuthority>();
 PublicResponseCompression.Configure(builder.Services);
 builder.Services.AddSingleton<UploadMalwareScanner>();
 builder.Services.AddHttpClient<SellerDocumentVerifier>();
@@ -197,6 +201,7 @@ app.UseAuthentication();
 app.UseWhen(PublicResponseCompression.Eligible, branch => branch.UseResponseCompression());
 app.UseRateLimiter();
 app.UseAuthorization();
+app.UseMiddleware<ImmediateSessionRevocationMiddleware>();
 app.UseMiddleware<UploadScanMiddleware>();
 
 app.MapGet("/", () => Results.Ok(new

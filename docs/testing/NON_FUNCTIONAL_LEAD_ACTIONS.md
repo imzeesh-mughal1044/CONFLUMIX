@@ -97,3 +97,17 @@ The current implementation is review-only, with no deletion executor. Read-only 
 Local UTC/redacted request, query/acquisition/pool, cache, analytics, health/resource and threshold/recovery records are available. The local reviewer sends no network notification. Choose an approved destination and owner; store its credential in the existing OS/host secret mechanism, outside the repository. Review a sanitized alert envelope containing rule, component, time window, counts and correlation reference only—no email, JWT/cookie, payment body, object URL or file content.
 
 **Action/verification after explicit send approval:** deliver one clearly labelled isolated alert and one recovery notice, verify receipt, deduplication, quiet-period/rate bounds and receiver authorization, then enable only reviewed thresholds. Do not connect ordinary API users to private metrics or security logs. **Rollback:** disable the sender/destination configuration while retaining local observations. **Accounts/cost:** no account changes; notifications go to people/services only after approval. Confirm an existing free entitlement; no paid monitoring plan is authorized. No notification has been sent.
+
+
+## Configuration07 — one consolidated activation decision
+
+Preparation and independently executable tests are complete; no immediate hosted activation is recommended. Review [RLS report](../security/CONFIGURATION_07_ROW_LEVEL_SECURITY.md) and [revocation report](../security/CONFIGURATION_07_SESSION_REVOCATION.md), the167-table/18-view classification and all versioned files in docs/database/proposals/configuration-07.
+
+1. Supply an approved compatible disposable PostgreSQL environment; no new paid service is required or authorized. Execute the exact isolated acceptance contract with synthetic rows/roles, not a production restore.
+2. Require real SQL owner/foreign DML, missing-context, commit/rollback/cancel/reuse/concurrent-user and session-function acceptance, query plans and median/p95/poolmax4 measurements. Current207HTTP/18recording-ADO assertions are not those tests.
+3. Review and integrate every user_setting consumer (including first-login/public preferences), narrowly privileged revocation writers and provider/logout/security-event semantics. Keep ordinary account switching local in scope. Do not introduce runtime Auth/table grants.
+4. Account explicitly for Configuration06 deferred operational backup. Re-run read-only v01_preflight.sql and inspect defaults, policy/function/role names and current history. No automatic history repair or duplicate-index removal.
+5. Approve exact CLI-registered SQL and a named pilot cohort only after the above. RLS and revocation proposals are independent transactions, with lock2s/statement30s. API marked-route flag is Security:SessionRevocation:Enabled; do not enable until the database authority and complete writer semantics are accepted. No normal route currently has the marker.
+6. Read-only postflight and all existing-account/workflow acceptance; on failure disable pilot routes first and use the exact scoped rollback only after preserving committed denial evidence. Never delete provider sessions or business records as rollback.
+
+No password, account, SSL enforcement, global BFF, CAPTCHA, financial, deployment or Git action is included. No current lead action is needed merely to keep existing local accounts usable; all outstanding gates are specific. Ledger totals unchanged. Stop at Configuration07.

@@ -713,3 +713,8 @@ Configuration06 changes no backend routes/roles/pool/TLS. Future recovery separa
 ## Security hardening merge resolution - 30 December2026
 
 Merge preserves incoming FORGE/HAVEN/publisher SQL/contracts and observed connection telemetry; normal restricted VerifyFull/pool4 and private Python boundaries retained. Removed identical duplicate shared analytical route only; no formulas/schema/roles/lifecycle activation. See testing/SECURITY_HARDENING_MERGE_RESOLUTION.md.
+
+
+## Configuration07 isolated flow — 30 December2026
+
+Normal authentication/authorization/domain ownership flow is unchanged. A new optional ImmediateSessionRequired marker would add bounded fresh provider-session + persistent denial/cutoff admission after verified JWT; no existing route carries it. ActorTransaction pilot resolves immutable internal identity and uses parameterized transaction-local context on one restricted lease; no caller role/ID becomes SQL authority. New SQL remains proposal-only and isolated PostgreSQL verification is blocked. See docs/security/CONFIGURATION_07_ROW_LEVEL_SECURITY.md and CONFIGURATION_07_SESSION_REVOCATION.md. No background/public bypass, pool enlargement, financial/lifecycle mutation or global revocation.
