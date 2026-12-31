@@ -13,6 +13,15 @@ ProductionDeployment.Validate(builder.Configuration, builder.Environment);
 // Covers endpoints without a smaller explicit limit; a validated single upload
 // is at most 5 MiB. Existing stricter per-endpoint limits remain in effect.
 builder.WebHost.ConfigureKestrel(options => options.Limits.MaxRequestBodySize = 8 * 1024 * 1024);
+builder.Services.Configure<Microsoft.AspNetCore.Http.Features.FormOptions>(options => {
+    options.MultipartBodyLengthLimit = UploadFileRules.MaximumBytes;
+    options.MemoryBufferThreshold = 64 * 1024;
+    options.ValueCountLimit = 32;
+    options.ValueLengthLimit = 64 * 1024;
+    options.MultipartHeadersCountLimit = 16;
+    options.MultipartHeadersLengthLimit = 16 * 1024;
+    options.MultipartBoundaryLengthLimit = 128;
+});
 builder.Services.ConfigureHttpJsonOptions(options => options.SerializerOptions.MaxDepth = 32);
 const string corsPolicy = "conflumix-web";
 
@@ -58,6 +67,7 @@ builder.Services.AddSingleton<TimeProvider>(TimeProvider.System);
 builder.Services.AddSingleton<ISessionAuthority,PostgresSessionAuthority>();
 PublicResponseCompression.Configure(builder.Services);
 builder.Services.AddSingleton<UploadMalwareScanner>();
+builder.Services.AddSingleton<IUploadMalwareScanner>(services => services.GetRequiredService<UploadMalwareScanner>());
 builder.Services.AddHttpClient<SellerDocumentVerifier>();
 builder.Services.AddHttpClient<SafepaySandboxClient>(client => client.Timeout = TimeSpan.FromSeconds(8));
 builder.Services.AddHostedService<SafepayEventWorker>();

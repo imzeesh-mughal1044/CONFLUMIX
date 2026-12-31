@@ -37,6 +37,7 @@ public static class ProfilePhotoRules
             }return false;
         }
         if(mime=="image/webp"){
+            if(!UploadFileRules.ValidContent(bytes,mime))return false;
             if(!b[..4].SequenceEqual("RIFF"u8)||!b.Slice(8,4).SequenceEqual("WEBP"u8)||BinaryPrimitives.ReadUInt32LittleEndian(b.Slice(4,4))!=b.Length-8)return false;
             var offset=12;var image=false;
             while(offset+8<=b.Length){var size=BinaryPrimitives.ReadUInt32LittleEndian(b.Slice(offset+4,4));if(size>5242880||offset+8L+size>b.Length)return false;

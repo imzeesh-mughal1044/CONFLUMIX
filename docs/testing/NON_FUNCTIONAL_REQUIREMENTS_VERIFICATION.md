@@ -177,3 +177,22 @@ Fresh Supabase MCP audit, all-table classification, narrow user-setting RLS SQL 
 ## Configuration08 continuation — 31 December2026 PKT
 
 Accepted Config07preparation is preserved; no hosted activation. Next `/api/bff-pilot/*` is default-off and separate from normal browser/SSR cookies. Actual isolated Next accounts, four marketplaces, role/cache separation, multi-tab and account switching pass; private HAVEN document owner200/foreign404pass. Full live111checks have110pass; supplemental24have23pass; existing stale matching503is the only failed observation in each. BFF adds measured latency, not a speedup: identity direct131.97/185.72ms median/p95 versus458.05/1078.70ms BFF; profile333.52/770.44ms versus698.75/1258.80ms. Equal response sizes. Synthetic110boundary assertions and targeted security/cache checks pass. APIRelease,TS,lint0errors/5existingwarnings and production frontend build pass. No global auth replacement or provider/session mutation. Exact A–O report, source/fixture/live/HTTPS/streaming limits and staged rollback: [Configuration08](../security/CONFIGURATION_08_HTTPONLY_AND_BFF.md). Totals and original requirement bodies unchanged; no Config09.
+
+
+### Configuration09 upload and resource security —31 December2026
+
+Existing clamd adapter reused, still default-off. Multipart filename/type/content/
+size admission now runs even without scanning; two active upload requests and two
+direct-object verifications, no waiting queues, bounded deadlines and actual-byte
+validation. WebP dimensions and CSV formula-prefix escaping strengthened.
+Backend build0 warnings/errors; UploadScanning55 isolated (including real ASP.NET
+buffer cleanup, fake engine/Storage); SharedAccount50; Python23; frontend typecheck
+pass/lint0 errors5 unchanged-file warnings; live12/12 negative/read-only checks.
+No genuine engine/EICAR or durable quarantine acceptance. No private files sent
+externally. Seven buckets private, shop bucket public, hosted limits/policies
+unchanged. Current machine8072MiB total/941MiB available; installation not safe
+against cited engine guidance. See CONFIGURATION_09_HANDOVER.md,
+CONFIGURATION_09_RESOURCE_CAPACITY.md and CONFIGURATION_09_MALWARE_SCANNING.md
+under docs/security. No status promotion:96 totals23/71/2;247 totals5/2/174/35/31.
+Full requirement bodies preserved. No evaluator/freshness changes or additional
+refresh; backup/global security activations remain deferred. Stop at09.

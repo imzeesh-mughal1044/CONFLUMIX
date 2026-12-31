@@ -1,0 +1,15 @@
+{
+  "securityControls": 247,
+  "securityStatuses": {
+    "PARTIALLY IMPLEMENTED": 174,
+    "COMPLETE AND VERIFIED": 5,
+    "NOT APPLICABLE \u2014 JUSTIFIED": 31,
+    "BLOCKED \u2014 EXTERNAL DEPENDENCY": 31,
+    "BLOCKED \u2014 APPROVAL REQUIRED": 4,
+    "IMPLEMENTED BUT UNVERIFIED": 2
+  },
+  "fullSecurityRequirementBodiesUnchanged": true,
+  "original96LedgerContentPreservedAsPrefix": true,
+  "promotedStatuses": 0,
+  "originalSecurityDocSha256": "6adee1ede0148bf537bdb08dd36817c5d290c5ea9d93d008f8e47f30c832f979"
+}

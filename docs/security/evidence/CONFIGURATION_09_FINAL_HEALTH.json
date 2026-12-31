@@ -1,0 +1,46 @@
+{
+  "observedUtc": "2026-12-31T06:36:46.9160677+00:00",
+  "health": [
+    {
+      "url": "http://localhost:3000",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:5000/health",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:5000/health/db",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:8000/health",
+      "status": 200
+    }
+  ],
+  "listeners": [
+    {
+      "LocalPort": 5000,
+      "OwningProcess": 23468
+    },
+    {
+      "LocalPort": 3000,
+      "OwningProcess": 23688
+    },
+    {
+      "LocalPort": 8000,
+      "OwningProcess": 19720
+    },
+    {
+      "LocalPort": 5000,
+      "OwningProcess": 23468
+    }
+  ],
+  "sslMode": "VerifyFull",
+  "certificateExists": true,
+  "port": 5432,
+  "maximumPoolSize": 4,
+  "scheduledWorkerEnabled": true,
+  "runtimeWorkerCount": 1,
+  "malwareScanActivation": "unchanged, live upload reports not-scanned"
+}

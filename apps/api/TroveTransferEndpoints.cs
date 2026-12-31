@@ -323,7 +323,9 @@ public static class TroveTransferEndpoints
 
     private static string CsvCell(string value)
     {
-        if (value.Length > 0 && "=+-@\t\r".Contains(value[0])) value = "'" + value;
+        var significant = value.TrimStart();
+        if (value.Length > 0 && ("=+-@\t\r\n".Contains(value[0]) ||
+            (significant.Length > 0 && "=+-@".Contains(significant[0])))) value = "'" + value;
         return "\"" + value.Replace("\"", "\"\"") + "\"";
     }
     private static async Task<bool> ImportSchemaReady(NpgsqlConnection connection, CancellationToken ct)

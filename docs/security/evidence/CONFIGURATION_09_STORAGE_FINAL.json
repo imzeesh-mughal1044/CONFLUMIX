@@ -1,0 +1,121 @@
+[
+  {
+    "evidence": {
+      "assets": [
+        {
+          "count": 4,
+          "bucket": "forge-profile-media"
+        },
+        {
+          "count": 33,
+          "bucket": "forge-task-attachments"
+        },
+        {
+          "count": 20,
+          "bucket": "haven-resource-media"
+        },
+        {
+          "count": 135,
+          "bucket": "product-media"
+        },
+        {
+          "count": 4,
+          "bucket": "seller-shop-media"
+        },
+        {
+          "count": 4,
+          "bucket": "seller-verification"
+        }
+      ],
+      "buckets": [
+        {
+          "id": "seller-verification",
+          "public": false,
+          "file_size_limit": 5242880,
+          "allowed_mime_types": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ]
+        },
+        {
+          "id": "seller-shop-media",
+          "public": true,
+          "file_size_limit": 5242880,
+          "allowed_mime_types": [
+            "image/jpeg",
+            "image/png",
+            "image/webp"
+          ]
+        },
+        {
+          "id": "forge-task-attachments",
+          "public": false,
+          "file_size_limit": 5242880,
+          "allowed_mime_types": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "application/pdf"
+          ]
+        },
+        {
+          "id": "forge-profile-media",
+          "public": false,
+          "file_size_limit": 5242880,
+          "allowed_mime_types": [
+            "image/png",
+            "image/jpeg",
+            "image/webp"
+          ]
+        },
+        {
+          "id": "product-media",
+          "public": false,
+          "file_size_limit": 5242880,
+          "allowed_mime_types": [
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+            "video/mp4"
+          ]
+        },
+        {
+          "id": "haven-organization-documents",
+          "public": false,
+          "file_size_limit": 5242880,
+          "allowed_mime_types": [
+            "image/png",
+            "image/jpeg",
+            "image/webp",
+            "application/pdf"
+          ]
+        },
+        {
+          "id": "haven-need-documents",
+          "public": false,
+          "file_size_limit": 5242880,
+          "allowed_mime_types": [
+            "image/png",
+            "image/jpeg",
+            "image/webp",
+            "application/pdf"
+          ]
+        },
+        {
+          "id": "haven-resource-media",
+          "public": false,
+          "file_size_limit": 5242880,
+          "allowed_mime_types": [
+            "image/png",
+            "image/jpeg",
+            "image/webp"
+          ]
+        }
+      ],
+      "observed_at": "2026-12-31T06:33:56.918391+00:00",
+      "policy_count": 13,
+      "migration_count": 84
+    }
+  }
+]
