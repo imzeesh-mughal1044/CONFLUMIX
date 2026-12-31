@@ -1462,3 +1462,69 @@ Final merge verification qualification: all4isolated analytical browser cases7ch
 ## Configuration07 — database isolation and immediate revocation preparation (30 December2026)
 
 Lead merge2bac936 present; read-only Git inspection only. Fresh bounded Supabase MCP metadata audit and effective column-grant supplement,167table+18view classification, narrow user_setting RLS and persistent session-denial/cutoff v01 proposals prepared. Actual ASP.NET/JWT middleware207isolated assertions and18recording-ADO protocol assertions pass; latter do not prove PostgreSQL. Release API build and targeted security/cache/read-only marketplace tests run; exact current results in docs/security/CONFIGURATION_07_ROW_LEVEL_SECURITY.md, CONFIGURATION_07_SESSION_REVOCATION.md and evidence. Missing isolated PostgreSQL blocks real policy/function/pool/plan tests. No hosted change, genuine session invalidation, business-record mutation, Git write or Config08. Normal services gracefully restarted through identified existing owned launcher, retaining VerifyFull/pool4. Ledger totals and Config01–06 limitations preserved; operational backup remains deferred.
+
+
+## Configuration08 — HttpOnly/BFF isolation (31 December2026 PKT)
+
+Entry feature/rls-and-session-revocation clean410c2ec; Config07accepted within preparation scope. Added actual Next default-off server BFF over supported per-session Supabase SDK, separate opaque HttpOnly cookies, CSRF and exact API read mappings. Canonical Host normalization verified against actual Next internal localhost URL; legacy proxy refresh skipped only on pilot prefix. No component/CSS/theme or normal auth/Storage/payment path changed.110synthetic boundary assertions; real Next110/111 and private-document23/24, only pre-existing HAVENstale matching503fails. APIRelease/TS/lint0errors5existingwarnings/productionbuild and targeted security/cache checks pass. Safe source matching503classification preserves120s; read-only metadata traces stale state and long client-driven transactions, no forced reevaluation/timestamp rewrite. Exact A–O, evidence, measured overhead and rollout/operational gates: docs/security/CONFIGURATION_08_HTTPONLY_AND_BFF.md. Temporary owned Next3108 stopped; normal services reused.96/247originalbodies/totals preserved; no migrations/roles/provider/session invalidation/payments/deployment/Git write or Config09.
+
+
+## Configuration08A — 31 December2026 PKT
+
+Configuration08A: read current matching/security/architecture requirements; instrumented existing evaluator without SQL/credential logging; approved HAVEN identity/ownership confirmed, exactly one POST409(no retry),18targeted read checks passed at that instant. Prepared transaction-local lookup/prior/geography/path/notification reuse and participant/rate/deadline refresh controls. Release build0warnings/errors,297new fixture checks plus41existing matching checks,10source invariants,12freshness checks and12Python cache tests pass. Scheduled observation reproduces intermittent stale503; all local attempts encounter another evaluator. Full-cycle performance and PostgreSQL equivalence remain blocked. No Git/hosted schema/role/provider/payment/logout/deployment action; stop before09.
+
+See [the A–L handover](docs/testing/CONFIGURATION_08A_HAVEN_MATCHING_STABILIZATION.md).
+
+Configuration08A final targeted Python matching+cache run:23passed (11matching,12cache). Final recovery check: all four general web/API/DB/analytics health responses200; matching stabilization remains blocked.
+
+
+## Configuration08B — 31 December 2026 PKT
+
+08B read-only ownership audit confirms native API8380/parent18908, web13280 and analytics19084; no duplicate native API or source worker registration found. A lock/backend inventory did not prove a remote machine: prior08A attribution is retracted. Local API now logs genuine ordinary optimized commits (226commands; selected28–33s), without any08B forced POST. Added default-on scheduler coordination, same-transaction backend PID correlation, precise successful transaction-end and post-commit age diagnostics; prepared one-attempt runner. Build0warnings/errors;299+41+12.NET checks,10source invariants,23Python,19GET checks and5negative runner gates pass. No isolated PostgreSQL equivalence claimed. No service stopped: shared console and concurrently -k make API-only restart unsafe. Report and specific additional orchestration permission gate in docs/testing/CONFIGURATION_08B_HAVEN_EVALUATOR_ACCEPTANCE.md.
+
+
+### Configuration08B authorized independent-runtime continuation —31 December2026
+
+The lead authorized graceful separation of the concurrently -k group. Web3000
+PID23688 and analytics8000 PID19720 now survive API-only restart. A normal
+scheduled API12988 cycle directly correlated PostgreSQL backend3981385 and lock
+72006001/transaction05:38:08.221295Z; it committed in47.730s with227 commands.
+Current API11704 logs one worker, scheduling explicitly paused. Read-only samples
+over a full scheduler interval found no matching lock or stamp advance. All
+general/DB health checks200 and approved HAVEN identity/ownership reads passed.
+VerifyFull/session5432/pool4 retained. No refresh POST has been issued. Previous
+orchestration-permission/unloaded-source blockers are superseded; explicit one-POST
+approval and genuine isolated PostgreSQL equivalence remain outstanding. Snapshot
+age grows beyond120s while paused, as designed; no freshness extension. See
+docs/testing/CONFIGURATION_08B_HAVEN_EVALUATOR_ACCEPTANCE.md for current evidence,
+operational side effects and default-scheduler restoration. No acceptance totals
+changed, Configuration06 backup still deferred, Configuration09 not started.
+
+
+### Configuration08B final approved operational execution —31 December2026
+
+Exactly one explicitly approved prepared-runner refresh POST returned200 in
+87.979s; API11704/backend3984711 committed,229 measured client commands,
+87.460s post-commit snapshot age and32.540s remaining freshness. No retry.
+Protected counts, decisions, notification uniqueness and financial/sponsorship/
+allocation canonical digests matched before, immediately after and after observation.
+
+Normal scheduling is restored on independent API18936 (one worker/true);
+web23688 and analytics19720 retained their identities; final general/DB health200.
+The365.939s authenticated observation records all19 samples per endpoint:
+matching13x200/6x503, analytics12x200/7x503; six worker cycles committed, recorded
+acquisition failures/pool timeouts0. Overall PARTIAL; sustained120s freshness FAIL.
+No semantics extension or clean-window resampling. Genuine isolated PostgreSQL
+equivalence remains unverified; Configuration06 backup remains deferred.
+
+Unexpected hosted history drift:83 before/immediately after POST,84 after the
+window; new20261231060331 shared_account_theme_preference, actor unverified.
+This agent performed no migration/DDL/history write; no repair attempted. Treat
+environment isolation as PARTIAL and seek lead review. Exact current criteria,
+all response samples, durations, metrics, digests and limitations:
+docs/testing/CONFIGURATION_08B_HAVEN_EVALUATOR_ACCEPTANCE.md. Previous waiting-
+approval/paused-service notes are historical. No Git writes or Configuration09;
+96/247 acceptance totals unchanged.
+
+
+Configuration08B closure follow-up: lead acknowledges the additional migration; no migration acknowledgment blocks closure. Authorized execution/reporting complete for review. Measured freshness FAIL and overall PARTIAL remain unchanged. No additional POST or Configuration09.

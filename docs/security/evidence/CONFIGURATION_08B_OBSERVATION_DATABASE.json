@@ -1,0 +1,158 @@
+{
+  "samples": [
+    [
+      {
+        "evidence": {
+          "locks": [
+            {
+              "pid": 3985473,
+              "state": "idle in transaction",
+              "granted": true,
+              "transaction_start": "2026-12-31T05:57:40.086409+00:00"
+            }
+          ],
+          "evaluation": {
+            "fresh": false,
+            "age_seconds": 170.689605,
+            "completed_at": "2026-12-31T05:55:23.317523+00:00"
+          },
+          "observed_at": "2026-12-31T05:58:14.007103+00:00"
+        }
+      }
+    ],
+    [
+      {
+        "evidence": {
+          "locks": null,
+          "evaluation": {
+            "fresh": true,
+            "age_seconds": 55.840609,
+            "completed_at": "2026-12-31T05:57:40.086409+00:00"
+          },
+          "observed_at": "2026-12-31T05:58:35.926993+00:00"
+        }
+      }
+    ],
+    [
+      {
+        "evidence": {
+          "locks": [
+            {
+              "pid": 3984714,
+              "state": "idle in transaction",
+              "granted": true,
+              "transaction_start": "2026-12-31T05:59:37.986013+00:00"
+            }
+          ],
+          "evaluation": {
+            "fresh": true,
+            "age_seconds": 63.281036,
+            "completed_at": "2026-12-31T05:58:39.036046+00:00"
+          },
+          "observed_at": "2026-12-31T05:59:42.317064+00:00"
+        }
+      }
+    ],
+    [
+      {
+        "evidence": {
+          "locks": [
+            {
+              "pid": 3984714,
+              "state": "idle in transaction",
+              "granted": true,
+              "transaction_start": "2026-12-31T05:59:37.986013+00:00"
+            }
+          ],
+          "evaluation": {
+            "fresh": true,
+            "age_seconds": 114.587052,
+            "completed_at": "2026-12-31T05:58:39.036046+00:00"
+          },
+          "observed_at": "2026-12-31T06:00:33.623078+00:00"
+        }
+      }
+    ],
+    [
+      {
+        "evidence": {
+          "locks": [
+            {
+              "pid": 3984711,
+              "state": "idle in transaction",
+              "granted": true,
+              "transaction_start": "2026-12-31T06:00:50.071572+00:00"
+            }
+          ],
+          "evaluation": {
+            "fresh": true,
+            "age_seconds": 117.113166,
+            "completed_at": "2026-12-31T05:59:37.986013+00:00"
+          },
+          "observed_at": "2026-12-31T06:01:35.099159+00:00"
+        }
+      }
+    ],
+    [
+      {
+        "evidence": {
+          "locks": [
+            {
+              "pid": 3984711,
+              "state": "idle in transaction",
+              "granted": true,
+              "transaction_start": "2026-12-31T06:02:16.999961+00:00"
+            }
+          ],
+          "evaluation": {
+            "fresh": true,
+            "age_seconds": 103.810821,
+            "completed_at": "2026-12-31T06:00:50.071572+00:00"
+          },
+          "observed_at": "2026-12-31T06:02:33.882374+00:00"
+        }
+      }
+    ],
+    [
+      {
+        "evidence": {
+          "locks": [
+            {
+              "pid": 3984711,
+              "state": "idle in transaction",
+              "granted": true,
+              "transaction_start": "2026-12-31T06:02:16.999961+00:00"
+            }
+          ],
+          "evaluation": {
+            "fresh": false,
+            "age_seconds": 157.645082,
+            "completed_at": "2026-12-31T06:00:50.071572+00:00"
+          },
+          "observed_at": "2026-12-31T06:03:27.716637+00:00"
+        }
+      }
+    ],
+    [
+      {
+        "evidence": {
+          "locks": [
+            {
+              "pid": 3984714,
+              "state": "idle in transaction",
+              "granted": true,
+              "transaction_start": "2026-12-31T06:04:08.369561+00:00"
+            }
+          ],
+          "evaluation": {
+            "fresh": true,
+            "age_seconds": 44.511909,
+            "completed_at": "2026-12-31T06:03:30.239859+00:00"
+          },
+          "observed_at": "2026-12-31T06:04:14.751747+00:00"
+        }
+      }
+    ]
+  ],
+  "scope": "Exact server-clock companion snapshots, separate from client-estimated per-response ages."
+}

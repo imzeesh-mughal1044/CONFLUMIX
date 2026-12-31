@@ -51,6 +51,13 @@ export async function proxy(request: NextRequest) {
   };
 
   // Laboratory-only fixed rewrite: ASP.NET verifies bearer identity/ownership.
+  // The default-off BFF owns its separate cookies/identity. Never refresh the
+  // legacy browser session or make a duplicate getUser call on pilot requests.
+  if (pathname.startsWith("/api/bff-pilot/")) {
+    const response = NextResponse.next({ request: { headers: forwardedHeaders } });
+    response.headers.set("Cache-Control", "private, no-store");
+    return protect(response);
+  }
   // Do not add a second provider round trip to every request on this transport.
   // Cookie-authenticated Next routes (including /auth/security) never use it.
   if (process.env.CONFLUMIX_VERIFY_BUILD === "1" && process.env.CONFLUMIX_VERIFY_API_PROXY === "1" && process.env.VERCEL !== "1" && pathname.startsWith("/api/"))

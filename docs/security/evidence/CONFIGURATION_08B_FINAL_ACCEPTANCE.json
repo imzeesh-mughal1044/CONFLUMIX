@@ -1,0 +1,57 @@
+{
+  "status": "PARTIAL_FRESHNESS_ACCEPTANCE_FAILED",
+  "approvedPostAttempts": 1,
+  "http": {
+    "attempts": 1,
+    "retried": false,
+    "apiProcessId": 11704,
+    "scheduledWorkerEnabled": false,
+    "registeredWorkers": 1,
+    "identityAndOwnershipVerified": true,
+    "status": 200,
+    "wallMs": 87978.70199999306
+  },
+  "protectedDataUnchangedImmediatelyAfter": true,
+  "observationSeconds": 365.939,
+  "sampleCount": 19,
+  "responses": {
+    "matching": {
+      "503": 6,
+      "200": 13
+    },
+    "analytics": {
+      "503": 7,
+      "200": 12
+    }
+  },
+  "scheduledCycles": 6,
+  "databaseAcquisitionFailureSnapshots": 0,
+  "normalSchedulingRestored": true,
+  "isolatedPostgreSqlEquivalence": "BLOCKED_UNVERIFIED",
+  "operationalBackup": "BLOCKED_DEFERRED",
+  "finalProtectedDataChecks": {
+    "needs": true,
+    "resources": true,
+    "opportunities": true,
+    "native_matches": true,
+    "notifications": true,
+    "financial": true,
+    "sponsorship": true,
+    "sponsorship_allocation": true,
+    "physical_allocation": true
+  },
+  "migrationHistoryDrift": {
+    "before": 83,
+    "immediateAfter": 83,
+    "final": 84,
+    "name": "shared_account_theme_preference",
+    "version": "20261231060331",
+    "actor": "unverified",
+    "executedByThisAgent": false
+  },
+  "environmentIsolation": "PARTIAL_EXTERNAL_MIGRATION_HISTORY_CHANGE",
+  "leadAcknowledgesMigration": true,
+  "migrationAcknowledgmentBlocksClosure": false,
+  "assignmentExecutionAndReporting": "COMPLETE_FOR_LEAD_REVIEW",
+  "freshnessAcceptance": "FAIL_UNCHANGED"
+}

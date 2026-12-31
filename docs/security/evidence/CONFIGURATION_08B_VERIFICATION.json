@@ -1,0 +1,162 @@
+{
+  "status": "PARTIAL_FRESHNESS_ACCEPTANCE_FAILED",
+  "finalAcceptance": "CONFIGURATION_08B_FINAL_ACCEPTANCE.json",
+  "currentApiPid": 18936,
+  "scheduledWorkerEnabled": true,
+  "registeredWorkers": 1,
+  "controlledPosts": 1,
+  "retried": false,
+  "migrationHistoryDrift": {
+    "before": 83,
+    "immediateAfter": 83,
+    "final": 84,
+    "name": "shared_account_theme_preference",
+    "version": "20261231060331",
+    "actor": "unverified",
+    "executedByThisAgent": false
+  },
+  "previousPreparation": {
+    "recordedAt": "2026-12-31T05:42:35.872457+00:00",
+    "status": "INDEPENDENT_PREPARATION_PASS_WAITING_FOR_EXPLICIT_ONE_POST_APPROVAL",
+    "forcedRefreshPosts": 0,
+    "attemptMarkerCreated": false,
+    "runtimeEvidence": "CONFIGURATION_08B_INDEPENDENT_RUNTIME.json",
+    "healthEvidence": "CONFIGURATION_08B_INDEPENDENT_HEALTH.json",
+    "normalCycleEvidence": "CONFIGURATION_08B_NORMAL_RUNTIME_CYCLES.json",
+    "pauseEvidence": "CONFIGURATION_08B_PAUSE_INTERVAL.json",
+    "isolatedPostgresEquivalence": "unverified",
+    "formalSixMinuteAcceptance": "pending after approved execution and scheduler restoration",
+    "previousPreparationSnapshot": {
+      "recordedAt": "2026-12-31T05:31:35.533855+00:00",
+      "status": "PREPARED_WAITING_FOR_LOCAL_ORCHESTRATION_PERMISSION_NOT_READY_FOR_REFRESH_APPROVAL",
+      "forcedRefreshPosts": 0,
+      "attemptMarkerCreated": false,
+      "processOwnership": {
+        "apiPid": 8380,
+        "dotnetParentPid": 18908,
+        "webPid": 13280,
+        "analyticsPid": 19084,
+        "nativeApiInstancesObserved": 1,
+        "sourceWorkerRegistrations": 1,
+        "runtimeWorkerCountAfterNewSourceLoad": "unverified"
+      },
+      "lockAttribution": {
+        "postgresBackendPidsObserved": [
+          3982153,
+          3982167
+        ],
+        "localWorkerCommittedCyclesObserved": true,
+        "directProcessBackendBindingLoaded": false,
+        "independentMachineAttribution": "not verified; previous inference retracted"
+      },
+      "coordination": {
+        "configurationKey": "Haven:Matching:ScheduledEnabled",
+        "defaultEnabled": true,
+        "explicitPausePrepared": true,
+        "pauseActivated": false,
+        "restartPerformed": false,
+        "sharedConsoleVerified": true,
+        "concurrentlyKillsSiblingsVerified": true,
+        "additionalPermissionNeeded": "One graceful shared-group restart/relaunch into independent service ownership, or an independent API control path."
+      },
+      "checks": {
+        "apiReleaseBuild": {
+          "passed": true,
+          "warnings": 0,
+          "errors": 0
+        },
+        "isolatedChecks": 299,
+        "scoringComparisons": 288,
+        "existingMatchingRules": 41,
+        "freshnessContracts": 12,
+        "sourceInvariants": 10,
+        "pythonMatchingAndCache": 23,
+        "readOnlyHttp": {
+          "checks": 19,
+          "passed": 19,
+          "refresh": null
+        },
+        "negativeRunnerGates": {
+          "checks": 5,
+          "passed": 5,
+          "networkRequests": 0,
+          "scope": "Synthetic negative gate checks; no credentials or genuine evaluation."
+        },
+        "launcherPowerShellParse": true,
+        "gitDiffCheck": true
+      },
+      "isolatedPostgresTools": {
+        "psql": false,
+        "postgres": false,
+        "docker": false
+      },
+      "postgresTransactionEquivalence": "not executed; not established by synthetic tests or ordinary scheduled commits",
+      "sourceNotLoaded": [
+        "apps/api/HavenMatchingSchedule.cs",
+        "apps/api/HavenMatchingService.cs",
+        "apps/api/HavenMatchingCycle.cs",
+        "apps/api/HavenMatchingEndpoints.cs",
+        "apps/api/Program.cs"
+      ],
+      "changedCode": [
+        "apps/api/HavenMatchingSchedule.cs",
+        "apps/api/HavenMatchingService.cs",
+        "apps/api/HavenMatchingCycle.cs",
+        "apps/api/HavenMatchingEndpoints.cs",
+        "apps/api/Program.cs",
+        "scripts/Start-ConflumixApi.ps1",
+        "tests/backend/HavenMatchingPerformance.Tests/HavenMatchingPerformance.Tests.csproj",
+        "tests/backend/HavenMatchingPerformance.Tests/Program.cs",
+        "tests/backend/configuration08b_matching_controlled.py"
+      ],
+      "sourceSha256": {
+        "apps/api/HavenMatchingSchedule.cs": "fe6588f727133ed161a13c5cd830ca32ddd129462d3c4bc24842ac4adb59534c",
+        "apps/api/HavenMatchingService.cs": "dd9ffad32460ba761b715257138b26624b36b39f606a3fb72879421b885a95d5",
+        "apps/api/HavenMatchingCycle.cs": "8357320b39dc4a91dadf9008eeda298a9d573fc364f596cb0455f6dde651e616",
+        "apps/api/HavenMatchingEndpoints.cs": "bffef9a25e325f4f460300783b831e6c98f651b728d62324450ebe8e796d7bb3",
+        "apps/api/Program.cs": "afa467555bde9d4db0c87bf86bcb577dfb9d9d883ccdc02e61b6bc1d695bdf68",
+        "scripts/Start-ConflumixApi.ps1": "836fd7098850e908f2e95293049b287b903402d68f11e842567bcd3bb6cc8d76",
+        "tests/backend/HavenMatchingPerformance.Tests/HavenMatchingPerformance.Tests.csproj": "efe34b9a3eceaac4854d3e385adc4833afd5f44869e5fe015ad187efef2cf14d",
+        "tests/backend/HavenMatchingPerformance.Tests/Program.cs": "c6830f30b92fddadee04e1d8b4168cb99f6f4d93bca54d670e973ad895d071c9",
+        "tests/backend/configuration08b_matching_controlled.py": "6621e0e118ef07e0a56f989fd5177902e60e4d14cb4601888a7aa62413931f7e"
+      },
+      "ledgerTotals": {
+        "96": {
+          "complete": 23,
+          "partial": 71,
+          "blocked": 2
+        },
+        "247": {
+          "verified": 5,
+          "unverified": 2,
+          "partial": 174,
+          "blocked": 35,
+          "notApplicable": 31
+        }
+      },
+      "restrictions": {
+        "noGitWrites": true,
+        "noMigrationsOrRoleChanges": true,
+        "noHostedConfigChanges": true,
+        "noManualTimestampsOrLockRelease": true,
+        "noPaymentsOrDestructiveTests": true,
+        "noGlobalBffRlsRevocationActivation": true,
+        "backupStillDeferred": true,
+        "noConfiguration09": true
+      },
+      "approvalSequence": [
+        "Obtain scope permission for safe launcher coordination; no refresh approval implied.",
+        "Load source; verify one runtime worker and direct native/backend PID correlation during an ordinary scheduled cycle.",
+        "Pause only the independent API scheduler; recheck lock absence, readiness, age and aggregate preservation.",
+        "Present updated evaluation gate and wait for explicit lead approval of one refresh.",
+        "Make at most one POST; no retry on409/timeout/ambiguous result.",
+        "Restore normal scheduling even after failure; observe matching/analytics for at least six minutes."
+      ],
+      "secretPatternScan": {
+        "reviewed_text_files": 1686,
+        "findings": [],
+        "limitation": "Pattern guard only; no values printed. Does not certify history, arbitrary passwords, provider logs, or all secret formats."
+      }
+    }
+  }
+}

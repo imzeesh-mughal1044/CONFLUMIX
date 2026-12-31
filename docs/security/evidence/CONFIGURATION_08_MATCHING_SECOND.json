@@ -1,0 +1,29 @@
+{
+  "fresh": false,
+  "age_seconds": 209.165668,
+  "observed_at": "2026-12-30T19:02:09.417968+00:00",
+  "completed_at": "2026-12-30T18:58:40.253581+00:00",
+  "boundary_cases": [
+    {
+      "fresh": true,
+      "age_seconds": 119
+    },
+    {
+      "fresh": false,
+      "age_seconds": 120
+    },
+    {
+      "fresh": false,
+      "age_seconds": 121
+    }
+  ],
+  "active_transactions": [
+    {
+      "wait": "ClientRead",
+      "state": "idle in transaction",
+      "wait_type": "Client",
+      "age_seconds": 74.151863,
+      "transaction_started": "2026-12-30T19:00:55.26869+00:00"
+    }
+  ]
+}

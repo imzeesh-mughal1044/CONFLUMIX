@@ -1,0 +1,75 @@
+{
+  "listeners": [
+    {
+      "LocalPort": 5000,
+      "OwningProcess": 8380
+    },
+    {
+      "LocalPort": 3000,
+      "OwningProcess": 13280
+    },
+    {
+      "LocalPort": 8000,
+      "OwningProcess": 19084
+    },
+    {
+      "LocalPort": 5000,
+      "OwningProcess": 8380
+    }
+  ],
+  "observedAt": "2026-12-31T10:03:13.3199611+05:00",
+  "runtimeSettings": {
+    "Port": 5432,
+    "Pooling": true,
+    "MaximumPoolSize": 4,
+    "MinimumPoolSize": 0,
+    "IdleLifetimeSeconds": 30,
+    "PruningIntervalSeconds": 5,
+    "MaxAutoPrepare": 0,
+    "ResetOnClose": true,
+    "Scope": "Child process only; original endpoint, credentials and TLS retained"
+  },
+  "checks": [
+    {
+      "url": "http://localhost:3000",
+      "durationMs": 18260.4817,
+      "status": 200
+    },
+    {
+      "url": "http://localhost:5000/health",
+      "durationMs": 33.4584,
+      "status": 200
+    },
+    {
+      "url": "http://localhost:5000/health/db",
+      "durationMs": 325.9416,
+      "status": 200
+    },
+    {
+      "url": "http://localhost:8000/health",
+      "durationMs": 2301.7605,
+      "status": 200
+    },
+    {
+      "url": "http://localhost:3000/api/bff-pilot/session",
+      "durationMs": 13461.9585,
+      "status": 404
+    }
+  ],
+  "runtimeTls": {
+    "sslMode": "VerifyFull",
+    "rootCertificateConfigured": true,
+    "rootCertificatePresent": true
+  },
+  "laterRecoveryCheck": {
+    "recordedAt": "2026-12-31T05:13:05.168576+00:00",
+    "verifiedHttpStatuses": {
+      "web": 200,
+      "api": 200,
+      "database": 200,
+      "analytics": 200
+    },
+    "afterPreSqlAcquisitionTimeout": true,
+    "subsequentWorkerOutcome": "lock_busy"
+  }
+}

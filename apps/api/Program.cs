@@ -77,6 +77,7 @@ builder.Services.AddRateLimiter(options =>
     options.AddPolicy("forge", context => RateLimitPartition.GetFixedWindowLimiter(
         context.User.FindFirst("sub")?.Value ?? context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
         _ => new FixedWindowRateLimiterOptions { PermitLimit = 60, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
+    options.AddPolicy("matching-refresh", HavenMatchingRefreshAdmission.Partition);
     options.AddPolicy("seller", context => RateLimitPartition.GetFixedWindowLimiter(
         context.User.FindFirst("sub")?.Value ?? context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
         _ => new FixedWindowRateLimiterOptions { PermitLimit = 60, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
@@ -126,6 +127,7 @@ builder.Services.AddSingleton(provider =>
     new ProfileStore(provider.GetRequiredService<ConflumixDatabase>().DataSource));
 
 var app = builder.Build();
+app.Logger.LogInformation("HAVEN worker registration count {Count}; process {ProcessId}.",app.Services.GetServices<IHostedService>().Count(service=>service is HavenMatchingWorker),Environment.ProcessId);
 app.UseApiRequestProtection();
 if (allowedOrigins.Length == 0)
 {

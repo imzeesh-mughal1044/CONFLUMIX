@@ -1,0 +1,558 @@
+[
+  {
+    "observedAt": "2026-12-31T04:48:13.4462773+00:00",
+    "sourceVersion": "baseline",
+    "source": "worker",
+    "outcome": "lock_busy",
+    "wallMs": 3477.1942,
+    "acquisitionMs": 2713.248,
+    "transactionMs": 277.0596,
+    "commandCount": 2,
+    "clientCommandMs": 534.9481999999999,
+    "outsideClientCommandsMs": 228.99799999999993,
+    "snapshotAgeBeforeCommitSeconds": 0,
+    "commandsTruncated": false,
+    "commands": [
+      {
+        "ordinal": 1,
+        "phase": "admission",
+        "clientMs": 410.73769999999996
+      },
+      {
+        "ordinal": 2,
+        "phase": "admission",
+        "clientMs": 124.2105
+      }
+    ],
+    "timingScope": "Client operations include network and reader residence; outside time includes application, scheduling and uninstrumented transaction control. Not PostgreSQL CPU."
+  },
+  {
+    "observedAt": "2026-12-31T04:49:10.7897303+00:00",
+    "sourceVersion": "baseline",
+    "source": "worker",
+    "outcome": "lock_busy",
+    "wallMs": 1175.8325,
+    "acquisitionMs": 856.85,
+    "transactionMs": 213.0832,
+    "commandCount": 2,
+    "clientCommandMs": 219.7259,
+    "outsideClientCommandsMs": 99.25659999999996,
+    "snapshotAgeBeforeCommitSeconds": 0,
+    "commandsTruncated": false,
+    "commands": [
+      {
+        "ordinal": 1,
+        "phase": "admission",
+        "clientMs": 105.552
+      },
+      {
+        "ordinal": 2,
+        "phase": "admission",
+        "clientMs": 114.17389999999999
+      }
+    ],
+    "timingScope": "Client operations include network and reader residence; outside time includes application, scheduling and uninstrumented transaction control. Not PostgreSQL CPU."
+  },
+  {
+    "observedAt": "2026-12-31T04:49:31.2854173+00:00",
+    "sourceVersion": "baseline",
+    "source": "refresh",
+    "outcome": "rolled_back_or_failed",
+    "wallMs": 409.3703,
+    "acquisitionMs": 0.1227,
+    "transactionMs": 306.0195,
+    "commandCount": 2,
+    "clientCommandMs": 205.8845,
+    "outsideClientCommandsMs": 203.36309999999997,
+    "snapshotAgeBeforeCommitSeconds": 0,
+    "commandsTruncated": false,
+    "commands": [
+      {
+        "ordinal": 1,
+        "phase": "admission",
+        "clientMs": 103.0521
+      },
+      {
+        "ordinal": 2,
+        "phase": "admission",
+        "clientMs": 102.8324
+      }
+    ],
+    "timingScope": "Client operations include network and reader residence; outside time includes application, scheduling and uninstrumented transaction control. Not PostgreSQL CPU."
+  },
+  {
+    "observedAt": "2026-12-31T04:50:11.4253107+00:00",
+    "sourceVersion": "baseline",
+    "source": "worker",
+    "outcome": "lock_busy",
+    "wallMs": 1818.0917,
+    "acquisitionMs": 1415.9171,
+    "transactionMs": 299.1507,
+    "commandCount": 2,
+    "clientCommandMs": 205.0733,
+    "outsideClientCommandsMs": 197.10130000000007,
+    "snapshotAgeBeforeCommitSeconds": 0,
+    "commandsTruncated": false,
+    "commands": [
+      {
+        "ordinal": 1,
+        "phase": "admission",
+        "clientMs": 102.87939999999999
+      },
+      {
+        "ordinal": 2,
+        "phase": "admission",
+        "clientMs": 102.1939
+      }
+    ],
+    "timingScope": "Client operations include network and reader residence; outside time includes application, scheduling and uninstrumented transaction control. Not PostgreSQL CPU."
+  },
+  {
+    "observedAt": "2026-12-31T04:51:11.6375229+00:00",
+    "sourceVersion": "baseline",
+    "source": "worker",
+    "outcome": "lock_busy",
+    "wallMs": 2026.5502,
+    "acquisitionMs": 1420.4065,
+    "transactionMs": 410.9881,
+    "commandCount": 2,
+    "clientCommandMs": 401.091,
+    "outsideClientCommandsMs": 205.05269999999985,
+    "snapshotAgeBeforeCommitSeconds": 0,
+    "commandsTruncated": false,
+    "commands": [
+      {
+        "ordinal": 1,
+        "phase": "admission",
+        "clientMs": 195.09799999999998
+      },
+      {
+        "ordinal": 2,
+        "phase": "admission",
+        "clientMs": 205.99300000000002
+      }
+    ],
+    "timingScope": "Client operations include network and reader residence; outside time includes application, scheduling and uninstrumented transaction control. Not PostgreSQL CPU."
+  },
+  {
+    "observedAt": "2026-12-31T04:52:11.4390739+00:00",
+    "sourceVersion": "baseline",
+    "source": "worker",
+    "outcome": "lock_busy",
+    "wallMs": 1832.6044,
+    "acquisitionMs": 1329.1642,
+    "transactionMs": 301.3552,
+    "commandCount": 2,
+    "clientCommandMs": 302.90329999999994,
+    "outsideClientCommandsMs": 200.53690000000006,
+    "snapshotAgeBeforeCommitSeconds": 0,
+    "commandsTruncated": false,
+    "commands": [
+      {
+        "ordinal": 1,
+        "phase": "admission",
+        "clientMs": 201.99239999999998
+      },
+      {
+        "ordinal": 2,
+        "phase": "admission",
+        "clientMs": 100.9109
+      }
+    ],
+    "timingScope": "Client operations include network and reader residence; outside time includes application, scheduling and uninstrumented transaction control. Not PostgreSQL CPU."
+  },
+  {
+    "observedAt": "2026-12-31T04:53:11.4129723+00:00",
+    "sourceVersion": "baseline",
+    "source": "worker",
+    "outcome": "lock_busy",
+    "wallMs": 1800.7303,
+    "acquisitionMs": 1480.5259,
+    "transactionMs": 218.456,
+    "commandCount": 2,
+    "clientCommandMs": 207.8485,
+    "outsideClientCommandsMs": 112.35589999999985,
+    "snapshotAgeBeforeCommitSeconds": 0,
+    "commandsTruncated": false,
+    "commands": [
+      {
+        "ordinal": 1,
+        "phase": "admission",
+        "clientMs": 101.57770000000001
+      },
+      {
+        "ordinal": 2,
+        "phase": "admission",
+        "clientMs": 106.2708
+      }
+    ],
+    "timingScope": "Client operations include network and reader residence; outside time includes application, scheduling and uninstrumented transaction control. Not PostgreSQL CPU."
+  },
+  {
+    "observedAt": "2026-12-31T04:54:11.1960609+00:00",
+    "sourceVersion": "baseline",
+    "source": "worker",
+    "outcome": "lock_busy",
+    "wallMs": 1582.6503,
+    "acquisitionMs": 1228.5907,
+    "transactionMs": 251.1701,
+    "commandCount": 2,
+    "clientCommandMs": 253.3459,
+    "outsideClientCommandsMs": 100.71370000000005,
+    "snapshotAgeBeforeCommitSeconds": 0,
+    "commandsTruncated": false,
+    "commands": [
+      {
+        "ordinal": 1,
+        "phase": "admission",
+        "clientMs": 102.8048
+      },
+      {
+        "ordinal": 2,
+        "phase": "admission",
+        "clientMs": 150.5411
+      }
+    ],
+    "timingScope": "Client operations include network and reader residence; outside time includes application, scheduling and uninstrumented transaction control. Not PostgreSQL CPU."
+  },
+  {
+    "observedAt": "2026-12-31T04:55:11.8679386+00:00",
+    "sourceVersion": "baseline",
+    "source": "worker",
+    "outcome": "lock_busy",
+    "wallMs": 2255.392,
+    "acquisitionMs": 1642.3602,
+    "transactionMs": 410.0435,
+    "commandCount": 2,
+    "clientCommandMs": 408.83299999999997,
+    "outsideClientCommandsMs": 204.19879999999978,
+    "snapshotAgeBeforeCommitSeconds": 0,
+    "commandsTruncated": false,
+    "commands": [
+      {
+        "ordinal": 1,
+        "phase": "admission",
+        "clientMs": 202.8545
+      },
+      {
+        "ordinal": 2,
+        "phase": "admission",
+        "clientMs": 205.9785
+      }
+    ],
+    "timingScope": "Client operations include network and reader residence; outside time includes application, scheduling and uninstrumented transaction control. Not PostgreSQL CPU."
+  },
+  {
+    "observedAt": "2026-12-31T04:56:08.4283332+00:00",
+    "sourceVersion": "optimized",
+    "source": "worker",
+    "outcome": "lock_busy",
+    "wallMs": 2311.1468,
+    "acquisitionMs": 1767.7459,
+    "transactionMs": 233.3651,
+    "commandCount": 2,
+    "clientCommandMs": 334.54220000000004,
+    "outsideClientCommandsMs": 208.85870000000006,
+    "snapshotAgeBeforeCommitSeconds": null,
+    "commandsTruncated": false,
+    "commands": [
+      {
+        "ordinal": 1,
+        "phase": "admission",
+        "clientMs": 228.56660000000002
+      },
+      {
+        "ordinal": 2,
+        "phase": "admission",
+        "clientMs": 105.9756
+      }
+    ],
+    "timingScope": "Client operations include network and reader residence; outside time includes application, scheduling and uninstrumented transaction control. Not PostgreSQL CPU."
+  },
+  {
+    "observedAt": "2026-12-31T04:57:07.2964289+00:00",
+    "sourceVersion": "optimized",
+    "source": "worker",
+    "outcome": "lock_busy",
+    "wallMs": 1307.739,
+    "acquisitionMs": 985.4966,
+    "transactionMs": 216.5786,
+    "commandCount": 2,
+    "clientCommandMs": 217.7345,
+    "outsideClientCommandsMs": 104.50790000000009,
+    "snapshotAgeBeforeCommitSeconds": null,
+    "commandsTruncated": false,
+    "commands": [
+      {
+        "ordinal": 1,
+        "phase": "admission",
+        "clientMs": 105.5638
+      },
+      {
+        "ordinal": 2,
+        "phase": "admission",
+        "clientMs": 112.1707
+      }
+    ],
+    "timingScope": "Client operations include network and reader residence; outside time includes application, scheduling and uninstrumented transaction control. Not PostgreSQL CPU."
+  },
+  {
+    "observedAt": "2026-12-31T04:58:07.2876084+00:00",
+    "sourceVersion": "optimized",
+    "source": "worker",
+    "outcome": "lock_busy",
+    "wallMs": 1300.1758,
+    "acquisitionMs": 964.31,
+    "transactionMs": 228.9925,
+    "commandCount": 2,
+    "clientCommandMs": 211.0975,
+    "outsideClientCommandsMs": 124.76830000000004,
+    "snapshotAgeBeforeCommitSeconds": null,
+    "commandsTruncated": false,
+    "commands": [
+      {
+        "ordinal": 1,
+        "phase": "admission",
+        "clientMs": 106.80199999999999
+      },
+      {
+        "ordinal": 2,
+        "phase": "admission",
+        "clientMs": 104.2955
+      }
+    ],
+    "timingScope": "Client operations include network and reader residence; outside time includes application, scheduling and uninstrumented transaction control. Not PostgreSQL CPU."
+  },
+  {
+    "observedAt": "2026-12-31T04:59:08.6746882+00:00",
+    "sourceVersion": "optimized",
+    "source": "worker",
+    "outcome": "lock_busy",
+    "wallMs": 2691.3125,
+    "acquisitionMs": 2382.8553,
+    "transactionMs": 205.44,
+    "commandCount": 2,
+    "clientCommandMs": 209.3099,
+    "outsideClientCommandsMs": 99.14729999999983,
+    "snapshotAgeBeforeCommitSeconds": null,
+    "commandsTruncated": false,
+    "commands": [
+      {
+        "ordinal": 1,
+        "phase": "admission",
+        "clientMs": 102.9243
+      },
+      {
+        "ordinal": 2,
+        "phase": "admission",
+        "clientMs": 106.3856
+      }
+    ],
+    "timingScope": "Client operations include network and reader residence; outside time includes application, scheduling and uninstrumented transaction control. Not PostgreSQL CPU."
+  },
+  {
+    "observedAt": "2026-12-31T05:00:07.4964594+00:00",
+    "sourceVersion": "optimized",
+    "source": "worker",
+    "outcome": "lock_busy",
+    "wallMs": 1512.2379,
+    "acquisitionMs": 1197.1053,
+    "transactionMs": 204.2484,
+    "commandCount": 2,
+    "clientCommandMs": 213.71769999999998,
+    "outsideClientCommandsMs": 101.41490000000016,
+    "snapshotAgeBeforeCommitSeconds": null,
+    "commandsTruncated": false,
+    "commands": [
+      {
+        "ordinal": 1,
+        "phase": "admission",
+        "clientMs": 110.7845
+      },
+      {
+        "ordinal": 2,
+        "phase": "admission",
+        "clientMs": 102.9332
+      }
+    ],
+    "timingScope": "Client operations include network and reader residence; outside time includes application, scheduling and uninstrumented transaction control. Not PostgreSQL CPU."
+  },
+  {
+    "observedAt": "2026-12-31T05:01:07.4071657+00:00",
+    "sourceVersion": "optimized",
+    "source": "worker",
+    "outcome": "lock_busy",
+    "wallMs": 1424.5603,
+    "acquisitionMs": 1108.9715,
+    "transactionMs": 197.8354,
+    "commandCount": 2,
+    "clientCommandMs": 215.7449,
+    "outsideClientCommandsMs": 99.84389999999999,
+    "snapshotAgeBeforeCommitSeconds": null,
+    "commandsTruncated": false,
+    "commands": [
+      {
+        "ordinal": 1,
+        "phase": "admission",
+        "clientMs": 117.6697
+      },
+      {
+        "ordinal": 2,
+        "phase": "admission",
+        "clientMs": 98.0752
+      }
+    ],
+    "timingScope": "Client operations include network and reader residence; outside time includes application, scheduling and uninstrumented transaction control. Not PostgreSQL CPU."
+  },
+  {
+    "observedAt": "2026-12-31T05:02:07.5589227+00:00",
+    "sourceVersion": "optimized",
+    "source": "worker",
+    "outcome": "lock_busy",
+    "wallMs": 1570.2879,
+    "acquisitionMs": 1251.9135,
+    "transactionMs": 218.7666,
+    "commandCount": 2,
+    "clientCommandMs": 199.728,
+    "outsideClientCommandsMs": 118.64639999999991,
+    "snapshotAgeBeforeCommitSeconds": null,
+    "commandsTruncated": false,
+    "commands": [
+      {
+        "ordinal": 1,
+        "phase": "admission",
+        "clientMs": 99.5009
+      },
+      {
+        "ordinal": 2,
+        "phase": "admission",
+        "clientMs": 100.2271
+      }
+    ],
+    "timingScope": "Client operations include network and reader residence; outside time includes application, scheduling and uninstrumented transaction control. Not PostgreSQL CPU."
+  },
+  {
+    "observedAt": "2026-12-31T05:03:07.7564089+00:00",
+    "sourceVersion": "optimized",
+    "source": "worker",
+    "outcome": "lock_busy",
+    "wallMs": 1770.9885,
+    "acquisitionMs": 1435.0981,
+    "transactionMs": 228.1325,
+    "commandCount": 2,
+    "clientCommandMs": 223.0695,
+    "outsideClientCommandsMs": 112.8209,
+    "snapshotAgeBeforeCommitSeconds": null,
+    "commandsTruncated": false,
+    "commands": [
+      {
+        "ordinal": 1,
+        "phase": "admission",
+        "clientMs": 107.6952
+      },
+      {
+        "ordinal": 2,
+        "phase": "admission",
+        "clientMs": 115.3743
+      }
+    ],
+    "timingScope": "Client operations include network and reader residence; outside time includes application, scheduling and uninstrumented transaction control. Not PostgreSQL CPU."
+  },
+  {
+    "observedAt": "2026-12-31T05:10:00.7772602+00:00",
+    "sourceVersion": "optimized",
+    "source": "worker",
+    "outcome": "not_committed_or_unconfirmed",
+    "wallMs": 354840.2765,
+    "acquisitionMs": 0,
+    "transactionMs": 0,
+    "commandCount": 0,
+    "clientCommandMs": 0,
+    "outsideClientCommandsMs": 354840.2765,
+    "snapshotAgeBeforeCommitSeconds": null,
+    "commandsTruncated": false,
+    "commands": [],
+    "timingScope": "Client operations include network and reader residence; outside time includes application, scheduling and uninstrumented transaction control. Not PostgreSQL CPU."
+  },
+  {
+    "observedAt": "2026-12-31T05:10:53.8238944+00:00",
+    "sourceVersion": "optimized",
+    "source": "worker",
+    "outcome": "lock_busy",
+    "wallMs": 4445.3668,
+    "acquisitionMs": 3757.5789,
+    "transactionMs": 379.2947,
+    "commandCount": 2,
+    "clientCommandMs": 526.0299,
+    "outsideClientCommandsMs": 161.7579999999998,
+    "snapshotAgeBeforeCommitSeconds": null,
+    "commandsTruncated": false,
+    "commands": [
+      {
+        "ordinal": 1,
+        "phase": "admission",
+        "clientMs": 308.135
+      },
+      {
+        "ordinal": 2,
+        "phase": "admission",
+        "clientMs": 217.8949
+      }
+    ],
+    "timingScope": "Client operations include network and reader residence; outside time includes application, scheduling and uninstrumented transaction control. Not PostgreSQL CPU."
+  },
+  {
+    "observedAt": "2026-12-31T05:11:51.9960145+00:00",
+    "sourceVersion": "optimized",
+    "source": "worker",
+    "outcome": "lock_busy",
+    "wallMs": 2617.5925,
+    "acquisitionMs": 2079.7935,
+    "transactionMs": 333.9446,
+    "commandCount": 2,
+    "clientCommandMs": 411.06590000000006,
+    "outsideClientCommandsMs": 126.73309999999992,
+    "snapshotAgeBeforeCommitSeconds": null,
+    "commandsTruncated": false,
+    "commands": [
+      {
+        "ordinal": 1,
+        "phase": "admission",
+        "clientMs": 203.2467
+      },
+      {
+        "ordinal": 2,
+        "phase": "admission",
+        "clientMs": 207.81920000000002
+      }
+    ],
+    "timingScope": "Client operations include network and reader residence; outside time includes application, scheduling and uninstrumented transaction control. Not PostgreSQL CPU."
+  },
+  {
+    "observedAt": "2026-12-31T05:12:51.6627195+00:00",
+    "sourceVersion": "optimized",
+    "source": "worker",
+    "outcome": "lock_busy",
+    "wallMs": 2284.5757,
+    "acquisitionMs": 1797.2267,
+    "transactionMs": 385.1303,
+    "commandCount": 2,
+    "clientCommandMs": 302.81539999999995,
+    "outsideClientCommandsMs": 184.53359999999998,
+    "snapshotAgeBeforeCommitSeconds": null,
+    "commandsTruncated": false,
+    "commands": [
+      {
+        "ordinal": 1,
+        "phase": "admission",
+        "clientMs": 102.172
+      },
+      {
+        "ordinal": 2,
+        "phase": "admission",
+        "clientMs": 200.64339999999999
+      }
+    ],
+    "timingScope": "Client operations include network and reader residence; outside time includes application, scheduling and uninstrumented transaction control. Not PostgreSQL CPU."
+  }
+]

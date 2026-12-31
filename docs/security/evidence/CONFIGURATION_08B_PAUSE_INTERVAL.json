@@ -1,0 +1,16 @@
+{
+  "afterOneSchedulerInterval": [
+    {
+      "observed_at": "2026-12-31 05:41:10.890419+00",
+      "completed_at": "2026-12-31 05:38:08.221295+00",
+      "age_seconds": "182.669152",
+      "lock_count": 0,
+      "sponsorship_allocation": {
+        "count": 1,
+        "digest": "d2df1f0d4cca04d7f10bf08d8725a0cf"
+      }
+    }
+  ],
+  "forcedRefreshPosts": 0,
+  "note": "Paused startup was 05:39:47.8478827Z; sample after 83 seconds. The allocation in earlier 08A/08B evidence is haven_sponsorship_allocation; donation_allocation is a separate table with zero rows."
+}

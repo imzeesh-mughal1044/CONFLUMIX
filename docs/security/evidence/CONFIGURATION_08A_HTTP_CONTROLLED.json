@@ -1,0 +1,106 @@
+{
+  "checks": [
+    {
+      "name": "haven authenticated identity",
+      "passed": true,
+      "status": 200,
+      "durationMs": 6270.532900001854
+    },
+    {
+      "name": "community authenticated identity",
+      "passed": true,
+      "status": 200,
+      "durationMs": 218.55930000310764
+    },
+    {
+      "name": "professional authenticated identity",
+      "passed": true,
+      "status": 200,
+      "durationMs": 149.50210001552477
+    },
+    {
+      "name": "HAVEN server-verified organization ownership",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Anonymous matching denial",
+      "passed": true
+    },
+    {
+      "name": "Anonymous analytics denial",
+      "passed": true
+    },
+    {
+      "name": "haven /api/haven/matching?role=organization",
+      "passed": true,
+      "status": 200,
+      "durationMs": 2403.266600042116
+    },
+    {
+      "name": "haven matching cache isolation /api/haven/matching?role=organization",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "haven /api/haven/matching/analytics",
+      "passed": true,
+      "status": 200,
+      "durationMs": 3088.9632999897003
+    },
+    {
+      "name": "haven matching cache isolation /api/haven/matching/analytics",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "community /api/haven/matching?role=seller&workspace=community",
+      "passed": true,
+      "status": 200,
+      "durationMs": 1027.5167999789119
+    },
+    {
+      "name": "community matching cache isolation /api/haven/matching?role=seller&workspace=community",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "professional /api/haven/matching?role=seller&workspace=reuse",
+      "passed": true,
+      "status": 200,
+      "durationMs": 976.9964999868535
+    },
+    {
+      "name": "professional matching cache isolation /api/haven/matching?role=seller&workspace=reuse",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "community /api/haven/matching?role=seller&workspace=trove",
+      "passed": true,
+      "status": 200,
+      "durationMs": 837.9686000407673
+    },
+    {
+      "name": "community matching cache isolation /api/haven/matching?role=seller&workspace=trove",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "community cannot read foreign organization matches",
+      "passed": true,
+      "status": 409
+    },
+    {
+      "name": "professional cannot read foreign organization matches",
+      "passed": true,
+      "status": 409
+    }
+  ],
+  "refresh": {
+    "attempts": 1,
+    "status": 409,
+    "wallMs": 610.3113999706693,
+    "retried": false
+  }
+}

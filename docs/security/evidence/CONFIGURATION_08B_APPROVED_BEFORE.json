@@ -1,0 +1,40 @@
+{
+  "locks": 0,
+  "needs": 16,
+  "financial": {
+    "count": 3,
+    "digest": "8198b514285dca4e66fa2d21b3a16f58"
+  },
+  "resources": 20,
+  "evaluation": {
+    "age_seconds": 1001.32731,
+    "completed_at": "2026-12-31T05:38:08.221295+00:00"
+  },
+  "migrations": 83,
+  "observed_at": "2026-12-31T05:54:49.548547+00:00",
+  "sponsorship": {
+    "count": 1,
+    "digest": "0400b01a7570b8d48844c6c189b96ed0"
+  },
+  "notifications": {
+    "total": 115,
+    "distinct_keys": 115
+  },
+  "opportunities": {
+    "total": 89,
+    "active": 86,
+    "decision_digest": "905d0d471b52441fbe1be0a634402c4d"
+  },
+  "native_matches": {
+    "total": 28,
+    "active": 28
+  },
+  "physical_allocation": {
+    "count": 0,
+    "digest": null
+  },
+  "sponsorship_allocation": {
+    "count": 1,
+    "digest": "d2df1f0d4cca04d7f10bf08d8725a0cf"
+  }
+}

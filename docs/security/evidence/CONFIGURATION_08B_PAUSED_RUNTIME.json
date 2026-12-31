@@ -1,0 +1,74 @@
+{
+  "lockCorrelation": {
+    "observed_at": "2026-12-31T05:38:17.879351+00:00",
+    "windowsApiPid": 12988,
+    "backendPid": 3981385,
+    "transactionStartedAt": "2026-12-31T05:38:08.221295+00:00",
+    "advisoryKey": 72006001,
+    "granted": true,
+    "objsubid": 1,
+    "applicationName": "Supavisor",
+    "cycleId": "7cffde1c-b27c-4f6f-926d-32080f666827"
+  },
+  "pausedInitial": [
+    {
+      "evidence": {
+        "locks": 0,
+        "needs": 16,
+        "resources": 20,
+        "migrations": 83,
+        "age_seconds": 118.1535,
+        "observed_at": "2026-12-31T05:40:06.374764+00:00",
+        "completed_at": "2026-12-31T05:38:08.221295+00:00",
+        "notifications": {
+          "total": 115,
+          "distinct_keys": 115
+        },
+        "opportunities": {
+          "total": 89,
+          "active": 86,
+          "decision_digest": "905d0d471b52441fbe1be0a634402c4d"
+        }
+      }
+    }
+  ],
+  "pausedFinal": [
+    {
+      "evidence": {
+        "locks": 0,
+        "needs": 16,
+        "financial": {
+          "count": 3,
+          "digest": "8198b514285dca4e66fa2d21b3a16f58"
+        },
+        "resources": 20,
+        "allocation": {
+          "count": 0,
+          "digest": null
+        },
+        "migrations": 83,
+        "age_seconds": 150.789649,
+        "observed_at": "2026-12-31T05:40:39.010865+00:00",
+        "sponsorship": {
+          "count": 1,
+          "digest": "0400b01a7570b8d48844c6c189b96ed0"
+        },
+        "completed_at": "2026-12-31T05:38:08.221295+00:00",
+        "notifications": {
+          "total": 115,
+          "distinct_keys": 115
+        },
+        "opportunities": {
+          "total": 89,
+          "active": 86,
+          "decision_digest": "905d0d471b52441fbe1be0a634402c4d"
+        },
+        "native_matches": {
+          "total": 28,
+          "active": 28
+        }
+      }
+    }
+  ],
+  "forcedRefreshPosts": 0
+}

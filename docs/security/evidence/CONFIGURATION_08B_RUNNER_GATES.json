@@ -1,0 +1,6 @@
+{
+  "checks": 5,
+  "passed": 5,
+  "networkRequests": 0,
+  "scope": "Synthetic negative gate checks; no credentials or genuine evaluation."
+}
