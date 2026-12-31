@@ -52,10 +52,6 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         }
     });
 builder.Services.AddAuthorization();
-// Configuration07 proposal only: no normal route carries ImmediateSessionRequired.
-builder.Services.Configure<SessionRevocationOptions>(builder.Configuration.GetSection("Security:SessionRevocation"));
-builder.Services.AddSingleton<TimeProvider>(TimeProvider.System);
-builder.Services.AddSingleton<ISessionAuthority,PostgresSessionAuthority>();
 PublicResponseCompression.Configure(builder.Services);
 builder.Services.AddSingleton<UploadMalwareScanner>();
 builder.Services.AddHttpClient<SellerDocumentVerifier>();
@@ -127,7 +123,6 @@ builder.Services.AddSingleton(provider =>
     new ProfileStore(provider.GetRequiredService<ConflumixDatabase>().DataSource));
 
 var app = builder.Build();
-app.Logger.LogInformation("HAVEN worker registration count {Count}; process {ProcessId}.",app.Services.GetServices<IHostedService>().Count(service=>service is HavenMatchingWorker),Environment.ProcessId);
 app.UseApiRequestProtection();
 if (allowedOrigins.Length == 0)
 {
@@ -203,7 +198,6 @@ app.UseAuthentication();
 app.UseWhen(PublicResponseCompression.Eligible, branch => branch.UseResponseCompression());
 app.UseRateLimiter();
 app.UseAuthorization();
-app.UseMiddleware<ImmediateSessionRevocationMiddleware>();
 app.UseMiddleware<UploadScanMiddleware>();
 
 app.MapGet("/", () => Results.Ok(new

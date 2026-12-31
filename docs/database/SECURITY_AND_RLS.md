@@ -226,8 +226,3 @@ No schema or grant changes. Hosted history still ends with approved 202612241722
 ## Configuration07 current security inventory — 30 December2026
 
 See [RLS report](../security/CONFIGURATION_07_ROW_LEVEL_SECURITY.md):115app/15ref/27auth/10storage tables; app25RLS/90without, ref7RLS, FORCE0. No effective browser app/ref schema+table or column grants. All167tables plus18application/analytics views classified. Narrow user_setting pilot uses internal actor UUID in parameterized transaction-local context; auth.uid() is not assumed in Npgsql. No hosted RLS/grants/policies/migrations changed. Exact v01 files are proposals outside automatic migrations. PostgreSQL execution blocked by no isolated instance. Original83history entries/twoindexes/fivediscrepancies retained; operational backup deferred.
-
-
-## Configuration08 preservation — 31 December2026 PKT
-
-No hosted RLS, grants, role expansion, migration/history repair or immediate revocation activation. All83hosted entries/two promotion indexes/five timestamp discrepancies remain. Next default-off BFF uses existing user JWT to ASP.NET only; no privileged key or browser private-table access. Matching diagnostics are bounded read-only; the existing120s predicate is unchanged and no hosted freshness rewrite is performed. Config07SQL proposals remain inactive; Config06operational backup deferred. See ../security/CONFIGURATION_08_HTTPONLY_AND_BFF.md.

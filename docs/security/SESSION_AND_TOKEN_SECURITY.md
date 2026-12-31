@@ -41,13 +41,3 @@ Separate isolated BFF implementation and real existing-account compatibility are
 ## Configuration 04 existing-session acceptance - 30 December 2026
 
 Supported SDK genuine sign-in/getUser/refresh/local-only logout passes for all3 approved roles; issued token lifetime3600seconds observed without token export. Browser current logout preserves another approved session, same-browser identity switching/private no-store responses are verified in scoped evidence. Existing JWT policy14fixtures rejects expired/invalid tokens; this is not immediate revocation of a correctly signed unexpired JWT. Refresh reuse10/detection and AAL1-duration protections are lead-reported, not independently replay-tested. No global BFF/guard/session invalidation or genuine factor mutation. [Authentication report](CONFIGURATION_04_AUTHENTICATION_VERIFICATION.md).
-
-
-## Configuration07 isolated enforcement — 30 December2026
-
-[Current proposal](CONFIGURATION_07_SESSION_REVOCATION.md) integrates actual JWT middleware with fresh bounded persistent authority, no positive cache and explicit in-flight boundary. Production-compatible SQL is prepared; no hosted execution and no normal route opt-in. Current-session/other-device/cutoff/restart/outage/concurrency pass in synthetic HTTP fixtures, not genuine PostgreSQL/provider revocation. Existing live access JWTs still rely on their normal expiry until a separately accepted rollout.
-
-
-## Configuration08 boundary — 31 December2026 PKT
-
-New separate Next pilot cookies are HttpOnly opaque handles; server SDK owns refresh/PKCE. Actual browser JavaScript cannot read the handle and no pilot token is put in local/session storage. Normal browser SDK cookies remain unchanged and readable as required by existing consumers. Current-session logout/second-device handling is synthetic-only; no genuine session invalidated. Config07immediate revocation remains disabled, so neither pilot cookie clearing nor this BFF implies immediate invalidation of already issued API JWTs. [Current report](CONFIGURATION_08_HTTPONLY_AND_BFF.md).
