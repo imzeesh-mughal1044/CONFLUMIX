@@ -2,7 +2,8 @@ param(
     [ValidateRange(1, 10)][int]$MaximumPoolSize = 4,
     [switch]$ValidateOnly,
     [switch]$Foreground,
-    [switch]$TransactionPoolDiagnostic
+    [switch]$TransactionPoolDiagnostic,
+    [switch]$PauseScheduledMatching
 )
 $ErrorActionPreference = 'Stop'
 $repository = Split-Path -Parent $PSScriptRoot
@@ -24,9 +25,11 @@ $logs = Join-Path $repository '.tmp/connectivity-stabilization'
 New-Item -ItemType Directory -Path $logs -Force | Out-Null
 $previousConnection = $env:ConnectionStrings__Conflumix
 $previousEnvironment = $env:ASPNETCORE_ENVIRONMENT
+$previousMatchingSchedule = $env:Haven__Matching__ScheduledEnabled
 try {
     $env:ConnectionStrings__Conflumix = $runtime.ConnectionString
     $env:ASPNETCORE_ENVIRONMENT = 'Development'
+    if ($PauseScheduledMatching) { $env:Haven__Matching__ScheduledEnabled = 'false' }
     if ($Foreground) {
         # Keep concurrently's process lifetime/cancellation behavior intact.
         & dotnet run --project $projectFile --no-launch-profile --urls http://localhost:5000
@@ -36,6 +39,7 @@ try {
 } finally {
     $env:ConnectionStrings__Conflumix = $previousConnection
     $env:ASPNETCORE_ENVIRONMENT = $previousEnvironment
+    $env:Haven__Matching__ScheduledEnabled = $previousMatchingSchedule
 }
 $manifest = [pscustomobject]@{ Launcher = $process.Id; Settings = $runtime.Settings }
 $manifest | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath (Join-Path $logs 'api-runtime.json')

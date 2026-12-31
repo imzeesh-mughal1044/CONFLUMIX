@@ -1,0 +1,4677 @@
+{
+  "state": {
+    "fresh": true,
+    "age_seconds": 115.777259,
+    "completed_at": "2026-12-31T04:45:00.234562+00:00"
+  },
+  "stats": [
+    {
+      "rows": 58,
+      "calls": 58,
+      "queryid": "8655133781454485552",
+      "execution_ms": 5.125729
+    },
+    {
+      "rows": 27,
+      "calls": 4,
+      "queryid": "2181869128844125608",
+      "execution_ms": 3.869675
+    },
+    {
+      "rows": 42,
+      "calls": 3,
+      "queryid": "-1941029148344135034",
+      "execution_ms": 12.816194
+    },
+    {
+      "rows": 3,
+      "calls": 1,
+      "queryid": "1339195043242223404",
+      "execution_ms": 0.4459
+    },
+    {
+      "rows": 6,
+      "calls": 10,
+      "queryid": "-2812428442109274234",
+      "execution_ms": 1.257134
+    },
+    {
+      "rows": 4360,
+      "calls": 109,
+      "queryid": "1958325789294911629",
+      "execution_ms": 796.130974
+    },
+    {
+      "rows": 5686,
+      "calls": 5686,
+      "queryid": "-4683645641928778240",
+      "execution_ms": 4475.09922499999
+    },
+    {
+      "rows": 350,
+      "calls": 7,
+      "queryid": "-5490644948861332190",
+      "execution_ms": 106.325928
+    },
+    {
+      "rows": 6195,
+      "calls": 177,
+      "queryid": "9082198411288170343",
+      "execution_ms": 479.279445
+    },
+    {
+      "rows": 0,
+      "calls": 1,
+      "queryid": "-7980373823803906364",
+      "execution_ms": 385.02373
+    },
+    {
+      "rows": 55,
+      "calls": 55,
+      "queryid": "-4504718097306559480",
+      "execution_ms": 565.515893
+    },
+    {
+      "rows": 11,
+      "calls": 11,
+      "queryid": "5286619873467877696",
+      "execution_ms": 19.15967
+    },
+    {
+      "rows": 44,
+      "calls": 44,
+      "queryid": "-4082694487858349912",
+      "execution_ms": 42.962461
+    },
+    {
+      "rows": 3,
+      "calls": 3,
+      "queryid": "2946603448063968042",
+      "execution_ms": 88.760652
+    },
+    {
+      "rows": 5,
+      "calls": 6,
+      "queryid": "-7019181886928590295",
+      "execution_ms": 5.400654
+    },
+    {
+      "rows": 0,
+      "calls": 4,
+      "queryid": "4792301924700316911",
+      "execution_ms": 3.929993
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "-8677976335685553048",
+      "execution_ms": 0.065559
+    },
+    {
+      "rows": 9,
+      "calls": 63,
+      "queryid": "5153411769681248094",
+      "execution_ms": 1412.945447
+    },
+    {
+      "rows": 1447,
+      "calls": 273,
+      "queryid": "8941847967937062074",
+      "execution_ms": 784.275293
+    },
+    {
+      "rows": 0,
+      "calls": 1,
+      "queryid": "-5319417896414913392",
+      "execution_ms": 0.031196
+    },
+    {
+      "rows": 2,
+      "calls": 1,
+      "queryid": "-564413040252512380",
+      "execution_ms": 0.07214
+    },
+    {
+      "rows": 3,
+      "calls": 3,
+      "queryid": "6088117941787404927",
+      "execution_ms": 4.061343
+    },
+    {
+      "rows": 17766,
+      "calls": 2889,
+      "queryid": "-6785079551491564088",
+      "execution_ms": 125424.746764
+    },
+    {
+      "rows": 32,
+      "calls": 5,
+      "queryid": "-4660104503636218122",
+      "execution_ms": 2561.551245
+    },
+    {
+      "rows": 14,
+      "calls": 30,
+      "queryid": "214813147741128074",
+      "execution_ms": 9.083772
+    },
+    {
+      "rows": 2,
+      "calls": 1,
+      "queryid": "8098348082647322474",
+      "execution_ms": 0.130372
+    },
+    {
+      "rows": 130,
+      "calls": 11,
+      "queryid": "2145918525421764945",
+      "execution_ms": 36.432518
+    },
+    {
+      "rows": 18,
+      "calls": 21,
+      "queryid": "8435779645693625173",
+      "execution_ms": 95.781125
+    },
+    {
+      "rows": 4,
+      "calls": 6,
+      "queryid": "-8042929007807976572",
+      "execution_ms": 16.884281
+    },
+    {
+      "rows": 30,
+      "calls": 10,
+      "queryid": "-3448132120321007866",
+      "execution_ms": 18.708206
+    },
+    {
+      "rows": 0,
+      "calls": 1,
+      "queryid": "-7542607940880559696",
+      "execution_ms": 87.305451
+    },
+    {
+      "rows": 28,
+      "calls": 22,
+      "queryid": "616244924851123793",
+      "execution_ms": 401.249521
+    },
+    {
+      "rows": 401,
+      "calls": 70,
+      "queryid": "7028635904466029352",
+      "execution_ms": 2472.979558
+    },
+    {
+      "rows": 0,
+      "calls": 5,
+      "queryid": "3534443385410445421",
+      "execution_ms": 0.129386
+    },
+    {
+      "rows": 0,
+      "calls": 5,
+      "queryid": "-717020322279985157",
+      "execution_ms": 2.367546
+    },
+    {
+      "rows": 0,
+      "calls": 30,
+      "queryid": "-1298404645088362223",
+      "execution_ms": 11.383764
+    },
+    {
+      "rows": 680,
+      "calls": 212,
+      "queryid": "-6928324977731202431",
+      "execution_ms": 26187.062997
+    },
+    {
+      "rows": 0,
+      "calls": 1,
+      "queryid": "-6803615368772890230",
+      "execution_ms": 196.8604
+    },
+    {
+      "rows": 2,
+      "calls": 2,
+      "queryid": "-181199375403365498",
+      "execution_ms": 0.112353
+    },
+    {
+      "rows": 8745450,
+      "calls": 49974,
+      "queryid": "-6635971437870855712",
+      "execution_ms": 9352.243373
+    },
+    {
+      "rows": 0,
+      "calls": 32,
+      "queryid": "6023613262040242587",
+      "execution_ms": 12.372526
+    },
+    {
+      "rows": 122,
+      "calls": 4,
+      "queryid": "5708017002039438074",
+      "execution_ms": 5.544564
+    },
+    {
+      "rows": 2,
+      "calls": 2,
+      "queryid": "-180501362197962727",
+      "execution_ms": 0.866497
+    },
+    {
+      "rows": 0,
+      "calls": 1,
+      "queryid": "-3369019379546297956",
+      "execution_ms": 0.024164
+    },
+    {
+      "rows": 19,
+      "calls": 19,
+      "queryid": "-7515908928781151630",
+      "execution_ms": 1145.26341
+    },
+    {
+      "rows": 0,
+      "calls": 7,
+      "queryid": "4665386276598424245",
+      "execution_ms": 10.337321
+    },
+    {
+      "rows": 4,
+      "calls": 34,
+      "queryid": "8711001447583014040",
+      "execution_ms": 678.63998
+    },
+    {
+      "rows": 0,
+      "calls": 33,
+      "queryid": "2110485393180885320",
+      "execution_ms": 58.750108
+    },
+    {
+      "rows": 3,
+      "calls": 5,
+      "queryid": "-6397237476554118202",
+      "execution_ms": 2.644471
+    },
+    {
+      "rows": 6,
+      "calls": 5,
+      "queryid": "1707401594014292864",
+      "execution_ms": 47.763257
+    },
+    {
+      "rows": 2,
+      "calls": 2,
+      "queryid": "1523966032968770473",
+      "execution_ms": 6.431178
+    },
+    {
+      "rows": 0,
+      "calls": 2,
+      "queryid": "-1606292792328351480",
+      "execution_ms": 0.047359
+    },
+    {
+      "rows": 90,
+      "calls": 90,
+      "queryid": "-3831279719521102856",
+      "execution_ms": 257.799214
+    },
+    {
+      "rows": 1650,
+      "calls": 75,
+      "queryid": "-1666168138962649315",
+      "execution_ms": 210.809429
+    },
+    {
+      "rows": 161,
+      "calls": 161,
+      "queryid": "-4966055487196993329",
+      "execution_ms": 1619.670962
+    },
+    {
+      "rows": 3,
+      "calls": 3,
+      "queryid": "6906775125825482308",
+      "execution_ms": 0.283325
+    },
+    {
+      "rows": 144,
+      "calls": 67,
+      "queryid": "8219588287476043415",
+      "execution_ms": 223.705377
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "-5575577896892255458",
+      "execution_ms": 0.248107
+    },
+    {
+      "rows": 4,
+      "calls": 4,
+      "queryid": "-4522125312894391918",
+      "execution_ms": 9.797813
+    },
+    {
+      "rows": 10,
+      "calls": 12,
+      "queryid": "6067183763777828390",
+      "execution_ms": 75.497544
+    },
+    {
+      "rows": 2,
+      "calls": 2,
+      "queryid": "-317773710457053629",
+      "execution_ms": 0.160459
+    },
+    {
+      "rows": 4,
+      "calls": 4,
+      "queryid": "-5078035886609201469",
+      "execution_ms": 7.244063
+    },
+    {
+      "rows": 100,
+      "calls": 33,
+      "queryid": "-2736235332332507657",
+      "execution_ms": 715.823595
+    },
+    {
+      "rows": 0,
+      "calls": 4,
+      "queryid": "-3484919771505210929",
+      "execution_ms": 0.12452
+    },
+    {
+      "rows": 298,
+      "calls": 8,
+      "queryid": "3009140406367328579",
+      "execution_ms": 1.245695
+    },
+    {
+      "rows": 42,
+      "calls": 2,
+      "queryid": "-5360707283022263830",
+      "execution_ms": 2.227798
+    },
+    {
+      "rows": 7,
+      "calls": 7,
+      "queryid": "6110477637169298730",
+      "execution_ms": 61.907308
+    },
+    {
+      "rows": 231,
+      "calls": 18,
+      "queryid": "-1947606339491909008",
+      "execution_ms": 4712.529103
+    },
+    {
+      "rows": 4287,
+      "calls": 364,
+      "queryid": "1987790949317129101",
+      "execution_ms": 2910.410305
+    },
+    {
+      "rows": 0,
+      "calls": 2,
+      "queryid": "4657901456366670843",
+      "execution_ms": 10.706568
+    },
+    {
+      "rows": 336,
+      "calls": 20,
+      "queryid": "-7575415295106014200",
+      "execution_ms": 3320.467931
+    },
+    {
+      "rows": 14,
+      "calls": 101,
+      "queryid": "5286608910792187758",
+      "execution_ms": 5636.984705
+    },
+    {
+      "rows": 430,
+      "calls": 32,
+      "queryid": "-6723317736173028494",
+      "execution_ms": 252.109018
+    },
+    {
+      "rows": 10,
+      "calls": 20,
+      "queryid": "5052584684142562051",
+      "execution_ms": 15.582528
+    },
+    {
+      "rows": 10,
+      "calls": 10,
+      "queryid": "7400658430169796395",
+      "execution_ms": 140.183263
+    },
+    {
+      "rows": 838,
+      "calls": 499,
+      "queryid": "-5583535155288747860",
+      "execution_ms": 908.144394
+    },
+    {
+      "rows": 30,
+      "calls": 74,
+      "queryid": "-6384927216323926619",
+      "execution_ms": 57.140394
+    },
+    {
+      "rows": 130,
+      "calls": 130,
+      "queryid": "1297455798738521403",
+      "execution_ms": 207.809015
+    },
+    {
+      "rows": 180,
+      "calls": 9,
+      "queryid": "-2540451313258325298",
+      "execution_ms": 2.989663
+    },
+    {
+      "rows": 2,
+      "calls": 2,
+      "queryid": "-4399104107007389995",
+      "execution_ms": 0.099135
+    },
+    {
+      "rows": 16,
+      "calls": 4,
+      "queryid": "5546833755500447871",
+      "execution_ms": 7.453581
+    },
+    {
+      "rows": 4,
+      "calls": 4,
+      "queryid": "7131579762718620901",
+      "execution_ms": 12.490621
+    },
+    {
+      "rows": 3,
+      "calls": 3,
+      "queryid": "-5376090206256798868",
+      "execution_ms": 61.051879
+    },
+    {
+      "rows": 4,
+      "calls": 5,
+      "queryid": "2263552386684974818",
+      "execution_ms": 699.193655
+    },
+    {
+      "rows": 10,
+      "calls": 10,
+      "queryid": "5545907383353859612",
+      "execution_ms": 42.530143
+    },
+    {
+      "rows": 2,
+      "calls": 2,
+      "queryid": "309289749597876001",
+      "execution_ms": 0.121789
+    },
+    {
+      "rows": 12,
+      "calls": 6,
+      "queryid": "9128862088634310134",
+      "execution_ms": 2.362805
+    },
+    {
+      "rows": 891,
+      "calls": 128,
+      "queryid": "7427387752000092373",
+      "execution_ms": 7735.558941
+    },
+    {
+      "rows": 13,
+      "calls": 13,
+      "queryid": "5333735056722685835",
+      "execution_ms": 31.474269
+    },
+    {
+      "rows": 50,
+      "calls": 50,
+      "queryid": "6339120495676059653",
+      "execution_ms": 1087.484812
+    },
+    {
+      "rows": 485,
+      "calls": 41,
+      "queryid": "5128078382048838227",
+      "execution_ms": 27.503117
+    },
+    {
+      "rows": 71,
+      "calls": 234,
+      "queryid": "-442515986424198315",
+      "execution_ms": 199.709123
+    },
+    {
+      "rows": 1,
+      "calls": 2,
+      "queryid": "-2143121332858412868",
+      "execution_ms": 0.051428
+    },
+    {
+      "rows": 2,
+      "calls": 3,
+      "queryid": "3793348946092742939",
+      "execution_ms": 0.202231
+    },
+    {
+      "rows": 23,
+      "calls": 19,
+      "queryid": "1551415206435085469",
+      "execution_ms": 10.14506
+    },
+    {
+      "rows": 14,
+      "calls": 7,
+      "queryid": "5117505292367014054",
+      "execution_ms": 22.56568
+    },
+    {
+      "rows": 3,
+      "calls": 12,
+      "queryid": "-8445026704159411100",
+      "execution_ms": 34.893922
+    },
+    {
+      "rows": 0,
+      "calls": 19,
+      "queryid": "-5508913473711055366",
+      "execution_ms": 6.479591
+    },
+    {
+      "rows": 3,
+      "calls": 6,
+      "queryid": "1902629760962835167",
+      "execution_ms": 1.098039
+    },
+    {
+      "rows": 2,
+      "calls": 4,
+      "queryid": "-4518770964743757545",
+      "execution_ms": 0.777215
+    },
+    {
+      "rows": 7,
+      "calls": 2,
+      "queryid": "-7550059523941245858",
+      "execution_ms": 48.776039
+    },
+    {
+      "rows": 2,
+      "calls": 2,
+      "queryid": "-2453158201449267858",
+      "execution_ms": 0.805351
+    },
+    {
+      "rows": 0,
+      "calls": 2,
+      "queryid": "-1012793992319333818",
+      "execution_ms": 1.251481
+    },
+    {
+      "rows": 0,
+      "calls": 4,
+      "queryid": "4770729299402580796",
+      "execution_ms": 162.215697
+    },
+    {
+      "rows": 2,
+      "calls": 2,
+      "queryid": "93238285343444180",
+      "execution_ms": 21.107372
+    },
+    {
+      "rows": 29,
+      "calls": 15,
+      "queryid": "-5005365390608921659",
+      "execution_ms": 1.788999
+    },
+    {
+      "rows": 0,
+      "calls": 11,
+      "queryid": "-4115855043437192842",
+      "execution_ms": 13.167641
+    },
+    {
+      "rows": 97,
+      "calls": 127,
+      "queryid": "3728426306041981645",
+      "execution_ms": 49.183282
+    },
+    {
+      "rows": 1,
+      "calls": 2,
+      "queryid": "-7258809771764727850",
+      "execution_ms": 0.744034
+    },
+    {
+      "rows": 137,
+      "calls": 12,
+      "queryid": "-6001362431454939983",
+      "execution_ms": 15.18537
+    },
+    {
+      "rows": 38,
+      "calls": 20,
+      "queryid": "-5215385867316873175",
+      "execution_ms": 72.599501
+    },
+    {
+      "rows": 4,
+      "calls": 6,
+      "queryid": "-3527662624012293013",
+      "execution_ms": 6.851847
+    },
+    {
+      "rows": 20,
+      "calls": 9,
+      "queryid": "-6185403758485653623",
+      "execution_ms": 611.065222
+    },
+    {
+      "rows": 133,
+      "calls": 133,
+      "queryid": "2438782483165477944",
+      "execution_ms": 2.926479
+    },
+    {
+      "rows": 1001,
+      "calls": 2250,
+      "queryid": "-8359844996090342944",
+      "execution_ms": 1493.383701
+    },
+    {
+      "rows": 43,
+      "calls": 19,
+      "queryid": "8283664136647154409",
+      "execution_ms": 12.507889
+    },
+    {
+      "rows": 5,
+      "calls": 5,
+      "queryid": "1539440897838767647",
+      "execution_ms": 11.950751
+    },
+    {
+      "rows": 0,
+      "calls": 5,
+      "queryid": "7881662928526798065",
+      "execution_ms": 1.393317
+    },
+    {
+      "rows": 5,
+      "calls": 2,
+      "queryid": "5792819278507251196",
+      "execution_ms": 2.102306
+    },
+    {
+      "rows": 0,
+      "calls": 7,
+      "queryid": "7631311344499039285",
+      "execution_ms": 2.043183
+    },
+    {
+      "rows": 4,
+      "calls": 4,
+      "queryid": "-6398186345972289890",
+      "execution_ms": 0.130791
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "-1948769595972891490",
+      "execution_ms": 3.524955
+    },
+    {
+      "rows": 18,
+      "calls": 7,
+      "queryid": "-7153279632645588217",
+      "execution_ms": 59.519097
+    },
+    {
+      "rows": 0,
+      "calls": 17,
+      "queryid": "-5238943533016709582",
+      "execution_ms": 389.149426
+    },
+    {
+      "rows": 1524,
+      "calls": 387,
+      "queryid": "-2532566716111101902",
+      "execution_ms": 5100.745493
+    },
+    {
+      "rows": 2,
+      "calls": 2,
+      "queryid": "1582102827802758740",
+      "execution_ms": 18.670845
+    },
+    {
+      "rows": 416,
+      "calls": 84,
+      "queryid": "-1192198967898935630",
+      "execution_ms": 585.681102
+    },
+    {
+      "rows": 4,
+      "calls": 4,
+      "queryid": "-2965429709431187675",
+      "execution_ms": 0.204145
+    },
+    {
+      "rows": 0,
+      "calls": 1,
+      "queryid": "8227766588879972552",
+      "execution_ms": 0.040435
+    },
+    {
+      "rows": 2,
+      "calls": 195,
+      "queryid": "6131671992319170261",
+      "execution_ms": 475.076337
+    },
+    {
+      "rows": 2,
+      "calls": 2,
+      "queryid": "-16187348957898749",
+      "execution_ms": 0.611686
+    },
+    {
+      "rows": 0,
+      "calls": 4,
+      "queryid": "8829338531940581961",
+      "execution_ms": 627.476094
+    },
+    {
+      "rows": 0,
+      "calls": 5,
+      "queryid": "-5436544842469875237",
+      "execution_ms": 0.513067
+    },
+    {
+      "rows": 3,
+      "calls": 3,
+      "queryid": "4284239128652705545",
+      "execution_ms": 2.191808
+    },
+    {
+      "rows": 107,
+      "calls": 194,
+      "queryid": "-5287234483083379806",
+      "execution_ms": 1534.333824
+    },
+    {
+      "rows": 812,
+      "calls": 99,
+      "queryid": "-7750187599002717089",
+      "execution_ms": 69.533918
+    },
+    {
+      "rows": 2,
+      "calls": 2,
+      "queryid": "-3139405435538400238",
+      "execution_ms": 5.041317
+    },
+    {
+      "rows": 25340,
+      "calls": 181,
+      "queryid": "9036525592292576590",
+      "execution_ms": 449.244702
+    },
+    {
+      "rows": 68,
+      "calls": 68,
+      "queryid": "1065900399949862344",
+      "execution_ms": 4316.81022
+    },
+    {
+      "rows": 8,
+      "calls": 8,
+      "queryid": "-5647441745335889548",
+      "execution_ms": 0.207182
+    },
+    {
+      "rows": 19,
+      "calls": 20,
+      "queryid": "-3644035194199667837",
+      "execution_ms": 12.135982
+    },
+    {
+      "rows": 175,
+      "calls": 175,
+      "queryid": "-909216229037682180",
+      "execution_ms": 8.581298
+    },
+    {
+      "rows": 13,
+      "calls": 13,
+      "queryid": "-7277828766143526804",
+      "execution_ms": 76.181997
+    },
+    {
+      "rows": 2,
+      "calls": 4,
+      "queryid": "3404327092264311991",
+      "execution_ms": 0.136518
+    },
+    {
+      "rows": 746,
+      "calls": 13,
+      "queryid": "-2088126481226332951",
+      "execution_ms": 1609.394117
+    },
+    {
+      "rows": 720,
+      "calls": 95,
+      "queryid": "-4565367007371588441",
+      "execution_ms": 342.864103
+    },
+    {
+      "rows": 2,
+      "calls": 2,
+      "queryid": "7436474404840657446",
+      "execution_ms": 1.125943
+    },
+    {
+      "rows": 0,
+      "calls": 2,
+      "queryid": "-2670038832092635722",
+      "execution_ms": 0.219709
+    },
+    {
+      "rows": 15,
+      "calls": 3,
+      "queryid": "379871251790405382",
+      "execution_ms": 5.593418
+    },
+    {
+      "rows": 254013,
+      "calls": 40580,
+      "queryid": "5053751272255238838",
+      "execution_ms": 210041.987732
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "-1148952134121000541",
+      "execution_ms": 0.086376
+    },
+    {
+      "rows": 28,
+      "calls": 2,
+      "queryid": "-4300557753631070591",
+      "execution_ms": 0.284627
+    },
+    {
+      "rows": 19,
+      "calls": 19,
+      "queryid": "4916300597281934831",
+      "execution_ms": 4.323239
+    },
+    {
+      "rows": 164,
+      "calls": 47,
+      "queryid": "5111254007719852511",
+      "execution_ms": 46.61896
+    },
+    {
+      "rows": 3,
+      "calls": 4,
+      "queryid": "-7903732829512091695",
+      "execution_ms": 1.709249
+    },
+    {
+      "rows": 279,
+      "calls": 42,
+      "queryid": "-2584853777071249727",
+      "execution_ms": 238.219263
+    },
+    {
+      "rows": 4680,
+      "calls": 120,
+      "queryid": "8935412170389264345",
+      "execution_ms": 161.622597
+    },
+    {
+      "rows": 64,
+      "calls": 64,
+      "queryid": "7813485123695340287",
+      "execution_ms": 5308.084271
+    },
+    {
+      "rows": 8,
+      "calls": 8,
+      "queryid": "-6618494593785885892",
+      "execution_ms": 3.159294
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "-7079869641460490713",
+      "execution_ms": 0.903493
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "-5274017926547600030",
+      "execution_ms": 0.038638
+    },
+    {
+      "rows": 2,
+      "calls": 2,
+      "queryid": "3873477496190502536",
+      "execution_ms": 0.386412
+    },
+    {
+      "rows": 144,
+      "calls": 18,
+      "queryid": "-8177736194546409872",
+      "execution_ms": 249.738588
+    },
+    {
+      "rows": 2995,
+      "calls": 44,
+      "queryid": "3807514527080297680",
+      "execution_ms": 841.041151
+    },
+    {
+      "rows": 0,
+      "calls": 1,
+      "queryid": "8056770472015204821",
+      "execution_ms": 2052.910397
+    },
+    {
+      "rows": 3,
+      "calls": 3,
+      "queryid": "8191021627804670994",
+      "execution_ms": 6657.105963
+    },
+    {
+      "rows": 0,
+      "calls": 1,
+      "queryid": "1927851649353423500",
+      "execution_ms": 0.044866
+    },
+    {
+      "rows": 259,
+      "calls": 34,
+      "queryid": "2026963538500035998",
+      "execution_ms": 15682.738457
+    },
+    {
+      "rows": 3,
+      "calls": 3,
+      "queryid": "709307397018661361",
+      "execution_ms": 1.254419
+    },
+    {
+      "rows": 3,
+      "calls": 6,
+      "queryid": "6676539107018488652",
+      "execution_ms": 0.646195
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "-8968235406221054985",
+      "execution_ms": 0.043061
+    },
+    {
+      "rows": 32,
+      "calls": 32,
+      "queryid": "8559193500668920965",
+      "execution_ms": 1.067232
+    },
+    {
+      "rows": 0,
+      "calls": 1,
+      "queryid": "759412657804109002",
+      "execution_ms": 39.356395
+    },
+    {
+      "rows": 9380,
+      "calls": 67,
+      "queryid": "558581121113715747",
+      "execution_ms": 777.723943
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "-787824385029707272",
+      "execution_ms": 0.136123
+    },
+    {
+      "rows": 12,
+      "calls": 12,
+      "queryid": "4926152822984043939",
+      "execution_ms": 170.354394
+    },
+    {
+      "rows": 2,
+      "calls": 2,
+      "queryid": "-5815777401485293674",
+      "execution_ms": 40.338665
+    },
+    {
+      "rows": 6,
+      "calls": 6,
+      "queryid": "-647012532988667009",
+      "execution_ms": 162.889077
+    },
+    {
+      "rows": 15,
+      "calls": 27,
+      "queryid": "2651649584751496597",
+      "execution_ms": 9.389736
+    },
+    {
+      "rows": 645,
+      "calls": 645,
+      "queryid": "-1351024653430483050",
+      "execution_ms": 4887.511199
+    },
+    {
+      "rows": 2,
+      "calls": 4,
+      "queryid": "-4688509379739173565",
+      "execution_ms": 1.141287
+    },
+    {
+      "rows": 16,
+      "calls": 16,
+      "queryid": "8948584738506408841",
+      "execution_ms": 7682.695058
+    },
+    {
+      "rows": 6,
+      "calls": 6,
+      "queryid": "6917165157755584656",
+      "execution_ms": 98.239269
+    },
+    {
+      "rows": 108,
+      "calls": 113,
+      "queryid": "-7541245209057924596",
+      "execution_ms": 646.007556
+    },
+    {
+      "rows": 143,
+      "calls": 228,
+      "queryid": "-2479435416705718002",
+      "execution_ms": 6685.155298
+    },
+    {
+      "rows": 97,
+      "calls": 123,
+      "queryid": "-4277935039014944300",
+      "execution_ms": 535.519231
+    },
+    {
+      "rows": 72,
+      "calls": 72,
+      "queryid": "2050971719208279486",
+      "execution_ms": 2523.144256
+    },
+    {
+      "rows": 19,
+      "calls": 1,
+      "queryid": "6915474262556051418",
+      "execution_ms": 6.735819
+    },
+    {
+      "rows": 1165,
+      "calls": 118,
+      "queryid": "3492028202568893503",
+      "execution_ms": 2716.737076
+    },
+    {
+      "rows": 3,
+      "calls": 3,
+      "queryid": "-2877204765539828785",
+      "execution_ms": 6.578269
+    },
+    {
+      "rows": 0,
+      "calls": 1,
+      "queryid": "-7876408033673990247",
+      "execution_ms": 2037.373811
+    },
+    {
+      "rows": 5,
+      "calls": 5,
+      "queryid": "4923843185801138992",
+      "execution_ms": 21.953601
+    },
+    {
+      "rows": 0,
+      "calls": 2,
+      "queryid": "5182891182091507830",
+      "execution_ms": 0.142106
+    },
+    {
+      "rows": 16,
+      "calls": 30,
+      "queryid": "1890176993502455472",
+      "execution_ms": 26.779028
+    },
+    {
+      "rows": 6,
+      "calls": 6,
+      "queryid": "-4152380998969570820",
+      "execution_ms": 5.125962
+    },
+    {
+      "rows": 253,
+      "calls": 253,
+      "queryid": "-3208272628438452651",
+      "execution_ms": 5609.464453
+    },
+    {
+      "rows": 51,
+      "calls": 51,
+      "queryid": "3036715263213162239",
+      "execution_ms": 20.043206
+    },
+    {
+      "rows": 15,
+      "calls": 15,
+      "queryid": "9093580601504588692",
+      "execution_ms": 171.338406
+    },
+    {
+      "rows": 0,
+      "calls": 6,
+      "queryid": "2125695186874068343",
+      "execution_ms": 10.63427
+    },
+    {
+      "rows": 881,
+      "calls": 65,
+      "queryid": "-5434905349655327099",
+      "execution_ms": 1263.566826
+    },
+    {
+      "rows": 10,
+      "calls": 13,
+      "queryid": "-8090806617687761250",
+      "execution_ms": 1.093774
+    },
+    {
+      "rows": 334,
+      "calls": 334,
+      "queryid": "3663065773557061134",
+      "execution_ms": 935.618313
+    },
+    {
+      "rows": 70,
+      "calls": 3,
+      "queryid": "6778935982275917361",
+      "execution_ms": 5.943234
+    },
+    {
+      "rows": 0,
+      "calls": 3,
+      "queryid": "4358455778086887302",
+      "execution_ms": 67.921706
+    },
+    {
+      "rows": 15,
+      "calls": 17,
+      "queryid": "-3210020716805780632",
+      "execution_ms": 267.681667
+    },
+    {
+      "rows": 0,
+      "calls": 78,
+      "queryid": "-1380663032734158548",
+      "execution_ms": 82.903237
+    },
+    {
+      "rows": 80,
+      "calls": 84,
+      "queryid": "2761291610250905669",
+      "execution_ms": 49.275901
+    },
+    {
+      "rows": 253,
+      "calls": 253,
+      "queryid": "6934086736280208116",
+      "execution_ms": 168.995437
+    },
+    {
+      "rows": 0,
+      "calls": 20,
+      "queryid": "-659165955137857961",
+      "execution_ms": 3.677254
+    },
+    {
+      "rows": 231,
+      "calls": 231,
+      "queryid": "3618598564012272892",
+      "execution_ms": 59.014205
+    },
+    {
+      "rows": 233,
+      "calls": 49,
+      "queryid": "-5502500141369653628",
+      "execution_ms": 23906.349225
+    },
+    {
+      "rows": 292,
+      "calls": 292,
+      "queryid": "5085029068326013956",
+      "execution_ms": 586.532476
+    },
+    {
+      "rows": 288,
+      "calls": 9,
+      "queryid": "18631520928755506",
+      "execution_ms": 145.891112
+    },
+    {
+      "rows": 0,
+      "calls": 13,
+      "queryid": "-1911193093185064592",
+      "execution_ms": 3.757472
+    },
+    {
+      "rows": 226,
+      "calls": 226,
+      "queryid": "-8551621437805432095",
+      "execution_ms": 605.208688
+    },
+    {
+      "rows": 25,
+      "calls": 17,
+      "queryid": "-1570591061219224798",
+      "execution_ms": 16.265069
+    },
+    {
+      "rows": 15,
+      "calls": 110,
+      "queryid": "-1732239898463705412",
+      "execution_ms": 44.32895
+    },
+    {
+      "rows": 20,
+      "calls": 7,
+      "queryid": "4313741707754745145",
+      "execution_ms": 10.653913
+    },
+    {
+      "rows": 107209,
+      "calls": 5747,
+      "queryid": "-3478764145256061024",
+      "execution_ms": 6966.134664
+    },
+    {
+      "rows": 6,
+      "calls": 253,
+      "queryid": "3231501084937168567",
+      "execution_ms": 112.153804
+    },
+    {
+      "rows": 3,
+      "calls": 2,
+      "queryid": "141020178345804468",
+      "execution_ms": 1.221877
+    },
+    {
+      "rows": 0,
+      "calls": 2,
+      "queryid": "-3496840572875000653",
+      "execution_ms": 0.03333
+    },
+    {
+      "rows": 40,
+      "calls": 47,
+      "queryid": "5595889305182308327",
+      "execution_ms": 236.458742
+    },
+    {
+      "rows": 11,
+      "calls": 14,
+      "queryid": "7788567504024379590",
+      "execution_ms": 166.422787
+    },
+    {
+      "rows": 76633,
+      "calls": 76699,
+      "queryid": "-379118869616130937",
+      "execution_ms": 20909.1543209999
+    },
+    {
+      "rows": 0,
+      "calls": 10,
+      "queryid": "8749365712084425212",
+      "execution_ms": 0.174028
+    },
+    {
+      "rows": 0,
+      "calls": 92,
+      "queryid": "6989324051600738794",
+      "execution_ms": 83.459981
+    },
+    {
+      "rows": 280,
+      "calls": 64,
+      "queryid": "-5637002369867901367",
+      "execution_ms": 2514.255394
+    },
+    {
+      "rows": 8493,
+      "calls": 711,
+      "queryid": "2449242230930855580",
+      "execution_ms": 3569.153071
+    },
+    {
+      "rows": 103,
+      "calls": 103,
+      "queryid": "-1920617286975666607",
+      "execution_ms": 182.815465
+    },
+    {
+      "rows": 0,
+      "calls": 4,
+      "queryid": "-250165989728191479",
+      "execution_ms": 0.344207
+    },
+    {
+      "rows": 264,
+      "calls": 264,
+      "queryid": "1828407993533749661",
+      "execution_ms": 52.963735
+    },
+    {
+      "rows": 0,
+      "calls": 2,
+      "queryid": "-7773797507093293513",
+      "execution_ms": 4675.548866
+    },
+    {
+      "rows": 4,
+      "calls": 4,
+      "queryid": "-3129059033504164078",
+      "execution_ms": 1.36518
+    },
+    {
+      "rows": 0,
+      "calls": 13,
+      "queryid": "5931055785507743005",
+      "execution_ms": 5.571541
+    },
+    {
+      "rows": 92,
+      "calls": 6,
+      "queryid": "984388632554418064",
+      "execution_ms": 31.18095
+    },
+    {
+      "rows": 14,
+      "calls": 18,
+      "queryid": "5659979291201249438",
+      "execution_ms": 40.692918
+    },
+    {
+      "rows": 1810,
+      "calls": 95,
+      "queryid": "-8407947246916017051",
+      "execution_ms": 1655.832414
+    },
+    {
+      "rows": 35,
+      "calls": 35,
+      "queryid": "-7158205862051741960",
+      "execution_ms": 13.453258
+    },
+    {
+      "rows": 2,
+      "calls": 2,
+      "queryid": "-987628807362728625",
+      "execution_ms": 47.605461
+    },
+    {
+      "rows": 247,
+      "calls": 273,
+      "queryid": "-709928636536206324",
+      "execution_ms": 33.759897
+    },
+    {
+      "rows": 165,
+      "calls": 60,
+      "queryid": "8228755788420611330",
+      "execution_ms": 109.837225
+    },
+    {
+      "rows": 0,
+      "calls": 2,
+      "queryid": "-1926114561446717535",
+      "execution_ms": 0.138857
+    },
+    {
+      "rows": 4,
+      "calls": 4,
+      "queryid": "-2003146909893905205",
+      "execution_ms": 0.811029
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "-2590586740597321046",
+      "execution_ms": 6.928463
+    },
+    {
+      "rows": 201716,
+      "calls": 239,
+      "queryid": "1388213162123756706",
+      "execution_ms": 1583.244004
+    },
+    {
+      "rows": 497,
+      "calls": 497,
+      "queryid": "3011219806958919494",
+      "execution_ms": 12788.740666
+    },
+    {
+      "rows": 364,
+      "calls": 2,
+      "queryid": "1041999765285243655",
+      "execution_ms": 57.767032
+    },
+    {
+      "rows": 5,
+      "calls": 13,
+      "queryid": "-6856913353777843424",
+      "execution_ms": 19.814221
+    },
+    {
+      "rows": 29,
+      "calls": 7,
+      "queryid": "-5191102405311259921",
+      "execution_ms": 45.162505
+    },
+    {
+      "rows": 730,
+      "calls": 20,
+      "queryid": "4803500974674779044",
+      "execution_ms": 226.841672
+    },
+    {
+      "rows": 265,
+      "calls": 265,
+      "queryid": "-7184135829712979382",
+      "execution_ms": 4036.007425
+    },
+    {
+      "rows": 0,
+      "calls": 13,
+      "queryid": "1249988627230805305",
+      "execution_ms": 11.34459
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "3951248947695090849",
+      "execution_ms": 0.047171
+    },
+    {
+      "rows": 4,
+      "calls": 4,
+      "queryid": "-1441146334215201740",
+      "execution_ms": 42.524441
+    },
+    {
+      "rows": 15,
+      "calls": 3,
+      "queryid": "3233820998136572930",
+      "execution_ms": 14.712577
+    },
+    {
+      "rows": 0,
+      "calls": 17,
+      "queryid": "5870241306402207723",
+      "execution_ms": 4.84627
+    },
+    {
+      "rows": 138,
+      "calls": 12,
+      "queryid": "5803833813359701680",
+      "execution_ms": 37.036753
+    },
+    {
+      "rows": 2,
+      "calls": 2,
+      "queryid": "4114037328735212730",
+      "execution_ms": 2.524001
+    },
+    {
+      "rows": 0,
+      "calls": 1,
+      "queryid": "3802155045542180663",
+      "execution_ms": 255.900758
+    },
+    {
+      "rows": 0,
+      "calls": 1,
+      "queryid": "201617399388036882",
+      "execution_ms": 73.404423
+    },
+    {
+      "rows": 12,
+      "calls": 16,
+      "queryid": "6379409905508374820",
+      "execution_ms": 22.004104
+    },
+    {
+      "rows": 440,
+      "calls": 11,
+      "queryid": "5585830167557411025",
+      "execution_ms": 2.388151
+    },
+    {
+      "rows": 59019,
+      "calls": 8192,
+      "queryid": "667991653951468511",
+      "execution_ms": 26203.884885
+    },
+    {
+      "rows": 178882,
+      "calls": 27968,
+      "queryid": "647351961907086055",
+      "execution_ms": 12413.940379
+    },
+    {
+      "rows": 12,
+      "calls": 12,
+      "queryid": "1948979590919498433",
+      "execution_ms": 60.295777
+    },
+    {
+      "rows": 0,
+      "calls": 2,
+      "queryid": "-6582440961389646496",
+      "execution_ms": 0.123898
+    },
+    {
+      "rows": 2,
+      "calls": 2,
+      "queryid": "-1203899322170480741",
+      "execution_ms": 125.339685
+    },
+    {
+      "rows": 13,
+      "calls": 13,
+      "queryid": "-4825750669924586475",
+      "execution_ms": 525.965855
+    },
+    {
+      "rows": 4,
+      "calls": 17,
+      "queryid": "2540764622672381904",
+      "execution_ms": 4.236814
+    },
+    {
+      "rows": 21,
+      "calls": 21,
+      "queryid": "-8060419871988563553",
+      "execution_ms": 1.322595
+    },
+    {
+      "rows": 0,
+      "calls": 1,
+      "queryid": "-4215711360108464496",
+      "execution_ms": 0.034494
+    },
+    {
+      "rows": 8,
+      "calls": 8,
+      "queryid": "-6959556021771102046",
+      "execution_ms": 208.255019
+    },
+    {
+      "rows": 174,
+      "calls": 174,
+      "queryid": "4227201649786406244",
+      "execution_ms": 334.621347
+    },
+    {
+      "rows": 0,
+      "calls": 1,
+      "queryid": "-4359505611483202001",
+      "execution_ms": 0.113641
+    },
+    {
+      "rows": 62,
+      "calls": 19,
+      "queryid": "-8209308081731203071",
+      "execution_ms": 16.875299
+    },
+    {
+      "rows": 0,
+      "calls": 1,
+      "queryid": "-2774225081452703770",
+      "execution_ms": 0.047146
+    },
+    {
+      "rows": 25,
+      "calls": 25,
+      "queryid": "-1132260077621833330",
+      "execution_ms": 4.150019
+    },
+    {
+      "rows": 567,
+      "calls": 28,
+      "queryid": "3839793408106326994",
+      "execution_ms": 4188.458397
+    },
+    {
+      "rows": 4,
+      "calls": 7,
+      "queryid": "4563690978565138027",
+      "execution_ms": 48.746962
+    },
+    {
+      "rows": 0,
+      "calls": 11,
+      "queryid": "27136465092832729",
+      "execution_ms": 0.998548
+    },
+    {
+      "rows": 3,
+      "calls": 12,
+      "queryid": "3673735517191277946",
+      "execution_ms": 6.499998
+    },
+    {
+      "rows": 25,
+      "calls": 25,
+      "queryid": "3349341694587339224",
+      "execution_ms": 122.104158
+    },
+    {
+      "rows": 24,
+      "calls": 25,
+      "queryid": "2013126526778985860",
+      "execution_ms": 99.04907
+    },
+    {
+      "rows": 7,
+      "calls": 7,
+      "queryid": "183886182599581886",
+      "execution_ms": 1.025084
+    },
+    {
+      "rows": 4,
+      "calls": 4,
+      "queryid": "2777320234825304542",
+      "execution_ms": 0.116638
+    },
+    {
+      "rows": 0,
+      "calls": 17,
+      "queryid": "-6540723268692719853",
+      "execution_ms": 6.098026
+    },
+    {
+      "rows": 359,
+      "calls": 359,
+      "queryid": "8546565277849988565",
+      "execution_ms": 566.070137999999
+    },
+    {
+      "rows": 0,
+      "calls": 1,
+      "queryid": "5789775700141790731",
+      "execution_ms": 0.006744
+    },
+    {
+      "rows": 7,
+      "calls": 1,
+      "queryid": "-1610162764830316246",
+      "execution_ms": 18.020801
+    },
+    {
+      "rows": 7,
+      "calls": 7,
+      "queryid": "-3135534341065745513",
+      "execution_ms": 995.525705
+    },
+    {
+      "rows": 0,
+      "calls": 7,
+      "queryid": "3791575242002684912",
+      "execution_ms": 5111.227513
+    },
+    {
+      "rows": 116,
+      "calls": 28,
+      "queryid": "8466171101264127787",
+      "execution_ms": 6465.522828
+    },
+    {
+      "rows": 1405,
+      "calls": 127,
+      "queryid": "7797730516775285473",
+      "execution_ms": 748.22188
+    },
+    {
+      "rows": 242,
+      "calls": 193,
+      "queryid": "-7329611220553029034",
+      "execution_ms": 666.156884
+    },
+    {
+      "rows": 2,
+      "calls": 13,
+      "queryid": "2385387882803486379",
+      "execution_ms": 1.031494
+    },
+    {
+      "rows": 45,
+      "calls": 80,
+      "queryid": "5673000184332357274",
+      "execution_ms": 355.564352
+    },
+    {
+      "rows": 97,
+      "calls": 106,
+      "queryid": "-3138404249617552742",
+      "execution_ms": 78.581476
+    },
+    {
+      "rows": 44,
+      "calls": 53,
+      "queryid": "822015439971771215",
+      "execution_ms": 10.018101
+    },
+    {
+      "rows": 10,
+      "calls": 10,
+      "queryid": "6767683854285025594",
+      "execution_ms": 0.406567
+    },
+    {
+      "rows": 57,
+      "calls": 83,
+      "queryid": "5774391707443108114",
+      "execution_ms": 75.623331
+    },
+    {
+      "rows": 0,
+      "calls": 14,
+      "queryid": "-6216973344644503092",
+      "execution_ms": 30.871662
+    },
+    {
+      "rows": 13,
+      "calls": 13,
+      "queryid": "2078478513177655575",
+      "execution_ms": 39.464007
+    },
+    {
+      "rows": 24,
+      "calls": 16,
+      "queryid": "3618545806588159887",
+      "execution_ms": 7.847461
+    },
+    {
+      "rows": 16,
+      "calls": 7,
+      "queryid": "-7753110896693249263",
+      "execution_ms": 62.706786
+    },
+    {
+      "rows": 15,
+      "calls": 15,
+      "queryid": "-8998294047823517644",
+      "execution_ms": 13.70531
+    },
+    {
+      "rows": 2,
+      "calls": 2,
+      "queryid": "7017731882256108",
+      "execution_ms": 100.263799
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "-4321407406317678346",
+      "execution_ms": 0.079877
+    },
+    {
+      "rows": 422,
+      "calls": 422,
+      "queryid": "-7051220666749690779",
+      "execution_ms": 1097.99601
+    },
+    {
+      "rows": 0,
+      "calls": 1,
+      "queryid": "9126193701857552642",
+      "execution_ms": 21.746941
+    },
+    {
+      "rows": 2,
+      "calls": 2,
+      "queryid": "1835792662986062847",
+      "execution_ms": 2.895235
+    },
+    {
+      "rows": 12,
+      "calls": 12,
+      "queryid": "-6665942969692891085",
+      "execution_ms": 1.477155
+    },
+    {
+      "rows": 1394,
+      "calls": 69,
+      "queryid": "6405420091245107777",
+      "execution_ms": 569.658321
+    },
+    {
+      "rows": 0,
+      "calls": 4,
+      "queryid": "8133441804374098500",
+      "execution_ms": 8.902383
+    },
+    {
+      "rows": 34,
+      "calls": 103,
+      "queryid": "432767107080297843",
+      "execution_ms": 5418.023178
+    },
+    {
+      "rows": 1,
+      "calls": 10,
+      "queryid": "3588641263211537256",
+      "execution_ms": 2.721103
+    },
+    {
+      "rows": 2,
+      "calls": 3,
+      "queryid": "5294466991377817448",
+      "execution_ms": 0.415345
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "9039299278127955567",
+      "execution_ms": 0.032985
+    },
+    {
+      "rows": 8,
+      "calls": 8,
+      "queryid": "8796689100791357258",
+      "execution_ms": 24.950316
+    },
+    {
+      "rows": 4,
+      "calls": 5,
+      "queryid": "5358087713520457689",
+      "execution_ms": 5.396084
+    },
+    {
+      "rows": 0,
+      "calls": 1,
+      "queryid": "5489182686076177356",
+      "execution_ms": 0.041846
+    },
+    {
+      "rows": 0,
+      "calls": 1,
+      "queryid": "-1234712284726144454",
+      "execution_ms": 0.972368
+    },
+    {
+      "rows": 319,
+      "calls": 34,
+      "queryid": "-6356702712845652175",
+      "execution_ms": 15.882418
+    },
+    {
+      "rows": 182,
+      "calls": 2,
+      "queryid": "-5428630080590878944",
+      "execution_ms": 9.867854
+    },
+    {
+      "rows": 6,
+      "calls": 3,
+      "queryid": "2393729915139281798",
+      "execution_ms": 7.123606
+    },
+    {
+      "rows": 548,
+      "calls": 113,
+      "queryid": "-7106473502384054455",
+      "execution_ms": 199.685465
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "412492372003938231",
+      "execution_ms": 10.279415
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "-84190128876104929",
+      "execution_ms": 0.437408
+    },
+    {
+      "rows": 14,
+      "calls": 42,
+      "queryid": "-5794405272837540403",
+      "execution_ms": 125.131357
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "1879657747100830380",
+      "execution_ms": 0.244981
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "8025272885880981520",
+      "execution_ms": 0.064123
+    },
+    {
+      "rows": 15281,
+      "calls": 37,
+      "queryid": "4551450349584412366",
+      "execution_ms": 204.396669
+    },
+    {
+      "rows": 8,
+      "calls": 5,
+      "queryid": "-348424034955748767",
+      "execution_ms": 1.691254
+    },
+    {
+      "rows": 1176,
+      "calls": 160,
+      "queryid": "-2316553176431628804",
+      "execution_ms": 6143.284283
+    },
+    {
+      "rows": 9,
+      "calls": 9,
+      "queryid": "7129632230917177045",
+      "execution_ms": 222.724859
+    },
+    {
+      "rows": 2,
+      "calls": 2,
+      "queryid": "-5433472358509365688",
+      "execution_ms": 0.210084
+    },
+    {
+      "rows": 7530,
+      "calls": 155,
+      "queryid": "-1800005707624302656",
+      "execution_ms": 262.464907
+    },
+    {
+      "rows": 3,
+      "calls": 1,
+      "queryid": "9219320671245164424",
+      "execution_ms": 1.080683
+    },
+    {
+      "rows": 0,
+      "calls": 8,
+      "queryid": "1357128514942778112",
+      "execution_ms": 329.395637
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "-372490780755057904",
+      "execution_ms": 22.322216
+    },
+    {
+      "rows": 204,
+      "calls": 228,
+      "queryid": "4125703885563287528",
+      "execution_ms": 69.9590200000001
+    },
+    {
+      "rows": 117,
+      "calls": 122,
+      "queryid": "-4116636570480175699",
+      "execution_ms": 222.509445
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "-1478060055218876235",
+      "execution_ms": 0.970767
+    },
+    {
+      "rows": 3,
+      "calls": 3,
+      "queryid": "1207233454940215483",
+      "execution_ms": 18.201229
+    },
+    {
+      "rows": 2130,
+      "calls": 544,
+      "queryid": "1911053861722252755",
+      "execution_ms": 10452.028423
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "-1545349977141587530",
+      "execution_ms": 0.346504
+    },
+    {
+      "rows": 3,
+      "calls": 3,
+      "queryid": "-1449201225031643282",
+      "execution_ms": 27.559153
+    },
+    {
+      "rows": 159,
+      "calls": 164,
+      "queryid": "2295216679926894926",
+      "execution_ms": 181.306962
+    },
+    {
+      "rows": 507,
+      "calls": 43,
+      "queryid": "-3761270886603594031",
+      "execution_ms": 75.295584
+    },
+    {
+      "rows": 18,
+      "calls": 18,
+      "queryid": "4409995526845914836",
+      "execution_ms": 16.034844
+    },
+    {
+      "rows": 3,
+      "calls": 3,
+      "queryid": "-4779099575996143917",
+      "execution_ms": 0.132776
+    },
+    {
+      "rows": 76,
+      "calls": 82,
+      "queryid": "-4397157191606979414",
+      "execution_ms": 200.800855
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "-4386335559928588040",
+      "execution_ms": 6.840236
+    },
+    {
+      "rows": 3,
+      "calls": 3,
+      "queryid": "-4352302023656936361",
+      "execution_ms": 10.301984
+    },
+    {
+      "rows": 2485,
+      "calls": 5723,
+      "queryid": "6949928807866313251",
+      "execution_ms": 5102.642007
+    },
+    {
+      "rows": 58,
+      "calls": 58,
+      "queryid": "4471746790404273546",
+      "execution_ms": 18.622074
+    },
+    {
+      "rows": 0,
+      "calls": 3,
+      "queryid": "-1070870127050912514",
+      "execution_ms": 37.860279
+    },
+    {
+      "rows": 590706,
+      "calls": 1091,
+      "queryid": "34914617994684175",
+      "execution_ms": 6436.616774
+    },
+    {
+      "rows": 16,
+      "calls": 5567,
+      "queryid": "-7771242197732384298",
+      "execution_ms": 4738.004876
+    },
+    {
+      "rows": 531,
+      "calls": 346,
+      "queryid": "-5794708789477791291",
+      "execution_ms": 1778.172455
+    },
+    {
+      "rows": 14,
+      "calls": 19,
+      "queryid": "-7366723683319719892",
+      "execution_ms": 66.779446
+    },
+    {
+      "rows": 1241,
+      "calls": 1241,
+      "queryid": "-3803437180267024739",
+      "execution_ms": 4554.799491
+    },
+    {
+      "rows": 1,
+      "calls": 24,
+      "queryid": "-4120818015398503141",
+      "execution_ms": 33.391493
+    },
+    {
+      "rows": 15,
+      "calls": 15,
+      "queryid": "4290869764957771988",
+      "execution_ms": 75.408976
+    },
+    {
+      "rows": 2,
+      "calls": 2,
+      "queryid": "3296804959332219115",
+      "execution_ms": 0.753192
+    },
+    {
+      "rows": 0,
+      "calls": 4,
+      "queryid": "2856426305689661571",
+      "execution_ms": 0.033141
+    },
+    {
+      "rows": 9,
+      "calls": 9,
+      "queryid": "346345574316109673",
+      "execution_ms": 0.233689
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "-5133528263071306744",
+      "execution_ms": 0.064312
+    },
+    {
+      "rows": 8,
+      "calls": 8,
+      "queryid": "-7676888397194118546",
+      "execution_ms": 0.327498
+    },
+    {
+      "rows": 160,
+      "calls": 4,
+      "queryid": "2720018876039170034",
+      "execution_ms": 6.065546
+    },
+    {
+      "rows": 2,
+      "calls": 2,
+      "queryid": "-7541636526866210851",
+      "execution_ms": 0.080162
+    },
+    {
+      "rows": 4,
+      "calls": 4,
+      "queryid": "5393549244336106231",
+      "execution_ms": 4.061127
+    },
+    {
+      "rows": 0,
+      "calls": 1,
+      "queryid": "-9152555976826644343",
+      "execution_ms": 0.045785
+    },
+    {
+      "rows": 47,
+      "calls": 2,
+      "queryid": "-4759978690075242614",
+      "execution_ms": 39.489911
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "-5360568766259723181",
+      "execution_ms": 0.095614
+    },
+    {
+      "rows": 38,
+      "calls": 38,
+      "queryid": "-7723615229357422559",
+      "execution_ms": 17.281275
+    },
+    {
+      "rows": 21,
+      "calls": 1,
+      "queryid": "-1879027315835888050",
+      "execution_ms": 10.901335
+    },
+    {
+      "rows": 7,
+      "calls": 7,
+      "queryid": "8668616454477536857",
+      "execution_ms": 0.115909
+    },
+    {
+      "rows": 0,
+      "calls": 29,
+      "queryid": "-7939672196947026629",
+      "execution_ms": 16.320854
+    },
+    {
+      "rows": 11,
+      "calls": 2,
+      "queryid": "4232677093232462401",
+      "execution_ms": 10.036961
+    },
+    {
+      "rows": 3387,
+      "calls": 246,
+      "queryid": "6547729817804933989",
+      "execution_ms": 244.641993
+    },
+    {
+      "rows": 0,
+      "calls": 74,
+      "queryid": "6430274049534365044",
+      "execution_ms": 983.857621
+    },
+    {
+      "rows": 254,
+      "calls": 254,
+      "queryid": "-579272813025234439",
+      "execution_ms": 346.206838
+    },
+    {
+      "rows": 2,
+      "calls": 2,
+      "queryid": "-6416809720553659245",
+      "execution_ms": 0.771727
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "2731727942445370349",
+      "execution_ms": 82.405147
+    },
+    {
+      "rows": 28,
+      "calls": 28,
+      "queryid": "3764760054246333992",
+      "execution_ms": 15.89734
+    },
+    {
+      "rows": 8,
+      "calls": 8,
+      "queryid": "9025441888869463887",
+      "execution_ms": 0.154069
+    },
+    {
+      "rows": 8554,
+      "calls": 47,
+      "queryid": "-4774903310398889189",
+      "execution_ms": 887.242759
+    },
+    {
+      "rows": 14840,
+      "calls": 106,
+      "queryid": "-5302840464446766645",
+      "execution_ms": 634.457847
+    },
+    {
+      "rows": 0,
+      "calls": 1,
+      "queryid": "-6768351997404486616",
+      "execution_ms": 121.608619
+    },
+    {
+      "rows": 21,
+      "calls": 1,
+      "queryid": "-4578071272638754124",
+      "execution_ms": 0.375476
+    },
+    {
+      "rows": 1026,
+      "calls": 28,
+      "queryid": "-5863628183537388312",
+      "execution_ms": 26.155406
+    },
+    {
+      "rows": 8,
+      "calls": 10,
+      "queryid": "8390904919947652029",
+      "execution_ms": 18.210378
+    },
+    {
+      "rows": 221,
+      "calls": 17,
+      "queryid": "-5646594894993594108",
+      "execution_ms": 49.48138
+    },
+    {
+      "rows": 4,
+      "calls": 4,
+      "queryid": "2440323469342991488",
+      "execution_ms": 10.376833
+    },
+    {
+      "rows": 89908,
+      "calls": 494,
+      "queryid": "-2044858248803587284",
+      "execution_ms": 22936.596225
+    },
+    {
+      "rows": 1,
+      "calls": 48,
+      "queryid": "2739183859616630209",
+      "execution_ms": 46.1268
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "-7587708165746503269",
+      "execution_ms": 0.472624
+    },
+    {
+      "rows": 29,
+      "calls": 29,
+      "queryid": "-6089147862756964982",
+      "execution_ms": 92.175358
+    },
+    {
+      "rows": 10,
+      "calls": 2,
+      "queryid": "1027525215206492479",
+      "execution_ms": 17.787745
+    },
+    {
+      "rows": 2,
+      "calls": 2,
+      "queryid": "-3276484355208905284",
+      "execution_ms": 8.165923
+    },
+    {
+      "rows": 1089457,
+      "calls": 86907,
+      "queryid": "-332464527480644019",
+      "execution_ms": 84906.7835059997
+    },
+    {
+      "rows": 7,
+      "calls": 7,
+      "queryid": "2122379232471237444",
+      "execution_ms": 0.351669
+    },
+    {
+      "rows": 63,
+      "calls": 3,
+      "queryid": "7952005255297577122",
+      "execution_ms": 33.994101
+    },
+    {
+      "rows": 2,
+      "calls": 2,
+      "queryid": "-584575366239525282",
+      "execution_ms": 10.651831
+    },
+    {
+      "rows": 0,
+      "calls": 21,
+      "queryid": "2743906881876837164",
+      "execution_ms": 2.834387
+    },
+    {
+      "rows": 0,
+      "calls": 80,
+      "queryid": "-4918075571315788345",
+      "execution_ms": 5021.621146
+    },
+    {
+      "rows": 4,
+      "calls": 67,
+      "queryid": "-680407067980201562",
+      "execution_ms": 356.219443
+    },
+    {
+      "rows": 45,
+      "calls": 45,
+      "queryid": "-4712580657873937829",
+      "execution_ms": 6.268311
+    },
+    {
+      "rows": 188,
+      "calls": 8,
+      "queryid": "-111807772840937290",
+      "execution_ms": 117.710307
+    },
+    {
+      "rows": 247,
+      "calls": 97,
+      "queryid": "-5909629876352732981",
+      "execution_ms": 207.533549
+    },
+    {
+      "rows": 113,
+      "calls": 113,
+      "queryid": "5963213419924561318",
+      "execution_ms": 9.43130999999999
+    },
+    {
+      "rows": 3052,
+      "calls": 155,
+      "queryid": "-8032555782982741796",
+      "execution_ms": 253.876149
+    },
+    {
+      "rows": 87,
+      "calls": 87,
+      "queryid": "8060269287913225930",
+      "execution_ms": 6958.06286
+    },
+    {
+      "rows": 51,
+      "calls": 51,
+      "queryid": "4910057608801151309",
+      "execution_ms": 22.502976
+    },
+    {
+      "rows": 2,
+      "calls": 2,
+      "queryid": "-4443877424670576307",
+      "execution_ms": 0.103074
+    },
+    {
+      "rows": 73,
+      "calls": 17,
+      "queryid": "-5536530151799397571",
+      "execution_ms": 25.115125
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "-2177873510640673315",
+      "execution_ms": 1.273045
+    },
+    {
+      "rows": 6,
+      "calls": 6,
+      "queryid": "-2500739109687500649",
+      "execution_ms": 0.391651
+    },
+    {
+      "rows": 453,
+      "calls": 154,
+      "queryid": "-6818736550052858265",
+      "execution_ms": 138.035595
+    },
+    {
+      "rows": 2,
+      "calls": 1,
+      "queryid": "8798938594572380665",
+      "execution_ms": 0.325858
+    },
+    {
+      "rows": 1,
+      "calls": 2,
+      "queryid": "-8553484478763708587",
+      "execution_ms": 0.323152
+    },
+    {
+      "rows": 3,
+      "calls": 3,
+      "queryid": "3243444944985805135",
+      "execution_ms": 32.061745
+    },
+    {
+      "rows": 572,
+      "calls": 41,
+      "queryid": "-7392996225244477501",
+      "execution_ms": 69.118274
+    },
+    {
+      "rows": 0,
+      "calls": 8,
+      "queryid": "7351123361279794588",
+      "execution_ms": 1211.300194
+    },
+    {
+      "rows": 4,
+      "calls": 4,
+      "queryid": "-3701854898752309343",
+      "execution_ms": 16.641882
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "4588079862397955407",
+      "execution_ms": 9.3368
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "5101488035043854227",
+      "execution_ms": 4.426105
+    },
+    {
+      "rows": 0,
+      "calls": 3,
+      "queryid": "368324110781819789",
+      "execution_ms": 366.352074
+    },
+    {
+      "rows": 3616,
+      "calls": 15894,
+      "queryid": "-198249778357632440",
+      "execution_ms": 5167.22888300001
+    },
+    {
+      "rows": 157,
+      "calls": 166,
+      "queryid": "-7358740076257456115",
+      "execution_ms": 335.960121
+    },
+    {
+      "rows": 0,
+      "calls": 1,
+      "queryid": "-6069923022836465729",
+      "execution_ms": 0.010256
+    },
+    {
+      "rows": 4,
+      "calls": 4,
+      "queryid": "-6436763947335925372",
+      "execution_ms": 0.81263
+    },
+    {
+      "rows": 1,
+      "calls": 3,
+      "queryid": "-851432014051085042",
+      "execution_ms": 0.309317
+    },
+    {
+      "rows": 5,
+      "calls": 5,
+      "queryid": "1223235050042108301",
+      "execution_ms": 8.811085
+    },
+    {
+      "rows": 0,
+      "calls": 2,
+      "queryid": "5450621064386066911",
+      "execution_ms": 1.768249
+    },
+    {
+      "rows": 0,
+      "calls": 18,
+      "queryid": "-1242746923218016250",
+      "execution_ms": 106.788501
+    },
+    {
+      "rows": 926,
+      "calls": 44,
+      "queryid": "-1420490522578931007",
+      "execution_ms": 322.942799
+    },
+    {
+      "rows": 48,
+      "calls": 48,
+      "queryid": "6267152434099298934",
+      "execution_ms": 36.782672
+    },
+    {
+      "rows": 4,
+      "calls": 6,
+      "queryid": "613401571534455010",
+      "execution_ms": 2.533235
+    },
+    {
+      "rows": 360,
+      "calls": 1726,
+      "queryid": "5065451802028450073",
+      "execution_ms": 376.266579
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "-2033961401070540079",
+      "execution_ms": 0.314356
+    },
+    {
+      "rows": 0,
+      "calls": 5,
+      "queryid": "3561338963861129271",
+      "execution_ms": 0.888092
+    },
+    {
+      "rows": 330,
+      "calls": 36,
+      "queryid": "-5412545622186868577",
+      "execution_ms": 151.78172
+    },
+    {
+      "rows": 0,
+      "calls": 2,
+      "queryid": "-1522644099791846197",
+      "execution_ms": 1.723071
+    },
+    {
+      "rows": 3,
+      "calls": 1,
+      "queryid": "5031627604328348614",
+      "execution_ms": 1.10877
+    },
+    {
+      "rows": 312,
+      "calls": 27,
+      "queryid": "-198956022776274449",
+      "execution_ms": 68.959525
+    },
+    {
+      "rows": 4,
+      "calls": 4,
+      "queryid": "5738531371298996218",
+      "execution_ms": 0.375837
+    },
+    {
+      "rows": 2,
+      "calls": 2,
+      "queryid": "4512734834290486131",
+      "execution_ms": 1.796592
+    },
+    {
+      "rows": 53,
+      "calls": 53,
+      "queryid": "7610909609469246894",
+      "execution_ms": 37.254204
+    },
+    {
+      "rows": 565,
+      "calls": 44,
+      "queryid": "-2125245533448430248",
+      "execution_ms": 1087.71794
+    },
+    {
+      "rows": 0,
+      "calls": 1,
+      "queryid": "8218495647717151434",
+      "execution_ms": 2206.212596
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "420414183609555937",
+      "execution_ms": 1.318568
+    },
+    {
+      "rows": 2,
+      "calls": 2,
+      "queryid": "8628518476409100617",
+      "execution_ms": 0.997187
+    },
+    {
+      "rows": 15,
+      "calls": 14,
+      "queryid": "-6682898948171341362",
+      "execution_ms": 177.364025
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "6868595217759523646",
+      "execution_ms": 5621.64583
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "3632626852869586523",
+      "execution_ms": 0.217838
+    },
+    {
+      "rows": 84,
+      "calls": 6,
+      "queryid": "-2526134143826176102",
+      "execution_ms": 4255.716002
+    },
+    {
+      "rows": 2,
+      "calls": 2,
+      "queryid": "2339328964645633080",
+      "execution_ms": 4.592283
+    },
+    {
+      "rows": 20,
+      "calls": 20,
+      "queryid": "-3007929132904408441",
+      "execution_ms": 83.197203
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "-224412879899133356",
+      "execution_ms": 0.097378
+    },
+    {
+      "rows": 0,
+      "calls": 4,
+      "queryid": "-7762480594729047860",
+      "execution_ms": 1.295191
+    },
+    {
+      "rows": 33,
+      "calls": 33,
+      "queryid": "-3713680053369133915",
+      "execution_ms": 11895.557865
+    },
+    {
+      "rows": 104,
+      "calls": 104,
+      "queryid": "-2790540260114025836",
+      "execution_ms": 47.077643
+    },
+    {
+      "rows": 17,
+      "calls": 19,
+      "queryid": "-8514892302885144672",
+      "execution_ms": 31.379167
+    },
+    {
+      "rows": 470,
+      "calls": 32,
+      "queryid": "380597751438635881",
+      "execution_ms": 152.139881
+    },
+    {
+      "rows": 2,
+      "calls": 4,
+      "queryid": "5699792427052157917",
+      "execution_ms": 2.029183
+    },
+    {
+      "rows": 1,
+      "calls": 4,
+      "queryid": "-1868135308617012140",
+      "execution_ms": 0.230352
+    },
+    {
+      "rows": 0,
+      "calls": 19,
+      "queryid": "4707147602217343875",
+      "execution_ms": 9.045181
+    },
+    {
+      "rows": 2,
+      "calls": 2,
+      "queryid": "-8599321308291568598",
+      "execution_ms": 4.416784
+    },
+    {
+      "rows": 741,
+      "calls": 67,
+      "queryid": "-7386722437750626565",
+      "execution_ms": 38.30622
+    },
+    {
+      "rows": 2,
+      "calls": 2,
+      "queryid": "-2627936270979719786",
+      "execution_ms": 2.156845
+    },
+    {
+      "rows": 30,
+      "calls": 35,
+      "queryid": "5210907156556784572",
+      "execution_ms": 49.523922
+    },
+    {
+      "rows": 13,
+      "calls": 16,
+      "queryid": "-5998913168961613313",
+      "execution_ms": 61.289266
+    },
+    {
+      "rows": 58,
+      "calls": 64,
+      "queryid": "4513712534488246119",
+      "execution_ms": 48.402602
+    },
+    {
+      "rows": 3,
+      "calls": 4,
+      "queryid": "-3311835039921987713",
+      "execution_ms": 66.368703
+    },
+    {
+      "rows": 26700,
+      "calls": 137,
+      "queryid": "-4096933707254915245",
+      "execution_ms": 1159.05313
+    },
+    {
+      "rows": 0,
+      "calls": 3,
+      "queryid": "3032627845554578523",
+      "execution_ms": 0.630755
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "-2862803290456346404",
+      "execution_ms": 0.12453
+    },
+    {
+      "rows": 0,
+      "calls": 13,
+      "queryid": "-6552652694634876115",
+      "execution_ms": 7.320423
+    },
+    {
+      "rows": 0,
+      "calls": 77,
+      "queryid": "-3659774780565471612",
+      "execution_ms": 39.242417
+    },
+    {
+      "rows": 0,
+      "calls": 1,
+      "queryid": "-6551692323449783787",
+      "execution_ms": 480.858968
+    },
+    {
+      "rows": 0,
+      "calls": 1,
+      "queryid": "-1416004578692537194",
+      "execution_ms": 65.903746
+    },
+    {
+      "rows": 9,
+      "calls": 9,
+      "queryid": "-4664581018155557644",
+      "execution_ms": 24.888275
+    },
+    {
+      "rows": 4,
+      "calls": 6,
+      "queryid": "-6994418808348048601",
+      "execution_ms": 4.863397
+    },
+    {
+      "rows": 31,
+      "calls": 9,
+      "queryid": "-3736983814566782061",
+      "execution_ms": 52.357508
+    },
+    {
+      "rows": 728,
+      "calls": 5,
+      "queryid": "8914199977786988598",
+      "execution_ms": 2088.933337
+    },
+    {
+      "rows": 0,
+      "calls": 1,
+      "queryid": "-3545724950450612113",
+      "execution_ms": 4.859391
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "2574978733820585148",
+      "execution_ms": 137.757077
+    },
+    {
+      "rows": 72,
+      "calls": 36,
+      "queryid": "-3209359270196938871",
+      "execution_ms": 916.546577
+    },
+    {
+      "rows": 0,
+      "calls": 2,
+      "queryid": "3329245496032187119",
+      "execution_ms": 0.101489
+    },
+    {
+      "rows": 0,
+      "calls": 4,
+      "queryid": "-8966683150986348305",
+      "execution_ms": 1.405098
+    },
+    {
+      "rows": 512,
+      "calls": 162,
+      "queryid": "-7929680725786146580",
+      "execution_ms": 434.694637
+    },
+    {
+      "rows": 328,
+      "calls": 44,
+      "queryid": "4980214236418795707",
+      "execution_ms": 32.112215
+    },
+    {
+      "rows": 6,
+      "calls": 219,
+      "queryid": "4918329089290571466",
+      "execution_ms": 709.55646
+    },
+    {
+      "rows": 22,
+      "calls": 23,
+      "queryid": "7378631045550225224",
+      "execution_ms": 164.404239
+    },
+    {
+      "rows": 4,
+      "calls": 4,
+      "queryid": "-6592430626580799640",
+      "execution_ms": 0.236652
+    },
+    {
+      "rows": 3,
+      "calls": 3,
+      "queryid": "2510365827254385429",
+      "execution_ms": 110.945946
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "6231025675769008128",
+      "execution_ms": 1.467328
+    },
+    {
+      "rows": 2,
+      "calls": 2,
+      "queryid": "-3518376036082264951",
+      "execution_ms": 0.046186
+    },
+    {
+      "rows": 105,
+      "calls": 7,
+      "queryid": "4528842681534670256",
+      "execution_ms": 24.631129
+    },
+    {
+      "rows": 0,
+      "calls": 2,
+      "queryid": "3339329931955962240",
+      "execution_ms": 0.06605
+    },
+    {
+      "rows": 0,
+      "calls": 80,
+      "queryid": "1265740058501311026",
+      "execution_ms": 83.976011
+    },
+    {
+      "rows": 4,
+      "calls": 4,
+      "queryid": "9152774367413394184",
+      "execution_ms": 2.368101
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "-4652015718958096623",
+      "execution_ms": 0.052841
+    },
+    {
+      "rows": 2,
+      "calls": 1,
+      "queryid": "1346045563894917454",
+      "execution_ms": 0.144098
+    },
+    {
+      "rows": 0,
+      "calls": 1,
+      "queryid": "-6032282191053896277",
+      "execution_ms": 158.083658
+    },
+    {
+      "rows": 2763,
+      "calls": 2763,
+      "queryid": "-3579565235598748097",
+      "execution_ms": 964.332221000001
+    },
+    {
+      "rows": 0,
+      "calls": 3,
+      "queryid": "-358481611063331993",
+      "execution_ms": 0.009453
+    },
+    {
+      "rows": 1261,
+      "calls": 150,
+      "queryid": "-3332919442096058762",
+      "execution_ms": 1071.220079
+    },
+    {
+      "rows": 2,
+      "calls": 2,
+      "queryid": "75736355519611952",
+      "execution_ms": 0.255089
+    },
+    {
+      "rows": 5,
+      "calls": 4,
+      "queryid": "-3081489872351295227",
+      "execution_ms": 1.361374
+    },
+    {
+      "rows": 10,
+      "calls": 10,
+      "queryid": "-5210062514752467835",
+      "execution_ms": 30.880038
+    },
+    {
+      "rows": 3,
+      "calls": 3,
+      "queryid": "-6279084186011107549",
+      "execution_ms": 5.108112
+    },
+    {
+      "rows": 4,
+      "calls": 4,
+      "queryid": "5877974820428983905",
+      "execution_ms": 0.116293
+    },
+    {
+      "rows": 2,
+      "calls": 2,
+      "queryid": "-5875678034180188638",
+      "execution_ms": 1.590157
+    },
+    {
+      "rows": 162,
+      "calls": 162,
+      "queryid": "-7283890180642091491",
+      "execution_ms": 7.767287
+    },
+    {
+      "rows": 4,
+      "calls": 7,
+      "queryid": "8521788358476246176",
+      "execution_ms": 6.913556
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "5173545212679719010",
+      "execution_ms": 0.204291
+    },
+    {
+      "rows": 24,
+      "calls": 24,
+      "queryid": "-1608776467832328982",
+      "execution_ms": 8.057344
+    },
+    {
+      "rows": 3,
+      "calls": 4,
+      "queryid": "2710146562974316515",
+      "execution_ms": 11.741548
+    },
+    {
+      "rows": 11,
+      "calls": 11,
+      "queryid": "4529936973506430678",
+      "execution_ms": 11.224471
+    },
+    {
+      "rows": 2,
+      "calls": 2,
+      "queryid": "9101913224967766241",
+      "execution_ms": 15.293963
+    },
+    {
+      "rows": 58374,
+      "calls": 13454,
+      "queryid": "-9198551908177182125",
+      "execution_ms": 49097.5034140001
+    },
+    {
+      "rows": 4327,
+      "calls": 340,
+      "queryid": "6515713283258144511",
+      "execution_ms": 1417.846089
+    },
+    {
+      "rows": 291,
+      "calls": 266,
+      "queryid": "-3825853356939087075",
+      "execution_ms": 2441.648348
+    },
+    {
+      "rows": 3611,
+      "calls": 423,
+      "queryid": "6736846140820254783",
+      "execution_ms": 11167.130605
+    },
+    {
+      "rows": 5,
+      "calls": 8,
+      "queryid": "8352205067125026303",
+      "execution_ms": 0.908431
+    },
+    {
+      "rows": 104,
+      "calls": 53,
+      "queryid": "-5282301507523987200",
+      "execution_ms": 74.583306
+    },
+    {
+      "rows": 435,
+      "calls": 75,
+      "queryid": "-1484232454772045663",
+      "execution_ms": 241.560752
+    },
+    {
+      "rows": 2,
+      "calls": 2,
+      "queryid": "6729028675448486630",
+      "execution_ms": 0.04243
+    },
+    {
+      "rows": 0,
+      "calls": 6,
+      "queryid": "-3200327313746073666",
+      "execution_ms": 5.398158
+    },
+    {
+      "rows": 2,
+      "calls": 2,
+      "queryid": "-6411868806492058145",
+      "execution_ms": 8.701966
+    },
+    {
+      "rows": 8,
+      "calls": 21,
+      "queryid": "8696275697955765709",
+      "execution_ms": 8.703605
+    },
+    {
+      "rows": 6,
+      "calls": 6,
+      "queryid": "-1336829067158349585",
+      "execution_ms": 1.850999
+    },
+    {
+      "rows": 0,
+      "calls": 2,
+      "queryid": "2907260778760366606",
+      "execution_ms": 6.737416
+    },
+    {
+      "rows": 1890,
+      "calls": 54,
+      "queryid": "6795083154104885977",
+      "execution_ms": 229.771201
+    },
+    {
+      "rows": 2,
+      "calls": 2,
+      "queryid": "-6192269156235897391",
+      "execution_ms": 0.118884
+    },
+    {
+      "rows": 8,
+      "calls": 4,
+      "queryid": "-5679323105849065381",
+      "execution_ms": 1.254738
+    },
+    {
+      "rows": 190,
+      "calls": 48,
+      "queryid": "2094747099041094257",
+      "execution_ms": 30.427903
+    },
+    {
+      "rows": 0,
+      "calls": 1,
+      "queryid": "4708269456149635683",
+      "execution_ms": 99.337264
+    },
+    {
+      "rows": 4,
+      "calls": 4,
+      "queryid": "-4735493219090335805",
+      "execution_ms": 3.981696
+    },
+    {
+      "rows": 7,
+      "calls": 6,
+      "queryid": "5372153110203736809",
+      "execution_ms": 3.899711
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "-7393484146333177651",
+      "execution_ms": 0.142401
+    },
+    {
+      "rows": 1,
+      "calls": 135,
+      "queryid": "1039647107922231393",
+      "execution_ms": 187.72946
+    },
+    {
+      "rows": 16,
+      "calls": 16,
+      "queryid": "6475594556547824393",
+      "execution_ms": 0.532802
+    },
+    {
+      "rows": 2,
+      "calls": 2,
+      "queryid": "-5318577981936232650",
+      "execution_ms": 0.034593
+    },
+    {
+      "rows": 0,
+      "calls": 8,
+      "queryid": "8678097423402412152",
+      "execution_ms": 0.079382
+    },
+    {
+      "rows": 154,
+      "calls": 26,
+      "queryid": "-1403657581301459608",
+      "execution_ms": 3515.698634
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "7694630447521113964",
+      "execution_ms": 18.578374
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "-1933680904173824712",
+      "execution_ms": 1.530093
+    },
+    {
+      "rows": 7,
+      "calls": 6,
+      "queryid": "4753754055623984368",
+      "execution_ms": 1.284213
+    },
+    {
+      "rows": 4,
+      "calls": 4,
+      "queryid": "399516112638483916",
+      "execution_ms": 29.356403
+    },
+    {
+      "rows": 0,
+      "calls": 1,
+      "queryid": "4486085085126819609",
+      "execution_ms": 2.316616
+    },
+    {
+      "rows": 52864,
+      "calls": 128,
+      "queryid": "-528789101883826445",
+      "execution_ms": 1926.594
+    },
+    {
+      "rows": 48,
+      "calls": 9,
+      "queryid": "8909346645149317724",
+      "execution_ms": 13.17079
+    },
+    {
+      "rows": 0,
+      "calls": 2,
+      "queryid": "8850241281372027881",
+      "execution_ms": 2.914042
+    },
+    {
+      "rows": 2,
+      "calls": 3,
+      "queryid": "3764502761137910238",
+      "execution_ms": 0.782156
+    },
+    {
+      "rows": 30,
+      "calls": 15,
+      "queryid": "3372625684719683343",
+      "execution_ms": 23.255842
+    },
+    {
+      "rows": 68,
+      "calls": 68,
+      "queryid": "-6054607624870229378",
+      "execution_ms": 1196.90994
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "8053383979621529683",
+      "execution_ms": 1.947032
+    },
+    {
+      "rows": 30,
+      "calls": 15,
+      "queryid": "6504304314698950483",
+      "execution_ms": 21.796668
+    },
+    {
+      "rows": 39,
+      "calls": 69,
+      "queryid": "-1001469365811221911",
+      "execution_ms": 6.152728
+    },
+    {
+      "rows": 3,
+      "calls": 3,
+      "queryid": "9022094632420818025",
+      "execution_ms": 0.087795
+    },
+    {
+      "rows": 4,
+      "calls": 5,
+      "queryid": "4747537880568092424",
+      "execution_ms": 10.590427
+    },
+    {
+      "rows": 2,
+      "calls": 2,
+      "queryid": "1855224652102842020",
+      "execution_ms": 1.476548
+    },
+    {
+      "rows": 398,
+      "calls": 129138,
+      "queryid": "6761239035227574855",
+      "execution_ms": 43373.2111309996
+    },
+    {
+      "rows": 81441,
+      "calls": 81441,
+      "queryid": "-1169624979426443838",
+      "execution_ms": 112177.955172999
+    },
+    {
+      "rows": 383,
+      "calls": 33,
+      "queryid": "2847161202307516163",
+      "execution_ms": 44.033301
+    },
+    {
+      "rows": 5,
+      "calls": 5,
+      "queryid": "2514947013833418672",
+      "execution_ms": 0.214145
+    },
+    {
+      "rows": 6,
+      "calls": 6,
+      "queryid": "-7739411798520105207",
+      "execution_ms": 21.038467
+    },
+    {
+      "rows": 103,
+      "calls": 9,
+      "queryid": "1176623635929401272",
+      "execution_ms": 21.289665
+    },
+    {
+      "rows": 5,
+      "calls": 5,
+      "queryid": "-5141022802425564367",
+      "execution_ms": 3.324348
+    },
+    {
+      "rows": 174,
+      "calls": 59,
+      "queryid": "-1864368883002539781",
+      "execution_ms": 208.16673
+    },
+    {
+      "rows": 51313,
+      "calls": 11108,
+      "queryid": "-6976088044135837185",
+      "execution_ms": 37817.023468
+    },
+    {
+      "rows": 4004,
+      "calls": 26,
+      "queryid": "-2898209736537919024",
+      "execution_ms": 79.682188
+    },
+    {
+      "rows": 0,
+      "calls": 6,
+      "queryid": "-3296700498453763196",
+      "execution_ms": 2099.654834
+    },
+    {
+      "rows": 0,
+      "calls": 1,
+      "queryid": "3131214689512973974",
+      "execution_ms": 0.047212
+    },
+    {
+      "rows": 2,
+      "calls": 2,
+      "queryid": "2693609421775912721",
+      "execution_ms": 72.464716
+    },
+    {
+      "rows": 3,
+      "calls": 7,
+      "queryid": "8173330438060326027",
+      "execution_ms": 5.457963
+    },
+    {
+      "rows": 18,
+      "calls": 6,
+      "queryid": "6667630286717648743",
+      "execution_ms": 13.005015
+    },
+    {
+      "rows": 39,
+      "calls": 69,
+      "queryid": "6223141448951856341",
+      "execution_ms": 16.925409
+    },
+    {
+      "rows": 25894,
+      "calls": 25894,
+      "queryid": "637492798463493064",
+      "execution_ms": 13254.944641
+    },
+    {
+      "rows": 5,
+      "calls": 5,
+      "queryid": "4309196127441458439",
+      "execution_ms": 0.798746
+    },
+    {
+      "rows": 0,
+      "calls": 3,
+      "queryid": "8465504380242668398",
+      "execution_ms": 65.547815
+    },
+    {
+      "rows": 2,
+      "calls": 2,
+      "queryid": "-645061728834790762",
+      "execution_ms": 0.130815
+    },
+    {
+      "rows": 2551,
+      "calls": 181,
+      "queryid": "8660016796105931990",
+      "execution_ms": 2212.601333
+    },
+    {
+      "rows": 144,
+      "calls": 36,
+      "queryid": "970736899161053281",
+      "execution_ms": 23.938762
+    },
+    {
+      "rows": 2,
+      "calls": 2,
+      "queryid": "6083547574165934207",
+      "execution_ms": 13.568805
+    },
+    {
+      "rows": 4,
+      "calls": 4,
+      "queryid": "-1221140814689402222",
+      "execution_ms": 0.235193
+    },
+    {
+      "rows": 1,
+      "calls": 62,
+      "queryid": "6601250107194417975",
+      "execution_ms": 1970.982618
+    },
+    {
+      "rows": 6,
+      "calls": 3,
+      "queryid": "-5418629855355716283",
+      "execution_ms": 6.220127
+    },
+    {
+      "rows": 667,
+      "calls": 106,
+      "queryid": "-1300304116264481700",
+      "execution_ms": 591.919035
+    },
+    {
+      "rows": 0,
+      "calls": 1,
+      "queryid": "-1231328864095140603",
+      "execution_ms": 58.890166
+    },
+    {
+      "rows": 514,
+      "calls": 298,
+      "queryid": "8408831789078548430",
+      "execution_ms": 711.460884
+    },
+    {
+      "rows": 5566,
+      "calls": 5566,
+      "queryid": "-795733071323994444",
+      "execution_ms": 5177.167137
+    },
+    {
+      "rows": 510,
+      "calls": 510,
+      "queryid": "-2817839959279820539",
+      "execution_ms": 49.0205009999999
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "4568870530334720157",
+      "execution_ms": 0.153888
+    },
+    {
+      "rows": 5,
+      "calls": 1,
+      "queryid": "-4441629333764111364",
+      "execution_ms": 8.483924
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "-5947238398333944417",
+      "execution_ms": 0.057993
+    },
+    {
+      "rows": 517203,
+      "calls": 43614,
+      "queryid": "6930685214255539496",
+      "execution_ms": 52907.4989330005
+    },
+    {
+      "rows": 14,
+      "calls": 21,
+      "queryid": "8697476798492734265",
+      "execution_ms": 167.510724
+    },
+    {
+      "rows": 80,
+      "calls": 80,
+      "queryid": "-5535030631288764198",
+      "execution_ms": 90.521845
+    },
+    {
+      "rows": 4,
+      "calls": 4,
+      "queryid": "-7393444655414798320",
+      "execution_ms": 0.123635
+    },
+    {
+      "rows": 35,
+      "calls": 35,
+      "queryid": "3272209292457193156",
+      "execution_ms": 1371.904935
+    },
+    {
+      "rows": 16,
+      "calls": 16,
+      "queryid": "196117157401384540",
+      "execution_ms": 110.09371
+    },
+    {
+      "rows": 12,
+      "calls": 96,
+      "queryid": "9095305532394635566",
+      "execution_ms": 36.209743
+    },
+    {
+      "rows": 5,
+      "calls": 1,
+      "queryid": "-402661239819988203",
+      "execution_ms": 3.520402
+    },
+    {
+      "rows": 217,
+      "calls": 91,
+      "queryid": "-2571581661808654961",
+      "execution_ms": 52.003246
+    },
+    {
+      "rows": 6265,
+      "calls": 179,
+      "queryid": "8906722954559668952",
+      "execution_ms": 929.444454
+    },
+    {
+      "rows": 84,
+      "calls": 84,
+      "queryid": "-6894053104148896076",
+      "execution_ms": 614.036254
+    },
+    {
+      "rows": 2,
+      "calls": 2,
+      "queryid": "1283861728270812859",
+      "execution_ms": 0.04389
+    },
+    {
+      "rows": 27,
+      "calls": 27,
+      "queryid": "7120641908085453803",
+      "execution_ms": 26.844834
+    },
+    {
+      "rows": 428,
+      "calls": 51,
+      "queryid": "6561757101126297318",
+      "execution_ms": 42.329285
+    },
+    {
+      "rows": 417,
+      "calls": 417,
+      "queryid": "-5780167882839251287",
+      "execution_ms": 2252.265103
+    },
+    {
+      "rows": 23,
+      "calls": 24,
+      "queryid": "7324503798454430599",
+      "execution_ms": 205.970034
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "7077330421219267043",
+      "execution_ms": 0.011692
+    },
+    {
+      "rows": 133,
+      "calls": 139,
+      "queryid": "2288993216293682684",
+      "execution_ms": 403.47558
+    },
+    {
+      "rows": 121,
+      "calls": 24,
+      "queryid": "4259645257681003614",
+      "execution_ms": 1107.94163
+    },
+    {
+      "rows": 0,
+      "calls": 1,
+      "queryid": "-6542693105145261106",
+      "execution_ms": 0.12837
+    },
+    {
+      "rows": 230,
+      "calls": 230,
+      "queryid": "-8993206411115471870",
+      "execution_ms": 755.578566
+    },
+    {
+      "rows": 0,
+      "calls": 17,
+      "queryid": "-6156564201012277156",
+      "execution_ms": 0.491304
+    },
+    {
+      "rows": 5,
+      "calls": 1,
+      "queryid": "-405320766624518535",
+      "execution_ms": 12.175461
+    },
+    {
+      "rows": 100,
+      "calls": 14,
+      "queryid": "-1547970523762110445",
+      "execution_ms": 21.204692
+    },
+    {
+      "rows": 0,
+      "calls": 2,
+      "queryid": "-1010912731366704316",
+      "execution_ms": 0.260588
+    },
+    {
+      "rows": 0,
+      "calls": 1,
+      "queryid": "-2034376871840037401",
+      "execution_ms": 12.370454
+    },
+    {
+      "rows": 11,
+      "calls": 11,
+      "queryid": "7180074199524404816",
+      "execution_ms": 26.850501
+    },
+    {
+      "rows": 8,
+      "calls": 13,
+      "queryid": "8713327386949221361",
+      "execution_ms": 5.92248
+    },
+    {
+      "rows": 4,
+      "calls": 4,
+      "queryid": "-1076999481207523354",
+      "execution_ms": 0.210034
+    },
+    {
+      "rows": 175,
+      "calls": 175,
+      "queryid": "-8549830153103002126",
+      "execution_ms": 385.60958
+    },
+    {
+      "rows": 102,
+      "calls": 102,
+      "queryid": "8316968273972662470",
+      "execution_ms": 528.914359
+    },
+    {
+      "rows": 0,
+      "calls": 71,
+      "queryid": "-7240580112874551160",
+      "execution_ms": 0.680372
+    },
+    {
+      "rows": 1235,
+      "calls": 1235,
+      "queryid": "6708785146191404990",
+      "execution_ms": 1343.636111
+    },
+    {
+      "rows": 6,
+      "calls": 10,
+      "queryid": "442543348112846681",
+      "execution_ms": 28.971113
+    },
+    {
+      "rows": 8323,
+      "calls": 599,
+      "queryid": "6151793707017667050",
+      "execution_ms": 3121.322891
+    },
+    {
+      "rows": 16,
+      "calls": 16,
+      "queryid": "6837757950773633582",
+      "execution_ms": 36.557369
+    },
+    {
+      "rows": 136,
+      "calls": 136,
+      "queryid": "5313136826928007803",
+      "execution_ms": 218.742776
+    },
+    {
+      "rows": 188,
+      "calls": 188,
+      "queryid": "4013119760975611465",
+      "execution_ms": 227.287379
+    },
+    {
+      "rows": 8,
+      "calls": 2,
+      "queryid": "5316155639594079027",
+      "execution_ms": 10.36775
+    },
+    {
+      "rows": 141,
+      "calls": 142,
+      "queryid": "3923239889290815472",
+      "execution_ms": 2306.111296
+    },
+    {
+      "rows": 2,
+      "calls": 2,
+      "queryid": "7560924145983089830",
+      "execution_ms": 0.312617
+    },
+    {
+      "rows": 6,
+      "calls": 33,
+      "queryid": "8018184194131973956",
+      "execution_ms": 36.818611
+    },
+    {
+      "rows": 0,
+      "calls": 2,
+      "queryid": "-5824948837357644458",
+      "execution_ms": 0.759516
+    },
+    {
+      "rows": 68,
+      "calls": 68,
+      "queryid": "-3437854565353768493",
+      "execution_ms": 52.771991
+    },
+    {
+      "rows": 2712,
+      "calls": 223,
+      "queryid": "3734733485990153634",
+      "execution_ms": 4674.857223
+    },
+    {
+      "rows": 374,
+      "calls": 21,
+      "queryid": "-4301532097855553485",
+      "execution_ms": 98.489842
+    },
+    {
+      "rows": 0,
+      "calls": 1,
+      "queryid": "-8291840108588460803",
+      "execution_ms": 0.043611
+    },
+    {
+      "rows": 37,
+      "calls": 37,
+      "queryid": "1394873543844941829",
+      "execution_ms": 158.176417
+    },
+    {
+      "rows": 266,
+      "calls": 19,
+      "queryid": "-5378287690215009574",
+      "execution_ms": 20527.791281
+    },
+    {
+      "rows": 0,
+      "calls": 4,
+      "queryid": "7665611874723102684",
+      "execution_ms": 0.144729
+    },
+    {
+      "rows": 8,
+      "calls": 8,
+      "queryid": "-1376417965058831865",
+      "execution_ms": 0.040658
+    },
+    {
+      "rows": 1820,
+      "calls": 52,
+      "queryid": "-3564009701701089885",
+      "execution_ms": 35.507525
+    },
+    {
+      "rows": 2,
+      "calls": 1,
+      "queryid": "4261885295141161698",
+      "execution_ms": 0.759296
+    },
+    {
+      "rows": 28457,
+      "calls": 2792,
+      "queryid": "5141167433378072521",
+      "execution_ms": 60990.3491920001
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "-7755178804502686761",
+      "execution_ms": 0.030441
+    },
+    {
+      "rows": 93,
+      "calls": 93,
+      "queryid": "-60992906707457044",
+      "execution_ms": 18.53203
+    },
+    {
+      "rows": 0,
+      "calls": 9,
+      "queryid": "-4332849825650535142",
+      "execution_ms": 1.452861
+    },
+    {
+      "rows": 712,
+      "calls": 240,
+      "queryid": "-993471796603923244",
+      "execution_ms": 1037.194003
+    },
+    {
+      "rows": 38679,
+      "calls": 38679,
+      "queryid": "-7347452443617477660",
+      "execution_ms": 41828.2244049998
+    },
+    {
+      "rows": 24,
+      "calls": 24,
+      "queryid": "569581617632959536",
+      "execution_ms": 18.54133
+    },
+    {
+      "rows": 0,
+      "calls": 1,
+      "queryid": "-9049665400251412494",
+      "execution_ms": 69.844983
+    },
+    {
+      "rows": 10,
+      "calls": 10,
+      "queryid": "4292609930191001328",
+      "execution_ms": 18.312546
+    },
+    {
+      "rows": 31,
+      "calls": 18,
+      "queryid": "-157864132536420073",
+      "execution_ms": 141.729664
+    },
+    {
+      "rows": 2002,
+      "calls": 11,
+      "queryid": "7419635382020905115",
+      "execution_ms": 275.299636
+    },
+    {
+      "rows": 100,
+      "calls": 100,
+      "queryid": "-9215562085041114988",
+      "execution_ms": 20.616519
+    },
+    {
+      "rows": 2,
+      "calls": 2,
+      "queryid": "-3211353169995073738",
+      "execution_ms": 0.728224
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "4221814177764292447",
+      "execution_ms": 0.182352
+    },
+    {
+      "rows": 7,
+      "calls": 7,
+      "queryid": "-2849196445490496932",
+      "execution_ms": 29.581795
+    },
+    {
+      "rows": 2,
+      "calls": 2,
+      "queryid": "-5188785212451440817",
+      "execution_ms": 0.425609
+    },
+    {
+      "rows": 0,
+      "calls": 2,
+      "queryid": "-5149647142876659320",
+      "execution_ms": 3.671522
+    },
+    {
+      "rows": 12,
+      "calls": 8,
+      "queryid": "8735439693873534148",
+      "execution_ms": 64.447238
+    },
+    {
+      "rows": 544,
+      "calls": 207,
+      "queryid": "6725128834187722279",
+      "execution_ms": 258.424662
+    },
+    {
+      "rows": 105,
+      "calls": 23,
+      "queryid": "2875708626706650468",
+      "execution_ms": 263.581399
+    },
+    {
+      "rows": 450,
+      "calls": 450,
+      "queryid": "6287589059011285680",
+      "execution_ms": 166.056369
+    },
+    {
+      "rows": 1,
+      "calls": 2,
+      "queryid": "5156727089135387525",
+      "execution_ms": 0.189793
+    },
+    {
+      "rows": 0,
+      "calls": 3,
+      "queryid": "2704371184546673846",
+      "execution_ms": 1241.538899
+    },
+    {
+      "rows": 3476,
+      "calls": 5422,
+      "queryid": "8136907556624080443",
+      "execution_ms": 5147.47160999997
+    },
+    {
+      "rows": 1480,
+      "calls": 37,
+      "queryid": "33964055899408051",
+      "execution_ms": 218.202902
+    },
+    {
+      "rows": 0,
+      "calls": 1,
+      "queryid": "-949948662943588994",
+      "execution_ms": 0.012135
+    },
+    {
+      "rows": 0,
+      "calls": 30,
+      "queryid": "-472042736729308708",
+      "execution_ms": 297.75948
+    },
+    {
+      "rows": 2,
+      "calls": 3,
+      "queryid": "-5462826169987037163",
+      "execution_ms": 7.52458
+    },
+    {
+      "rows": 119,
+      "calls": 38,
+      "queryid": "-2696621981327585585",
+      "execution_ms": 333.764995
+    },
+    {
+      "rows": 33,
+      "calls": 33,
+      "queryid": "8037604845837164013",
+      "execution_ms": 140.402241
+    },
+    {
+      "rows": 24,
+      "calls": 24,
+      "queryid": "8939334972122230275",
+      "execution_ms": 11.83627
+    },
+    {
+      "rows": 3,
+      "calls": 3,
+      "queryid": "1180829770547068442",
+      "execution_ms": 0.740384
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "-8970790799769807715",
+      "execution_ms": 74.787976
+    },
+    {
+      "rows": 10,
+      "calls": 5,
+      "queryid": "-4696071061566829985",
+      "execution_ms": 51.801329
+    },
+    {
+      "rows": 55,
+      "calls": 10,
+      "queryid": "-5885147757530212149",
+      "execution_ms": 40.763838
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "5416268666641186509",
+      "execution_ms": 1.677911
+    },
+    {
+      "rows": 311,
+      "calls": 311,
+      "queryid": "3921666572056560061",
+      "execution_ms": 64.764337
+    },
+    {
+      "rows": 48,
+      "calls": 12,
+      "queryid": "3363209361633252696",
+      "execution_ms": 19.172983
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "8745676402291014630",
+      "execution_ms": 0.296049
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "4146972475854308779",
+      "execution_ms": 4.735788
+    },
+    {
+      "rows": 0,
+      "calls": 127,
+      "queryid": "-5168070639738093761",
+      "execution_ms": 78.782305
+    },
+    {
+      "rows": 40,
+      "calls": 40,
+      "queryid": "7150477489998622887",
+      "execution_ms": 6.246192
+    },
+    {
+      "rows": 0,
+      "calls": 4,
+      "queryid": "-1631059977669906480",
+      "execution_ms": 2.345775
+    },
+    {
+      "rows": 2,
+      "calls": 3,
+      "queryid": "8038680688598510891",
+      "execution_ms": 9.579675
+    },
+    {
+      "rows": 0,
+      "calls": 5,
+      "queryid": "589351398305632956",
+      "execution_ms": 930.791037
+    },
+    {
+      "rows": 12,
+      "calls": 12,
+      "queryid": "-2895016488899623363",
+      "execution_ms": 6.547567
+    },
+    {
+      "rows": 1899,
+      "calls": 111,
+      "queryid": "6235425695033610138",
+      "execution_ms": 269.045234
+    },
+    {
+      "rows": 90,
+      "calls": 32,
+      "queryid": "4259454183962709308",
+      "execution_ms": 105.356492
+    },
+    {
+      "rows": 57,
+      "calls": 15,
+      "queryid": "-8760820395010019301",
+      "execution_ms": 22.688682
+    },
+    {
+      "rows": 981,
+      "calls": 1085,
+      "queryid": "-4897876575072023652",
+      "execution_ms": 99131.38124
+    },
+    {
+      "rows": 39,
+      "calls": 69,
+      "queryid": "-4552640390433405221",
+      "execution_ms": 35.699232
+    },
+    {
+      "rows": 4,
+      "calls": 4,
+      "queryid": "-5961834628031359501",
+      "execution_ms": 0.387062
+    },
+    {
+      "rows": 44463,
+      "calls": 3679,
+      "queryid": "5015171338308507791",
+      "execution_ms": 13792.902451
+    },
+    {
+      "rows": 218,
+      "calls": 68,
+      "queryid": "-4735314840224953162",
+      "execution_ms": 3257.044342
+    },
+    {
+      "rows": 14,
+      "calls": 12,
+      "queryid": "-263975045926669592",
+      "execution_ms": 10.517622
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "8012046384236951957",
+      "execution_ms": 0.336214
+    },
+    {
+      "rows": 2,
+      "calls": 2,
+      "queryid": "-724456581537517969",
+      "execution_ms": 0.143229
+    },
+    {
+      "rows": 2086,
+      "calls": 121,
+      "queryid": "-6740303847792882621",
+      "execution_ms": 1015.779778
+    },
+    {
+      "rows": 4,
+      "calls": 5566,
+      "queryid": "5092205251836915805",
+      "execution_ms": 885.563500000001
+    },
+    {
+      "rows": 2,
+      "calls": 2,
+      "queryid": "6123158602429897490",
+      "execution_ms": 0.284709
+    },
+    {
+      "rows": 2,
+      "calls": 2,
+      "queryid": "-7876673443646873174",
+      "execution_ms": 111.638763
+    },
+    {
+      "rows": 24,
+      "calls": 24,
+      "queryid": "-7461865847773649665",
+      "execution_ms": 6.015441
+    },
+    {
+      "rows": 2,
+      "calls": 2,
+      "queryid": "7956599024278598421",
+      "execution_ms": 25.087433
+    },
+    {
+      "rows": 23,
+      "calls": 23,
+      "queryid": "1562714362270191285",
+      "execution_ms": 1458.165313
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "-5320864437148164204",
+      "execution_ms": 0.036809
+    },
+    {
+      "rows": 2,
+      "calls": 2,
+      "queryid": "-7044752444810855281",
+      "execution_ms": 6.896087
+    },
+    {
+      "rows": 0,
+      "calls": 1,
+      "queryid": "-8577797863083247404",
+      "execution_ms": 1.944267
+    },
+    {
+      "rows": 96,
+      "calls": 28,
+      "queryid": "-5975402414761262431",
+      "execution_ms": 18.197675
+    },
+    {
+      "rows": 1307,
+      "calls": 388,
+      "queryid": "-2861960080398200209",
+      "execution_ms": 527.311958
+    },
+    {
+      "rows": 161,
+      "calls": 228,
+      "queryid": "-6527028725273096920",
+      "execution_ms": 311.567514
+    },
+    {
+      "rows": 878,
+      "calls": 878,
+      "queryid": "-3003878872037213074",
+      "execution_ms": 358.005106
+    },
+    {
+      "rows": 0,
+      "calls": 1,
+      "queryid": "5201035298739415605",
+      "execution_ms": 0.067652
+    },
+    {
+      "rows": 375,
+      "calls": 177,
+      "queryid": "3586890751478202420",
+      "execution_ms": 437.653368
+    },
+    {
+      "rows": 1008,
+      "calls": 84,
+      "queryid": "6897814314699323915",
+      "execution_ms": 123.497717
+    },
+    {
+      "rows": 4,
+      "calls": 4,
+      "queryid": "-6545873184138785830",
+      "execution_ms": 0.101915
+    },
+    {
+      "rows": 48412,
+      "calls": 266,
+      "queryid": "1569139356516728262",
+      "execution_ms": 14516.494692
+    },
+    {
+      "rows": 8,
+      "calls": 2,
+      "queryid": "-2765116030295559128",
+      "execution_ms": 0.700662
+    },
+    {
+      "rows": 140,
+      "calls": 1,
+      "queryid": "-5635361035044251291",
+      "execution_ms": 7.875637
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "6058361892712778080",
+      "execution_ms": 0.22172
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "-4268147194002136124",
+      "execution_ms": 0.137141
+    },
+    {
+      "rows": 2,
+      "calls": 4,
+      "queryid": "3593210256320374637",
+      "execution_ms": 53.838914
+    },
+    {
+      "rows": 0,
+      "calls": 1,
+      "queryid": "2506126324053816762",
+      "execution_ms": 368.936162
+    },
+    {
+      "rows": 200,
+      "calls": 5,
+      "queryid": "1317076520019812823",
+      "execution_ms": 20.64379
+    },
+    {
+      "rows": 9,
+      "calls": 9,
+      "queryid": "-4792732820344243255",
+      "execution_ms": 13225.023434
+    },
+    {
+      "rows": 6,
+      "calls": 2,
+      "queryid": "5971018890834377130",
+      "execution_ms": 7.002184
+    },
+    {
+      "rows": 126,
+      "calls": 6,
+      "queryid": "1451734705038008005",
+      "execution_ms": 40.056877
+    },
+    {
+      "rows": 6,
+      "calls": 6,
+      "queryid": "6182333223096324688",
+      "execution_ms": 20.218565
+    },
+    {
+      "rows": 0,
+      "calls": 2,
+      "queryid": "6846539609901234322",
+      "execution_ms": 29.709912
+    },
+    {
+      "rows": 95,
+      "calls": 80,
+      "queryid": "1374057883762500277",
+      "execution_ms": 1050.31632
+    },
+    {
+      "rows": 2574,
+      "calls": 127,
+      "queryid": "-2643938676721286231",
+      "execution_ms": 189.342201
+    },
+    {
+      "rows": 5,
+      "calls": 3,
+      "queryid": "-8674816016905929661",
+      "execution_ms": 2.693249
+    },
+    {
+      "rows": 8,
+      "calls": 8,
+      "queryid": "-5640753903025130451",
+      "execution_ms": 0.285784
+    },
+    {
+      "rows": 212,
+      "calls": 176,
+      "queryid": "-7786919321252469541",
+      "execution_ms": 284.581555
+    },
+    {
+      "rows": 335,
+      "calls": 134,
+      "queryid": "-3159437825723295725",
+      "execution_ms": 385.903261
+    },
+    {
+      "rows": 201,
+      "calls": 107,
+      "queryid": "-4328177014832388770",
+      "execution_ms": 610.480861
+    },
+    {
+      "rows": 120,
+      "calls": 120,
+      "queryid": "-4834747614628130528",
+      "execution_ms": 18.643916
+    },
+    {
+      "rows": 24,
+      "calls": 24,
+      "queryid": "838717453913218799",
+      "execution_ms": 145.302306
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "-6465985883356298527",
+      "execution_ms": 6.337325
+    },
+    {
+      "rows": 3,
+      "calls": 3,
+      "queryid": "-2214946213110981643",
+      "execution_ms": 5.272679
+    },
+    {
+      "rows": 33,
+      "calls": 91,
+      "queryid": "8250419435927986765",
+      "execution_ms": 130.343193
+    },
+    {
+      "rows": 240,
+      "calls": 87,
+      "queryid": "7506165232328661540",
+      "execution_ms": 68.159572
+    },
+    {
+      "rows": 0,
+      "calls": 8,
+      "queryid": "-6389265688145435294",
+      "execution_ms": 8.60125
+    },
+    {
+      "rows": 10,
+      "calls": 2,
+      "queryid": "711219102359261208",
+      "execution_ms": 2.850115
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "-8229949525592740005",
+      "execution_ms": 0.184789
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "8695861048030181744",
+      "execution_ms": 0.061671
+    },
+    {
+      "rows": 5188,
+      "calls": 94,
+      "queryid": "-5744600726959181508",
+      "execution_ms": 13159.030547
+    },
+    {
+      "rows": 525,
+      "calls": 72,
+      "queryid": "-1493000164354367968",
+      "execution_ms": 37.22254
+    },
+    {
+      "rows": 4,
+      "calls": 4,
+      "queryid": "-7143861553941192921",
+      "execution_ms": 55.799206
+    },
+    {
+      "rows": 41,
+      "calls": 120,
+      "queryid": "-4148592535525388404",
+      "execution_ms": 307.609604
+    },
+    {
+      "rows": 13,
+      "calls": 13,
+      "queryid": "1669983200223596290",
+      "execution_ms": 93.463906
+    },
+    {
+      "rows": 1,
+      "calls": 1,
+      "queryid": "7360077383637059922",
+      "execution_ms": 0.057264
+    },
+    {
+      "rows": 0,
+      "calls": 1,
+      "queryid": "-908088843116624589",
+      "execution_ms": 0.726714
+    },
+    {
+      "rows": 8,
+      "calls": 3,
+      "queryid": "8566875406980502838",
+      "execution_ms": 2113.619176
+    }
+  ],
+  "native": {
+    "total": 28,
+    "active": 28
+  },
+  "runtime": [
+    {
+      "wait": "ClientRead",
+      "state": "idle",
+      "wait_type": "Client",
+      "transaction_age_seconds": null
+    },
+    {
+      "wait": "ClientRead",
+      "state": "idle",
+      "wait_type": "Client",
+      "transaction_age_seconds": null
+    },
+    {
+      "wait": "ClientRead",
+      "state": "idle",
+      "wait_type": "Client",
+      "transaction_age_seconds": null
+    },
+    {
+      "wait": "ClientRead",
+      "state": "idle",
+      "wait_type": "Client",
+      "transaction_age_seconds": null
+    },
+    {
+      "wait": "ClientRead",
+      "state": "idle in transaction",
+      "wait_type": "Client",
+      "transaction_age_seconds": 53.63926
+    },
+    {
+      "wait": "ClientRead",
+      "state": "idle",
+      "wait_type": "Client",
+      "transaction_age_seconds": null
+    }
+  ],
+  "lock_held": true,
+  "preserved": {
+    "financial": {
+      "count": 3,
+      "digest": "8198b514285dca4e66fa2d21b3a16f58"
+    },
+    "allocation": {
+      "count": 1,
+      "digest": "d2df1f0d4cca04d7f10bf08d8725a0cf"
+    },
+    "sponsorship": {
+      "count": 1,
+      "digest": "0400b01a7570b8d48844c6c189b96ed0"
+    }
+  },
+  "observed_at": "2026-12-31T04:46:56.011765+00:00",
+  "notifications": {
+    "total": 115,
+    "distinct_keys": 115
+  },
+  "opportunities": {
+    "total": 89,
+    "active": 86,
+    "decisions": {
+      "declined": 0,
+      "undecided": 88,
+      "interested": 1
+    },
+    "decision_digest": "905d0d471b52441fbe1be0a634402c4d"
+  }
+}

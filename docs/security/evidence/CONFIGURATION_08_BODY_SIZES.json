@@ -1,0 +1,52 @@
+{
+  "checks": [
+    {
+      "name": "Normal application pilot remains404",
+      "passed": true
+    },
+    {
+      "name": "community real Next login",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "community API expected identity",
+      "passed": true
+    },
+    {
+      "name": "community HttpOnly cookie inaccessible to JavaScript",
+      "passed": true
+    },
+    {
+      "name": "community no browser token persistence",
+      "passed": true
+    },
+    {
+      "name": "community independent tab shares correct pilot identity",
+      "passed": true
+    },
+    {
+      "name": "/api/auth/me exact request/response sizes",
+      "passed": true
+    },
+    {
+      "name": "/api/account/profile exact request/response sizes",
+      "passed": true
+    }
+  ],
+  "measurements": {
+    "/api/auth/me": {
+      "requestBodyBytes": 0,
+      "directResponseBodyBytes": 469,
+      "bffResponseBodyBytes": 469,
+      "wireHeaderAndTLSBytes": "not measured"
+    },
+    "/api/account/profile": {
+      "requestBodyBytes": 0,
+      "directResponseBodyBytes": 406,
+      "bffResponseBodyBytes": 406,
+      "wireHeaderAndTLSBytes": "not measured"
+    }
+  },
+  "scope": "Actual Next route and approved normal provider sign-ins; genuine GET-only compatibility. No logout/session invalidation, registration/recovery/MFA/upload/payment mutation. No cookies/tokens exported."
+}

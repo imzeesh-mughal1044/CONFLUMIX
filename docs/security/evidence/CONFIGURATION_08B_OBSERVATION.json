@@ -1,0 +1,425 @@
+{
+  "durationSeconds": 365.939,
+  "requiredWindowSeconds": 360,
+  "forcedRefreshAttempts": 0,
+  "samples": [
+    {
+      "observedAt": "2026-12-31T05:58:06.886577+00:00",
+      "elapsedSeconds": 0.0,
+      "matching": {
+        "status": 503,
+        "durationMs": 424.993,
+        "errorCode": "matching_evaluation_stale",
+        "errorCategory": null,
+        "latestConfirmedWorkerSnapshot": "2026-12-31T05:55:23.317523Z",
+        "estimatedSnapshotAgeSeconds": 164.016,
+        "ageScope": "Client UTC estimate from latest committed local worker telemetry; exact server-age companion samples recorded separately. Startup baseline may be absent."
+      },
+      "analytics": {
+        "status": 503,
+        "durationMs": 421.437,
+        "errorCode": "matching_evaluation_stale",
+        "errorCategory": null,
+        "latestConfirmedWorkerSnapshot": "2026-12-31T05:55:23.317523Z",
+        "estimatedSnapshotAgeSeconds": 164.459,
+        "ageScope": "Client UTC estimate from latest committed local worker telemetry; exact server-age companion samples recorded separately. Startup baseline may be absent."
+      }
+    },
+    {
+      "observedAt": "2026-12-31T05:58:26.887042+00:00",
+      "elapsedSeconds": 20.001,
+      "matching": {
+        "status": 200,
+        "durationMs": 3812.309,
+        "errorCode": null,
+        "errorCategory": null,
+        "latestConfirmedWorkerSnapshot": "2026-12-31T05:57:40.086409Z",
+        "estimatedSnapshotAgeSeconds": 50.661,
+        "ageScope": "Client UTC estimate from latest committed local worker telemetry; exact server-age companion samples recorded separately. Startup baseline may be absent."
+      },
+      "analytics": {
+        "status": 200,
+        "durationMs": 4027.259,
+        "errorCode": null,
+        "errorCategory": null,
+        "latestConfirmedWorkerSnapshot": "2026-12-31T05:57:40.086409Z",
+        "estimatedSnapshotAgeSeconds": 54.717,
+        "ageScope": "Client UTC estimate from latest committed local worker telemetry; exact server-age companion samples recorded separately. Startup baseline may be absent."
+      }
+    },
+    {
+      "observedAt": "2026-12-31T05:58:46.887120+00:00",
+      "elapsedSeconds": 40.001,
+      "matching": {
+        "status": 200,
+        "durationMs": 6391.377,
+        "errorCode": null,
+        "errorCategory": null,
+        "latestConfirmedWorkerSnapshot": "2026-12-31T05:57:40.086409Z",
+        "estimatedSnapshotAgeSeconds": 73.246,
+        "ageScope": "Client UTC estimate from latest committed local worker telemetry; exact server-age companion samples recorded separately. Startup baseline may be absent."
+      },
+      "analytics": {
+        "status": 200,
+        "durationMs": 3885.152,
+        "errorCode": null,
+        "errorCategory": null,
+        "latestConfirmedWorkerSnapshot": "2026-12-31T05:57:40.086409Z",
+        "estimatedSnapshotAgeSeconds": 77.186,
+        "ageScope": "Client UTC estimate from latest committed local worker telemetry; exact server-age companion samples recorded separately. Startup baseline may be absent."
+      }
+    },
+    {
+      "observedAt": "2026-12-31T05:59:06.886805+00:00",
+      "elapsedSeconds": 60.0,
+      "matching": {
+        "status": 200,
+        "durationMs": 2663.861,
+        "errorCode": null,
+        "errorCategory": null,
+        "latestConfirmedWorkerSnapshot": "2026-12-31T05:57:40.086409Z",
+        "estimatedSnapshotAgeSeconds": 89.516,
+        "ageScope": "Client UTC estimate from latest committed local worker telemetry; exact server-age companion samples recorded separately. Startup baseline may be absent."
+      },
+      "analytics": {
+        "status": 200,
+        "durationMs": 3449.582,
+        "errorCode": null,
+        "errorCategory": null,
+        "latestConfirmedWorkerSnapshot": "2026-12-31T05:57:40.086409Z",
+        "estimatedSnapshotAgeSeconds": 93.011,
+        "ageScope": "Client UTC estimate from latest committed local worker telemetry; exact server-age companion samples recorded separately. Startup baseline may be absent."
+      }
+    },
+    {
+      "observedAt": "2026-12-31T05:59:26.887311+00:00",
+      "elapsedSeconds": 80.001,
+      "matching": {
+        "status": 200,
+        "durationMs": 3629.432,
+        "errorCode": null,
+        "errorCategory": null,
+        "latestConfirmedWorkerSnapshot": "2026-12-31T05:58:39.036046Z",
+        "estimatedSnapshotAgeSeconds": 51.623,
+        "ageScope": "Client UTC estimate from latest committed local worker telemetry; exact server-age companion samples recorded separately. Startup baseline may be absent."
+      },
+      "analytics": {
+        "status": 200,
+        "durationMs": 3908.847,
+        "errorCode": null,
+        "errorCategory": null,
+        "latestConfirmedWorkerSnapshot": "2026-12-31T05:58:39.036046Z",
+        "estimatedSnapshotAgeSeconds": 55.555,
+        "ageScope": "Client UTC estimate from latest committed local worker telemetry; exact server-age companion samples recorded separately. Startup baseline may be absent."
+      }
+    },
+    {
+      "observedAt": "2026-12-31T05:59:46.887381+00:00",
+      "elapsedSeconds": 100.001,
+      "matching": {
+        "status": 200,
+        "durationMs": 5342.509,
+        "errorCode": null,
+        "errorCategory": null,
+        "latestConfirmedWorkerSnapshot": "2026-12-31T05:58:39.036046Z",
+        "estimatedSnapshotAgeSeconds": 73.233,
+        "ageScope": "Client UTC estimate from latest committed local worker telemetry; exact server-age companion samples recorded separately. Startup baseline may be absent."
+      },
+      "analytics": {
+        "status": 200,
+        "durationMs": 4265.281,
+        "errorCode": null,
+        "errorCategory": null,
+        "latestConfirmedWorkerSnapshot": "2026-12-31T05:58:39.036046Z",
+        "estimatedSnapshotAgeSeconds": 77.537,
+        "ageScope": "Client UTC estimate from latest committed local worker telemetry; exact server-age companion samples recorded separately. Startup baseline may be absent."
+      }
+    },
+    {
+      "observedAt": "2026-12-31T06:00:06.886664+00:00",
+      "elapsedSeconds": 120.0,
+      "matching": {
+        "status": 200,
+        "durationMs": 6327.976,
+        "errorCode": null,
+        "errorCategory": null,
+        "latestConfirmedWorkerSnapshot": "2026-12-31T05:58:39.036046Z",
+        "estimatedSnapshotAgeSeconds": 94.229,
+        "ageScope": "Client UTC estimate from latest committed local worker telemetry; exact server-age companion samples recorded separately. Startup baseline may be absent."
+      },
+      "analytics": {
+        "status": 200,
+        "durationMs": 3053.643,
+        "errorCode": null,
+        "errorCategory": null,
+        "latestConfirmedWorkerSnapshot": "2026-12-31T05:58:39.036046Z",
+        "estimatedSnapshotAgeSeconds": 97.317,
+        "ageScope": "Client UTC estimate from latest committed local worker telemetry; exact server-age companion samples recorded separately. Startup baseline may be absent."
+      }
+    },
+    {
+      "observedAt": "2026-12-31T06:00:26.887249+00:00",
+      "elapsedSeconds": 140.001,
+      "matching": {
+        "status": 200,
+        "durationMs": 17822.203,
+        "errorCode": null,
+        "errorCategory": null,
+        "latestConfirmedWorkerSnapshot": "2026-12-31T05:58:39.036046Z",
+        "estimatedSnapshotAgeSeconds": 125.739,
+        "ageScope": "Client UTC estimate from latest committed local worker telemetry; exact server-age companion samples recorded separately. Startup baseline may be absent."
+      },
+      "analytics": {
+        "status": 503,
+        "durationMs": 512.28,
+        "errorCode": "matching_evaluation_stale",
+        "errorCategory": null,
+        "latestConfirmedWorkerSnapshot": "2026-12-31T05:58:39.036046Z",
+        "estimatedSnapshotAgeSeconds": 126.291,
+        "ageScope": "Client UTC estimate from latest committed local worker telemetry; exact server-age companion samples recorded separately. Startup baseline may be absent."
+      }
+    },
+    {
+      "observedAt": "2026-12-31T06:00:46.887012+00:00",
+      "elapsedSeconds": 160.001,
+      "matching": {
+        "status": 503,
+        "durationMs": 393.535,
+        "errorCode": "matching_evaluation_stale",
+        "errorCategory": null,
+        "latestConfirmedWorkerSnapshot": "2026-12-31T05:58:39.036046Z",
+        "estimatedSnapshotAgeSeconds": 128.33,
+        "ageScope": "Client UTC estimate from latest committed local worker telemetry; exact server-age companion samples recorded separately. Startup baseline may be absent."
+      },
+      "analytics": {
+        "status": 503,
+        "durationMs": 425.161,
+        "errorCode": "matching_evaluation_stale",
+        "errorCategory": null,
+        "latestConfirmedWorkerSnapshot": "2026-12-31T05:58:39.036046Z",
+        "estimatedSnapshotAgeSeconds": 128.776,
+        "ageScope": "Client UTC estimate from latest committed local worker telemetry; exact server-age companion samples recorded separately. Startup baseline may be absent."
+      }
+    },
+    {
+      "observedAt": "2026-12-31T06:01:06.887623+00:00",
+      "elapsedSeconds": 180.001,
+      "matching": {
+        "status": 200,
+        "durationMs": 3427.424,
+        "errorCode": null,
+        "errorCategory": null,
+        "latestConfirmedWorkerSnapshot": "2026-12-31T05:59:37.986013Z",
+        "estimatedSnapshotAgeSeconds": 92.403,
+        "ageScope": "Client UTC estimate from latest committed local worker telemetry; exact server-age companion samples recorded separately. Startup baseline may be absent."
+      },
+      "analytics": {
+        "status": 200,
+        "durationMs": 2554.769,
+        "errorCode": null,
+        "errorCategory": null,
+        "latestConfirmedWorkerSnapshot": "2026-12-31T05:59:37.986013Z",
+        "estimatedSnapshotAgeSeconds": 94.982,
+        "ageScope": "Client UTC estimate from latest committed local worker telemetry; exact server-age companion samples recorded separately. Startup baseline may be absent."
+      }
+    },
+    {
+      "observedAt": "2026-12-31T06:01:26.887352+00:00",
+      "elapsedSeconds": 200.001,
+      "matching": {
+        "status": 200,
+        "durationMs": 6729.82,
+        "errorCode": null,
+        "errorCategory": null,
+        "latestConfirmedWorkerSnapshot": "2026-12-31T05:59:37.986013Z",
+        "estimatedSnapshotAgeSeconds": 115.681,
+        "ageScope": "Client UTC estimate from latest committed local worker telemetry; exact server-age companion samples recorded separately. Startup baseline may be absent."
+      },
+      "analytics": {
+        "status": 200,
+        "durationMs": 8002.507,
+        "errorCode": null,
+        "errorCategory": null,
+        "latestConfirmedWorkerSnapshot": "2026-12-31T05:59:37.986013Z",
+        "estimatedSnapshotAgeSeconds": 123.706,
+        "ageScope": "Client UTC estimate from latest committed local worker telemetry; exact server-age companion samples recorded separately. Startup baseline may be absent."
+      }
+    },
+    {
+      "observedAt": "2026-12-31T06:01:46.887229+00:00",
+      "elapsedSeconds": 220.001,
+      "matching": {
+        "status": 503,
+        "durationMs": 742.951,
+        "errorCode": "matching_evaluation_stale",
+        "errorCategory": null,
+        "latestConfirmedWorkerSnapshot": "2026-12-31T05:59:37.986013Z",
+        "estimatedSnapshotAgeSeconds": 129.702,
+        "ageScope": "Client UTC estimate from latest committed local worker telemetry; exact server-age companion samples recorded separately. Startup baseline may be absent."
+      },
+      "analytics": {
+        "status": 503,
+        "durationMs": 875.36,
+        "errorCode": "matching_evaluation_stale",
+        "errorCategory": null,
+        "latestConfirmedWorkerSnapshot": "2026-12-31T05:59:37.986013Z",
+        "estimatedSnapshotAgeSeconds": 130.612,
+        "ageScope": "Client UTC estimate from latest committed local worker telemetry; exact server-age companion samples recorded separately. Startup baseline may be absent."
+      }
+    },
+    {
+      "observedAt": "2026-12-31T06:02:06.887008+00:00",
+      "elapsedSeconds": 240.001,
+      "matching": {
+        "status": 503,
+        "durationMs": 622.721,
+        "errorCode": "matching_evaluation_stale",
+        "errorCategory": null,
+        "latestConfirmedWorkerSnapshot": "2026-12-31T05:59:37.986013Z",
+        "estimatedSnapshotAgeSeconds": 149.984,
+        "ageScope": "Client UTC estimate from latest committed local worker telemetry; exact server-age companion samples recorded separately. Startup baseline may be absent."
+      },
+      "analytics": {
+        "status": 503,
+        "durationMs": 644.333,
+        "errorCode": "matching_evaluation_stale",
+        "errorCategory": null,
+        "latestConfirmedWorkerSnapshot": "2026-12-31T05:59:37.986013Z",
+        "estimatedSnapshotAgeSeconds": 150.664,
+        "ageScope": "Client UTC estimate from latest committed local worker telemetry; exact server-age companion samples recorded separately. Startup baseline may be absent."
+      }
+    },
+    {
+      "observedAt": "2026-12-31T06:02:26.887410+00:00",
+      "elapsedSeconds": 260.001,
+      "matching": {
+        "status": 200,
+        "durationMs": 11309.043,
+        "errorCode": null,
+        "errorCategory": null,
+        "latestConfirmedWorkerSnapshot": "2026-12-31T06:00:50.071572Z",
+        "estimatedSnapshotAgeSeconds": 108.163,
+        "ageScope": "Client UTC estimate from latest committed local worker telemetry; exact server-age companion samples recorded separately. Startup baseline may be absent."
+      },
+      "analytics": {
+        "status": 200,
+        "durationMs": 4195.792,
+        "errorCode": null,
+        "errorCategory": null,
+        "latestConfirmedWorkerSnapshot": "2026-12-31T06:00:50.071572Z",
+        "estimatedSnapshotAgeSeconds": 112.383,
+        "ageScope": "Client UTC estimate from latest committed local worker telemetry; exact server-age companion samples recorded separately. Startup baseline may be absent."
+      }
+    },
+    {
+      "observedAt": "2026-12-31T06:02:46.887019+00:00",
+      "elapsedSeconds": 280.001,
+      "matching": {
+        "status": 200,
+        "durationMs": 8557.179,
+        "errorCode": null,
+        "errorCategory": null,
+        "latestConfirmedWorkerSnapshot": "2026-12-31T06:00:50.071572Z",
+        "estimatedSnapshotAgeSeconds": 125.414,
+        "ageScope": "Client UTC estimate from latest committed local worker telemetry; exact server-age companion samples recorded separately. Startup baseline may be absent."
+      },
+      "analytics": {
+        "status": 503,
+        "durationMs": 538.203,
+        "errorCode": "matching_evaluation_stale",
+        "errorCategory": null,
+        "latestConfirmedWorkerSnapshot": "2026-12-31T06:00:50.071572Z",
+        "estimatedSnapshotAgeSeconds": 126.054,
+        "ageScope": "Client UTC estimate from latest committed local worker telemetry; exact server-age companion samples recorded separately. Startup baseline may be absent."
+      }
+    },
+    {
+      "observedAt": "2026-12-31T06:03:06.887047+00:00",
+      "elapsedSeconds": 300.001,
+      "matching": {
+        "status": 503,
+        "durationMs": 714.488,
+        "errorCode": "matching_evaluation_stale",
+        "errorCategory": null,
+        "latestConfirmedWorkerSnapshot": "2026-12-31T06:00:50.071572Z",
+        "estimatedSnapshotAgeSeconds": 137.594,
+        "ageScope": "Client UTC estimate from latest committed local worker telemetry; exact server-age companion samples recorded separately. Startup baseline may be absent."
+      },
+      "analytics": {
+        "status": 503,
+        "durationMs": 668.608,
+        "errorCode": "matching_evaluation_stale",
+        "errorCategory": null,
+        "latestConfirmedWorkerSnapshot": "2026-12-31T06:00:50.071572Z",
+        "estimatedSnapshotAgeSeconds": 138.361,
+        "ageScope": "Client UTC estimate from latest committed local worker telemetry; exact server-age companion samples recorded separately. Startup baseline may be absent."
+      }
+    },
+    {
+      "observedAt": "2026-12-31T06:03:26.886762+00:00",
+      "elapsedSeconds": 320.0,
+      "matching": {
+        "status": 503,
+        "durationMs": 1576.189,
+        "errorCode": "matching_evaluation_stale",
+        "errorCategory": null,
+        "latestConfirmedWorkerSnapshot": "2026-12-31T06:00:50.071572Z",
+        "estimatedSnapshotAgeSeconds": 158.461,
+        "ageScope": "Client UTC estimate from latest committed local worker telemetry; exact server-age companion samples recorded separately. Startup baseline may be absent."
+      },
+      "analytics": {
+        "status": 200,
+        "durationMs": 3272.595,
+        "errorCode": null,
+        "errorCategory": null,
+        "latestConfirmedWorkerSnapshot": "2026-12-31T06:02:16.999961Z",
+        "estimatedSnapshotAgeSeconds": 74.828,
+        "ageScope": "Client UTC estimate from latest committed local worker telemetry; exact server-age companion samples recorded separately. Startup baseline may be absent."
+      }
+    },
+    {
+      "observedAt": "2026-12-31T06:03:46.887244+00:00",
+      "elapsedSeconds": 340.001,
+      "matching": {
+        "status": 200,
+        "durationMs": 5536.201,
+        "errorCode": null,
+        "errorCategory": null,
+        "latestConfirmedWorkerSnapshot": "2026-12-31T06:02:16.999961Z",
+        "estimatedSnapshotAgeSeconds": 95.473,
+        "ageScope": "Client UTC estimate from latest committed local worker telemetry; exact server-age companion samples recorded separately. Startup baseline may be absent."
+      },
+      "analytics": {
+        "status": 200,
+        "durationMs": 2154.385,
+        "errorCode": null,
+        "errorCategory": null,
+        "latestConfirmedWorkerSnapshot": "2026-12-31T06:02:16.999961Z",
+        "estimatedSnapshotAgeSeconds": 97.654,
+        "ageScope": "Client UTC estimate from latest committed local worker telemetry; exact server-age companion samples recorded separately. Startup baseline may be absent."
+      }
+    },
+    {
+      "observedAt": "2026-12-31T06:04:06.886923+00:00",
+      "elapsedSeconds": 360.0,
+      "matching": {
+        "status": 200,
+        "durationMs": 3172.404,
+        "errorCode": null,
+        "errorCategory": null,
+        "latestConfirmedWorkerSnapshot": "2026-12-31T06:03:30.239859Z",
+        "estimatedSnapshotAgeSeconds": 39.841,
+        "ageScope": "Client UTC estimate from latest committed local worker telemetry; exact server-age companion samples recorded separately. Startup baseline may be absent."
+      },
+      "analytics": {
+        "status": 200,
+        "durationMs": 2719.397,
+        "errorCode": null,
+        "errorCategory": null,
+        "latestConfirmedWorkerSnapshot": "2026-12-31T06:03:30.239859Z",
+        "estimatedSnapshotAgeSeconds": 42.586,
+        "ageScope": "Client UTC estimate from latest committed local worker telemetry; exact server-age companion samples recorded separately. Startup baseline may be absent."
+      }
+    }
+  ]
+}

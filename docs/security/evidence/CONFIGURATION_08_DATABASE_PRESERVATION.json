@@ -1,0 +1,17 @@
+{
+  "observed_at": "2026-12-30T19:13:02.24357+00:00",
+  "app_rls_tables": 25,
+  "hosted_migrations": 83,
+  "runtime_privileges": {
+    "bypassrls": false,
+    "create_db": false,
+    "superuser": false,
+    "create_role": false
+  },
+  "app_force_rls_tables": 0,
+  "preserved_promotion_indexes": [
+    "idx_promotion_store_enabled",
+    "ix_promotion_store_schedule"
+  ],
+  "session_guard_schema_present": false
+}

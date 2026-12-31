@@ -4,7 +4,23 @@ using Npgsql;
 namespace Conflumix.Api;
 public static class HavenMatchingEndpoints {
  public static void MapHavenMatchingEndpoints(this IEndpointRouteBuilder app){
-  var g=app.MapGroup("/api/haven/matching").RequireAuthorization().RequireRateLimiting("seller");g.MapGet("",Read);g.MapPost("/refresh",Refresh);g.MapPost("/{id:guid}/decision",Decision);g.MapGet("/analytics",Analytics);
+  var g=app.MapGroup("/api/haven/matching").RequireAuthorization().RequireRateLimiting("seller");g.MapGet("",Read);g.MapPost("/refresh",Refresh).RequireRateLimiting("matching-refresh");g.MapPost("/{id:guid}/decision",Decision);g.MapGet("/analytics",Analytics);
+ }
+ static async Task<IResult> Refresh(ClaimsPrincipal user,ProfileStore profiles,ConflumixDatabase db,ILoggerFactory logs,CancellationToken ct){
+  var a=await profiles.EnsureAsync(user,ct);if(a is not{Status:"active"})return Results.Unauthorized();
+  if(db.DataSource is null)return Results.StatusCode(503);
+  var requestCancellation=ct;
+  using var deadline=CancellationTokenSource.CreateLinkedTokenSource(ct);deadline.CancelAfter(TimeSpan.FromSeconds(110));ct=deadline.Token;
+  try {
+  using var cycle=new HavenMatchingCycle("refresh",logs.CreateLogger("HavenMatchingRefresh"));
+  await using var c=await db.DataSource.OpenObservedConnectionAsync(ct);cycle.Acquired();
+  if(!await HavenMatchingService.Ready(c,ct))return Results.StatusCode(503);
+  await using var tx=await c.BeginTransactionAsync(System.Data.IsolationLevel.RepeatableRead,ct);cycle.TransactionStarted();
+  if(!await HavenMatchingRefreshAdmission.Eligible(c,tx,a.AccountId,ct)){cycle.Outcome("participant_denied");return Results.Forbid();}
+  if(!await HavenMatchingService.Run(c,tx,ct)){cycle.Outcome("lock_busy");return Results.Conflict(new{error="A matching evaluation is already running. Retry shortly."});}
+  await cycle.Snapshot(c,tx,ct);await tx.CommitAsync(ct);cycle.TransactionEnded();cycle.Outcome("committed");await cycle.AfterCommit(c,ct);
+  return Results.Ok(new{evaluatedAt=DateTimeOffset.UtcNow});
+  }catch(OperationCanceledException)when(deadline.IsCancellationRequested&&!requestCancellation.IsCancellationRequested){return Results.Problem(statusCode:503,title:"Matching evaluation deadline exceeded",detail:"The request reached its bounded deadline. Check matching freshness after a scheduled cycle before retrying.");}
  }
  static async Task<IResult> Refresh(ClaimsPrincipal user,ProfileStore profiles,ConflumixDatabase db,CancellationToken ct){var a=await profiles.EnsureAsync(user,ct);if(a is not{Status:"active"})return Results.Unauthorized();if(db.DataSource is null)return Results.StatusCode(503);await using var c=await db.DataSource.OpenObservedConnectionAsync(ct);if(!await HavenMatchingService.Ready(c,ct))return Results.StatusCode(503);await using var tx=await c.BeginTransactionAsync(System.Data.IsolationLevel.RepeatableRead,ct);if(!await HavenMatchingService.Run(c,tx,ct))return Results.Conflict(new{error="A matching evaluation is already running. Retry shortly."});await tx.CommitAsync(ct);return Results.Ok(new{evaluatedAt=DateTimeOffset.UtcNow});}
  internal static async Task<object?> Payload(NpgsqlConnection c,NpgsqlTransaction tx,Guid actor,string role,Guid? need,CancellationToken ct,string? workspace=null){

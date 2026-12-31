@@ -1,0 +1,35 @@
+{
+  "beforeCount": 83,
+  "immediateAfterCount": 83,
+  "postObservationCount": 84,
+  "latestEntries": [
+    {
+      "version": "20261231060331",
+      "name": "shared_account_theme_preference"
+    },
+    {
+      "version": "20261224172243",
+      "name": "shared_marketplace_engagement"
+    },
+    {
+      "version": "20261220214925",
+      "name": "shared_geography_profile_write"
+    },
+    {
+      "version": "20261220213732",
+      "name": "shared_typed_attribute_metadata"
+    },
+    {
+      "version": "20261220191137",
+      "name": "shared_geography_indexed_search"
+    },
+    {
+      "version": "20261220181825",
+      "name": "shared_geography_catalogue"
+    }
+  ],
+  "agentExecutedMigrations": false,
+  "attribution": "Unverified external change; no actor inferred from version/name.",
+  "leadAcknowledgesMigration": true,
+  "migrationAcknowledgmentBlocksClosure": false
+}

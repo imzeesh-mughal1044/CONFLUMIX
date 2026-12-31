@@ -1,0 +1,27 @@
+{
+  "database": [
+    {
+      "evidence": {
+        "locks": 0,
+        "needs": 16,
+        "resources": 20,
+        "migrations": 83,
+        "age_seconds": 291.258221,
+        "observed_at": "2026-12-31T05:42:59.479479+00:00",
+        "completed_at": "2026-12-31T05:38:08.221295+00:00",
+        "notifications": {
+          "total": 115,
+          "distinct_keys": 115
+        },
+        "opportunities": {
+          "total": 89,
+          "active": 86,
+          "decision_digest": "905d0d471b52441fbe1be0a634402c4d"
+        }
+      }
+    }
+  ],
+  "refreshPosts": 0,
+  "approval": "pending",
+  "equivalence": "genuine isolated PostgreSQL old/new equivalence unverified"
+}

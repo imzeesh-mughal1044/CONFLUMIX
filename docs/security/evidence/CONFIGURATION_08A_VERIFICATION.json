@@ -1,0 +1,169 @@
+{
+  "recordedAt": "2026-12-31T05:13:05.169434+00:00",
+  "status": "SOURCE_PREPARED_OPERATIONAL_STABILIZATION_BLOCKED",
+  "forcedRefresh": {
+    "attempts": 1,
+    "status": 409,
+    "wallMs": 610.3113999706693,
+    "retried": false
+  },
+  "initialHttp": {
+    "checks": 18,
+    "passed": 18
+  },
+  "finalHttp": {
+    "checks": 19,
+    "passed": 19
+  },
+  "observation": {
+    "samples": 19,
+    "elapsedSeconds": 360.001,
+    "matchingStatuses": {
+      "503": 3,
+      "200": 16
+    },
+    "analyticsStatuses": {
+      "503": 4,
+      "200": 15
+    },
+    "sustainedFreshnessAccepted": false
+  },
+  "cycleOutcomes": {
+    "lock_busy": 19,
+    "rolled_back_or_failed": 1,
+    "not_committed_or_unconfirmed": 1
+  },
+  "committedInstrumentedCycles": 0,
+  "acquisitionFailure": {
+    "occurredBeforeSql": true,
+    "categories": [
+      "NpgsqlException",
+      "TimeoutException"
+    ],
+    "observedWallMs": 354840.2765,
+    "notPurePoolQueueMeasurement": true,
+    "recoveredHealth200": true,
+    "initialZeroAcquisitionFieldMeansUnmeasured": true
+  },
+  "checks": {
+    "releaseApiBuild": {
+      "passed": true,
+      "warnings": 0,
+      "errors": 0
+    },
+    "isolatedNewChecks": 297,
+    "scoringOutputComparisons": 288,
+    "existingMatchingRules": 41,
+    "sourceInvariants": 10,
+    "freshnessContractChecks": 12,
+    "postgresBoundary": {
+      "119": true,
+      "120": false,
+      "121": false
+    },
+    "pythonCacheTests": 12,
+    "gitDiffCheck": true,
+    "pythonMatchingTests": 11,
+    "pythonMatchingAndCacheCombinedTests": 23
+  },
+  "preservation": {
+    "decisionsAndFingerprintsUnchanged": true,
+    "financialUnchanged": true,
+    "sponsorshipUnchanged": true,
+    "allocationUnchanged": true,
+    "notificationDelta": 0,
+    "opportunityDelta": 0,
+    "nativeDelta": 0
+  },
+  "catalogue": {
+    "migrationCount": 83,
+    "promotionIndexesPreserved": 2,
+    "runtimeRestricted": true,
+    "appRlsTables": 25,
+    "forceRlsTables": 0,
+    "privateSessionGuardAbsent": true
+  },
+  "ledgerCounts": {
+    "96": {
+      "complete": 23,
+      "partial": 71,
+      "blocked": 2
+    },
+    "247": {
+      "verified": 5,
+      "implementedUnverified": 2,
+      "partial": 174,
+      "blocked": 35,
+      "notApplicable": 31
+    }
+  },
+  "secretPatternScan": {
+    "reviewed_text_files": 1673,
+    "findings": [],
+    "limitation": "Pattern guard only; no values printed. Does not certify history, arbitrary passwords, provider logs, or all secret formats."
+  },
+  "changedSource": [
+    "apps/api/HavenMatchingEndpoints.cs",
+    "apps/api/HavenMatchingService.cs",
+    "apps/api/HavenNativeMatching.cs",
+    "apps/api/Program.cs",
+    "apps/api/HavenMatchingCycle.cs",
+    "apps/api/HavenMatchingSnapshot.cs",
+    "apps/api/HavenMatchingMemo.cs",
+    "apps/api/HavenMatchingRefreshAdmission.cs"
+  ],
+  "changedTests": [
+    "tests/backend/HavenMatchingPerformance.Tests/HavenMatchingPerformance.Tests.csproj",
+    "tests/backend/HavenMatchingPerformance.Tests/Program.cs",
+    "tests/backend/configuration08a_matching_readonly.py",
+    "tests/backend/configuration08a_matching_observe.py",
+    "tests/backend/configuration08a_source_invariants.py"
+  ],
+  "changedDocumentation": [
+    "docs/testing/CONFIGURATION_08A_HAVEN_MATCHING_STABILIZATION.md",
+    "docs/structure.md",
+    "docs/backend-flow.md",
+    "docs/CONFLUMIX_SECURITY.md",
+    "docs/security/SECURITY_IMPLEMENTATION_TRACKER.md",
+    "docs/data-science/IMPLEMENTATION_CHECKLIST.md",
+    "docs/database/DATABASE_ARCHITECTURE.md",
+    "docs/testing/NON_FUNCTIONAL_LEAD_ACTIONS.md",
+    "workflow.md"
+  ],
+  "sourceSha256": {
+    "apps/api/HavenMatchingEndpoints.cs": "af69e18d0f9c35784d62b68426e8fc7f5e6fdaa7e7991c3885d568313e01c021",
+    "apps/api/HavenMatchingService.cs": "8fd7093a50391b558fb1eea2f446302a78a78b4a58ceb63dc95adefad552a3bf",
+    "apps/api/HavenNativeMatching.cs": "4ec3fcf2d9b29698620dbb175780f9ee2e45a906d56fe29c1e533ca885aa3ff8",
+    "apps/api/Program.cs": "ebeb3d121673647abbb4521c25e8ccc9a9b171f9a6cfbae9c4c7207b089f108b",
+    "apps/api/HavenMatchingCycle.cs": "419983f25a42a84ffe465bf4ff1f580d0467bcf0599f7b8aa19101e1c038579b",
+    "apps/api/HavenMatchingSnapshot.cs": "56de72dcda1db1c511ef1ef9a1e69097da92df1991102de10d336d4e73a1ff3a",
+    "apps/api/HavenMatchingMemo.cs": "f5d9c419bc7131b6c04125b4114339c5ed3de4ba692db2008b2905b10ce7fc41",
+    "apps/api/HavenMatchingRefreshAdmission.cs": "ab02727a46b52810688721422b95545269f475551a7f9ad6f04ec167b9802576"
+  },
+  "runtimeParity": {
+    "businessOptimizationAndAdmissionLoaded": true,
+    "finalNullableFailedAcquisitionLoggingCorrectionLoaded": false,
+    "reason": "Built after recovered health check; no additional restart/evaluator trigger."
+  },
+  "unverified": [
+    "Complete old/optimized PostgreSQL transaction equivalence",
+    "Successful controlled evaluation",
+    "Whole-cycle SQL/network/application/transaction breakdown",
+    "Snapshot age at evaluation commit",
+    "Optimized hosted performance improvement",
+    "Genuine unchanged decline acceptance (no persisted declined rows)",
+    "Genuine new-notification insert equivalence",
+    "Post-correction authenticated refresh 403/429/owner-success HTTP cases",
+    "Source and ownership of the other evaluator runtime"
+  ],
+  "restrictionsPreserved": [
+    "No second refresh attempt",
+    "No lock bypass",
+    "No freshness-threshold or stamp change",
+    "No pool increase or TLS weakening",
+    "No migrations/role expansion/provider changes",
+    "No BFF/RLS/revocation activation",
+    "No manual record mutation/payment/logout/deployment/Git write",
+    "No Configuration09 work"
+  ]
+}

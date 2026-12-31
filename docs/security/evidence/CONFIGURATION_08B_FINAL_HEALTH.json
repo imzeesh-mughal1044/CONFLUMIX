@@ -1,0 +1,18 @@
+[
+  {
+    "url": "http://localhost:3000",
+    "status": 200
+  },
+  {
+    "url": "http://localhost:5000/health",
+    "status": 200
+  },
+  {
+    "url": "http://localhost:5000/health/db",
+    "status": 200
+  },
+  {
+    "url": "http://localhost:8000/health",
+    "status": 200
+  }
+]

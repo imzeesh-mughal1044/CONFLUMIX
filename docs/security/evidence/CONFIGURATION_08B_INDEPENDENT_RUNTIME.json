@@ -1,0 +1,34 @@
+{
+  "sslMode": "VerifyFull",
+  "rootCertificateExists": true,
+  "port": 5432,
+  "poolMaximum": 4,
+  "webPid": 23688,
+  "normalApiPid": 12988,
+  "pausedApiPid": 11704,
+  "analyticsPid": 19720,
+  "workerRegistrationCount": 1,
+  "scheduledEnabled": false,
+  "forcedRefreshPosts": 0,
+  "attemptMarkerExists": false,
+  "processes": [
+    {
+      "ProcessId": 19720,
+      "ParentProcessId": 5832,
+      "Name": "python.exe",
+      "CreatedUtc": "2026-12-31T05:37:45.6174770Z"
+    },
+    {
+      "ProcessId": 23688,
+      "ParentProcessId": 21256,
+      "Name": "node.exe",
+      "CreatedUtc": "2026-12-31T05:37:47.5472630Z"
+    },
+    {
+      "ProcessId": 11704,
+      "ParentProcessId": 23040,
+      "Name": "Conflumix.Api.exe",
+      "CreatedUtc": "2026-12-31T05:39:46.4834800Z"
+    }
+  ]
+}

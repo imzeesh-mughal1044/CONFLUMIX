@@ -1,0 +1,17 @@
+{
+  "observed_at": "2026-12-30T18:49:07.966781+00:00",
+  "completed_at": "2026-12-30T18:45:56.283149+00:00",
+  "matching_ready": true,
+  "fresh_120_seconds": false,
+  "completion_age_seconds": 191.683669,
+  "active_runtime_transactions": [
+    {
+      "state": "idle in transaction",
+      "wait_type": "Client",
+      "wait_event": "ClientRead",
+      "xact_age_seconds": 52.626543,
+      "query_age_seconds": 0.297677
+    }
+  ],
+  "opportunity_evaluation_age_seconds": 191.68735
+}

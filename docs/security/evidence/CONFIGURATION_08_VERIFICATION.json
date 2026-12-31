@@ -1,0 +1,148 @@
+{
+  "repository": {
+    "branch": "feature/rls-and-session-revocation",
+    "baseline_commit": "410c2ec",
+    "entry_worktree": "clean",
+    "git_writes": false
+  },
+  "checks": {
+    "api_release": {
+      "passed": true,
+      "warnings": 0,
+      "errors": 0,
+      "command": "dotnet build apps/api/Conflumix.Api.csproj --configuration Release --artifacts-path .tmp/config08-api --no-restore"
+    },
+    "typescript": {
+      "passed": true,
+      "command": "npm --prefix apps/web run typecheck"
+    },
+    "frontend_lint": {
+      "passed": true,
+      "errors": 0,
+      "existing_warnings": 5,
+      "command": "npm --prefix apps/web run lint"
+    },
+    "frontend_production": {
+      "passed": true,
+      "compiled_seconds": 80,
+      "typescript_seconds": 46,
+      "generated_pages": 124,
+      "command": "CONFLUMIX_VERIFY_BUILD=1, CONFLUMIX_VERIFY_API_PROXY=0; npm --prefix apps/web run build",
+      "scope": "Separate verification output; default-off BFF; no deployment"
+    },
+    "new_boundary_fixtures": {
+      "assertions": 110,
+      "fixtureLatency": {
+        "samples": 50,
+        "medianMs": 0.6587000000000103,
+        "p95Ms": 0.7744999999999891
+      },
+      "scope": "Actual Next BFF core; synthetic provider, uploads, recovery, registration, MFA and transport only. No genuine mutation or production latency claim."
+    },
+    "matching_freshness_contract_assertions": 12,
+    "legacy_bff_policy_assertions": 20,
+    "legacy_bff_server_assertions": 50,
+    "legacy_session_revocation_assertions": 61,
+    "actual_jwt_policy_assertions": 14,
+    "request_protection_assertions": 39,
+    "analytics_cache_pytest_cases": 12,
+    "actual_next": {
+      "passed": 110,
+      "total": 111,
+      "report": "CONFIGURATION_08_LIVE.json"
+    },
+    "actual_private_media": {
+      "passed": 23,
+      "total": 24,
+      "report": "CONFIGURATION_08_PRIVATE_MEDIA.json"
+    },
+    "shared_live_failure": "Existing HAVENmatching freshness503 observed in both live suites; not hidden or retried through mutation",
+    "actual_body_size_probe": {
+      "passed": 8,
+      "total": 8,
+      "report": "CONFIGURATION_08_BODY_SIZES.json"
+    }
+  },
+  "runtime": {
+    "bff_enabled_normal_app": false,
+    "isolated_processes_stopped": true,
+    "normal_services_restarted": false,
+    "tls_inspection": "VerifyFull",
+    "root_certificate_configured": true,
+    "pool_maximum": 4,
+    "pool_minimum": 0,
+    "session_pooler_port": 5432,
+    "reset_on_close": true,
+    "no_genuine_session_invalidation": true,
+    "provider_settings_changed": false,
+    "migrations_or_roles_changed": false,
+    "matching_forced_refresh": false,
+    "source_error_classifier_loaded_on_existing_api": "Not claimed; source/build/isolated contract verified, existing runtime reused"
+  },
+  "references": {
+    "health": "CONFIGURATION_08_FINAL_HEALTH.json",
+    "ledgers": "CONFIGURATION_08_LEDGER_RECONCILIATION.json",
+    "secret_scan": "CONFIGURATION_08_SECRET_SCAN.json",
+    "token_inventory": "CONFIGURATION_08_TOKEN_DEPENDENCIES.csv",
+    "matching": "CONFIGURATION_08_MATCHING_SECOND.json",
+    "database_preservation": "CONFIGURATION_08_DATABASE_PRESERVATION.json"
+  },
+  "limitations": [
+    "Memory-only single-process pilot; no durable/multi-instance/HTTPSdeployment acceptance",
+    "Genuine Google/MFA/recovery/registration/upload/local-logout/required-refresh not executed",
+    "Buffered 6MiBrequest/8MiBresponse cohort; no streaming/range/video/export/payment parity",
+    "Existing browser-token path still active",
+    "Matching evaluation stale; full cycle/rental/query attribution and genuine mutation approval outstanding",
+    "Config07RLS/revocation inactive; Config06operational backup deferred"
+  ],
+  "changed_files": [
+    "apps/api/HavenMatchingEndpoints.cs",
+    "apps/api/HavenMatchingFreshness.cs",
+    "apps/web/src/app/api/bff-pilot/[...path]/route.ts",
+    "apps/web/src/lib/bff/pilot-boundary.ts",
+    "apps/web/src/lib/bff/pilot-server.ts",
+    "apps/web/src/proxy.ts",
+    "docs/CONFLUMIX_SECURITY.md",
+    "docs/backend-flow.md",
+    "docs/data-science/IMPLEMENTATION_CHECKLIST.md",
+    "docs/database/DATABASE_ARCHITECTURE.md",
+    "docs/database/SECURITY_AND_RLS.md",
+    "docs/frontend-flow.md",
+    "docs/security/BFF_AND_SESSION_MIGRATION_DESIGN.md",
+    "docs/security/CONFIGURATION_08_HTTPONLY_AND_BFF.md",
+    "docs/security/CONFIGURATION_08_MATCHING_REEVALUATION_PROPOSAL.md",
+    "docs/security/SECURITY_CONTROL_COMPLIANCE_MATRIX.csv",
+    "docs/security/SECURITY_IMPLEMENTATION_TRACKER.md",
+    "docs/security/SESSION_AND_TOKEN_SECURITY.md",
+    "docs/security/evidence/CONFIGURATION_08_BFF_FIXTURES.json",
+    "docs/security/evidence/CONFIGURATION_08_BODY_SIZES.json",
+    "docs/security/evidence/CONFIGURATION_08_DATABASE_PRESERVATION.json",
+    "docs/security/evidence/CONFIGURATION_08_FINAL_HEALTH.json",
+    "docs/security/evidence/CONFIGURATION_08_LEDGER_RECONCILIATION.json",
+    "docs/security/evidence/CONFIGURATION_08_LIVE.json",
+    "docs/security/evidence/CONFIGURATION_08_MATCHING_INITIAL.json",
+    "docs/security/evidence/CONFIGURATION_08_MATCHING_LOG_CATEGORIES.json",
+    "docs/security/evidence/CONFIGURATION_08_MATCHING_SECOND.json",
+    "docs/security/evidence/CONFIGURATION_08_PRIVATE_MEDIA.json",
+    "docs/security/evidence/CONFIGURATION_08_SECRET_SCAN.json",
+    "docs/security/evidence/CONFIGURATION_08_TOKEN_DEPENDENCIES.csv",
+    "docs/security/evidence/CONFIGURATION_08_TOKEN_DEPENDENCIES.json",
+    "docs/security/evidence/CONFIGURATION_08_VERIFICATION.json",
+    "docs/structure.md",
+    "docs/testing/NON_FUNCTIONAL_96_POINT_ACCEPTANCE_LEDGER.md",
+    "docs/testing/NON_FUNCTIONAL_LEAD_ACTIONS.md",
+    "docs/testing/NON_FUNCTIONAL_PENDING_APPROVALS.md",
+    "docs/testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md",
+    "scripts/Inventory-Configuration08.py",
+    "tests/backend/HavenMatchingFreshness.Tests/HavenMatchingFreshness.Tests.csproj",
+    "tests/backend/HavenMatchingFreshness.Tests/Program.cs",
+    "tests/frontend/configuration08-bff.cjs",
+    "tests/frontend/configuration08-live.cjs",
+    "workflow.md"
+  ],
+  "secret_scan_summary": {
+    "reviewed_files": 1654,
+    "findings": 0,
+    "scope": "Pattern guard only; no values printed. Does not certify history, arbitrary passwords, provider logs, or all secret formats."
+  }
+}

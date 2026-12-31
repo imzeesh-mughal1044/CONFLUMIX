@@ -1,0 +1,49 @@
+{
+  "listeners": [
+    {
+      "LocalPort": 5000,
+      "OwningProcess": 20240
+    },
+    {
+      "LocalPort": 3000,
+      "OwningProcess": 21884
+    },
+    {
+      "LocalPort": 8000,
+      "OwningProcess": 9524
+    },
+    {
+      "LocalPort": 5000,
+      "OwningProcess": 20240
+    }
+  ],
+  "scope": "Final normal services reused; all task-owned3108instances stopped without provider logout.",
+  "captured_at": "2026-12-30T19:15:32.7065419+00:00",
+  "health": [
+    {
+      "port": 3000,
+      "path": "/",
+      "status": 200
+    },
+    {
+      "port": 3000,
+      "path": "/api/bff-pilot/session",
+      "status": 404
+    },
+    {
+      "port": 5000,
+      "path": "/health",
+      "status": 200
+    },
+    {
+      "port": 5000,
+      "path": "/health/db",
+      "status": 200
+    },
+    {
+      "port": 8000,
+      "path": "/health",
+      "status": 200
+    }
+  ]
+}

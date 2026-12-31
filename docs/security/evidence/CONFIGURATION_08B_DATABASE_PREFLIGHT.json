@@ -1,0 +1,160 @@
+{
+  "initial": {
+    "evidence": {
+      "locks": null,
+      "evaluation": {
+        "age_seconds": 27.092248,
+        "completed_at": "2026-12-31T05:19:51.820573+00:00"
+      },
+      "observed_at": "2026-12-31T05:20:18.912797+00:00",
+      "runtime_sessions": [
+        {
+          "wait": "ClientRead",
+          "state": "idle",
+          "backend_pid": 3981392,
+          "backend_start": "2026-12-31T05:10:51.9965+00:00",
+          "application_name": "Supavisor",
+          "transaction_start": null
+        },
+        {
+          "wait": "ClientRead",
+          "state": "idle in transaction",
+          "backend_pid": 3982153,
+          "backend_start": "2026-12-31T05:19:19.114666+00:00",
+          "application_name": "Supavisor",
+          "transaction_start": "2026-12-31T05:20:18.275415+00:00"
+        },
+        {
+          "wait": "ClientRead",
+          "state": "idle",
+          "backend_pid": 3982167,
+          "backend_start": "2026-12-31T05:19:51.610378+00:00",
+          "application_name": "Supavisor",
+          "transaction_start": null
+        },
+        {
+          "wait": "ClientRead",
+          "state": "idle",
+          "backend_pid": 3981385,
+          "backend_start": "2026-12-31T05:10:06.551332+00:00",
+          "application_name": "Supavisor",
+          "transaction_start": null
+        },
+        {
+          "wait": "ClientRead",
+          "state": "idle",
+          "backend_pid": 3982150,
+          "backend_start": "2026-12-31T05:19:03.527789+00:00",
+          "application_name": "Supavisor",
+          "transaction_start": null
+        },
+        {
+          "wait": "ClientRead",
+          "state": "idle",
+          "backend_pid": 3978847,
+          "backend_start": "2026-12-31T04:43:01.000756+00:00",
+          "application_name": "Supavisor",
+          "transaction_start": null
+        },
+        {
+          "wait": "ClientRead",
+          "state": "idle in transaction",
+          "backend_pid": 3981393,
+          "backend_start": "2026-12-31T05:10:54.024075+00:00",
+          "application_name": "Supavisor",
+          "transaction_start": "2026-12-31T05:20:18.851429+00:00"
+        },
+        {
+          "wait": "ClientRead",
+          "state": "idle",
+          "backend_pid": 3978705,
+          "backend_start": "2026-12-31T04:36:21.698388+00:00",
+          "application_name": "Supavisor",
+          "transaction_start": null
+        },
+        {
+          "wait": "ClientRead",
+          "state": "idle in transaction",
+          "backend_pid": 3981391,
+          "backend_start": "2026-12-31T05:10:51.99584+00:00",
+          "application_name": "Supavisor",
+          "transaction_start": "2026-12-31T05:20:18.851657+00:00"
+        },
+        {
+          "wait": "ClientRead",
+          "state": "idle",
+          "backend_pid": 3981394,
+          "backend_start": "2026-12-31T05:10:54.024643+00:00",
+          "application_name": "Supavisor",
+          "transaction_start": null
+        }
+      ]
+    }
+  },
+  "preflight": {
+    "locks": null,
+    "needs": 16,
+    "financial": {
+      "count": 3,
+      "digest": "bbf59579823c1bc0a638be5f6f23463a"
+    },
+    "resources": 20,
+    "allocation": {
+      "count": 1,
+      "digest": "d2df1f0d4cca04d7f10bf08d8725a0cf"
+    },
+    "evaluation": {
+      "fresh": true,
+      "age_seconds": 50.718748,
+      "completed_at": "2026-12-31T05:24:51.759922+00:00"
+    },
+    "observed_at": "2026-12-31T05:25:42.478646+00:00",
+    "sponsorship": {
+      "count": 1,
+      "digest": "0400b01a7570b8d48844c6c189b96ed0"
+    },
+    "opportunities": {
+      "total": 89,
+      "active": 86,
+      "decision_digest": "905d0d471b52441fbe1be0a634402c4d"
+    },
+    "native_matches": {
+      "total": 28,
+      "active": 28
+    },
+    "migration_entries": 83,
+    "matching_notifications": {
+      "total": 115,
+      "distinct_keys": 115
+    },
+    "financialCanonical": {
+      "count": 3,
+      "digest": "8198b514285dca4e66fa2d21b3a16f58"
+    }
+  },
+  "latest": {
+    "locks": [
+      {
+        "pid": 3982167,
+        "wait": "ClientRead",
+        "state": "idle in transaction",
+        "objsubid": 1,
+        "backend_start": "2026-12-31T05:19:51.610378+00:00",
+        "application_name": "Supavisor",
+        "transaction_start": "2026-12-31T05:27:51.771688+00:00"
+      }
+    ],
+    "evaluation": {
+      "fresh": true,
+      "age_seconds": 72.889591,
+      "completed_at": "2026-12-31T05:26:51.549831+00:00"
+    },
+    "observed_at": "2026-12-31T05:28:04.439399+00:00",
+    "financial_canonical": {
+      "count": 3,
+      "digest": "8198b514285dca4e66fa2d21b3a16f58"
+    }
+  },
+  "forcedRefreshAttempts": 0,
+  "note": "Backend PID and pooler application_name do not independently establish an operating-system process or machine. Canonical financial digest orders row hashes, matching 08A."
+}

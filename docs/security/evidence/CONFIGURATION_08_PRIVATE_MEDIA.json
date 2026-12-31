@@ -1,0 +1,110 @@
+{
+  "checks": [
+    {
+      "name": "Normal application pilot remains404",
+      "passed": true
+    },
+    {
+      "name": "community real Next login",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "community API expected identity",
+      "passed": true
+    },
+    {
+      "name": "community HttpOnly cookie inaccessible to JavaScript",
+      "passed": true
+    },
+    {
+      "name": "community no browser token persistence",
+      "passed": true
+    },
+    {
+      "name": "community independent tab shares correct pilot identity",
+      "passed": true
+    },
+    {
+      "name": "professional real Next login",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "professional API expected identity",
+      "passed": true
+    },
+    {
+      "name": "professional HttpOnly cookie inaccessible to JavaScript",
+      "passed": true
+    },
+    {
+      "name": "professional no browser token persistence",
+      "passed": true
+    },
+    {
+      "name": "professional independent tab shares correct pilot identity",
+      "passed": true
+    },
+    {
+      "name": "haven real Next login",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "haven API expected identity",
+      "passed": true
+    },
+    {
+      "name": "haven HttpOnly cookie inaccessible to JavaScript",
+      "passed": true
+    },
+    {
+      "name": "haven no browser token persistence",
+      "passed": true
+    },
+    {
+      "name": "haven independent tab shares correct pilot identity",
+      "passed": true
+    },
+    {
+      "name": "Concurrent account cache isolation",
+      "passed": true
+    },
+    {
+      "name": "Binary media through bounded BFF",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Existing owner-authorized private document metadata",
+      "passed": true
+    },
+    {
+      "name": "Genuine HAVEN private document via BFF",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Foreign account denied existing private document via BFF",
+      "passed": true,
+      "status": 404
+    },
+    {
+      "name": "HAVEN matching observed without refresh",
+      "passed": false,
+      "status": 503
+    },
+    {
+      "name": "Real account switching without provider logout",
+      "passed": true
+    },
+    {
+      "name": "Prior independent genuine session remains usable",
+      "passed": true
+    }
+  ],
+  "measurements": {},
+  "scope": "Actual Next route and approved normal provider sign-ins; genuine GET-only compatibility. No logout/session invalidation, registration/recovery/MFA/upload/payment mutation. No cookies/tokens exported.",
+  "noGenuineLogout": true
+}

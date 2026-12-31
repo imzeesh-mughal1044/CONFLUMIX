@@ -1,0 +1,5736 @@
+{
+  "provenance": "Current owned shared-launcher API log; original entries do not contain a direct OS/backend PID binding. Ordinary scheduled cycles, not forced evaluations.",
+  "totalCommittedFound": 11,
+  "lastFive": [
+    {
+      "logTimestamp": "2026-12-31T05:25:20.0797440+00:00",
+      "source": "worker",
+      "outcome": "committed",
+      "wallMs": 30698.9718,
+      "acquisitionMs": 1089.8986,
+      "transactionMs": 29386.4088,
+      "commandCount": 226,
+      "clientCommandMs": 29327.766399999982,
+      "outsideClientCommandsMs": 281.30680000001666,
+      "snapshotAgeBeforeCommitSeconds": 29.179925,
+      "commandsTruncated": false,
+      "commands": [
+        {
+          "ordinal": 1,
+          "phase": "admission",
+          "clientMs": 222.5555
+        },
+        {
+          "ordinal": 2,
+          "phase": "admission",
+          "clientMs": 144.17849999999999
+        },
+        {
+          "ordinal": 3,
+          "phase": "needs",
+          "clientMs": 563.8249
+        },
+        {
+          "ordinal": 4,
+          "phase": "category_tree",
+          "clientMs": 202.77339999999998
+        },
+        {
+          "ordinal": 5,
+          "phase": "native",
+          "clientMs": 152.4232
+        },
+        {
+          "ordinal": 6,
+          "phase": "native",
+          "clientMs": 260.7178
+        },
+        {
+          "ordinal": 7,
+          "phase": "definitions",
+          "clientMs": 172.2706
+        },
+        {
+          "ordinal": 8,
+          "phase": "candidates",
+          "clientMs": 176.3985
+        },
+        {
+          "ordinal": 9,
+          "phase": "geography",
+          "clientMs": 117.3432
+        },
+        {
+          "ordinal": 10,
+          "phase": "candidates",
+          "clientMs": 122.3168
+        },
+        {
+          "ordinal": 11,
+          "phase": "geography",
+          "clientMs": 124.68769999999999
+        },
+        {
+          "ordinal": 12,
+          "phase": "opportunity_upsert",
+          "clientMs": 149.8035
+        },
+        {
+          "ordinal": 13,
+          "phase": "opportunity_upsert",
+          "clientMs": 121.1857
+        },
+        {
+          "ordinal": 14,
+          "phase": "opportunity_upsert",
+          "clientMs": 107.382
+        },
+        {
+          "ordinal": 15,
+          "phase": "native",
+          "clientMs": 153.1788
+        },
+        {
+          "ordinal": 16,
+          "phase": "native",
+          "clientMs": 116.10950000000001
+        },
+        {
+          "ordinal": 17,
+          "phase": "candidates",
+          "clientMs": 272.92850000000004
+        },
+        {
+          "ordinal": 18,
+          "phase": "prior_evidence",
+          "clientMs": 153.81459999999998
+        },
+        {
+          "ordinal": 19,
+          "phase": "opportunity_upsert",
+          "clientMs": 115.12559999999999
+        },
+        {
+          "ordinal": 20,
+          "phase": "notification",
+          "clientMs": 104.6015
+        },
+        {
+          "ordinal": 21,
+          "phase": "notification",
+          "clientMs": 130.8128
+        },
+        {
+          "ordinal": 22,
+          "phase": "opportunity_upsert",
+          "clientMs": 117.2632
+        },
+        {
+          "ordinal": 23,
+          "phase": "notification",
+          "clientMs": 112.9288
+        },
+        {
+          "ordinal": 24,
+          "phase": "opportunity_upsert",
+          "clientMs": 114.7598
+        },
+        {
+          "ordinal": 25,
+          "phase": "notification",
+          "clientMs": 108.68469999999999
+        },
+        {
+          "ordinal": 26,
+          "phase": "opportunity_upsert",
+          "clientMs": 126.1419
+        },
+        {
+          "ordinal": 27,
+          "phase": "notification",
+          "clientMs": 119.97059999999999
+        },
+        {
+          "ordinal": 28,
+          "phase": "opportunity_upsert",
+          "clientMs": 106.2538
+        },
+        {
+          "ordinal": 29,
+          "phase": "notification",
+          "clientMs": 105.5431
+        },
+        {
+          "ordinal": 30,
+          "phase": "opportunity_upsert",
+          "clientMs": 135.43710000000002
+        },
+        {
+          "ordinal": 31,
+          "phase": "notification",
+          "clientMs": 113.40169999999999
+        },
+        {
+          "ordinal": 32,
+          "phase": "opportunity_upsert",
+          "clientMs": 214.33749999999998
+        },
+        {
+          "ordinal": 33,
+          "phase": "notification",
+          "clientMs": 113.8566
+        },
+        {
+          "ordinal": 34,
+          "phase": "opportunity_upsert",
+          "clientMs": 111.08500000000001
+        },
+        {
+          "ordinal": 35,
+          "phase": "notification",
+          "clientMs": 113.0218
+        },
+        {
+          "ordinal": 36,
+          "phase": "opportunity_upsert",
+          "clientMs": 112.7212
+        },
+        {
+          "ordinal": 37,
+          "phase": "notification",
+          "clientMs": 110.9638
+        },
+        {
+          "ordinal": 38,
+          "phase": "opportunity_upsert",
+          "clientMs": 114.3839
+        },
+        {
+          "ordinal": 39,
+          "phase": "notification",
+          "clientMs": 106.7604
+        },
+        {
+          "ordinal": 40,
+          "phase": "opportunity_upsert",
+          "clientMs": 116.4346
+        },
+        {
+          "ordinal": 41,
+          "phase": "notification",
+          "clientMs": 100.8124
+        },
+        {
+          "ordinal": 42,
+          "phase": "opportunity_upsert",
+          "clientMs": 108.2736
+        },
+        {
+          "ordinal": 43,
+          "phase": "notification",
+          "clientMs": 121.30290000000001
+        },
+        {
+          "ordinal": 44,
+          "phase": "opportunity_upsert",
+          "clientMs": 101.3765
+        },
+        {
+          "ordinal": 45,
+          "phase": "notification",
+          "clientMs": 102.2331
+        },
+        {
+          "ordinal": 46,
+          "phase": "opportunity_upsert",
+          "clientMs": 106.9999
+        },
+        {
+          "ordinal": 47,
+          "phase": "notification",
+          "clientMs": 104.84060000000001
+        },
+        {
+          "ordinal": 48,
+          "phase": "opportunity_upsert",
+          "clientMs": 110.3886
+        },
+        {
+          "ordinal": 49,
+          "phase": "notification",
+          "clientMs": 105.60709999999999
+        },
+        {
+          "ordinal": 50,
+          "phase": "opportunity_upsert",
+          "clientMs": 101.8312
+        },
+        {
+          "ordinal": 51,
+          "phase": "notification",
+          "clientMs": 97.5765
+        },
+        {
+          "ordinal": 52,
+          "phase": "opportunity_upsert",
+          "clientMs": 101.81909999999999
+        },
+        {
+          "ordinal": 53,
+          "phase": "notification",
+          "clientMs": 101.57629999999999
+        },
+        {
+          "ordinal": 54,
+          "phase": "opportunity_upsert",
+          "clientMs": 102.94749999999999
+        },
+        {
+          "ordinal": 55,
+          "phase": "notification",
+          "clientMs": 100.0503
+        },
+        {
+          "ordinal": 56,
+          "phase": "opportunity_upsert",
+          "clientMs": 108.00659999999999
+        },
+        {
+          "ordinal": 57,
+          "phase": "notification",
+          "clientMs": 98.47359999999999
+        },
+        {
+          "ordinal": 58,
+          "phase": "opportunity_upsert",
+          "clientMs": 107.6536
+        },
+        {
+          "ordinal": 59,
+          "phase": "notification",
+          "clientMs": 378.116
+        },
+        {
+          "ordinal": 60,
+          "phase": "opportunity_upsert",
+          "clientMs": 288.77950000000004
+        },
+        {
+          "ordinal": 61,
+          "phase": "notification",
+          "clientMs": 334.6902
+        },
+        {
+          "ordinal": 62,
+          "phase": "opportunity_upsert",
+          "clientMs": 421.63070000000005
+        },
+        {
+          "ordinal": 63,
+          "phase": "notification",
+          "clientMs": 198.39309999999998
+        },
+        {
+          "ordinal": 64,
+          "phase": "native",
+          "clientMs": 561.0600999999999
+        },
+        {
+          "ordinal": 65,
+          "phase": "candidates",
+          "clientMs": 344.82980000000003
+        },
+        {
+          "ordinal": 66,
+          "phase": "prior_evidence",
+          "clientMs": 101.456
+        },
+        {
+          "ordinal": 67,
+          "phase": "opportunity_upsert",
+          "clientMs": 99.92320000000001
+        },
+        {
+          "ordinal": 68,
+          "phase": "notification",
+          "clientMs": 124.7964
+        },
+        {
+          "ordinal": 69,
+          "phase": "opportunity_upsert",
+          "clientMs": 105.5718
+        },
+        {
+          "ordinal": 70,
+          "phase": "notification",
+          "clientMs": 111.543
+        },
+        {
+          "ordinal": 71,
+          "phase": "native",
+          "clientMs": 116.3216
+        },
+        {
+          "ordinal": 72,
+          "phase": "native",
+          "clientMs": 113.84049999999999
+        },
+        {
+          "ordinal": 73,
+          "phase": "definitions",
+          "clientMs": 124.5406
+        },
+        {
+          "ordinal": 74,
+          "phase": "candidates",
+          "clientMs": 122.6835
+        },
+        {
+          "ordinal": 75,
+          "phase": "definitions",
+          "clientMs": 124.3114
+        },
+        {
+          "ordinal": 76,
+          "phase": "candidates",
+          "clientMs": 104.0243
+        },
+        {
+          "ordinal": 77,
+          "phase": "native",
+          "clientMs": 122.4075
+        },
+        {
+          "ordinal": 78,
+          "phase": "candidates",
+          "clientMs": 232.6335
+        },
+        {
+          "ordinal": 79,
+          "phase": "geography",
+          "clientMs": 104.3886
+        },
+        {
+          "ordinal": 80,
+          "phase": "prior_evidence",
+          "clientMs": 105.4198
+        },
+        {
+          "ordinal": 81,
+          "phase": "opportunity_upsert",
+          "clientMs": 100.331
+        },
+        {
+          "ordinal": 82,
+          "phase": "opportunity_upsert",
+          "clientMs": 102.4071
+        },
+        {
+          "ordinal": 83,
+          "phase": "opportunity_upsert",
+          "clientMs": 100.5376
+        },
+        {
+          "ordinal": 84,
+          "phase": "opportunity_upsert",
+          "clientMs": 110.555
+        },
+        {
+          "ordinal": 85,
+          "phase": "opportunity_upsert",
+          "clientMs": 98.55269999999999
+        },
+        {
+          "ordinal": 86,
+          "phase": "opportunity_upsert",
+          "clientMs": 101.81750000000001
+        },
+        {
+          "ordinal": 87,
+          "phase": "native",
+          "clientMs": 103.159
+        },
+        {
+          "ordinal": 88,
+          "phase": "native",
+          "clientMs": 109.76729999999999
+        },
+        {
+          "ordinal": 89,
+          "phase": "candidates",
+          "clientMs": 115.8528
+        },
+        {
+          "ordinal": 90,
+          "phase": "opportunity_upsert",
+          "clientMs": 118.1719
+        },
+        {
+          "ordinal": 91,
+          "phase": "opportunity_upsert",
+          "clientMs": 104.4469
+        },
+        {
+          "ordinal": 92,
+          "phase": "native",
+          "clientMs": 107.7925
+        },
+        {
+          "ordinal": 93,
+          "phase": "candidates",
+          "clientMs": 120.0676
+        },
+        {
+          "ordinal": 94,
+          "phase": "candidates",
+          "clientMs": 114.9975
+        },
+        {
+          "ordinal": 95,
+          "phase": "opportunity_upsert",
+          "clientMs": 100.00829999999999
+        },
+        {
+          "ordinal": 96,
+          "phase": "opportunity_upsert",
+          "clientMs": 99.70049999999999
+        },
+        {
+          "ordinal": 97,
+          "phase": "opportunity_upsert",
+          "clientMs": 100.1354
+        },
+        {
+          "ordinal": 98,
+          "phase": "native",
+          "clientMs": 105.5243
+        },
+        {
+          "ordinal": 99,
+          "phase": "candidates",
+          "clientMs": 114.8242
+        },
+        {
+          "ordinal": 100,
+          "phase": "opportunity_upsert",
+          "clientMs": 100.8536
+        },
+        {
+          "ordinal": 101,
+          "phase": "opportunity_upsert",
+          "clientMs": 102.9148
+        },
+        {
+          "ordinal": 102,
+          "phase": "opportunity_upsert",
+          "clientMs": 101.7676
+        },
+        {
+          "ordinal": 103,
+          "phase": "native",
+          "clientMs": 104.9897
+        },
+        {
+          "ordinal": 104,
+          "phase": "native",
+          "clientMs": 108.1203
+        },
+        {
+          "ordinal": 105,
+          "phase": "native",
+          "clientMs": 102.9689
+        },
+        {
+          "ordinal": 106,
+          "phase": "native",
+          "clientMs": 100.2548
+        },
+        {
+          "ordinal": 107,
+          "phase": "native",
+          "clientMs": 102.456
+        },
+        {
+          "ordinal": 108,
+          "phase": "native",
+          "clientMs": 100.6926
+        },
+        {
+          "ordinal": 109,
+          "phase": "native",
+          "clientMs": 99.6619
+        },
+        {
+          "ordinal": 110,
+          "phase": "native",
+          "clientMs": 103.0839
+        },
+        {
+          "ordinal": 111,
+          "phase": "native",
+          "clientMs": 103.9686
+        },
+        {
+          "ordinal": 112,
+          "phase": "definitions",
+          "clientMs": 108.6618
+        },
+        {
+          "ordinal": 113,
+          "phase": "candidates",
+          "clientMs": 113.4586
+        },
+        {
+          "ordinal": 114,
+          "phase": "geography",
+          "clientMs": 105.6605
+        },
+        {
+          "ordinal": 115,
+          "phase": "prior_evidence",
+          "clientMs": 105.75370000000001
+        },
+        {
+          "ordinal": 116,
+          "phase": "opportunity_upsert",
+          "clientMs": 120.3739
+        },
+        {
+          "ordinal": 117,
+          "phase": "notification",
+          "clientMs": 114.8899
+        },
+        {
+          "ordinal": 118,
+          "phase": "opportunity_upsert",
+          "clientMs": 114.3445
+        },
+        {
+          "ordinal": 119,
+          "phase": "notification",
+          "clientMs": 108.1575
+        },
+        {
+          "ordinal": 120,
+          "phase": "definitions",
+          "clientMs": 105.1486
+        },
+        {
+          "ordinal": 121,
+          "phase": "candidates",
+          "clientMs": 109.64540000000001
+        },
+        {
+          "ordinal": 122,
+          "phase": "native",
+          "clientMs": 110.2983
+        },
+        {
+          "ordinal": 123,
+          "phase": "candidates",
+          "clientMs": 338.2763
+        },
+        {
+          "ordinal": 124,
+          "phase": "prior_evidence",
+          "clientMs": 103.96260000000001
+        },
+        {
+          "ordinal": 125,
+          "phase": "opportunity_upsert",
+          "clientMs": 122.6828
+        },
+        {
+          "ordinal": 126,
+          "phase": "notification",
+          "clientMs": 105.3824
+        },
+        {
+          "ordinal": 127,
+          "phase": "opportunity_upsert",
+          "clientMs": 103.1385
+        },
+        {
+          "ordinal": 128,
+          "phase": "notification",
+          "clientMs": 104.19630000000001
+        },
+        {
+          "ordinal": 129,
+          "phase": "opportunity_upsert",
+          "clientMs": 107.6097
+        },
+        {
+          "ordinal": 130,
+          "phase": "notification",
+          "clientMs": 98.3275
+        },
+        {
+          "ordinal": 131,
+          "phase": "opportunity_upsert",
+          "clientMs": 110.36
+        },
+        {
+          "ordinal": 132,
+          "phase": "notification",
+          "clientMs": 100.1563
+        },
+        {
+          "ordinal": 133,
+          "phase": "opportunity_upsert",
+          "clientMs": 107.6145
+        },
+        {
+          "ordinal": 134,
+          "phase": "notification",
+          "clientMs": 106.35340000000001
+        },
+        {
+          "ordinal": 135,
+          "phase": "opportunity_upsert",
+          "clientMs": 103.54520000000001
+        },
+        {
+          "ordinal": 136,
+          "phase": "notification",
+          "clientMs": 105.1278
+        },
+        {
+          "ordinal": 137,
+          "phase": "opportunity_upsert",
+          "clientMs": 105.26520000000001
+        },
+        {
+          "ordinal": 138,
+          "phase": "notification",
+          "clientMs": 104.4215
+        },
+        {
+          "ordinal": 139,
+          "phase": "opportunity_upsert",
+          "clientMs": 103.6742
+        },
+        {
+          "ordinal": 140,
+          "phase": "notification",
+          "clientMs": 100.11059999999999
+        },
+        {
+          "ordinal": 141,
+          "phase": "opportunity_upsert",
+          "clientMs": 98.31330000000001
+        },
+        {
+          "ordinal": 142,
+          "phase": "notification",
+          "clientMs": 99.9674
+        },
+        {
+          "ordinal": 143,
+          "phase": "opportunity_upsert",
+          "clientMs": 113.1379
+        },
+        {
+          "ordinal": 144,
+          "phase": "notification",
+          "clientMs": 99.8576
+        },
+        {
+          "ordinal": 145,
+          "phase": "candidates",
+          "clientMs": 117.09830000000001
+        },
+        {
+          "ordinal": 146,
+          "phase": "native",
+          "clientMs": 108.3372
+        },
+        {
+          "ordinal": 147,
+          "phase": "candidates",
+          "clientMs": 253.46249999999998
+        },
+        {
+          "ordinal": 148,
+          "phase": "prior_evidence",
+          "clientMs": 107.3831
+        },
+        {
+          "ordinal": 149,
+          "phase": "opportunity_upsert",
+          "clientMs": 102.0787
+        },
+        {
+          "ordinal": 150,
+          "phase": "opportunity_upsert",
+          "clientMs": 97.9708
+        },
+        {
+          "ordinal": 151,
+          "phase": "opportunity_upsert",
+          "clientMs": 99.9645
+        },
+        {
+          "ordinal": 152,
+          "phase": "opportunity_upsert",
+          "clientMs": 100.6661
+        },
+        {
+          "ordinal": 153,
+          "phase": "opportunity_upsert",
+          "clientMs": 100.4934
+        },
+        {
+          "ordinal": 154,
+          "phase": "opportunity_upsert",
+          "clientMs": 104.0351
+        },
+        {
+          "ordinal": 155,
+          "phase": "opportunity_upsert",
+          "clientMs": 111.8775
+        },
+        {
+          "ordinal": 156,
+          "phase": "opportunity_upsert",
+          "clientMs": 108.7622
+        },
+        {
+          "ordinal": 157,
+          "phase": "opportunity_upsert",
+          "clientMs": 108.0993
+        },
+        {
+          "ordinal": 158,
+          "phase": "opportunity_upsert",
+          "clientMs": 101.1988
+        },
+        {
+          "ordinal": 159,
+          "phase": "opportunity_upsert",
+          "clientMs": 110.4626
+        },
+        {
+          "ordinal": 160,
+          "phase": "opportunity_upsert",
+          "clientMs": 104.8419
+        },
+        {
+          "ordinal": 161,
+          "phase": "opportunity_upsert",
+          "clientMs": 107.3151
+        },
+        {
+          "ordinal": 162,
+          "phase": "opportunity_upsert",
+          "clientMs": 103.2589
+        },
+        {
+          "ordinal": 163,
+          "phase": "native",
+          "clientMs": 119.20450000000001
+        },
+        {
+          "ordinal": 164,
+          "phase": "candidates",
+          "clientMs": 145.8547
+        },
+        {
+          "ordinal": 165,
+          "phase": "prior_evidence",
+          "clientMs": 123.3157
+        },
+        {
+          "ordinal": 166,
+          "phase": "opportunity_upsert",
+          "clientMs": 101.0173
+        },
+        {
+          "ordinal": 167,
+          "phase": "opportunity_upsert",
+          "clientMs": 99.6012
+        },
+        {
+          "ordinal": 168,
+          "phase": "opportunity_upsert",
+          "clientMs": 101.6045
+        },
+        {
+          "ordinal": 169,
+          "phase": "opportunity_upsert",
+          "clientMs": 101.7483
+        },
+        {
+          "ordinal": 170,
+          "phase": "opportunity_upsert",
+          "clientMs": 109.0937
+        },
+        {
+          "ordinal": 171,
+          "phase": "opportunity_upsert",
+          "clientMs": 100.3943
+        },
+        {
+          "ordinal": 172,
+          "phase": "opportunity_upsert",
+          "clientMs": 114.3996
+        },
+        {
+          "ordinal": 173,
+          "phase": "opportunity_upsert",
+          "clientMs": 100.1673
+        },
+        {
+          "ordinal": 174,
+          "phase": "opportunity_upsert",
+          "clientMs": 117.3863
+        },
+        {
+          "ordinal": 175,
+          "phase": "opportunity_upsert",
+          "clientMs": 104.41839999999999
+        },
+        {
+          "ordinal": 176,
+          "phase": "notification",
+          "clientMs": 98.15010000000001
+        },
+        {
+          "ordinal": 177,
+          "phase": "opportunity_upsert",
+          "clientMs": 106.9839
+        },
+        {
+          "ordinal": 178,
+          "phase": "candidates",
+          "clientMs": 106.0713
+        },
+        {
+          "ordinal": 179,
+          "phase": "opportunity_upsert",
+          "clientMs": 115.0997
+        },
+        {
+          "ordinal": 180,
+          "phase": "opportunity_upsert",
+          "clientMs": 114.6074
+        },
+        {
+          "ordinal": 181,
+          "phase": "opportunity_upsert",
+          "clientMs": 106.96650000000001
+        },
+        {
+          "ordinal": 182,
+          "phase": "opportunity_upsert",
+          "clientMs": 106.0662
+        },
+        {
+          "ordinal": 183,
+          "phase": "native",
+          "clientMs": 113.7135
+        },
+        {
+          "ordinal": 184,
+          "phase": "native",
+          "clientMs": 108.9556
+        },
+        {
+          "ordinal": 185,
+          "phase": "native",
+          "clientMs": 102.6277
+        },
+        {
+          "ordinal": 186,
+          "phase": "native",
+          "clientMs": 109.41
+        },
+        {
+          "ordinal": 187,
+          "phase": "native",
+          "clientMs": 107.4691
+        },
+        {
+          "ordinal": 188,
+          "phase": "native",
+          "clientMs": 106.2937
+        },
+        {
+          "ordinal": 189,
+          "phase": "native",
+          "clientMs": 98.9624
+        },
+        {
+          "ordinal": 190,
+          "phase": "native",
+          "clientMs": 100.19590000000001
+        },
+        {
+          "ordinal": 191,
+          "phase": "candidates",
+          "clientMs": 178.0035
+        },
+        {
+          "ordinal": 192,
+          "phase": "prior_evidence",
+          "clientMs": 106.977
+        },
+        {
+          "ordinal": 193,
+          "phase": "opportunity_upsert",
+          "clientMs": 105.74210000000001
+        },
+        {
+          "ordinal": 194,
+          "phase": "opportunity_upsert",
+          "clientMs": 104.7873
+        },
+        {
+          "ordinal": 195,
+          "phase": "candidates",
+          "clientMs": 139.0473
+        },
+        {
+          "ordinal": 196,
+          "phase": "native",
+          "clientMs": 110.1564
+        },
+        {
+          "ordinal": 197,
+          "phase": "native",
+          "clientMs": 153.3512
+        },
+        {
+          "ordinal": 198,
+          "phase": "definitions",
+          "clientMs": 115.7228
+        },
+        {
+          "ordinal": 199,
+          "phase": "candidates",
+          "clientMs": 107.5484
+        },
+        {
+          "ordinal": 200,
+          "phase": "candidates",
+          "clientMs": 129.3187
+        },
+        {
+          "ordinal": 201,
+          "phase": "native",
+          "clientMs": 105.382
+        },
+        {
+          "ordinal": 202,
+          "phase": "native",
+          "clientMs": 107.8789
+        },
+        {
+          "ordinal": 203,
+          "phase": "native",
+          "clientMs": 103.4731
+        },
+        {
+          "ordinal": 204,
+          "phase": "native",
+          "clientMs": 125.06139999999999
+        },
+        {
+          "ordinal": 205,
+          "phase": "native",
+          "clientMs": 130.9865
+        },
+        {
+          "ordinal": 206,
+          "phase": "native",
+          "clientMs": 99.6492
+        },
+        {
+          "ordinal": 207,
+          "phase": "native",
+          "clientMs": 109.9237
+        },
+        {
+          "ordinal": 208,
+          "phase": "native",
+          "clientMs": 123.1544
+        },
+        {
+          "ordinal": 209,
+          "phase": "candidates",
+          "clientMs": 114.46679999999999
+        },
+        {
+          "ordinal": 210,
+          "phase": "native",
+          "clientMs": 147.0849
+        },
+        {
+          "ordinal": 211,
+          "phase": "native",
+          "clientMs": 114.1138
+        },
+        {
+          "ordinal": 212,
+          "phase": "native",
+          "clientMs": 340.9523
+        },
+        {
+          "ordinal": 213,
+          "phase": "native",
+          "clientMs": 247.5752
+        },
+        {
+          "ordinal": 214,
+          "phase": "native",
+          "clientMs": 263.1185
+        },
+        {
+          "ordinal": 215,
+          "phase": "native",
+          "clientMs": 183.7964
+        },
+        {
+          "ordinal": 216,
+          "phase": "native",
+          "clientMs": 329.3107
+        },
+        {
+          "ordinal": 217,
+          "phase": "native",
+          "clientMs": 146.45250000000001
+        },
+        {
+          "ordinal": 218,
+          "phase": "candidates",
+          "clientMs": 132.1116
+        },
+        {
+          "ordinal": 219,
+          "phase": "prior_evidence",
+          "clientMs": 112.38130000000001
+        },
+        {
+          "ordinal": 220,
+          "phase": "opportunity_upsert",
+          "clientMs": 105.6004
+        },
+        {
+          "ordinal": 221,
+          "phase": "opportunity_upsert",
+          "clientMs": 111.0556
+        },
+        {
+          "ordinal": 222,
+          "phase": "candidates",
+          "clientMs": 111.23429999999999
+        },
+        {
+          "ordinal": 223,
+          "phase": "deactivate_and_stamp",
+          "clientMs": 108.14559999999999
+        },
+        {
+          "ordinal": 224,
+          "phase": "deactivate_and_stamp",
+          "clientMs": 109.416
+        },
+        {
+          "ordinal": 225,
+          "phase": "deactivate_and_stamp",
+          "clientMs": 99.29480000000001
+        },
+        {
+          "ordinal": 226,
+          "phase": "snapshot_age",
+          "clientMs": 108.63889999999999
+        }
+      ],
+      "timingScope": "Client operations include network and reader residence; outside time includes application, scheduling and uninstrumented transaction control. Not PostgreSQL CPU."
+    },
+    {
+      "logTimestamp": "2026-12-31T05:26:25.2110452+00:00",
+      "source": "worker",
+      "outcome": "committed",
+      "wallMs": 35836.311,
+      "acquisitionMs": 1037.4317,
+      "transactionMs": 34615.3963,
+      "commandCount": 226,
+      "clientCommandMs": 34503.62709999999,
+      "outsideClientCommandsMs": 295.2522000000099,
+      "snapshotAgeBeforeCommitSeconds": 34.387356,
+      "commandsTruncated": false,
+      "commands": [
+        {
+          "ordinal": 1,
+          "phase": "admission",
+          "clientMs": 183.4543
+        },
+        {
+          "ordinal": 2,
+          "phase": "admission",
+          "clientMs": 109.86540000000001
+        },
+        {
+          "ordinal": 3,
+          "phase": "needs",
+          "clientMs": 485.4907
+        },
+        {
+          "ordinal": 4,
+          "phase": "category_tree",
+          "clientMs": 101.95849999999999
+        },
+        {
+          "ordinal": 5,
+          "phase": "native",
+          "clientMs": 120.0052
+        },
+        {
+          "ordinal": 6,
+          "phase": "native",
+          "clientMs": 198.034
+        },
+        {
+          "ordinal": 7,
+          "phase": "definitions",
+          "clientMs": 112.91
+        },
+        {
+          "ordinal": 8,
+          "phase": "candidates",
+          "clientMs": 156.3295
+        },
+        {
+          "ordinal": 9,
+          "phase": "geography",
+          "clientMs": 105.7981
+        },
+        {
+          "ordinal": 10,
+          "phase": "candidates",
+          "clientMs": 117.747
+        },
+        {
+          "ordinal": 11,
+          "phase": "geography",
+          "clientMs": 99.5706
+        },
+        {
+          "ordinal": 12,
+          "phase": "opportunity_upsert",
+          "clientMs": 130.679
+        },
+        {
+          "ordinal": 13,
+          "phase": "opportunity_upsert",
+          "clientMs": 100.8631
+        },
+        {
+          "ordinal": 14,
+          "phase": "opportunity_upsert",
+          "clientMs": 102.2026
+        },
+        {
+          "ordinal": 15,
+          "phase": "native",
+          "clientMs": 116.56320000000001
+        },
+        {
+          "ordinal": 16,
+          "phase": "native",
+          "clientMs": 110.2909
+        },
+        {
+          "ordinal": 17,
+          "phase": "candidates",
+          "clientMs": 239.9037
+        },
+        {
+          "ordinal": 18,
+          "phase": "prior_evidence",
+          "clientMs": 110.67649999999999
+        },
+        {
+          "ordinal": 19,
+          "phase": "opportunity_upsert",
+          "clientMs": 105.5359
+        },
+        {
+          "ordinal": 20,
+          "phase": "notification",
+          "clientMs": 106.37190000000001
+        },
+        {
+          "ordinal": 21,
+          "phase": "notification",
+          "clientMs": 102.0244
+        },
+        {
+          "ordinal": 22,
+          "phase": "opportunity_upsert",
+          "clientMs": 100.0111
+        },
+        {
+          "ordinal": 23,
+          "phase": "notification",
+          "clientMs": 99.47689999999999
+        },
+        {
+          "ordinal": 24,
+          "phase": "opportunity_upsert",
+          "clientMs": 100.2561
+        },
+        {
+          "ordinal": 25,
+          "phase": "notification",
+          "clientMs": 98.047
+        },
+        {
+          "ordinal": 26,
+          "phase": "opportunity_upsert",
+          "clientMs": 101.9769
+        },
+        {
+          "ordinal": 27,
+          "phase": "notification",
+          "clientMs": 98.98410000000001
+        },
+        {
+          "ordinal": 28,
+          "phase": "opportunity_upsert",
+          "clientMs": 100.2742
+        },
+        {
+          "ordinal": 29,
+          "phase": "notification",
+          "clientMs": 100.2011
+        },
+        {
+          "ordinal": 30,
+          "phase": "opportunity_upsert",
+          "clientMs": 101.1716
+        },
+        {
+          "ordinal": 31,
+          "phase": "notification",
+          "clientMs": 110.16040000000001
+        },
+        {
+          "ordinal": 32,
+          "phase": "opportunity_upsert",
+          "clientMs": 100.5972
+        },
+        {
+          "ordinal": 33,
+          "phase": "notification",
+          "clientMs": 98.2362
+        },
+        {
+          "ordinal": 34,
+          "phase": "opportunity_upsert",
+          "clientMs": 99.3896
+        },
+        {
+          "ordinal": 35,
+          "phase": "notification",
+          "clientMs": 99.4701
+        },
+        {
+          "ordinal": 36,
+          "phase": "opportunity_upsert",
+          "clientMs": 100.5596
+        },
+        {
+          "ordinal": 37,
+          "phase": "notification",
+          "clientMs": 101.7238
+        },
+        {
+          "ordinal": 38,
+          "phase": "opportunity_upsert",
+          "clientMs": 110.4883
+        },
+        {
+          "ordinal": 39,
+          "phase": "notification",
+          "clientMs": 103.64810000000001
+        },
+        {
+          "ordinal": 40,
+          "phase": "opportunity_upsert",
+          "clientMs": 101.3362
+        },
+        {
+          "ordinal": 41,
+          "phase": "notification",
+          "clientMs": 101.65820000000001
+        },
+        {
+          "ordinal": 42,
+          "phase": "opportunity_upsert",
+          "clientMs": 103.1759
+        },
+        {
+          "ordinal": 43,
+          "phase": "notification",
+          "clientMs": 103.1422
+        },
+        {
+          "ordinal": 44,
+          "phase": "opportunity_upsert",
+          "clientMs": 108.5761
+        },
+        {
+          "ordinal": 45,
+          "phase": "notification",
+          "clientMs": 106.1463
+        },
+        {
+          "ordinal": 46,
+          "phase": "opportunity_upsert",
+          "clientMs": 107.2632
+        },
+        {
+          "ordinal": 47,
+          "phase": "notification",
+          "clientMs": 100.9551
+        },
+        {
+          "ordinal": 48,
+          "phase": "opportunity_upsert",
+          "clientMs": 100.98949999999999
+        },
+        {
+          "ordinal": 49,
+          "phase": "notification",
+          "clientMs": 98.496
+        },
+        {
+          "ordinal": 50,
+          "phase": "opportunity_upsert",
+          "clientMs": 101.00049999999999
+        },
+        {
+          "ordinal": 51,
+          "phase": "notification",
+          "clientMs": 104.407
+        },
+        {
+          "ordinal": 52,
+          "phase": "opportunity_upsert",
+          "clientMs": 104.04289999999999
+        },
+        {
+          "ordinal": 53,
+          "phase": "notification",
+          "clientMs": 100.13289999999999
+        },
+        {
+          "ordinal": 54,
+          "phase": "opportunity_upsert",
+          "clientMs": 101.8791
+        },
+        {
+          "ordinal": 55,
+          "phase": "notification",
+          "clientMs": 101.2326
+        },
+        {
+          "ordinal": 56,
+          "phase": "opportunity_upsert",
+          "clientMs": 101.16590000000001
+        },
+        {
+          "ordinal": 57,
+          "phase": "notification",
+          "clientMs": 100.3218
+        },
+        {
+          "ordinal": 58,
+          "phase": "opportunity_upsert",
+          "clientMs": 100.5046
+        },
+        {
+          "ordinal": 59,
+          "phase": "notification",
+          "clientMs": 99.06710000000001
+        },
+        {
+          "ordinal": 60,
+          "phase": "opportunity_upsert",
+          "clientMs": 105.29339999999999
+        },
+        {
+          "ordinal": 61,
+          "phase": "notification",
+          "clientMs": 102.0091
+        },
+        {
+          "ordinal": 62,
+          "phase": "opportunity_upsert",
+          "clientMs": 103.0273
+        },
+        {
+          "ordinal": 63,
+          "phase": "notification",
+          "clientMs": 111.5788
+        },
+        {
+          "ordinal": 64,
+          "phase": "native",
+          "clientMs": 106.14179999999999
+        },
+        {
+          "ordinal": 65,
+          "phase": "candidates",
+          "clientMs": 767.9623
+        },
+        {
+          "ordinal": 66,
+          "phase": "prior_evidence",
+          "clientMs": 107.9425
+        },
+        {
+          "ordinal": 67,
+          "phase": "opportunity_upsert",
+          "clientMs": 107.4881
+        },
+        {
+          "ordinal": 68,
+          "phase": "notification",
+          "clientMs": 104.6962
+        },
+        {
+          "ordinal": 69,
+          "phase": "opportunity_upsert",
+          "clientMs": 483.1236
+        },
+        {
+          "ordinal": 70,
+          "phase": "notification",
+          "clientMs": 470.0127
+        },
+        {
+          "ordinal": 71,
+          "phase": "native",
+          "clientMs": 1466.6052
+        },
+        {
+          "ordinal": 72,
+          "phase": "native",
+          "clientMs": 129.2738
+        },
+        {
+          "ordinal": 73,
+          "phase": "definitions",
+          "clientMs": 190.6599
+        },
+        {
+          "ordinal": 74,
+          "phase": "candidates",
+          "clientMs": 235.8792
+        },
+        {
+          "ordinal": 75,
+          "phase": "definitions",
+          "clientMs": 280.2094
+        },
+        {
+          "ordinal": 76,
+          "phase": "candidates",
+          "clientMs": 129.9647
+        },
+        {
+          "ordinal": 77,
+          "phase": "native",
+          "clientMs": 233.8835
+        },
+        {
+          "ordinal": 78,
+          "phase": "candidates",
+          "clientMs": 855.873
+        },
+        {
+          "ordinal": 79,
+          "phase": "geography",
+          "clientMs": 109.9309
+        },
+        {
+          "ordinal": 80,
+          "phase": "prior_evidence",
+          "clientMs": 222.2913
+        },
+        {
+          "ordinal": 81,
+          "phase": "opportunity_upsert",
+          "clientMs": 111.5685
+        },
+        {
+          "ordinal": 82,
+          "phase": "opportunity_upsert",
+          "clientMs": 103.4766
+        },
+        {
+          "ordinal": 83,
+          "phase": "opportunity_upsert",
+          "clientMs": 107.5986
+        },
+        {
+          "ordinal": 84,
+          "phase": "opportunity_upsert",
+          "clientMs": 102.84020000000001
+        },
+        {
+          "ordinal": 85,
+          "phase": "opportunity_upsert",
+          "clientMs": 106.6973
+        },
+        {
+          "ordinal": 86,
+          "phase": "opportunity_upsert",
+          "clientMs": 127.4625
+        },
+        {
+          "ordinal": 87,
+          "phase": "native",
+          "clientMs": 300.03999999999996
+        },
+        {
+          "ordinal": 88,
+          "phase": "native",
+          "clientMs": 118.0258
+        },
+        {
+          "ordinal": 89,
+          "phase": "candidates",
+          "clientMs": 326.90360000000004
+        },
+        {
+          "ordinal": 90,
+          "phase": "opportunity_upsert",
+          "clientMs": 112.441
+        },
+        {
+          "ordinal": 91,
+          "phase": "opportunity_upsert",
+          "clientMs": 121.3539
+        },
+        {
+          "ordinal": 92,
+          "phase": "native",
+          "clientMs": 228.9584
+        },
+        {
+          "ordinal": 93,
+          "phase": "candidates",
+          "clientMs": 237.5419
+        },
+        {
+          "ordinal": 94,
+          "phase": "candidates",
+          "clientMs": 114.0588
+        },
+        {
+          "ordinal": 95,
+          "phase": "opportunity_upsert",
+          "clientMs": 107.4311
+        },
+        {
+          "ordinal": 96,
+          "phase": "opportunity_upsert",
+          "clientMs": 110.3943
+        },
+        {
+          "ordinal": 97,
+          "phase": "opportunity_upsert",
+          "clientMs": 103.27980000000001
+        },
+        {
+          "ordinal": 98,
+          "phase": "native",
+          "clientMs": 228.3222
+        },
+        {
+          "ordinal": 99,
+          "phase": "candidates",
+          "clientMs": 132.0342
+        },
+        {
+          "ordinal": 100,
+          "phase": "opportunity_upsert",
+          "clientMs": 132.9864
+        },
+        {
+          "ordinal": 101,
+          "phase": "opportunity_upsert",
+          "clientMs": 102.4304
+        },
+        {
+          "ordinal": 102,
+          "phase": "opportunity_upsert",
+          "clientMs": 100.9999
+        },
+        {
+          "ordinal": 103,
+          "phase": "native",
+          "clientMs": 202.7629
+        },
+        {
+          "ordinal": 104,
+          "phase": "native",
+          "clientMs": 118.708
+        },
+        {
+          "ordinal": 105,
+          "phase": "native",
+          "clientMs": 106.5419
+        },
+        {
+          "ordinal": 106,
+          "phase": "native",
+          "clientMs": 99.0807
+        },
+        {
+          "ordinal": 107,
+          "phase": "native",
+          "clientMs": 98.04469999999999
+        },
+        {
+          "ordinal": 108,
+          "phase": "native",
+          "clientMs": 99.7808
+        },
+        {
+          "ordinal": 109,
+          "phase": "native",
+          "clientMs": 101.5048
+        },
+        {
+          "ordinal": 110,
+          "phase": "native",
+          "clientMs": 99.6938
+        },
+        {
+          "ordinal": 111,
+          "phase": "native",
+          "clientMs": 104.6959
+        },
+        {
+          "ordinal": 112,
+          "phase": "definitions",
+          "clientMs": 105.9254
+        },
+        {
+          "ordinal": 113,
+          "phase": "candidates",
+          "clientMs": 111.7576
+        },
+        {
+          "ordinal": 114,
+          "phase": "geography",
+          "clientMs": 101.1334
+        },
+        {
+          "ordinal": 115,
+          "phase": "prior_evidence",
+          "clientMs": 110.95280000000001
+        },
+        {
+          "ordinal": 116,
+          "phase": "opportunity_upsert",
+          "clientMs": 130.2411
+        },
+        {
+          "ordinal": 117,
+          "phase": "notification",
+          "clientMs": 107.6742
+        },
+        {
+          "ordinal": 118,
+          "phase": "opportunity_upsert",
+          "clientMs": 111.4846
+        },
+        {
+          "ordinal": 119,
+          "phase": "notification",
+          "clientMs": 98.6216
+        },
+        {
+          "ordinal": 120,
+          "phase": "definitions",
+          "clientMs": 106.6883
+        },
+        {
+          "ordinal": 121,
+          "phase": "candidates",
+          "clientMs": 107.72579999999999
+        },
+        {
+          "ordinal": 122,
+          "phase": "native",
+          "clientMs": 207.1829
+        },
+        {
+          "ordinal": 123,
+          "phase": "candidates",
+          "clientMs": 222.6331
+        },
+        {
+          "ordinal": 124,
+          "phase": "prior_evidence",
+          "clientMs": 200.0454
+        },
+        {
+          "ordinal": 125,
+          "phase": "opportunity_upsert",
+          "clientMs": 106.3965
+        },
+        {
+          "ordinal": 126,
+          "phase": "notification",
+          "clientMs": 100.74279999999999
+        },
+        {
+          "ordinal": 127,
+          "phase": "opportunity_upsert",
+          "clientMs": 111.0787
+        },
+        {
+          "ordinal": 128,
+          "phase": "notification",
+          "clientMs": 98.0809
+        },
+        {
+          "ordinal": 129,
+          "phase": "opportunity_upsert",
+          "clientMs": 101.6957
+        },
+        {
+          "ordinal": 130,
+          "phase": "notification",
+          "clientMs": 204.1123
+        },
+        {
+          "ordinal": 131,
+          "phase": "opportunity_upsert",
+          "clientMs": 101.2094
+        },
+        {
+          "ordinal": 132,
+          "phase": "notification",
+          "clientMs": 102.5929
+        },
+        {
+          "ordinal": 133,
+          "phase": "opportunity_upsert",
+          "clientMs": 101.7546
+        },
+        {
+          "ordinal": 134,
+          "phase": "notification",
+          "clientMs": 100.5819
+        },
+        {
+          "ordinal": 135,
+          "phase": "opportunity_upsert",
+          "clientMs": 104.6428
+        },
+        {
+          "ordinal": 136,
+          "phase": "notification",
+          "clientMs": 98.2987
+        },
+        {
+          "ordinal": 137,
+          "phase": "opportunity_upsert",
+          "clientMs": 106.89750000000001
+        },
+        {
+          "ordinal": 138,
+          "phase": "notification",
+          "clientMs": 101.40480000000001
+        },
+        {
+          "ordinal": 139,
+          "phase": "opportunity_upsert",
+          "clientMs": 105.51820000000001
+        },
+        {
+          "ordinal": 140,
+          "phase": "notification",
+          "clientMs": 100.49619999999999
+        },
+        {
+          "ordinal": 141,
+          "phase": "opportunity_upsert",
+          "clientMs": 110.4361
+        },
+        {
+          "ordinal": 142,
+          "phase": "notification",
+          "clientMs": 104.207
+        },
+        {
+          "ordinal": 143,
+          "phase": "opportunity_upsert",
+          "clientMs": 105.67410000000001
+        },
+        {
+          "ordinal": 144,
+          "phase": "notification",
+          "clientMs": 103.6694
+        },
+        {
+          "ordinal": 145,
+          "phase": "candidates",
+          "clientMs": 130.73489999999998
+        },
+        {
+          "ordinal": 146,
+          "phase": "native",
+          "clientMs": 112.2401
+        },
+        {
+          "ordinal": 147,
+          "phase": "candidates",
+          "clientMs": 576.9238
+        },
+        {
+          "ordinal": 148,
+          "phase": "prior_evidence",
+          "clientMs": 239.66039999999998
+        },
+        {
+          "ordinal": 149,
+          "phase": "opportunity_upsert",
+          "clientMs": 130.8096
+        },
+        {
+          "ordinal": 150,
+          "phase": "opportunity_upsert",
+          "clientMs": 111.9806
+        },
+        {
+          "ordinal": 151,
+          "phase": "opportunity_upsert",
+          "clientMs": 99.9023
+        },
+        {
+          "ordinal": 152,
+          "phase": "opportunity_upsert",
+          "clientMs": 108.76950000000001
+        },
+        {
+          "ordinal": 153,
+          "phase": "opportunity_upsert",
+          "clientMs": 121.1898
+        },
+        {
+          "ordinal": 154,
+          "phase": "opportunity_upsert",
+          "clientMs": 109.21640000000001
+        },
+        {
+          "ordinal": 155,
+          "phase": "opportunity_upsert",
+          "clientMs": 114.5519
+        },
+        {
+          "ordinal": 156,
+          "phase": "opportunity_upsert",
+          "clientMs": 327.6864
+        },
+        {
+          "ordinal": 157,
+          "phase": "opportunity_upsert",
+          "clientMs": 103.4879
+        },
+        {
+          "ordinal": 158,
+          "phase": "opportunity_upsert",
+          "clientMs": 105.61529999999999
+        },
+        {
+          "ordinal": 159,
+          "phase": "opportunity_upsert",
+          "clientMs": 103.17360000000001
+        },
+        {
+          "ordinal": 160,
+          "phase": "opportunity_upsert",
+          "clientMs": 103.1983
+        },
+        {
+          "ordinal": 161,
+          "phase": "opportunity_upsert",
+          "clientMs": 104.53949999999999
+        },
+        {
+          "ordinal": 162,
+          "phase": "opportunity_upsert",
+          "clientMs": 103.7208
+        },
+        {
+          "ordinal": 163,
+          "phase": "native",
+          "clientMs": 105.71719999999999
+        },
+        {
+          "ordinal": 164,
+          "phase": "candidates",
+          "clientMs": 236.9684
+        },
+        {
+          "ordinal": 165,
+          "phase": "prior_evidence",
+          "clientMs": 237.46519999999998
+        },
+        {
+          "ordinal": 166,
+          "phase": "opportunity_upsert",
+          "clientMs": 100.5964
+        },
+        {
+          "ordinal": 167,
+          "phase": "opportunity_upsert",
+          "clientMs": 170.5884
+        },
+        {
+          "ordinal": 168,
+          "phase": "opportunity_upsert",
+          "clientMs": 108.8267
+        },
+        {
+          "ordinal": 169,
+          "phase": "opportunity_upsert",
+          "clientMs": 102.00049999999999
+        },
+        {
+          "ordinal": 170,
+          "phase": "opportunity_upsert",
+          "clientMs": 119.864
+        },
+        {
+          "ordinal": 171,
+          "phase": "opportunity_upsert",
+          "clientMs": 118.6943
+        },
+        {
+          "ordinal": 172,
+          "phase": "opportunity_upsert",
+          "clientMs": 195.7722
+        },
+        {
+          "ordinal": 173,
+          "phase": "opportunity_upsert",
+          "clientMs": 119.8054
+        },
+        {
+          "ordinal": 174,
+          "phase": "opportunity_upsert",
+          "clientMs": 105.033
+        },
+        {
+          "ordinal": 175,
+          "phase": "opportunity_upsert",
+          "clientMs": 105.842
+        },
+        {
+          "ordinal": 176,
+          "phase": "notification",
+          "clientMs": 112.3156
+        },
+        {
+          "ordinal": 177,
+          "phase": "opportunity_upsert",
+          "clientMs": 121.6839
+        },
+        {
+          "ordinal": 178,
+          "phase": "candidates",
+          "clientMs": 224.14249999999998
+        },
+        {
+          "ordinal": 179,
+          "phase": "opportunity_upsert",
+          "clientMs": 239.2908
+        },
+        {
+          "ordinal": 180,
+          "phase": "opportunity_upsert",
+          "clientMs": 147.9726
+        },
+        {
+          "ordinal": 181,
+          "phase": "opportunity_upsert",
+          "clientMs": 171.1885
+        },
+        {
+          "ordinal": 182,
+          "phase": "opportunity_upsert",
+          "clientMs": 104.74690000000001
+        },
+        {
+          "ordinal": 183,
+          "phase": "native",
+          "clientMs": 138.74349999999998
+        },
+        {
+          "ordinal": 184,
+          "phase": "native",
+          "clientMs": 133.2197
+        },
+        {
+          "ordinal": 185,
+          "phase": "native",
+          "clientMs": 116.32679999999999
+        },
+        {
+          "ordinal": 186,
+          "phase": "native",
+          "clientMs": 102.7502
+        },
+        {
+          "ordinal": 187,
+          "phase": "native",
+          "clientMs": 118.8266
+        },
+        {
+          "ordinal": 188,
+          "phase": "native",
+          "clientMs": 102.87060000000001
+        },
+        {
+          "ordinal": 189,
+          "phase": "native",
+          "clientMs": 108.4207
+        },
+        {
+          "ordinal": 190,
+          "phase": "native",
+          "clientMs": 101.3378
+        },
+        {
+          "ordinal": 191,
+          "phase": "candidates",
+          "clientMs": 111.9239
+        },
+        {
+          "ordinal": 192,
+          "phase": "prior_evidence",
+          "clientMs": 100.3218
+        },
+        {
+          "ordinal": 193,
+          "phase": "opportunity_upsert",
+          "clientMs": 104.68679999999999
+        },
+        {
+          "ordinal": 194,
+          "phase": "opportunity_upsert",
+          "clientMs": 135.6058
+        },
+        {
+          "ordinal": 195,
+          "phase": "candidates",
+          "clientMs": 119.1363
+        },
+        {
+          "ordinal": 196,
+          "phase": "native",
+          "clientMs": 104.4099
+        },
+        {
+          "ordinal": 197,
+          "phase": "native",
+          "clientMs": 123.601
+        },
+        {
+          "ordinal": 198,
+          "phase": "definitions",
+          "clientMs": 135.542
+        },
+        {
+          "ordinal": 199,
+          "phase": "candidates",
+          "clientMs": 111.09769999999999
+        },
+        {
+          "ordinal": 200,
+          "phase": "candidates",
+          "clientMs": 209.4447
+        },
+        {
+          "ordinal": 201,
+          "phase": "native",
+          "clientMs": 108.6158
+        },
+        {
+          "ordinal": 202,
+          "phase": "native",
+          "clientMs": 104.2743
+        },
+        {
+          "ordinal": 203,
+          "phase": "native",
+          "clientMs": 100.68820000000001
+        },
+        {
+          "ordinal": 204,
+          "phase": "native",
+          "clientMs": 124.9859
+        },
+        {
+          "ordinal": 205,
+          "phase": "native",
+          "clientMs": 107.5029
+        },
+        {
+          "ordinal": 206,
+          "phase": "native",
+          "clientMs": 109.9661
+        },
+        {
+          "ordinal": 207,
+          "phase": "native",
+          "clientMs": 116.7138
+        },
+        {
+          "ordinal": 208,
+          "phase": "native",
+          "clientMs": 105.05069999999999
+        },
+        {
+          "ordinal": 209,
+          "phase": "candidates",
+          "clientMs": 147.3443
+        },
+        {
+          "ordinal": 210,
+          "phase": "native",
+          "clientMs": 135.20190000000002
+        },
+        {
+          "ordinal": 211,
+          "phase": "native",
+          "clientMs": 264.7062
+        },
+        {
+          "ordinal": 212,
+          "phase": "native",
+          "clientMs": 114.1399
+        },
+        {
+          "ordinal": 213,
+          "phase": "native",
+          "clientMs": 339.5672
+        },
+        {
+          "ordinal": 214,
+          "phase": "native",
+          "clientMs": 729.038
+        },
+        {
+          "ordinal": 215,
+          "phase": "native",
+          "clientMs": 561.9891
+        },
+        {
+          "ordinal": 216,
+          "phase": "native",
+          "clientMs": 277.2968
+        },
+        {
+          "ordinal": 217,
+          "phase": "native",
+          "clientMs": 123.23299999999999
+        },
+        {
+          "ordinal": 218,
+          "phase": "candidates",
+          "clientMs": 318.361
+        },
+        {
+          "ordinal": 219,
+          "phase": "prior_evidence",
+          "clientMs": 241.75050000000002
+        },
+        {
+          "ordinal": 220,
+          "phase": "opportunity_upsert",
+          "clientMs": 113.1587
+        },
+        {
+          "ordinal": 221,
+          "phase": "opportunity_upsert",
+          "clientMs": 213.0916
+        },
+        {
+          "ordinal": 222,
+          "phase": "candidates",
+          "clientMs": 142.0935
+        },
+        {
+          "ordinal": 223,
+          "phase": "deactivate_and_stamp",
+          "clientMs": 136.4281
+        },
+        {
+          "ordinal": 224,
+          "phase": "deactivate_and_stamp",
+          "clientMs": 124.2128
+        },
+        {
+          "ordinal": 225,
+          "phase": "deactivate_and_stamp",
+          "clientMs": 120.5732
+        },
+        {
+          "ordinal": 226,
+          "phase": "snapshot_age",
+          "clientMs": 119.96
+        }
+      ],
+      "timingScope": "Client operations include network and reader residence; outside time includes application, scheduling and uninstrumented transaction control. Not PostgreSQL CPU."
+    },
+    {
+      "logTimestamp": "2026-12-31T05:27:28.9962696+00:00",
+      "source": "worker",
+      "outcome": "committed",
+      "wallMs": 39612.5255,
+      "acquisitionMs": 991.1897,
+      "transactionMs": 38512.478,
+      "commandCount": 226,
+      "clientCommandMs": 38253.196100000016,
+      "outsideClientCommandsMs": 368.13969999998517,
+      "snapshotAgeBeforeCommitSeconds": 38.265552,
+      "commandsTruncated": false,
+      "commands": [
+        {
+          "ordinal": 1,
+          "phase": "admission",
+          "clientMs": 108.7837
+        },
+        {
+          "ordinal": 2,
+          "phase": "admission",
+          "clientMs": 107.8295
+        },
+        {
+          "ordinal": 3,
+          "phase": "needs",
+          "clientMs": 343.5462
+        },
+        {
+          "ordinal": 4,
+          "phase": "category_tree",
+          "clientMs": 104.2609
+        },
+        {
+          "ordinal": 5,
+          "phase": "native",
+          "clientMs": 120.72489999999999
+        },
+        {
+          "ordinal": 6,
+          "phase": "native",
+          "clientMs": 159.2797
+        },
+        {
+          "ordinal": 7,
+          "phase": "definitions",
+          "clientMs": 127.27720000000001
+        },
+        {
+          "ordinal": 8,
+          "phase": "candidates",
+          "clientMs": 168.4202
+        },
+        {
+          "ordinal": 9,
+          "phase": "geography",
+          "clientMs": 113.5923
+        },
+        {
+          "ordinal": 10,
+          "phase": "candidates",
+          "clientMs": 116.4174
+        },
+        {
+          "ordinal": 11,
+          "phase": "geography",
+          "clientMs": 120.57270000000001
+        },
+        {
+          "ordinal": 12,
+          "phase": "opportunity_upsert",
+          "clientMs": 139.96620000000001
+        },
+        {
+          "ordinal": 13,
+          "phase": "opportunity_upsert",
+          "clientMs": 113.4845
+        },
+        {
+          "ordinal": 14,
+          "phase": "opportunity_upsert",
+          "clientMs": 115.37780000000001
+        },
+        {
+          "ordinal": 15,
+          "phase": "native",
+          "clientMs": 136.8732
+        },
+        {
+          "ordinal": 16,
+          "phase": "native",
+          "clientMs": 116.7038
+        },
+        {
+          "ordinal": 17,
+          "phase": "candidates",
+          "clientMs": 286.8292
+        },
+        {
+          "ordinal": 18,
+          "phase": "prior_evidence",
+          "clientMs": 115.2008
+        },
+        {
+          "ordinal": 19,
+          "phase": "opportunity_upsert",
+          "clientMs": 115.4281
+        },
+        {
+          "ordinal": 20,
+          "phase": "notification",
+          "clientMs": 115.6255
+        },
+        {
+          "ordinal": 21,
+          "phase": "notification",
+          "clientMs": 106.8013
+        },
+        {
+          "ordinal": 22,
+          "phase": "opportunity_upsert",
+          "clientMs": 118.94069999999999
+        },
+        {
+          "ordinal": 23,
+          "phase": "notification",
+          "clientMs": 109.5274
+        },
+        {
+          "ordinal": 24,
+          "phase": "opportunity_upsert",
+          "clientMs": 100.7671
+        },
+        {
+          "ordinal": 25,
+          "phase": "notification",
+          "clientMs": 107.9602
+        },
+        {
+          "ordinal": 26,
+          "phase": "opportunity_upsert",
+          "clientMs": 102.51929999999999
+        },
+        {
+          "ordinal": 27,
+          "phase": "notification",
+          "clientMs": 117.81450000000001
+        },
+        {
+          "ordinal": 28,
+          "phase": "opportunity_upsert",
+          "clientMs": 114.2092
+        },
+        {
+          "ordinal": 29,
+          "phase": "notification",
+          "clientMs": 107.9333
+        },
+        {
+          "ordinal": 30,
+          "phase": "opportunity_upsert",
+          "clientMs": 104.5671
+        },
+        {
+          "ordinal": 31,
+          "phase": "notification",
+          "clientMs": 143.3457
+        },
+        {
+          "ordinal": 32,
+          "phase": "opportunity_upsert",
+          "clientMs": 116.9032
+        },
+        {
+          "ordinal": 33,
+          "phase": "notification",
+          "clientMs": 108.3051
+        },
+        {
+          "ordinal": 34,
+          "phase": "opportunity_upsert",
+          "clientMs": 104.7132
+        },
+        {
+          "ordinal": 35,
+          "phase": "notification",
+          "clientMs": 135.6712
+        },
+        {
+          "ordinal": 36,
+          "phase": "opportunity_upsert",
+          "clientMs": 107.58330000000001
+        },
+        {
+          "ordinal": 37,
+          "phase": "notification",
+          "clientMs": 97.8054
+        },
+        {
+          "ordinal": 38,
+          "phase": "opportunity_upsert",
+          "clientMs": 114.80160000000001
+        },
+        {
+          "ordinal": 39,
+          "phase": "notification",
+          "clientMs": 115.34790000000001
+        },
+        {
+          "ordinal": 40,
+          "phase": "opportunity_upsert",
+          "clientMs": 109.2315
+        },
+        {
+          "ordinal": 41,
+          "phase": "notification",
+          "clientMs": 101.2436
+        },
+        {
+          "ordinal": 42,
+          "phase": "opportunity_upsert",
+          "clientMs": 101.01939999999999
+        },
+        {
+          "ordinal": 43,
+          "phase": "notification",
+          "clientMs": 100.6214
+        },
+        {
+          "ordinal": 44,
+          "phase": "opportunity_upsert",
+          "clientMs": 104.2447
+        },
+        {
+          "ordinal": 45,
+          "phase": "notification",
+          "clientMs": 108.2536
+        },
+        {
+          "ordinal": 46,
+          "phase": "opportunity_upsert",
+          "clientMs": 109.3731
+        },
+        {
+          "ordinal": 47,
+          "phase": "notification",
+          "clientMs": 97.4082
+        },
+        {
+          "ordinal": 48,
+          "phase": "opportunity_upsert",
+          "clientMs": 107.92599999999999
+        },
+        {
+          "ordinal": 49,
+          "phase": "notification",
+          "clientMs": 108.0512
+        },
+        {
+          "ordinal": 50,
+          "phase": "opportunity_upsert",
+          "clientMs": 113.35860000000001
+        },
+        {
+          "ordinal": 51,
+          "phase": "notification",
+          "clientMs": 105.9383
+        },
+        {
+          "ordinal": 52,
+          "phase": "opportunity_upsert",
+          "clientMs": 113.334
+        },
+        {
+          "ordinal": 53,
+          "phase": "notification",
+          "clientMs": 108.9944
+        },
+        {
+          "ordinal": 54,
+          "phase": "opportunity_upsert",
+          "clientMs": 122.25919999999999
+        },
+        {
+          "ordinal": 55,
+          "phase": "notification",
+          "clientMs": 100.9974
+        },
+        {
+          "ordinal": 56,
+          "phase": "opportunity_upsert",
+          "clientMs": 105.4112
+        },
+        {
+          "ordinal": 57,
+          "phase": "notification",
+          "clientMs": 109.2764
+        },
+        {
+          "ordinal": 58,
+          "phase": "opportunity_upsert",
+          "clientMs": 102.9317
+        },
+        {
+          "ordinal": 59,
+          "phase": "notification",
+          "clientMs": 112.4999
+        },
+        {
+          "ordinal": 60,
+          "phase": "opportunity_upsert",
+          "clientMs": 114.5254
+        },
+        {
+          "ordinal": 61,
+          "phase": "notification",
+          "clientMs": 112.34819999999999
+        },
+        {
+          "ordinal": 62,
+          "phase": "opportunity_upsert",
+          "clientMs": 106.7477
+        },
+        {
+          "ordinal": 63,
+          "phase": "notification",
+          "clientMs": 105.8927
+        },
+        {
+          "ordinal": 64,
+          "phase": "native",
+          "clientMs": 118.9447
+        },
+        {
+          "ordinal": 65,
+          "phase": "candidates",
+          "clientMs": 570.473
+        },
+        {
+          "ordinal": 66,
+          "phase": "prior_evidence",
+          "clientMs": 100.53819999999999
+        },
+        {
+          "ordinal": 67,
+          "phase": "opportunity_upsert",
+          "clientMs": 100.8385
+        },
+        {
+          "ordinal": 68,
+          "phase": "notification",
+          "clientMs": 100.845
+        },
+        {
+          "ordinal": 69,
+          "phase": "opportunity_upsert",
+          "clientMs": 107.8416
+        },
+        {
+          "ordinal": 70,
+          "phase": "notification",
+          "clientMs": 111.4976
+        },
+        {
+          "ordinal": 71,
+          "phase": "native",
+          "clientMs": 117.8177
+        },
+        {
+          "ordinal": 72,
+          "phase": "native",
+          "clientMs": 110.3255
+        },
+        {
+          "ordinal": 73,
+          "phase": "definitions",
+          "clientMs": 114.86449999999999
+        },
+        {
+          "ordinal": 74,
+          "phase": "candidates",
+          "clientMs": 153.3325
+        },
+        {
+          "ordinal": 75,
+          "phase": "definitions",
+          "clientMs": 110.39980000000001
+        },
+        {
+          "ordinal": 76,
+          "phase": "candidates",
+          "clientMs": 125.16669999999999
+        },
+        {
+          "ordinal": 77,
+          "phase": "native",
+          "clientMs": 105.1844
+        },
+        {
+          "ordinal": 78,
+          "phase": "candidates",
+          "clientMs": 185.14059999999998
+        },
+        {
+          "ordinal": 79,
+          "phase": "geography",
+          "clientMs": 107.50529999999999
+        },
+        {
+          "ordinal": 80,
+          "phase": "prior_evidence",
+          "clientMs": 104.4276
+        },
+        {
+          "ordinal": 81,
+          "phase": "opportunity_upsert",
+          "clientMs": 100.5475
+        },
+        {
+          "ordinal": 82,
+          "phase": "opportunity_upsert",
+          "clientMs": 104.4796
+        },
+        {
+          "ordinal": 83,
+          "phase": "opportunity_upsert",
+          "clientMs": 103.437
+        },
+        {
+          "ordinal": 84,
+          "phase": "opportunity_upsert",
+          "clientMs": 106.1013
+        },
+        {
+          "ordinal": 85,
+          "phase": "opportunity_upsert",
+          "clientMs": 102.94590000000001
+        },
+        {
+          "ordinal": 86,
+          "phase": "opportunity_upsert",
+          "clientMs": 103.0706
+        },
+        {
+          "ordinal": 87,
+          "phase": "native",
+          "clientMs": 114.63510000000001
+        },
+        {
+          "ordinal": 88,
+          "phase": "native",
+          "clientMs": 107.9921
+        },
+        {
+          "ordinal": 89,
+          "phase": "candidates",
+          "clientMs": 117.7485
+        },
+        {
+          "ordinal": 90,
+          "phase": "opportunity_upsert",
+          "clientMs": 103.72879999999999
+        },
+        {
+          "ordinal": 91,
+          "phase": "opportunity_upsert",
+          "clientMs": 145.1028
+        },
+        {
+          "ordinal": 92,
+          "phase": "native",
+          "clientMs": 106.59570000000001
+        },
+        {
+          "ordinal": 93,
+          "phase": "candidates",
+          "clientMs": 844.3157
+        },
+        {
+          "ordinal": 94,
+          "phase": "candidates",
+          "clientMs": 1856.3601
+        },
+        {
+          "ordinal": 95,
+          "phase": "opportunity_upsert",
+          "clientMs": 172.0417
+        },
+        {
+          "ordinal": 96,
+          "phase": "opportunity_upsert",
+          "clientMs": 193.528
+        },
+        {
+          "ordinal": 97,
+          "phase": "opportunity_upsert",
+          "clientMs": 205.96900000000002
+        },
+        {
+          "ordinal": 98,
+          "phase": "native",
+          "clientMs": 703.1533
+        },
+        {
+          "ordinal": 99,
+          "phase": "candidates",
+          "clientMs": 261.866
+        },
+        {
+          "ordinal": 100,
+          "phase": "opportunity_upsert",
+          "clientMs": 134.0913
+        },
+        {
+          "ordinal": 101,
+          "phase": "opportunity_upsert",
+          "clientMs": 122.6006
+        },
+        {
+          "ordinal": 102,
+          "phase": "opportunity_upsert",
+          "clientMs": 129.7864
+        },
+        {
+          "ordinal": 103,
+          "phase": "native",
+          "clientMs": 273.9701
+        },
+        {
+          "ordinal": 104,
+          "phase": "native",
+          "clientMs": 146.2749
+        },
+        {
+          "ordinal": 105,
+          "phase": "native",
+          "clientMs": 123.82759999999999
+        },
+        {
+          "ordinal": 106,
+          "phase": "native",
+          "clientMs": 106.5937
+        },
+        {
+          "ordinal": 107,
+          "phase": "native",
+          "clientMs": 127.0946
+        },
+        {
+          "ordinal": 108,
+          "phase": "native",
+          "clientMs": 107.2509
+        },
+        {
+          "ordinal": 109,
+          "phase": "native",
+          "clientMs": 116.30890000000001
+        },
+        {
+          "ordinal": 110,
+          "phase": "native",
+          "clientMs": 120.9744
+        },
+        {
+          "ordinal": 111,
+          "phase": "native",
+          "clientMs": 114.0353
+        },
+        {
+          "ordinal": 112,
+          "phase": "definitions",
+          "clientMs": 139.807
+        },
+        {
+          "ordinal": 113,
+          "phase": "candidates",
+          "clientMs": 508.95520000000005
+        },
+        {
+          "ordinal": 114,
+          "phase": "geography",
+          "clientMs": 102.63799999999999
+        },
+        {
+          "ordinal": 115,
+          "phase": "prior_evidence",
+          "clientMs": 106.8644
+        },
+        {
+          "ordinal": 116,
+          "phase": "opportunity_upsert",
+          "clientMs": 118.4035
+        },
+        {
+          "ordinal": 117,
+          "phase": "notification",
+          "clientMs": 104.6832
+        },
+        {
+          "ordinal": 118,
+          "phase": "opportunity_upsert",
+          "clientMs": 101.4952
+        },
+        {
+          "ordinal": 119,
+          "phase": "notification",
+          "clientMs": 107.529
+        },
+        {
+          "ordinal": 120,
+          "phase": "definitions",
+          "clientMs": 119.6511
+        },
+        {
+          "ordinal": 121,
+          "phase": "candidates",
+          "clientMs": 104.11030000000001
+        },
+        {
+          "ordinal": 122,
+          "phase": "native",
+          "clientMs": 210.6948
+        },
+        {
+          "ordinal": 123,
+          "phase": "candidates",
+          "clientMs": 327.10519999999997
+        },
+        {
+          "ordinal": 124,
+          "phase": "prior_evidence",
+          "clientMs": 276.8154
+        },
+        {
+          "ordinal": 125,
+          "phase": "opportunity_upsert",
+          "clientMs": 113.2547
+        },
+        {
+          "ordinal": 126,
+          "phase": "notification",
+          "clientMs": 103.9539
+        },
+        {
+          "ordinal": 127,
+          "phase": "opportunity_upsert",
+          "clientMs": 113.3126
+        },
+        {
+          "ordinal": 128,
+          "phase": "notification",
+          "clientMs": 138.1995
+        },
+        {
+          "ordinal": 129,
+          "phase": "opportunity_upsert",
+          "clientMs": 110.4287
+        },
+        {
+          "ordinal": 130,
+          "phase": "notification",
+          "clientMs": 110.5467
+        },
+        {
+          "ordinal": 131,
+          "phase": "opportunity_upsert",
+          "clientMs": 110.2309
+        },
+        {
+          "ordinal": 132,
+          "phase": "notification",
+          "clientMs": 119.457
+        },
+        {
+          "ordinal": 133,
+          "phase": "opportunity_upsert",
+          "clientMs": 144.6181
+        },
+        {
+          "ordinal": 134,
+          "phase": "notification",
+          "clientMs": 145.5262
+        },
+        {
+          "ordinal": 135,
+          "phase": "opportunity_upsert",
+          "clientMs": 109.75500000000001
+        },
+        {
+          "ordinal": 136,
+          "phase": "notification",
+          "clientMs": 216.34380000000002
+        },
+        {
+          "ordinal": 137,
+          "phase": "opportunity_upsert",
+          "clientMs": 148.23819999999998
+        },
+        {
+          "ordinal": 138,
+          "phase": "notification",
+          "clientMs": 191.81480000000002
+        },
+        {
+          "ordinal": 139,
+          "phase": "opportunity_upsert",
+          "clientMs": 110.3863
+        },
+        {
+          "ordinal": 140,
+          "phase": "notification",
+          "clientMs": 162.56799999999998
+        },
+        {
+          "ordinal": 141,
+          "phase": "opportunity_upsert",
+          "clientMs": 110.7061
+        },
+        {
+          "ordinal": 142,
+          "phase": "notification",
+          "clientMs": 106.0558
+        },
+        {
+          "ordinal": 143,
+          "phase": "opportunity_upsert",
+          "clientMs": 150.272
+        },
+        {
+          "ordinal": 144,
+          "phase": "notification",
+          "clientMs": 113.7222
+        },
+        {
+          "ordinal": 145,
+          "phase": "candidates",
+          "clientMs": 232.9401
+        },
+        {
+          "ordinal": 146,
+          "phase": "native",
+          "clientMs": 246.1302
+        },
+        {
+          "ordinal": 147,
+          "phase": "candidates",
+          "clientMs": 672.8439000000001
+        },
+        {
+          "ordinal": 148,
+          "phase": "prior_evidence",
+          "clientMs": 245.1357
+        },
+        {
+          "ordinal": 149,
+          "phase": "opportunity_upsert",
+          "clientMs": 110.02810000000001
+        },
+        {
+          "ordinal": 150,
+          "phase": "opportunity_upsert",
+          "clientMs": 111.1519
+        },
+        {
+          "ordinal": 151,
+          "phase": "opportunity_upsert",
+          "clientMs": 132.81480000000002
+        },
+        {
+          "ordinal": 152,
+          "phase": "opportunity_upsert",
+          "clientMs": 127.2624
+        },
+        {
+          "ordinal": 153,
+          "phase": "opportunity_upsert",
+          "clientMs": 224.74849999999998
+        },
+        {
+          "ordinal": 154,
+          "phase": "opportunity_upsert",
+          "clientMs": 122.13499999999999
+        },
+        {
+          "ordinal": 155,
+          "phase": "opportunity_upsert",
+          "clientMs": 109.9986
+        },
+        {
+          "ordinal": 156,
+          "phase": "opportunity_upsert",
+          "clientMs": 110.00649999999999
+        },
+        {
+          "ordinal": 157,
+          "phase": "opportunity_upsert",
+          "clientMs": 116.1048
+        },
+        {
+          "ordinal": 158,
+          "phase": "opportunity_upsert",
+          "clientMs": 113.64580000000001
+        },
+        {
+          "ordinal": 159,
+          "phase": "opportunity_upsert",
+          "clientMs": 107.2876
+        },
+        {
+          "ordinal": 160,
+          "phase": "opportunity_upsert",
+          "clientMs": 110.2013
+        },
+        {
+          "ordinal": 161,
+          "phase": "opportunity_upsert",
+          "clientMs": 133.53490000000002
+        },
+        {
+          "ordinal": 162,
+          "phase": "opportunity_upsert",
+          "clientMs": 109.1999
+        },
+        {
+          "ordinal": 163,
+          "phase": "native",
+          "clientMs": 325.98909999999995
+        },
+        {
+          "ordinal": 164,
+          "phase": "candidates",
+          "clientMs": 378.61089999999996
+        },
+        {
+          "ordinal": 165,
+          "phase": "prior_evidence",
+          "clientMs": 352.44100000000003
+        },
+        {
+          "ordinal": 166,
+          "phase": "opportunity_upsert",
+          "clientMs": 116.935
+        },
+        {
+          "ordinal": 167,
+          "phase": "opportunity_upsert",
+          "clientMs": 122.2267
+        },
+        {
+          "ordinal": 168,
+          "phase": "opportunity_upsert",
+          "clientMs": 154.0976
+        },
+        {
+          "ordinal": 169,
+          "phase": "opportunity_upsert",
+          "clientMs": 111.48310000000001
+        },
+        {
+          "ordinal": 170,
+          "phase": "opportunity_upsert",
+          "clientMs": 114.0203
+        },
+        {
+          "ordinal": 171,
+          "phase": "opportunity_upsert",
+          "clientMs": 147.8761
+        },
+        {
+          "ordinal": 172,
+          "phase": "opportunity_upsert",
+          "clientMs": 104.4069
+        },
+        {
+          "ordinal": 173,
+          "phase": "opportunity_upsert",
+          "clientMs": 113.5155
+        },
+        {
+          "ordinal": 174,
+          "phase": "opportunity_upsert",
+          "clientMs": 118.9966
+        },
+        {
+          "ordinal": 175,
+          "phase": "opportunity_upsert",
+          "clientMs": 110.489
+        },
+        {
+          "ordinal": 176,
+          "phase": "notification",
+          "clientMs": 107.1241
+        },
+        {
+          "ordinal": 177,
+          "phase": "opportunity_upsert",
+          "clientMs": 111.8871
+        },
+        {
+          "ordinal": 178,
+          "phase": "candidates",
+          "clientMs": 418.3309
+        },
+        {
+          "ordinal": 179,
+          "phase": "opportunity_upsert",
+          "clientMs": 157.788
+        },
+        {
+          "ordinal": 180,
+          "phase": "opportunity_upsert",
+          "clientMs": 142.4561
+        },
+        {
+          "ordinal": 181,
+          "phase": "opportunity_upsert",
+          "clientMs": 149.0597
+        },
+        {
+          "ordinal": 182,
+          "phase": "opportunity_upsert",
+          "clientMs": 114.83709999999999
+        },
+        {
+          "ordinal": 183,
+          "phase": "native",
+          "clientMs": 312.59979999999996
+        },
+        {
+          "ordinal": 184,
+          "phase": "native",
+          "clientMs": 100.84410000000001
+        },
+        {
+          "ordinal": 185,
+          "phase": "native",
+          "clientMs": 105.59540000000001
+        },
+        {
+          "ordinal": 186,
+          "phase": "native",
+          "clientMs": 135.3558
+        },
+        {
+          "ordinal": 187,
+          "phase": "native",
+          "clientMs": 112.5566
+        },
+        {
+          "ordinal": 188,
+          "phase": "native",
+          "clientMs": 106.0911
+        },
+        {
+          "ordinal": 189,
+          "phase": "native",
+          "clientMs": 141.1316
+        },
+        {
+          "ordinal": 190,
+          "phase": "native",
+          "clientMs": 107.2766
+        },
+        {
+          "ordinal": 191,
+          "phase": "candidates",
+          "clientMs": 450.5303
+        },
+        {
+          "ordinal": 192,
+          "phase": "prior_evidence",
+          "clientMs": 150.7566
+        },
+        {
+          "ordinal": 193,
+          "phase": "opportunity_upsert",
+          "clientMs": 109.38000000000001
+        },
+        {
+          "ordinal": 194,
+          "phase": "opportunity_upsert",
+          "clientMs": 122.6417
+        },
+        {
+          "ordinal": 195,
+          "phase": "candidates",
+          "clientMs": 154.9805
+        },
+        {
+          "ordinal": 196,
+          "phase": "native",
+          "clientMs": 336.8604
+        },
+        {
+          "ordinal": 197,
+          "phase": "native",
+          "clientMs": 230.789
+        },
+        {
+          "ordinal": 198,
+          "phase": "definitions",
+          "clientMs": 114.50630000000001
+        },
+        {
+          "ordinal": 199,
+          "phase": "candidates",
+          "clientMs": 136.8408
+        },
+        {
+          "ordinal": 200,
+          "phase": "candidates",
+          "clientMs": 722.6486
+        },
+        {
+          "ordinal": 201,
+          "phase": "native",
+          "clientMs": 411.28209999999996
+        },
+        {
+          "ordinal": 202,
+          "phase": "native",
+          "clientMs": 158.4762
+        },
+        {
+          "ordinal": 203,
+          "phase": "native",
+          "clientMs": 140.0318
+        },
+        {
+          "ordinal": 204,
+          "phase": "native",
+          "clientMs": 120.63260000000001
+        },
+        {
+          "ordinal": 205,
+          "phase": "native",
+          "clientMs": 114.49239999999999
+        },
+        {
+          "ordinal": 206,
+          "phase": "native",
+          "clientMs": 109.711
+        },
+        {
+          "ordinal": 207,
+          "phase": "native",
+          "clientMs": 199.0728
+        },
+        {
+          "ordinal": 208,
+          "phase": "native",
+          "clientMs": 175.3289
+        },
+        {
+          "ordinal": 209,
+          "phase": "candidates",
+          "clientMs": 121.69489999999999
+        },
+        {
+          "ordinal": 210,
+          "phase": "native",
+          "clientMs": 235.4951
+        },
+        {
+          "ordinal": 211,
+          "phase": "native",
+          "clientMs": 202.8195
+        },
+        {
+          "ordinal": 212,
+          "phase": "native",
+          "clientMs": 112.0797
+        },
+        {
+          "ordinal": 213,
+          "phase": "native",
+          "clientMs": 512.9622
+        },
+        {
+          "ordinal": 214,
+          "phase": "native",
+          "clientMs": 467.2382
+        },
+        {
+          "ordinal": 215,
+          "phase": "native",
+          "clientMs": 292.3382
+        },
+        {
+          "ordinal": 216,
+          "phase": "native",
+          "clientMs": 233.36280000000002
+        },
+        {
+          "ordinal": 217,
+          "phase": "native",
+          "clientMs": 177.36370000000002
+        },
+        {
+          "ordinal": 218,
+          "phase": "candidates",
+          "clientMs": 256.4965
+        },
+        {
+          "ordinal": 219,
+          "phase": "prior_evidence",
+          "clientMs": 962.5177
+        },
+        {
+          "ordinal": 220,
+          "phase": "opportunity_upsert",
+          "clientMs": 121.458
+        },
+        {
+          "ordinal": 221,
+          "phase": "opportunity_upsert",
+          "clientMs": 113.476
+        },
+        {
+          "ordinal": 222,
+          "phase": "candidates",
+          "clientMs": 119.8738
+        },
+        {
+          "ordinal": 223,
+          "phase": "deactivate_and_stamp",
+          "clientMs": 106.76570000000001
+        },
+        {
+          "ordinal": 224,
+          "phase": "deactivate_and_stamp",
+          "clientMs": 110.6094
+        },
+        {
+          "ordinal": 225,
+          "phase": "deactivate_and_stamp",
+          "clientMs": 170.1963
+        },
+        {
+          "ordinal": 226,
+          "phase": "snapshot_age",
+          "clientMs": 104.9829
+        }
+      ],
+      "timingScope": "Client operations include network and reader residence; outside time includes application, scheduling and uninstrumented transaction control. Not PostgreSQL CPU."
+    },
+    {
+      "logTimestamp": "2026-12-31T05:28:32.6467599+00:00",
+      "source": "worker",
+      "outcome": "committed",
+      "wallMs": 43264.551,
+      "acquisitionMs": 1208.5243,
+      "transactionMs": 41943.3246,
+      "commandCount": 226,
+      "clientCommandMs": 41767.14759999999,
+      "outsideClientCommandsMs": 288.87910000001284,
+      "snapshotAgeBeforeCommitSeconds": 41.721301,
+      "commandsTruncated": false,
+      "commands": [
+        {
+          "ordinal": 1,
+          "phase": "admission",
+          "clientMs": 112.5954
+        },
+        {
+          "ordinal": 2,
+          "phase": "admission",
+          "clientMs": 113.18159999999999
+        },
+        {
+          "ordinal": 3,
+          "phase": "needs",
+          "clientMs": 1121.3394
+        },
+        {
+          "ordinal": 4,
+          "phase": "category_tree",
+          "clientMs": 296.90860000000004
+        },
+        {
+          "ordinal": 5,
+          "phase": "native",
+          "clientMs": 277.8829
+        },
+        {
+          "ordinal": 6,
+          "phase": "native",
+          "clientMs": 186.9051
+        },
+        {
+          "ordinal": 7,
+          "phase": "definitions",
+          "clientMs": 113.17049999999999
+        },
+        {
+          "ordinal": 8,
+          "phase": "candidates",
+          "clientMs": 360.4877
+        },
+        {
+          "ordinal": 9,
+          "phase": "geography",
+          "clientMs": 127.1685
+        },
+        {
+          "ordinal": 10,
+          "phase": "candidates",
+          "clientMs": 223.7813
+        },
+        {
+          "ordinal": 11,
+          "phase": "geography",
+          "clientMs": 107.2987
+        },
+        {
+          "ordinal": 12,
+          "phase": "opportunity_upsert",
+          "clientMs": 118.7864
+        },
+        {
+          "ordinal": 13,
+          "phase": "opportunity_upsert",
+          "clientMs": 116.06750000000001
+        },
+        {
+          "ordinal": 14,
+          "phase": "opportunity_upsert",
+          "clientMs": 102.3754
+        },
+        {
+          "ordinal": 15,
+          "phase": "native",
+          "clientMs": 241.1569
+        },
+        {
+          "ordinal": 16,
+          "phase": "native",
+          "clientMs": 157.1821
+        },
+        {
+          "ordinal": 17,
+          "phase": "candidates",
+          "clientMs": 811.0916
+        },
+        {
+          "ordinal": 18,
+          "phase": "prior_evidence",
+          "clientMs": 425.9216
+        },
+        {
+          "ordinal": 19,
+          "phase": "opportunity_upsert",
+          "clientMs": 140.8553
+        },
+        {
+          "ordinal": 20,
+          "phase": "notification",
+          "clientMs": 102.7047
+        },
+        {
+          "ordinal": 21,
+          "phase": "notification",
+          "clientMs": 218.8648
+        },
+        {
+          "ordinal": 22,
+          "phase": "opportunity_upsert",
+          "clientMs": 111.0802
+        },
+        {
+          "ordinal": 23,
+          "phase": "notification",
+          "clientMs": 99.12780000000001
+        },
+        {
+          "ordinal": 24,
+          "phase": "opportunity_upsert",
+          "clientMs": 137.0034
+        },
+        {
+          "ordinal": 25,
+          "phase": "notification",
+          "clientMs": 112.9487
+        },
+        {
+          "ordinal": 26,
+          "phase": "opportunity_upsert",
+          "clientMs": 122.1232
+        },
+        {
+          "ordinal": 27,
+          "phase": "notification",
+          "clientMs": 110.5652
+        },
+        {
+          "ordinal": 28,
+          "phase": "opportunity_upsert",
+          "clientMs": 104.91409999999999
+        },
+        {
+          "ordinal": 29,
+          "phase": "notification",
+          "clientMs": 135.71349999999998
+        },
+        {
+          "ordinal": 30,
+          "phase": "opportunity_upsert",
+          "clientMs": 122.9264
+        },
+        {
+          "ordinal": 31,
+          "phase": "notification",
+          "clientMs": 136.4297
+        },
+        {
+          "ordinal": 32,
+          "phase": "opportunity_upsert",
+          "clientMs": 141.8222
+        },
+        {
+          "ordinal": 33,
+          "phase": "notification",
+          "clientMs": 98.14739999999999
+        },
+        {
+          "ordinal": 34,
+          "phase": "opportunity_upsert",
+          "clientMs": 111.57430000000001
+        },
+        {
+          "ordinal": 35,
+          "phase": "notification",
+          "clientMs": 189.674
+        },
+        {
+          "ordinal": 36,
+          "phase": "opportunity_upsert",
+          "clientMs": 151.6669
+        },
+        {
+          "ordinal": 37,
+          "phase": "notification",
+          "clientMs": 110.2725
+        },
+        {
+          "ordinal": 38,
+          "phase": "opportunity_upsert",
+          "clientMs": 132.3167
+        },
+        {
+          "ordinal": 39,
+          "phase": "notification",
+          "clientMs": 110.74119999999999
+        },
+        {
+          "ordinal": 40,
+          "phase": "opportunity_upsert",
+          "clientMs": 112.9452
+        },
+        {
+          "ordinal": 41,
+          "phase": "notification",
+          "clientMs": 114.6511
+        },
+        {
+          "ordinal": 42,
+          "phase": "opportunity_upsert",
+          "clientMs": 125.17900000000002
+        },
+        {
+          "ordinal": 43,
+          "phase": "notification",
+          "clientMs": 105.3737
+        },
+        {
+          "ordinal": 44,
+          "phase": "opportunity_upsert",
+          "clientMs": 98.5693
+        },
+        {
+          "ordinal": 45,
+          "phase": "notification",
+          "clientMs": 162.0088
+        },
+        {
+          "ordinal": 46,
+          "phase": "opportunity_upsert",
+          "clientMs": 126.166
+        },
+        {
+          "ordinal": 47,
+          "phase": "notification",
+          "clientMs": 98.24289999999999
+        },
+        {
+          "ordinal": 48,
+          "phase": "opportunity_upsert",
+          "clientMs": 119.3921
+        },
+        {
+          "ordinal": 49,
+          "phase": "notification",
+          "clientMs": 119.7862
+        },
+        {
+          "ordinal": 50,
+          "phase": "opportunity_upsert",
+          "clientMs": 120.01520000000001
+        },
+        {
+          "ordinal": 51,
+          "phase": "notification",
+          "clientMs": 122.64959999999999
+        },
+        {
+          "ordinal": 52,
+          "phase": "opportunity_upsert",
+          "clientMs": 104.2821
+        },
+        {
+          "ordinal": 53,
+          "phase": "notification",
+          "clientMs": 105.86410000000001
+        },
+        {
+          "ordinal": 54,
+          "phase": "opportunity_upsert",
+          "clientMs": 135.3503
+        },
+        {
+          "ordinal": 55,
+          "phase": "notification",
+          "clientMs": 110.5559
+        },
+        {
+          "ordinal": 56,
+          "phase": "opportunity_upsert",
+          "clientMs": 112.3571
+        },
+        {
+          "ordinal": 57,
+          "phase": "notification",
+          "clientMs": 104.90729999999999
+        },
+        {
+          "ordinal": 58,
+          "phase": "opportunity_upsert",
+          "clientMs": 158.1155
+        },
+        {
+          "ordinal": 59,
+          "phase": "notification",
+          "clientMs": 135.60920000000002
+        },
+        {
+          "ordinal": 60,
+          "phase": "opportunity_upsert",
+          "clientMs": 105.6623
+        },
+        {
+          "ordinal": 61,
+          "phase": "notification",
+          "clientMs": 135.68099999999998
+        },
+        {
+          "ordinal": 62,
+          "phase": "opportunity_upsert",
+          "clientMs": 120.0771
+        },
+        {
+          "ordinal": 63,
+          "phase": "notification",
+          "clientMs": 105.00099999999999
+        },
+        {
+          "ordinal": 64,
+          "phase": "native",
+          "clientMs": 220.4211
+        },
+        {
+          "ordinal": 65,
+          "phase": "candidates",
+          "clientMs": 1078.9491
+        },
+        {
+          "ordinal": 66,
+          "phase": "prior_evidence",
+          "clientMs": 110.2685
+        },
+        {
+          "ordinal": 67,
+          "phase": "opportunity_upsert",
+          "clientMs": 112.1035
+        },
+        {
+          "ordinal": 68,
+          "phase": "notification",
+          "clientMs": 101.5597
+        },
+        {
+          "ordinal": 69,
+          "phase": "opportunity_upsert",
+          "clientMs": 112.63080000000001
+        },
+        {
+          "ordinal": 70,
+          "phase": "notification",
+          "clientMs": 98.3296
+        },
+        {
+          "ordinal": 71,
+          "phase": "native",
+          "clientMs": 279.8302
+        },
+        {
+          "ordinal": 72,
+          "phase": "native",
+          "clientMs": 110.1056
+        },
+        {
+          "ordinal": 73,
+          "phase": "definitions",
+          "clientMs": 133.15650000000002
+        },
+        {
+          "ordinal": 74,
+          "phase": "candidates",
+          "clientMs": 182.9513
+        },
+        {
+          "ordinal": 75,
+          "phase": "definitions",
+          "clientMs": 281.4273
+        },
+        {
+          "ordinal": 76,
+          "phase": "candidates",
+          "clientMs": 110.5213
+        },
+        {
+          "ordinal": 77,
+          "phase": "native",
+          "clientMs": 947.2692999999999
+        },
+        {
+          "ordinal": 78,
+          "phase": "candidates",
+          "clientMs": 4287.0859
+        },
+        {
+          "ordinal": 79,
+          "phase": "geography",
+          "clientMs": 109.1435
+        },
+        {
+          "ordinal": 80,
+          "phase": "prior_evidence",
+          "clientMs": 204.7178
+        },
+        {
+          "ordinal": 81,
+          "phase": "opportunity_upsert",
+          "clientMs": 115.48360000000001
+        },
+        {
+          "ordinal": 82,
+          "phase": "opportunity_upsert",
+          "clientMs": 109.5294
+        },
+        {
+          "ordinal": 83,
+          "phase": "opportunity_upsert",
+          "clientMs": 117.33300000000001
+        },
+        {
+          "ordinal": 84,
+          "phase": "opportunity_upsert",
+          "clientMs": 108.307
+        },
+        {
+          "ordinal": 85,
+          "phase": "opportunity_upsert",
+          "clientMs": 99.9223
+        },
+        {
+          "ordinal": 86,
+          "phase": "opportunity_upsert",
+          "clientMs": 103.3482
+        },
+        {
+          "ordinal": 87,
+          "phase": "native",
+          "clientMs": 339.4055
+        },
+        {
+          "ordinal": 88,
+          "phase": "native",
+          "clientMs": 307.2965
+        },
+        {
+          "ordinal": 89,
+          "phase": "candidates",
+          "clientMs": 547.7984
+        },
+        {
+          "ordinal": 90,
+          "phase": "opportunity_upsert",
+          "clientMs": 113.0896
+        },
+        {
+          "ordinal": 91,
+          "phase": "opportunity_upsert",
+          "clientMs": 102.9384
+        },
+        {
+          "ordinal": 92,
+          "phase": "native",
+          "clientMs": 339.8909
+        },
+        {
+          "ordinal": 93,
+          "phase": "candidates",
+          "clientMs": 431.80449999999996
+        },
+        {
+          "ordinal": 94,
+          "phase": "candidates",
+          "clientMs": 318.8456
+        },
+        {
+          "ordinal": 95,
+          "phase": "opportunity_upsert",
+          "clientMs": 99.0789
+        },
+        {
+          "ordinal": 96,
+          "phase": "opportunity_upsert",
+          "clientMs": 104.6392
+        },
+        {
+          "ordinal": 97,
+          "phase": "opportunity_upsert",
+          "clientMs": 118.75410000000001
+        },
+        {
+          "ordinal": 98,
+          "phase": "native",
+          "clientMs": 208.00959999999998
+        },
+        {
+          "ordinal": 99,
+          "phase": "candidates",
+          "clientMs": 213.88989999999998
+        },
+        {
+          "ordinal": 100,
+          "phase": "opportunity_upsert",
+          "clientMs": 139.7691
+        },
+        {
+          "ordinal": 101,
+          "phase": "opportunity_upsert",
+          "clientMs": 108.1863
+        },
+        {
+          "ordinal": 102,
+          "phase": "opportunity_upsert",
+          "clientMs": 125.1775
+        },
+        {
+          "ordinal": 103,
+          "phase": "native",
+          "clientMs": 204.0369
+        },
+        {
+          "ordinal": 104,
+          "phase": "native",
+          "clientMs": 120.5089
+        },
+        {
+          "ordinal": 105,
+          "phase": "native",
+          "clientMs": 101.3235
+        },
+        {
+          "ordinal": 106,
+          "phase": "native",
+          "clientMs": 99.1383
+        },
+        {
+          "ordinal": 107,
+          "phase": "native",
+          "clientMs": 122.21690000000001
+        },
+        {
+          "ordinal": 108,
+          "phase": "native",
+          "clientMs": 101.67320000000001
+        },
+        {
+          "ordinal": 109,
+          "phase": "native",
+          "clientMs": 105.6617
+        },
+        {
+          "ordinal": 110,
+          "phase": "native",
+          "clientMs": 102.0297
+        },
+        {
+          "ordinal": 111,
+          "phase": "native",
+          "clientMs": 105.22330000000001
+        },
+        {
+          "ordinal": 112,
+          "phase": "definitions",
+          "clientMs": 125.23590000000002
+        },
+        {
+          "ordinal": 113,
+          "phase": "candidates",
+          "clientMs": 117.9977
+        },
+        {
+          "ordinal": 114,
+          "phase": "geography",
+          "clientMs": 123.4363
+        },
+        {
+          "ordinal": 115,
+          "phase": "prior_evidence",
+          "clientMs": 128.552
+        },
+        {
+          "ordinal": 116,
+          "phase": "opportunity_upsert",
+          "clientMs": 121.7068
+        },
+        {
+          "ordinal": 117,
+          "phase": "notification",
+          "clientMs": 107.1058
+        },
+        {
+          "ordinal": 118,
+          "phase": "opportunity_upsert",
+          "clientMs": 115.18539999999999
+        },
+        {
+          "ordinal": 119,
+          "phase": "notification",
+          "clientMs": 103.4083
+        },
+        {
+          "ordinal": 120,
+          "phase": "definitions",
+          "clientMs": 121.149
+        },
+        {
+          "ordinal": 121,
+          "phase": "candidates",
+          "clientMs": 159.3493
+        },
+        {
+          "ordinal": 122,
+          "phase": "native",
+          "clientMs": 246.84310000000002
+        },
+        {
+          "ordinal": 123,
+          "phase": "candidates",
+          "clientMs": 276.5346
+        },
+        {
+          "ordinal": 124,
+          "phase": "prior_evidence",
+          "clientMs": 228.11780000000002
+        },
+        {
+          "ordinal": 125,
+          "phase": "opportunity_upsert",
+          "clientMs": 107.62349999999999
+        },
+        {
+          "ordinal": 126,
+          "phase": "notification",
+          "clientMs": 118.1697
+        },
+        {
+          "ordinal": 127,
+          "phase": "opportunity_upsert",
+          "clientMs": 145.49509999999998
+        },
+        {
+          "ordinal": 128,
+          "phase": "notification",
+          "clientMs": 111.6153
+        },
+        {
+          "ordinal": 129,
+          "phase": "opportunity_upsert",
+          "clientMs": 117.869
+        },
+        {
+          "ordinal": 130,
+          "phase": "notification",
+          "clientMs": 129.1159
+        },
+        {
+          "ordinal": 131,
+          "phase": "opportunity_upsert",
+          "clientMs": 127.2587
+        },
+        {
+          "ordinal": 132,
+          "phase": "notification",
+          "clientMs": 108.1365
+        },
+        {
+          "ordinal": 133,
+          "phase": "opportunity_upsert",
+          "clientMs": 122.7027
+        },
+        {
+          "ordinal": 134,
+          "phase": "notification",
+          "clientMs": 101.77980000000001
+        },
+        {
+          "ordinal": 135,
+          "phase": "opportunity_upsert",
+          "clientMs": 99.9853
+        },
+        {
+          "ordinal": 136,
+          "phase": "notification",
+          "clientMs": 111.9453
+        },
+        {
+          "ordinal": 137,
+          "phase": "opportunity_upsert",
+          "clientMs": 106.2671
+        },
+        {
+          "ordinal": 138,
+          "phase": "notification",
+          "clientMs": 103.0046
+        },
+        {
+          "ordinal": 139,
+          "phase": "opportunity_upsert",
+          "clientMs": 119.10600000000001
+        },
+        {
+          "ordinal": 140,
+          "phase": "notification",
+          "clientMs": 111.1091
+        },
+        {
+          "ordinal": 141,
+          "phase": "opportunity_upsert",
+          "clientMs": 106.7681
+        },
+        {
+          "ordinal": 142,
+          "phase": "notification",
+          "clientMs": 100.88610000000001
+        },
+        {
+          "ordinal": 143,
+          "phase": "opportunity_upsert",
+          "clientMs": 99.91590000000001
+        },
+        {
+          "ordinal": 144,
+          "phase": "notification",
+          "clientMs": 107.66199999999999
+        },
+        {
+          "ordinal": 145,
+          "phase": "candidates",
+          "clientMs": 115.1613
+        },
+        {
+          "ordinal": 146,
+          "phase": "native",
+          "clientMs": 107.7987
+        },
+        {
+          "ordinal": 147,
+          "phase": "candidates",
+          "clientMs": 568.1463
+        },
+        {
+          "ordinal": 148,
+          "phase": "prior_evidence",
+          "clientMs": 274.4702
+        },
+        {
+          "ordinal": 149,
+          "phase": "opportunity_upsert",
+          "clientMs": 101.50670000000001
+        },
+        {
+          "ordinal": 150,
+          "phase": "opportunity_upsert",
+          "clientMs": 100.8482
+        },
+        {
+          "ordinal": 151,
+          "phase": "opportunity_upsert",
+          "clientMs": 106.7663
+        },
+        {
+          "ordinal": 152,
+          "phase": "opportunity_upsert",
+          "clientMs": 105.8616
+        },
+        {
+          "ordinal": 153,
+          "phase": "opportunity_upsert",
+          "clientMs": 103.7333
+        },
+        {
+          "ordinal": 154,
+          "phase": "opportunity_upsert",
+          "clientMs": 104.5354
+        },
+        {
+          "ordinal": 155,
+          "phase": "opportunity_upsert",
+          "clientMs": 102.00919999999999
+        },
+        {
+          "ordinal": 156,
+          "phase": "opportunity_upsert",
+          "clientMs": 123.09570000000001
+        },
+        {
+          "ordinal": 157,
+          "phase": "opportunity_upsert",
+          "clientMs": 108.4952
+        },
+        {
+          "ordinal": 158,
+          "phase": "opportunity_upsert",
+          "clientMs": 109.21690000000001
+        },
+        {
+          "ordinal": 159,
+          "phase": "opportunity_upsert",
+          "clientMs": 109.8133
+        },
+        {
+          "ordinal": 160,
+          "phase": "opportunity_upsert",
+          "clientMs": 213.6286
+        },
+        {
+          "ordinal": 161,
+          "phase": "opportunity_upsert",
+          "clientMs": 117.37559999999999
+        },
+        {
+          "ordinal": 162,
+          "phase": "opportunity_upsert",
+          "clientMs": 100.7815
+        },
+        {
+          "ordinal": 163,
+          "phase": "native",
+          "clientMs": 156.20929999999998
+        },
+        {
+          "ordinal": 164,
+          "phase": "candidates",
+          "clientMs": 248.904
+        },
+        {
+          "ordinal": 165,
+          "phase": "prior_evidence",
+          "clientMs": 204.29629999999997
+        },
+        {
+          "ordinal": 166,
+          "phase": "opportunity_upsert",
+          "clientMs": 102.0889
+        },
+        {
+          "ordinal": 167,
+          "phase": "opportunity_upsert",
+          "clientMs": 105.1809
+        },
+        {
+          "ordinal": 168,
+          "phase": "opportunity_upsert",
+          "clientMs": 100.6785
+        },
+        {
+          "ordinal": 169,
+          "phase": "opportunity_upsert",
+          "clientMs": 103.7681
+        },
+        {
+          "ordinal": 170,
+          "phase": "opportunity_upsert",
+          "clientMs": 100.62830000000001
+        },
+        {
+          "ordinal": 171,
+          "phase": "opportunity_upsert",
+          "clientMs": 102.875
+        },
+        {
+          "ordinal": 172,
+          "phase": "opportunity_upsert",
+          "clientMs": 105.1567
+        },
+        {
+          "ordinal": 173,
+          "phase": "opportunity_upsert",
+          "clientMs": 107.4894
+        },
+        {
+          "ordinal": 174,
+          "phase": "opportunity_upsert",
+          "clientMs": 102.1213
+        },
+        {
+          "ordinal": 175,
+          "phase": "opportunity_upsert",
+          "clientMs": 100.0719
+        },
+        {
+          "ordinal": 176,
+          "phase": "notification",
+          "clientMs": 98.1062
+        },
+        {
+          "ordinal": 177,
+          "phase": "opportunity_upsert",
+          "clientMs": 103.5542
+        },
+        {
+          "ordinal": 178,
+          "phase": "candidates",
+          "clientMs": 135.2295
+        },
+        {
+          "ordinal": 179,
+          "phase": "opportunity_upsert",
+          "clientMs": 110.66380000000001
+        },
+        {
+          "ordinal": 180,
+          "phase": "opportunity_upsert",
+          "clientMs": 102.6555
+        },
+        {
+          "ordinal": 181,
+          "phase": "opportunity_upsert",
+          "clientMs": 100.8087
+        },
+        {
+          "ordinal": 182,
+          "phase": "opportunity_upsert",
+          "clientMs": 104.2351
+        },
+        {
+          "ordinal": 183,
+          "phase": "native",
+          "clientMs": 119.3933
+        },
+        {
+          "ordinal": 184,
+          "phase": "native",
+          "clientMs": 114.4589
+        },
+        {
+          "ordinal": 185,
+          "phase": "native",
+          "clientMs": 230.15650000000002
+        },
+        {
+          "ordinal": 186,
+          "phase": "native",
+          "clientMs": 264.5609
+        },
+        {
+          "ordinal": 187,
+          "phase": "native",
+          "clientMs": 187.6994
+        },
+        {
+          "ordinal": 188,
+          "phase": "native",
+          "clientMs": 229.4467
+        },
+        {
+          "ordinal": 189,
+          "phase": "native",
+          "clientMs": 206.62539999999998
+        },
+        {
+          "ordinal": 190,
+          "phase": "native",
+          "clientMs": 194.9691
+        },
+        {
+          "ordinal": 191,
+          "phase": "candidates",
+          "clientMs": 173.671
+        },
+        {
+          "ordinal": 192,
+          "phase": "prior_evidence",
+          "clientMs": 217.4365
+        },
+        {
+          "ordinal": 193,
+          "phase": "opportunity_upsert",
+          "clientMs": 307.3697
+        },
+        {
+          "ordinal": 194,
+          "phase": "opportunity_upsert",
+          "clientMs": 410.8306
+        },
+        {
+          "ordinal": 195,
+          "phase": "candidates",
+          "clientMs": 116.78399999999999
+        },
+        {
+          "ordinal": 196,
+          "phase": "native",
+          "clientMs": 411.0342
+        },
+        {
+          "ordinal": 197,
+          "phase": "native",
+          "clientMs": 390.2906
+        },
+        {
+          "ordinal": 198,
+          "phase": "definitions",
+          "clientMs": 133.2597
+        },
+        {
+          "ordinal": 199,
+          "phase": "candidates",
+          "clientMs": 132.223
+        },
+        {
+          "ordinal": 200,
+          "phase": "candidates",
+          "clientMs": 273.2729
+        },
+        {
+          "ordinal": 201,
+          "phase": "native",
+          "clientMs": 224.26760000000002
+        },
+        {
+          "ordinal": 202,
+          "phase": "native",
+          "clientMs": 101.4365
+        },
+        {
+          "ordinal": 203,
+          "phase": "native",
+          "clientMs": 103.8336
+        },
+        {
+          "ordinal": 204,
+          "phase": "native",
+          "clientMs": 105.6873
+        },
+        {
+          "ordinal": 205,
+          "phase": "native",
+          "clientMs": 103.0027
+        },
+        {
+          "ordinal": 206,
+          "phase": "native",
+          "clientMs": 102.4712
+        },
+        {
+          "ordinal": 207,
+          "phase": "native",
+          "clientMs": 99.0352
+        },
+        {
+          "ordinal": 208,
+          "phase": "native",
+          "clientMs": 101.55680000000001
+        },
+        {
+          "ordinal": 209,
+          "phase": "candidates",
+          "clientMs": 103.49719999999999
+        },
+        {
+          "ordinal": 210,
+          "phase": "native",
+          "clientMs": 105.9423
+        },
+        {
+          "ordinal": 211,
+          "phase": "native",
+          "clientMs": 99.304
+        },
+        {
+          "ordinal": 212,
+          "phase": "native",
+          "clientMs": 112.6399
+        },
+        {
+          "ordinal": 213,
+          "phase": "native",
+          "clientMs": 109.54899999999999
+        },
+        {
+          "ordinal": 214,
+          "phase": "native",
+          "clientMs": 135.4863
+        },
+        {
+          "ordinal": 215,
+          "phase": "native",
+          "clientMs": 106.1049
+        },
+        {
+          "ordinal": 216,
+          "phase": "native",
+          "clientMs": 106.1158
+        },
+        {
+          "ordinal": 217,
+          "phase": "native",
+          "clientMs": 99.4283
+        },
+        {
+          "ordinal": 218,
+          "phase": "candidates",
+          "clientMs": 115.7904
+        },
+        {
+          "ordinal": 219,
+          "phase": "prior_evidence",
+          "clientMs": 408.16400000000004
+        },
+        {
+          "ordinal": 220,
+          "phase": "opportunity_upsert",
+          "clientMs": 864.4022
+        },
+        {
+          "ordinal": 221,
+          "phase": "opportunity_upsert",
+          "clientMs": 101.9626
+        },
+        {
+          "ordinal": 222,
+          "phase": "candidates",
+          "clientMs": 107.0862
+        },
+        {
+          "ordinal": 223,
+          "phase": "deactivate_and_stamp",
+          "clientMs": 122.0321
+        },
+        {
+          "ordinal": 224,
+          "phase": "deactivate_and_stamp",
+          "clientMs": 116.6378
+        },
+        {
+          "ordinal": 225,
+          "phase": "deactivate_and_stamp",
+          "clientMs": 105.546
+        },
+        {
+          "ordinal": 226,
+          "phase": "snapshot_age",
+          "clientMs": 105.6857
+        }
+      ],
+      "timingScope": "Client operations include network and reader residence; outside time includes application, scheduling and uninstrumented transaction control. Not PostgreSQL CPU."
+    },
+    {
+      "logTimestamp": "2026-12-31T05:29:37.7103402+00:00",
+      "source": "worker",
+      "outcome": "committed",
+      "wallMs": 48326.159,
+      "acquisitionMs": 984.0025,
+      "transactionMs": 47242.6667,
+      "commandCount": 226,
+      "clientCommandMs": 46878.17599999999,
+      "outsideClientCommandsMs": 463.9805000000051,
+      "snapshotAgeBeforeCommitSeconds": 46.79367,
+      "commandsTruncated": false,
+      "commands": [
+        {
+          "ordinal": 1,
+          "phase": "admission",
+          "clientMs": 99.41
+        },
+        {
+          "ordinal": 2,
+          "phase": "admission",
+          "clientMs": 102.608
+        },
+        {
+          "ordinal": 3,
+          "phase": "needs",
+          "clientMs": 327.4452
+        },
+        {
+          "ordinal": 4,
+          "phase": "category_tree",
+          "clientMs": 116.7801
+        },
+        {
+          "ordinal": 5,
+          "phase": "native",
+          "clientMs": 105.70259999999999
+        },
+        {
+          "ordinal": 6,
+          "phase": "native",
+          "clientMs": 135.8761
+        },
+        {
+          "ordinal": 7,
+          "phase": "definitions",
+          "clientMs": 110.606
+        },
+        {
+          "ordinal": 8,
+          "phase": "candidates",
+          "clientMs": 127.7931
+        },
+        {
+          "ordinal": 9,
+          "phase": "geography",
+          "clientMs": 105.5355
+        },
+        {
+          "ordinal": 10,
+          "phase": "candidates",
+          "clientMs": 108.00659999999999
+        },
+        {
+          "ordinal": 11,
+          "phase": "geography",
+          "clientMs": 100.63600000000001
+        },
+        {
+          "ordinal": 12,
+          "phase": "opportunity_upsert",
+          "clientMs": 102.45609999999999
+        },
+        {
+          "ordinal": 13,
+          "phase": "opportunity_upsert",
+          "clientMs": 100.2565
+        },
+        {
+          "ordinal": 14,
+          "phase": "opportunity_upsert",
+          "clientMs": 101.4031
+        },
+        {
+          "ordinal": 15,
+          "phase": "native",
+          "clientMs": 108.6724
+        },
+        {
+          "ordinal": 16,
+          "phase": "native",
+          "clientMs": 122.39529999999999
+        },
+        {
+          "ordinal": 17,
+          "phase": "candidates",
+          "clientMs": 261.8734
+        },
+        {
+          "ordinal": 18,
+          "phase": "prior_evidence",
+          "clientMs": 143.3403
+        },
+        {
+          "ordinal": 19,
+          "phase": "opportunity_upsert",
+          "clientMs": 99.4252
+        },
+        {
+          "ordinal": 20,
+          "phase": "notification",
+          "clientMs": 140.1996
+        },
+        {
+          "ordinal": 21,
+          "phase": "notification",
+          "clientMs": 135.1837
+        },
+        {
+          "ordinal": 22,
+          "phase": "opportunity_upsert",
+          "clientMs": 138.8482
+        },
+        {
+          "ordinal": 23,
+          "phase": "notification",
+          "clientMs": 105.14229999999999
+        },
+        {
+          "ordinal": 24,
+          "phase": "opportunity_upsert",
+          "clientMs": 131.33139999999997
+        },
+        {
+          "ordinal": 25,
+          "phase": "notification",
+          "clientMs": 115.319
+        },
+        {
+          "ordinal": 26,
+          "phase": "opportunity_upsert",
+          "clientMs": 112.25240000000001
+        },
+        {
+          "ordinal": 27,
+          "phase": "notification",
+          "clientMs": 98.21390000000001
+        },
+        {
+          "ordinal": 28,
+          "phase": "opportunity_upsert",
+          "clientMs": 112.24380000000001
+        },
+        {
+          "ordinal": 29,
+          "phase": "notification",
+          "clientMs": 104.348
+        },
+        {
+          "ordinal": 30,
+          "phase": "opportunity_upsert",
+          "clientMs": 112.77289999999999
+        },
+        {
+          "ordinal": 31,
+          "phase": "notification",
+          "clientMs": 106.9036
+        },
+        {
+          "ordinal": 32,
+          "phase": "opportunity_upsert",
+          "clientMs": 103.0291
+        },
+        {
+          "ordinal": 33,
+          "phase": "notification",
+          "clientMs": 98.4138
+        },
+        {
+          "ordinal": 34,
+          "phase": "opportunity_upsert",
+          "clientMs": 103.7325
+        },
+        {
+          "ordinal": 35,
+          "phase": "notification",
+          "clientMs": 106.19149999999999
+        },
+        {
+          "ordinal": 36,
+          "phase": "opportunity_upsert",
+          "clientMs": 102.9083
+        },
+        {
+          "ordinal": 37,
+          "phase": "notification",
+          "clientMs": 98.0595
+        },
+        {
+          "ordinal": 38,
+          "phase": "opportunity_upsert",
+          "clientMs": 114.3441
+        },
+        {
+          "ordinal": 39,
+          "phase": "notification",
+          "clientMs": 116.7888
+        },
+        {
+          "ordinal": 40,
+          "phase": "opportunity_upsert",
+          "clientMs": 118.5708
+        },
+        {
+          "ordinal": 41,
+          "phase": "notification",
+          "clientMs": 102.7999
+        },
+        {
+          "ordinal": 42,
+          "phase": "opportunity_upsert",
+          "clientMs": 109.8441
+        },
+        {
+          "ordinal": 43,
+          "phase": "notification",
+          "clientMs": 119.4138
+        },
+        {
+          "ordinal": 44,
+          "phase": "opportunity_upsert",
+          "clientMs": 105.7404
+        },
+        {
+          "ordinal": 45,
+          "phase": "notification",
+          "clientMs": 99.8827
+        },
+        {
+          "ordinal": 46,
+          "phase": "opportunity_upsert",
+          "clientMs": 111.3186
+        },
+        {
+          "ordinal": 47,
+          "phase": "notification",
+          "clientMs": 106.4124
+        },
+        {
+          "ordinal": 48,
+          "phase": "opportunity_upsert",
+          "clientMs": 109.49549999999999
+        },
+        {
+          "ordinal": 49,
+          "phase": "notification",
+          "clientMs": 121.9502
+        },
+        {
+          "ordinal": 50,
+          "phase": "opportunity_upsert",
+          "clientMs": 112.0003
+        },
+        {
+          "ordinal": 51,
+          "phase": "notification",
+          "clientMs": 99.2248
+        },
+        {
+          "ordinal": 52,
+          "phase": "opportunity_upsert",
+          "clientMs": 105.45649999999999
+        },
+        {
+          "ordinal": 53,
+          "phase": "notification",
+          "clientMs": 105.04570000000001
+        },
+        {
+          "ordinal": 54,
+          "phase": "opportunity_upsert",
+          "clientMs": 116.6647
+        },
+        {
+          "ordinal": 55,
+          "phase": "notification",
+          "clientMs": 121.6091
+        },
+        {
+          "ordinal": 56,
+          "phase": "opportunity_upsert",
+          "clientMs": 108.5967
+        },
+        {
+          "ordinal": 57,
+          "phase": "notification",
+          "clientMs": 99.7522
+        },
+        {
+          "ordinal": 58,
+          "phase": "opportunity_upsert",
+          "clientMs": 98.5055
+        },
+        {
+          "ordinal": 59,
+          "phase": "notification",
+          "clientMs": 106.0487
+        },
+        {
+          "ordinal": 60,
+          "phase": "opportunity_upsert",
+          "clientMs": 101.9573
+        },
+        {
+          "ordinal": 61,
+          "phase": "notification",
+          "clientMs": 109.64540000000001
+        },
+        {
+          "ordinal": 62,
+          "phase": "opportunity_upsert",
+          "clientMs": 102.9571
+        },
+        {
+          "ordinal": 63,
+          "phase": "notification",
+          "clientMs": 102.72240000000001
+        },
+        {
+          "ordinal": 64,
+          "phase": "native",
+          "clientMs": 108.2476
+        },
+        {
+          "ordinal": 65,
+          "phase": "candidates",
+          "clientMs": 644.4404000000001
+        },
+        {
+          "ordinal": 66,
+          "phase": "prior_evidence",
+          "clientMs": 127.5308
+        },
+        {
+          "ordinal": 67,
+          "phase": "opportunity_upsert",
+          "clientMs": 100.66550000000001
+        },
+        {
+          "ordinal": 68,
+          "phase": "notification",
+          "clientMs": 115.27669999999999
+        },
+        {
+          "ordinal": 69,
+          "phase": "opportunity_upsert",
+          "clientMs": 105.4646
+        },
+        {
+          "ordinal": 70,
+          "phase": "notification",
+          "clientMs": 103.7689
+        },
+        {
+          "ordinal": 71,
+          "phase": "native",
+          "clientMs": 116.2976
+        },
+        {
+          "ordinal": 72,
+          "phase": "native",
+          "clientMs": 113.128
+        },
+        {
+          "ordinal": 73,
+          "phase": "definitions",
+          "clientMs": 110.5766
+        },
+        {
+          "ordinal": 74,
+          "phase": "candidates",
+          "clientMs": 110.129
+        },
+        {
+          "ordinal": 75,
+          "phase": "definitions",
+          "clientMs": 110.7441
+        },
+        {
+          "ordinal": 76,
+          "phase": "candidates",
+          "clientMs": 125.6209
+        },
+        {
+          "ordinal": 77,
+          "phase": "native",
+          "clientMs": 111.7126
+        },
+        {
+          "ordinal": 78,
+          "phase": "candidates",
+          "clientMs": 262.4939
+        },
+        {
+          "ordinal": 79,
+          "phase": "geography",
+          "clientMs": 108.8215
+        },
+        {
+          "ordinal": 80,
+          "phase": "prior_evidence",
+          "clientMs": 103.6694
+        },
+        {
+          "ordinal": 81,
+          "phase": "opportunity_upsert",
+          "clientMs": 105.6259
+        },
+        {
+          "ordinal": 82,
+          "phase": "opportunity_upsert",
+          "clientMs": 101.1596
+        },
+        {
+          "ordinal": 83,
+          "phase": "opportunity_upsert",
+          "clientMs": 129.3512
+        },
+        {
+          "ordinal": 84,
+          "phase": "opportunity_upsert",
+          "clientMs": 106.8998
+        },
+        {
+          "ordinal": 85,
+          "phase": "opportunity_upsert",
+          "clientMs": 123.4741
+        },
+        {
+          "ordinal": 86,
+          "phase": "opportunity_upsert",
+          "clientMs": 104.0986
+        },
+        {
+          "ordinal": 87,
+          "phase": "native",
+          "clientMs": 121.6667
+        },
+        {
+          "ordinal": 88,
+          "phase": "native",
+          "clientMs": 130.2851
+        },
+        {
+          "ordinal": 89,
+          "phase": "candidates",
+          "clientMs": 142.2305
+        },
+        {
+          "ordinal": 90,
+          "phase": "opportunity_upsert",
+          "clientMs": 102.3123
+        },
+        {
+          "ordinal": 91,
+          "phase": "opportunity_upsert",
+          "clientMs": 114.6588
+        },
+        {
+          "ordinal": 92,
+          "phase": "native",
+          "clientMs": 117.04910000000001
+        },
+        {
+          "ordinal": 93,
+          "phase": "candidates",
+          "clientMs": 129.225
+        },
+        {
+          "ordinal": 94,
+          "phase": "candidates",
+          "clientMs": 128.2135
+        },
+        {
+          "ordinal": 95,
+          "phase": "opportunity_upsert",
+          "clientMs": 101.0877
+        },
+        {
+          "ordinal": 96,
+          "phase": "opportunity_upsert",
+          "clientMs": 109.6149
+        },
+        {
+          "ordinal": 97,
+          "phase": "opportunity_upsert",
+          "clientMs": 107.2683
+        },
+        {
+          "ordinal": 98,
+          "phase": "native",
+          "clientMs": 831.6392999999999
+        },
+        {
+          "ordinal": 99,
+          "phase": "candidates",
+          "clientMs": 138.3316
+        },
+        {
+          "ordinal": 100,
+          "phase": "opportunity_upsert",
+          "clientMs": 101.87830000000001
+        },
+        {
+          "ordinal": 101,
+          "phase": "opportunity_upsert",
+          "clientMs": 133.8445
+        },
+        {
+          "ordinal": 102,
+          "phase": "opportunity_upsert",
+          "clientMs": 144.0377
+        },
+        {
+          "ordinal": 103,
+          "phase": "native",
+          "clientMs": 109.65310000000001
+        },
+        {
+          "ordinal": 104,
+          "phase": "native",
+          "clientMs": 108.7959
+        },
+        {
+          "ordinal": 105,
+          "phase": "native",
+          "clientMs": 100.1515
+        },
+        {
+          "ordinal": 106,
+          "phase": "native",
+          "clientMs": 228.3282
+        },
+        {
+          "ordinal": 107,
+          "phase": "native",
+          "clientMs": 175.3928
+        },
+        {
+          "ordinal": 108,
+          "phase": "native",
+          "clientMs": 835.4124
+        },
+        {
+          "ordinal": 109,
+          "phase": "native",
+          "clientMs": 203.8191
+        },
+        {
+          "ordinal": 110,
+          "phase": "native",
+          "clientMs": 154.981
+        },
+        {
+          "ordinal": 111,
+          "phase": "native",
+          "clientMs": 177.9357
+        },
+        {
+          "ordinal": 112,
+          "phase": "definitions",
+          "clientMs": 689.5885000000001
+        },
+        {
+          "ordinal": 113,
+          "phase": "candidates",
+          "clientMs": 205.0965
+        },
+        {
+          "ordinal": 114,
+          "phase": "geography",
+          "clientMs": 249.6499
+        },
+        {
+          "ordinal": 115,
+          "phase": "prior_evidence",
+          "clientMs": 153.24769999999998
+        },
+        {
+          "ordinal": 116,
+          "phase": "opportunity_upsert",
+          "clientMs": 286.0524
+        },
+        {
+          "ordinal": 117,
+          "phase": "notification",
+          "clientMs": 121.6083
+        },
+        {
+          "ordinal": 118,
+          "phase": "opportunity_upsert",
+          "clientMs": 104.3116
+        },
+        {
+          "ordinal": 119,
+          "phase": "notification",
+          "clientMs": 173.8211
+        },
+        {
+          "ordinal": 120,
+          "phase": "definitions",
+          "clientMs": 140.79420000000002
+        },
+        {
+          "ordinal": 121,
+          "phase": "candidates",
+          "clientMs": 246.4979
+        },
+        {
+          "ordinal": 122,
+          "phase": "native",
+          "clientMs": 152.0087
+        },
+        {
+          "ordinal": 123,
+          "phase": "candidates",
+          "clientMs": 1329.2975000000001
+        },
+        {
+          "ordinal": 124,
+          "phase": "prior_evidence",
+          "clientMs": 1632.5449
+        },
+        {
+          "ordinal": 125,
+          "phase": "opportunity_upsert",
+          "clientMs": 101.9158
+        },
+        {
+          "ordinal": 126,
+          "phase": "notification",
+          "clientMs": 106.47420000000001
+        },
+        {
+          "ordinal": 127,
+          "phase": "opportunity_upsert",
+          "clientMs": 104.56519999999999
+        },
+        {
+          "ordinal": 128,
+          "phase": "notification",
+          "clientMs": 108.6639
+        },
+        {
+          "ordinal": 129,
+          "phase": "opportunity_upsert",
+          "clientMs": 100.52210000000001
+        },
+        {
+          "ordinal": 130,
+          "phase": "notification",
+          "clientMs": 97.77510000000001
+        },
+        {
+          "ordinal": 131,
+          "phase": "opportunity_upsert",
+          "clientMs": 102.09949999999999
+        },
+        {
+          "ordinal": 132,
+          "phase": "notification",
+          "clientMs": 102.2454
+        },
+        {
+          "ordinal": 133,
+          "phase": "opportunity_upsert",
+          "clientMs": 103.7415
+        },
+        {
+          "ordinal": 134,
+          "phase": "notification",
+          "clientMs": 104.2939
+        },
+        {
+          "ordinal": 135,
+          "phase": "opportunity_upsert",
+          "clientMs": 103.019
+        },
+        {
+          "ordinal": 136,
+          "phase": "notification",
+          "clientMs": 192.0085
+        },
+        {
+          "ordinal": 137,
+          "phase": "opportunity_upsert",
+          "clientMs": 114.3102
+        },
+        {
+          "ordinal": 138,
+          "phase": "notification",
+          "clientMs": 138.81969999999998
+        },
+        {
+          "ordinal": 139,
+          "phase": "opportunity_upsert",
+          "clientMs": 112.89150000000001
+        },
+        {
+          "ordinal": 140,
+          "phase": "notification",
+          "clientMs": 215.9998
+        },
+        {
+          "ordinal": 141,
+          "phase": "opportunity_upsert",
+          "clientMs": 125.7144
+        },
+        {
+          "ordinal": 142,
+          "phase": "notification",
+          "clientMs": 115.93539999999999
+        },
+        {
+          "ordinal": 143,
+          "phase": "opportunity_upsert",
+          "clientMs": 134.6107
+        },
+        {
+          "ordinal": 144,
+          "phase": "notification",
+          "clientMs": 140.2549
+        },
+        {
+          "ordinal": 145,
+          "phase": "candidates",
+          "clientMs": 554.5498
+        },
+        {
+          "ordinal": 146,
+          "phase": "native",
+          "clientMs": 393.3724
+        },
+        {
+          "ordinal": 147,
+          "phase": "candidates",
+          "clientMs": 1108.7411
+        },
+        {
+          "ordinal": 148,
+          "phase": "prior_evidence",
+          "clientMs": 361.3059
+        },
+        {
+          "ordinal": 149,
+          "phase": "opportunity_upsert",
+          "clientMs": 135.80900000000003
+        },
+        {
+          "ordinal": 150,
+          "phase": "opportunity_upsert",
+          "clientMs": 104.85300000000001
+        },
+        {
+          "ordinal": 151,
+          "phase": "opportunity_upsert",
+          "clientMs": 122.17530000000001
+        },
+        {
+          "ordinal": 152,
+          "phase": "opportunity_upsert",
+          "clientMs": 134.5465
+        },
+        {
+          "ordinal": 153,
+          "phase": "opportunity_upsert",
+          "clientMs": 112.58279999999999
+        },
+        {
+          "ordinal": 154,
+          "phase": "opportunity_upsert",
+          "clientMs": 126.73209999999999
+        },
+        {
+          "ordinal": 155,
+          "phase": "opportunity_upsert",
+          "clientMs": 104.9909
+        },
+        {
+          "ordinal": 156,
+          "phase": "opportunity_upsert",
+          "clientMs": 153.4288
+        },
+        {
+          "ordinal": 157,
+          "phase": "opportunity_upsert",
+          "clientMs": 125.7584
+        },
+        {
+          "ordinal": 158,
+          "phase": "opportunity_upsert",
+          "clientMs": 145.7476
+        },
+        {
+          "ordinal": 159,
+          "phase": "opportunity_upsert",
+          "clientMs": 303.7499
+        },
+        {
+          "ordinal": 160,
+          "phase": "opportunity_upsert",
+          "clientMs": 142.16490000000002
+        },
+        {
+          "ordinal": 161,
+          "phase": "opportunity_upsert",
+          "clientMs": 163.77089999999998
+        },
+        {
+          "ordinal": 162,
+          "phase": "opportunity_upsert",
+          "clientMs": 271.7601
+        },
+        {
+          "ordinal": 163,
+          "phase": "native",
+          "clientMs": 226.9026
+        },
+        {
+          "ordinal": 164,
+          "phase": "candidates",
+          "clientMs": 330.3151
+        },
+        {
+          "ordinal": 165,
+          "phase": "prior_evidence",
+          "clientMs": 265.1329
+        },
+        {
+          "ordinal": 166,
+          "phase": "opportunity_upsert",
+          "clientMs": 108.20009999999999
+        },
+        {
+          "ordinal": 167,
+          "phase": "opportunity_upsert",
+          "clientMs": 128.2668
+        },
+        {
+          "ordinal": 168,
+          "phase": "opportunity_upsert",
+          "clientMs": 137.96030000000002
+        },
+        {
+          "ordinal": 169,
+          "phase": "opportunity_upsert",
+          "clientMs": 104.5082
+        },
+        {
+          "ordinal": 170,
+          "phase": "opportunity_upsert",
+          "clientMs": 116.0388
+        },
+        {
+          "ordinal": 171,
+          "phase": "opportunity_upsert",
+          "clientMs": 184.338
+        },
+        {
+          "ordinal": 172,
+          "phase": "opportunity_upsert",
+          "clientMs": 117.2784
+        },
+        {
+          "ordinal": 173,
+          "phase": "opportunity_upsert",
+          "clientMs": 153.4314
+        },
+        {
+          "ordinal": 174,
+          "phase": "opportunity_upsert",
+          "clientMs": 118.7299
+        },
+        {
+          "ordinal": 175,
+          "phase": "opportunity_upsert",
+          "clientMs": 107.4555
+        },
+        {
+          "ordinal": 176,
+          "phase": "notification",
+          "clientMs": 141.40800000000002
+        },
+        {
+          "ordinal": 177,
+          "phase": "opportunity_upsert",
+          "clientMs": 186.5042
+        },
+        {
+          "ordinal": 178,
+          "phase": "candidates",
+          "clientMs": 491.04449999999997
+        },
+        {
+          "ordinal": 179,
+          "phase": "opportunity_upsert",
+          "clientMs": 169.7431
+        },
+        {
+          "ordinal": 180,
+          "phase": "opportunity_upsert",
+          "clientMs": 116.9611
+        },
+        {
+          "ordinal": 181,
+          "phase": "opportunity_upsert",
+          "clientMs": 196.1273
+        },
+        {
+          "ordinal": 182,
+          "phase": "opportunity_upsert",
+          "clientMs": 141.6251
+        },
+        {
+          "ordinal": 183,
+          "phase": "native",
+          "clientMs": 521.2981
+        },
+        {
+          "ordinal": 184,
+          "phase": "native",
+          "clientMs": 109.64599999999999
+        },
+        {
+          "ordinal": 185,
+          "phase": "native",
+          "clientMs": 125.499
+        },
+        {
+          "ordinal": 186,
+          "phase": "native",
+          "clientMs": 147.6085
+        },
+        {
+          "ordinal": 187,
+          "phase": "native",
+          "clientMs": 109.3525
+        },
+        {
+          "ordinal": 188,
+          "phase": "native",
+          "clientMs": 102.8552
+        },
+        {
+          "ordinal": 189,
+          "phase": "native",
+          "clientMs": 115.4306
+        },
+        {
+          "ordinal": 190,
+          "phase": "native",
+          "clientMs": 152.5206
+        },
+        {
+          "ordinal": 191,
+          "phase": "candidates",
+          "clientMs": 160.51000000000002
+        },
+        {
+          "ordinal": 192,
+          "phase": "prior_evidence",
+          "clientMs": 487.7702
+        },
+        {
+          "ordinal": 193,
+          "phase": "opportunity_upsert",
+          "clientMs": 103.436
+        },
+        {
+          "ordinal": 194,
+          "phase": "opportunity_upsert",
+          "clientMs": 121.4855
+        },
+        {
+          "ordinal": 195,
+          "phase": "candidates",
+          "clientMs": 113.955
+        },
+        {
+          "ordinal": 196,
+          "phase": "native",
+          "clientMs": 239.8271
+        },
+        {
+          "ordinal": 197,
+          "phase": "native",
+          "clientMs": 124.0985
+        },
+        {
+          "ordinal": 198,
+          "phase": "definitions",
+          "clientMs": 347.2286
+        },
+        {
+          "ordinal": 199,
+          "phase": "candidates",
+          "clientMs": 119.0844
+        },
+        {
+          "ordinal": 200,
+          "phase": "candidates",
+          "clientMs": 884.1425
+        },
+        {
+          "ordinal": 201,
+          "phase": "native",
+          "clientMs": 1093.8680000000002
+        },
+        {
+          "ordinal": 202,
+          "phase": "native",
+          "clientMs": 158.5115
+        },
+        {
+          "ordinal": 203,
+          "phase": "native",
+          "clientMs": 723.2153
+        },
+        {
+          "ordinal": 204,
+          "phase": "native",
+          "clientMs": 572.9642
+        },
+        {
+          "ordinal": 205,
+          "phase": "native",
+          "clientMs": 740.782
+        },
+        {
+          "ordinal": 206,
+          "phase": "native",
+          "clientMs": 198.6313
+        },
+        {
+          "ordinal": 207,
+          "phase": "native",
+          "clientMs": 1534.474
+        },
+        {
+          "ordinal": 208,
+          "phase": "native",
+          "clientMs": 121.1909
+        },
+        {
+          "ordinal": 209,
+          "phase": "candidates",
+          "clientMs": 779.4514
+        },
+        {
+          "ordinal": 210,
+          "phase": "native",
+          "clientMs": 1982.8515
+        },
+        {
+          "ordinal": 211,
+          "phase": "native",
+          "clientMs": 140.8953
+        },
+        {
+          "ordinal": 212,
+          "phase": "native",
+          "clientMs": 198.3552
+        },
+        {
+          "ordinal": 213,
+          "phase": "native",
+          "clientMs": 244.9997
+        },
+        {
+          "ordinal": 214,
+          "phase": "native",
+          "clientMs": 267.1101
+        },
+        {
+          "ordinal": 215,
+          "phase": "native",
+          "clientMs": 127.14809999999999
+        },
+        {
+          "ordinal": 216,
+          "phase": "native",
+          "clientMs": 241.2726
+        },
+        {
+          "ordinal": 217,
+          "phase": "native",
+          "clientMs": 133.5106
+        },
+        {
+          "ordinal": 218,
+          "phase": "candidates",
+          "clientMs": 563.9289
+        },
+        {
+          "ordinal": 219,
+          "phase": "prior_evidence",
+          "clientMs": 121.5187
+        },
+        {
+          "ordinal": 220,
+          "phase": "opportunity_upsert",
+          "clientMs": 114.64829999999999
+        },
+        {
+          "ordinal": 221,
+          "phase": "opportunity_upsert",
+          "clientMs": 128.9108
+        },
+        {
+          "ordinal": 222,
+          "phase": "candidates",
+          "clientMs": 178.96409999999997
+        },
+        {
+          "ordinal": 223,
+          "phase": "deactivate_and_stamp",
+          "clientMs": 296.13660000000004
+        },
+        {
+          "ordinal": 224,
+          "phase": "deactivate_and_stamp",
+          "clientMs": 339.1613
+        },
+        {
+          "ordinal": 225,
+          "phase": "deactivate_and_stamp",
+          "clientMs": 264.7496
+        },
+        {
+          "ordinal": 226,
+          "phase": "snapshot_age",
+          "clientMs": 177.7141
+        }
+      ],
+      "timingScope": "Client operations include network and reader residence; outside time includes application, scheduling and uninstrumented transaction control. Not PostgreSQL CPU."
+    }
+  ]
+}

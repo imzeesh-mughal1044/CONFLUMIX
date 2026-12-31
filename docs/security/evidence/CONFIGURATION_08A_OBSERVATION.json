@@ -1,0 +1,272 @@
+{
+  "scheduledWindowSeconds": 360,
+  "forcedRefreshAttempts": 0,
+  "samples": [
+    {
+      "observedAt": "2026-12-31T04:56:24.137869+00:00",
+      "elapsedSeconds": 0.0,
+      "matching": {
+        "status": 503,
+        "durationMs": 669.626,
+        "errorCode": "matching_evaluation_stale"
+      },
+      "analytics": {
+        "status": 503,
+        "durationMs": 686.916,
+        "errorCode": "matching_evaluation_stale"
+      }
+    },
+    {
+      "observedAt": "2026-12-31T04:56:44.138229+00:00",
+      "elapsedSeconds": 20.0,
+      "matching": {
+        "status": 200,
+        "durationMs": 2558.081,
+        "errorCode": null
+      },
+      "analytics": {
+        "status": 200,
+        "durationMs": 2653.96,
+        "errorCode": null
+      }
+    },
+    {
+      "observedAt": "2026-12-31T04:57:04.138352+00:00",
+      "elapsedSeconds": 40.001,
+      "matching": {
+        "status": 200,
+        "durationMs": 2577.614,
+        "errorCode": null
+      },
+      "analytics": {
+        "status": 200,
+        "durationMs": 2137.227,
+        "errorCode": null
+      }
+    },
+    {
+      "observedAt": "2026-12-31T04:57:24.138306+00:00",
+      "elapsedSeconds": 60.001,
+      "matching": {
+        "status": 200,
+        "durationMs": 2254.683,
+        "errorCode": null
+      },
+      "analytics": {
+        "status": 200,
+        "durationMs": 1943.878,
+        "errorCode": null
+      }
+    },
+    {
+      "observedAt": "2026-12-31T04:57:44.138488+00:00",
+      "elapsedSeconds": 80.001,
+      "matching": {
+        "status": 200,
+        "durationMs": 4096.447,
+        "errorCode": null
+      },
+      "analytics": {
+        "status": 200,
+        "durationMs": 1926.541,
+        "errorCode": null
+      }
+    },
+    {
+      "observedAt": "2026-12-31T04:58:04.138230+00:00",
+      "elapsedSeconds": 100.0,
+      "matching": {
+        "status": 200,
+        "durationMs": 2223.881,
+        "errorCode": null
+      },
+      "analytics": {
+        "status": 200,
+        "durationMs": 2353.874,
+        "errorCode": null
+      }
+    },
+    {
+      "observedAt": "2026-12-31T04:58:24.138328+00:00",
+      "elapsedSeconds": 120.001,
+      "matching": {
+        "status": 200,
+        "durationMs": 3345.083,
+        "errorCode": null
+      },
+      "analytics": {
+        "status": 200,
+        "durationMs": 2116.654,
+        "errorCode": null
+      }
+    },
+    {
+      "observedAt": "2026-12-31T04:58:44.138534+00:00",
+      "elapsedSeconds": 140.001,
+      "matching": {
+        "status": 503,
+        "durationMs": 521.639,
+        "errorCode": "matching_evaluation_stale"
+      },
+      "analytics": {
+        "status": 503,
+        "durationMs": 608.817,
+        "errorCode": "matching_evaluation_stale"
+      }
+    },
+    {
+      "observedAt": "2026-12-31T04:59:04.138462+00:00",
+      "elapsedSeconds": 160.001,
+      "matching": {
+        "status": 200,
+        "durationMs": 3888.658,
+        "errorCode": null
+      },
+      "analytics": {
+        "status": 200,
+        "durationMs": 2528.567,
+        "errorCode": null
+      }
+    },
+    {
+      "observedAt": "2026-12-31T04:59:24.138478+00:00",
+      "elapsedSeconds": 180.001,
+      "matching": {
+        "status": 200,
+        "durationMs": 4267.603,
+        "errorCode": null
+      },
+      "analytics": {
+        "status": 200,
+        "durationMs": 2355.27,
+        "errorCode": null
+      }
+    },
+    {
+      "observedAt": "2026-12-31T04:59:44.138413+00:00",
+      "elapsedSeconds": 200.001,
+      "matching": {
+        "status": 200,
+        "durationMs": 3751.879,
+        "errorCode": null
+      },
+      "analytics": {
+        "status": 503,
+        "durationMs": 338.123,
+        "errorCode": "matching_evaluation_stale"
+      }
+    },
+    {
+      "observedAt": "2026-12-31T05:00:04.138173+00:00",
+      "elapsedSeconds": 220.0,
+      "matching": {
+        "status": 200,
+        "durationMs": 2921.319,
+        "errorCode": null
+      },
+      "analytics": {
+        "status": 200,
+        "durationMs": 2117.25,
+        "errorCode": null
+      }
+    },
+    {
+      "observedAt": "2026-12-31T05:00:24.138617+00:00",
+      "elapsedSeconds": 240.001,
+      "matching": {
+        "status": 200,
+        "durationMs": 2452.543,
+        "errorCode": null
+      },
+      "analytics": {
+        "status": 200,
+        "durationMs": 2093.922,
+        "errorCode": null
+      }
+    },
+    {
+      "observedAt": "2026-12-31T05:00:44.138585+00:00",
+      "elapsedSeconds": 260.001,
+      "matching": {
+        "status": 200,
+        "durationMs": 2625.918,
+        "errorCode": null
+      },
+      "analytics": {
+        "status": 200,
+        "durationMs": 2042.268,
+        "errorCode": null
+      }
+    },
+    {
+      "observedAt": "2026-12-31T05:01:04.138037+00:00",
+      "elapsedSeconds": 280.0,
+      "matching": {
+        "status": 200,
+        "durationMs": 2641.449,
+        "errorCode": null
+      },
+      "analytics": {
+        "status": 200,
+        "durationMs": 1951.665,
+        "errorCode": null
+      }
+    },
+    {
+      "observedAt": "2026-12-31T05:01:24.138470+00:00",
+      "elapsedSeconds": 300.001,
+      "matching": {
+        "status": 200,
+        "durationMs": 2089.966,
+        "errorCode": null
+      },
+      "analytics": {
+        "status": 200,
+        "durationMs": 1797.692,
+        "errorCode": null
+      }
+    },
+    {
+      "observedAt": "2026-12-31T05:01:44.138418+00:00",
+      "elapsedSeconds": 320.001,
+      "matching": {
+        "status": 200,
+        "durationMs": 2818.64,
+        "errorCode": null
+      },
+      "analytics": {
+        "status": 200,
+        "durationMs": 2177.909,
+        "errorCode": null
+      }
+    },
+    {
+      "observedAt": "2026-12-31T05:02:04.138321+00:00",
+      "elapsedSeconds": 340.001,
+      "matching": {
+        "status": 503,
+        "durationMs": 313.866,
+        "errorCode": "matching_evaluation_stale"
+      },
+      "analytics": {
+        "status": 503,
+        "durationMs": 308.742,
+        "errorCode": "matching_evaluation_stale"
+      }
+    },
+    {
+      "observedAt": "2026-12-31T05:02:24.138379+00:00",
+      "elapsedSeconds": 360.001,
+      "matching": {
+        "status": 200,
+        "durationMs": 2760.451,
+        "errorCode": null
+      },
+      "analytics": {
+        "status": 200,
+        "durationMs": 1947.955,
+        "errorCode": null
+      }
+    }
+  ]
+}
