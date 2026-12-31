@@ -6790,3 +6790,32 @@ Fresh MCP and restricted VerifyFull indexing preflight PASS; candidate/retained 
 ## Configurations 04 and 05 - 30 December 2026
 
 Index selection/evaluation complete; removal deferred by lead, both indexes/83history entries preserved. Local services restored through the established launcher with VerifyFull/pool4. Three existing DPAPI-backed accounts and ten browser workspace observations pass; exact evidence, hosted-vs-lead-reported settings, isolated tests, no-mutation limitations and one consolidated lead procedure are in [Configuration04](../security/CONFIGURATION_04_AUTHENTICATION_VERIFICATION.md) and [Configuration05](../security/CONFIGURATION_05_LOCAL_CREDENTIAL_PROTECTION.md). Local plaintext password fields are retired only after genuine acceptance; no provider/password/factor/Git/schema/payment/deployment change. Whole-point totals23complete/71partial/2blocked unchanged; original96bodies preserved.
+
+
+## Configuration07 evidence — 30 December2026
+
+Points45/48/51/68 receive additional scoped evidence, not completion: fresh read-only catalogue115app tables/25RLS/90without; no effective app/ref browser schema+table or column access; all167tables plus18application/analytics views classified. Actual ASP.NET/JWT revocation middleware passes207isolated assertions;18ADO protocol assertions do not prove PostgreSQL RLS/pooling. Exact v01 pilot/function/rollback/preflight SQL prepared outside automatic migrations. No compatible isolated PostgreSQL; real policy/function execution, installed overhead, consumer/writer/provider integration and hosted activation remain open. Existing live routes are unmarked and the guard defaults off. No genuine session invalidation. See [RLS report](../security/CONFIGURATION_07_ROW_LEVEL_SECURITY.md) and [revocation report](../security/CONFIGURATION_07_SESSION_REVOCATION.md). Original96bodies and totals23complete/71partial/2blocked unchanged; Configuration06 operational backup remains deferred.
+
+
+## Configuration08 evidence — 31 December2026 PKT
+
+Points45–48/51 and applicable CSRF/cookie/proxy/performance clauses receive scoped evidence only. Actual Next default-off HttpOnly BFF boundary implemented with isolated per-session Supabase SDK, CSRF, explicit upstream/method mappings, bounded buffered media, serialized refresh and canonical Host handling.110synthetic boundary assertions pass; real3account/marketplace/latency checks110of111pass, plus private-document supplement23of24pass. Both failures are the same pre-existing HAVEN matching freshness503. API Release/typecheck/lint(0errors/5existing warnings)/production build pass. Existing browser-token path remains active; no global HttpOnly acceptance or genuine Google/MFA/recovery/upload/logout claim. Matching error classification preserves exact120s gate; operational cycle/optimization approval remains. See [Configuration08](../security/CONFIGURATION_08_HTTPONLY_AND_BFF.md). Original96bodies and23complete/71partial/2blocked totals unchanged. Config07RLS/revocation inactive; Config06operational backup deferred.
+
+
+### Configuration09 upload and resource security —31 December2026
+
+Existing clamd adapter reused, still default-off. Multipart filename/type/content/
+size admission now runs even without scanning; two active upload requests and two
+direct-object verifications, no waiting queues, bounded deadlines and actual-byte
+validation. WebP dimensions and CSV formula-prefix escaping strengthened.
+Backend build0 warnings/errors; UploadScanning55 isolated (including real ASP.NET
+buffer cleanup, fake engine/Storage); SharedAccount50; Python23; frontend typecheck
+pass/lint0 errors5 unchanged-file warnings; live12/12 negative/read-only checks.
+No genuine engine/EICAR or durable quarantine acceptance. No private files sent
+externally. Seven buckets private, shop bucket public, hosted limits/policies
+unchanged. Current machine8072MiB total/941MiB available; installation not safe
+against cited engine guidance. See CONFIGURATION_09_HANDOVER.md,
+CONFIGURATION_09_RESOURCE_CAPACITY.md and CONFIGURATION_09_MALWARE_SCANNING.md
+under docs/security. No status promotion:96 totals23/71/2;247 totals5/2/174/35/31.
+Full requirement bodies preserved. No evaluator/freshness changes or additional
+refresh; backup/global security activations remain deferred. Stop at09.

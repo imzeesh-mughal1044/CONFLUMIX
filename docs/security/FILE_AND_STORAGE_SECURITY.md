@@ -41,3 +41,22 @@ No scanner deployment, policy migration or quarantine database change was approv
 ## Continuation evidence - 30 December 2026
 
 Actual Windows and Ubuntu WSL inspection found no ClamAV command/service or signatures. The machine has about7.88GiB physical RAM with only264MiB available during the observed build; WSL virtual availability is not additional physical capacity. Existing assets remain in their original private/public workflows. The source adapter17 protocol tests and BFF bounded upload fixtures use emulation/fake transport, not real malware detection or Storage writes. QUARANTINE_AND_ENGINE_ACCEPTANCE_PLAN.md defines immutable private staging, scan/release states, all upload families and approval prerequisites. Public shop direct uploads still require quarantine work before scanner-dependent enforcement; no bucket was made public or existing asset moved.
+
+
+### Configuration09 upload and resource security —31 December2026
+
+Existing clamd adapter reused, still default-off. Multipart filename/type/content/
+size admission now runs even without scanning; two active upload requests and two
+direct-object verifications, no waiting queues, bounded deadlines and actual-byte
+validation. WebP dimensions and CSV formula-prefix escaping strengthened.
+Backend build0 warnings/errors; UploadScanning55 isolated (including real ASP.NET
+buffer cleanup, fake engine/Storage); SharedAccount50; Python23; frontend typecheck
+pass/lint0 errors5 unchanged-file warnings; live12/12 negative/read-only checks.
+No genuine engine/EICAR or durable quarantine acceptance. No private files sent
+externally. Seven buckets private, shop bucket public, hosted limits/policies
+unchanged. Current machine8072MiB total/941MiB available; installation not safe
+against cited engine guidance. See CONFIGURATION_09_HANDOVER.md,
+CONFIGURATION_09_RESOURCE_CAPACITY.md and CONFIGURATION_09_MALWARE_SCANNING.md
+under docs/security. No status promotion:96 totals23/71/2;247 totals5/2/174/35/31.
+Full requirement bodies preserved. No evaluator/freshness changes or additional
+refresh; backup/global security activations remain deferred. Stop at09.

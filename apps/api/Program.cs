@@ -13,6 +13,15 @@ ProductionDeployment.Validate(builder.Configuration, builder.Environment);
 // Covers endpoints without a smaller explicit limit; a validated single upload
 // is at most 5 MiB. Existing stricter per-endpoint limits remain in effect.
 builder.WebHost.ConfigureKestrel(options => options.Limits.MaxRequestBodySize = 8 * 1024 * 1024);
+builder.Services.Configure<Microsoft.AspNetCore.Http.Features.FormOptions>(options => {
+    options.MultipartBodyLengthLimit = UploadFileRules.MaximumBytes;
+    options.MemoryBufferThreshold = 64 * 1024;
+    options.ValueCountLimit = 32;
+    options.ValueLengthLimit = 64 * 1024;
+    options.MultipartHeadersCountLimit = 16;
+    options.MultipartHeadersLengthLimit = 16 * 1024;
+    options.MultipartBoundaryLengthLimit = 128;
+});
 builder.Services.ConfigureHttpJsonOptions(options => options.SerializerOptions.MaxDepth = 32);
 const string corsPolicy = "conflumix-web";
 
@@ -52,8 +61,13 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         }
     });
 builder.Services.AddAuthorization();
+// Configuration07 proposal only: no normal route carries ImmediateSessionRequired.
+builder.Services.Configure<SessionRevocationOptions>(builder.Configuration.GetSection("Security:SessionRevocation"));
+builder.Services.AddSingleton<TimeProvider>(TimeProvider.System);
+builder.Services.AddSingleton<ISessionAuthority,PostgresSessionAuthority>();
 PublicResponseCompression.Configure(builder.Services);
 builder.Services.AddSingleton<UploadMalwareScanner>();
+builder.Services.AddSingleton<IUploadMalwareScanner>(services => services.GetRequiredService<UploadMalwareScanner>());
 builder.Services.AddHttpClient<SellerDocumentVerifier>();
 builder.Services.AddHttpClient<SafepaySandboxClient>(client => client.Timeout = TimeSpan.FromSeconds(8));
 builder.Services.AddHostedService<SafepayEventWorker>();
@@ -123,6 +137,7 @@ builder.Services.AddSingleton(provider =>
     new ProfileStore(provider.GetRequiredService<ConflumixDatabase>().DataSource));
 
 var app = builder.Build();
+app.Logger.LogInformation("HAVEN worker registration count {Count}; process {ProcessId}.",app.Services.GetServices<IHostedService>().Count(service=>service is HavenMatchingWorker),Environment.ProcessId);
 app.UseApiRequestProtection();
 if (allowedOrigins.Length == 0)
 {
@@ -198,6 +213,7 @@ app.UseAuthentication();
 app.UseWhen(PublicResponseCompression.Eligible, branch => branch.UseResponseCompression());
 app.UseRateLimiter();
 app.UseAuthorization();
+app.UseMiddleware<ImmediateSessionRevocationMiddleware>();
 app.UseMiddleware<UploadScanMiddleware>();
 
 app.MapGet("/", () => Results.Ok(new

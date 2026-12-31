@@ -1,0 +1,68 @@
+{
+  "checks": [
+    {
+      "check": "haven authenticated identity",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "check": "community authenticated identity",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "check": "professional authenticated identity",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "check": "Anonymous upload denied",
+      "passed": true,
+      "status": 401
+    },
+    {
+      "check": "Authenticated invalid upload denied before storage: name/type",
+      "passed": true,
+      "status": 400
+    },
+    {
+      "check": "Authenticated invalid upload denied before storage: traversal",
+      "passed": true,
+      "status": 400
+    },
+    {
+      "check": "Authenticated invalid upload denied before storage: name/type",
+      "passed": true,
+      "status": 400
+    },
+    {
+      "check": "Valid PDF reaches normal nonexistent-owner-record gate without storage write",
+      "passed": true,
+      "status": 404
+    },
+    {
+      "check": "Disabled scanner truthfully reports not-scanned",
+      "passed": true,
+      "status": 404
+    },
+    {
+      "check": "Oversized multipart denied",
+      "passed": true,
+      "status": 400
+    },
+    {
+      "check": "Existing FORGE file denied to non-owner haven",
+      "passed": true,
+      "status": 404
+    },
+    {
+      "check": "Existing FORGE file denied to non-owner haven",
+      "passed": true,
+      "status": 404
+    }
+  ],
+  "passed": 12,
+  "total": 12,
+  "newStorageWrites": 0,
+  "note": "Only deliberately invalid or nonexistent-record upload requests; existing files read for denied access checks. No valid upload to an existing business record."
+}

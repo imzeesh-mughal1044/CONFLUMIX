@@ -1,0 +1,114 @@
+{
+  "configuration": 9,
+  "overall": "PARTIAL",
+  "safePreparationComplete": true,
+  "malwareEngineAcceptance": "BLOCKED",
+  "durableQuarantine": "BLOCKED",
+  "noScannerInstallation": true,
+  "noEicarOrRealMalware": true,
+  "noExternalFileSubmission": true,
+  "storageMetadataAndAssetCountsUnchanged": true,
+  "newStorageWrites": 0,
+  "tests": {
+    "apiReleaseBuild": {
+      "passed": true,
+      "warnings": 0,
+      "errors": 0
+    },
+    "UploadScanning": {
+      "passed": 55,
+      "engine": "protocol emulator, not genuine malware scanning",
+      "realAspNetBufferCleanup": true
+    },
+    "SharedAccount": {
+      "passed": 50,
+      "databaseWriteFlagsUsed": false
+    },
+    "pythonMatchingAndCache": {
+      "passed": 23
+    },
+    "frontendTypecheck": "PASS",
+    "frontendLint": {
+      "errors": 0,
+      "warnings": 5,
+      "changedFrontendSourceFiles": 0
+    },
+    "live": {
+      "passed": 12,
+      "total": 12,
+      "scope": "negative and nonexistent-record uploads; two existing foreign FORGE file denials"
+    },
+    "productionFrontendBuild": "not run; backend-only source changes and constrained capacity",
+    "containerBuild": "not run; Docker unavailable"
+  },
+  "freshnessContractChanged": false,
+  "matchingRefreshPostIssued": false,
+  "ledgersPromoted": 0,
+  "requirements": [
+    "2.13",
+    "7.1",
+    "7.2",
+    "7.3",
+    "7.4",
+    "7.5",
+    "7.6",
+    "7.7",
+    "7.8",
+    "7.9",
+    "11.4"
+  ],
+  "limitations": [
+    "No genuine malware-engine verdict",
+    "No durable quarantine",
+    "Direct public shop upload precedes association",
+    "Browser XLSX inflated-content limits remain partial",
+    "Not exhaustive all-role and all-file access acceptance"
+  ],
+  "configuration10Started": false,
+  "finalRuntime": {
+    "apiPid": 23468,
+    "webPid": 23688,
+    "analyticsPid": 19720,
+    "workerCount": 1,
+    "scheduledMatching": true,
+    "health": "4/4 HTTP200",
+    "sslMode": "VerifyFull",
+    "poolMaximum": 4
+  },
+  "changedFiles": [
+    "apps/api/ProfilePhotoRules.cs",
+    "apps/api/Program.cs",
+    "apps/api/SellerDocumentVerifier.cs",
+    "apps/api/TroveTransferEndpoints.cs",
+    "apps/api/UploadFileRules.cs",
+    "apps/api/UploadMalwareScanner.cs",
+    "docs/CONFLUMIX_SECURITY.md",
+    "docs/backend-flow.md",
+    "docs/data-science/IMPLEMENTATION_CHECKLIST.md",
+    "docs/frontend-flow.md",
+    "docs/security/CONFIGURATION_09_HANDOVER.md",
+    "docs/security/CONFIGURATION_09_MALWARE_SCANNING.md",
+    "docs/security/CONFIGURATION_09_RESOURCE_CAPACITY.md",
+    "docs/security/FILE_AND_STORAGE_SECURITY.md",
+    "docs/security/QUARANTINE_AND_ENGINE_ACCEPTANCE_PLAN.md",
+    "docs/security/SECURITY_CONTROL_COMPLIANCE_MATRIX.csv",
+    "docs/security/SECURITY_IMPLEMENTATION_TRACKER.md",
+    "docs/security/evidence/CONFIGURATION_09_CAPACITY.json",
+    "docs/security/evidence/CONFIGURATION_09_FINAL_HEALTH.json",
+    "docs/security/evidence/CONFIGURATION_09_LEDGER_RECONCILIATION.json",
+    "docs/security/evidence/CONFIGURATION_09_LIVE.json",
+    "docs/security/evidence/CONFIGURATION_09_SECRET_SCAN.json",
+    "docs/security/evidence/CONFIGURATION_09_STORAGE_FINAL.json",
+    "docs/security/evidence/CONFIGURATION_09_STORAGE_PREFLIGHT.json",
+    "docs/security/evidence/CONFIGURATION_09_VERIFICATION.json",
+    "docs/structure.md",
+    "docs/testing/NON_FUNCTIONAL_96_POINT_ACCEPTANCE_LEDGER.md",
+    "docs/testing/NON_FUNCTIONAL_LEAD_ACTIONS.md",
+    "docs/testing/NON_FUNCTIONAL_PENDING_APPROVALS.md",
+    "docs/testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md",
+    "tests/backend/SharedAccount.Tests/Program.cs",
+    "tests/backend/UploadScanning.Tests/Program.cs",
+    "tests/backend/UploadScanning.Tests/UploadScanning.Tests.csproj",
+    "workflow.md"
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "observedUtc": "2026-12-31T21:55:18.1758076+05:00",
+  "health": [
+    {
+      "url": "http://localhost:3000",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:5000/health",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:5000/health/db",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:8000/health",
+      "status": 200
+    },
+    {
+      "url": "http://localhost:5000/api/account/profile",
+      "status": 401
+    },
+    {
+      "url": "http://localhost:5000/api/haven/matching",
+      "status": 401
+    },
+    {
+      "url": "http://localhost:3000/api/bff-pilot/session",
+      "status": 404
+    }
+  ],
+  "expectedServicePids": {
+    "web": 10680,
+    "analytics": 3540,
+    "api": 1868
+  },
+  "restart": "Independent existing launchers; normal scheduler enabled; no manual refresh POST",
+  "verifiedListeners": [
+    {
+      "pid": 10680,
+      "port": 3000
+    },
+    {
+      "pid": 1868,
+      "port": 5000
+    },
+    {
+      "pid": 3540,
+      "port": 8000
+    }
+  ]
+}

@@ -186,6 +186,8 @@ Next: reconcile stale overview docs; confirm backend/auth/API decisions; build o
 
 This file is the agent entry point, not a duplicate specification. Product rules belong in PRD, technical decisions in TRD/architecture docs, UI rules in UX brief, chronological implementation/test evidence in `workflow.md`. Keep facts and proposed designs separate. When rules change, update PRD and this summary; when implementation changes, date workflow evidence and reconcile stale status in overview docs. Keep links relative and verify targets.
 
+Do not create a new Markdown report for each prompt or routine task. Report findings, changed files, checks, blockers and recommendations in the final response. Update existing authoritative documentation, structure/flow documents and trackers only when implementation materially changes their content; avoid duplicating information. Reserve standalone reports for significant architectural decisions, critical security investigations, major acceptance milestones or essential reproducible evidence. A request explicitly declining a standalone report takes precedence.
+
 ## 17. Development-group Data Science integration
 
 For every CONFLUMIX frontend or backend development group, identify all associated page IDs and cross-reference them against the CONFLUMIX Data Science Enhancement document. Integrate every applicable Data Science requirement into the corresponding development group while respecting frontend and backend responsibilities. Do not postpone applicable Data Science requirements into an unrelated standalone phase. Maintain requirement traceability and explicitly report unavailable dependencies. Apply this rule consistently across TROVE, FORGE, RELAY and HAVEN.

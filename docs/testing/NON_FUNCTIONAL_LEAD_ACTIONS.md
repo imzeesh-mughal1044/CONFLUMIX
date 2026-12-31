@@ -97,3 +97,110 @@ The current implementation is review-only, with no deletion executor. Read-only 
 Local UTC/redacted request, query/acquisition/pool, cache, analytics, health/resource and threshold/recovery records are available. The local reviewer sends no network notification. Choose an approved destination and owner; store its credential in the existing OS/host secret mechanism, outside the repository. Review a sanitized alert envelope containing rule, component, time window, counts and correlation reference only—no email, JWT/cookie, payment body, object URL or file content.
 
 **Action/verification after explicit send approval:** deliver one clearly labelled isolated alert and one recovery notice, verify receipt, deduplication, quiet-period/rate bounds and receiver authorization, then enable only reviewed thresholds. Do not connect ordinary API users to private metrics or security logs. **Rollback:** disable the sender/destination configuration while retaining local observations. **Accounts/cost:** no account changes; notifications go to people/services only after approval. Confirm an existing free entitlement; no paid monitoring plan is authorized. No notification has been sent.
+
+
+## Configuration07 — one consolidated activation decision
+
+Preparation and independently executable tests are complete; no immediate hosted activation is recommended. Review [RLS report](../security/CONFIGURATION_07_ROW_LEVEL_SECURITY.md) and [revocation report](../security/CONFIGURATION_07_SESSION_REVOCATION.md), the167-table/18-view classification and all versioned files in docs/database/proposals/configuration-07.
+
+1. Supply an approved compatible disposable PostgreSQL environment; no new paid service is required or authorized. Execute the exact isolated acceptance contract with synthetic rows/roles, not a production restore.
+2. Require real SQL owner/foreign DML, missing-context, commit/rollback/cancel/reuse/concurrent-user and session-function acceptance, query plans and median/p95/poolmax4 measurements. Current207HTTP/18recording-ADO assertions are not those tests.
+3. Review and integrate every user_setting consumer (including first-login/public preferences), narrowly privileged revocation writers and provider/logout/security-event semantics. Keep ordinary account switching local in scope. Do not introduce runtime Auth/table grants.
+4. Account explicitly for Configuration06 deferred operational backup. Re-run read-only v01_preflight.sql and inspect defaults, policy/function/role names and current history. No automatic history repair or duplicate-index removal.
+5. Approve exact CLI-registered SQL and a named pilot cohort only after the above. RLS and revocation proposals are independent transactions, with lock2s/statement30s. API marked-route flag is Security:SessionRevocation:Enabled; do not enable until the database authority and complete writer semantics are accepted. No normal route currently has the marker.
+6. Read-only postflight and all existing-account/workflow acceptance; on failure disable pilot routes first and use the exact scoped rollback only after preserving committed denial evidence. Never delete provider sessions or business records as rollback.
+
+No password, account, SSL enforcement, global BFF, CAPTCHA, financial, deployment or Git action is included. No current lead action is needed merely to keep existing local accounts usable; all outstanding gates are specific. Ledger totals unchanged. Stop at Configuration07.
+
+
+## Configuration08 — consolidated pilot and matching decision
+
+31 December2026 PKT. This is the current continuation; earlier “stop at Configuration07” wording applies to that completed assignment only. See [Configuration08 A–O](../security/CONFIGURATION_08_HTTPONLY_AND_BFF.md).
+
+1. Review the exact GET/HEADcohort and static421-file token dependency inventory. Do not add HttpOnly to existing Supabase cookies or globally change typed transports. Normal BFF_PILOT_ENABLED remains unset/false.
+2. Current isolated single-process Next adapter uses BFF_PILOT_ORIGIN, existing NEXT_PUBLIC_API_BASE_URL and Supabase publishable configuration. A future production cohort needs approved durable encrypted custody, distributed refresh/expiry/rate controls, HTTPS and measured free capacity; the current VERCEL=1guard rejects this memory-only implementation. No paid service is assumed or authorized.
+3. Require controlled provider Google/registration/recovery/MFA/local-logout/required-refresh acceptance with an approved isolated identity. Supabase redirect candidate is the exact canonical `/api/bff-pilot/auth/callback`; preserve existing callbacks, query/state/PKCE binding and Google’s existing Supabase provider callback. Verify dashboard query matching and code/query-log redaction first. No dashboard change or genuine mutation occurred here.
+4. Approve one typed read boundary first, preserve separate cookies/legacy sessions and one refresh owner. Accept private media, uploads/scanner/association, streaming/range/export/video limits and payment idempotency/redirect interfaces separately before widening mappings. Existing browser Storage remains untouched.
+5. Compare cold/warm HTTPSmedian/p95, provider/refresh overhead, concurrency, memory/egress and failure isolation. Current loopback results are slower and not a production SLA. Keep VerifyFull/max4; BFF/Python add no DB pools.
+6. Rollback current pilot by disabling its flag/stopping only its owned instance and discarding its memory, with no provider signOut or legacy cookie/session migration. Later typed transport/vault rollout needs reviewed retention/rollback; never global logout/reset.
+7. For HAVENmatching, review [exact separate operational proposal](../security/CONFIGURATION_08_MATCHING_REEVALUATION_PROPOSAL.md). Ready schema/stale stamp is verified; no forced refresh. Any instrumented genuine cycle can update global matching/notifications and must account for deferred Config06backup. Do not move the stamp forward or widen120s to hide snapshot age.
+
+No migration, role/RLS/revocation activation, provider setting, payment, export, deployment or Git operation is authorized by this continuation. Ledger totals unchanged. Stop at Configuration08.
+
+
+## Configuration08A — 31 December2026 PKT
+
+Configuration08A consumed exactly one approved owner refresh attempt:409, no retry. Coordinate the other evaluator owner and approve one additional bounded attempt only after isolated transactional equivalence and runtime coordination. Intermittent scheduled freshness503 remains; Configuration09/integration stabilization acceptance is not granted. Do not stop unrelated services, weaken120s freshness, change snapshot stamps, enlarge pool4, or assume a Configuration06 operational backup.
+
+See [the A–L handover](CONFIGURATION_08A_HAVEN_MATCHING_STABILIZATION.md).
+
+
+## Configuration08B — 31 December 2026 PKT
+
+08B preparation complete; no additional refresh POST. To load coordination safely, approve one graceful restart of the task-owned shared launcher followed by independent launchers, or supply an independent API control path: current concurrently -k/shared console can stop web and analytics when API exits. After direct PID correlation and real scheduler pause, present a fresh gate and obtain separate approval for exactly one POST. Restore scheduling afterward and observe six minutes. Backup06 still deferred; no09.
+
+
+### Configuration08B authorized independent-runtime continuation —31 December2026
+
+The lead authorized graceful separation of the concurrently -k group. Web3000
+PID23688 and analytics8000 PID19720 now survive API-only restart. A normal
+scheduled API12988 cycle directly correlated PostgreSQL backend3981385 and lock
+72006001/transaction05:38:08.221295Z; it committed in47.730s with227 commands.
+Current API11704 logs one worker, scheduling explicitly paused. Read-only samples
+over a full scheduler interval found no matching lock or stamp advance. All
+general/DB health checks200 and approved HAVEN identity/ownership reads passed.
+VerifyFull/session5432/pool4 retained. No refresh POST has been issued. Previous
+orchestration-permission/unloaded-source blockers are superseded; explicit one-POST
+approval and genuine isolated PostgreSQL equivalence remain outstanding. Snapshot
+age grows beyond120s while paused, as designed; no freshness extension. See
+docs/testing/CONFIGURATION_08B_HAVEN_EVALUATOR_ACCEPTANCE.md for current evidence,
+operational side effects and default-scheduler restoration. No acceptance totals
+changed, Configuration06 backup still deferred, Configuration09 not started.
+
+
+### Configuration08B final approved operational execution —31 December2026
+
+Exactly one explicitly approved prepared-runner refresh POST returned200 in
+87.979s; API11704/backend3984711 committed,229 measured client commands,
+87.460s post-commit snapshot age and32.540s remaining freshness. No retry.
+Protected counts, decisions, notification uniqueness and financial/sponsorship/
+allocation canonical digests matched before, immediately after and after observation.
+
+Normal scheduling is restored on independent API18936 (one worker/true);
+web23688 and analytics19720 retained their identities; final general/DB health200.
+The365.939s authenticated observation records all19 samples per endpoint:
+matching13x200/6x503, analytics12x200/7x503; six worker cycles committed, recorded
+acquisition failures/pool timeouts0. Overall PARTIAL; sustained120s freshness FAIL.
+No semantics extension or clean-window resampling. Genuine isolated PostgreSQL
+equivalence remains unverified; Configuration06 backup remains deferred.
+
+Unexpected hosted history drift:83 before/immediately after POST,84 after the
+window; new20261231060331 shared_account_theme_preference, actor unverified.
+This agent performed no migration/DDL/history write; no repair attempted. Treat
+environment isolation as PARTIAL and seek lead review. Exact current criteria,
+all response samples, durations, metrics, digests and limitations:
+docs/testing/CONFIGURATION_08B_HAVEN_EVALUATOR_ACCEPTANCE.md. Previous waiting-
+approval/paused-service notes are historical. No Git writes or Configuration09;
+96/247 acceptance totals unchanged.
+
+
+Configuration08B closure follow-up: lead acknowledges the additional migration; no migration acknowledgment blocks closure. Authorized execution/reporting complete for review. Measured freshness FAIL and overall PARTIAL remain unchanged. No additional POST or Configuration09.
+
+
+### Configuration09 upload and resource security —31 December2026
+
+Existing clamd adapter reused, still default-off. Multipart filename/type/content/
+size admission now runs even without scanning; two active upload requests and two
+direct-object verifications, no waiting queues, bounded deadlines and actual-byte
+validation. WebP dimensions and CSV formula-prefix escaping strengthened.
+Backend build0 warnings/errors; UploadScanning55 isolated (including real ASP.NET
+buffer cleanup, fake engine/Storage); SharedAccount50; Python23; frontend typecheck
+pass/lint0 errors5 unchanged-file warnings; live12/12 negative/read-only checks.
+No genuine engine/EICAR or durable quarantine acceptance. No private files sent
+externally. Seven buckets private, shop bucket public, hosted limits/policies
+unchanged. Current machine8072MiB total/941MiB available; installation not safe
+against cited engine guidance. See CONFIGURATION_09_HANDOVER.md,
+CONFIGURATION_09_RESOURCE_CAPACITY.md and CONFIGURATION_09_MALWARE_SCANNING.md
+under docs/security. No status promotion:96 totals23/71/2;247 totals5/2/174/35/31.
+Full requirement bodies preserved. No evaluator/freshness changes or additional
+refresh; backup/global security activations remain deferred. Stop at09.

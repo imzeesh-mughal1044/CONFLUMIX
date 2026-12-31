@@ -1,0 +1,75 @@
+{
+  "date": "2026-12-31",
+  "run": "https://github.com/imzeesh-mughal1044/CONFLUMIX/actions/runs/53004730518",
+  "headSha": "533000044e5c7b0eb366708511b06e11f82a373b",
+  "rootCauses": {
+    "web": "npm audit high-severity js-yaml4.3.2 GHSA-2xrw-5p2q-h55j, exit1 after successful install/tests/build",
+    "python": "pip-audit Pillow13.0.0 CVE-2026-137940, exit1 after successful install/pip-check/pytest"
+  },
+  "fix": {
+    "file": "apps/web/package-lock.json",
+    "package": "js-yaml",
+    "before": "4.3.2",
+    "after": "4.3.3",
+    "otherDependencyChanges": false,
+    "workflowChanged": false
+  },
+  "pillowBlocker": {
+    "maintainerNamedFix": "13.1.0",
+    "officialPyPiLatest": "13.0.0",
+    "fixedVersionMetadataHttp": 404,
+    "observedUtc": "2026-12-31T22:25:02.4831662+05:00",
+    "requirementsChanged": false,
+    "auditIgnoredOrSuppressed": false
+  },
+  "localRuntime": {
+    "os": "Windows",
+    "node": "24.19.0",
+    "python": "3.14.7",
+    "npm": "12.2.0"
+  },
+  "ciRuntime": {
+    "os": "Ubuntu",
+    "nodeMajor": 24,
+    "python": "3.13.18",
+    "node": "24.24.0",
+    "npm": "11.21.3"
+  },
+  "verification": {
+    "cleanNpmCi": "PASS,501packages installed",
+    "sevenWebRegressionScripts": "PASS in existing and clean snapshots",
+    "cleanWebTypecheck": "PASS",
+    "cleanWebLint": "PASS,0errors/5existing warnings",
+    "cleanWebProductionBuild": "PASS,exit0; webpack, TypeScript, page data and route output complete",
+    "npmAuditHighGate": {
+      "exitCode": 0,
+      "high": 0,
+      "critical": 0,
+      "moderate": 10
+    },
+    "freshPythonInstall": "PASS with exact CI audit-tool versions",
+    "pipCheck": "PASS",
+    "existingPythonSuite": "PASS,416tests",
+    "freshPythonSuite": "PASS,416tests/2dependency deprecation warnings",
+    "pipAudit": "REPRODUCED FAIL,exit1,sole Pillow13.0.0 CVE-2026-137940 finding",
+    "bandit": "PASS,0issues/0skipped files",
+    "operationalSignals": "PASS,18assertions",
+    "secretGuard": "PASS,1727text files/no pattern findings",
+    "ledgerAndMatrixUnchangedFromHead": true,
+    "serviceHealth": {
+      "3000": 200,
+      "5000": 200,
+      "8000": 200,
+      "database": 200
+    },
+    "serviceRestarts": false,
+    "exactCiNpmAudit": "PASS,npm11.21.3,exit0,10moderate/0high/0critical"
+  },
+  "limitations": [
+    "Python3.13/Linux not available locally; actual Actions run passed functional steps on that platform",
+    "Pillow patch not currently available from official PyPI; full workflow readiness remains blocked",
+    "Ten moderate npm findings remain visible",
+    "No new Actions run was triggered; lead controls staging and Git writes"
+  ],
+  "configuration10Started": false
+}

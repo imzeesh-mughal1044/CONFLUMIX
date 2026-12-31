@@ -1,0 +1,63 @@
+{
+  "observedUtc": "2026-12-31T06:24:56.4862698+00:00",
+  "measurementContext": "Services running; after isolated builds",
+  "totalMemoryMiB": 8072.0,
+  "availableMemoryMiB": 941.0,
+  "logicalProcessors": 8.0,
+  "cpuLoadPercent": 18.0,
+  "disks": [
+    {
+      "DeviceID": "C:",
+      "freeGiB": 23.0,
+      "totalGiB": 117.41
+    },
+    {
+      "DeviceID": "D:",
+      "freeGiB": 0.04,
+      "totalGiB": 0.05
+    },
+    {
+      "DeviceID": "E:",
+      "freeGiB": 90.86,
+      "totalGiB": 102.21
+    },
+    {
+      "DeviceID": "F:",
+      "freeGiB": 177.54,
+      "totalGiB": 195.31
+    }
+  ],
+  "serviceProcesses": [
+    {
+      "Id": 18936,
+      "ProcessName": "Conflumix.Api",
+      "workingSetMiB": 109.07,
+      "privateMiB": 130.11
+    },
+    {
+      "Id": 23688,
+      "ProcessName": "node",
+      "workingSetMiB": 75.53,
+      "privateMiB": 684.49
+    },
+    {
+      "Id": 19720,
+      "ProcessName": "python",
+      "workingSetMiB": 28.98,
+      "privateMiB": 335.95
+    }
+  ],
+  "scannerCommands": [],
+  "scannerServices": [
+    {
+      "Name": "WinDefend",
+      "Status": 4
+    }
+  ],
+  "defender": {
+    "AMServiceEnabled": true,
+    "AntivirusEnabled": true,
+    "RealTimeProtectionEnabled": true,
+    "AntivirusSignatureLastUpdated": "2026-12-31T02:19:41+05:00"
+  }
+}

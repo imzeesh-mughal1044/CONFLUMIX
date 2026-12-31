@@ -725,3 +725,93 @@ Added docs/security/CONFIGURATION_06_BACKUP_AND_RECOVERY.md and sanitized eviden
 ## Security hardening merge resolution - 30 December2026
 
 Security merge retains existing architecture; adds sanitized merge inventory/report and tests/frontend/security-merge-acceptance.cjs. Removed one identical duplicate analytics route, added registered-route uniqueness regression, retained all four marketplace contracts. See testing/SECURITY_HARDENING_MERGE_RESOLUTION.md.
+
+
+## Configuration07 additions — 30 December2026
+
+apps/api/DatabaseActorTransaction.cs and ImmediateSessionRevocation.cs contain unrouted/default-off isolation integration. tests/backend/AccessIsolation.Tests exercises actual JWT/middleware with synthetic authority and recording-ADO protocol; tests/backend/configuration07_readonly.py performs bounded current-account GET/Storage-denial checks. Versioned SQL/rollback/preflight/postflight/isolated acceptance live in docs/database/proposals/configuration-07 (NOT applied migrations). Reports and metadata/classification/results are in docs/security/CONFIGURATION_07_* and evidence/CONFIGURATION_07_*. No marketplace UI, hosted schema or service topology change.
+
+
+## Configuration08 additions — 31 December2026 PKT
+
+Next app/api/bff-pilot/[...path]/route.ts delegates to lib/bff/pilot-server.ts and pilot-boundary.ts; default-off, server-only adapter, bounded per-process sessions and explicit read cohort. Existing proxy bypass applies only to pilot prefix. API HavenMatchingFreshness.cs centralizes unchanged120s predicate and safer503classification. tests/frontend/configuration08-bff.cjs, configuration08-live.cjs and backend/HavenMatchingFreshness.Tests cover isolation/actual Next reads/error contract. scripts/Inventory-Configuration08.py and docs/security/evidence/CONFIGURATION_08_* retain sanitized metadata/results. No normal auth transport/UI/schema replaced; see security/CONFIGURATION_08_HTTPONLY_AND_BFF.md.
+
+
+## Configuration08A — 31 December2026 PKT
+
+Backend matching adds evaluation-local memoization, bounded redacted cycle telemetry and participant-scoped refresh admission; isolated performance fixtures and read-only acceptance scripts are under tests/backend. No frontend or migration added.
+
+See [the A–L handover](testing/CONFIGURATION_08A_HAVEN_MATCHING_STABILIZATION.md).
+
+
+## Configuration08B — 31 December 2026 PKT
+
+Prepared HavenMatchingSchedule.cs, direct local-process/PostgreSQL-PID cycle telemetry, launcher -PauseScheduledMatching and a fail-closed one-attempt controlled runner. Source is not loaded into the existing API; no service restarted.
+
+
+### Configuration08B authorized independent-runtime continuation —31 December2026
+
+The lead authorized graceful separation of the concurrently -k group. Web3000
+PID23688 and analytics8000 PID19720 now survive API-only restart. A normal
+scheduled API12988 cycle directly correlated PostgreSQL backend3981385 and lock
+72006001/transaction05:38:08.221295Z; it committed in47.730s with227 commands.
+Current API11704 logs one worker, scheduling explicitly paused. Read-only samples
+over a full scheduler interval found no matching lock or stamp advance. All
+general/DB health checks200 and approved HAVEN identity/ownership reads passed.
+VerifyFull/session5432/pool4 retained. No refresh POST has been issued. Previous
+orchestration-permission/unloaded-source blockers are superseded; explicit one-POST
+approval and genuine isolated PostgreSQL equivalence remain outstanding. Snapshot
+age grows beyond120s while paused, as designed; no freshness extension. See
+docs/testing/CONFIGURATION_08B_HAVEN_EVALUATOR_ACCEPTANCE.md for current evidence,
+operational side effects and default-scheduler restoration. No acceptance totals
+changed, Configuration06 backup still deferred, Configuration09 not started.
+
+
+### Configuration08B final approved operational execution —31 December2026
+
+Exactly one explicitly approved prepared-runner refresh POST returned200 in
+87.979s; API11704/backend3984711 committed,229 measured client commands,
+87.460s post-commit snapshot age and32.540s remaining freshness. No retry.
+Protected counts, decisions, notification uniqueness and financial/sponsorship/
+allocation canonical digests matched before, immediately after and after observation.
+
+Normal scheduling is restored on independent API18936 (one worker/true);
+web23688 and analytics19720 retained their identities; final general/DB health200.
+The365.939s authenticated observation records all19 samples per endpoint:
+matching13x200/6x503, analytics12x200/7x503; six worker cycles committed, recorded
+acquisition failures/pool timeouts0. Overall PARTIAL; sustained120s freshness FAIL.
+No semantics extension or clean-window resampling. Genuine isolated PostgreSQL
+equivalence remains unverified; Configuration06 backup remains deferred.
+
+Unexpected hosted history drift:83 before/immediately after POST,84 after the
+window; new20261231060331 shared_account_theme_preference, actor unverified.
+This agent performed no migration/DDL/history write; no repair attempted. Treat
+environment isolation as PARTIAL and seek lead review. Exact current criteria,
+all response samples, durations, metrics, digests and limitations:
+docs/testing/CONFIGURATION_08B_HAVEN_EVALUATOR_ACCEPTANCE.md. Previous waiting-
+approval/paused-service notes are historical. No Git writes or Configuration09;
+96/247 acceptance totals unchanged.
+
+
+### Configuration09 upload and resource security —31 December2026
+
+Existing clamd adapter reused, still default-off. Multipart filename/type/content/
+size admission now runs even without scanning; two active upload requests and two
+direct-object verifications, no waiting queues, bounded deadlines and actual-byte
+validation. WebP dimensions and CSV formula-prefix escaping strengthened.
+Backend build0 warnings/errors; UploadScanning55 isolated (including real ASP.NET
+buffer cleanup, fake engine/Storage); SharedAccount50; Python23; frontend typecheck
+pass/lint0 errors5 unchanged-file warnings; live12/12 negative/read-only checks.
+No genuine engine/EICAR or durable quarantine acceptance. No private files sent
+externally. Seven buckets private, shop bucket public, hosted limits/policies
+unchanged. Current machine8072MiB total/941MiB available; installation not safe
+against cited engine guidance. See CONFIGURATION_09_HANDOVER.md,
+CONFIGURATION_09_RESOURCE_CAPACITY.md and CONFIGURATION_09_MALWARE_SCANNING.md
+under docs/security. No status promotion:96 totals23/71/2;247 totals5/2/174/35/31.
+Full requirement bodies preserved. No evaluator/freshness changes or additional
+refresh; backup/global security activations remain deferred. Stop at09.
+
+
+### 2026-12-31 — Configuration09 controlled merge checkpoint
+
+Resolved 27 conflicted files / 51 hunks against both branches and ancestor; preserved marketplace implementations and Configuration01–09 security contracts. Original 96/247 classifications are unchanged. Hosted theme migration 20261231060331 exists but is absent from both inspected branch trees; no history repair performed. See [controlled merge handover](testing/CONFIGURATION_09_MERGE_RESOLUTION.md) for per-file decisions, tests, service observations and limitations. No Git writes or Configuration10 work.
