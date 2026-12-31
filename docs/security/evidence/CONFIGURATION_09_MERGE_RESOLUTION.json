@@ -1,0 +1,245 @@
+[
+  {
+    "file": "apps/api/HavenMatchingEndpoints.cs",
+    "conflictHunks": 3,
+    "ancestorPresent": true,
+    "ancestorSha256": "c99ae520ed14eef3086d5e2201c906a28112ac15a2ec8083b4f641463b45ba8d",
+    "featureSha256": "f8d2fffb00c88a6f661f5054536334508af58418ef800c90ebdb5ec26408276b",
+    "incomingSha256": "9c144edd3335aa8dfe981cc60e833ec22fafcd94d4f8523ab9bb37408e933125",
+    "reason": "Retain one authorized/rate-limited/deadline-bounded refresh and distinct freshness errors. Incoming extra Refresh is the obsolete permissive overload; shared read/decision/analytics SQL is preserved."
+  },
+  {
+    "file": "apps/api/HavenMatchingService.cs",
+    "conflictHunks": 1,
+    "ancestorPresent": true,
+    "ancestorSha256": "559881a274c90d95e65ca51f386fca44ebefd02cafc7e2c508f3cc5d09678857",
+    "featureSha256": "4a684283f2a7b2274d74e41dba2bbae5d541e54417db5b3b8fa0271114dad0f2",
+    "incomingSha256": "a5dbcbade1c0d545e01f5cac7fd24c45286ff053b6f90fd99da3c412b13f7537",
+    "reason": "Retain common evaluator SQL plus default-on scheduler switch and complete acquisition/commit/lock telemetry; incoming worker lacks these controls."
+  },
+  {
+    "file": "apps/api/Program.cs",
+    "conflictHunks": 4,
+    "ancestorPresent": true,
+    "ancestorSha256": "f27f61001f4b49b059b860dc47f02adc7be4dee89a83dfb68b7d66ca48ee87ec",
+    "featureSha256": "c134609f4270ef37892e84be0898d3c984875d41c5b1b77a0a19b6af6ada578e",
+    "incomingSha256": "0c68c25018d1913407c35aa7252da2ac7ea3c0ad7f02e3af528692b5585a01f9",
+    "reason": "Preserve common endpoints/auth/CORS/rate limiting plus single default-off revocation registration/middleware, bounded form configuration, one scanner/interface registration and one worker count log."
+  },
+  {
+    "file": "apps/api/SellerDocumentVerifier.cs",
+    "conflictHunks": 2,
+    "ancestorPresent": true,
+    "ancestorSha256": "c1960c1efdf720241478517e80ddf3b24fa9d31f179bbd57b4d562e8c3353321",
+    "featureSha256": "f0517fcdd12469d5e7a8a7c8a0eb5b61cdf5385516088d7679500d9d493ff948",
+    "incomingSha256": "e9bd564d11be2bff8be41e67cf29d694f9847650a650046aba8184783da483bc",
+    "reason": "Preserve common bucket/path/MIME/owner/MP4 contracts using complete bounded body validation and provider interface; obsolete short-header acceptance must not replace actual-byte checks."
+  },
+  {
+    "file": "apps/api/UploadMalwareScanner.cs",
+    "conflictHunks": 4,
+    "ancestorPresent": false,
+    "ancestorSha256": null,
+    "featureSha256": "e62e2c8f6637443007ccc531544a09da8167d38a75990a6741aed438860dd131",
+    "incomingSha256": "682022ebeed231600fcd541a654e2edcbcb43366daabab972139f13758dca803",
+    "reason": "Preserve common real clamd protocol/loopback checks plus explicit failure states, default-off validation, bounded multipart admission, cancellation and lower endpoint limits."
+  },
+  {
+    "file": "apps/web/src/proxy.ts",
+    "conflictHunks": 1,
+    "ancestorPresent": true,
+    "ancestorSha256": "ca6d35891569711d71a9aaa22afa8fa7d8aa02c85b88d26507270b00f72876c7",
+    "featureSha256": "527d34d6f583f8fd50ac95654d509500fb097eb242b860b5aa95fc3845c150d5",
+    "incomingSha256": "148100015e1e45baf89d0a37f211eb656f5fcaea7aca5bc887879bfc65bcadae",
+    "reason": "Preserve common CSP/nonces/auth refresh/verification rewrite and isolated BFF short circuit to avoid legacy cookie refresh on pilot routes."
+  },
+  {
+    "file": "docs/CONFLUMIX_SECURITY.md",
+    "conflictHunks": 1,
+    "ancestorPresent": true,
+    "ancestorSha256": "d3e81638380a14f55bfe7950458fd38217aa63837d7ae1bf953f99e559a0de63",
+    "featureSha256": "ebc8212d3e3ef03b6cf881d1d3c407b464a063cfc19fb9be7fe687e8ce1790c9",
+    "incomingSha256": "b1f73d2d0f10029d2f168ca2a39eb8febd2f4da93fbf632e42ff5c777c092bff",
+    "reason": "Line-by-line reconciliation confirms every incoming line remains in order; retain additional dated07/08/08A/08B/09 evidence and conservative limitations."
+  },
+  {
+    "file": "docs/backend-flow.md",
+    "conflictHunks": 1,
+    "ancestorPresent": true,
+    "ancestorSha256": "94c3a2aff98eeebf20ecb4963f5a2f5ddeb9370b17ee4abaabadc4e4d19db7ee",
+    "featureSha256": "4102669828912f6a79de03dfff56752c38d2d1d7e5e73e8b4a46028c18408adb",
+    "incomingSha256": "a73c9833dd377b9d914db09c8895c79c6486065846919029f51763a05abe40b2",
+    "reason": "Line-by-line reconciliation confirms every incoming line remains in order; retain additional dated07/08/08A/08B/09 evidence and conservative limitations."
+  },
+  {
+    "file": "docs/data-science/IMPLEMENTATION_CHECKLIST.md",
+    "conflictHunks": 1,
+    "ancestorPresent": true,
+    "ancestorSha256": "8e1c334fd47a67c37f493e20cbde11c1adf71d3bc92f61861b7fd470c738a375",
+    "featureSha256": "1c89ff5f1dfe52471c48445c5ad98592ef6126b709f106a78d483e73bec01de7",
+    "incomingSha256": "e9f2ae576d8090979351b04ae1649a4eecc43fd642ad11f92c72366aaa365752",
+    "reason": "Line-by-line reconciliation confirms every incoming line remains in order; retain additional dated07/08/08A/08B/09 evidence and conservative limitations."
+  },
+  {
+    "file": "docs/database/DATABASE_ARCHITECTURE.md",
+    "conflictHunks": 1,
+    "ancestorPresent": true,
+    "ancestorSha256": "ac3c0c4a418e237691c5e915d35a3d3d2c18a161d331d800758192726260ea66",
+    "featureSha256": "93e72cf6cb3f474a10c6884656ed9495ba0b2569393be63665449d69abbd75c7",
+    "incomingSha256": "7f84c9dcb4aa40dfbc060ba74c34e7a0f21ce6441944080ecb9284165c4188b3",
+    "reason": "Line-by-line reconciliation confirms every incoming line remains in order; retain additional dated07/08/08A/08B/09 evidence and conservative limitations."
+  },
+  {
+    "file": "docs/database/SECURITY_AND_RLS.md",
+    "conflictHunks": 1,
+    "ancestorPresent": true,
+    "ancestorSha256": "9bd183e6880bd47f086bd6e26bdff869b47cf6ed4e349f0dcd4e01df2caff784",
+    "featureSha256": "a0492d68002ad489b69c791794fb79dd5c15393acd682e2dab7ef9e18a658e9f",
+    "incomingSha256": "074c22da961d16ebcd381f743caff8fe8b591fe9b65c301b083f592e7bbe6bc2",
+    "reason": "Line-by-line reconciliation confirms every incoming line remains in order; retain additional dated07/08/08A/08B/09 evidence and conservative limitations."
+  },
+  {
+    "file": "docs/frontend-flow.md",
+    "conflictHunks": 1,
+    "ancestorPresent": true,
+    "ancestorSha256": "90ac96887fcb9cb270d14aea77034fa7aed83ff2281b0a891a98d4cd9f648278",
+    "featureSha256": "e3f6f34ced3d52529e7eddeffe743000f16f062672083c22f0dfbb287e3c8eaf",
+    "incomingSha256": "25cddf0b8882a52fee9be32c97f76373a41cd3ca8138e40daed05e28f8272823",
+    "reason": "Line-by-line reconciliation confirms every incoming line remains in order; retain additional dated07/08/08A/08B/09 evidence and conservative limitations."
+  },
+  {
+    "file": "docs/security/BFF_AND_SESSION_MIGRATION_DESIGN.md",
+    "conflictHunks": 1,
+    "ancestorPresent": false,
+    "ancestorSha256": null,
+    "featureSha256": "521cef5e5c18fdba987b5e101dbdada3897bf03ec3e5c03d5a7e6b7c1af01600",
+    "incomingSha256": "49f8fb79376f878540102d3764680448fe37b11a873922c48dd44135f30b4aa5",
+    "reason": "Line-by-line reconciliation confirms every incoming line remains in order; retain additional dated07/08/08A/08B/09 evidence and conservative limitations."
+  },
+  {
+    "file": "docs/security/FILE_AND_STORAGE_SECURITY.md",
+    "conflictHunks": 1,
+    "ancestorPresent": false,
+    "ancestorSha256": null,
+    "featureSha256": "f7807160d96ce6e0f4d0e3b1e663289572bbab0ad1dedc9c6722b192b08fc5e3",
+    "incomingSha256": "e2b075f4a59becfa73b05beda85cfa05cb8319a7580295fe3c378c45d3858835",
+    "reason": "Line-by-line reconciliation confirms every incoming line remains in order; retain additional dated07/08/08A/08B/09 evidence and conservative limitations."
+  },
+  {
+    "file": "docs/security/QUARANTINE_AND_ENGINE_ACCEPTANCE_PLAN.md",
+    "conflictHunks": 1,
+    "ancestorPresent": false,
+    "ancestorSha256": null,
+    "featureSha256": "314d5073602905f67de809e67b9ee4e68ec3169070504d74b154c0b5123d0f5a",
+    "incomingSha256": "7f8babc7fcf5033ba80ccaa81c2f1e9f88969078656bfd9c738295e6f3117264",
+    "reason": "Line-by-line reconciliation confirms every incoming line remains in order; retain additional dated07/08/08A/08B/09 evidence and conservative limitations."
+  },
+  {
+    "file": "docs/security/SECURITY_CONTROL_COMPLIANCE_MATRIX.csv",
+    "conflictHunks": 10,
+    "ancestorPresent": false,
+    "ancestorSha256": null,
+    "featureSha256": "fae2b6ca5d7fd4201f686dfdd191506d7054eacf3acefdb0b422de4679aea083",
+    "incomingSha256": "b2ed279ff81a54b711a9cb8527d29357dde002ef4b4328da23e129dc20b99bfd",
+    "reason": "Field-by-field reconciliation: identical247 IDs/full requirement bodies/statuses; feature evidence/limitations extend incoming values by prefix. Preserve the union without optimistic promotion."
+  },
+  {
+    "file": "docs/security/SECURITY_IMPLEMENTATION_TRACKER.md",
+    "conflictHunks": 1,
+    "ancestorPresent": true,
+    "ancestorSha256": "16f402b525721338da5529f3dc2faae869b0017302281a61f5e0cf3e53bfec4a",
+    "featureSha256": "9124815c906ef6e8472cfe8e7d0c9564feb2f00504a443d9e79217bd61f268cd",
+    "incomingSha256": "80a86b099e7269616e70d50b4b303262b7f3db23935cc0fb04c76ab75c4ddf83",
+    "reason": "Line-by-line reconciliation confirms every incoming line remains in order; retain additional dated07/08/08A/08B/09 evidence and conservative limitations."
+  },
+  {
+    "file": "docs/security/SESSION_AND_TOKEN_SECURITY.md",
+    "conflictHunks": 1,
+    "ancestorPresent": false,
+    "ancestorSha256": null,
+    "featureSha256": "501fce35780beb7560257cc6534501cdb03c11f86d9f089fe1c739fcb9ed92a8",
+    "incomingSha256": "d98419979b205be3622d96b7318ee9975422880ca3d09ba7bd5d59d5ffec6440",
+    "reason": "Line-by-line reconciliation confirms every incoming line remains in order; retain additional dated07/08/08A/08B/09 evidence and conservative limitations."
+  },
+  {
+    "file": "docs/security/SESSION_REVOCATION_EXACT_PROPOSAL.md",
+    "conflictHunks": 1,
+    "ancestorPresent": false,
+    "ancestorSha256": null,
+    "featureSha256": "f04026d478339ace0d9af391f14ee66f603c657055fcddc306665d3c33ca72eb",
+    "incomingSha256": "921b57c640a0f09e9a0e5342b9bbe4ae7293c3fb8f7b3eeef7de8d44413ab06f",
+    "reason": "Line-by-line reconciliation confirms every incoming line remains in order; retain additional dated07/08/08A/08B/09 evidence and conservative limitations."
+  },
+  {
+    "file": "docs/structure.md",
+    "conflictHunks": 1,
+    "ancestorPresent": true,
+    "ancestorSha256": "d41f7d7949db99d6d4438769a310083be8d23f7ecba2cd824531a86eee5850f2",
+    "featureSha256": "926fe3beab86538369e2aa77d4afb0871585da72ee91607d2ee40c62454efe7c",
+    "incomingSha256": "24bcbfc51be58e2d3b6c26e90cfd56339d4d900f9c84de048302d1fa2c978fb3",
+    "reason": "Line-by-line reconciliation confirms every incoming line remains in order; retain additional dated07/08/08A/08B/09 evidence and conservative limitations."
+  },
+  {
+    "file": "docs/testing/NON_FUNCTIONAL_96_POINT_ACCEPTANCE_LEDGER.md",
+    "conflictHunks": 1,
+    "ancestorPresent": false,
+    "ancestorSha256": null,
+    "featureSha256": "ea44842555cb62764c39882ccee0b8bda85f806199d3b66e2dab37a5ea369fd4",
+    "incomingSha256": "6f7fd71db9cfdcc6327b21b8980f0973e4389c7561fb228932656f8bb3039d18",
+    "reason": "Line-by-line reconciliation confirms every incoming line remains in order; retain additional dated07/08/08A/08B/09 evidence and conservative limitations."
+  },
+  {
+    "file": "docs/testing/NON_FUNCTIONAL_LEAD_ACTIONS.md",
+    "conflictHunks": 1,
+    "ancestorPresent": false,
+    "ancestorSha256": null,
+    "featureSha256": "cbaa049bdce4e0fd6f4288ab993bf9f858db16f67914a55a573c8f1a3ab12563",
+    "incomingSha256": "1939bb899093479cfe11b9f8e8855d5566962b48a63300e21cce12e4c9f13db7",
+    "reason": "Line-by-line reconciliation confirms every incoming line remains in order; retain additional dated07/08/08A/08B/09 evidence and conservative limitations."
+  },
+  {
+    "file": "docs/testing/NON_FUNCTIONAL_PENDING_APPROVALS.md",
+    "conflictHunks": 1,
+    "ancestorPresent": false,
+    "ancestorSha256": null,
+    "featureSha256": "2bda93605ed1607c4ee2f67a80e6aa71ea89c9bed8b381c9a356434607a6dcc2",
+    "incomingSha256": "54927b5f4dbdb9e26eff668c3448407efc7d6627a528d37406cef315565af9a4",
+    "reason": "Line-by-line reconciliation confirms every incoming line remains in order; retain additional dated07/08/08A/08B/09 evidence and conservative limitations."
+  },
+  {
+    "file": "docs/testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md",
+    "conflictHunks": 1,
+    "ancestorPresent": false,
+    "ancestorSha256": null,
+    "featureSha256": "1effa12d034888d6f00b90f1da290dc7d17c946ce1649a06ee53b3a48c75f305",
+    "incomingSha256": "c15d8e973944afc103bd4667943e886488df98572910195948b752fb253451a5",
+    "reason": "Line-by-line reconciliation confirms every incoming line remains in order; retain additional dated07/08/08A/08B/09 evidence and conservative limitations."
+  },
+  {
+    "file": "tests/backend/UploadScanning.Tests/Program.cs",
+    "conflictHunks": 7,
+    "ancestorPresent": false,
+    "ancestorSha256": null,
+    "featureSha256": "9bcc301a3feb87a555db4d224af03e9a7f6d9dbc1684b77fada89321a9ff0042",
+    "incomingSha256": "838f5128bf17a2d166b4724267bdf4d8a1be552fbf6ad95f2cf0a7095c5406c7",
+    "reason": "Retain original engine protocol/failure coverage and extended55 assertions. Old arbitrary .txt fixture is replaced with permitted harmless PDF under always-on validation; no real malware engine claim."
+  },
+  {
+    "file": "tests/backend/UploadScanning.Tests/UploadScanning.Tests.csproj",
+    "conflictHunks": 1,
+    "ancestorPresent": false,
+    "ancestorSha256": null,
+    "featureSha256": "c39d6813111cf755125d0d0b64e935cd88796b094e36b09bc0ec88a87124b864",
+    "incomingSha256": "973e5560092a4f02dbe5cd0d13226e4aeee957c8274e49e012c5b201224658eb",
+    "reason": "Keep framework/scanner reference and all source-linked dependencies needed by expanded tests."
+  },
+  {
+    "file": "workflow.md",
+    "conflictHunks": 1,
+    "ancestorPresent": true,
+    "ancestorSha256": "61504be8dc8ae240b763d35f765c3703191a1a801e68258bf8a100521faa5284",
+    "featureSha256": "8defce1992d28d82c60c27383c120432898d2ec2189c58def0f9adef82335733",
+    "incomingSha256": "8373d98160f2741d6c363f98e95198d7fc8b9921b85346be69abae768d47eaef",
+    "reason": "Line-by-line reconciliation confirms every incoming line remains in order; retain additional dated07/08/08A/08B/09 evidence and conservative limitations."
+  }
+]

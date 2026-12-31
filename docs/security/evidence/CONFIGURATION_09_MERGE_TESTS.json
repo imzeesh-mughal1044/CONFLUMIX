@@ -1,0 +1,78 @@
+{
+  "date": "2026-12-31",
+  "scope": "Targeted controlled merge regression checks; not comprehensive marketplace, genuine antivirus or hosted transaction equivalence acceptance",
+  "checks": {
+    "apiReleaseBuild": {
+      "status": "PASS",
+      "warnings": 0,
+      "errors": 0
+    },
+    "frontendTypecheck": {
+      "status": "PASS"
+    },
+    "frontendLint": {
+      "status": "PASS",
+      "errors": 0,
+      "warnings": 5
+    },
+    "uploadScanning": {
+      "status": "PASS",
+      "assertions": 55
+    },
+    "sharedAccount": {
+      "status": "PASS",
+      "assertions": 50
+    },
+    "jwtValidation": {
+      "status": "PASS",
+      "assertions": 14
+    },
+    "accessIsolation": {
+      "status": "PASS",
+      "middlewareAssertions": 207,
+      "recordingAdoProtocolAssertions": 18
+    },
+    "havenMatchingFreshness": {
+      "status": "PASS",
+      "assertions": 12
+    },
+    "havenMatchingPerformance": {
+      "status": "PASS",
+      "assertions": 299,
+      "additionalExistingRuleChecks": 41,
+      "warnings": [
+        "Existing CS8625 in HavenNeedRules.Tests/MatchingChecks.cs:5"
+      ]
+    },
+    "requestProtection": {
+      "status": "PASS",
+      "assertions": 39
+    },
+    "isolatedBffCore": {
+      "status": "PASS",
+      "syntheticAssertions": 110
+    },
+    "pythonMatchingAndResultCache": {
+      "status": "PASS",
+      "tests": 23
+    },
+    "whitespace": {
+      "status": "PASS",
+      "exitCode": 0
+    },
+    "frontendProductionBuild": {
+      "status": "PASS",
+      "warning": "Existing multiple-lockfile workspace-root warning",
+      "exitCode": 0
+    }
+  },
+  "notPerformed": [
+    "Consumed Configuration08B controlled refresh",
+    "Genuine malware submission",
+    "Payments",
+    "Database migrations or history repair",
+    "Global BFF, RLS or revocation activation",
+    "Comprehensive marketplace testing",
+    "Configuration10"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "scope": "Resolved files and new sanitized handover evidence; bounded literal-pattern scan, not a universal secret detector",
+  "filesScanned": 35,
+  "findings": [],
+  "temporaryArtifactsIgnored": true,
+  "sourceMatchesFeatureAfterNormalization": {
+    "apps\\api\\HavenMatchingEndpoints.cs": true,
+    "apps\\api\\HavenMatchingService.cs": true,
+    "apps\\api\\Program.cs": true,
+    "apps\\api\\SellerDocumentVerifier.cs": true,
+    "apps\\api\\UploadMalwareScanner.cs": true,
+    "apps\\web\\src\\proxy.ts": true,
+    "tests\\backend\\UploadScanning.Tests\\Program.cs": true,
+    "tests\\backend\\UploadScanning.Tests\\UploadScanning.Tests.csproj": true
+  }
+}
