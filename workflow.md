@@ -1547,3 +1547,8 @@ CONFIGURATION_09_RESOURCE_CAPACITY.md and CONFIGURATION_09_MALWARE_SCANNING.md
 under docs/security. No status promotion:96 totals23/71/2;247 totals5/2/174/35/31.
 Full requirement bodies preserved. No evaluator/freshness changes or additional
 refresh; backup/global security activations remain deferred. Stop at09.
+
+
+### 2026-12-31 — Configuration09 controlled merge checkpoint
+
+Resolved 27 conflicted files / 51 hunks against both branches and ancestor; preserved marketplace implementations and Configuration01–09 security contracts. Original 96/247 classifications are unchanged. Hosted theme migration 20261231060331 exists but is absent from both inspected branch trees; no history repair performed. See [controlled merge handover](docs/testing/CONFIGURATION_09_MERGE_RESOLUTION.md) for per-file decisions, tests, service observations and limitations. No Git writes or Configuration10 work.
