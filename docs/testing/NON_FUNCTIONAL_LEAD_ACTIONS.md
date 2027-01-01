@@ -204,14 +204,3 @@ CONFIGURATION_09_RESOURCE_CAPACITY.md and CONFIGURATION_09_MALWARE_SCANNING.md
 under docs/security. No status promotion:96 totals23/71/2;247 totals5/2/174/35/31.
 Full requirement bodies preserved. No evaluator/freshness changes or additional
 refresh; backup/global security activations remain deferred. Stop at09.
-
-## Configuration12 final disposition — 1 January2027
-
-All58PRs are already merged. Do not merge old security/marketplace branches again.
-Lead must save/review the current documentation,fetch and prepare a fresh main-based
-reconciliation branch before source restoration. Restore lost observability and
-accepted11/11Aevidence/10.1status; require actual repaired-tree CI. Pillow remains
-an upstream release blocker; obtain original theme migration and privileged
-read-only history from its owner. PostgreSQL installation is DEFERRED for memory,
-not another current approval request. Existing backup/provider/TLS/global-control
-deferrals remain. [Exact commands,order,recovery and gate owners](NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md#configuration12--final-integration-and-release-gates--1-january-2027).
