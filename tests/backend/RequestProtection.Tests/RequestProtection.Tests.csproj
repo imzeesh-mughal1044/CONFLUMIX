@@ -4,8 +4,13 @@
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <PackageReference Include="Npgsql" Version="10.0.0" />
     <Using Include="Microsoft.AspNetCore.Http" />
+    <Using Include="Microsoft.Extensions.Logging" />
     <Compile Include="../../../apps/api/ApiRequestProtection.cs" Link="ApiRequestProtection.cs" />
     <Compile Include="../../../apps/api/OperationalTelemetry.cs" Link="OperationalTelemetry.cs" />
+    <Compile Include="../../../apps/api/SafeOperationalConsoleFormatter.cs" Link="SafeOperationalConsoleFormatter.cs" />
+    <Compile Include="../../../apps/api/AnalyticsContextHandler.cs" Link="AnalyticsContextHandler.cs" />
+    <Compile Include="../../../apps/api/HavenMatchingCycle.cs" Link="HavenMatchingCycle.cs" />
+    <Compile Include="../../../apps/api/HavenMatchingFreshness.cs" Link="HavenMatchingFreshness.cs" />
     <Compile Include="../../../apps/api/DatabasePoolTelemetry.cs" Link="DatabasePoolTelemetry.cs" />
     <Compile Include="../../../apps/api/PublicResponseCompression.cs" Link="PublicResponseCompression.cs" />
     <Using Include="Microsoft.Extensions.DependencyInjection" />

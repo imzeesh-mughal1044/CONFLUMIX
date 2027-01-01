@@ -18,7 +18,7 @@ public sealed class SafepayEventWorker(
             }
             catch (Exception error) when (error is not OperationCanceledException)
             {
-                logger.LogError(error,"Safepay webhook reconciliation failed; the event remains pending.");
+                logger.LogError("Safepay webhook reconciliation failed; the event remains pending.; category {Category}.", error.GetType().Name);
             }
             try { await timer.WaitForNextTickAsync(stoppingToken); }
             catch (OperationCanceledException) { break; }

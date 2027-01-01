@@ -19,6 +19,8 @@ if (process.env.VERCEL === "1") {
 }
 
 const nextConfig: NextConfig = {
+  // Development request URLs/action arguments/browser forwarding can contain credentials or private data.
+  logging: { incomingRequests: false, serverFunctions: false, browserToTerminal: false },
   reactStrictMode: true,
   poweredByHeader: false,
   images: {

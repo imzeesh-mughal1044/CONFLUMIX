@@ -39,6 +39,11 @@ internal sealed class HavenMatchingCycle : IDisposable
     internal void TransactionStarted() => transactionStarted = Stopwatch.GetTimestamp();
     internal void TransactionEnded() => transactionEnded = Stopwatch.GetTimestamp();
     internal void Outcome(string value) => outcome = value;
+    internal void Failed(Exception error)
+    {
+        if (outcome != "committed") outcome = error is OperationCanceledException ? "cancelled" : "failed";
+        // Cancellation/failure is not proof of server rollback or a retry authorization.
+    }
     internal static void LockObserved(bool acquired,int backend,DateTime snapshot,string application)
     {
         if(Current.Value is not {} cycle)return;

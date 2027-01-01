@@ -13,6 +13,9 @@ public sealed class AnalyticsContextHandler(IHttpContextAccessor accessor, ILogg
     {
         request.Headers.Remove("X-Conflumix-Analytics-Scope");
         var context = accessor.HttpContext;
+        request.Headers.Remove("X-Conflumix-Request-Id");
+        if (context?.Items["Conflumix.RequestReference"] is string reference)
+            request.Headers.Add("X-Conflumix-Request-Id", reference);
         var subject = context?.User.FindFirstValue("sub");
         if (context?.User.Identity?.IsAuthenticated == true && Guid.TryParse(subject, out var id))
             request.Headers.Add("X-Conflumix-Analytics-Scope", id.ToString("D", CultureInfo.InvariantCulture));

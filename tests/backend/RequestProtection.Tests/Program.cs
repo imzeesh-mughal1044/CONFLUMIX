@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Logging;
 
-var checks = 0;
+var checks = OperationalLoggingChecks.Run();
 void Check(bool valid, string label) { if (!valid) throw new Exception(label); checks++; }
 DefaultHttpContext Context(string? subject = null, string path = "/api/test")
 {
@@ -80,6 +80,24 @@ publicJson.Request.Headers.Clear();publicJson.Request.Headers.Authorization="Bea
 Check(!PublicResponseCompression.Eligible(publicJson),"Bearer responses are excluded from compression");
 Check(!PublicResponseCompression.Eligible(Context(path:"/api/account/profile")),"Private routes are excluded from compression");
 var builder = WebApplication.CreateBuilder(new WebApplicationOptions { EnvironmentName = "Testing", Args = [] });
+var observedRoutes = new HashSet<string>();
+var observedKeys = new HashSet<string>();
+long observedRequests = 0;
+var unitMeasurements = true;
+using var requestMetrics = new System.Diagnostics.Metrics.MeterListener();
+requestMetrics.InstrumentPublished = (instrument, listener) => {
+    if (instrument.Meter.Name == "Conflumix.Api" && instrument.Name == "conflumix.http.requests") listener.EnableMeasurementEvents(instrument);
+};
+requestMetrics.SetMeasurementEventCallback<long>((_, value, tags, _) => {
+    lock (observedRoutes) {
+        observedRequests += value; unitMeasurements &= value == 1;
+        foreach (var tag in tags) {
+            observedKeys.Add(tag.Key);
+            if (tag.Key == "http.route" && tag.Value is string route) observedRoutes.Add(route);
+        }
+    }
+});
+requestMetrics.Start();
 builder.Logging.ClearProviders(); builder.Logging.AddProvider(captured);
 PublicResponseCompression.Configure(builder.Services);
 builder.Services.AddRateLimiter(options => { AnalyticsRateLimiting.Configure(options); ApiRequestProtection.Configure(options); });
@@ -121,6 +139,8 @@ try
     Check(response.Headers.CacheControl?.Private == true && response.Headers.CacheControl.NoStore, "Authenticated responses cannot enter shared caches");
     using var missing = await http.GetAsync("/missing");
     Check(missing.StatusCode == HttpStatusCode.NotFound && missing.Headers.Contains("X-Content-Type-Options"), "Failure responses retain baseline headers");
+    var correlation = missing.Headers.GetValues("X-Conflumix-Request-Id").Single();
+    Check(correlation.Length == 32 && correlation.All(Uri.IsHexDigit), "Request reference is server-derived bounded hexadecimal");
     Check(captured.Messages.Any(m => m.Contains("/probe/{id}")), "Telemetry records route templates");
     Check(captured.Messages.Any(m => m.Contains("+00:00")), "Telemetry includes UTC event time");
     Check(captured.Messages.All(m => !m.Contains("private-identifier") && !m.Contains("do-not-log-this")), "Telemetry excludes concrete identifiers and query content");
@@ -139,6 +159,11 @@ try
     Check(limited.Headers.RetryAfter is not null, "Actual HTTP excess includes retry guidance");
     using var healthResponse = await http.GetAsync("/health");
     Check(healthResponse.IsSuccessStatusCode, "Actual liveness remains available after account exhaustion");
+    lock (observedRoutes) {
+        Check(observedRequests >= 240 && unitMeasurements, "Actual HTTP requests contribute one counter observation each");
+        Check(observedKeys.SetEquals(["http.route", "http.request.method", "http.response.status_code"]), "Metric labels contain no identity, reference, URL or other uncontrolled dimension");
+        Check(observedRoutes.Count <= 4 && observedRoutes.All(route => route is "/health" or "/probe/{id}" or "/api/tasks/categories" or "unmatched"), "Concrete paths collapse to the finite route-template set");
+    }
 }
 finally { await app.StopAsync(); }
 Console.WriteLine($"PASS: {checks} request protection, isolation, actual HTTP header and safe telemetry assertions.");

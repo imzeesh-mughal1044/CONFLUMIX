@@ -63,7 +63,10 @@ public static class SafepayWebhookEndpoints
 
         var signature = context.Request.Headers["X-SFPY-SIGNATURE"].ToString();
         if (!VerifySignature(secret, body, signature))
+        {
+            logger.LogWarning("Security event {SecurityEvent}.", "invalid_webhook_signature");
             return Results.Unauthorized();
+        }
 
         string token;
         string eventType;
@@ -109,7 +112,7 @@ public static class SafepayWebhookEndpoints
         }
         catch (PostgresException error)
         {
-            logger.LogError(error, "A verified Safepay event could not be persisted.");
+            logger.LogError("A verified Safepay event could not be persisted.; category {Category}.", error.GetType().Name);
             return Results.StatusCode(StatusCodes.Status503ServiceUnavailable);
         }
 
