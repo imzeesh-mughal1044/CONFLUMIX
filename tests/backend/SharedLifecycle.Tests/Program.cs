@@ -2,28 +2,22 @@ using Npgsql;
 using System.Data;
 using System.Text.Json;
 
-// Uses the same restricted connection as the API, never a migration/admin credential.
-// No auth credentials or database connection strings are written to output.
-var root = Environment.GetEnvironmentVariable("CONFLUMIX_TEST_REPO")??Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "../../../../../../"));
-var configuration = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData),
-    "Microsoft", "UserSecrets", "358379f0-303c-4c1f-93b2-43f9d9d8cb9e", "secrets.json");
-using var settings = JsonDocument.Parse(await File.ReadAllTextAsync(configuration));
-var connectionString = settings.RootElement.GetProperty("ConnectionStrings:Conflumix").GetString();
-if(Environment.GetEnvironmentVariable("CONFLUMIX_TEST_TRANSACTION_POOL")=="true")
+// Mutation/fence acceptance is isolated-only. Never fall back to hosted application secrets.
+if (args.SequenceEqual(new[] { "--isolation-self-test" }))
 {
-    var options=new NpgsqlConnectionStringBuilder(connectionString);
-    if(options.Host?.EndsWith(".pooler.supabase.com",StringComparison.OrdinalIgnoreCase)!=true||options.Port!=5432)throw new InvalidOperationException("Unexpected test endpoint.");
-    options.Port=6543;options.MaxAutoPrepare=0;options.MaxPoolSize=4;options.MinPoolSize=0;options.NoResetOnClose=true;
-    connectionString=options.ConnectionString;
+    Console.WriteLine($"PASS {PostgresIsolation.SelfTest()} offline isolation configuration checks."); return;
 }
+if (!args.Contains("--isolated") || args.Any(arg => arg is not ("--isolated" or "--extended")))
+{
+    Console.Error.WriteLine("Use --isolated [--extended] with CONFLUMIX_ISOLATED_POSTGRES. Hosted rollback mutations are forbidden.");
+    Environment.ExitCode = 2; return;
+}
+var root = Path.GetFullPath(Environment.GetEnvironmentVariable("CONFLUMIX_TEST_REPO") ?? Directory.GetCurrentDirectory());
+if (!File.Exists(Path.Combine(root,"tests/integration/shared_lifecycle_rollback.sql")))
+    throw new InvalidOperationException("Run from the repository root or set CONFLUMIX_TEST_REPO.");
 async Task<NpgsqlConnection> Open()
 {
-    var c = new NpgsqlConnection(connectionString);
-    await c.OpenAsync();
-    await using var role = new NpgsqlCommand("SELECT current_user::text", c);
-    if ((string?)await role.ExecuteScalarAsync() != "conflumix_api_login")
-    { await c.DisposeAsync(); throw new InvalidOperationException("Tests require the existing restricted API login."); }
-    return c;
+    return await PostgresIsolation.Open();
 }
 async Task Exec(NpgsqlConnection c, NpgsqlTransaction tx, string sql)
 { await using var q = new NpgsqlCommand(sql, c, tx); await q.ExecuteNonQueryAsync(); }
@@ -87,4 +81,4 @@ await using (var stale = await two.BeginTransactionAsync(IsolationLevel.Repeatab
     { Console.WriteLine("PASS stale repeatable-read write rejected: serialization failure 40001"); }
     await stale.RollbackAsync();
 }
-Console.WriteLine("PASS hosted lifecycle rollback matrix and separate-session fence checks. No authenticated HTTP acceptance claimed.");
+Console.WriteLine("PASS isolated lifecycle rollback matrix and separate-session fence checks. No hosted or authenticated HTTP acceptance claimed.");

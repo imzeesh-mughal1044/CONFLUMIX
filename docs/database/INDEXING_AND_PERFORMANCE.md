@@ -274,3 +274,30 @@ the refresh cadence and data-freshness caveat in any UI that displays them.
   for HAVEN `needed_by` if triage by date is common.
 - Full-text (`tsvector`) indexes if trigram search proves insufficient; requires
   a generated column and a migration.
+
+
+## Shared engagement persistence — 24 December 2026 (applied)
+
+[Applied migration20261224172243](../../supabase/migrations/20261224172243_shared_marketplace_engagement.sql) provides entity/type/source/visitor/time-window uniqueness, unique attributed impression clicks, generated FK references to existing entities and an entity/time/id read index. Batches<=24/16KiB, queue<=96,2retries; reads<=20000+overflow sentinel, selected period<=366days. Database connection released before Python; pool policy unchanged. No materialized-view refresh/background retention job added. Hosted schema/default/grant review and actual restricted-connection concurrency checks passed. Genuine-browser stable-ID concurrent retries and API-restart summary invariance passed. No hosted load benchmark or query-plan performance claim; the tiny prospective dataset cannot establish production scale. [Evidence](../testing/SHARED_MARKETPLACE_INTELLIGENCE_VERIFICATION.md).
+
+## TROVE intelligence read adapter — 25 December 2026
+
+Reuses product store/status and shared engagement entity/time indexes; bounded existing sales/saves/cart/specification sources. Repeatable-read READ ONLY snapshot is released before Python. No index/migration/role/default-privilege change. Caps fail unavailable instead of silently truncating. Single-shop academic dataset accepted; large-store aggregation beyond caps requires a separately reviewed design. [Bounds and semantics](../data-science/TROVE_COMMERCIAL_INTELLIGENCE.md).
+
+
+## Read-only non-functional review — 29 December 2026
+
+Source scan found 83 migration files with 199 index declarations, not a current hosted index count. No new index, migration, role/grant or transaction rewrite is proposed/applied without live plans. Restricted runtime access, TLS/session pooling and maximum-four/minimum-zero pool are preserved. The continuation executed bounded restricted-role catalog and four default public-plan reads without the unavailable Supabase MCP; the original prepared multi-query SQL file itself was not run wholesale. The current audit records420indexes, actual plan timings and an unapproved duplicate-index proposal. See [the dated audit](NON_FUNCTIONAL_READONLY_AUDIT_20261229.md). See ../performance/FINAL_PERFORMANCE_BENCHMARKS.md.
+
+
+TROVE analytical reader follow-up (29 December 2026): a reproduced browse HTTP 500 traced to a reader explicitly disposed while still held by an outer await-using scope. A lexical scope now disposes reader/command/connection once before Python forwarding. No SQL predicate, privilege, pool budget or calculation changed. Rebuild passed; five final serial reads returned 200 and the final cold/warm browser pair recorded no HTTP errors. See the non-functional handover for raw evidence and remaining capacity limits.
+
+
+## Configuration 03 fresh indexing gate - 30 December 2026
+
+Fresh MCP plus restricted VerifyFull preflight confirms exact duplicate equivalence, no dependencies/build conflict, retained schedule Index Scan and nine validated constraints. No DROP executed: standalone concurrent-DDL/history reconciliation requires the specific section6 approval. app/ref indexes remain420; authoritative migrations83. No write-speed gain measured. [Exact evidence and proposed procedure](CONFIGURATION_03_INDEXING_HANDOVER.md).
+
+
+## Index removal deferred - Configurations 04/05 - 30 December 2026
+
+Lead explicitly deferred the exact duplicate removal. Selection/evaluation is complete; preserve both promotion indexes and all83history entries. No DDL, history repair, client installation or unmeasured speed improvement. Prior Configuration03 procedure is historical, not an outstanding execution request.

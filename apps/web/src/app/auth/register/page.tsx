@@ -8,7 +8,7 @@ import { AuthDivider, Field, GoogleButton, PasswordField, SubmitButton } from "@
 import { StatusPanel } from "@/components/auth/status-panel";
 import { errorMessage, getAuthClient, safeReturnPath, signInWithGoogle, signOutAccount, syncAuthProfile } from "@/lib/auth";
 import { DEFAULT_AUTH_REDIRECT } from "@/lib/routes";
-import { validateEmail, validatePassword } from "@/lib/validation";
+import { PASSWORD_MIN_LENGTH, PASSWORD_REQUIREMENTS, validateEmail, validatePassword } from "@/lib/validation";
 import { setRememberMePreference } from "@/lib/supabase/session-persistence";
 
 function RegisterContent() {
@@ -146,7 +146,9 @@ function RegisterContent() {
             label="Password"
             name="password"
             autoComplete="new-password"
-            placeholder="At least 8 characters"
+            placeholder={`At least ${PASSWORD_MIN_LENGTH} characters`}
+            minLength={PASSWORD_MIN_LENGTH}
+            hint={PASSWORD_REQUIREMENTS}
             error={errors.password}
             disabled={busy}
           />

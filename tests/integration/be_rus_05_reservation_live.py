@@ -18,7 +18,7 @@ from conflumix_demo import ApiError, Client  # noqa: E402
 
 def main() -> None:
     seller = Client().login()
-    relay_credentials = json.loads((demo_dir / "relay" / "credentials.local.json").read_text(encoding="utf-8"))
+    relay_credentials = __import__("conflumix_demo").load_demo_credentials("professional")
     buyer = Client(env={**seller.env, **relay_credentials}).login()
     categories = seller.api_ok("/api/account/reuse/listings/categories")
     category = next(item for item in categories if not any(field["required"] for field in item["attributes"]))

@@ -95,7 +95,7 @@ Live read-only inspection confirmed an accepted proposal, active assignment and 
 
 `Program.cs` maps the existing FORGE endpoint families again after PR #16 omitted them. Public discovery/references remain anonymous; `/api/tasks/mine` and `/api/auth/me` correctly returned 401 without a bearer token. No authentication, CORS, role, schema, grant, or migration change was made. Authenticated two-account acceptance remains pending.
 
-### BE-TSM-04 / BE-TSM-05 persistent proposal boundary â€” 2026-12-10
+### BE-TSM-04 / BE-TSM-05 persistent proposal boundary — 2026-12-10
 
 `TaskProposalEndpoints.cs` requires validated bearer identity for each proposal operation, resolves internal accounts through `ProfileStore`, derives solver/publisher identity from that account, validates bounded input, and uses parameterized Npgsql commands. Row locks, transactions, `uq_proposal_open_solver_task`, and assignment unique constraints protect duplicate proposals and conflicting selections. Local anonymous list/submit checks returned HTTP 401 and `/health/db` returned HTTP 200. No secret, role, schema, grant, or migration changed.
 
@@ -575,3 +575,187 @@ Existing OrganizationGate now protects Claims mounting; original-owner hosted el
 ## Shared/HAVEN content reconciliation - 2026-12-20
 
 Both branch histories are preserved above. Later applied-migration evidence supersedes historical pending notes. Lifecycle mutations remain disabled; authenticated mutation acceptance is still pending. Current reconciliation and exact verification: [merge verification](../testing/SHARED_HAVEN_MERGE_RESOLUTION_20261220.md).
+
+
+## Prompt01 shared intelligence — 24 December 2026
+
+- [x] Retry-stable IDs, payload/event/time/source bounds, server-derived scope, invalid-bearer no downgrade, fixed-window throttling, fail-unavailable behavior;39isolated policy/HTTP assertions.
+- [x] Existing API→Python authenticated client/middleware reused; no new privileged browser env or private media exposure.
+- [x] Aggregate-only owner response source; first-party pseudonyms, no analytics IP/fingerprint/coordinates, account-change queue drop; exact-human/bot/self-anonymous limitations documented.
+- [x] Hosted history/constraints/default privileges/Storage preflight; approved migration20261224172243; real restricted-runtime, foreign-account owner-summary isolation, anonymous denial, JWT identity, owner exclusion and concurrent dedup/retry checks passed. Only API SELECT/INSERT on new private objects. Local collectionflagtrue after verification; source defaultsfalse.
+- [x] Genuine UI login and six-surface browser acceptance with two existing accounts and anonymous context. No new account or artificial stored activity.
+- [ ] Approved raw-retention maintenance implementation and genuine OS-background-tab acceptance; existing headless visibility simulation is not that acceptance.
+- [x] Genuine HAVEN organization-owner acceptance:9checks passed after manual sign-in as the existing owner against its actual owned need9960d274-c954-4a43-bb66-84a13ae7378b. Owner200/private aggregates, genuine owner events excluded, refresh invariant, anonymous401/foreign404. No saved owner credentials or membership/ownership/privileged-identity workaround. Local API enable/key settings persisted in server-only development UserSecrets; safe source defaults retained.
+
+[Exact proposal, source, checks and gaps](../testing/SHARED_MARKETPLACE_INTELLIGENCE_VERIFICATION.md).
+
+## TROVE commercial intelligence — 25 December 2026
+
+Existing JWT/active TROVE shop resolver, explicit store/product predicates, private/no-store responses, strict query validation, read-only bounded SQL and existing server-to-server key apply. No raw visitor/customer/address output, no browser/Python database access, no permissions or Storage change. Hosted audit finds one active TROVE shop: two-active-seller live coverage is unavailable, distinct from configured visitor rejection and unknown-product checks. [Actual evidence and coverage](../testing/TROVE_COMMERCIAL_INTELLIGENCE_VERIFICATION.md).
+
+Prompt02 final:actual approved visitor403for the real seller product, anonymous401, unknownproduct404, invalidfilters400, private/no-store/no raw identities and Python anonymous401 verified. Canonical alias attribution stays same entity/visitor/source/window; later clicks cannot inflate associated CTR,10restricted rollback checks and genuine linked-click read-back pass. Nullable UUID binding fixed before final accepted ingestion. Eight restart comparisons and five health/config probes pass; only SELECT/INSERT on existing event store remains. Second active TROVE seller unavailable; no unexecuted test claimed.
+
+
+## FORGE Skill & Opportunity Intelligence — Prompt04 (25 December 2026)
+
+FORGE Prompt04 source enforces server ownership/participant scope, public/private population separation, strict role/filter bounds, response whitelist, no-store and authenticated API→Python. READ ONLY snapshot resources release before HTTP waits; legacy FORGE analytical waits corrected without increasing pool4. No proposal content/foreign earnings/contact/visitor identity output, migration, permission expansion or credential change. Existing authorized publisher/solver roles inspected; exact live authorization/concurrency results and unverified cases remain in [verification](../testing/FORGE_SKILL_AND_OPPORTUNITY_INTELLIGENCE_VERIFICATION.md).
+
+
+### Prompt04 final executed acceptance —25December2026
+
+Final Prompt04 targeted gates passed:104Python tests(54new/50focused existing),28C#policy assertions,86authenticated responsive,30isolated UI,6direct-link/history,16genuine engagement,20shared browser,48before/74after HTTP including26persisted-field comparisons,25shared GET regressions,2private-key and5post-restart browser/plot assertions. Final build123pages/typecheck/lint passed(5existing warnings); API0warnings/errors. New FORGE source-reader gate2 returns explicit503under overlap; pool4 and grants unchanged. Restored MCP confirms shared20261224172243; no migration/Git write/payment/business mutation. Task saves/attribution/workforce and sparse cohorts remain unavailable; Windows build/browser memory overlap recovered by guarded task-owned web restart. Services3000/5000/8000 left healthy. Lead28case consolidated RELAY/FORGE acceptance pending; Prompt05 not begun.
+
+
+## Semantic FORGE/main merge reconciliation — 25 December 2026
+
+Reviewed and resolved 25 files / 30 hunks while preserving Prompt01–04, shared contracts, private ownership boundaries, two-reader FORGE backpressure, connection release and existing HAVEN. No migration, grant, credential, payment, deployment or Git write operation. Earlier reports and the 28-case RELAY/FORGE manual checklist remain preserved; lead sign-off remains pending. [Complete semantic inventory, fresh verification, limitations and merge handover](../testing/FORGE_MAIN_MERGE_RESOLUTION_20261225.md). Runtime overlap acceptance remains limited by observed four-connection pool exhaustion; the linked handover distinguishes passed, partial, failed and unavailable checks.
+
+
+## HAVEN intelligence Prompt05 — 26 December 2026
+
+HAVEN intelligence adds JWT-derived organization/resource scope, read-only bounded repeatable-read snapshots, strict query validation, private/no-store aggregate output and existing private Python key protection. Fresh configured-account GET-only ownership/filter/privacy/concurrency results are in the verification report; the organization actor-context SQL audit is explicitly not authenticated owner acceptance. No grants/credentials/account/membership/Storage/lifecycle changes. No migration or replay. Pool4/FORGE cap2 preserved; new HAVEN source cap2 returns Retry-After2. Existing need-progress/impact leases close before Python. [Contract](../database/HAVEN_INTELLIGENCE_READ_CONTRACT.md), [executed coverage/limits](../testing/HAVEN_RESOURCE_AND_SOCIAL_IMPACT_INTELLIGENCE_VERIFICATION.md).
+
+
+Prompt05 final gate: numerical/build/private-key/GET policy checks passed; fresh hosted rollback and complete genuine browser acceptance remain unavailable/partial because of connection timeouts and pool4 pressure. Manual owner sign-in remains required. No privileges or pool limits broadened; see [executed evidence](../testing/HAVEN_RESOURCE_AND_SOCIAL_IMPACT_INTELLIGENCE_VERIFICATION.md).
+
+
+## Non-functional security checkpoint — 29 December 2026
+
+Added bounded API/Python request protection, safe telemetry, private caching, public-key guard, prospective password validation (minimum eight), current-session logout and qualified browser headers. Full evidence/status by control is in SECURITY_CONTROL_COMPLIANCE_MATRIX.csv and FINAL_SECURITY_VERIFICATION.md. No hosted configuration, schema, grant, account password or payment change; strict script CSP remains report-only. Full production compliance is not claimed.
+
+
+## Non-functional continuation checkpoint — 29 December 2026
+
+Current verified continuation supersedes the initial non-functional handover: enforced production script nonce CSP; optional provider TOTP and recent-AMR account-security actions; actual JWT-policy fixtures; bounded account/reference read coalescing and owner-only media-signing batches; account/input-scoped Python result caching; safe telemetry and actual Npgsql pool observations; fail-closed local clamd adapter with simulated protocol coverage. Media and selected analytical handlers release read-only DB leases before external I/O; upload/mutation transaction boundaries remain unchanged.
+
+The [final handover](../testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md), [96-point ledger](../testing/NON_FUNCTIONAL_96_POINT_ACCEPTANCE_LEDGER.md), [247-control matrix](../security/SECURITY_CONTROL_COMPLIANCE_MATRIX.csv), [performance measurements](../performance/FINAL_PERFORMANCE_BENCHMARKS.md) and [read-only database audit](../database/NON_FUNCTIONAL_READONLY_AUDIT_20261229.md) distinguish evidence from incomplete coverage. The explicit password minimum is8characters; existing login unchanged. No Git writes, migrations, provider settings, new payments, genuine record deletion or BFF activation. Production approval is not granted.
+
+
+## Verified non-functional continuation - 30 December 2026
+
+Current Ledger A23complete/71partial/2blocked; independent Word Ledger B5verified/2unverified/174partial/35blocked/31N/A. Full original requirement bodies verified96/247/18. Actual source includes initialized-account atomic projection, same-owner category status/batched selections, bounded progressive discovery, observed pool/query/acquisition leases and safe Auth/cache telemetry.3 existing-account BFF cases,433protected anonymous HTTP rejections,415Python,50BFF and61revocation fixtures pass. These are scoped local outcomes, not full ownership, hosted provider, AV or recovery acceptance.
+
+CA-assisted restricted VerifyFull succeeds in isolation; application configuration unchanged. Direct Auth catalog access42501 is qualified by readable pg_policies view with zero session policies. Exact promotion/revocation DDL remains Markdown proposal only. Global BFF/guard, actual factor/Google, AV/quarantine, exports/restoration, retention/alerts and deployment remain unactivated. Runtime/browser legacy cookies are unchanged; no Git writes, new payments or genuine record mutation. See ../testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md for A-M evidence, unfavorable performance and precise coverage, and ../testing/NON_FUNCTIONAL_LEAD_ACTIONS.md for genuine operator gates.
+
+
+## Configuration 01 database TLS - 30 December 2026
+
+Local User Secrets VerifyFull with the official CA is activated after positive/negative native preflight; protected DPAPI rollback retained externally. Actual restricted DB health and four-mode rollback CRUD pass. Runtime pool4/session5432 unchanged. Pooler-to-PostgreSQL ssl=false remains; hosted enforcement and other native clients require coordinated lead action. Controls6.5/6.12 remain partial;96/247 counts unchanged.
+
+
+## Configuration 03 indexing and reported hosted decisions - 30 December 2026
+
+Fresh owner-capable MCP and restricted VerifyFull catalogue preflight passed; no index/history/role/business write. Migration-security control6.16 retains partial status pending approved standalone concurrent-DDL/history repair procedure; counts unchanged. Lead reports password minimum8, email OTP600s, existing rates/session settings retained and TOTP enabled; genuine MFA acceptance pending, CAPTCHA deferred and leaked-password protection unavailable on current plan. No provider/password change or independent dashboard verification performed. See ../database/CONFIGURATION_03_INDEXING_HANDOVER.md.
+
+
+## Configurations 04 and 05 - 30 December 2026
+
+Index removal deferred; both indexes/all83migration entries preserved. Services restored through existing launcher/VerifyFull/pool4. Public/provider checks independently confirm email-auto-confirm/provider availability and3600second issued JWT lifetime; remaining supplied settings are lead-reported. Three actual SDK accounts/refresh/local logout and10browserworkspaces pass; passwordUI18, MFAfixtureUI24, serverpolicy19, JWT14, requestprotection39 and syntheticcache7pass. CurrentUserDPAPI now protects all3reusable demo roles; genuine acceptance preceded retirement of2plaintext password fields; protectedACLs and18file0match audit verified. Real Google/MFA/recovery acceptance remains consolidated lead action, no genuine factor/password/provider changes. [Authentication](CONFIGURATION_04_AUTHENTICATION_VERIFICATION.md), [local protection](CONFIGURATION_05_LOCAL_CREDENTIAL_PROTECTION.md). Whole96/247 totals unchanged.
+
+
+## Configuration06 backup/recovery preparation - 30 December 2026
+
+Configuration06 preparation completed: bounded MCP sanitized catalogue/roles/grants/migration/storage counts and11synthetic SQLite recovery tests. No real export/restore, installation or encryption activation. Actual entitlement/usable restore points unknown; five hosted/local timestamp mismatches retained. Exact destination/encryption/export scope, isolated target and off-machine custody/drill require the consolidated lead procedure. Ledger totals unchanged.
+
+See [Configuration06](CONFIGURATION_06_BACKUP_AND_RECOVERY.md).
+
+## Security hardening merge resolution - 30 December2026
+
+Security hardening merge preserves nonce CSP, password/MFA boundaries, scoped caches, ownership, VerifyFull/pool4 and DPAPI/backup preparation.96/247totals unchanged. Read-only tests and bounded source/compiled secret scans are recorded in ../testing/SECURITY_HARDENING_MERGE_RESOLUTION.md; no production-wide compliance claim.
+
+Final merge acceptance qualification: source conflicts/builds/security checks pass; an independent owner matching GET returns503 under the unchanged120second freshness gate (observed age224seconds). No stale-data bypass or genuine reevaluation write. Full operational sign-off remains withheld;96/247counts unchanged.
+
+
+## Configuration07 — 30 December2026
+
+Fresh bounded MCP audit reconfirms90app tables without RLS; effective app/ref browser schema/table/column access remains denied.167tables plus18application/analytics views classified. Narrow user_setting FORCE-RLS and dedicated-definer persistent revocation SQL/rollback/preflight/postflight prepared, not applied. Actual ASP.NET/JWT middleware207 and recording-ADO18 assertions; real PostgreSQL policy/function/pool verification blocked by missing isolated instance. Live routes remain unmarked/default-off; no genuine invalidation or new role/grant. See [RLS](CONFIGURATION_07_ROW_LEVEL_SECURITY.md), [revocation](CONFIGURATION_07_SESSION_REVOCATION.md), and sanitized evidence. Both ledgers retain their exact totals. Configuration06 operational backup deferred; no Config08.
+
+
+## Configuration08 — isolated Next HttpOnly BFF (31 December2026 PKT)
+
+Actual default-off Next route/core/server adapter extends existing laboratory; synchronizer CSRF plus Origin/Referer/fetch metadata, opaque HttpOnly cookies, HTTPS Secure/__Hostpolicy, explicit route/method/query allowlists, no caller auth/role headers, bounded request/response/deadline and private caches.110synthetic; actualNext110/111 and private-document23/24, only existing matching503fails. Full required builds/typechecks/lint and targeted JWT/request/cache tests pass. No global activation: browser SDK tokens/cookies remain in existing consumers; genuine provider OAuth/MFA/recovery/registration/uploads/logout not exercised. Config07RLS/revocation remain off;83migrations/twoindexes preserved. [A–O report](CONFIGURATION_08_HTTPONLY_AND_BFF.md), [matching gate](CONFIGURATION_08_MATCHING_REEVALUATION_PROPOSAL.md). Ledger totals unchanged.
+
+
+## Configuration08A — 31 December2026 PKT
+
+HAVEN matching source optimizations and narrower refresh admission are prepared and locally loaded. Controlled owner attempt409, not retried; ordinary worker contention and intermittent stale503 remain. Complete PostgreSQL equivalence, coordinated cycle profiling and real post-correction POST acceptance remain unverified. No compliance classification promoted.
+
+See [the A–L handover](../testing/CONFIGURATION_08A_HAVEN_MATCHING_STABILIZATION.md).
+
+
+## Configuration08B — 31 December 2026 PKT
+
+08B source and tests prepare default-on scheduler coordination and direct process/backend identity, preserving VerifyFull/pool4/120s gate.299isolated checks+41existing rules+12freshness+23Python+19actual GET checks pass; synthetic runner rejects5unsafe/uncoordinated cases with no network. Full PostgreSQL equivalence and controlled POST remain unverified.08A remote-owner inference retracted. No classifications promoted.
+
+
+### Configuration08B authorized independent-runtime continuation —31 December2026
+
+The lead authorized graceful separation of the concurrently -k group. Web3000
+PID23688 and analytics8000 PID19720 now survive API-only restart. A normal
+scheduled API12988 cycle directly correlated PostgreSQL backend3981385 and lock
+72006001/transaction05:38:08.221295Z; it committed in47.730s with227 commands.
+Current API11704 logs one worker, scheduling explicitly paused. Read-only samples
+over a full scheduler interval found no matching lock or stamp advance. All
+general/DB health checks200 and approved HAVEN identity/ownership reads passed.
+VerifyFull/session5432/pool4 retained. No refresh POST has been issued. Previous
+orchestration-permission/unloaded-source blockers are superseded; explicit one-POST
+approval and genuine isolated PostgreSQL equivalence remain outstanding. Snapshot
+age grows beyond120s while paused, as designed; no freshness extension. See
+docs/testing/CONFIGURATION_08B_HAVEN_EVALUATOR_ACCEPTANCE.md for current evidence,
+operational side effects and default-scheduler restoration. No acceptance totals
+changed, Configuration06 backup still deferred, Configuration09 not started.
+
+
+### Configuration08B final approved operational execution —31 December2026
+
+Exactly one explicitly approved prepared-runner refresh POST returned200 in
+87.979s; API11704/backend3984711 committed,229 measured client commands,
+87.460s post-commit snapshot age and32.540s remaining freshness. No retry.
+Protected counts, decisions, notification uniqueness and financial/sponsorship/
+allocation canonical digests matched before, immediately after and after observation.
+
+Normal scheduling is restored on independent API18936 (one worker/true);
+web23688 and analytics19720 retained their identities; final general/DB health200.
+The365.939s authenticated observation records all19 samples per endpoint:
+matching13x200/6x503, analytics12x200/7x503; six worker cycles committed, recorded
+acquisition failures/pool timeouts0. Overall PARTIAL; sustained120s freshness FAIL.
+No semantics extension or clean-window resampling. Genuine isolated PostgreSQL
+equivalence remains unverified; Configuration06 backup remains deferred.
+
+Unexpected hosted history drift:83 before/immediately after POST,84 after the
+window; new20261231060331 shared_account_theme_preference, actor unverified.
+This agent performed no migration/DDL/history write; no repair attempted. Treat
+environment isolation as PARTIAL and seek lead review. Exact current criteria,
+all response samples, durations, metrics, digests and limitations:
+docs/testing/CONFIGURATION_08B_HAVEN_EVALUATOR_ACCEPTANCE.md. Previous waiting-
+approval/paused-service notes are historical. No Git writes or Configuration09;
+96/247 acceptance totals unchanged.
+
+
+### Configuration09 upload and resource security —31 December2026
+
+Existing clamd adapter reused, still default-off. Multipart filename/type/content/
+size admission now runs even without scanning; two active upload requests and two
+direct-object verifications, no waiting queues, bounded deadlines and actual-byte
+validation. WebP dimensions and CSV formula-prefix escaping strengthened.
+Backend build0 warnings/errors; UploadScanning55 isolated (including real ASP.NET
+buffer cleanup, fake engine/Storage); SharedAccount50; Python23; frontend typecheck
+pass/lint0 errors5 unchanged-file warnings; live12/12 negative/read-only checks.
+No genuine engine/EICAR or durable quarantine acceptance. No private files sent
+externally. Seven buckets private, shop bucket public, hosted limits/policies
+unchanged. Current machine8072MiB total/941MiB available; installation not safe
+against cited engine guidance. See CONFIGURATION_09_HANDOVER.md,
+CONFIGURATION_09_RESOURCE_CAPACITY.md and CONFIGURATION_09_MALWARE_SCANNING.md
+under docs/security. No status promotion:96 totals23/71/2;247 totals5/2/174/35/31.
+Full requirement bodies preserved. No evaluator/freshness changes or additional
+refresh; backup/global security activations remain deferred. Stop at09.
+
+
+### 2026-12-31 — Configuration09 controlled merge checkpoint
+
+Resolved 27 conflicted files / 51 hunks against both branches and ancestor; preserved marketplace implementations and Configuration01–09 security contracts. Original 96/247 classifications are unchanged. Hosted theme migration 20261231060331 exists but is absent from both inspected branch trees; no history repair performed. See [controlled merge handover](../testing/CONFIGURATION_09_MERGE_RESOLUTION.md) for per-file decisions, tests, service observations and limitations. No Git writes or Configuration10 work.
+
+
+### 2026-12-31 — Configuration09 CI audit follow-up
+
+Read-only inspection of Actions run53004730518 confirmed passing builds/tests followed by js-yaml4.3.2 and Pillow13.0.0 audit failures. A compatible js-yaml4.3.3 lockfile patch passes the existing high-severity gate. Pillow13.1.0 is named by the maintainer advisory but is not currently installable from PyPI; requirements and audit gates remain unchanged. No 96/247 classification promotion, Git writes, database changes or Configuration10 work. See [CI investigation](../testing/CONFIGURATION_09_CI_FAILURE_RESOLUTION.md).

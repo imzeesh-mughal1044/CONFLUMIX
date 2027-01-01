@@ -1,8 +1,9 @@
+import __demoCredentialProtection from '../local-demo-credentials.cjs';
 // Real authenticated read/preview acceptance; contribution/order/payment writes intercepted.
 import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';import {createRequire} from 'node:module';
 const require=createRequire(path.resolve('.tmp/playwright/package.json'));const{chromium}=require('playwright');
-const root=process.env.CONFLUMIX_DEMO_DIR;const env=Object.fromEntries(fs.readFileSync(path.join(root,'.env'),'utf8').split(/\r?\n/).filter(s=>s&&!s.startsWith('#')&&s.includes('=')).map(s=>[s.slice(0,s.indexOf('=')).trim(),s.slice(s.indexOf('=')+1).trim().replace(/^["']|["']$/g,'')]));
-const professional={...env,...JSON.parse(fs.readFileSync(path.join(root,'relay/credentials.local.json'),'utf8'))};
+const root=process.env.CONFLUMIX_DEMO_DIR;const env=__demoCredentialProtection.loadDemoEnvironment('community');
+const professional={...env,...__demoCredentialProtection.readDemoCredential('professional')};
 const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
 let operationalWrites=0,engagementRefreshes=0;
 try{for(const[scope,credentials]of[['community',env],['reuse',professional]].filter(([scope])=>!process.env.HAVEN_BROWSER_SCOPE||scope===process.env.HAVEN_BROWSER_SCOPE)){

@@ -1,0 +1,324 @@
+{
+  "phase": "before",
+  "checks": [
+    {
+      "name": "TROVE owner aggregate",
+      "passed": true,
+      "detail": {
+        "impression": 4,
+        "listing_click": 2,
+        "detail_view": 3,
+        "contact_initiation": 0
+      }
+    },
+    {
+      "name": "TROVE private no-store",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "TROVE no raw visitor history",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "TROVE two-account isolation",
+      "passed": true,
+      "detail": {
+        "actual": {
+          "owner": 200,
+          "visitor": 404
+        },
+        "expected": {
+          "owner": 200,
+          "visitor": 404
+        }
+      }
+    },
+    {
+      "name": "TROVE anonymous summary denied",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "RELAY Professional owner aggregate",
+      "passed": true,
+      "detail": {
+        "impression": 4,
+        "listing_click": 3,
+        "detail_view": 3,
+        "contact_initiation": 0
+      }
+    },
+    {
+      "name": "RELAY Professional private no-store",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "RELAY Professional no raw visitor history",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "RELAY Professional two-account isolation",
+      "passed": true,
+      "detail": {
+        "actual": {
+          "owner": 404,
+          "visitor": 200
+        },
+        "expected": {
+          "owner": 404,
+          "visitor": 200
+        }
+      }
+    },
+    {
+      "name": "RELAY Professional anonymous summary denied",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "RELAY Community owner aggregate",
+      "passed": true,
+      "detail": {
+        "impression": 4,
+        "listing_click": 2,
+        "detail_view": 3,
+        "contact_initiation": 0
+      }
+    },
+    {
+      "name": "RELAY Community private no-store",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "RELAY Community no raw visitor history",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "RELAY Community two-account isolation",
+      "passed": true,
+      "detail": {
+        "actual": {
+          "owner": 200,
+          "visitor": 404
+        },
+        "expected": {
+          "owner": 200,
+          "visitor": 404
+        }
+      }
+    },
+    {
+      "name": "RELAY Community anonymous summary denied",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "FORGE owner aggregate",
+      "passed": true,
+      "detail": {
+        "impression": 2,
+        "listing_click": 2,
+        "detail_view": 2,
+        "contact_initiation": 0
+      }
+    },
+    {
+      "name": "FORGE private no-store",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "FORGE no raw visitor history",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "FORGE two-account isolation",
+      "passed": true,
+      "detail": {
+        "actual": {
+          "owner": 200,
+          "visitor": 404
+        },
+        "expected": {
+          "owner": 200,
+          "visitor": 404
+        }
+      }
+    },
+    {
+      "name": "FORGE anonymous summary denied",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "HAVEN needs two-account isolation",
+      "passed": true,
+      "detail": {
+        "actual": {
+          "owner": 404,
+          "visitor": 404
+        },
+        "expected": {
+          "owner": 404,
+          "visitor": 404
+        }
+      }
+    },
+    {
+      "name": "HAVEN needs anonymous summary denied",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "HAVEN resources owner aggregate",
+      "passed": true,
+      "detail": {
+        "impression": 2,
+        "listing_click": 2,
+        "detail_view": 2,
+        "contact_initiation": 0
+      }
+    },
+    {
+      "name": "HAVEN resources private no-store",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "HAVEN resources no raw visitor history",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "HAVEN resources two-account isolation",
+      "passed": true,
+      "detail": {
+        "actual": {
+          "owner": 404,
+          "visitor": 200
+        },
+        "expected": {
+          "owner": 404,
+          "visitor": 200
+        }
+      }
+    },
+    {
+      "name": "HAVEN resources anonymous summary denied",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Concurrent retry of genuine browser IDs",
+      "passed": true,
+      "detail": [
+        204,
+        204,
+        204,
+        204
+      ]
+    },
+    {
+      "name": "Invalid business event rejected before persistence",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Backdated artificial event rejected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Empty batch rejected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Expired/invalid bearer cannot downgrade to anonymous",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Client-supplied identity rejected",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Anonymous identity required",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "Python endpoint requires server-only credential",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "summaries": {
+    "product/b5984d98-5fff-5600-8208-d8eda65260f2": {
+      "identity": "owner",
+      "totals": {
+        "impression": 4,
+        "listing_click": 2,
+        "detail_view": 3,
+        "contact_initiation": 0
+      },
+      "associatedClicks": 1,
+      "uniqueIdentifiableViewers": 3
+    },
+    "reuse_listing/d6ed0c11-154c-5de5-9c91-df752368d7f8": {
+      "identity": "visitor",
+      "totals": {
+        "impression": 4,
+        "listing_click": 3,
+        "detail_view": 3,
+        "contact_initiation": 0
+      },
+      "associatedClicks": 2,
+      "uniqueIdentifiableViewers": 3
+    },
+    "reuse_listing/615baf07-f8f5-54bb-806f-a6b1042e77d6": {
+      "identity": "owner",
+      "totals": {
+        "impression": 4,
+        "listing_click": 2,
+        "detail_view": 3,
+        "contact_initiation": 0
+      },
+      "associatedClicks": 2,
+      "uniqueIdentifiableViewers": 3
+    },
+    "task/92956014-fe7f-45d6-8ed3-f6f56f1d2a0b": {
+      "identity": "owner",
+      "totals": {
+        "impression": 2,
+        "listing_click": 2,
+        "detail_view": 2,
+        "contact_initiation": 0
+      },
+      "associatedClicks": 2,
+      "uniqueIdentifiableViewers": 2
+    },
+    "resource/213f7417-a036-4c31-906a-7e2108a85fda": {
+      "identity": "visitor",
+      "totals": {
+        "impression": 2,
+        "listing_click": 2,
+        "detail_view": 2,
+        "contact_initiation": 0
+      },
+      "associatedClicks": 1,
+      "uniqueIdentifiableViewers": 2
+    }
+  },
+  "coverageGaps": [
+    "HAVEN needs: no configured account owns this entity; genuine owner-summary/self-visit browser acceptance needs the existing publisher account."
+  ]
+}

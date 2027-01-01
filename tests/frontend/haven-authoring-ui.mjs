@@ -1,6 +1,7 @@
+import __demoCredentialProtection from '../local-demo-credentials.cjs';
 import assert from 'node:assert/strict';import fs from 'node:fs';import path from 'node:path';import {createRequire} from 'node:module';
 const require=createRequire(path.resolve('.tmp/playwright/package.json'));const {chromium}=require('playwright');
-const env=Object.fromEntries(fs.readFileSync(path.join(process.env.CONFLUMIX_DEMO_DIR,'.env'),'utf8').split(/\r?\n/).filter(s=>s&&!s.startsWith('#')&&s.includes('=')).map(s=>[s.slice(0,s.indexOf('=')).trim(),s.slice(s.indexOf('=')+1).trim()]));
+const env=__demoCredentialProtection.loadDemoEnvironment('community');
 const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
 try{const page=await browser.newPage({viewport:{width:1440,height:1000}});page.setDefaultTimeout(60000);
 await page.goto('http://localhost:3000/auth/login?next=%2Fdonations%2Fneeds%2Fnew');await page.getByLabel('Email address').fill(env.DEMO_EMAIL);await page.getByLabel('Password',{exact:true}).fill(env.DEMO_PASSWORD);await page.getByRole('button',{name:'Sign in',exact:true}).click();await page.waitForTimeout(2000);

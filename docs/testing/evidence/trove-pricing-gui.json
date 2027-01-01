@@ -1,0 +1,81 @@
+{
+  "checks": [
+    {
+      "name": "Inline product picker populated",
+      "pass": true
+    },
+    {
+      "name": "Three pricing summaries",
+      "pass": true
+    },
+    {
+      "name": "No artificial zero-to-one range",
+      "pass": true
+    },
+    {
+      "name": "Honest insufficient state",
+      "pass": true
+    },
+    {
+      "name": "No horizontal overflow 1440",
+      "pass": true
+    },
+    {
+      "name": "No horizontal overflow 1024",
+      "pass": true
+    },
+    {
+      "name": "No horizontal overflow 768",
+      "pass": true
+    },
+    {
+      "name": "No horizontal overflow 390",
+      "pass": true
+    },
+    {
+      "name": "Keyboard matching criteria",
+      "pass": true
+    },
+    {
+      "name": "Owned product selection response",
+      "pass": true
+    },
+    {
+      "name": "Product selection reflected in URL",
+      "pass": true
+    },
+    {
+      "name": "Product selection reflected in picker",
+      "pass": true
+    },
+    {
+      "name": "Service failure retains unavailable metrics",
+      "pass": true
+    },
+    {
+      "name": "Error product picker disabled",
+      "pass": true
+    },
+    {
+      "name": "Engagement-only notice omitted from pricing",
+      "pass": true
+    },
+    {
+      "name": "Isolated populated median shown",
+      "pass": true
+    },
+    {
+      "name": "Isolated range chart rendered",
+      "pass": true
+    },
+    {
+      "name": "Isolated pricing fits 1440",
+      "pass": true
+    },
+    {
+      "name": "Isolated pricing fits 390",
+      "pass": true
+    }
+  ],
+  "errors": []
+}

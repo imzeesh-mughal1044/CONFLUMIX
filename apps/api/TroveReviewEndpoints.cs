@@ -39,7 +39,7 @@ public static class TroveReviewEndpoints
         if(page is <1 or >10000||size is <1 or >30||rating is <0 or >5||
             sort is not ("" or "recent" or "highest" or "lowest"))
             return Results.BadRequest(new{error="Invalid review filters."});
-        await using var connection=await db.DataSource.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource.OpenObservedConnectionAsync(ct);
         await using(var exists=new NpgsqlCommand("""
             SELECT 1 FROM app.product_listing p
             JOIN app.store s ON s.id=p.store_id AND s.status='active' AND s.mode='trove'
@@ -98,7 +98,7 @@ public static class TroveReviewEndpoints
     {
         var resolved=await Resolve(principal,profiles,db,ct);
         if(resolved.Error is not null)return resolved.Error;
-        await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource!.OpenObservedConnectionAsync(ct);
         await using var command=new NpgsqlCommand("""
             SELECT i.id,o.id,o.reference,i.title_snapshot,i.listing_id,
                    CASE WHEN r.id IS NOT NULL THEN 'reviewed'
@@ -132,7 +132,7 @@ public static class TroveReviewEndpoints
     {
         var resolved=await Resolve(principal,profiles,db,ct);
         if(resolved.Error is not null)return resolved.Error;
-        await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource!.OpenObservedConnectionAsync(ct);
         await using var command=new NpgsqlCommand("""
             SELECT r.id,r.sales_order_id,r.order_item_id,r.product_listing_id,
                    i.title_snapshot,r.rating,r.comment,r.status,r.created_at
@@ -159,7 +159,7 @@ public static class TroveReviewEndpoints
         var comment=input.Comment?.Trim();
         if(input.Rating is <1 or >5||comment?.Length>2000)
             return Results.BadRequest(new{error="Use a rating from 1 to 5 and at most 2000 characters."});
-        await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource!.OpenObservedConnectionAsync(ct);
         await using var tx=await connection.BeginTransactionAsync(ct);
         Guid? sellerId=null,productId=null,reviewId=null;
         await using(var command=new NpgsqlCommand("""
@@ -216,7 +216,7 @@ public static class TroveReviewEndpoints
         if(page is <1 or >10000||rating is <0 or >5 ||
             (request.Query.ContainsKey("productId")&&product==Guid.Empty))
             return Results.BadRequest(new{error="Invalid feedback filters."});
-        await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource!.OpenObservedConnectionAsync(ct);
         await using var command=new NpgsqlCommand("""
             SELECT r.id,r.product_listing_id,i.title_snapshot,r.rating,r.comment,r.status,
                    r.created_at,CASE WHEN us.public_profile_enabled THEN COALESCE(NULLIF(up.display_name,''),'Verified buyer')

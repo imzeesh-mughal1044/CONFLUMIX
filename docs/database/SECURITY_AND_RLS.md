@@ -212,3 +212,22 @@ Professional/community RELAY now have separate listing-specific contributor work
 ## 2026-12-19 — TROVE / RELAY / HAVEN merge resolution
 
 All 53 conflicted file contents are reconciled with shared-account main changes while preserving completed contributor isolation, consent, allocation, financial, history and analytical contracts. No migration or genuine marketplace record changed; Git staging remains with the lead. [File inventory, verification and acceptance limits](../testing/TROVE_RELAY_HAVEN_MERGE_20261219.md).
+
+
+## Shared intelligence persistence — 24 December 2026 (applied)
+
+Migration20261224172243 was approved, reviewed against actual hosted history/schema/default privileges/Storage and applied through MCP. New event/collection tables are private, RLS-enabled, explicitly denied to browser/default/service/analytics roles, with only per-object SELECT/INSERT for the existing restricted API login. No global/default privilege, runtime role attribute, existing table or Storage policy change. Effective grants and real runtime insert/denied update/delete/concurrency were verified with rollback-only fixtures. API resolves eligibility/ownership and returns aggregate JSON only; actual two-account isolation, stored identity, owner self-exclusion and invalid-event rejection passed. [Exact proposal](migrations/SHARED_MARKETPLACE_ENGAGEMENT_PENDING.sql), [actual security coverage and remaining gates](../testing/SHARED_MARKETPLACE_INTELLIGENCE_VERIFICATION.md).
+
+## TROVE Prompt02 reader — 25 December 2026
+
+No schema or grant changes. Hosted history still ends with approved 20261224172243 shared engagement. Only existing API SELECT/INSERT grants remain on that event table; browser roles remain denied. New commercial extraction is explicitly read-only, store-scoped, and never returns raw audience keys. [Actual access checks/coverage](../testing/TROVE_COMMERCIAL_INTELLIGENCE_VERIFICATION.md).
+
+
+## Configuration07 current security inventory — 30 December2026
+
+See [RLS report](../security/CONFIGURATION_07_ROW_LEVEL_SECURITY.md):115app/15ref/27auth/10storage tables; app25RLS/90without, ref7RLS, FORCE0. No effective browser app/ref schema+table or column grants. All167tables plus18application/analytics views classified. Narrow user_setting pilot uses internal actor UUID in parameterized transaction-local context; auth.uid() is not assumed in Npgsql. No hosted RLS/grants/policies/migrations changed. Exact v01 files are proposals outside automatic migrations. PostgreSQL execution blocked by no isolated instance. Original83history entries/twoindexes/fivediscrepancies retained; operational backup deferred.
+
+
+## Configuration08 preservation — 31 December2026 PKT
+
+No hosted RLS, grants, role expansion, migration/history repair or immediate revocation activation. All83hosted entries/two promotion indexes/five timestamp discrepancies remain. Next default-off BFF uses existing user JWT to ASP.NET only; no privileged key or browser private-table access. Matching diagnostics are bounded read-only; the existing120s predicate is unchanged and no hosted freshness rewrite is performed. Config07SQL proposals remain inactive; Config06operational backup deferred. See ../security/CONFIGURATION_08_HTTPONLY_AND_BFF.md.

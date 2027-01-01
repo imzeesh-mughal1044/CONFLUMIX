@@ -1,0 +1,389 @@
+{
+  "captured_utc": "2026-12-30T16:53:14.704141+00:00",
+  "conflicted_files": 26,
+  "working_tree_resolution": "Complete; index staging reserved for lead",
+  "builds": {
+    "api": {
+      "passed": true,
+      "warnings": 0,
+      "errors": 0,
+      "command": "dotnet build apps/api/Conflumix.Api.csproj --artifacts-path .tmp/security-merge-build"
+    },
+    "typescript": {
+      "passed": true,
+      "command": "npm --prefix apps/web run typecheck"
+    },
+    "lint": {
+      "passed": true,
+      "warnings": 5,
+      "errors": 0
+    },
+    "production_frontend": {
+      "passed": true,
+      "isolated_dist": true,
+      "version": "16.5.3"
+    }
+  },
+  "regressions": {
+    "python_analytics": {
+      "passed": 416,
+      "warnings": [
+        "Existing Starlette/httpx deprecation",
+        "Sandbox pytest-cache write denial"
+      ]
+    },
+    "backend_suites": {
+      "forge_intelligence": 28,
+      "publisher_lifecycle_and_pricing": "passed",
+      "jwt": 14,
+      "request_protection": 39,
+      "shared_intelligence": 39,
+      "relay": 19,
+      "haven_resource": 11
+    },
+    "frontend_isolated": {
+      "account_security": 19,
+      "password_reference_headers": 36,
+      "identity": 9,
+      "private_metadata": 11,
+      "private_media": 8,
+      "forge_studio_markup": "passed"
+    },
+    "live_haven": 50,
+    "live_forge": 48,
+    "live_shared_marketplaces": 27,
+    "live_shared_public_forge_expected_cohort": 36,
+    "independent_cohort_source": "Read-only MCP SQL using TaskAnalyticsEndpoints.MarketplaceRowsSql default eligibility/joins",
+    "synthetic_recovery": 11
+  },
+  "accounts": {
+    "roles": 3,
+    "normal_sign_in_refresh_local_logout_passed": 3,
+    "invalid_credentials_rejected": true,
+    "passwords_changed": false,
+    "sessions_exported": false
+  },
+  "browser": {
+    "sidebars": {
+      "viewports": 20,
+      "widths": [
+        1920,
+        1440,
+        1024,
+        768,
+        390
+      ],
+      "color_preferences": [
+        "light",
+        "dark"
+      ],
+      "cases": [
+        "HAVEN organization",
+        "FORGE publisher"
+      ],
+      "runtime_errors": 0
+    },
+    "production_csp": {
+      "checks": [
+        "/auth/login production HTTP200",
+        "/auth/login enforced strict nonce script policy",
+        "/auth/login fresh nonce",
+        "/auth/login production security headers",
+        "/auth/login hydrated with correct bootstrap nonces and no CSP violations",
+        "/auth/register production HTTP200",
+        "/auth/register enforced strict nonce script policy",
+        "/auth/register fresh nonce",
+        "/auth/register production security headers",
+        "/auth/register hydrated with correct bootstrap nonces and no CSP violations",
+        "/auth/forgot-password production HTTP200",
+        "/auth/forgot-password enforced strict nonce script policy",
+        "/auth/forgot-password fresh nonce",
+        "/auth/forgot-password production security headers",
+        "/auth/forgot-password hydrated with correct bootstrap nonces and no CSP violations",
+        "No browser runtime errors"
+      ],
+      "failures": [],
+      "runtimeErrors": [],
+      "blockedDomainWrites": 0
+    },
+    "analytical_cases": {
+      "publisher": {
+        "checks": 7,
+        "failures": [],
+        "runtime_errors": 0,
+        "http": [
+          {
+            "path": "/api/auth/me",
+            "status": 200
+          },
+          {
+            "path": "/api/tasks/analytics/intelligence",
+            "status": 200
+          },
+          {
+            "path": "/api/auth/me",
+            "status": 200
+          },
+          {
+            "path": "/api/tasks/analytics/intelligence",
+            "status": 200
+          }
+        ],
+        "blocked_domain_writes": 0
+      },
+      "solver": {
+        "checks": 7,
+        "failures": [],
+        "runtime_errors": 0,
+        "http": [
+          {
+            "path": "/api/auth/me",
+            "status": 200
+          },
+          {
+            "path": "/api/tasks/analytics/intelligence",
+            "status": 200
+          },
+          {
+            "path": "/api/auth/me",
+            "status": 200
+          },
+          {
+            "path": "/api/tasks/analytics/intelligence",
+            "status": 200
+          }
+        ],
+        "blocked_domain_writes": 0
+      },
+      "contributor": {
+        "checks": 7,
+        "failures": [],
+        "runtime_errors": 0,
+        "http": [
+          {
+            "path": "/api/auth/me",
+            "status": 200
+          },
+          {
+            "path": "/api/haven/intelligence",
+            "status": 200
+          },
+          {
+            "path": "/api/haven/intelligence",
+            "status": 200
+          },
+          {
+            "path": "/api/auth/me",
+            "status": 200
+          }
+        ],
+        "blocked_domain_writes": 0
+      },
+      "organization": {
+        "checks": 7,
+        "failures": [],
+        "runtime_errors": 0,
+        "http": [
+          {
+            "path": "/api/auth/me",
+            "status": 200
+          },
+          {
+            "path": "/api/haven/intelligence",
+            "status": 200
+          },
+          {
+            "path": "/api/auth/me",
+            "status": 200
+          },
+          {
+            "path": "/api/haven/intelligence",
+            "status": 200
+          }
+        ],
+        "blocked_domain_writes": 0
+      }
+    },
+    "limitations": [
+      "Historical baseline screenshot contains loading placeholders; resolved sidebar capture contains a matching-unavailable state. Sidebar assertions establish navigation/layout, not all operational overview reads.",
+      "No real provider MFA/Google/password recovery or financial write test.",
+      "Initial combined analytical harness failures retained locally: wrong HAVEN theme label, then combined publisher case stopped before its first assertion; original exception not retained; application code unchanged. Isolated publisher retry passed."
+    ],
+    "visual_review": "Existing historical HAVEN sidebar baseline compared with resolved desktop screenshot; semantic navigation/identity/palette preserved. Resolved375px HAVEN analytical screen visually inspected. Baseline contained loading placeholders; resolved sidebar capture contained matching-unavailable state, so these screenshots are not full operational workflow acceptance.",
+    "analytical_checks_passed_across_isolated_cases": 28
+  },
+  "security": {
+    "compiled_browser_scan": {
+      "files": 323,
+      "configured_private_candidates": 6,
+      "findings": 0
+    },
+    "resolved_source_known_value_scan": {
+      "files": 31,
+      "private_candidates": 10,
+      "findings": 0
+    },
+    "markers_and_exclusions": {
+      "text_files_scanned": 1676,
+      "markers": [],
+      "sensitive_candidate_files_in_git_listing": [],
+      "exclusion_checks": {
+        ".tmp/security-merge-browser/analytics.json": true,
+        "BACKUPS/not-a-real-backup.dump": true,
+        "secrets/not-a-real.credential.xml": true,
+        "apps/web/.env.local": true
+      }
+    }
+  },
+  "database": {
+    "hosted_migrations": 83,
+    "latest_version": "20261224172243",
+    "app_ref_indexes": 420,
+    "preserved_promotion_indexes": [
+      "idx_promotion_store_enabled",
+      "ix_promotion_store_schedule"
+    ],
+    "local_migration_hashes_preserved": 83,
+    "timestamp_discrepancies_preserved": 5,
+    "auth_users": 7,
+    "application_users": 8,
+    "storage_object_metadata_entries": 203,
+    "writes_or_ddl_executed": false
+  },
+  "runtime_configuration": {
+    "ssl_mode": "VerifyFull",
+    "root_certificate_configured": true,
+    "session_pooler_port": 5432,
+    "maximum_pool": 4,
+    "minimum_pool": 0,
+    "idle_seconds": 30,
+    "prune_seconds": 5,
+    "reset_on_close": true,
+    "hosted_ssl_enforcement_changed": false,
+    "lifecycle_writes_activated": false
+  },
+  "compliance": {
+    "original_requirement_bodies_preserved": 96,
+    "original_word_controls_preserved": 247,
+    "word_sections": 18,
+    "assignment_totals": {
+      "complete": 23,
+      "partial": 71,
+      "blocked": 2
+    },
+    "security_totals": {
+      "verified": 5,
+      "implemented_unverified": 2,
+      "partial": 174,
+      "blocked": 35,
+      "not_applicable": 31
+    }
+  },
+  "git_operations": {
+    "read_only_only": true,
+    "staged": false,
+    "merge_aborted": false,
+    "committed": false,
+    "pushed": false
+  },
+  "known_initial_failures": [
+    "New artifacts directory missing assets under --no-restore",
+    "Sandbox package restore unavailable; authorized retry built successfully",
+    "Historical live fixture expected11public tasks; persisted cohort is36; corrected to independent baseline and operational-source reconciliation",
+    "Initial analytical browser selector used wrong HAVEN label; corrected test only",
+    "Combined publisher case stopped before its first assertion; exact original exception was not retained; isolated retry passed"
+  ],
+  "configuration_07_started": false,
+  "service_health": {
+    "MeasuredUtc": "2026-12-30T16:53:35.4847163Z",
+    "Checks": [
+      {
+        "Url": "http://localhost:3000",
+        "Status": 200,
+        "ElapsedMs": 8810.8321
+      },
+      {
+        "Url": "http://localhost:5000/health",
+        "Status": 200,
+        "ElapsedMs": 139.4797
+      },
+      {
+        "Url": "http://localhost:5000/health/db",
+        "Status": 200,
+        "ElapsedMs": 228.98930000000001
+      },
+      {
+        "Url": "http://localhost:8000/health",
+        "Status": 200,
+        "ElapsedMs": 2152.9455000000003
+      }
+    ],
+    "Listeners": [
+      {
+        "LocalPort": 5000,
+        "OwningProcess": 20452
+      },
+      {
+        "LocalPort": 3000,
+        "OwningProcess": 18020
+      },
+      {
+        "LocalPort": 8000,
+        "OwningProcess": 22668
+      },
+      {
+        "LocalPort": 5000,
+        "OwningProcess": 20452
+      }
+    ],
+    "ProcessObservations": [
+      {
+        "ProcessId": 18020,
+        "Name": "node",
+        "WorkingSetBytes": 880889856,
+        "CumulativeCpuSeconds": 415.734375
+      },
+      {
+        "ProcessId": 20452,
+        "Name": "Conflumix.Api",
+        "WorkingSetBytes": 96751616,
+        "CumulativeCpuSeconds": 62.4375
+      },
+      {
+        "ProcessId": 22668,
+        "Name": "python",
+        "WorkingSetBytes": 39473152,
+        "CumulativeCpuSeconds": 36.046875
+      }
+    ]
+  },
+  "temporary_port_3100_stopped": true,
+  "remaining_conflict_markers": 0,
+  "integration_readiness": "Source merge ready for lead review/manual staging. Full operational acceptance remains blocked by existing HAVEN matching stale-evaluation503; not all workflows are certified healthy.",
+  "operational_haven_owner_reads": {
+    "reads": [
+      {
+        "path": "/api/haven/organization/needs",
+        "status": 200,
+        "privateNoStore": true
+      },
+      {
+        "path": "/api/haven/matching?role=organization",
+        "status": 503,
+        "privateNoStore": true
+      }
+    ],
+    "failures": []
+  },
+  "current_operational_blocker": {
+    "endpoint": "GET /api/haven/matching?role=organization",
+    "http_status": 503,
+    "matching_schema_ready": true,
+    "existing_freshness_policy_seconds": 120,
+    "observed_evaluation_age_seconds": 224,
+    "fresh": false,
+    "branch_comparison": "Matching endpoint/service source identical across HEAD and MERGE_HEAD except observed connection wrapper",
+    "refresh_or_evaluation_write_invoked": false,
+    "limitation": "Worker/performance/root timing was not fully diagnosed. Do not infer a migration/authorization failure or weaken freshness; reevaluation changes persisted matches and was not invoked."
+  }
+}

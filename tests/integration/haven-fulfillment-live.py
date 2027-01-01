@@ -17,7 +17,7 @@ MANIFEST = Path(".tmp/haven-final/live-manifest.json")
 if MANIFEST.exists() and json.loads(MANIFEST.read_text(encoding="utf-8-sig")).get("cleanup", {}).get("completed"):
     raise SystemExit("Acceptance fixtures were cleaned up. Do not replay this completed fixture session.")
 base = load_env()
-secondary = {**base, **json.loads(Path("F:/CONFLUMIX-DEMO/relay/credentials.local.json").read_text())}
+secondary = {**base, **__import__("conflumix_demo").load_demo_credentials("professional")}
 
 
 class SafeClient(Client):

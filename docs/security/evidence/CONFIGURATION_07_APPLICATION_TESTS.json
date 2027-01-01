@@ -1,0 +1,19 @@
+{
+  "assertions": 207,
+  "actorProtocolAssertions": 18,
+  "loopbackFixtureLatency": {
+    "/ordinary": {
+      "samples": 50,
+      "medianMs": 0.4547,
+      "p95Ms": 0.6314,
+      "authorityCalls": 0
+    },
+    "/protected": {
+      "samples": 50,
+      "medianMs": 0.4243,
+      "p95Ms": 0.7423,
+      "authorityCalls": 50
+    }
+  },
+  "scope": "Actual production middleware/JWT pipeline with file-persisted synthetic authority; ADO protocol tests use recording doubles. No genuine provider session, database, RLS, production performance or global activation claim."
+}

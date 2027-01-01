@@ -44,7 +44,7 @@ public static class ReuseReturnEndpoints
         ConflumixDatabase database,IConfiguration configuration,bool seller,CancellationToken ct)
     {
         var account=await Account(p,profiles,database,ct);if(account.Error is not null)return account.Error;
-        await using var db=await database.DataSource!.OpenConnectionAsync(ct);
+        await using var db=await database.DataSource!.OpenObservedConnectionAsync(ct);
         var owner=seller?"t.seller_user_id":"t.buyer_user_id";
         await using var cmd=new NpgsqlCommand($"""
             SELECT t.status,t.completed_at,t.quantity,t.payment_state,t.agreed_price,
@@ -83,7 +83,7 @@ public static class ReuseReturnEndpoints
         if(string.IsNullOrWhiteSpace(input.ReasonCode)||input.Explanation?.Length>2000)
             return Results.BadRequest(new{error="Choose a reason and provide a concise explanation."});
         var account=await Account(p,profiles,database,ct);if(account.Error is not null)return account.Error;
-        await using var db=await database.DataSource!.OpenConnectionAsync(ct);
+        await using var db=await database.DataSource!.OpenObservedConnectionAsync(ct);
         await using var tx=await db.BeginTransactionAsync(ct);
         Guid sellerId;DateTime? completed;string status;int quantity;
         await using(var cmd=new NpgsqlCommand("""
@@ -129,7 +129,7 @@ public static class ReuseReturnEndpoints
                input.Instructions.Trim().Length is < 5 or > 2000)))
             return Results.BadRequest(new{error="Provide a decision, reason and return instructions when approving."});
         var account=await Account(p,profiles,database,ct);if(account.Error is not null)return account.Error;
-        await using var db=await database.DataSource!.OpenConnectionAsync(ct);
+        await using var db=await database.DataSource!.OpenObservedConnectionAsync(ct);
         await using var tx=await db.BeginTransactionAsync(ct);
         await using var cmd=new NpgsqlCommand("""
             UPDATE app.return_request r SET status=@decision,decided_by=@seller,
@@ -157,7 +157,7 @@ public static class ReuseReturnEndpoints
            input.Name.Length>100||input.Reference.Length>120)
             return Results.BadRequest(new{error="Enter a courier name and reference."});
         var account=await Account(p,profiles,database,ct);if(account.Error is not null)return account.Error;
-        await using var db=await database.DataSource!.OpenConnectionAsync(ct);
+        await using var db=await database.DataSource!.OpenObservedConnectionAsync(ct);
         await using var tx=await db.BeginTransactionAsync(ct);
         await using var cmd=new NpgsqlCommand("""
             UPDATE app.return_request r SET return_courier_name=@name,return_tracking_reference=@ref
@@ -183,7 +183,7 @@ public static class ReuseReturnEndpoints
            (input.Disposition=="restockable"&&!input.ConditionConfirmed))
             return Results.BadRequest(new{error="Assess the returned item's actual condition before receipt."});
         var account=await Account(p,profiles,database,ct);if(account.Error is not null)return account.Error;
-        await using var db=await database.DataSource!.OpenConnectionAsync(ct);
+        await using var db=await database.DataSource!.OpenObservedConnectionAsync(ct);
         await using var tx=await db.BeginTransactionAsync(ct);
         Guid buyerId,listingId;string payment,method,condition;int quantity;decimal price;
         await using(var cmd=new NpgsqlCommand("""
@@ -246,7 +246,7 @@ public static class ReuseReturnEndpoints
            input.Method.Trim().Length>80||input.Reference.Trim().Length>120)
             return Results.BadRequest(new{error="Record the actual offline refund method and reference."});
         var account=await Account(p,profiles,database,ct);if(account.Error is not null)return account.Error;
-        await using var db=await database.DataSource!.OpenConnectionAsync(ct);
+        await using var db=await database.DataSource!.OpenObservedConnectionAsync(ct);
         await using var tx=await db.BeginTransactionAsync(ct);
         await using var cmd=new NpgsqlCommand("""
             UPDATE app.reuse_refund_resolution f SET state='offline_recorded',recorded_by=@seller,
@@ -270,7 +270,7 @@ public static class ReuseReturnEndpoints
         ProfileStore profiles,ConflumixDatabase database,CancellationToken ct)
     {
         var account=await Account(p,profiles,database,ct);if(account.Error is not null)return account.Error;
-        await using var db=await database.DataSource!.OpenConnectionAsync(ct);
+        await using var db=await database.DataSource!.OpenObservedConnectionAsync(ct);
         await using var tx=await db.BeginTransactionAsync(ct);
         await using var cmd=new NpgsqlCommand("""
             UPDATE app.return_request r SET status='completed'

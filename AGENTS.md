@@ -186,6 +186,8 @@ Next: reconcile stale overview docs; confirm backend/auth/API decisions; build o
 
 This file is the agent entry point, not a duplicate specification. Product rules belong in PRD, technical decisions in TRD/architecture docs, UI rules in UX brief, chronological implementation/test evidence in `workflow.md`. Keep facts and proposed designs separate. When rules change, update PRD and this summary; when implementation changes, date workflow evidence and reconcile stale status in overview docs. Keep links relative and verify targets.
 
+Do not create a new Markdown report for each prompt or routine task. Report findings, changed files, checks, blockers and recommendations in the final response. Update existing authoritative documentation, structure/flow documents and trackers only when implementation materially changes their content; avoid duplicating information. Reserve standalone reports for significant architectural decisions, critical security investigations, major acceptance milestones or essential reproducible evidence. A request explicitly declining a standalone report takes precedence.
+
 ## 17. Development-group Data Science integration
 
 For every CONFLUMIX frontend or backend development group, identify all associated page IDs and cross-reference them against the CONFLUMIX Data Science Enhancement document. Integrate every applicable Data Science requirement into the corresponding development group while respecting frontend and backend responsibilities. Do not postpone applicable Data Science requirements into an unrelated standalone phase. Maintain requirement traceability and explicitly report unavailable dependencies. Apply this rule consistently across TROVE, FORGE, RELAY and HAVEN.
@@ -348,3 +350,57 @@ BE-DON-09/10 temporary acceptance fixtures are removed and their manifest marked
 ### 2026-12-20 — Database connectivity stabilization
 
 Normal Windows `npm run dev` now routes only the API through scripts/Start-ConflumixApi.ps1 -Foreground. The launcher explicitly serializes the existing restricted session5432 connection with a four-connection local pool, minimum0 and idle expiry30s. Stored secrets/hosted limits/roles are unchanged. The old claimed6543 override was ineffective because of the PowerShell IDictionary property adapter. Do not restore raw unbounded API startup or silently switch topology; coordinate replica budgets with Faria/lead. [Evidence and shared-owner handover](docs/testing/DATABASE_CONNECTIVITY_STABILIZATION_20261220.md).
+
+
+## 2026-12-24 - Shared marketplace intelligence Prompt01 checkpoint
+
+Shared visibility/click/detail/contact collection, owner summary, statistical/insight/geographic utilities and Recharts/control foundations are in source. Preserve authoritative conversions and mode separation. **Approved migration 20261224172243_shared_marketplace_engagement is applied after actual hosted MCP preflight; local persistence is operational.** Effective object grants remain API SELECT/INSERT only; role attributes/default privileges/Storage unchanged. Restricted rollback,18real browser flows,36database checks,35available-account HTTP checks and28restart checks passed. Genuine owner exclusion/summary is verified for five owned scopes; both configured accounts are foreign to HAVEN needs. The earlier HAVEN owner gap is closed:9genuine manual owner checks passed against the actual Khidmat-e-Khalq need9960d274-c954-4a43-bb66-84a13ae7378b, including owner200, self-event exclusion/refresh, anonymous401 and foreign404. Prompt01 targeted acceptance is complete; Prompt02 ready. No membership/ownership or identity bypass. Local server-only development UserSecrets retain the enable flag and existing matching analytics key across normal restarts. Local API uses server-only Intelligence__EngagementEnabled=true; checked-in defaults remain false for explicit environment activation. Collection is prospective from2026-12-24T17:30:52.423Z; no history fabricated. Keep ports3000/5000/8000 available for lead acceptance. RELAY legacy daily views remain separate from prospective 30-minute shared observations. [Architecture](docs/data-science/SHARED_MARKETPLACE_INTELLIGENCE.md), [consumer contracts](docs/data-science/MARKETPLACE_INTELLIGENCE_INTEGRATION_CONTRACTS.md), [actual verification and gaps](docs/testing/SHARED_MARKETPLACE_INTELLIGENCE_VERIFICATION.md).
+
+## 2026-12-25 — TROVE intelligence Prompt02 checkpoint
+
+Dedicated seller analytics/audience route reuses applied shared events and existing TROVE business records. Preserve read-only authorization, explicit snapshot/attribution limits, strict pricing cohorts, listing-age wording and reconciled completed/settled merchandise semantics. No migration or lifecycle activation. [Architecture/methods](docs/data-science/TROVE_COMMERCIAL_INTELLIGENCE.md), [actual acceptance and remaining coverage](docs/testing/TROVE_COMMERCIAL_INTELLIGENCE_VERIFICATION.md).
+
+
+## Permanent prospective password policy — 29 December 2026
+
+Project-lead override: new passwords require at least 8 Unicode characters, with an explicit 72 UTF-8-byte provider bound. Existing login credentials remain valid under normal Supabase authentication; do not retroactively apply signup validation to login or reset genuine passwords. Hosted provider enforcement remains unverified and separately gated. See docs/testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md.
+
+
+## Non-functional continuation — 29 December 2026
+
+The explicit prospective password minimum remains 8 Unicode code points (72 UTF-8-byte maximum); existing login unchanged. Optional MFA/recent-AMR security actions, enforced nonce CSP, scoped bounded Python caching and DB-read lease release are source-tested; BFF prototype remains unrouted. No operational/full-security acceptance follows from a route or isolated fixture. Read [the current handover](docs/testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md) and both independent96/247 ledgers before further non-functional work. Preserve the four-slot runtime pool and restricted roles; never retain read-only leases while waiting on external media/analytics HTTP. Do not copy this rule blindly to upload/mutation transactions requiring atomicity.
+
+## Non-functional continuation checkpoint - 30 December 2026
+
+The current A-M handover is `docs/testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md`; genuine operator gates are consolidated in `docs/testing/NON_FUNCTIONAL_LEAD_ACTIONS.md`. All75 previously partial points have precise remaining scope/work classes in `NON_FUNCTIONAL_PARTIAL_POINT_REVIEW.md`. Ledger A now23complete/71partial/2blocked (points22/39/64/68 newly complete); independent Word Ledger B remains5verified/2unverified/174partial/35blocked/31N/A. Neither is production sign-off.
+
+Current source includes bounded progressive homepage discovery, measured RELAY image priority, initialized-profile atomic projection, category selection batching and two protected no-store category completion GETs. The existing guard uses the small response; ownership/participation rules remain fresh. API rental/query/pool/cache/Auth observability is local and redacted. Separate isolated real-SDK BFF and revocation prototypes/tests are executable; no normal app cookie migration, global guard, migration, provider change or Git write occurred. Restricted VerifyFull succeeds with official CA in isolation; application config unchanged. Follow the exact SQL/CA/MFA/AV/backup gates before activation. Detailed test counts/measurement limitations belong in the linked handover.
+
+
+## Configuration 01 local database TLS checkpoint - 30 December 2026
+
+The existing local API User Secrets now use VerifyFull with the lead-downloaded official Supabase CA after chain/hostname and wrong-CA/wrong-hostname acceptance. Keep the trust anchor and CurrentUser-DPAPI rollback outside the repository; do not copy machine-specific certificate paths into shared configuration or weaken validation. Runtime session5432/pool4/min0/timeouts/restricted login are unchanged. Observed pooler-to-PostgreSQL ssl=false remains a separate unresolved segment; hosted enforcement is not changed or certified safe until native-client compatibility and a reconnect window are confirmed. Source, measurements, genuine account/rollback-CRUD acceptance and lead actions: [Configuration01](docs/security/CONFIGURATION_01_DATABASE_TLS.md).
+
+
+## Configuration 03 indexing execution gate - 30 December 2026
+
+Supabase MCP is reconnected to the correct project and owner-capable maintenance identity is verified. Both duplicate promotion indexes remain; fresh MCP/restricted VerifyFull preflight passes. No DROP/history write occurred. Request section6 requires approval of the concrete dedicated-session/nontransactional execution plus post-success history-only reconciliation/replay procedure before DDL; see [A-L handover](docs/database/CONFIGURATION_03_INDEXING_HANDOVER.md). Do not keep reporting MCP unavailable or use a transaction-wrapped runner/COMMIT escape. Auth settings8/OTP600/TOTP-enabled and deferrals are lead-reported, not genuine MFA acceptance. All original96/247 bodies/status totals preserved; local services were already stopped on task entry.
+
+
+## Configurations 04/05 current checkpoint - 30 December 2026
+
+Index selection/evaluation complete; lead deferred removal, preserve both indexes/all83migration entries and do not execute history repair or install DB clients. Approved local services restored with VerifyFull/restricted pool4. All3 reusable demo credential roles now use the established external HAVEN-derived CurrentUserDPAPI store, owner/SYSTEM ACLs and private Node/Python/C# readers; obsolete plaintext password fields retired only after genuine3account/10workspace acceptance. No plaintext fallback, password change, browser-cookie/token export or global BFF activation. Hosted settings are distinguished between public/issuance evidence and lead-reported configuration; real MFA/recovery/Google linking acceptance remains a single controlled-identity lead procedure. See [Configuration04](docs/security/CONFIGURATION_04_AUTHENTICATION_VERIFICATION.md) and [Configuration05](docs/security/CONFIGURATION_05_LOCAL_CREDENTIAL_PROTECTION.md). Normal services remain for evaluation; no Git/schema/provider/role/payment/deployment changes.
+
+
+## Configuration06 backup/recovery preparation - 30 December 2026
+
+Configuration06 recovery preparation is documented in docs/security/CONFIGURATION_06_BACKUP_AND_RECOVERY.md. Do not treat11synthetic SQLite tests or metadata inventory as operational recovery. No genuine export before lead approval of exact external destination, encryption and sensitive scope; never restore over shared hosted DB. Five hosted/local migration timestamp mappings remain unrepaired; preserve all83hosted entries and deferred indexes. Current DPAPI files are not portable machine recovery.
+
+## Security hardening merge resolution - 30 December2026
+
+Security hardening/main merge resolved through working-tree edits only;26index conflicts await lead staging. Preserve combined incoming marketplace intelligence and current security/UX/DPAPI/VerifyFull/pool4/backup work. See docs/testing/SECURITY_HARDENING_MERGE_RESOLUTION.md; no Git write or DB mutation authorized by resolution.
+
+
+## Configuration11 checkpoint — 1 January 2027
+
+Integrated acceptance is PARTIAL; production is not ready. Read docs/testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md#configuration11-integrated-acceptance--1-january-2027 before further work. Ledger A remains23/71/2; B is6verified/1unverified/174partial/35blocked/31N/A (only10.1applicability promoted). Preserve the passing364sHTTPwindow and longer telemetry-derived stale intervals together. Theme provenance, Pillow release, operational backup and deferred global controls remain unresolved. No further controlled refresh or Config12authorization is inferred.

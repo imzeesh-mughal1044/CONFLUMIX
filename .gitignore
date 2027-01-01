@@ -96,4 +96,10 @@ FOR AGENT/
 
 .tmp/
 
+# Backup material belongs outside the repository; defense against accidental copies.
+BACKUPS/
+*.dump
+*.tar.age
+*.backup.age
+
 .tmp/

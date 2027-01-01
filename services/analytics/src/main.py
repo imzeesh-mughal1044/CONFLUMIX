@@ -1,10 +1,14 @@
 """CONFLUMIX health and approved FORGE descriptive analytical calculations."""
 
 from fastapi import FastAPI
+from .telemetry import configure_library_logging
+configure_library_logging()
+from .access import AnalyticsAccess
 from pydantic import BaseModel, Field
 from .publisher import publisher_summary
 from .discovery import DiscoverySummaryRequest, discovery_summary
 from .forge_insights import insights, proposal_summary
+from .forge_intelligence import ForgeIntelligenceRequest, analyze_forge_intelligence
 from .forge_payments import payment_summary
 from .haven import HavenDashboardRequest, dashboard as haven_dashboard
 from .haven_needs import NeedSummaryRequest, NeedProgressRequest, need_progress, need_summary
@@ -13,6 +17,7 @@ from .haven_resources import ResourceAnalysisRequest, resource_analysis
 from .haven_claims import ClaimAnalysisRequest, claim_analysis
 from .haven_forge import ForgeContributionRequest, forge_contributions
 from .haven_impact import ImpactRequest, impact_analysis
+from .haven_intelligence import HavenIntelligenceRequest, analyze_haven_intelligence
 from .account import AccountAnalysisRequest, analyze_account
 
 from .trove import BrowseRequest, ProductRequest, browse_analytics, product_analytics
@@ -22,15 +27,37 @@ from .promotion_analytics import PromotionAnalysisRequest, promotion_analytics
 from .order_analysis import OrderAnalysisRequest, analyze_orders
 from .return_analysis import ReturnAnalysisRequest, analyze_returns
 from .seller_insights import SellerInsightsRequest, analyze_seller_insights
+from .trove_commercial import CommercialRequest, analyze_commercial
 from .reuse_seller import ReuseSellerRequest, analyze_reuse_seller
 from .reuse_browse import ReuseBrowseRequest, analyze_reuse_browse
 from .reuse_benchmark import BenchmarkRequest, analyze_reuse_benchmark
+from .reuse_resale import ResaleRequest, analyze_resale
 
 app = FastAPI(
     title="CONFLUMIX Analytics",
     version="0.1.0",
     description="Approved FORGE descriptive calculations on API-scoped records.",
 )
+from .result_cache import AnalyticalResultCache
+
+# Last-added middleware executes first: shared-key/body/admission protections
+# must precede cache lookup even for a previously computed private response.
+app.add_middleware(AnalyticalResultCache)
+app.add_middleware(AnalyticsAccess)
+from .telemetry import AnalyticsTelemetry
+app.add_middleware(AnalyticsTelemetry)
+
+
+@app.post("/v1/haven/resource-social-intelligence")
+def haven_resource_social_intelligence(payload: HavenIntelligenceRequest) -> dict:
+    return analyze_haven_intelligence(payload)
+
+from .marketplace_intelligence import IntelligenceRequest, analyze_intelligence
+
+
+@app.post("/v1/shared/engagement-analysis")
+def shared_engagement_analysis(payload: IntelligenceRequest) -> dict:
+    return analyze_intelligence(payload)
 
 @app.post("/v1/haven/impact-analysis")
 def analyze_haven_impact(payload: ImpactRequest) -> dict:
@@ -76,6 +103,11 @@ def summarize_forge_payments(payload: ForgePaymentsRequest) -> dict:
 @app.post("/v1/reuse/price-benchmark")
 def reuse_price_benchmark(payload: BenchmarkRequest) -> dict:
     return analyze_reuse_benchmark(payload)
+
+
+@app.post("/v1/reuse/resale-intelligence")
+def reuse_resale_intelligence(payload: ResaleRequest) -> dict:
+    return analyze_resale(payload)
 
 
 @app.post("/v1/reuse/browse-analysis")
@@ -178,6 +210,11 @@ def analyze_trove_seller_insights(payload: SellerInsightsRequest) -> dict:
     return analyze_seller_insights(payload)
 
 
+@app.post("/v1/trove/commercial-intelligence")
+def analyze_trove_commercial(payload: CommercialRequest) -> dict:
+    return analyze_commercial(payload)
+
+
 @app.post("/v1/haven/matching-analysis")
 def analyze_haven_matching(payload: MatchingRequest) -> dict:
     return matching_analysis(payload)
@@ -191,3 +228,8 @@ def summarize_public_mode(payload: PublicInsightsRequest) -> dict:
 @app.post("/v1/haven/forge-analysis")
 def analyze_forge_contributions(payload: ForgeContributionRequest) -> dict:
     return forge_contributions(payload)
+
+
+@app.post("/v1/forge/skill-opportunity-intelligence")
+def forge_skill_opportunity_intelligence(payload: ForgeIntelligenceRequest) -> dict:
+    return analyze_forge_intelligence(payload)

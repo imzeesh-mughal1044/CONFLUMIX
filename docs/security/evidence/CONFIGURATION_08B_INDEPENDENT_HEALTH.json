@@ -1,0 +1,35 @@
+{
+  "checks": [
+    {
+      "check": "http://localhost:3000/",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "check": "http://localhost:5000/health",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "check": "http://localhost:5000/health/db",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "check": "http://localhost:8000/health",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "check": "HAVEN normal authenticated identity",
+      "status": 200,
+      "passed": true
+    },
+    {
+      "check": "HAVEN organization ownership",
+      "status": 200,
+      "passed": true
+    }
+  ],
+  "refreshPosts": 0
+}

@@ -1,0 +1,39 @@
+{
+  "observedUtc": "2026-12-31T16:49:23.2758786+00:00",
+  "health": [
+    {
+      "url": "http://localhost:3000",
+      "status": "unavailable"
+    },
+    {
+      "url": "http://localhost:5000/health",
+      "status": "unavailable"
+    },
+    {
+      "url": "http://localhost:5000/health/db",
+      "status": "unavailable"
+    },
+    {
+      "url": "http://localhost:8000/health",
+      "status": "unavailable"
+    },
+    {
+      "url": "http://localhost:5000/api/account/profile",
+      "status": "unavailable"
+    },
+    {
+      "url": "http://localhost:5000/api/haven/matching",
+      "status": "unavailable"
+    },
+    {
+      "url": "http://localhost:3000/api/bff-pilot/session",
+      "status": "unavailable"
+    }
+  ],
+  "listeners": [],
+  "sslMode": "VerifyFull",
+  "certificateExists": true,
+  "port": 5432,
+  "maximumPoolSize": 4,
+  "serviceRestartPerformed": false
+}

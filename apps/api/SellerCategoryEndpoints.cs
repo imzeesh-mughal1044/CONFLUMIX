@@ -14,12 +14,14 @@ public static partial class SellerCategoryEndpoints
     {
         var group = app.MapGroup("/api/seller/trove/categories")
             .RequireAuthorization().RequireRateLimiting("seller");
-        group.MapGet("", Get);
+        group.MapGet("", Get).RequireRateLimiting(AnalyticsRateLimiting.WorkspacePolicy);
+        group.MapGet("/status", (HttpContext context,ClaimsPrincipal user,ProfileStore profiles,ConflumixDatabase database,CancellationToken token)=>GetStatus("trove",context,user,profiles,database,token)).RequireRateLimiting(AnalyticsRateLimiting.WorkspacePolicy);
         group.MapPut("/configuration", Save);
         group.MapGet("/effective/{categoryId:guid}", GetEffective);
         var reuse = app.MapGroup("/api/seller/reuse/categories")
             .RequireAuthorization().RequireRateLimiting("seller");
-        reuse.MapGet("", (ClaimsPrincipal user, ProfileStore profiles, ConflumixDatabase database, CancellationToken token) => GetForMode("reuse", user, profiles, database, token));
+        reuse.MapGet("", (ClaimsPrincipal user, ProfileStore profiles, ConflumixDatabase database, CancellationToken token) => GetForMode("reuse", user, profiles, database, token)).RequireRateLimiting(AnalyticsRateLimiting.WorkspacePolicy);
+        reuse.MapGet("/status", (HttpContext context,ClaimsPrincipal user,ProfileStore profiles,ConflumixDatabase database,CancellationToken token)=>GetStatus("reuse",context,user,profiles,database,token)).RequireRateLimiting(AnalyticsRateLimiting.WorkspacePolicy);
         reuse.MapPut("/configuration", (CategoryConfigurationInput input, ClaimsPrincipal user, ProfileStore profiles, ConflumixDatabase database, CancellationToken token) => SaveForMode("reuse", input, user, profiles, database, token));
         reuse.MapGet("/effective/{categoryId:guid}", (Guid categoryId, ClaimsPrincipal user, ProfileStore profiles, ConflumixDatabase database, CancellationToken token) => GetEffectiveForMode("reuse", categoryId, user, profiles, database, token));
     }
@@ -33,10 +35,30 @@ public static partial class SellerCategoryEndpoints
     {
         var context = await ResolveSeller(mode, user, profiles, database, cancellationToken);
         if (context.Result is not null) return context.Result;
-        await using var connection = await database.DataSource!.OpenConnectionAsync(cancellationToken);
+        await using var connection = await database.DataSource!.OpenObservedConnectionAsync(cancellationToken);
         var taxonomy = await ReadTaxonomy(connection, mode, cancellationToken);
         var configuration = await ReadConfiguration(connection, context.Seller!.Value, mode, cancellationToken);
         return Results.Ok(new CategoryConfigurationResponse(taxonomy, configuration));
+    }
+
+    private static async Task<IResult> GetStatus(string mode,HttpContext http,ClaimsPrincipal user,
+        ProfileStore profiles,ConflumixDatabase database,CancellationToken ct)
+    {
+        http.Response.Headers.CacheControl="private, no-store";
+        if(http.Request.Query.Count!=0)return Results.BadRequest(new{error="Category completion status accepts no query filters."});
+        var context=await ResolveSeller(mode,user,profiles,database,ct);
+        if(context.Result is not null)return context.Result;
+        await using var connection=await database.DataSource!.OpenObservedConnectionAsync(ct);
+        await using var command=new NpgsqlCommand("""
+            SELECT version,completed_at FROM app.seller_category_configuration
+            WHERE seller_profile_id=@seller AND store_id=@store AND mode=@mode LIMIT 1
+            """,connection);
+        command.Parameters.AddWithValue("seller",context.Seller!.Value.SellerId);
+        command.Parameters.AddWithValue("store",context.Seller.Value.StoreId);
+        command.Parameters.AddWithValue("mode",mode);
+        await using var reader=await command.ExecuteReaderAsync(ct);
+        var found=await reader.ReadAsync(ct);
+        return Results.Ok(new{configuration=new{version=found?reader.GetInt32(0):0,completedAt=found&&!reader.IsDBNull(1)?reader.GetDateTime(1):(DateTime?)null}});
     }
 
     private static async Task<IResult> GetEffective(Guid categoryId, ClaimsPrincipal user,
@@ -49,7 +71,7 @@ public static partial class SellerCategoryEndpoints
         var context = await ResolveSeller(mode, user, profiles, database, cancellationToken);
         if (context.Result is not null) return context.Result;
         var seller = context.Seller!.Value;
-        await using var connection = await database.DataSource!.OpenConnectionAsync(cancellationToken);
+        await using var connection = await database.DataSource!.OpenObservedConnectionAsync(cancellationToken);
         await using var command = connection.CreateCommand();
         command.CommandText = CategoryInheritance.EffectiveSql;
         command.Parameters.AddWithValue("category_id", categoryId);
@@ -85,7 +107,7 @@ public static partial class SellerCategoryEndpoints
         var context = await ResolveSeller(mode, user, profiles, database, cancellationToken);
         if (context.Result is not null) return context.Result;
 
-        await using var connection = await database.DataSource!.OpenConnectionAsync(cancellationToken);
+        await using var connection = await database.DataSource!.OpenObservedConnectionAsync(cancellationToken);
         await using var transaction = await connection.BeginTransactionAsync(cancellationToken);
         var seller = context.Seller!.Value;
         var configurationId = await LockConfiguration(connection, transaction, seller, mode, input.Version, cancellationToken);
@@ -138,7 +160,7 @@ public static partial class SellerCategoryEndpoints
         if (profile.Status is "suspended" or "deleted" || !profile.SellerAccess.HasSellerWorkspace)
             return (null, Results.Forbid());
         if (database.DataSource is null) return (null, Unavailable());
-        await using var connection = await database.DataSource.OpenConnectionAsync(cancellationToken);
+        await using var connection = await database.DataSource.OpenObservedConnectionAsync(cancellationToken);
         await using var command = connection.CreateCommand();
         command.CommandText = """
             SELECT seller.id, store.id
@@ -196,13 +218,18 @@ public static partial class SellerCategoryEndpoints
     {
         await using var command = connection.CreateCommand();
         command.CommandText = """
-            SELECT configuration.id, configuration.version, configuration.completed_at,
-                   selection.category_id, attribute.attribute_id
+            SELECT configuration.id, configuration.version, configuration.completed_at
             FROM app.seller_category_configuration AS configuration
-            LEFT JOIN app.seller_category_selection AS selection ON selection.configuration_id = configuration.id
-            LEFT JOIN app.seller_attribute_selection AS attribute ON attribute.configuration_id = configuration.id
             WHERE configuration.seller_profile_id = @seller_id AND configuration.store_id = @store_id
               AND configuration.mode = @mode;
+            SELECT selection.category_id
+            FROM app.seller_category_configuration configuration
+            JOIN app.seller_category_selection selection ON selection.configuration_id=configuration.id
+            WHERE configuration.seller_profile_id=@seller_id AND configuration.store_id=@store_id AND configuration.mode=@mode;
+            SELECT attribute.attribute_id
+            FROM app.seller_category_configuration configuration
+            JOIN app.seller_attribute_selection attribute ON attribute.configuration_id=configuration.id
+            WHERE configuration.seller_profile_id=@seller_id AND configuration.store_id=@store_id AND configuration.mode=@mode;
             """;
         command.Parameters.AddWithValue("seller_id", seller.SellerId);
         command.Parameters.AddWithValue("store_id", seller.StoreId);
@@ -215,9 +242,12 @@ public static partial class SellerCategoryEndpoints
             {
                 id = reader.GetGuid(0); version = reader.GetInt32(1);
                 completed = reader.IsDBNull(2) ? null : reader.GetDateTime(2);
-                if (!reader.IsDBNull(3)) categories.Add(reader.GetGuid(3));
-                if (!reader.IsDBNull(4)) attributes.Add(reader.GetGuid(4));
             }
+            // Independent selections are sets, not a category x attribute join.
+            await reader.NextResultAsync(token);
+            while(await reader.ReadAsync(token))categories.Add(reader.GetGuid(0));
+            await reader.NextResultAsync(token);
+            while(await reader.ReadAsync(token))attributes.Add(reader.GetGuid(0));
         }
         if (id is null) return new(0, null, [], [], [], []);
         var customCategories = new List<CustomCategoryDto>();

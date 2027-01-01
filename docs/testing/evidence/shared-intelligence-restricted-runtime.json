@@ -1,0 +1,29 @@
+{
+  "passed": 22,
+  "checks": [
+    "Actual restricted runtime login",
+    "Runtime role attributes remain restricted",
+    "Only event SELECT/INSERT",
+    "anon denied event access",
+    "authenticated denied event access",
+    "service_role denied event access",
+    "conflumix_app denied event access",
+    "conflumix_analytics denied event access",
+    "Restricted insert accepted in isolated rollback transaction",
+    "Retry-stable ID is idempotent",
+    "Visitor/entity/source/window deduplication",
+    "Qualified association persisted",
+    "One associated click per impression across buckets",
+    "Invalid business event rejected by DB",
+    "Invalid entity rejected by DB",
+    "Invalid source rejected by DB",
+    "Unknown entity FK rejected",
+    "Runtime event update denied",
+    "Runtime event deletion denied",
+    "Concurrent window uniqueness serializes contenders",
+    "Waiting contender proceeds after rollback",
+    "All artificial fixture events rolled back"
+  ],
+  "fixtureRowsRemaining": 0,
+  "actualRestrictedLogin": true
+}

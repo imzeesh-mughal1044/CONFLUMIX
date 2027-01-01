@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from "react";
 import { PublicShell } from "@/components/public/public-shell";
 import { readAuthProfile, readAuthSession, type AuthSession } from "@/lib/auth";
 import { getOwnReuseStore, SellerApiError, updateOwnStore, uploadStoreMedia, type SellerStore } from "@/lib/seller-api";
@@ -218,7 +218,7 @@ function DashboardContent({ state }: { state: Extract<DashboardState, { kind: "r
             <Panel kicker="Next steps" title="Manage your store" action={<Link href="/dashboard/seller-center/reuse/categories">Categories</Link>}><p className="dashboard-empty">Update your store details and configured RELAY categories as your inventory changes.</p></Panel>
           </aside>
         </div>
-        <details className="reuse-dashboard__settings" id="reuse-shop-configuration"><summary>RELAY shop configuration</summary><ReuseShopConfig initial={state.store} configured={state.configured}/></details>
+        <ReuseShopConfig initial={state.store} configured={state.configured}/>
       </main>
     </PublicShell>
   );
@@ -237,6 +237,8 @@ function Empty({ text }: { text: string }) {
 
 function ReuseShopConfig({ initial, configured }: { initial: SellerStore; configured: boolean }) {
   const router = useRouter();
+  const dialog = useRef<HTMLDialogElement>(null);
+  const heading = useId();
   const [store, setStore] = useState(initial);
   const [saving, setSaving] = useState(false);
   const [feedback, setFeedback] = useState<{ kind: "success" | "error"; text: string } | null>(null);
@@ -266,12 +268,15 @@ function ReuseShopConfig({ initial, configured }: { initial: SellerStore; config
     } catch (cause) { setFeedback({ kind: "error", text: cause instanceof Error ? cause.message : "Shop image could not be saved." }); }
     finally { setSaving(false); }
   }
-  return <Panel kicker="Store" title="RELAY shop configuration">
+  return <section className="reuse-dashboard__settings" id="reuse-shop-configuration" aria-label="Shop settings">
+    <div className="reuse-shop-settings__summary"><div><h2>Shop settings</h2><p>Manage your public name, description, contact details and images.</p></div><button className="button button--secondary" type="button" onClick={() => dialog.current?.showModal()}>Edit shop details</button></div>
+    <dialog ref={dialog} className="reuse-shop-dialog" aria-labelledby={heading} onCancel={event => { if (saving) event.preventDefault(); }}>
+    <header className="reuse-shop-dialog__heading"><div><p className="section-kicker">RELAY Professional</p><h2 id={heading}>Edit shop details</h2></div><button className="button button--secondary" type="button" disabled={saving} onClick={() => dialog.current?.close()}>Close</button></header>
     <form className="reuse-shop-form" onSubmit={(event) => { event.preventDefault(); void save(); }}>
-      <p className="reuse-shop-form__intro">Keep your public shop details current. Save to continue to {configured ? "your listings" : "category setup"}.</p>
+      <p className="reuse-shop-form__intro">These details appear on your public shop. Save to continue to {configured ? "your listings" : "category setup"}.</p>
       <div className="setup-fields reuse-shop-form__fields">
         <label className="setup-field">Shop name<input required disabled={saving} value={store.name} maxLength={120} onChange={(event) => setStore({ ...store, name: event.target.value })}/></label>
-        <label className="setup-field">Description<textarea disabled={saving} value={store.description ?? ""} maxLength={600} rows={4} onChange={(event) => setStore({ ...store, description: event.target.value })}/></label>
+        <label className="setup-field">Description<textarea aria-describedby={`${heading}-description-help`} disabled={saving} value={store.description ?? ""} maxLength={600} rows={4} onChange={(event) => setStore({ ...store, description: event.target.value })}/><small id={`${heading}-description-help`}>Describe what your shop sells and what buyers can expect. {(store.description ?? "").length}/600 characters.</small></label>
         <label className="setup-field">Public contact<input disabled={saving} value={store.publicContact ?? ""} maxLength={80} onChange={(event) => setStore({ ...store, publicContact: event.target.value })}/></label>
       </div>
       <div className="reuse-shop-form__media">
@@ -285,5 +290,6 @@ function ReuseShopConfig({ initial, configured }: { initial: SellerStore; config
       {feedback && <p className={`reuse-shop-form__feedback is-${feedback.kind}`} role={feedback.kind === "error" ? "alert" : "status"}>{feedback.text}</p>}
       <div className="reuse-shop-form__actions"><button className="button button--primary" type="submit" disabled={saving || !store.name.trim()}>{saving ? "Saving…" : `Save and continue to ${configured ? "listings" : "categories"}`}</button></div>
     </form>
-  </Panel>;
+    </dialog>
+  </section>;
 }

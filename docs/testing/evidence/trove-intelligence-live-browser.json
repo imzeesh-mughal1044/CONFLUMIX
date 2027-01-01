@@ -1,0 +1,118 @@
+{
+  "checks": [
+    {
+      "name": "Commercial response",
+      "pass": true,
+      "detail": 200
+    },
+    {
+      "name": "Dedicated audience heading",
+      "pass": true
+    },
+    {
+      "name": "Private response",
+      "pass": true
+    },
+    {
+      "name": "No raw visitor/customer fields",
+      "pass": true
+    },
+    {
+      "name": "Compatible product totals",
+      "pass": true
+    },
+    {
+      "name": "Genuine direct visitor detail",
+      "pass": true
+    },
+    {
+      "name": "Commercial response",
+      "pass": true,
+      "detail": 200
+    },
+    {
+      "name": "Owned drill-down",
+      "pass": true
+    },
+    {
+      "name": "Commercial response",
+      "pass": true,
+      "detail": 200
+    },
+    {
+      "name": "Owner self-view excluded",
+      "pass": true
+    },
+    {
+      "name": "Anonymous rejected",
+      "pass": true,
+      "detail": 401
+    },
+    {
+      "name": "Invalid filters rejected",
+      "pass": true,
+      "detail": 400
+    },
+    {
+      "name": "Foreign/unknown product rejected",
+      "pass": true,
+      "detail": 404
+    },
+    {
+      "name": "Python requires server key",
+      "pass": true,
+      "detail": 401
+    },
+    {
+      "name": "Commercial response",
+      "pass": true,
+      "detail": 200
+    },
+    {
+      "name": "No page overflow 1920",
+      "pass": true
+    },
+    {
+      "name": "No page overflow 1440",
+      "pass": true
+    },
+    {
+      "name": "No page overflow 1024",
+      "pass": true
+    },
+    {
+      "name": "No page overflow 768",
+      "pass": true
+    },
+    {
+      "name": "No page overflow 390",
+      "pass": true
+    },
+    {
+      "name": "products no overflow",
+      "pass": true
+    },
+    {
+      "name": "sales no overflow",
+      "pass": true
+    },
+    {
+      "name": "inventory no overflow",
+      "pass": true
+    },
+    {
+      "name": "pricing no overflow",
+      "pass": true
+    },
+    {
+      "name": "categories no overflow",
+      "pass": true
+    },
+    {
+      "name": "No runtime browser errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "errors": []
+}

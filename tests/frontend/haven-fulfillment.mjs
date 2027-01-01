@@ -1,9 +1,10 @@
+import __demoCredentialProtection from '../local-demo-credentials.cjs';
 // Actual authentication and bounded persisted acceptance records. No browser business writes.
 // Empty/error/loading responses are explicit visual fixtures, never database evidence.
 import fs from 'node:fs';import path from 'node:path';import{createRequire}from'node:module';
 const require=createRequire(path.resolve('.tmp/playwright/package.json'));const{chromium}=require('playwright');
-const env=Object.fromEntries(fs.readFileSync('F:/CONFLUMIX-DEMO/.env','utf8').split(/\r?\n/).filter(l=>l.includes('=')&&!l.startsWith('#')).map(l=>[l.slice(0,l.indexOf('=')).trim(),l.slice(l.indexOf('=')+1).trim().replace(/^["']|["']$/g,'')]));
-const other={...env,...JSON.parse(fs.readFileSync('F:/CONFLUMIX-DEMO/relay/credentials.local.json','utf8'))};
+const env=__demoCredentialProtection.loadDemoEnvironment('community');
+const other={...env,...__demoCredentialProtection.readDemoCredential('professional')};
 const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'}),results=[],widths=[1920,1440,1024,768,390];let writes=0;const blockedWrites=[];
 function check(ok,label){if(!ok)throw new Error(label);results.push(label);console.log('PASS',label);fs.writeFileSync('.tmp/haven-final/browser-results.json',JSON.stringify(results,null,2));}
 try{for(const[role,creds]of[['organization',other],['donor',env]]){

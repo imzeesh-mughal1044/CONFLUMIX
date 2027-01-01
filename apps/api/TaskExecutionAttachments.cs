@@ -24,7 +24,7 @@ public static partial class TaskExecutionEndpoints
     {
         var profile=await profiles.EnsureAsync(user,ct);if(profile is null)return Results.Unauthorized();
         if(profile.Status is "suspended" or "deleted")return Results.Forbid();if(db.DataSource is null)return Unavailable();
-        await using var c=await db.DataSource.OpenConnectionAsync(ct);await using var tx=await c.BeginTransactionAsync(ct);
+        await using var c=await db.DataSource.OpenObservedConnectionAsync(ct);await using var tx=await c.BeginTransactionAsync(ct);
         var gate=await Gate(c,tx,taskId,profile.AccountId,false,ct);if(gate is null)return Results.NotFound();
         if(!await ExecutionSchemaReady(c,tx,ct))return SchemaPending();
         await using var q=c.CreateCommand();q.Transaction=tx;q.CommandText="""
@@ -54,7 +54,7 @@ public static partial class TaskExecutionEndpoints
         var filename=Path.GetFileName(file.FileName);if(string.IsNullOrWhiteSpace(filename)||filename.Length>200)return Invalid("Use a file name of 1 to 200 characters.");
         var extension=Path.GetExtension(filename).ToLowerInvariant();
         if((mime,extension) is not (("image/png",".png") or ("image/jpeg",".jpg" or ".jpeg") or ("image/webp",".webp") or ("application/pdf",".pdf")))return Invalid("The file extension must match its validated content type.");
-        await using var c=await db.DataSource.OpenConnectionAsync(ct);await using var tx=await c.BeginTransactionAsync(ct);
+        await using var c=await db.DataSource.OpenObservedConnectionAsync(ct);await using var tx=await c.BeginTransactionAsync(ct);
         var gate=await Gate(c,tx,taskId,profile.AccountId,true,ct);if(gate is null)return Results.NotFound();
         if(!await ExecutionSchemaReady(c,tx,ct))return SchemaPending();
         if(!TaskExecutionRules.CanNote(gate.TaskStatus,gate.AssignmentStatus))return Conflict();
@@ -96,7 +96,8 @@ public static partial class TaskExecutionEndpoints
     private static async Task<IResult> DownloadAttachment(Guid taskId,Guid attachmentId,HttpContext context,ClaimsPrincipal user,ProfileStore profiles,ConflumixDatabase db,IConfiguration config,IHttpClientFactory clients,CancellationToken ct)
     {
         var profile=await profiles.EnsureAsync(user,ct);if(profile is null)return Results.Unauthorized();if(profile.Status is "suspended" or "deleted")return Results.Forbid();if(db.DataSource is null)return Unavailable();
-        await using var c=await db.DataSource.OpenConnectionAsync(ct);await using var tx=await c.BeginTransactionAsync(ct);
+        string path,name,mime;Guid uploader;
+        await using(var c=await db.DataSource.OpenObservedConnectionAsync(ct)){await using var tx=await c.BeginTransactionAsync(ct);
         var gate=await Gate(c,tx,taskId,profile.AccountId,false,ct);if(gate is null)return Results.NotFound();
         if(!await ExecutionSchemaReady(c,tx,ct))return SchemaPending();
         await using var q=c.CreateCommand();q.Transaction=tx;q.CommandText="""
@@ -106,7 +107,8 @@ public static partial class TaskExecutionEndpoints
             """;
         AddGate(q,taskId,gate,profile.AccountId);q.Parameters.AddWithValue("id",attachmentId);
         await using var r=await q.ExecuteReaderAsync(ct);if(!await r.ReadAsync(ct))return Results.NotFound();
-        var path=r.GetString(0);var name=r.GetString(1);var mime=r.GetString(2);var uploader=r.GetGuid(3);await r.CloseAsync();
+        path=r.GetString(0);name=r.GetString(1);mime=r.GetString(2);uploader=r.GetGuid(3);
+        }
         if(!ForgePrivateStorage.ValidObjectPath(path))return Results.NotFound();
         // Uploader reads use the existing owner Storage policy; another participant uses only
         // server-held credentials, after the same task/assignment gate and metadata checks.
@@ -119,7 +121,7 @@ public static partial class TaskExecutionEndpoints
     private static async Task<IResult> RemoveAttachment(Guid taskId,Guid attachmentId,ClaimsPrincipal user,ProfileStore profiles,ConflumixDatabase db,CancellationToken ct)
     {
         var profile=await profiles.EnsureAsync(user,ct);if(profile is null)return Results.Unauthorized();if(profile.Status is "suspended" or "deleted")return Results.Forbid();if(db.DataSource is null)return Unavailable();
-        await using var c=await db.DataSource.OpenConnectionAsync(ct);await using var tx=await c.BeginTransactionAsync(ct);
+        await using var c=await db.DataSource.OpenObservedConnectionAsync(ct);await using var tx=await c.BeginTransactionAsync(ct);
         var gate=await Gate(c,tx,taskId,profile.AccountId,true,ct);if(gate is null)return Results.NotFound();if(!TaskExecutionRules.CanNote(gate.TaskStatus,gate.AssignmentStatus))return Conflict();
         if(!await ExecutionSchemaReady(c,tx,ct))return SchemaPending();
         // Logical removal preserves metadata/object history and prevents broken submitted references.

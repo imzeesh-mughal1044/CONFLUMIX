@@ -546,11 +546,214 @@ not falsely claimed as already constrained dropdowns. No readiness claim.
 [x] NPM-02 numeric filtered cohort agrees with real Python output. [x] NPM-08 refresh/error/retry behavior. [x] TSM-02/07 four persisted typed briefs plus original task; TSM-08/09 existing role separation retained. [x]203 Python tests. [ ] Private organization geographical summaries/matching refresh and full owner browser acceptance. Empty/service-error distinctions retained; no fabricated sales, earnings or impact. [Evidence](../testing/FINAL_SHARED_PLATFORM_ACCEPTANCE.md).
 
 
-## Shared appearance and FORGE ratings — 2026-12-25
+## Academic deployment preparation checkpoint — 2026-12-22
 
-USER account/review and FORGE TSM-08/09 presentation reuses existing published role-specific SQL mean/count/frequency, preserving written-only denominator distinctions and empty/error states. No predictive score, new Python requirement or blanket academic completion is claimed; live numerical/reviewer acceptance remains blocked. [Implementation, tests and approval limits](../testing/SHARED_APPEARANCE_FORGE_RATINGS.md).
+Deployment group preserves authorized API→Python→React calculations; only transport authentication changes. Python gets no DB credentials. No new DS formula, fabricated chart or full marketplace retest. Cold starts remain unavailable/retry, notzero. [Guide/evidence](../deployment/PREPARATION_CHECKS.md).
 
 
-## CONFLUMIX Deep Teal Graphite — 2026-12-26
+## Prompt01 shared marketplace intelligence — 24 December 2026
 
-Appearance-only coverage reuses existing metrics across shared USER pages, TROVE NPM/DS, RELAY RUS, FORGE TSM-08/09 and HAVEN DON analytics. Python exposes the exact existing plotted bins/availability rows so React can render both themes without changing analysis. All 203 analytics tests pass. Heatmap quantization changes colors only. No predictive or new academic-methodology completion claim; visual/live acceptance remains pending. [Report and verification limits](../testing/DEEP_TEAL_GRAPHITE_HANDOVER.md).
+- [x] Audited existing four-mode/account/public analytics, engagement, Recharts and geography; reused existing architecture/key client and meaningful TROVE utility caller.
+- [x] Cross-checked private Data Science Enhancement (TROVE/FORGE): NPM-02/03, foundation NPM-08/09/12/14/15/DS-02; TSM-02/03, foundation TSM-07/08/09/DS-04. Blueprint/request extend shared collection to NPM-01/07, RUS-01/02/03→RUS-10/11/12/DS-03, TSM-01 and DON-01/02/03/07→DON-12/DS-05. Older enhancement report has no RELAY/HAVEN-specific specification; no invented identifier/completion claim.
+- [x] Shared prospective visibility/click/detail/contact contract; cleaning/statistics, population variance, linear quantiles/IQR, CTR attribution, source frequencies, local time/rolling/crosstab, descriptive Pearson, segmentation/Pareto, geographic suppression and deterministic rules implemented as calculations/foundations;221Python regression tests passed.
+- [x] Reusable Recharts/controls and labeled isolated academic demo; five-width isolated browser acceptance. Marketplace-specific adapters/charts/conversion linkage belong to Prompts02–05.
+- [x] Approved migration20261224172243 applied after actual hosted source/history/default/Storage preflight. Real restricted-login rollback/concurrency checks,18genuine browser flows across six surfaces and three identities, persisted identity, owner exclusion for five owned scopes, two-account HTTP isolation, invalid-event rejection and API restart persistence passed. Local flagtrue; source defaultfalse; no fabricated historical observations.
+- [x] Genuine HAVEN organization-owner acceptance completed after manual sign-in:9checks, correct owned need9960d274-c954-4a43-bb66-84a13ae7378b, owner200/privacy, real owner impression/click/detail exclusion, refresh invariance, anonymous401 and foreign404. Earlier two-account coverage gap is resolved. Prompt01 targeted acceptance complete; Prompt02 ready.
+
+[Architecture/classification](SHARED_MARKETPLACE_INTELLIGENCE.md), [methods and implementation boundaries](STATISTICAL_METHODOLOGY.md), [consumer contracts](MARKETPLACE_INTELLIGENCE_INTEGRATION_CONTRACTS.md), [executed evidence/limits](../testing/SHARED_MARKETPLACE_INTELLIGENCE_VERIFICATION.md).
+
+## Prompt02 TROVE commercial intelligence — 25 December 2026
+
+[x] Reuses NPM-02/03 observation collection and NPM-08/09/14/15, DS-02 seller sources; existing NPM-12/import and promotion/return analyses preserved. [x] Dedicated audience/drill-down; qualified CTR/unique viewers; real timestamp trends/heatmap; strict typed comparable cohorts; publication-age and bounded descriptive coverage; Decimal reconciled revenue/Pareto/ABC; category/region aggregation and deterministic insights. [x] Python/Pandas/NumPy calculations and isolated Matplotlib/Seaborn demonstration. Complete save/cart history, purchase attribution, audience location, stock receipts and costs remain unavailable. Live competitive samples/second active TROVE seller are unavailable in the one-shop dataset. [Methods/source traceability](TROVE_COMMERCIAL_INTELLIGENCE.md), [actual test/acceptance evidence](../testing/TROVE_COMMERCIAL_INTELLIGENCE_VERIFICATION.md).
+
+Prompt02 final targeted evidence:36Python/39C#/10restrictedSQL assertions;88checks across three Chrome runners,9read-only reconciliation and8restart comparisons pass;120-page production build/TypeScript and lint0errors. Actual2eligible completed units/Rs529998 and Lahore6listing supply are persisted sources, not generated activity. ABCminimum3, matrixminimum30views/fourpeers and competitor cohort rules correctly expose insufficient observations. One active TROVE shop prevents a second-active-seller live case; formal sign-off remains qualified. See the final verification report.
+
+TROVE GUI follow-up (25 December 2026): NPM seller dashboard and audience presentation refined without changing analytical requirements, Python computations, period/coverage definitions or data sources. Reporting scope and collection limitations remain visible or expandable; service failure continues to display unavailable values.
+
+SS1–SS3 presentation correction: existing insight counts, rule references, local date windows and limitations remain sourced from the same analytical response; only their labeled presentation changes. No new metric or manufactured observation.
+
+Product-list density correction: all previous eleven product columns remain represented as identity plus four visible measures and six expandable measures; current snapshots, retained saves, unique-viewer deduplication and unavailable CTR semantics are unchanged.
+
+Pricing GUI correction: current asking price, genuine comparable count, median and existing relative difference keep their original definitions. Insufficient cohorts no longer display the empty shared chart 0–1 PKR placeholder. Minimum-five/full-spec/other-store matching remains unchanged; no automatic repricing or invented competitive evidence.
+
+Inventory presentation follow-up: current sellable/reserved stock, selected-period eligible units, listing age, coverage thresholds and attention rules are unchanged. Variant stock stays visible in expandable details. Sorting/search/pagination operate only over the current authorized response; unavailable coverage and service failure remain distinct from zero stock.
+
+
+## Prompt03 RELAY resale intelligence - 25 December 2026
+
+[x] RUS-02/09/10/12, DS-03 and PRD FR-DS-005 traced to existing browse/detail/benchmark/seller routes; approved BE-RUS-10 Community owner route extended without inventing a Blueprint ID. [x] Model-separated prospective engagement, retained/current saves, metric-specific trends/sources, chronology/snapshots, first completed sale per listing, strict normalized price cohorts, retained unusual values, controlled condition groups, descriptive matrix/geography/money/Pareto and deterministic rules. [x] 41 focused Python tests and isolated Matplotlib/Seaborn demonstration. Missing Community sold timestamps/prices, visitor attribution, unsave history and adequately populated genuine benchmark/condition/matrix cohorts remain unavailable; fixture results are not real activity. See RELAY_RESALE_INTELLIGENCE.md and its verification report for exact evidence/readiness.
+
+
+### Prompt03 final executed acceptance — 25 December 2026
+
+Prompt03 final targeted checks passed:41 Python/19 C#,94 responsive,24 isolated UI,33 distinct real engagement assertions; persistence64 post-restart HTTP plus3 browser checks. Statistical methods/eligibility/source limits verified, genuine sparse cohorts remain unavailable. Lead manual acceptance pending; see ../testing/RELAY_RESALE_INTELLIGENCE_VERIFICATION.md. No production-capacity or live-money claim.
+
+
+## FORGE Skill & Opportunity Intelligence — Prompt04 (25 December 2026)
+
+Prompt04 implements TSM-02/03/07/08/09 and DS-04 consumer extensions through real Publisher/Solver Studio analytics, Pandas/NumPy statistics, structured skill frequencies/cross-tabs/co-occurrence, compatible budgets, proposal/linked-task progression, chronology, private participant compensation/ratings, privacy-suppressed geography and thresholded matrix/correlation. Existing FORGE statistical/proposal reports reused. Persistent saves, visitor-linked proposal conversion, available workforce and sufficiently populated genuine cohorts remain unavailable; never fabricated. [Academic definitions/functions/formulas/source/API/visual/minimum traceability](FORGE_SKILL_AND_OPPORTUNITY_INTELLIGENCE.md); [execution and consolidated manual checklist](../testing/FORGE_SKILL_AND_OPPORTUNITY_INTELLIGENCE_VERIFICATION.md).
+
+
+### Prompt04 final executed acceptance —25December2026
+
+Final Prompt04 targeted gates passed:104Python tests(54new/50focused existing),28C#policy assertions,86authenticated responsive,30isolated UI,6direct-link/history,16genuine engagement,20shared browser,48before/74after HTTP including26persisted-field comparisons,25shared GET regressions,2private-key and5post-restart browser/plot assertions. Final build123pages/typecheck/lint passed(5existing warnings); API0warnings/errors. New FORGE source-reader gate2 returns explicit503under overlap; pool4 and grants unchanged. Restored MCP confirms shared20261224172243; no migration/Git write/payment/business mutation. Task saves/attribution/workforce and sparse cohorts remain unavailable; Windows build/browser memory overlap recovered by guarded task-owned web restart. Services3000/5000/8000 left healthy. Lead28case consolidated RELAY/FORGE acceptance pending; Prompt05 not begun.
+
+
+## Semantic FORGE/main merge reconciliation — 25 December 2026
+
+Reviewed and resolved 25 files / 30 hunks while preserving Prompt01–04, shared contracts, private ownership boundaries, two-reader FORGE backpressure, connection release and existing HAVEN. No migration, grant, credential, payment, deployment or Git write operation. Earlier reports and the 28-case RELAY/FORGE manual checklist remain preserved; lead sign-off remains pending. [Complete semantic inventory, fresh verification, limitations and merge handover](../testing/FORGE_MAIN_MERGE_RESOLUTION_20261225.md). Runtime overlap acceptance remains limited by observed four-connection pool exhaustion; the linked handover distinguishes passed, partial, failed and unavailable checks.
+
+
+## HAVEN intelligence Prompt05 — 26 December 2026
+
+- [x] Implemented Prompt05 HAVEN DON-03/06/07/09/11/12 and DS-05 adapter: dedicated organization reach/drill, separate resource report, compatible-unit demand/native gaps, deterministic matching/consent, separate contribution/Sandbox/receipt grains, durations/flow/geography and shared Python statistics. No invented new page ID; older Enhancement document lacks a separate HAVEN intelligence identifier.
+- [x] Isolated HAVEN numerical/EDA implementation and final pipeline/CSV/library source evidence added. Existing all-mode regression and fresh acceptance results are recorded in the linked report; do not substitute source presence for acceptance.
+- [ ] Complete genuine organization-owner browser/persistence/manual acceptance and lead sign-off; current status belongs in [HAVEN verification](../testing/HAVEN_RESOURCE_AND_SOCIAL_IMPACT_INTELLIGENCE_VERIFICATION.md) and [final verification](../testing/FINAL_MARKETPLACE_INTELLIGENCE_VERIFICATION.md).
+
+## Analytical availability correction — 26 December 2026
+
+NPM-08/DS-02, NPM-14/15 and RUS-10/12/DS-03 reuse their existing Python calculations with shorter SQL leases, canonical private-key startup and bounded report recovery. No metric/diagram/fixture/ML change. Focused24Python,11transport,3launcher,13database-startup checks and20actual read-only API checks passed; operational and browser qualifications remain explicit in the [reliability report](../testing/ANALYTICS_RELIABILITY_20261226.md).
+
+Additional targeted acceptance:8whole-load TROVE/RELAY checks,19existing HAVEN recovery groups and32analytical quota/account-isolation assertions passed. Final browser source/refresh qualifications remain in the reliability report.
+
+
+## RELAY analytical GUI consistency — 26 December 2026
+
+RUS-10/RUS-12 and DS-03 presentation: consistent KPIs/controls, capped sparse bars, bounded ranges and structured methodology, preserving Python populations/denominators/thresholds and distinct failure states. No new DS criterion, outcome or environmental metric is claimed. [Actual checks, limits and manual steps](../testing/RELAY_ANALYTICS_GUI_20261226.md).
+
+
+## Marketplace workspace navigation refinement — 28 December 2026
+
+Presentation-only navigation trace: TROVE NPM-08/09/13/14/15 and DS-02; RELAY RUS-10/12 and DS-03; FORGE TSM-07/08/09 and DS-04; HAVEN DON-06/07/09/11/12 and DS-05. Existing analytics entries, cohorts, calculations, statuses, academic figures and source contracts remain intact. Community/intelligence extension routes reuse the existing documented identifiers; no new Blueprint page ID or numerical acceptance is invented. [Sidebar handover](../testing/WORKSPACE_SIDEBARS_20261228.md).
+
+
+## Corrective theme restoration — 28 December 2026
+
+Removed the unintended device-dark management navigation override and restored original TROVE tokens/proportions. Preserved identities, semantic icons, existing local analytical dark palettes and all domain contracts. Analytical appearance now persists through the existing panel selectors using a non-sensitive local preference. No API, schema, dataset, calculation, privilege or deployment change. This supersedes earlier sidebar dark-mode acceptance claims. [Evidence and verification](../testing/THEME_RESTORATION_20261228.md).
+
+
+## Non-functional preservation checkpoint — 29 December 2026
+
+TROVE DS-02, RELAY DS-03, FORGE DS-04 and HAVEN DS-05 keep their existing source contracts, chart structures, statistical definitions and eleven academic figures. Python admission limits protect analytical computation without replacing failures with zero activity. Full numerical regression: 372 passed; latest access/protection subset: 11 passed (overlapping). Read-only workspace navigation is not numerical acceptance. See ../testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md.
+
+
+## Non-functional continuation checkpoint — 29 December 2026
+
+Current verified continuation supersedes the initial non-functional handover: enforced production script nonce CSP; optional provider TOTP and recent-AMR account-security actions; actual JWT-policy fixtures; bounded account/reference read coalescing and owner-only media-signing batches; account/input-scoped Python result caching; safe telemetry and actual Npgsql pool observations; fail-closed local clamd adapter with simulated protocol coverage. Media and selected analytical handlers release read-only DB leases before external I/O; upload/mutation transaction boundaries remain unchanged.
+
+The [final handover](../testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md), [96-point ledger](../testing/NON_FUNCTIONAL_96_POINT_ACCEPTANCE_LEDGER.md), [247-control matrix](../security/SECURITY_CONTROL_COMPLIANCE_MATRIX.csv), [performance measurements](../performance/FINAL_PERFORMANCE_BENCHMARKS.md) and [read-only database audit](../database/NON_FUNCTIONAL_READONLY_AUDIT_20261229.md) distinguish evidence from incomplete coverage. The explicit password minimum is8characters; existing login unchanged. No Git writes, migrations, provider settings, new payments, genuine record deletion or BFF activation. Production approval is not granted.
+
+## Four-mode continuation preservation - 30 December 2026
+
+TROVE DS-02, RELAY DS-03, FORGE DS-04 and HAVEN DS-05 preserve their authorized persisted analytical sources, denominator/time/insufficient-data rules, React chart definitions and eleven academic figure calculations. Full Python415passed includes numerical/computation cache equivalence and all protected route key rejection. No predictive model or statistical rewrite was introduced. RELAY public browse computation joins the existing full-input bounded cache; observedThrough differences still miss, intentionally. Cache failures are not zeros.
+
+Real production account acceptance covers TROVE analytics, both RELAY pathways, FORGE publisher/solver and HAVEN analytics/legacy disclosure across5widths. This is access/render coverage, not all authoring/financial/fulfillment mutation acceptance. Retention dry-run preserves every current December observation/history. Query/network/processing timings and missing historical benchmark distributions are distinct. See ../testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md.
+
+
+## Configuration 01 analytical preservation - 30 December 2026
+
+TROVE DS-02, RELAY DS-03, FORGE DS-04 and HAVEN DS-05 keep their SQL source scopes, statistical definitions and existing API-to-Python computation. Native database certificate verification changes only transport. Real analytical account requests are checked in the Configuration01 acceptance report; no predictive model, denominator or academic chart change.
+
+
+## Configuration 03 analytical preservation - 30 December 2026
+
+TROVE DS-02 promotion/price consumers and the RELAY/FORGE/HAVEN analytical contracts remain unchanged. Fresh structural promotion plan uses the retained schedule index; no statistical calculation, source scope, denominator, predictive model or academic figure changed. This is catalogue/plan evidence, not new numerical/analytical or post-removal acceptance. See ../database/CONFIGURATION_03_INDEXING_HANDOVER.md.
+
+
+## Configurations 04/05 analytical identity preservation - 30 December 2026
+
+TROVE DS-02, RELAY DS-03, FORGE DS-04 and HAVEN DS-05 retain existing immutable identity/owner scopes, Python statistics and React chart definitions. Credentials now use external DPAPI; no fixture count or synthetic analytic record is persisted as business data. Seven bounded live synthetic analytical cache checks verify separate scopes, not new statistical/numerical acceptance. Normal authenticated role access and privacy/remaining provider gaps are in ../security/CONFIGURATION_04_AUTHENTICATION_VERIFICATION.md.
+
+
+## Configuration06 backup/recovery preparation - 30 December 2026
+
+Configuration06 recovery preserves four-mode source records, engagement history, cohorts/windows/denominators and Python method/source versions.11synthetic invariants include simple descriptive reproducibility; no genuine analytical source export or complete Python marketplace formula recovery acceptance. Full isolated comparison needs approved backup/target.
+
+## Security hardening merge resolution - 30 December2026
+
+Security merge retains TROVE, professional/community RELAY, FORGE and HAVEN natural-grain sources/statistical formulas.416Python fixtures pass; read-only live owner/private-scope checks and independent current FORGE cohort36replace obsolete fixture-size assumptions without changing genuine data. See ../testing/SECURITY_HARDENING_MERGE_RESOLUTION.md.
+
+
+## Configuration07 analytical preservation — 30 December2026
+
+No statistical formula, cohort, privacy threshold, aggregation, feature collection or chart changed. API authenticated audience/ownership and analytics cache isolation were checked read-only; source isolation code remains unrouted/default-off. No RLS or session SQL was installed. Synthetic authority timings are not database analytical performance evidence. Exact marketplace/current-service results: docs/security/evidence/CONFIGURATION_07_RUNTIME.json and the Configuration07 reports. No additional academic criterion promoted to complete.
+
+
+## Configuration08 analytical preservation — 31 December2026 PKT
+
+No formula, cohort, privacy threshold, event history or chart changed. Actual authenticated TROVE, professional/community RELAY, FORGE publisher/solver and HAVEN owner/contributor analytical reads pass through isolated Next BFF without audience cache mixing. Matching stale state remains503, never zero or fabricated analysis. No browser→Python or new DB pool. Synthetic/loopback BFF timings are not production or SQL analytics speed improvements. Exact results and limits: docs/security/CONFIGURATION_08_HTTPONLY_AND_BFF.md.
+
+
+## Configuration08A — 31 December2026 PKT
+
+DON-11/DON-07/USER-05 matching/analytics preserves exact eligibility, ranking weights, unknown evidence, fingerprints and snapshot-age semantics.288isolated scoring comparisons and41existing rules pass; no new formula, cohort, chart or fabricated zero. Intermittent matching503 is still an operational analytical-availability gap; no academic criterion promoted.
+
+See [the A–L handover](../testing/CONFIGURATION_08A_HAVEN_MATCHING_STABILIZATION.md).
+
+
+## Configuration08B — 31 December 2026 PKT
+
+DON-11/DON-07/USER-05 eligibility/scoring/formulas remain unchanged. Genuine ordinary optimized cycles now appear in the local API log (226commands, selected28–33s examples); these are not forced evaluation acceptance or isolated before/after PostgreSQL equivalence. Future direct PID and before/after commit snapshot-age metadata are prepared; after-approval six-minute acceptance is still pending.
+
+
+### Configuration08B authorized independent-runtime continuation —31 December2026
+
+The lead authorized graceful separation of the concurrently -k group. Web3000
+PID23688 and analytics8000 PID19720 now survive API-only restart. A normal
+scheduled API12988 cycle directly correlated PostgreSQL backend3981385 and lock
+72006001/transaction05:38:08.221295Z; it committed in47.730s with227 commands.
+Current API11704 logs one worker, scheduling explicitly paused. Read-only samples
+over a full scheduler interval found no matching lock or stamp advance. All
+general/DB health checks200 and approved HAVEN identity/ownership reads passed.
+VerifyFull/session5432/pool4 retained. No refresh POST has been issued. Previous
+orchestration-permission/unloaded-source blockers are superseded; explicit one-POST
+approval and genuine isolated PostgreSQL equivalence remain outstanding. Snapshot
+age grows beyond120s while paused, as designed; no freshness extension. See
+docs/testing/CONFIGURATION_08B_HAVEN_EVALUATOR_ACCEPTANCE.md for current evidence,
+operational side effects and default-scheduler restoration. No acceptance totals
+changed, Configuration06 backup still deferred, Configuration09 not started.
+
+
+### Configuration08B final approved operational execution —31 December2026
+
+Exactly one explicitly approved prepared-runner refresh POST returned200 in
+87.979s; API11704/backend3984711 committed,229 measured client commands,
+87.460s post-commit snapshot age and32.540s remaining freshness. No retry.
+Protected counts, decisions, notification uniqueness and financial/sponsorship/
+allocation canonical digests matched before, immediately after and after observation.
+
+Normal scheduling is restored on independent API18936 (one worker/true);
+web23688 and analytics19720 retained their identities; final general/DB health200.
+The365.939s authenticated observation records all19 samples per endpoint:
+matching13x200/6x503, analytics12x200/7x503; six worker cycles committed, recorded
+acquisition failures/pool timeouts0. Overall PARTIAL; sustained120s freshness FAIL.
+No semantics extension or clean-window resampling. Genuine isolated PostgreSQL
+equivalence remains unverified; Configuration06 backup remains deferred.
+
+Unexpected hosted history drift:83 before/immediately after POST,84 after the
+window; new20261231060331 shared_account_theme_preference, actor unverified.
+This agent performed no migration/DDL/history write; no repair attempted. Treat
+environment isolation as PARTIAL and seek lead review. Exact current criteria,
+all response samples, durations, metrics, digests and limitations:
+docs/testing/CONFIGURATION_08B_HAVEN_EVALUATOR_ACCEPTANCE.md. Previous waiting-
+approval/paused-service notes are historical. No Git writes or Configuration09;
+96/247 acceptance totals unchanged.
+
+
+### Configuration09 upload and resource security —31 December2026
+
+Existing clamd adapter reused, still default-off. Multipart filename/type/content/
+size admission now runs even without scanning; two active upload requests and two
+direct-object verifications, no waiting queues, bounded deadlines and actual-byte
+validation. WebP dimensions and CSV formula-prefix escaping strengthened.
+Backend build0 warnings/errors; UploadScanning55 isolated (including real ASP.NET
+buffer cleanup, fake engine/Storage); SharedAccount50; Python23; frontend typecheck
+pass/lint0 errors5 unchanged-file warnings; live12/12 negative/read-only checks.
+No genuine engine/EICAR or durable quarantine acceptance. No private files sent
+externally. Seven buckets private, shop bucket public, hosted limits/policies
+unchanged. Current machine8072MiB total/941MiB available; installation not safe
+against cited engine guidance. See CONFIGURATION_09_HANDOVER.md,
+CONFIGURATION_09_RESOURCE_CAPACITY.md and CONFIGURATION_09_MALWARE_SCANNING.md
+under docs/security. No status promotion:96 totals23/71/2;247 totals5/2/174/35/31.
+Full requirement bodies preserved. No evaluator/freshness changes or additional
+refresh; backup/global security activations remain deferred. Stop at09.

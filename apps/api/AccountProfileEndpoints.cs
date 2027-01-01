@@ -88,7 +88,7 @@ public static class AccountProfileEndpoints
         if(db.DataSource is null)return Results.StatusCode(503);
         var p=await Identity(user,profiles,ct);if(p is null)return Results.Unauthorized();
         context.Response.Headers.CacheControl="private, no-store";
-        await using var c=await db.DataSource.OpenConnectionAsync(ct);
+        await using var c=await db.DataSource.OpenObservedConnectionAsync(ct);
         await using var q=new NpgsqlCommand(PrivateSql,c);q.Parameters.AddWithValue("actor",p.AccountId);
         return Json((string?)await q.ExecuteScalarAsync(ct));
     }
@@ -97,7 +97,7 @@ public static class AccountProfileEndpoints
         var errors=Validate(input);if(errors.Count>0)return Results.ValidationProblem(errors);
         if(db.DataSource is null)return Results.StatusCode(503);
         var p=await Identity(user,profiles,ct);if(p is null)return Results.Unauthorized();
-        await using var c=await db.DataSource.OpenConnectionAsync(ct);await using var tx=await c.BeginTransactionAsync(ct);
+        await using var c=await db.DataSource.OpenObservedConnectionAsync(ct);await using var tx=await c.BeginTransactionAsync(ct);
         if(await GeographicSelection.Validate(c,tx,input.LocationId,ct) is {} geoError)return Results.ValidationProblem(new Dictionary<string,string[]>{{"locationId",[geoError]}});
         await using(var gate=new NpgsqlCommand("SELECT p.xmin::text||':'||s.xmin::text FROM app.user_profile p JOIN app.user_setting s ON s.user_id=p.user_id WHERE p.user_id=@actor FOR UPDATE OF p,s",c,tx)){
             gate.Parameters.AddWithValue("actor",p.AccountId);
@@ -119,7 +119,7 @@ public static class AccountProfileEndpoints
     static async Task<IResult> Public(Guid id,ConflumixDatabase db,HttpContext context,CancellationToken ct)
     {
         if(db.DataSource is null)return Results.StatusCode(503);context.Response.Headers.CacheControl="no-store";
-        await using var c=await db.DataSource.OpenConnectionAsync(ct);
+        await using var c=await db.DataSource.OpenObservedConnectionAsync(ct);
         await using var q=new NpgsqlCommand("""
             SELECT jsonb_build_object('accountId',p.user_id,'displayName',p.display_name,'bio',coalesce(p.bio,''),
               'locationId',p.location_id,'locality',coalesce((SELECT name FROM ref.geo_location WHERE id=p.location_id),p.city,''),'hasPhoto',EXISTS(SELECT 1 FROM app.uploaded_asset a
@@ -157,14 +157,16 @@ public static class AccountProfileEndpoints
     static async Task<IResult> Photo(Guid id,bool publicOnly,ConflumixDatabase db,IConfiguration config,IHttpClientFactory clients,HttpContext context,CancellationToken ct)
     {
         if(db.DataSource is null)return Results.StatusCode(503);
-        await using var c=await db.DataSource.OpenConnectionAsync(ct);await using var q=new NpgsqlCommand("""
+        string path,mime;
+        await using(var c=await db.DataSource.OpenObservedConnectionAsync(ct)) { await using var q=new NpgsqlCommand("""
             SELECT a.object_path,a.mime_type FROM app.user_profile p JOIN app.user_setting s ON s.user_id=p.user_id
             JOIN app.app_user u ON u.id=p.user_id AND u.status='active'
             JOIN app.uploaded_asset a ON a.id=p.avatar_asset_id AND a.owner_user_id=p.user_id
               AND a.purpose='profile_avatar' AND a.bucket='forge-profile-media' AND a.deleted_at IS NULL
             WHERE p.user_id=@id AND (NOT @public OR s.public_profile_enabled)
             """,c);q.Parameters.AddWithValue("id",id);q.Parameters.AddWithValue("public",publicOnly);
-        string path,mime;await using(var r=await q.ExecuteReaderAsync(ct)){if(!await r.ReadAsync(ct))return Results.NotFound();path=r.GetString(0);mime=r.GetString(1);}
+        await using(var r=await q.ExecuteReaderAsync(ct)){if(!await r.ReadAsync(ct))return Results.NotFound();path=r.GetString(0);mime=r.GetString(1);}
+        }
         if(mime is not ("image/png" or "image/jpeg" or "image/webp"))return Results.NotFound();
         using var request=ForgePrivateStorage.CreateRequest(config,HttpMethod.Get,path,null,"forge-profile-media");
         if(request is null)return Results.StatusCode(503);
@@ -183,7 +185,7 @@ public static class AccountProfileEndpoints
         if(request is null)return Results.StatusCode(503);request.Content=new ByteArrayContent(bytes);request.Content.Headers.ContentType=new MediaTypeHeaderValue(mime);
         var http=clients.CreateClient();using var response=await http.SendAsync(request,ct);if(!response.IsSuccessStatusCode)return Results.Problem(statusCode:503,title:"Photograph upload failed; your previous photograph is unchanged.");
         try{
-            await using var c=await db.DataSource.OpenConnectionAsync(ct);await using var tx=await c.BeginTransactionAsync(ct);
+            await using var c=await db.DataSource.OpenObservedConnectionAsync(ct);await using var tx=await c.BeginTransactionAsync(ct);
             await using var q=new NpgsqlCommand("""
                 INSERT INTO app.uploaded_asset(id,owner_user_id,purpose,bucket,object_path,original_filename,mime_type,byte_size,visibility)
                 VALUES(@asset,@actor,'profile_avatar','forge-profile-media',@path,'profile-photo',@mime,@size,'private');
@@ -200,7 +202,7 @@ public static class AccountProfileEndpoints
     static async Task<IResult> RemovePhoto(ClaimsPrincipal user,ProfileStore profiles,ConflumixDatabase db,CancellationToken ct)
     {
         if(db.DataSource is null)return Results.StatusCode(503);var p=await Identity(user,profiles,ct);if(p is null)return Results.Unauthorized();
-        await using var c=await db.DataSource.OpenConnectionAsync(ct);await using var q=new NpgsqlCommand("UPDATE app.user_profile SET avatar_asset_id=NULL,updated_at=now() WHERE user_id=@actor",c);
+        await using var c=await db.DataSource.OpenObservedConnectionAsync(ct);await using var q=new NpgsqlCommand("UPDATE app.user_profile SET avatar_asset_id=NULL,updated_at=now() WHERE user_id=@actor",c);
         q.Parameters.AddWithValue("actor",p.AccountId);await q.ExecuteNonQueryAsync(ct);return Results.NoContent();
     }
 }

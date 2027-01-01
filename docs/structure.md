@@ -1,5 +1,15 @@
 # CONFLUMIX - Repository Structure
 
+## Configuration11A isolated matching preparation — 1 January2027
+
+`tests/backend/PostgresIsolation.cs` gates the new `HavenMatching.Postgres.Tests`
+baseline runner and existing `SharedLifecycle.Tests` to a marked, restricted,
+loopback-only PostgreSQL17 synthetic database. No hosted credential fallback or
+application evaluator change. `tests/integration/haven_matching_isolated_fixtures.json`
+is the pending seed/scenario specification, not an executed database fixture.
+Setup/commands: [development guide](DEVELOPMENT.md#isolated-postgresql-acceptance-configuration11a).
+Acceptance remains blocked by isolated provisioning; see the existing handover.
+
 ## BE-DON-01 Organization Studio (2026-12-18)
 
 BE-DON-01 is applied and accepted for the current organization-only scope. `HavenOrganizationEndpoints.cs`, `HavenProfileRules.cs`, `HavenAnalyticsSource.cs`, the organization components/service and `services/analytics/src/haven.py` implement profiles, private documents, Studio and DON-12 B.2. Canonical migration: `supabase/migrations/20261218054915_haven_organization_profiles.sql`. Real API/browser persistence, private file isolation, runtime RLS and controlled analytics tests passed; temporary fixtures were removed. [Contract and evidence](database/BE_DON_01_VERIFICATION.md).
@@ -618,11 +628,200 @@ not falsely claimed as already constrained dropdowns. No readiness claim.
 Final shared acceptance adds public-profile geographic captions, seller analytical refresh coordination, regression checks and portable deploy/ templates. The20-record primary demonstration collection is external; no source-image or credential runtime dependency was introduced. [Evidence](testing/FINAL_SHARED_PLATFORM_ACCEPTANCE.md).
 
 
-## Shared appearance and FORGE ratings — 2026-12-25
+## Academic deployment preparation checkpoint — 2026-12-22
 
-Root theme provider, server preference resolver, semantic appearance stylesheet and shared FORGE star/overview components extend existing modules; database proposal remains unapplied. [Implementation, tests and approval limits](testing/SHARED_APPEARANCE_FORGE_RATINGS.md).
+Deployment guide/evidence, production guards, authenticated analytics middleware, deployment tests and existing-library spreadsheet helper added. Next16.5.3 and security overrides pinned; no new runtime library or marketplace redesign. [Guide/evidence](deployment/FINAL_DEPLOYMENT_GUIDE.md).
 
 
-## CONFLUMIX Deep Teal Graphite — 2026-12-26
+## Shared intelligence foundation — 24 December 2026
 
-The official dual-theme dictionary lives in app/theme-tokens.css and maps Tailwind 4/shared component tokens. The existing provider/persistence architecture is retained. All 159 page routes have a source/verification matrix; browser cases remain unexecuted. [Report and verification limits](testing/DEEP_TEAL_GRAPHITE_HANDOVER.md).
+`apps/api/MarketplaceIntelligenceEndpoints.cs` adds the gated shared ingestion/owner-summary boundary; `services/analytics/src/intelligence_statistics.py` and `marketplace_intelligence.py` supply bounded descriptive calculations. Web `components/intelligence/` holds reusable Recharts/controls; `services/engagement-tracking.ts` and the invisible root observer instrument existing cards/details. Tests are isolated in MarketplaceIntelligence.Tests, intelligence-browser/fixture and test_marketplace_intelligence.py. Approved versioned persistence is `supabase/migrations/20261224172243_shared_marketplace_engagement.sql`; the docs proposal is archived. Live browser tests are in `tests/frontend/intelligence-persistence-browser.cjs`; restricted DB tests in `tests/backend/MarketplaceIntelligence.Persistence.Tests`; HTTP acceptance and aggregate-only manual reader in `tests/backend/shared_intelligence_http_acceptance.py` and `read_shared_intelligence.py`. [Architecture and source classification](data-science/SHARED_MARKETPLACE_INTELLIGENCE.md), [actual verification/limitations](testing/SHARED_MARKETPLACE_INTELLIGENCE_VERIFICATION.md).
+
+## TROVE commercial intelligence — 25 December 2026
+
+Read-only TroveCommercialIntelligenceEndpoints → trove_commercial.py → seller/trove-commercial-page with scoped CSS and typed service. Dedicated /dashboard/new-products/analytics?section=audience; existing sidebar/products/statistics link to it. No new dependency or migration. Targeted live/isolated tests and exact routes are recorded in [verification](testing/TROVE_COMMERCIAL_INTELLIGENCE_VERIFICATION.md).
+
+## TROVE page presentation — 25 December 2026
+
+`components/seller/trove-dashboard.css` scopes overview refinements to `.td-page`; `trove-commercial.css` scopes analytics refinements to `.tc-page`. Existing dashboard, analytics route, service and chart boundaries remain unchanged.
+
+TROVE screenshot follow-up retains the same route/component/service architecture. `trove-commercial-page.tsx` now renders its own scoped evidence presentation; the shared `InsightCards` component is unchanged for other consumers. No new component package or backend dependency.
+
+The commercial page retains its typed service boundary; its product-performance list now uses scoped `.tc-product-list` / `.tc-product-row` markup and styles in the existing two files. No new route or dependency.
+
+Pricing presentation remains within `trove-commercial-page.tsx` and scoped `.tc-pricing` CSS. Shared range charts and API/Python contracts are unchanged; no route, library or database addition.
+
+`InventoryTable` remains local to the TROVE commercial page and now presents compact responsive rows using the existing product-list styles, with inventory-scoped controls. `inventoryAttention` preserves the prior display rule verbatim. No backend, route, package or persistence change.
+
+
+## Prompt03 RELAY resale intelligence - 25 December 2026
+
+`ReuseResaleIntelligenceEndpoints.cs` is the bounded RELAY read adapter. `services/analytics/src/reuse_resale.py` consumes existing shared events and owned domain records. The existing seller analytics route now renders `components/reuse/reuse-resale-intelligence.tsx` with scoped CSS and typed `services/reuse-resale-intelligence.ts`; Community adds `/account/reuse/listings/analytics`. Existing Professional reports/benchmark/draft/media boundaries remain. Focused tests are under tests/backend/RelayResale.Tests, relay_resale_readonly.py and tests/frontend/relay-resale-*. No dependency or migration added.
+
+
+## FORGE Skill & Opportunity Intelligence — Prompt04 (25 December 2026)
+
+Added Publisher/Solver analytics route adapters under apps/web/src/app/dashboard/tasks/{publisher,solver}/analytics, scoped components/tasks/forge-intelligence-page.tsx/CSS and services/forge-intelligence.ts. API ForgeIntelligenceEndpoints.cs feeds protected Python forge_intelligence.py; existing FORGE reports remain. Focused tests live in tests/backend/ForgeIntelligence.Tests, forge_intelligence_readonly.py, forge_shared_regression.py and tests/frontend/forge-intelligence-*. Statistical EDA is fixture-only. No migration/dependency change. [Methods](data-science/FORGE_SKILL_AND_OPPORTUNITY_INTELLIGENCE.md); [executed verification/manual acceptance](testing/FORGE_SKILL_AND_OPPORTUNITY_INTELLIGENCE_VERIFICATION.md).
+
+
+## Semantic FORGE/main merge reconciliation — 25 December 2026
+
+Reviewed and resolved 25 files / 30 hunks while preserving Prompt01–04, shared contracts, private ownership boundaries, two-reader FORGE backpressure, connection release and existing HAVEN. No migration, grant, credential, payment, deployment or Git write operation. Earlier reports and the 28-case RELAY/FORGE manual checklist remain preserved; lead sign-off remains pending. [Complete semantic inventory, fresh verification, limitations and merge handover](testing/FORGE_MAIN_MERGE_RESOLUTION_20261225.md). Runtime overlap acceptance remains limited by observed four-connection pool exhaustion; the linked handover distinguishes passed, partial, failed and unavailable checks.
+
+
+## HAVEN intelligence Prompt05 — 26 December 2026
+
+HAVEN intelligence adds `apps/api/HavenIntelligenceEndpoints.cs`, `services/analytics/src/haven_intelligence.py`, typed web `services/haven-intelligence.ts`, scoped `components/donations/haven-intelligence.tsx`/CSS and targeted tests. Existing organization/contributor routes host it; no new route family, dependency or migration. Legacy operational analytics remain available through lazy disclosures. Root `scripts/demo_haven_intelligence.py` is isolated academic EDA only. [Methods](data-science/HAVEN_RESOURCE_AND_SOCIAL_IMPACT_INTELLIGENCE.md), [final traceability](data-science/FINAL_DATA_SCIENCE_IMPLEMENTATION_TRACEABILITY.md).
+
+## Analytics runtime reliability — 26 December 2026
+
+Canonical Python startup is scripts/Start-ConflumixAnalytics.ps1 (root dev/dev:analytics); bounded read recovery lives in apps/web/src/lib/analytics-fetch.ts. Read-only acceptance and startup tests are in tests/frontend/analytics-reliability-live.cjs, analytics-fetch.cjs and tests/integration/analytics-startup.ps1. No new domain/schema/dependency. [Verified correction and limits](testing/ANALYTICS_RELIABILITY_20261226.md).
+
+apps/api/AnalyticsRateLimiting.cs owns report-budget isolation; tests/backend/AnalyticsRuntime.Tests provides dependency-free runtime assertions. tests/frontend/analytics-load-deadline.cjs covers whole-load boundaries.
+
+The runtime rate helper also owns the distinct seller-workspace GET budget. Canonical standalone Python startup is documented in services/analytics/README.md.
+
+
+## RELAY analytical GUI consistency — 26 December 2026
+
+RELAY report presentation remains in components/reuse/reuse-resale-intelligence.tsx/.css; reuse-workspace-polish.css scopes the dashboard/editor/legacy report corrections. tests/frontend/relay-analytics-layout.cjs supplies read-only responsive/interaction acceptance. [Actual checks, limits and manual steps](testing/RELAY_ANALYTICS_GUI_20261226.md).
+
+
+## Marketplace workspace navigation refinement — 28 December 2026
+
+Shared management presentation now lives in `apps/web/src/components/system/workspace-identity.tsx`, `workspace-navigation.css` and `use-workspace-drawer.ts`; semantic paths extend the existing public Icon library. Existing marketplace sidebar and horizontal management structures are preserved. [Sidebar handover](testing/WORKSPACE_SIDEBARS_20261228.md).
+
+
+## Corrective theme restoration — 28 December 2026
+
+Removed the unintended device-dark management navigation override and restored original TROVE tokens/proportions. Preserved identities, semantic icons, existing local analytical dark palettes and all domain contracts. Analytical appearance now persists through the existing panel selectors using a non-sensitive local preference. No API, schema, dataset, calculation, privilege or deployment change. This supersedes earlier sidebar dark-mode acceptance claims. [Evidence and verification](testing/THEME_RESTORATION_20261228.md).
+
+
+## Non-functional source inventory — 29 December 2026
+
+Added API request protection, public-only location caching, shared password/key/header guards, Python admission/body limits, focused verification scripts, docs/performance reports and docs/security control reconciliation. Existing source is authoritative over historical scaffold descriptions. No database migration or deployment occurred. See testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md.
+
+
+## Non-functional continuation checkpoint — 29 December 2026
+
+Current verified continuation supersedes the initial non-functional handover: enforced production script nonce CSP; optional provider TOTP and recent-AMR account-security actions; actual JWT-policy fixtures; bounded account/reference read coalescing and owner-only media-signing batches; account/input-scoped Python result caching; safe telemetry and actual Npgsql pool observations; fail-closed local clamd adapter with simulated protocol coverage. Media and selected analytical handlers release read-only DB leases before external I/O; upload/mutation transaction boundaries remain unchanged.
+
+The [final handover](testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md), [96-point ledger](testing/NON_FUNCTIONAL_96_POINT_ACCEPTANCE_LEDGER.md), [247-control matrix](security/SECURITY_CONTROL_COMPLIANCE_MATRIX.csv), [performance measurements](performance/FINAL_PERFORMANCE_BENCHMARKS.md) and [read-only database audit](database/NON_FUNCTIONAL_READONLY_AUDIT_20261229.md) distinguish evidence from incomplete coverage. The explicit password minimum is8characters; existing login unchanged. No Git writes, migrations, provider settings, new payments, genuine record deletion or BFF activation. Production approval is not granted.
+
+## Current continuation source - 30 December 2026
+
+New `apps/api/DatabaseConnectionTelemetry.cs` instruments existing rentals; ProfileStore and SellerCategoryEndpoints contain the exact projection/batch/status optimizations. New `services/homepage-discovery.ts` bounds progressive four-mode reads. `tests/prototypes/bff-session-server.cjs`/`bff-provider.cjs`/`session-revocation.cjs` and `scripts/Start-BffLaboratory.cjs` are isolated executable laboratories, never imported into normal app routes. `scripts/Measure-LcpBreakdown.cjs` captures sanitized production LCP/cache evidence; `NonFunctionalAudit/ContinuationPreflight.cs` and `ProfileProjection.cs` implement read-only diagnostics. Exact lead gates, the75-point scope review and all current results are linked from testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md. No deployment/migration/Git operation occurred.
+
+
+## Configuration 01 verification tools - 30 December 2026
+
+`scripts/Set-ConflumixLocalTls.ps1` manages only the existing private local connection TLS parameters with external DPAPI rollback. `tests/backend/NonFunctionalAudit/TlsConfigurationAcceptance.cs` provides read-only CA/hostname/negative/latency/client-segment diagnostics via --tls-configuration. Report: security/CONFIGURATION_01_DATABASE_TLS.md. No certificate path, connection string or rollback payload is stored in shared configuration.
+
+
+## Configuration 03 diagnostic source - 30 December 2026
+
+`tests/backend/NonFunctionalAudit/IndexConfigurationPreflight.cs` and --index-preflight add bounded repeatable-read READ ONLY catalogue/constraint/plan/latency checks over the existing restricted VerifyFull connection. No DDL/history writer, migration file, library, application endpoint or UI change. `database/CONFIGURATION_03_INDEXING_HANDOVER.md` contains actual evidence and the unapproved standalone execution/history procedure. Original96/247 requirement bodies/status totals remain.
+
+
+## Configurations 04/05 credential source - 30 December 2026
+
+New scripts/Conflumix.LocalCredentials.psm1, Read-ConflumixDemoCredential.ps1 and Set-ConflumixDemoCredential.ps1 centralize the existing external HAVEN DPAPI format. tests/local-demo-credentials.cjs and tests/LocalDemoCredentials.cs are language adapters; existing external Python toolkit delegates to the same reader. Credential read expressions in test scripts changed; no product UI/API contract or database schema changed. New provider/browser/reader-only tests and requested security/CONFIGURATION_04_AUTHENTICATION_VERIFICATION.md / CONFIGURATION_05_LOCAL_CREDENTIAL_PROTECTION.md hold evidence. Original96/247 bodies/counts preserved.
+
+
+## Configuration06 backup/recovery preparation - 30 December 2026
+
+Added docs/security/CONFIGURATION_06_BACKUP_AND_RECOVERY.md and sanitized evidence JSON; tests/backend/backup_recovery_synthetic.py exercises11synthetic recovery invariants. No runtime architecture/schema change or genuine backup. Existing source/secret/Storage recovery remain separate gated components.
+
+## Security hardening merge resolution - 30 December2026
+
+Security merge retains existing architecture; adds sanitized merge inventory/report and tests/frontend/security-merge-acceptance.cjs. Removed one identical duplicate analytics route, added registered-route uniqueness regression, retained all four marketplace contracts. See testing/SECURITY_HARDENING_MERGE_RESOLUTION.md.
+
+
+## Configuration07 additions — 30 December2026
+
+apps/api/DatabaseActorTransaction.cs and ImmediateSessionRevocation.cs contain unrouted/default-off isolation integration. tests/backend/AccessIsolation.Tests exercises actual JWT/middleware with synthetic authority and recording-ADO protocol; tests/backend/configuration07_readonly.py performs bounded current-account GET/Storage-denial checks. Versioned SQL/rollback/preflight/postflight/isolated acceptance live in docs/database/proposals/configuration-07 (NOT applied migrations). Reports and metadata/classification/results are in docs/security/CONFIGURATION_07_* and evidence/CONFIGURATION_07_*. No marketplace UI, hosted schema or service topology change.
+
+
+## Configuration08 additions — 31 December2026 PKT
+
+Next app/api/bff-pilot/[...path]/route.ts delegates to lib/bff/pilot-server.ts and pilot-boundary.ts; default-off, server-only adapter, bounded per-process sessions and explicit read cohort. Existing proxy bypass applies only to pilot prefix. API HavenMatchingFreshness.cs centralizes unchanged120s predicate and safer503classification. tests/frontend/configuration08-bff.cjs, configuration08-live.cjs and backend/HavenMatchingFreshness.Tests cover isolation/actual Next reads/error contract. scripts/Inventory-Configuration08.py and docs/security/evidence/CONFIGURATION_08_* retain sanitized metadata/results. No normal auth transport/UI/schema replaced; see security/CONFIGURATION_08_HTTPONLY_AND_BFF.md.
+
+
+## Configuration08A — 31 December2026 PKT
+
+Backend matching adds evaluation-local memoization, bounded redacted cycle telemetry and participant-scoped refresh admission; isolated performance fixtures and read-only acceptance scripts are under tests/backend. No frontend or migration added.
+
+See [the A–L handover](testing/CONFIGURATION_08A_HAVEN_MATCHING_STABILIZATION.md).
+
+
+## Configuration08B — 31 December 2026 PKT
+
+Prepared HavenMatchingSchedule.cs, direct local-process/PostgreSQL-PID cycle telemetry, launcher -PauseScheduledMatching and a fail-closed one-attempt controlled runner. Source is not loaded into the existing API; no service restarted.
+
+
+### Configuration08B authorized independent-runtime continuation —31 December2026
+
+The lead authorized graceful separation of the concurrently -k group. Web3000
+PID23688 and analytics8000 PID19720 now survive API-only restart. A normal
+scheduled API12988 cycle directly correlated PostgreSQL backend3981385 and lock
+72006001/transaction05:38:08.221295Z; it committed in47.730s with227 commands.
+Current API11704 logs one worker, scheduling explicitly paused. Read-only samples
+over a full scheduler interval found no matching lock or stamp advance. All
+general/DB health checks200 and approved HAVEN identity/ownership reads passed.
+VerifyFull/session5432/pool4 retained. No refresh POST has been issued. Previous
+orchestration-permission/unloaded-source blockers are superseded; explicit one-POST
+approval and genuine isolated PostgreSQL equivalence remain outstanding. Snapshot
+age grows beyond120s while paused, as designed; no freshness extension. See
+docs/testing/CONFIGURATION_08B_HAVEN_EVALUATOR_ACCEPTANCE.md for current evidence,
+operational side effects and default-scheduler restoration. No acceptance totals
+changed, Configuration06 backup still deferred, Configuration09 not started.
+
+
+### Configuration08B final approved operational execution —31 December2026
+
+Exactly one explicitly approved prepared-runner refresh POST returned200 in
+87.979s; API11704/backend3984711 committed,229 measured client commands,
+87.460s post-commit snapshot age and32.540s remaining freshness. No retry.
+Protected counts, decisions, notification uniqueness and financial/sponsorship/
+allocation canonical digests matched before, immediately after and after observation.
+
+Normal scheduling is restored on independent API18936 (one worker/true);
+web23688 and analytics19720 retained their identities; final general/DB health200.
+The365.939s authenticated observation records all19 samples per endpoint:
+matching13x200/6x503, analytics12x200/7x503; six worker cycles committed, recorded
+acquisition failures/pool timeouts0. Overall PARTIAL; sustained120s freshness FAIL.
+No semantics extension or clean-window resampling. Genuine isolated PostgreSQL
+equivalence remains unverified; Configuration06 backup remains deferred.
+
+Unexpected hosted history drift:83 before/immediately after POST,84 after the
+window; new20261231060331 shared_account_theme_preference, actor unverified.
+This agent performed no migration/DDL/history write; no repair attempted. Treat
+environment isolation as PARTIAL and seek lead review. Exact current criteria,
+all response samples, durations, metrics, digests and limitations:
+docs/testing/CONFIGURATION_08B_HAVEN_EVALUATOR_ACCEPTANCE.md. Previous waiting-
+approval/paused-service notes are historical. No Git writes or Configuration09;
+96/247 acceptance totals unchanged.
+
+
+### Configuration09 upload and resource security —31 December2026
+
+Existing clamd adapter reused, still default-off. Multipart filename/type/content/
+size admission now runs even without scanning; two active upload requests and two
+direct-object verifications, no waiting queues, bounded deadlines and actual-byte
+validation. WebP dimensions and CSV formula-prefix escaping strengthened.
+Backend build0 warnings/errors; UploadScanning55 isolated (including real ASP.NET
+buffer cleanup, fake engine/Storage); SharedAccount50; Python23; frontend typecheck
+pass/lint0 errors5 unchanged-file warnings; live12/12 negative/read-only checks.
+No genuine engine/EICAR or durable quarantine acceptance. No private files sent
+externally. Seven buckets private, shop bucket public, hosted limits/policies
+unchanged. Current machine8072MiB total/941MiB available; installation not safe
+against cited engine guidance. See CONFIGURATION_09_HANDOVER.md,
+CONFIGURATION_09_RESOURCE_CAPACITY.md and CONFIGURATION_09_MALWARE_SCANNING.md
+under docs/security. No status promotion:96 totals23/71/2;247 totals5/2/174/35/31.
+Full requirement bodies preserved. No evaluator/freshness changes or additional
+refresh; backup/global security activations remain deferred. Stop at09.
+
+
+### 2026-12-31 — Configuration09 controlled merge checkpoint
+
+Resolved 27 conflicted files / 51 hunks against both branches and ancestor; preserved marketplace implementations and Configuration01–09 security contracts. Original 96/247 classifications are unchanged. Hosted theme migration 20261231060331 exists but is absent from both inspected branch trees; no history repair performed. See [controlled merge handover](testing/CONFIGURATION_09_MERGE_RESOLUTION.md) for per-file decisions, tests, service observations and limitations. No Git writes or Configuration10 work.

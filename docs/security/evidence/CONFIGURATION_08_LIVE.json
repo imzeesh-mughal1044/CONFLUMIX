@@ -1,0 +1,575 @@
+{
+  "checks": [
+    {
+      "name": "Normal application pilot remains404",
+      "passed": true
+    },
+    {
+      "name": "community real Next login",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "community API expected identity",
+      "passed": true
+    },
+    {
+      "name": "community HttpOnly cookie inaccessible to JavaScript",
+      "passed": true
+    },
+    {
+      "name": "community no browser token persistence",
+      "passed": true
+    },
+    {
+      "name": "community independent tab shares correct pilot identity",
+      "passed": true
+    },
+    {
+      "name": "TROVE seller through actual Next BFF",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Community RELAY through actual Next BFF",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "FORGE publisher through actual Next BFF",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "HAVEN contributor through actual Next BFF",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Shared buyer profile through actual Next BFF",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "professional real Next login",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "professional API expected identity",
+      "passed": true
+    },
+    {
+      "name": "professional HttpOnly cookie inaccessible to JavaScript",
+      "passed": true
+    },
+    {
+      "name": "professional no browser token persistence",
+      "passed": true
+    },
+    {
+      "name": "professional independent tab shares correct pilot identity",
+      "passed": true
+    },
+    {
+      "name": "Professional RELAY through actual Next BFF",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "FORGE solver through actual Next BFF",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "haven real Next login",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "haven API expected identity",
+      "passed": true
+    },
+    {
+      "name": "haven HttpOnly cookie inaccessible to JavaScript",
+      "passed": true
+    },
+    {
+      "name": "haven no browser token persistence",
+      "passed": true
+    },
+    {
+      "name": "haven independent tab shares correct pilot identity",
+      "passed": true
+    },
+    {
+      "name": "HAVEN organization through actual Next BFF",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "HAVEN owner intelligence through actual Next BFF",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "HAVEN owner needs through actual Next BFF",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Concurrent account cache isolation",
+      "passed": true
+    },
+    {
+      "name": "Binary media through bounded BFF",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "HAVEN matching observed without refresh",
+      "passed": false,
+      "status": 503
+    },
+    {
+      "name": "normal identity baseline timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "normal identity BFF timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "normal identity baseline timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "normal identity BFF timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "normal identity baseline timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "normal identity BFF timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "normal identity baseline timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "normal identity BFF timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "normal identity baseline timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "normal identity BFF timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "normal identity baseline timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "normal identity BFF timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "normal identity baseline timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "normal identity BFF timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "normal identity baseline timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "normal identity BFF timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "normal identity baseline timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "normal identity BFF timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "normal identity baseline timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "normal identity BFF timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "normal identity baseline timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "normal identity BFF timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "normal identity baseline timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "normal identity BFF timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "normal identity baseline timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "normal identity BFF timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "normal identity baseline timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "normal identity BFF timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "normal identity baseline timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "normal identity BFF timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "normal identity baseline timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "normal identity BFF timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "normal identity baseline timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "normal identity BFF timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "normal identity baseline timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "normal identity BFF timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "normal identity baseline timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "normal identity BFF timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "normal identity baseline timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "normal identity BFF timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "own profile baseline timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "own profile BFF timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "own profile baseline timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "own profile BFF timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "own profile baseline timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "own profile BFF timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "own profile baseline timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "own profile BFF timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "own profile baseline timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "own profile BFF timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "own profile baseline timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "own profile BFF timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "own profile baseline timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "own profile BFF timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "own profile baseline timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "own profile BFF timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "own profile baseline timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "own profile BFF timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "own profile baseline timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "own profile BFF timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "own profile baseline timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "own profile BFF timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "own profile baseline timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "own profile BFF timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "own profile baseline timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "own profile BFF timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "own profile baseline timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "own profile BFF timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "own profile baseline timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "own profile BFF timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "own profile baseline timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "own profile BFF timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "own profile baseline timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "own profile BFF timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "own profile baseline timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "own profile BFF timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "own profile baseline timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "own profile BFF timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "own profile baseline timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "own profile BFF timing status",
+      "passed": true,
+      "status": 200
+    },
+    {
+      "name": "Real account switching without provider logout",
+      "passed": true
+    },
+    {
+      "name": "Prior independent genuine session remains usable",
+      "passed": true
+    }
+  ],
+  "measurements": {
+    "normal identity": {
+      "direct": {
+        "samples": 20,
+        "medianMs": 131.9701999999961,
+        "p95Ms": 185.7225000000035
+      },
+      "bff": {
+        "samples": 20,
+        "medianMs": 458.05000001192093,
+        "p95Ms": 1078.699999988079
+      },
+      "responseSizesMatch": true,
+      "extraHops": "Browser→Next→API replaces browser→API; one fresh provider getUser on every BFF read; no BFF database pool."
+    },
+    "own profile": {
+      "direct": {
+        "samples": 20,
+        "medianMs": 333.5167499999952,
+        "p95Ms": 770.4418999999907
+      },
+      "bff": {
+        "samples": 20,
+        "medianMs": 698.75,
+        "p95Ms": 1258.800000011921
+      },
+      "responseSizesMatch": true,
+      "extraHops": "Browser→Next→API replaces browser→API; one fresh provider getUser on every BFF read; no BFF database pool."
+    }
+  },
+  "scope": "Actual Next route and approved normal provider sign-ins; genuine GET-only compatibility. No logout/session invalidation, registration/recovery/MFA/upload/payment mutation. No cookies/tokens exported.",
+  "noGenuineLogout": true
+}

@@ -2,8 +2,8 @@
 .haven-studio-content{padding-block:32px 64px;min-width:0}
 .haven-organization-workspace .seller-sidebar__identity{position:relative}
 .haven-studio-close{display:none}
-.haven-organization-workspace .seller-sidebar a:focus-visible,.haven-organization-workspace .seller-sidebar button:focus-visible{outline:3px solid var(--focus-ring);outline-offset:2px}
-.haven-studio-pending{display:flex;align-items:flex-start;gap:10px;padding:10px;min-height:44px;color:var(--metadata-text);font-size:14px}
+.haven-organization-workspace .seller-sidebar a:focus-visible,.haven-organization-workspace .seller-sidebar button:focus-visible{outline:3px solid var(--workspace-nav-focus,var(--brand));outline-offset:2px}
+.haven-studio-pending{display:flex;align-items:flex-start;gap:10px;padding:10px;min-height:44px;color:var(--text-muted);font-size:14px}
 .haven-studio-pending svg{flex-shrink:0;margin-top:2px}
 .haven-studio-pending small{display:block;font-size:11px;margin-top:4px;line-height:1.5;color:var(--text-secondary)}
 .haven-studio-header{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:28px}

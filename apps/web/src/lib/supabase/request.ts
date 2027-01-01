@@ -3,10 +3,17 @@ import { NextResponse, type NextRequest } from "next/server";
 import { requireSupabaseConfig } from "./config";
 import { REMEMBER_ME_COOKIE, REMEMBER_ME_COOKIE_OPTIONS, rememberMeEnabled, sessionCookieOptions } from "./session-persistence";
 
-export function createSupabaseRequestClient(request: NextRequest) {
+export function createSupabaseRequestClient(request: NextRequest, forwardedHeaders?: Headers) {
   const { url, key } = requireSupabaseConfig();
   const remember = rememberMeEnabled(request.cookies.get(REMEMBER_ME_COOKIE)?.value);
-  let response = NextResponse.next({ request });
+  function nextResponse() {
+    if (!forwardedHeaders) return NextResponse.next({ request });
+    // Cookie refresh and CSP forwarding must survive every response rebuild.
+    const cookie = request.headers.get("cookie");
+    if (cookie) forwardedHeaders.set("cookie", cookie); else forwardedHeaders.delete("cookie");
+    return NextResponse.next({ request: { headers: forwardedHeaders } });
+  }
+  let response = nextResponse();
 
   const supabase = createServerClient(url, key, {
     cookies: {
@@ -15,7 +22,7 @@ export function createSupabaseRequestClient(request: NextRequest) {
       },
       setAll(cookiesToSet, headers) {
         cookiesToSet.forEach(({ name, value }) => request.cookies.set(name, value));
-        response = NextResponse.next({ request });
+        response = nextResponse();
         if (remember && cookiesToSet.some((cookie) => cookie.value && !cookie.name.includes("-code-verifier"))) {
           response.cookies.set(REMEMBER_ME_COOKIE, "yes", {
             ...REMEMBER_ME_COOKIE_OPTIONS,

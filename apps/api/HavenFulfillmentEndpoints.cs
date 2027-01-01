@@ -23,7 +23,7 @@ public static partial class HavenContributionEndpoints
     static async Task<IResult> ReadPublicImpact(ConflumixDatabase db,HttpContext http,CancellationToken ct)
     {
         if(db.DataSource is null)return FulfillmentUnavailable();http.Response.Headers.CacheControl="no-store";
-        await using var c=await db.DataSource.OpenConnectionAsync(ct);if(!await FulfillmentReady(c,ct))return FulfillmentUnavailable();
+        await using var c=await db.DataSource.OpenObservedConnectionAsync(ct);if(!await FulfillmentReady(c,ct))return FulfillmentUnavailable();
         await using var q=new NpgsqlCommand("SELECT app.haven_public_impact()::text",c);
         return Results.Ok(JsonSerializer.Deserialize<JsonElement>((string)(await q.ExecuteScalarAsync(ct))!));
     }
@@ -32,7 +32,7 @@ public static partial class HavenContributionEndpoints
         if(!PhysicalWorkspace(workspace))return Results.BadRequest(new{error="Select a physical contributor workspace."});
         var actor=await ContributionActor(user,profiles,ct);if(actor is null)return Results.Unauthorized();
         if(db.DataSource is null)return FulfillmentUnavailable();http.Response.Headers.CacheControl="private,no-store";
-        await using var c=await db.DataSource.OpenConnectionAsync(ct);if(!await FulfillmentReady(c,ct))return FulfillmentUnavailable();
+        await using var c=await db.DataSource.OpenObservedConnectionAsync(ct);if(!await FulfillmentReady(c,ct))return FulfillmentUnavailable();
         await using var tx=await c.BeginTransactionAsync(ct);await Context(c,tx,actor.AccountId,ct);
         var items=new List<JsonElement>();
         await using(var q=new NpgsqlCommand("SELECT value::text FROM app.haven_handover_records(@scope) value",c,tx)){
@@ -46,7 +46,7 @@ public static partial class HavenContributionEndpoints
     {
         if(!PhysicalWorkspace(workspace)||operation is not("start" or "propose" or "confirm" or "ready" or "dispatch" or "receive" or "issue" or "resolve" or "cancel")||input.ValueKind!=JsonValueKind.Object)return Results.BadRequest();
         var actor=await ContributionActor(user,profiles,ct);if(actor is null)return Results.Unauthorized();if(db.DataSource is null)return FulfillmentUnavailable();
-        http.Response.Headers.CacheControl="private,no-store";await using var c=await db.DataSource.OpenConnectionAsync(ct);if(!await FulfillmentReady(c,ct))return FulfillmentUnavailable();
+        http.Response.Headers.CacheControl="private,no-store";await using var c=await db.DataSource.OpenObservedConnectionAsync(ct);if(!await FulfillmentReady(c,ct))return FulfillmentUnavailable();
         await using var tx=await c.BeginTransactionAsync(ct);await Context(c,tx,actor.AccountId,ct);
         try{
             await using var q=new NpgsqlCommand("SELECT app.haven_handover_action(@scope,@id,@operation,@input)::text",c,tx);
@@ -60,7 +60,7 @@ public static partial class HavenContributionEndpoints
     {
         if(!HavenWorkspaceScope.Valid(workspace))return Results.BadRequest();
         var actor=await ContributionActor(user,profiles,ct);if(actor is null)return Results.Unauthorized();if(db.DataSource is null)return FulfillmentUnavailable();
-        http.Response.Headers.CacheControl="private,no-store";await using var c=await db.DataSource.OpenConnectionAsync(ct);if(!await FulfillmentReady(c,ct))return FulfillmentUnavailable();
+        http.Response.Headers.CacheControl="private,no-store";await using var c=await db.DataSource.OpenObservedConnectionAsync(ct);if(!await FulfillmentReady(c,ct))return FulfillmentUnavailable();
         var observations=new List<JsonElement>();await using(var tx=await c.BeginTransactionAsync(System.Data.IsolationLevel.RepeatableRead,ct)){
             await Context(c,tx,actor.AccountId,ct);
             if(ForgeScope(workspace)&&!await ForgeAccess(c,tx,actor.AccountId,workspace,ct))return Results.Forbid();
@@ -68,10 +68,12 @@ public static partial class HavenContributionEndpoints
             await using(var r=await q.ExecuteReaderAsync(ct))while(await r.ReadAsync(ct))observations.Add(JsonSerializer.Deserialize<JsonElement>(r.GetString(0)));
             if(observations.Count>10000)return Results.Problem(statusCode:503,title:"Impact analytics exceeds supported cohort limit");await tx.CommitAsync(ct);
         }
+        // The committed snapshot is materialized; Python must not retain a DB slot.
+        await c.CloseAsync();
         var filters=http.Request.Query.Where(p=>p.Key is "from" or "to" or "needId" or "source" or "category" or "mechanism" or "fulfillment" or "payment").ToDictionary(p=>p.Key,p=>p.Value.ToString());
         if(filters.Values.Any(v=>v.Length>100))return Results.BadRequest();
         if(!Uri.TryCreate(config["Analytics:BaseUrl"],UriKind.Absolute,out var uri))return FulfillmentUnavailable();
-        using var client=clients.CreateClient();client.Timeout=TimeSpan.FromSeconds(15);
+        using var client=clients.CreateClient(ProductionDeployment.AnalyticsClient);client.Timeout=TimeSpan.FromSeconds(15);
         try{using var response=await client.PostAsJsonAsync(new Uri(uri,"/v1/haven/impact-analysis"),new{observations,filters,workspace,asOf=DateTimeOffset.UtcNow},ct);
             if(response.StatusCode==System.Net.HttpStatusCode.UnprocessableEntity)return Results.BadRequest(new{error="Review analytical filters."});
             return response.IsSuccessStatusCode?Results.Ok(await response.Content.ReadFromJsonAsync<JsonElement>(ct)):FulfillmentUnavailable();

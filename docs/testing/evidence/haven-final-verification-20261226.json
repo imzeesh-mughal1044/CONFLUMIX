@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-26",
+  "scope": "Prompt05 HAVEN and final five-phase verification",
+  "python": {
+    "fullPassed": 369,
+    "havenIncludedPassed": 54,
+    "warning": "existing Starlette/httpx deprecation"
+  },
+  "csharp": {
+    "havenNeedRules": 70,
+    "havenContributionRules": 63,
+    "sharedIntelligence": 39,
+    "forgeIntelligence": 28,
+    "relayResale": 19
+  },
+  "build": {
+    "api": "passed; 0 warnings/errors",
+    "typecheck": "passed",
+    "lint": "0 errors, 5 existing warnings",
+    "productionWeb": "passed; 123 static pages; actual exit 0"
+  },
+  "readOnlyIntegration": {
+    "beforePassed": 50,
+    "afterPassed": 60,
+    "stableFieldsIncluded": 10,
+    "csvPrivateKeyPassed": 17,
+    "crossModeGetPassed": 25,
+    "countsOverlap": true
+  },
+  "isolatedRenderer": {
+    "passed": 21,
+    "widths": [
+      1920,
+      1440,
+      1024,
+      768,
+      390
+    ],
+    "genuineOwnerAcceptance": false
+  },
+  "genuineBrowser": {
+    "resource": {
+      "passed": 27,
+      "accounts": "existing ordinary and resource-publisher accounts",
+      "widths": [
+        1920,
+        1440,
+        1024,
+        768,
+        390
+      ],
+      "retriesInFinalRun": 0,
+      "earlierFailedRunsRetained": true
+    },
+    "shared": "two fresh attempts unavailable at login navigation before assertions; 25 independent cross-mode GET assertions passed",
+    "owner": "pending manual sign-in; 0 authenticated assertions"
+  },
+  "hostedRollbackRetest": "failed before assertions during connection TLS/read timeout; no fixture inserted",
+  "capacity": "unresolved: observed PostgreSQL read/connect timeout and pool4 exhaustion; separate from intentional cap2 Retry-After2",
+  "databaseChanges": "none",
+  "gitWrites": false,
+  "deployment": false,
+  "finalAcademicScreenshots": false,
+  "health": {
+    "databaseStatus": 200,
+    "verifiedAt": "2026-12-25T20:12:11.5490965Z",
+    "activeTaskBrowserRunners": 1,
+    "privateAnalyticsWithoutKey": 401,
+    "engagementEnabled": true,
+    "services": [
+      {
+        "port": 3000,
+        "status": 200,
+        "pid": 24332,
+        "parent": 2572,
+        "startedUtc": "2026-12-25T19:38:05.8861545Z"
+      },
+      {
+        "port": 5000,
+        "status": 200,
+        "pid": 28092,
+        "parent": 5392,
+        "startedUtc": "2026-12-25T19:56:39.3403941Z"
+      },
+      {
+        "port": 8000,
+        "status": 200,
+        "pid": 22340,
+        "parent": 12244,
+        "startedUtc": "2026-12-25T19:56:39.6291295Z"
+      }
+    ]
+  },
+  "repositoryChecks": {
+    "relativeLinks": "passed",
+    "changedSourceConflictMarkers": "none",
+    "diffCheck": "passed; CRLF notices only",
+    "preserved28CaseGuide": "unchanged"
+  },
+  "testPortability": "New Python acceptance scripts use CONFLUMIX_DEMO_ROOT or repository sibling configuration; syntax and default path verified after portable-path refinement."
+}

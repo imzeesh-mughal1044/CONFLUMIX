@@ -22,7 +22,7 @@ public static class ReuseSavedEndpoints
     private static async Task<IResult> List(ClaimsPrincipal user,ProfileStore profiles,ConflumixDatabase db,CancellationToken ct)
     {
         var buyer=await Buyer(user,profiles,db,ct);if(buyer.Error is not null)return buyer.Error;
-        await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource!.OpenObservedConnectionAsync(ct);
         await using var command=new NpgsqlCommand("""
             select l.id,si.saved_at,l.title,l.asking_price,l.status,l.availability,
               coalesce(c.name,cc.name,'Uncategorized'),m.id,l.owner_user_id is not null
@@ -45,7 +45,7 @@ public static class ReuseSavedEndpoints
     private static async Task<IResult> Save(Guid id,ClaimsPrincipal user,ProfileStore profiles,ConflumixDatabase db,CancellationToken ct)
     {
         var buyer=await Buyer(user,profiles,db,ct);if(buyer.Error is not null)return buyer.Error;
-        await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource!.OpenObservedConnectionAsync(ct);
         await using var command=new NpgsqlCommand("""
             insert into app.saved_item(user_id,reuse_listing_id)
             select @buyer,l.id from app.reuse_listing l
@@ -64,7 +64,7 @@ public static class ReuseSavedEndpoints
     private static async Task<IResult> Remove(Guid id,ClaimsPrincipal user,ProfileStore profiles,ConflumixDatabase db,CancellationToken ct)
     {
         var buyer=await Buyer(user,profiles,db,ct);if(buyer.Error is not null)return buyer.Error;
-        await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource!.OpenObservedConnectionAsync(ct);
         await using var command=new NpgsqlCommand("delete from app.saved_item where user_id=@buyer and reuse_listing_id=@id",connection);
         command.Parameters.AddWithValue("buyer",buyer.Id!.Value);command.Parameters.AddWithValue("id",id);
         await command.ExecuteNonQueryAsync(ct);return Results.NoContent();

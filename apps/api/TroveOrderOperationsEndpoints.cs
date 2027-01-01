@@ -42,7 +42,7 @@ public static class TroveOrderOperationsEndpoints
         var reason=input.Reason?.Trim();
         if(string.IsNullOrWhiteSpace(reason)||reason.Length>500)
             return Results.BadRequest(new{error="Enter a cancellation reason of at most 500 characters."});
-        await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource!.OpenObservedConnectionAsync(ct);
         await using var tx=await connection.BeginTransactionAsync(ct);
         string before,paymentMethod,paymentState;Guid buyerId,sellerId;decimal amount;
         await using(var read=new NpgsqlCommand("""
@@ -171,7 +171,7 @@ public static class TroveOrderOperationsEndpoints
     {
         var seller=await TroveProductEndpoints.ResolveSeller(principal,profiles,db,ct);
         if(seller.Error is not null)return seller.Error;
-        await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource!.OpenObservedConnectionAsync(ct);
         await using var command=new NpgsqlCommand("""
             SELECT count(*) FILTER(WHERE a.order_id IS NULL),
               count(*) FILTER(WHERE a.order_id IS NULL AND o.status='pending'),
@@ -197,7 +197,7 @@ public static class TroveOrderOperationsEndpoints
     {
         var seller=await TroveProductEndpoints.ResolveSeller(principal,profiles,db,ct);
         if(seller.Error is not null)return seller.Error;
-        await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource!.OpenObservedConnectionAsync(ct);
         await using var tx=await connection.BeginTransactionAsync(ct);
         await using var read=new NpgsqlCommand("""
             SELECT o.status,o.payment_method,o.payment_state,
@@ -241,7 +241,7 @@ public static class TroveOrderOperationsEndpoints
         var method=input.Method?.Trim();var reference=input.Reference?.Trim();
         if(string.IsNullOrWhiteSpace(method)||method.Length>80||string.IsNullOrWhiteSpace(reference)||reference.Length>120)
             return Results.BadRequest(new{error="Provide the offline refund method and a non-sensitive reference."});
-        await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource!.OpenObservedConnectionAsync(ct);
         await using var tx=await connection.BeginTransactionAsync(ct);
         await using var cmd=new NpgsqlCommand("""
             UPDATE app.trove_refund_resolution f SET state='offline_recorded',recorded_by=@actor,

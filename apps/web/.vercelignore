@@ -1,0 +1,16 @@
+.env
+.env.*
+.tmp
+tmp
+.next
+node_modules
+*.log
+*.tsbuildinfo
+**/*credentials*.json
+**/*.pem
+**/*.key
+**/*.pfx
+**/*.har
+**/storage-state*.json
+**/playwright-report
+**/test-results

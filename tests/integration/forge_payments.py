@@ -28,7 +28,7 @@ class TestClient(Client):
         try:return super().api(*args,**kwargs)
         except ApiError as error:return error.status,error.body,{}
 
-base=load_env(str(demo/".env"));other=json.loads((demo/"relay/credentials.local.json").read_text())
+base=load_env(str(demo/".env"));other=__import__("conflumix_demo").load_demo_credentials("professional")
 a=TestClient(base,min_interval=.2).login();b=TestClient({**base,**other},min_interval=.2).login()
 manifest=Path('.tmp/forge-manual-acceptance.json');record=json.loads(manifest.read_text());task=record['taskId']
 path=f'/api/tasks/{task}/payment'

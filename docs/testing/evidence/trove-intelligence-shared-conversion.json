@@ -1,0 +1,42 @@
+{
+  "checks": [
+    {
+      "name": "Shared activity comparison rendered",
+      "pass": true
+    },
+    {
+      "name": "No sequential funnel claim",
+      "pass": true
+    },
+    {
+      "name": "All independent stage labels present",
+      "pass": true
+    },
+    {
+      "name": "Shared conversion layout 1920",
+      "pass": true
+    },
+    {
+      "name": "Shared conversion layout 1440",
+      "pass": true
+    },
+    {
+      "name": "Shared conversion layout 1024",
+      "pass": true
+    },
+    {
+      "name": "Shared conversion layout 768",
+      "pass": true
+    },
+    {
+      "name": "Shared conversion layout 390",
+      "pass": true
+    },
+    {
+      "name": "Shared conversion runtime clean",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "errors": []
+}

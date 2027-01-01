@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import "./globals.css";
 import "./public.css";
 import "./forge.css";
+import "@/components/system/workspace-navigation.css";
+import {EngagementObserver} from "@/components/system/engagement-observer";
 import {FeedbackProvider} from "@/components/system/feedback-provider";
 import {GeographicUrlObserver} from "@/components/system/geographic-url-observer";
 import {ThemeProvider} from "@/components/system/theme-provider";
@@ -16,11 +19,12 @@ export const metadata: Metadata = {
 };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  const theme = await readServerTheme();
+  // A request-specific CSP nonce requires request-time rendering. Static assets
+  // and optimized public images retain their independent bounded HTTP caching.
+  if (process.env.NODE_ENV === "production") await headers();
   return (
-    <html lang="en" data-theme={theme.preference === "dark" ? "dark" : "light"} suppressHydrationWarning>
-      <head><script dangerouslySetInnerHTML={{__html: themeBootstrap(theme.preference)}}/></head>
-      <body><ThemeProvider initialPreference={theme.preference} initialAccountId={theme.accountId}><FeedbackProvider><GeographicUrlObserver/>{children}</FeedbackProvider></ThemeProvider></body>
+    <html lang="en">
+      <body><FeedbackProvider><GeographicUrlObserver/><EngagementObserver/>{children}</FeedbackProvider></body>
     </html>
   );
 }

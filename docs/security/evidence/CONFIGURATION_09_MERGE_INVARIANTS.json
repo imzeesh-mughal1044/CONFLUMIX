@@ -1,0 +1,30 @@
+{
+  "initialConflictedFiles": 27,
+  "resolvedHunks": 51,
+  "markerFindings": [],
+  "sourceInvariants": {
+    "oneWorkerRegistration": true,
+    "oneConcreteScannerRegistration": true,
+    "oneScannerInterfaceRegistration": true,
+    "oneUploadMiddleware": true,
+    "oneRevocationMiddleware": true,
+    "oneManualRefreshHandler": true,
+    "middlewareOrder": true,
+    "defaultOnScheduler": true,
+    "exactFreshness": true,
+    "pilotDefaultOff": true,
+    "scanningDefaultOff": true,
+    "revocationDefaultOff": true
+  },
+  "securityControls": 247,
+  "fullBodiesAndStatusesMatchBothStages": true,
+  "securityStatusCounts": {
+    "PARTIALLY IMPLEMENTED": 174,
+    "COMPLETE AND VERIFIED": 5,
+    "NOT APPLICABLE \u2014 JUSTIFIED": 31,
+    "BLOCKED \u2014 EXTERNAL DEPENDENCY": 31,
+    "BLOCKED \u2014 APPROVAL REQUIRED": 4,
+    "IMPLEMENTED BUT UNVERIFIED": 2
+  },
+  "indexStillUnmerged": 27
+}

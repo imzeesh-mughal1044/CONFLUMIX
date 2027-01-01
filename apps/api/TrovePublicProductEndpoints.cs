@@ -18,7 +18,7 @@ public static class TrovePublicProductEndpoints
     private static async Task<IResult> StoreRating(Guid storeId,ConflumixDatabase db,CancellationToken ct)
     {
         if(db.DataSource is null)return Results.StatusCode(503);
-        await using var connection=await db.DataSource.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource.OpenObservedConnectionAsync(ct);
         await using var command=new NpgsqlCommand("""
             SELECT count(r.id)::bigint,round(avg(r.rating)::numeric,1)
             FROM app.store s LEFT JOIN app.product_listing p ON p.store_id=s.id
@@ -34,7 +34,7 @@ public static class TrovePublicProductEndpoints
     private static async Task<IResult> List(ConflumixDatabase db, Guid? storeId, CancellationToken ct)
     {
         if (db.DataSource is null) return Results.Problem(statusCode: 503);
-        await using var connection = await db.DataSource.OpenConnectionAsync(ct);
+        await using var connection = await db.DataSource.OpenObservedConnectionAsync(ct);
         await using var command = connection.CreateCommand();
         command.CommandText = """
             select p.id,p.store_id,p.section_id,p.title,p.description,coalesce(offer.price,p.price),
@@ -81,7 +81,7 @@ public static class TrovePublicProductEndpoints
     private static async Task<IResult> Get(Guid id, ConflumixDatabase db, CancellationToken ct)
     {
         if (db.DataSource is null) return Results.Problem(statusCode: 503);
-        await using var connection = await db.DataSource.OpenConnectionAsync(ct);
+        await using var connection = await db.DataSource.OpenObservedConnectionAsync(ct);
         await using var command = connection.CreateCommand();
         command.CommandText = """
             select p.id,p.store_id,p.section_id,p.title,p.description,coalesce(offer.price,p.price),
@@ -160,7 +160,8 @@ public static class TrovePublicProductEndpoints
         IHttpClientFactory clients, HttpContext context, CancellationToken ct)
     {
         if (db.DataSource is null) return Results.Problem(statusCode:503);
-        await using var connection=await db.DataSource.OpenConnectionAsync(ct);
+        string path,mime;
+        await using (var connection=await db.DataSource.OpenObservedConnectionAsync(ct)) {
         await using var command=connection.CreateCommand();
         command.CommandText="""
             select a.object_path,a.mime_type from app.product_media m
@@ -173,7 +174,8 @@ public static class TrovePublicProductEndpoints
         command.Parameters.AddWithValue("id",id);command.Parameters.AddWithValue("media",mediaId);
         await using var reader=await command.ExecuteReaderAsync(ct);
         if(!await reader.ReadAsync(ct))return Results.NotFound();
-        var path=reader.GetString(0);var mime=reader.GetString(1);
+        path=reader.GetString(0);mime=reader.GetString(1);
+        } // Release the reader/connection before awaiting remote Storage bytes.
         if(!SellerDocumentVerifier.ValidObjectPath(path)||mime is not ("image/jpeg" or "image/png" or "image/webp"))return Results.NotFound();
         var key=config.GetSection(SupabaseOptions.SectionName).Get<SupabaseOptions>()?.SecretKey;
         var url=config["Supabase:Url"];

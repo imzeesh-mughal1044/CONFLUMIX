@@ -1,12 +1,13 @@
 using System.Net.Http.Headers;
 using System.Text.RegularExpressions;
+using Microsoft.Extensions.Configuration;
 
 namespace Conflumix.Api;
 
 public sealed record VerifiedSellerDocument(string ObjectPath, string MimeType, long ByteSize);
 
 // Uses the caller's validated JWT and the publishable project key. No service key is used.
-public sealed class SellerDocumentVerifier(HttpClient http, IConfiguration configuration)
+public sealed class SellerDocumentVerifier(HttpClient http, IConfiguration configuration, IUploadMalwareScanner? scanner = null)
 {
     private const long MaximumBytes = 5 * 1024 * 1024;
     private static readonly Regex ObjectPathPattern = new(
@@ -36,7 +37,20 @@ public sealed class SellerDocumentVerifier(HttpClient http, IConfiguration confi
         Guid authUserId, string objectPath, string accessToken, CancellationToken cancellationToken)
         => await VerifyObjectAsync(authUserId, objectPath, accessToken, "product-media", false, cancellationToken, true);
 
+    private static readonly SemaphoreSlim VerificationAdmission = new(2, 2);
     private async Task<VerifiedSellerDocument?> VerifyObjectAsync(
+        Guid authUserId, string objectPath, string accessToken, string bucket, bool publicObject,
+        CancellationToken cancellationToken, bool allowVideo = false)
+    {
+        if (!await VerificationAdmission.WaitAsync(0, cancellationToken)) return null;
+        using var deadline = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
+        deadline.CancelAfter(TimeSpan.FromSeconds(30));
+        try { return await VerifyObjectCore(authUserId, objectPath, accessToken, bucket, publicObject, deadline.Token, allowVideo); }
+        catch (OperationCanceledException) when (!cancellationToken.IsCancellationRequested) { return null; }
+        finally { VerificationAdmission.Release(); }
+    }
+
+    private async Task<VerifiedSellerDocument?> VerifyObjectCore(
         Guid authUserId, string objectPath, string accessToken, string bucket, bool publicObject,
         CancellationToken cancellationToken, bool allowVideo = false)
     {
@@ -69,43 +83,17 @@ public sealed class SellerDocumentVerifier(HttpClient http, IConfiguration confi
         if (mime != expectedMime || length is <= 0 or > MaximumBytes) return null;
 
         await using var stream = await response.Content.ReadAsStreamAsync(cancellationToken);
-        var header = new byte[12];
-        var read = 0;
-        while (read < header.Length)
-        {
-            var count = await stream.ReadAsync(header.AsMemory(read), cancellationToken);
-            if (count == 0) break;
-            read += count;
+        var bytes = await UploadFileRules.ReadBoundedAsync(stream, cancellationToken);
+        if (bytes is null || (length is long declared && bytes.Length != declared)) return null;
+        if (expectedMime == "video/mp4") {
+            // Bounded container identification only; no video decoding or malware claim.
+            if (bytes.Length < 12 || !bytes.AsSpan(4, 4).SequenceEqual("ftyp"u8)) return null;
+        } else if (!UploadFileRules.ValidContent(bytes, expectedMime)) return null;
+        var malware = scanner ?? new UploadMalwareScanner(configuration);
+        if (malware.Enabled) {
+            await using var pending = new MemoryStream(bytes, writable: false);
+            if (await malware.ScanAsync(pending, cancellationToken) != MalwareVerdict.Clean) return null;
         }
-        if (expectedMime == "video/mp4"
-            ? read < 12 || !header.AsSpan(4, 4).SequenceEqual("ftyp"u8)
-            : !HasImageSignature(expectedMime, header.AsSpan(0, read))) return null;
-
-        long byteSize;
-        if (length is long knownLength)
-        {
-            byteSize = knownLength;
-        }
-        else
-        {
-            byteSize = read;
-            var buffer = new byte[16384];
-            int count;
-            while ((count = await stream.ReadAsync(buffer, cancellationToken)) > 0)
-            {
-                byteSize += count;
-                if (byteSize > MaximumBytes) return null;
-            }
-        }
-        return byteSize > 0 ? new VerifiedSellerDocument(objectPath, expectedMime, byteSize) : null;
+        return new VerifiedSellerDocument(objectPath, expectedMime, bytes.Length);
     }
-
-    private static bool HasImageSignature(string mime, ReadOnlySpan<byte> header) => mime switch
-    {
-        "image/jpeg" => header.Length >= 3 && header[0] == 0xff && header[1] == 0xd8 && header[2] == 0xff,
-        "image/png" => header.Length >= 8 && header[..8].SequenceEqual(new byte[] { 137, 80, 78, 71, 13, 10, 26, 10 }),
-        "image/webp" => header.Length >= 12 &&
-                        header[..4].SequenceEqual("RIFF"u8) && header.Slice(8, 4).SequenceEqual("WEBP"u8),
-        _ => false,
-    };
 }

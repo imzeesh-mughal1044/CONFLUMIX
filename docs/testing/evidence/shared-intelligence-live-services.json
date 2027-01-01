@@ -1,0 +1,70 @@
+{
+  "CheckedUtc": "2026-12-24T18:54:17.4818617Z",
+  "Health": [
+    {
+      "Name": "web",
+      "Url": "http://localhost:3000/",
+      "Status": 200,
+      "Body": "HTML"
+    },
+    {
+      "Name": "api",
+      "Url": "http://localhost:5000/health",
+      "Status": 200,
+      "Body": {
+        "status": "ok"
+      }
+    },
+    {
+      "Name": "database",
+      "Url": "http://localhost:5000/health/db",
+      "Status": 200,
+      "Body": {
+        "status": "ok",
+        "database": true
+      }
+    },
+    {
+      "Name": "analytics",
+      "Url": "http://127.0.0.1:8000/health",
+      "Status": 200,
+      "Body": {
+        "status": "ok"
+      }
+    },
+    {
+      "Name": "tracking",
+      "Url": "http://localhost:5000/api/intelligence/engagement/config",
+      "Status": 200,
+      "Body": {
+        "enabled": true,
+        "batchSize": 24,
+        "visibilityRatio": 0.5,
+        "visibilityMilliseconds": 1000,
+        "deduplicationSeconds": 1800
+      }
+    }
+  ],
+  "Listeners": [
+    {
+      "Port": 5000,
+      "Pid": 29064,
+      "Process": "dotnet.exe",
+      "TaskOwned": true
+    },
+    {
+      "Port": 3000,
+      "Pid": 13928,
+      "Process": "node.exe",
+      "TaskOwned": true
+    },
+    {
+      "Port": 8000,
+      "Pid": 19276,
+      "Process": "python.exe",
+      "TaskOwned": true
+    }
+  ],
+  "LeftRunningForLead": true,
+  "ApiRestarted": true
+}

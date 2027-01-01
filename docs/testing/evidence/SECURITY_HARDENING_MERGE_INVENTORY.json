@@ -1,0 +1,526 @@
+{
+  "conflicted_files": 26,
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "versions": {
+        "1": {
+          "present": true,
+          "sha256": "e0ab38217d089956bf07170d02fb769230b4b84c4e268e1d52fc2c1471eb3636",
+          "lines": 355
+        },
+        "2": {
+          "present": true,
+          "sha256": "14d09be7fbacc29a2928d89461358322c43b264be7942ff2fab7218448205f9c",
+          "lines": 395
+        },
+        "3": {
+          "present": true,
+          "sha256": "4fbf872cec6493057b60f745b78ce625add6a30b1aaccc821e9b57101c07bcb1",
+          "lines": 359
+        }
+      }
+    },
+    {
+      "path": "apps/api/ForgeIntelligenceEndpoints.cs",
+      "versions": {
+        "1": {
+          "present": false,
+          "sha256": null,
+          "lines": 0
+        },
+        "2": {
+          "present": true,
+          "sha256": "ea22c71cad1093c4934764bdce02a2de6c042589178f10435a43b0a3efa4b059",
+          "lines": 146
+        },
+        "3": {
+          "present": true,
+          "sha256": "6ec95d2778d73fffac7fc6c33c3ef59bf562372837a6c4d367707117c85a7e67",
+          "lines": 146
+        }
+      }
+    },
+    {
+      "path": "apps/api/HavenIntelligenceEndpoints.cs",
+      "versions": {
+        "1": {
+          "present": false,
+          "sha256": null,
+          "lines": 0
+        },
+        "2": {
+          "present": true,
+          "sha256": "68fb528c39f09099ef10708c932793030b1799aa1114d2feb1175762f3dbefa5",
+          "lines": 133
+        },
+        "3": {
+          "present": true,
+          "sha256": "bacd581afe828ebcc97fbe5cac8fa6dc2fdd5b135b61e648050dfbb73fd13a81",
+          "lines": 133
+        }
+      }
+    },
+    {
+      "path": "apps/api/TaskPublisherEndpoints.cs",
+      "versions": {
+        "1": {
+          "present": true,
+          "sha256": "463db4f97dd1539106f81d8f3bf81ab3e5dd084602cab589d20286715bf26cc0",
+          "lines": 104
+        },
+        "2": {
+          "present": true,
+          "sha256": "ea281fb7bc5b83d53ccbf328e1b9df5e7b376a777e07be01f9629434ba774b16",
+          "lines": 105
+        },
+        "3": {
+          "present": true,
+          "sha256": "93f2f03076544610215edeb589790a4e98dd01cb38bfc9ef5bbe466c949cf4f6",
+          "lines": 105
+        }
+      }
+    },
+    {
+      "path": "apps/web/src/components/donations/contributor-workspace.tsx",
+      "versions": {
+        "1": {
+          "present": true,
+          "sha256": "af30cf2f6b199ec9a9f25ad4dd2bc59d11b44d2d5782bc91096c448d00933988",
+          "lines": 31
+        },
+        "2": {
+          "present": true,
+          "sha256": "9fe5f60faa2df4bfa04fd4298d574a604530ce0a4bf2cc9204a73b96d44a99ee",
+          "lines": 41
+        },
+        "3": {
+          "present": true,
+          "sha256": "cfedb438a45ad65cdfba63440e67c25e39be7dd52ef0ed59600e5dba1e55c46d",
+          "lines": 35
+        }
+      }
+    },
+    {
+      "path": "apps/web/src/components/donations/haven-intelligence.tsx",
+      "versions": {
+        "1": {
+          "present": false,
+          "sha256": null,
+          "lines": 0
+        },
+        "2": {
+          "present": true,
+          "sha256": "9fec4aa4994e70020b6ee5f6a2dbfb90420f8d6b730b62b1dc52821f8b08a468",
+          "lines": 83
+        },
+        "3": {
+          "present": true,
+          "sha256": "08bddd2543ac40490d18f836f622c126f16b1b37312f0920bd93dd494d86fa1c",
+          "lines": 82
+        }
+      }
+    },
+    {
+      "path": "apps/web/src/components/donations/organization-shell.tsx",
+      "versions": {
+        "1": {
+          "present": true,
+          "sha256": "4338fd07ab42b233779229bf83072d2ae3ebd0f5454e6d7f4a97163bff796864",
+          "lines": 89
+        },
+        "2": {
+          "present": true,
+          "sha256": "09d3984e02ec1c437791889d18301ed10ec7bd7bf3f431fbd5cd068a14e8fa51",
+          "lines": 96
+        },
+        "3": {
+          "present": true,
+          "sha256": "779c8987fef5347ccac548cd83307e7ccf3ff0979707b50567ab8d2fa292ae47",
+          "lines": 95
+        }
+      }
+    },
+    {
+      "path": "apps/web/src/components/donations/organization-studio.tsx",
+      "versions": {
+        "1": {
+          "present": true,
+          "sha256": "b2b85fb3a44a83f9691aa6635f7fd7d374449588b55eefa5ddbe674e1a56330b",
+          "lines": 59
+        },
+        "2": {
+          "present": true,
+          "sha256": "3d8e36598320f6c61150722077a29f6d4bff4c0abafa965e8d1883eb499150e9",
+          "lines": 65
+        },
+        "3": {
+          "present": true,
+          "sha256": "a3e68c9c80ae14bbeea6368c227364331c471c369ef19478542abf23849c97c5",
+          "lines": 60
+        }
+      }
+    },
+    {
+      "path": "apps/web/src/components/tasks/forge-intelligence-page.tsx",
+      "versions": {
+        "1": {
+          "present": false,
+          "sha256": null,
+          "lines": 0
+        },
+        "2": {
+          "present": true,
+          "sha256": "1ed406aef1d6f07b4d190e4324b241d6bef8751d742c0df69935da770e7da61d",
+          "lines": 104
+        },
+        "3": {
+          "present": true,
+          "sha256": "89f8e60405d702eccd1eeee7871538e02f3d0ee35ea51a849a71989d77055a18",
+          "lines": 103
+        }
+      }
+    },
+    {
+      "path": "apps/web/src/components/tasks/forge-workspace.tsx",
+      "versions": {
+        "1": {
+          "present": true,
+          "sha256": "ab9f6bd5e2e097a9e283d9e5da5e893628fed9b621e896325e43b22ac5347226",
+          "lines": 28
+        },
+        "2": {
+          "present": true,
+          "sha256": "339ddc6cbc8743d8e24c364c2d034b6b2fb6b4dbbbbcc89a9f04f12a494baba5",
+          "lines": 39
+        },
+        "3": {
+          "present": true,
+          "sha256": "39f06111d9fbce4a7e9f99adf2640d5d1cb6c22b6252332c6bff3ce956391beb",
+          "lines": 35
+        }
+      }
+    },
+    {
+      "path": "docs/CONFLUMIX_SECURITY.md",
+      "versions": {
+        "1": {
+          "present": true,
+          "sha256": "b529796f73630f9cfbfdb5b223588ff53fc7e9d694f4da599189f8157b4bfe30",
+          "lines": 1961
+        },
+        "2": {
+          "present": true,
+          "sha256": "b1f73d2d0f10029d2f168ca2a39eb8febd2f4da93fbf632e42ff5c777c092bff",
+          "lines": 2054
+        },
+        "3": {
+          "present": true,
+          "sha256": "d3e81638380a14f55bfe7950458fd38217aa63837d7ae1bf953f99e559a0de63",
+          "lines": 1985
+        }
+      }
+    },
+    {
+      "path": "docs/DEVELOPMENT.md",
+      "versions": {
+        "1": {
+          "present": true,
+          "sha256": "8d813cb30db3b8f9deb653c8801b1b884469d66babba0a2a9f8c5224e6c6d02b",
+          "lines": 425
+        },
+        "2": {
+          "present": true,
+          "sha256": "4466f37a1de491708db0388e9f753ddd08e051072b38902ff3878ada8eedbb52",
+          "lines": 437
+        },
+        "3": {
+          "present": true,
+          "sha256": "a7370352a28901a59c83496a85d8f1e4b9b6561fe859e444003a5f57f466d605",
+          "lines": 430
+        }
+      }
+    },
+    {
+      "path": "docs/backend-flow.md",
+      "versions": {
+        "1": {
+          "present": true,
+          "sha256": "50f59284ae42d23dd9aff2ba5c078d11cde2bbfc3d73ba6839eabe647b7fe990",
+          "lines": 618
+        },
+        "2": {
+          "present": true,
+          "sha256": "43f2dfe93ca0522bb256a993bf0858dc786dcff6f540234906c9e0c396ac7f75",
+          "lines": 711
+        },
+        "3": {
+          "present": true,
+          "sha256": "94c3a2aff98eeebf20ecb4963f5a2f5ddeb9370b17ee4abaabadc4e4d19db7ee",
+          "lines": 642
+        }
+      }
+    },
+    {
+      "path": "docs/data-science/IMPLEMENTATION_CHECKLIST.md",
+      "versions": {
+        "1": {
+          "present": true,
+          "sha256": "76c50011f74d7e49aee5f1db57f20389fb2f3d2adb9188c3f682510fef66ee94",
+          "lines": 551
+        },
+        "2": {
+          "present": true,
+          "sha256": "fb5f600b2e8fbbcda6f94be41680d5a129367bbb0f6241c52555865db89759ef",
+          "lines": 670
+        },
+        "3": {
+          "present": true,
+          "sha256": "8e1c334fd47a67c37f493e20cbde11c1adf71d3bc92f61861b7fd470c738a375",
+          "lines": 604
+        }
+      }
+    },
+    {
+      "path": "docs/data-science/MARKETPLACE_INTELLIGENCE_INTEGRATION_CONTRACTS.md",
+      "versions": {
+        "1": {
+          "present": true,
+          "sha256": "d67b1a11aa342d6bf329f159ff0c5ed6958bf73eb66c2fabf9b6ebb56d33dcd9",
+          "lines": 91
+        },
+        "2": {
+          "present": true,
+          "sha256": "d63a42992fb02bec1b06dea432b1b1b2e9acce9ce663bc68cec68cdcc37f11d7",
+          "lines": 128
+        },
+        "3": {
+          "present": true,
+          "sha256": "634b6954fe73b72fee5d7a97bde70c60dcbfd14b52fe8ad172e925faa99c1381",
+          "lines": 112
+        }
+      }
+    },
+    {
+      "path": "docs/data-science/STATISTICAL_METHODOLOGY.md",
+      "versions": {
+        "1": {
+          "present": true,
+          "sha256": "a839bb108b265965e63ef058524d7ce38e38b900400ff66eaafe4dcc3dcec7ff",
+          "lines": 54
+        },
+        "2": {
+          "present": true,
+          "sha256": "2145a815e132c36a2074b24e4beb89bbf0b8ebcee75fa86b8f81f469175558d9",
+          "lines": 73
+        },
+        "3": {
+          "present": true,
+          "sha256": "b936e5b1ed6c2d6f3cc61530a997b9004b4ffa2d3b5b981e42b18f2287e9bf89",
+          "lines": 68
+        }
+      }
+    },
+    {
+      "path": "docs/database/INDEXING_AND_PERFORMANCE.md",
+      "versions": {
+        "1": {
+          "present": true,
+          "sha256": "af54bca8349cf4bbb6157feaf5b10294bb4e4b625f7a4039a1f9a5e25f090cf1",
+          "lines": 281
+        },
+        "2": {
+          "present": true,
+          "sha256": "2d6e4b0b06b178bd4ab82c9f738dbe24982bf10bba717b8d80082bc4d4104cb2",
+          "lines": 303
+        },
+        "3": {
+          "present": true,
+          "sha256": "b8b1ee8a0089ef309f20d9b5e0238cbe2603469ec21fab23ecd3320500aecdd1",
+          "lines": 285
+        }
+      }
+    },
+    {
+      "path": "docs/dsa/IMPLEMENTATION_CHECKLIST.md",
+      "versions": {
+        "1": {
+          "present": true,
+          "sha256": "62de192557fbe3841c516dd147a3203451df38b5e99fb898ffe8062227341924",
+          "lines": 213
+        },
+        "2": {
+          "present": true,
+          "sha256": "5f0c1e117090452d4f29bc8f931078e8c00ceece1b9aba14e5b0e3192cc8b874",
+          "lines": 249
+        },
+        "3": {
+          "present": true,
+          "sha256": "511cbbf3cd3fe3541e66edd3a381bf15ce26744949558b16cec4689462002af6",
+          "lines": 228
+        }
+      }
+    },
+    {
+      "path": "docs/frontend-flow.md",
+      "versions": {
+        "1": {
+          "present": true,
+          "sha256": "1d7d6e0eb4213cbd40ee6fb626e52acf0ab1fd1f9049b8a293c9406a8c019105",
+          "lines": 729
+        },
+        "2": {
+          "present": true,
+          "sha256": "2248b65fc28b5c54cfcb180281641787a2fedb9bd9febb311398acb5d7a125c8",
+          "lines": 834
+        },
+        "3": {
+          "present": true,
+          "sha256": "90ac96887fcb9cb270d14aea77034fa7aed83ff2281b0a891a98d4cd9f648278",
+          "lines": 767
+        }
+      }
+    },
+    {
+      "path": "docs/requirements/PRD.md",
+      "versions": {
+        "1": {
+          "present": true,
+          "sha256": "5aa6827bbb243f780e20bc08368221b95419694bc86da8ed72ffad617271389c",
+          "lines": 1623
+        },
+        "2": {
+          "present": true,
+          "sha256": "fd8575d86a8603cc51f72558fb7e37148a372acf62f3a84e349408e8f9f090c9",
+          "lines": 1637
+        },
+        "3": {
+          "present": true,
+          "sha256": "9927223ca7342f2b146eec5ca70a990c73faddac33a5ed680ecdf994a6733500",
+          "lines": 1623
+        }
+      }
+    },
+    {
+      "path": "docs/security/SECURITY_IMPLEMENTATION_TRACKER.md",
+      "versions": {
+        "1": {
+          "present": true,
+          "sha256": "7af45b07f3db9aaf44a2d08cbbca3a42db57e5163c7b22c89af5a58c7dfc6fda",
+          "lines": 590
+        },
+        "2": {
+          "present": true,
+          "sha256": "eba2cd9101ffc10ffac8b32240d722ec6fd711287224dcdc5cb96b7c9b45dc6c",
+          "lines": 660
+        },
+        "3": {
+          "present": true,
+          "sha256": "16f402b525721338da5529f3dc2faae869b0017302281a61f5e0cf3e53bfec4a",
+          "lines": 611
+        }
+      }
+    },
+    {
+      "path": "docs/structure.md",
+      "versions": {
+        "1": {
+          "present": true,
+          "sha256": "ccdf800ccc5ed981faca721d8e175c3a1fd663bf875d5582a9e36acfbbc60a6c",
+          "lines": 623
+        },
+        "2": {
+          "present": true,
+          "sha256": "c9e26cd94b57344a352c68dfad49a8a0fb00dd33eac6386338fa4e5e902a1e5d",
+          "lines": 723
+        },
+        "3": {
+          "present": true,
+          "sha256": "d41f7d7949db99d6d4438769a310083be8d23f7ecba2cd824531a86eee5850f2",
+          "lines": 659
+        }
+      }
+    },
+    {
+      "path": "tests/backend/forge_intelligence_readonly.py",
+      "versions": {
+        "1": {
+          "present": false,
+          "sha256": null,
+          "lines": 0
+        },
+        "2": {
+          "present": true,
+          "sha256": "af268b3cf3d7084ca2bf7229f8f4926ea91ccd0e31197aa23d0dcf58a1ec2cdd",
+          "lines": 89
+        },
+        "3": {
+          "present": true,
+          "sha256": "52a1d1389af047ab046299005a9af0905d283d9037c89e98e6b34cd7475c0731",
+          "lines": 89
+        }
+      }
+    },
+    {
+      "path": "tests/backend/forge_shared_regression.py",
+      "versions": {
+        "1": {
+          "present": false,
+          "sha256": null,
+          "lines": 0
+        },
+        "2": {
+          "present": true,
+          "sha256": "a006450b44c9787af3c9a29aab5edef17d44ac3cdf415c23d7ca23028aa4ebff",
+          "lines": 50
+        },
+        "3": {
+          "present": true,
+          "sha256": "e09d66228d73698c246a6f101438379c8fd65dc5cbf35596e5fe022ec0c57194",
+          "lines": 50
+        }
+      }
+    },
+    {
+      "path": "tests/backend/haven_intelligence_readonly.py",
+      "versions": {
+        "1": {
+          "present": false,
+          "sha256": null,
+          "lines": 0
+        },
+        "2": {
+          "present": true,
+          "sha256": "47a64c0d7fed4f2dd49e087c48924b900f3931295f7a272ae3016120c71b95f3",
+          "lines": 70
+        },
+        "3": {
+          "present": true,
+          "sha256": "3ed8708c0af3892b71df76390ee8d9022cc99ea3733ce4363a9b91f52420e883",
+          "lines": 70
+        }
+      }
+    },
+    {
+      "path": "workflow.md",
+      "versions": {
+        "1": {
+          "present": true,
+          "sha256": "9b7c62d141931c1dc072e6e58cd8462b3057bdaad6be0b7c0e7885d0a500aee0",
+          "lines": 1252
+        },
+        "2": {
+          "present": true,
+          "sha256": "573e09de005ea240775e761ce890b1971506af006c5309995be96591c4e49b35",
+          "lines": 1453
+        },
+        "3": {
+          "present": true,
+          "sha256": "61504be8dc8ae240b763d35f765c3703191a1a801e68258bf8a100521faa5284",
+          "lines": 1343
+        }
+      }
+    }
+  ],
+  "git_index_modified": false
+}

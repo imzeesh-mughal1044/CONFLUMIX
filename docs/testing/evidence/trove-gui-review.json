@@ -1,0 +1,37 @@
+{
+  "checks": [
+    {
+      "name": "Audience overflow 1440",
+      "pass": true
+    },
+    {
+      "name": "Audience overflow 768",
+      "pass": true
+    },
+    {
+      "name": "Audience overflow 390",
+      "pass": true
+    },
+    {
+      "name": "Filters initially collapsed",
+      "pass": true
+    },
+    {
+      "name": "Keyboard opens filters",
+      "pass": true
+    },
+    {
+      "name": "Reporting period visible",
+      "pass": true
+    },
+    {
+      "name": "Metric disclosure",
+      "pass": true
+    },
+    {
+      "name": "URL section navigation",
+      "pass": true
+    }
+  ],
+  "errors": []
+}

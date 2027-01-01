@@ -1,0 +1,309 @@
+{
+  "checks": [
+    {
+      "name": "anonymous TROVE authoritative persisted identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "anonymous TROVE browser impression/click/detail persisted",
+      "passed": true,
+      "detail": {
+        "owned": false,
+        "count": 3,
+        "types": [
+          "impression",
+          "listing_click",
+          "detail_view"
+        ]
+      }
+    },
+    {
+      "name": "anonymous RELAY Professional authoritative persisted identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "anonymous RELAY Professional browser impression/click/detail persisted",
+      "passed": true,
+      "detail": {
+        "owned": false,
+        "count": 3,
+        "types": [
+          "impression",
+          "listing_click",
+          "detail_view"
+        ]
+      }
+    },
+    {
+      "name": "anonymous RELAY Community authoritative persisted identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "anonymous RELAY Community browser impression/click/detail persisted",
+      "passed": true,
+      "detail": {
+        "owned": false,
+        "count": 3,
+        "types": [
+          "impression",
+          "detail_view",
+          "listing_click"
+        ]
+      }
+    },
+    {
+      "name": "anonymous FORGE authoritative persisted identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "anonymous FORGE browser impression/click/detail persisted",
+      "passed": true,
+      "detail": {
+        "owned": false,
+        "count": 3,
+        "types": [
+          "listing_click",
+          "impression",
+          "detail_view"
+        ]
+      }
+    },
+    {
+      "name": "anonymous HAVEN needs authoritative persisted identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "anonymous HAVEN needs browser impression/click/detail persisted",
+      "passed": true,
+      "detail": {
+        "owned": false,
+        "count": 3,
+        "types": [
+          "listing_click",
+          "detail_view",
+          "impression"
+        ]
+      }
+    },
+    {
+      "name": "anonymous HAVEN resources authoritative persisted identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "anonymous HAVEN resources browser impression/click/detail persisted",
+      "passed": true,
+      "detail": {
+        "owned": false,
+        "count": 3,
+        "types": [
+          "impression",
+          "listing_click",
+          "detail_view"
+        ]
+      }
+    },
+    {
+      "name": "owner TROVE authoritative persisted identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "owner TROVE owner self-visits excluded",
+      "passed": true,
+      "detail": {
+        "owned": true,
+        "count": 0,
+        "types": []
+      }
+    },
+    {
+      "name": "owner RELAY Professional authoritative persisted identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "owner RELAY Professional browser impression/click/detail persisted",
+      "passed": true,
+      "detail": {
+        "owned": false,
+        "count": 3,
+        "types": [
+          "impression",
+          "detail_view",
+          "listing_click"
+        ]
+      }
+    },
+    {
+      "name": "owner RELAY Community authoritative persisted identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "owner RELAY Community owner self-visits excluded",
+      "passed": true,
+      "detail": {
+        "owned": true,
+        "count": 0,
+        "types": []
+      }
+    },
+    {
+      "name": "owner FORGE authoritative persisted identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "owner FORGE owner self-visits excluded",
+      "passed": true,
+      "detail": {
+        "owned": true,
+        "count": 0,
+        "types": []
+      }
+    },
+    {
+      "name": "owner HAVEN needs authoritative persisted identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "owner HAVEN needs browser impression/click/detail persisted",
+      "passed": true,
+      "detail": {
+        "owned": false,
+        "count": 3,
+        "types": [
+          "impression",
+          "listing_click",
+          "detail_view"
+        ]
+      }
+    },
+    {
+      "name": "owner HAVEN resources authoritative persisted identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "owner HAVEN resources browser impression/click/detail persisted",
+      "passed": true,
+      "detail": {
+        "owned": false,
+        "count": 3,
+        "types": [
+          "impression",
+          "listing_click",
+          "detail_view"
+        ]
+      }
+    },
+    {
+      "name": "visitor TROVE authoritative persisted identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "visitor TROVE browser impression/click/detail persisted",
+      "passed": true,
+      "detail": {
+        "owned": false,
+        "count": 3,
+        "types": [
+          "impression",
+          "listing_click",
+          "detail_view"
+        ]
+      }
+    },
+    {
+      "name": "visitor RELAY Professional authoritative persisted identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "visitor RELAY Professional owner self-visits excluded",
+      "passed": true,
+      "detail": {
+        "owned": true,
+        "count": 0,
+        "types": []
+      }
+    },
+    {
+      "name": "visitor RELAY Community authoritative persisted identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "visitor RELAY Community browser impression/click/detail persisted",
+      "passed": true,
+      "detail": {
+        "owned": false,
+        "count": 3,
+        "types": [
+          "impression",
+          "listing_click",
+          "detail_view"
+        ]
+      }
+    },
+    {
+      "name": "visitor FORGE authoritative persisted identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "visitor FORGE browser impression/click/detail persisted",
+      "passed": true,
+      "detail": {
+        "owned": false,
+        "count": 3,
+        "types": [
+          "impression",
+          "listing_click",
+          "detail_view"
+        ]
+      }
+    },
+    {
+      "name": "visitor HAVEN needs authoritative persisted identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "visitor HAVEN needs browser impression/click/detail persisted",
+      "passed": true,
+      "detail": {
+        "owned": false,
+        "count": 3,
+        "types": [
+          "impression",
+          "listing_click",
+          "detail_view"
+        ]
+      }
+    },
+    {
+      "name": "visitor HAVEN resources authoritative persisted identity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "visitor HAVEN resources owner self-visits excluded",
+      "passed": true,
+      "detail": {
+        "owned": true,
+        "count": 0,
+        "types": []
+      }
+    }
+  ],
+  "failures": 0
+}

@@ -29,7 +29,7 @@ public static class TroveCheckoutEndpoints
     {
         var buyer=await ResolveBuyer(principal,profiles,db,ct);
         if (buyer.Error is not null) return buyer.Error;
-        await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource!.OpenObservedConnectionAsync(ct);
         var lines=await LoadLines(connection,null,buyer.Id!.Value,false,ct);
         var cartCount=await CountCartItems(connection,null,buyer.Id.Value,ct);
         var city=string.IsNullOrWhiteSpace(request.Query["city"])?null:request.Query["city"].ToString().Trim();
@@ -66,7 +66,7 @@ public static class TroveCheckoutEndpoints
                 request.AddressLine1,request.Area,request.City,request.Province,
                 request.Country,request.PostalCode,request.Landmark,request.DeliveryInstructions,request.HavenSponsorshipId
             })))).ToLowerInvariant();
-        await using var connection=await db.DataSource!.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource!.OpenObservedConnectionAsync(ct);
         await using var tx=await connection.BeginTransactionAsync(System.Data.IsolationLevel.Serializable,ct);
         try
         {
@@ -386,7 +386,7 @@ public static class TroveCheckoutEndpoints
         }
         catch (PostgresException error) when (error.SqlState is "40001" or "23505" or "23514" or "42501" or "40P01")
         {
-            await using var retry=await db.DataSource!.OpenConnectionAsync(ct);
+            await using var retry=await db.DataSource!.OpenObservedConnectionAsync(ct);
             await using var existing=new NpgsqlCommand("""
                 SELECT id,total,payment_method,checkout_digest FROM app.sales_order
                 WHERE buyer_user_id=@buyer AND checkout_key=@key

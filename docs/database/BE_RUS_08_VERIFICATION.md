@@ -50,3 +50,8 @@ Verify the supported visualizations against a genuine adequate populated cohort 
 - Responsive browser inspection covered desktop widths and a CDP-emulated 390 px viewport. The 390 px page had no horizontal document overflow. Adequate-cohort charts could not be visually validated with retained data.
 - `git diff --check` passed apart from line-ending notices. No database writes or demo-record cleanup were needed. HTTP health checks passed on ports 3000, 5000 and 8000 at completion; temporary ports 5011, 5012, 8001 and 9223 were not serving.
 
+
+
+## Prompt03 RELAY resale intelligence - 25 December 2026
+
+The Prompt03 implementation supersedes the old displayed-outlier exclusion policy and broad default: valid unusual prices remain included, exact full normalized known specifications are default, asking pathways are separate, and currency is PKR per item. Broader controls are explicitly context. Generic condition is a separate dimension; other full specs remain controlled. Completed observations require matching payment settlement, no confirmed refund and no later listing mutation. Bounds reject overflow rather than silently truncate; DB connection closes before Python. Asking subgroup/spec cells now require5; completed10. No DDL or grant change. Original dated evidence is historical; current tests, limitations and manual steps are in ../testing/RELAY_RESALE_INTELLIGENCE_VERIFICATION.md.

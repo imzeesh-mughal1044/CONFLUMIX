@@ -1,0 +1,1606 @@
+{
+  "scope": "Content-only semantic resolution; runtime acceptance qualified by reproducible pool4 exhaustion",
+  "featureTip": "c66dbe3",
+  "mergeHead": "ea32bb1994ce89241beb3f89248ec89a9769ce81",
+  "verifiedAt": "2026-12-25T18:17:23.006224+00:00",
+  "inventory": [
+    {
+      "path": "AGENTS.md",
+      "hunks": 1
+    },
+    {
+      "path": "apps/api/MarketplaceIntelligenceEndpoints.cs",
+      "hunks": 2
+    },
+    {
+      "path": "apps/api/ReuseBenchmarkEndpoints.cs",
+      "hunks": 1
+    },
+    {
+      "path": "apps/api/TaskPublisherEndpoints.cs",
+      "hunks": 1
+    },
+    {
+      "path": "apps/web/src/components/intelligence/intelligence-charts.tsx",
+      "hunks": 3
+    },
+    {
+      "path": "apps/web/src/services/marketplace-intelligence.ts",
+      "hunks": 1
+    },
+    {
+      "path": "docs/CONFLUMIX_SECURITY.md",
+      "hunks": 1
+    },
+    {
+      "path": "docs/DEVELOPMENT.md",
+      "hunks": 1
+    },
+    {
+      "path": "docs/TRD.md",
+      "hunks": 1
+    },
+    {
+      "path": "docs/backend-flow.md",
+      "hunks": 1
+    },
+    {
+      "path": "docs/data-science/IMPLEMENTATION_CHECKLIST.md",
+      "hunks": 1
+    },
+    {
+      "path": "docs/data-science/MARKETPLACE_INTELLIGENCE_INTEGRATION_CONTRACTS.md",
+      "hunks": 1
+    },
+    {
+      "path": "docs/data-science/STATISTICAL_METHODOLOGY.md",
+      "hunks": 1
+    },
+    {
+      "path": "docs/database/INDEXING_AND_PERFORMANCE.md",
+      "hunks": 1
+    },
+    {
+      "path": "docs/database/SECURITY_AND_RLS.md",
+      "hunks": 1
+    },
+    {
+      "path": "docs/dsa/IMPLEMENTATION_CHECKLIST.md",
+      "hunks": 1
+    },
+    {
+      "path": "docs/frontend-flow.md",
+      "hunks": 1
+    },
+    {
+      "path": "docs/requirements/PRD.md",
+      "hunks": 1
+    },
+    {
+      "path": "docs/security/SECURITY_IMPLEMENTATION_TRACKER.md",
+      "hunks": 1
+    },
+    {
+      "path": "docs/structure.md",
+      "hunks": 1
+    },
+    {
+      "path": "docs/testing/SHARED_MARKETPLACE_INTELLIGENCE_VERIFICATION.md",
+      "hunks": 1
+    },
+    {
+      "path": "services/analytics/src/main.py",
+      "hunks": 1
+    },
+    {
+      "path": "services/analytics/src/marketplace_intelligence.py",
+      "hunks": 3
+    },
+    {
+      "path": "tests/backend/MarketplaceIntelligence.Persistence.Tests/Program.cs",
+      "hunks": 1
+    },
+    {
+      "path": "workflow.md",
+      "hunks": 1
+    }
+  ],
+  "applicationSourceMatchesApprovedFeature": true,
+  "indexUnchanged": true,
+  "python": {
+    "passed": 315,
+    "existingWarnings": 1
+  },
+  "csharp": {
+    "sharedPolicyHttp": 39,
+    "relayPolicy": 19,
+    "forgeFilters": 28,
+    "publisherAndExecutionSuites": "passed; exact scope in report",
+    "runtimeRollback": 22,
+    "canonicalRollback": 10
+  },
+  "builds": {
+    "api": "passed;0warnings,0errors",
+    "typecheck": "passed",
+    "lint": "0errors;5existing warnings",
+    "productionFrontend": "passed;123static pages;existing root/lockfile warning"
+  },
+  "passingGroups": {
+    "invariants": {
+      "checks": [
+        {
+          "name": "Python method/path registrations unique",
+          "pass": true
+        },
+        {
+          "name": "Python handler names unique",
+          "pass": true
+        },
+        {
+          "name": "Retained /v1/shared/engagement-analysis",
+          "pass": true
+        },
+        {
+          "name": "Retained /v1/trove/commercial-intelligence",
+          "pass": true
+        },
+        {
+          "name": "Retained /v1/reuse/resale-intelligence",
+          "pass": true
+        },
+        {
+          "name": "Retained /v1/reuse/price-benchmark",
+          "pass": true
+        },
+        {
+          "name": "Retained /v1/forge/skill-opportunity-intelligence",
+          "pass": true
+        },
+        {
+          "name": "Retained /v1/haven/impact-analysis",
+          "pass": true
+        },
+        {
+          "name": "Single API extension registration MarketplaceIntelligence",
+          "pass": true
+        },
+        {
+          "name": "Single API extension registration TroveCommercialIntelligence",
+          "pass": true
+        },
+        {
+          "name": "Single API extension registration ForgeIntelligence",
+          "pass": true
+        },
+        {
+          "name": "One RELAY handler registration per Professional and Community group",
+          "pass": true
+        },
+        {
+          "name": "Two-reader semaphore preserved",
+          "pass": true
+        },
+        {
+          "name": "Retry-after two seconds preserved",
+          "pass": true
+        },
+        {
+          "name": "SQL released before Python apps/api/TaskPublisherEndpoints.cs",
+          "pass": true
+        },
+        {
+          "name": "SQL released before Python apps/api/TaskAnalyticsEndpoints.cs",
+          "pass": true
+        },
+        {
+          "name": "Prior report/checklist byte preservation docs/testing/RELAY_RESALE_INTELLIGENCE_VERIFICATION.md",
+          "pass": true
+        },
+        {
+          "name": "Prior report/checklist byte preservation docs/testing/FORGE_SKILL_AND_OPPORTUNITY_INTELLIGENCE_VERIFICATION.md",
+          "pass": true
+        },
+        {
+          "name": "Prior report/checklist byte preservation docs/testing/RELAY_FORGE_CONSOLIDATED_MANUAL_ACCEPTANCE.md",
+          "pass": true
+        }
+      ],
+      "pythonRoutes": 32,
+      "indexSha256": "1b62dbf20bb0a343f235ab0db92477f3d68c0c160c2e8d27f1b31764124ca593"
+    },
+    "forgeHttp": {
+      "checks": [
+        {
+          "name": "publisher owner response",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "publisher model selected",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "publisher private no-store",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "publisher no private identifiers/content",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "publisher saves unavailable honestly",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "publisher no invented attributed conversion",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "publisher row ownership scope",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "Publisher aggregate detail reconciliation",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "Publisher proposal reconciliation",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "publisher suppressed small geography",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "publisher rejects &frequency=hourly",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "publisher rejects &status=paid",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "publisher rejects &taskId=bad",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "publisher rejects &category=bad",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "publisher rejects &from=2027-01-01",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "publisher rejects &from=2025-01-01",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "publisher rejects &from=2026-12-20&to=2026-12-01",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "publisher rejects &frequency=daily&frequency=weekly",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "publisher rejects &userId=foreign",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "publisher anonymous rejected",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "publisher task drill-down",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "publisher bounded concurrent reads",
+          "pass": true,
+          "detail": {
+            "statuses": [
+              200,
+              200,
+              503
+            ],
+            "meaning": "At most two source readers; explicit503 backpressure is allowed, never a partial200."
+          }
+        },
+        {
+          "name": "solver owner response",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "solver model selected",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "solver private no-store",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "solver no private identifiers/content",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "solver saves unavailable honestly",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "solver no invented attributed conversion",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "solver row ownership scope",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "Solver no private publisher engagement",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "Solver open deadline/assignment qualification",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "solver suppressed small geography",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "solver rejects &frequency=hourly",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "solver rejects &status=paid",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "solver rejects &taskId=bad",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "solver rejects &category=bad",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "solver rejects &from=2027-01-01",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "solver rejects &from=2025-01-01",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "solver rejects &from=2026-12-20&to=2026-12-01",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "solver rejects &frequency=daily&frequency=weekly",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "solver rejects &userId=foreign",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "solver anonymous rejected",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "solver task drill-down",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "solver bounded concurrent reads",
+          "pass": true,
+          "detail": {
+            "statuses": [
+              200,
+              503,
+              503
+            ],
+            "meaning": "At most two source readers; explicit503 backpressure is allowed, never a partial200."
+          }
+        },
+        {
+          "name": "Publisher foreign task analytics denied",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "Other account cannot read publisher task analytics",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "Other solver personal activity isolated",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "name": "Invalid participant model rejected",
+          "pass": true,
+          "detail": null
+        }
+      ]
+    },
+    "sharedHttp": {
+      "checks": [
+        {
+          "name": "Shared engagement config remains available",
+          "pass": true
+        },
+        {
+          "name": "Persistent collector stays enabled",
+          "pass": true
+        },
+        {
+          "name": "Existing FORGE marketplace remains available",
+          "pass": true
+        },
+        {
+          "name": "Existing public FORGE cohort preserved",
+          "pass": true
+        },
+        {
+          "name": "Existing FORGE publisher reports remains available",
+          "pass": true
+        },
+        {
+          "name": "Existing owner FORGE cohort preserved",
+          "pass": true
+        },
+        {
+          "name": "Existing FORGE personal proposal report remains available",
+          "pass": true
+        },
+        {
+          "name": "Existing personal proposal count preserved",
+          "pass": true
+        },
+        {
+          "name": "Existing FORGE publisher received proposal report remains available",
+          "pass": true
+        },
+        {
+          "name": "Existing FORGE publisher payment report remains available",
+          "pass": true
+        },
+        {
+          "name": "Existing FORGE solver payment report remains available",
+          "pass": true
+        },
+        {
+          "name": "Existing solver confirmation meaning preserved",
+          "pass": true
+        },
+        {
+          "name": "Existing FORGE discovery remains available",
+          "pass": true
+        },
+        {
+          "name": "Existing public task remains available",
+          "pass": true
+        },
+        {
+          "name": "RELAY Professional audience remains available",
+          "pass": true
+        },
+        {
+          "name": "RELAY Professional separation preserved",
+          "pass": true
+        },
+        {
+          "name": "RELAY Community audience remains available",
+          "pass": true
+        },
+        {
+          "name": "RELAY Community commerce absent",
+          "pass": true
+        },
+        {
+          "name": "RELAY Professional benchmark remains available",
+          "pass": true
+        },
+        {
+          "name": "RELAY Community benchmark remains available",
+          "pass": true
+        },
+        {
+          "name": "TROVE Audience & Engagement available",
+          "pass": true
+        },
+        {
+          "name": "TROVE individual product scope preserved",
+          "pass": true
+        },
+        {
+          "name": "Community foreign owner denied",
+          "pass": true
+        },
+        {
+          "name": "Professional foreign item denied",
+          "pass": true
+        },
+        {
+          "name": "Existing FORGE foreign received proposals denied",
+          "pass": true
+        }
+      ]
+    },
+    "havenAndPrivateHttp": {
+      "checks": [
+        {
+          "name": "publisher original Studio API",
+          "pass": true
+        },
+        {
+          "name": "publisher HAVEN authenticated /api/haven/my/resources",
+          "pass": true
+        },
+        {
+          "name": "publisher HAVEN authenticated /api/haven/contributions/financial",
+          "pass": true
+        },
+        {
+          "name": "publisher HAVEN authenticated /api/haven/contributions/claims",
+          "pass": true
+        },
+        {
+          "name": "publisher organization profile exposes no foreign organization",
+          "pass": true
+        },
+        {
+          "name": "publisher owned needs require organization",
+          "pass": true
+        },
+        {
+          "name": "solver original Studio API",
+          "pass": true
+        },
+        {
+          "name": "solver HAVEN authenticated /api/haven/my/resources",
+          "pass": true
+        },
+        {
+          "name": "solver HAVEN authenticated /api/haven/contributions/financial",
+          "pass": true
+        },
+        {
+          "name": "solver HAVEN authenticated /api/haven/contributions/claims",
+          "pass": true
+        },
+        {
+          "name": "solver organization profile exposes no foreign organization",
+          "pass": true
+        },
+        {
+          "name": "solver owned needs require organization",
+          "pass": true
+        },
+        {
+          "name": "HAVEN public /api/haven/needs",
+          "pass": true
+        },
+        {
+          "name": "HAVEN public /api/haven/resources",
+          "pass": true
+        },
+        {
+          "name": "HAVEN public /api/haven/impact",
+          "pass": true
+        },
+        {
+          "name": "HAVEN private anonymous denied",
+          "pass": true
+        },
+        {
+          "name": "Private Python key required /v1/shared/engagement-analysis missing",
+          "pass": true
+        },
+        {
+          "name": "Private Python key required /v1/shared/engagement-analysis wrong",
+          "pass": true
+        },
+        {
+          "name": "Private Python key required /v1/trove/commercial-intelligence missing",
+          "pass": true
+        },
+        {
+          "name": "Private Python key required /v1/trove/commercial-intelligence wrong",
+          "pass": true
+        },
+        {
+          "name": "Private Python key required /v1/reuse/resale-intelligence missing",
+          "pass": true
+        },
+        {
+          "name": "Private Python key required /v1/reuse/resale-intelligence wrong",
+          "pass": true
+        },
+        {
+          "name": "Private Python key required /v1/forge/skill-opportunity-intelligence missing",
+          "pass": true
+        },
+        {
+          "name": "Private Python key required /v1/forge/skill-opportunity-intelligence wrong",
+          "pass": true
+        },
+        {
+          "name": "Private Python key required /v1/haven/impact-analysis missing",
+          "pass": true
+        },
+        {
+          "name": "Private Python key required /v1/haven/impact-analysis wrong",
+          "pass": true
+        }
+      ]
+    },
+    "forgeBrowser": {
+      "checks": [
+        {
+          "name": "publisher authenticated workspace",
+          "pass": true
+        },
+        {
+          "name": "publisher distinct sidebar",
+          "pass": true
+        },
+        {
+          "name": "Persistent saves explicitly unavailable",
+          "pass": true
+        },
+        {
+          "name": "Publisher individual owned task",
+          "pass": true
+        },
+        {
+          "name": "Publisher aggregate navigation restored",
+          "pass": true
+        },
+        {
+          "name": "publisher audience chart structure",
+          "pass": true
+        },
+        {
+          "name": "publisher audience fits 1920",
+          "pass": true
+        },
+        {
+          "name": "publisher audience fits 1440",
+          "pass": true
+        },
+        {
+          "name": "publisher audience fits 1024",
+          "pass": true
+        },
+        {
+          "name": "publisher audience fits 768",
+          "pass": true
+        },
+        {
+          "name": "publisher audience fits 390",
+          "pass": true
+        },
+        {
+          "name": "publisher performance chart structure",
+          "pass": true
+        },
+        {
+          "name": "publisher performance fits 1920",
+          "pass": true
+        },
+        {
+          "name": "publisher performance fits 1440",
+          "pass": true
+        },
+        {
+          "name": "publisher performance fits 1024",
+          "pass": true
+        },
+        {
+          "name": "publisher performance fits 768",
+          "pass": true
+        },
+        {
+          "name": "publisher performance fits 390",
+          "pass": true
+        },
+        {
+          "name": "publisher proposals chart structure",
+          "pass": true
+        },
+        {
+          "name": "publisher proposals fits 1920",
+          "pass": true
+        },
+        {
+          "name": "publisher proposals fits 1440",
+          "pass": true
+        },
+        {
+          "name": "publisher proposals fits 1024",
+          "pass": true
+        },
+        {
+          "name": "publisher proposals fits 768",
+          "pass": true
+        },
+        {
+          "name": "publisher proposals fits 390",
+          "pass": true
+        },
+        {
+          "name": "publisher skills chart structure",
+          "pass": true
+        },
+        {
+          "name": "publisher skills fits 1920",
+          "pass": true
+        },
+        {
+          "name": "publisher skills fits 1440",
+          "pass": true
+        },
+        {
+          "name": "publisher skills fits 1024",
+          "pass": true
+        },
+        {
+          "name": "publisher skills fits 768",
+          "pass": true
+        },
+        {
+          "name": "publisher skills fits 390",
+          "pass": true
+        },
+        {
+          "name": "publisher budgets chart structure",
+          "pass": true
+        },
+        {
+          "name": "publisher budgets fits 1920",
+          "pass": true
+        },
+        {
+          "name": "publisher budgets fits 1440",
+          "pass": true
+        },
+        {
+          "name": "publisher budgets fits 1024",
+          "pass": true
+        },
+        {
+          "name": "publisher budgets fits 768",
+          "pass": true
+        },
+        {
+          "name": "publisher budgets fits 390",
+          "pass": true
+        },
+        {
+          "name": "publisher completion chart structure",
+          "pass": true
+        },
+        {
+          "name": "publisher completion fits 1920",
+          "pass": true
+        },
+        {
+          "name": "publisher completion fits 1440",
+          "pass": true
+        },
+        {
+          "name": "publisher completion fits 1024",
+          "pass": true
+        },
+        {
+          "name": "publisher completion fits 768",
+          "pass": true
+        },
+        {
+          "name": "publisher completion fits 390",
+          "pass": true
+        },
+        {
+          "name": "publisher dark analytical surface",
+          "pass": true
+        },
+        {
+          "name": "publisher light analytical surface",
+          "pass": true
+        },
+        {
+          "name": "publisher keyboard method disclosure",
+          "pass": true
+        },
+        {
+          "name": "publisher original Studio preserved",
+          "pass": true
+        },
+        {
+          "name": "publisher Studio intelligence entry",
+          "pass": true
+        },
+        {
+          "name": "solver authenticated workspace",
+          "pass": true
+        },
+        {
+          "name": "solver distinct sidebar",
+          "pass": true
+        },
+        {
+          "name": "Solver no publisher engagement tab",
+          "pass": true
+        },
+        {
+          "name": "Solver deterministic skill filter",
+          "pass": true
+        },
+        {
+          "name": "solver opportunities chart structure",
+          "pass": true
+        },
+        {
+          "name": "solver opportunities fits 1920",
+          "pass": true
+        },
+        {
+          "name": "solver opportunities fits 1440",
+          "pass": true
+        },
+        {
+          "name": "solver opportunities fits 1024",
+          "pass": true
+        },
+        {
+          "name": "solver opportunities fits 768",
+          "pass": true
+        },
+        {
+          "name": "solver opportunities fits 390",
+          "pass": true
+        },
+        {
+          "name": "solver skills chart structure",
+          "pass": true
+        },
+        {
+          "name": "solver skills fits 1920",
+          "pass": true
+        },
+        {
+          "name": "solver skills fits 1440",
+          "pass": true
+        },
+        {
+          "name": "solver skills fits 1024",
+          "pass": true
+        },
+        {
+          "name": "solver skills fits 768",
+          "pass": true
+        },
+        {
+          "name": "solver skills fits 390",
+          "pass": true
+        },
+        {
+          "name": "solver budgets chart structure",
+          "pass": true
+        },
+        {
+          "name": "solver budgets fits 1920",
+          "pass": true
+        },
+        {
+          "name": "solver budgets fits 1440",
+          "pass": true
+        },
+        {
+          "name": "solver budgets fits 1024",
+          "pass": true
+        },
+        {
+          "name": "solver budgets fits 768",
+          "pass": true
+        },
+        {
+          "name": "solver budgets fits 390",
+          "pass": true
+        },
+        {
+          "name": "solver proposals chart structure",
+          "pass": true
+        },
+        {
+          "name": "solver proposals fits 1920",
+          "pass": true
+        },
+        {
+          "name": "solver proposals fits 1440",
+          "pass": true
+        },
+        {
+          "name": "solver proposals fits 1024",
+          "pass": true
+        },
+        {
+          "name": "solver proposals fits 768",
+          "pass": true
+        },
+        {
+          "name": "solver proposals fits 390",
+          "pass": true
+        },
+        {
+          "name": "solver completion chart structure",
+          "pass": true
+        },
+        {
+          "name": "solver completion fits 1920",
+          "pass": true
+        },
+        {
+          "name": "solver completion fits 1440",
+          "pass": true
+        },
+        {
+          "name": "solver completion fits 1024",
+          "pass": true
+        },
+        {
+          "name": "solver completion fits 768",
+          "pass": true
+        },
+        {
+          "name": "solver completion fits 390",
+          "pass": true
+        },
+        {
+          "name": "solver dark analytical surface",
+          "pass": true
+        },
+        {
+          "name": "solver light analytical surface",
+          "pass": true
+        },
+        {
+          "name": "solver keyboard method disclosure",
+          "pass": true
+        },
+        {
+          "name": "solver original Studio preserved",
+          "pass": true
+        },
+        {
+          "name": "solver Studio intelligence entry",
+          "pass": true
+        },
+        {
+          "name": "No browser runtime errors",
+          "pass": true,
+          "detail": []
+        }
+      ],
+      "errors": []
+    },
+    "sharedHavenBrowser": {
+      "checks": [
+        {
+          "name": "TROVE audience preserved",
+          "pass": true
+        },
+        {
+          "name": "TROVE audience fits 1440",
+          "pass": true
+        },
+        {
+          "name": "TROVE audience fits 390",
+          "pass": true
+        },
+        {
+          "name": "Community dedicated engagement preserved",
+          "pass": true
+        },
+        {
+          "name": "Community commerce navigation absent",
+          "pass": true
+        },
+        {
+          "name": "community RELAY compact default rows",
+          "pass": true
+        },
+        {
+          "name": "community RELAY ten-row control",
+          "pass": true
+        },
+        {
+          "name": "community RELAY empty search",
+          "pass": true
+        },
+        {
+          "name": "community RELAY fits 1440",
+          "pass": true
+        },
+        {
+          "name": "community RELAY fits 390",
+          "pass": true
+        },
+        {
+          "name": "community existing FORGE management route",
+          "pass": true
+        },
+        {
+          "name": "community HAVEN authenticated contribution history preserved",
+          "pass": true
+        },
+        {
+          "name": "community HAVEN contribution history fits 1440",
+          "pass": true
+        },
+        {
+          "name": "community HAVEN contribution history fits 768",
+          "pass": true
+        },
+        {
+          "name": "community HAVEN contribution history fits 390",
+          "pass": true
+        },
+        {
+          "name": "Professional RELAY engagement preserved",
+          "pass": true
+        },
+        {
+          "name": "professional RELAY compact default rows",
+          "pass": true
+        },
+        {
+          "name": "professional RELAY ten-row control",
+          "pass": true
+        },
+        {
+          "name": "professional RELAY empty search",
+          "pass": true
+        },
+        {
+          "name": "professional RELAY fits 1440",
+          "pass": true
+        },
+        {
+          "name": "professional RELAY fits 390",
+          "pass": true
+        },
+        {
+          "name": "Professional RELAY pricing preserved",
+          "pass": true
+        },
+        {
+          "name": "professional existing FORGE management route",
+          "pass": true
+        },
+        {
+          "name": "professional HAVEN authenticated contribution history preserved",
+          "pass": true
+        },
+        {
+          "name": "professional HAVEN contribution history fits 1440",
+          "pass": true
+        },
+        {
+          "name": "professional HAVEN contribution history fits 768",
+          "pass": true
+        },
+        {
+          "name": "professional HAVEN contribution history fits 390",
+          "pass": true
+        },
+        {
+          "name": "HAVEN public landing preserved",
+          "pass": true
+        },
+        {
+          "name": "HAVEN public landing fits 1440",
+          "pass": true
+        },
+        {
+          "name": "HAVEN public landing fits 768",
+          "pass": true
+        },
+        {
+          "name": "HAVEN public landing fits 390",
+          "pass": true
+        },
+        {
+          "name": "Shared regression no browser runtime errors",
+          "pass": true
+        }
+      ],
+      "errors": []
+    },
+    "anonymousGenuine": {
+      "checks": [
+        {
+          "name": "Anonymous direct detail accepted",
+          "pass": true
+        },
+        {
+          "name": "Anonymous detail persists",
+          "pass": true
+        },
+        {
+          "name": "Anonymous browser identity persists",
+          "pass": true
+        },
+        {
+          "name": "Direct access invents no linked click",
+          "pass": true
+        },
+        {
+          "name": "Anonymous genuine click accepted",
+          "pass": true
+        },
+        {
+          "name": "Anonymous qualified impression persists",
+          "pass": true
+        },
+        {
+          "name": "Anonymous click attribution persists",
+          "pass": true
+        }
+      ]
+    },
+    "restartPersistence": {
+      "checks": [
+        {
+          "name": "publisher persisted taskIds",
+          "pass": true
+        },
+        {
+          "name": "publisher persisted scopeCounts",
+          "pass": true
+        },
+        {
+          "name": "publisher persisted engagement",
+          "pass": true
+        },
+        {
+          "name": "publisher persisted saves",
+          "pass": true
+        },
+        {
+          "name": "publisher persisted budgets",
+          "pass": true
+        },
+        {
+          "name": "publisher persisted personal submitted",
+          "pass": true
+        },
+        {
+          "name": "publisher persisted personal resolved",
+          "pass": true
+        },
+        {
+          "name": "publisher persisted personal selected",
+          "pass": true
+        },
+        {
+          "name": "publisher persisted personal assigned",
+          "pass": true
+        },
+        {
+          "name": "publisher persisted personal completed",
+          "pass": true
+        },
+        {
+          "name": "publisher persisted personal activeAssignments",
+          "pass": true
+        },
+        {
+          "name": "publisher persisted personal compensation",
+          "pass": true
+        },
+        {
+          "name": "publisher persisted personal ratings",
+          "pass": true
+        },
+        {
+          "name": "solver persisted taskIds",
+          "pass": true
+        },
+        {
+          "name": "solver persisted scopeCounts",
+          "pass": true
+        },
+        {
+          "name": "solver persisted engagement",
+          "pass": true
+        },
+        {
+          "name": "solver persisted saves",
+          "pass": true
+        },
+        {
+          "name": "solver persisted budgets",
+          "pass": true
+        },
+        {
+          "name": "solver persisted personal submitted",
+          "pass": true
+        },
+        {
+          "name": "solver persisted personal resolved",
+          "pass": true
+        },
+        {
+          "name": "solver persisted personal selected",
+          "pass": true
+        },
+        {
+          "name": "solver persisted personal assigned",
+          "pass": true
+        },
+        {
+          "name": "solver persisted personal completed",
+          "pass": true
+        },
+        {
+          "name": "solver persisted personal activeAssignments",
+          "pass": true
+        },
+        {
+          "name": "solver persisted personal compensation",
+          "pass": true
+        },
+        {
+          "name": "solver persisted personal ratings",
+          "pass": true
+        }
+      ]
+    },
+    "postRestartBrowser": {
+      "checks": [
+        {
+          "name": "publisher real browser refresh after restart",
+          "pass": true
+        },
+        {
+          "name": "publisher real chart SVG and axes rendered",
+          "pass": true
+        },
+        {
+          "name": "solver real browser refresh after restart",
+          "pass": true
+        },
+        {
+          "name": "solver real chart SVG and axes rendered",
+          "pass": true
+        },
+        {
+          "name": "Post-restart browser no runtime errors",
+          "pass": true
+        }
+      ],
+      "errors": [],
+      "plots": [
+        {
+          "title": "Task engagement over time",
+          "svg": {
+            "x": 341,
+            "y": 404.34375,
+            "width": 1031,
+            "height": 260,
+            "top": 404.34375,
+            "right": 1372,
+            "bottom": 664.34375,
+            "left": 341
+          },
+          "ticks": 7,
+          "paths": 3,
+          "text": "2026-12-242026-12-2502468"
+        },
+        {
+          "title": "Personal rating distribution",
+          "svg": {
+            "x": 341,
+            "y": 394.171875,
+            "width": 1031,
+            "height": 280,
+            "top": 394.171875,
+            "right": 1372,
+            "bottom": 674.171875,
+            "left": 341
+          },
+          "ticks": 10,
+          "paths": 1,
+          "text": "0123412345"
+        }
+      ]
+    }
+  },
+  "partialOrFailedGenuineAttempts": [
+    {
+      "file": "browser-engagement-first.json",
+      "meaning": "8 genuine checks passed, including owner self-exclusion; stopped on owner503",
+      "checks": [
+        {
+          "name": "Authenticated detail receipt accepted",
+          "pass": true
+        },
+        {
+          "name": "Genuine task impression",
+          "pass": true,
+          "detail": {
+            "before": 2,
+            "after": 3
+          }
+        },
+        {
+          "name": "Genuine task listing_click",
+          "pass": true,
+          "detail": {
+            "before": 2,
+            "after": 3
+          }
+        },
+        {
+          "name": "Genuine task detail_view",
+          "pass": true,
+          "detail": {
+            "before": 3,
+            "after": 4
+          }
+        },
+        {
+          "name": "Canonical linked task click",
+          "pass": true
+        },
+        {
+          "name": "Authenticated refresh detail deduplicated",
+          "pass": true
+        },
+        {
+          "name": "Authenticated refresh identifier stable",
+          "pass": true
+        },
+        {
+          "name": "Publisher self visit excluded",
+          "pass": true
+        }
+      ],
+      "completeWorkflowPassed": false
+    },
+    {
+      "file": "browser-engagement-second.json",
+      "meaning": "7 genuine checks passed, including same-page refresh; stopped on owner503 despite bounded retries",
+      "checks": [
+        {
+          "name": "Authenticated detail receipt accepted",
+          "pass": true
+        },
+        {
+          "name": "Genuine task impression",
+          "pass": true,
+          "detail": {
+            "before": 3,
+            "after": 3
+          }
+        },
+        {
+          "name": "Genuine task listing_click",
+          "pass": true,
+          "detail": {
+            "before": 3,
+            "after": 4
+          }
+        },
+        {
+          "name": "Genuine task detail_view",
+          "pass": true,
+          "detail": {
+            "before": 4,
+            "after": 4
+          }
+        },
+        {
+          "name": "Canonical linked task click",
+          "pass": true
+        },
+        {
+          "name": "Authenticated refresh detail deduplicated",
+          "pass": true
+        },
+        {
+          "name": "Authenticated refresh identifier stable",
+          "pass": true
+        }
+      ],
+      "completeWorkflowPassed": false
+    },
+    {
+      "file": "browser-engagement-third.json",
+      "meaning": "one-active-page attempt:7 genuine checks passed, then owner503",
+      "checks": [
+        {
+          "name": "Authenticated detail receipt accepted",
+          "pass": true
+        },
+        {
+          "name": "Genuine task impression",
+          "pass": true,
+          "detail": {
+            "before": 3,
+            "after": 3
+          }
+        },
+        {
+          "name": "Genuine task listing_click",
+          "pass": true,
+          "detail": {
+            "before": 3,
+            "after": 4
+          }
+        },
+        {
+          "name": "Genuine task detail_view",
+          "pass": true,
+          "detail": {
+            "before": 4,
+            "after": 4
+          }
+        },
+        {
+          "name": "Canonical linked task click",
+          "pass": true
+        },
+        {
+          "name": "Authenticated refresh detail deduplicated",
+          "pass": true
+        },
+        {
+          "name": "Authenticated refresh identifier stable",
+          "pass": true
+        }
+      ],
+      "completeWorkflowPassed": false
+    },
+    {
+      "file": "browser-engagement-phased.json",
+      "meaning": "5 passed,1 failed: changed discovery-to-direct new-tab source makes this an invalid same-source refresh baseline; no application dedup defect inferred",
+      "checks": [
+        {
+          "name": "Authenticated detail receipt accepted",
+          "pass": true
+        },
+        {
+          "name": "Genuine task impression",
+          "pass": true,
+          "detail": {
+            "before": 3,
+            "after": 4
+          }
+        },
+        {
+          "name": "Genuine task listing_click",
+          "pass": true,
+          "detail": {
+            "before": 4,
+            "after": 5
+          }
+        },
+        {
+          "name": "Genuine task detail_view",
+          "pass": true,
+          "detail": {
+            "before": 4,
+            "after": 5
+          }
+        },
+        {
+          "name": "Canonical linked task click",
+          "pass": true
+        },
+        {
+          "name": "Authenticated refresh detail deduplicated",
+          "pass": false
+        }
+      ],
+      "completeWorkflowPassed": false
+    }
+  ],
+  "services": {
+    "privateAnalyticsWithoutKey": 401,
+    "activeTaskBrowserRunners": 0,
+    "verifiedAt": "2026-12-25T18:16:36.0854431Z",
+    "engagementEnabled": true,
+    "services": [
+      {
+        "startedUtc": "2026-12-25T17:34:41.5253148Z",
+        "pid": 27584,
+        "port": 3000,
+        "parent": 28884,
+        "status": 200
+      },
+      {
+        "startedUtc": "2026-12-25T17:49:56.0980780Z",
+        "pid": 18868,
+        "port": 5000,
+        "parent": 10216,
+        "status": 200
+      },
+      {
+        "startedUtc": "2026-12-25T17:49:56.7826554Z",
+        "pid": 5620,
+        "port": 8000,
+        "parent": 10844,
+        "status": 200
+      }
+    ],
+    "databaseStatus": 200
+  },
+  "earlierHarnessAndRecovery": [
+    {
+      "case": "Original Studio browser wait",
+      "result": "44assertions then180second timeout; fresh guarded web restart and86-case rerun passed; initial cause not isolated"
+    },
+    {
+      "case": "HAVEN profile expectation",
+      "result": "Incorrect409expectation corrected to existing200organization:null contract; owned-needs409retained;26HTTP checks passed"
+    },
+    {
+      "case": "RELAY registration invariant",
+      "result": "Initial helper assumed an extension method; actual Professional/Community route-group registrations inspected; corrected19invariants passed"
+    }
+  ],
+  "limits": [
+    "Overlapping browser/action read-back workflows failed under existing pool4 exhaustion; no capacity fix or limit/privilege increase",
+    "Functional authenticated observations/same-page refresh and owner exclusion passed only as the specified partial workflows; no full16-case pass claimed",
+    "7phased anonymous genuine checks and26restart comparisons passed separately",
+    "Fresh authenticated HAVEN organization-owner browser session unavailable; public and configured-account contributors verified; prior owner evidence preserved",
+    "28-case lead manual sign-off pending; no Prompt05",
+    "No migration, grant/credential change, payment, deployment, stage/commit/push or other Git write"
+  ]
+}

@@ -26,7 +26,7 @@ public static class AccountAddressManagement
     {
         if(!Valid(input))return Results.BadRequest(new{error="Provide a complete valid address and reload before editing."});
         if(db.DataSource is null)return Results.StatusCode(503);var actor=await AccountProfileEndpoints.Identity(user,profiles,ct);if(actor is null)return Results.Unauthorized();
-        await using var c=await db.DataSource.OpenConnectionAsync(ct);await using var tx=await c.BeginTransactionAsync(ct);
+        await using var c=await db.DataSource.OpenObservedConnectionAsync(ct);await using var tx=await c.BeginTransactionAsync(ct);
         if(await GeographicSelection.Validate(c,tx,input.LocationId,ct) is {} geographyError)return Results.BadRequest(new{error=geographyError});
         var archived=await ArchiveReady(c,tx,ct)?" AND archived_at IS NULL":"";
         await Lock(c,tx,actor.AccountId,ct);
@@ -52,7 +52,7 @@ public static class AccountAddressManagement
     {
         var version=request.Headers.IfMatch.ToString();if(version.Length is <1 or >20)return Results.BadRequest(new{error="Reload the address before removal."});
         if(db.DataSource is null)return Results.StatusCode(503);var actor=await AccountProfileEndpoints.Identity(user,profiles,ct);if(actor is null)return Results.Unauthorized();
-        await using var c=await db.DataSource.OpenConnectionAsync(ct);await using var tx=await c.BeginTransactionAsync(ct);
+        await using var c=await db.DataSource.OpenObservedConnectionAsync(ct);await using var tx=await c.BeginTransactionAsync(ct);
         if(!await ArchiveReady(c,tx,ct))return Results.Problem(statusCode:503,title:"Address removal awaits the approved archive migration. Existing addresses and checkout remain available.");
         await Lock(c,tx,actor.AccountId,ct);
         await using var q=new NpgsqlCommand("UPDATE app.user_address SET archived_at=now(),is_default=false,updated_at=now() WHERE id=@id AND user_id=@actor AND xmin::text=@version AND archived_at IS NULL",c,tx);

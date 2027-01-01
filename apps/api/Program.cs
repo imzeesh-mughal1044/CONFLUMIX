@@ -8,6 +8,23 @@ using Microsoft.IdentityModel.Tokens;
 using Npgsql;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Logging.ClearProviders();
+builder.Logging.AddConsole(options => options.FormatterName = "conflumix-safe-json")
+    .AddConsoleFormatter<SafeOperationalConsoleFormatter, Microsoft.Extensions.Logging.Console.ConsoleFormatterOptions>();
+ProductionDeployment.Validate(builder.Configuration, builder.Environment);
+// Covers endpoints without a smaller explicit limit; a validated single upload
+// is at most 5 MiB. Existing stricter per-endpoint limits remain in effect.
+builder.WebHost.ConfigureKestrel(options => options.Limits.MaxRequestBodySize = 8 * 1024 * 1024);
+builder.Services.Configure<Microsoft.AspNetCore.Http.Features.FormOptions>(options => {
+    options.MultipartBodyLengthLimit = UploadFileRules.MaximumBytes;
+    options.MemoryBufferThreshold = 64 * 1024;
+    options.ValueCountLimit = 32;
+    options.ValueLengthLimit = 64 * 1024;
+    options.MultipartHeadersCountLimit = 16;
+    options.MultipartHeadersLengthLimit = 16 * 1024;
+    options.MultipartBoundaryLengthLimit = 128;
+});
+builder.Services.ConfigureHttpJsonOptions(options => options.SerializerOptions.MaxDepth = 32);
 const string corsPolicy = "conflumix-web";
 
 var supabase = builder.Configuration.GetSection(SupabaseOptions.SectionName).Get<SupabaseOptions>() ?? new SupabaseOptions();
@@ -32,18 +49,7 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
     {
         options.RequireHttpsMetadata = true;
         options.MapInboundClaims = false;
-        options.TokenValidationParameters = new TokenValidationParameters
-        {
-            ValidateIssuer = true,
-            ValidIssuer = issuer,
-            ValidateAudience = true,
-            ValidAudience = audience,
-            ValidateLifetime = true,
-            RequireExpirationTime = true,
-            ClockSkew = TimeSpan.FromMinutes(1),
-            NameClaimType = "sub",
-            RoleClaimType = "role",
-        };
+        options.TokenValidationParameters = SupabaseJwtPolicy.Create(issuer,audience);
 
         if (supabase.UseJwks)
         {
@@ -57,18 +63,33 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
         }
     });
 builder.Services.AddAuthorization();
+// Configuration07 proposal only: no normal route carries ImmediateSessionRequired.
+builder.Services.Configure<SessionRevocationOptions>(builder.Configuration.GetSection("Security:SessionRevocation"));
+builder.Services.AddSingleton<TimeProvider>(TimeProvider.System);
+builder.Services.AddSingleton<ISessionAuthority,PostgresSessionAuthority>();
+PublicResponseCompression.Configure(builder.Services);
+builder.Services.AddSingleton<UploadMalwareScanner>();
+builder.Services.AddSingleton<IUploadMalwareScanner>(services => services.GetRequiredService<UploadMalwareScanner>());
 builder.Services.AddHttpClient<SellerDocumentVerifier>();
 builder.Services.AddHttpClient<SafepaySandboxClient>(client => client.Timeout = TimeSpan.FromSeconds(8));
 builder.Services.AddHostedService<SafepayEventWorker>();
 builder.Services.AddHostedService<ReuseReservationExpiryService>();
 builder.Services.AddHostedService<HavenMatchingWorker>();
+builder.Services.AddHostedService<DatabasePoolTelemetry>();
 builder.Services.AddHttpClient();
+ProductionDeployment.ConfigureAnalytics(builder.Services, builder.Configuration);
 builder.Services.AddRateLimiter(options =>
 {
     options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+    AnalyticsRateLimiting.Configure(options);
+    ApiRequestProtection.Configure(options);
+    options.AddPolicy("engagement", context => RateLimitPartition.GetFixedWindowLimiter(
+        context.User.FindFirst("sub")?.Value ?? context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
+        _ => new FixedWindowRateLimiterOptions { PermitLimit = 30, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
     options.AddPolicy("forge", context => RateLimitPartition.GetFixedWindowLimiter(
         context.User.FindFirst("sub")?.Value ?? context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
         _ => new FixedWindowRateLimiterOptions { PermitLimit = 60, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
+    options.AddPolicy("matching-refresh", HavenMatchingRefreshAdmission.Partition);
     options.AddPolicy("seller", context => RateLimitPartition.GetFixedWindowLimiter(
         context.User.FindFirst("sub")?.Value ?? context.Connection.RemoteIpAddress?.ToString() ?? "unknown",
         _ => new FixedWindowRateLimiterOptions { PermitLimit = 60, Window = TimeSpan.FromMinutes(1), QueueLimit = 0 }));
@@ -87,7 +108,7 @@ builder.Services.AddCors(options =>
     {
         if (allowedOrigins.Length > 0)
         {
-            policy.WithOrigins(allowedOrigins).AllowAnyHeader().AllowAnyMethod();
+            policy.WithOrigins(allowedOrigins).AllowAnyHeader().AllowAnyMethod().WithExposedHeaders("Retry-After");
         }
     });
 });
@@ -103,13 +124,14 @@ builder.Services.AddSingleton<ConflumixDatabase>(provider =>
     try
     {
         var options=DatabaseConnectionPolicy.Options(connectionString,builder.Configuration.GetValue("Database:MaxPoolSize",4),builder.Configuration.GetValue<bool>("Database:UseTransactionPool"));
-        return new ConflumixDatabase(new NpgsqlDataSourceBuilder(options.ConnectionString).Build());
+        var source = new NpgsqlDataSourceBuilder(options.ConnectionString) { Name = "conflumix-api" };
+        return new ConflumixDatabase(source.Build());
     }
     catch (Exception error)
     {
         provider.GetRequiredService<ILoggerFactory>()
             .CreateLogger("Conflumix.Api.Database")
-            .LogError(error, "The configured database connection string is invalid.");
+            .LogError("Database configuration is invalid ({Category}); inspect settings privately.", error.GetType().Name);
         return new ConflumixDatabase(null);
     }
 });
@@ -117,43 +139,32 @@ builder.Services.AddSingleton(provider =>
     new ProfileStore(provider.GetRequiredService<ConflumixDatabase>().DataSource));
 
 var app = builder.Build();
+app.Logger.LogInformation("HAVEN worker registration count {Count}; process {ProcessId}.",app.Services.GetServices<IHostedService>().Count(service=>service is HavenMatchingWorker),Environment.ProcessId);
+app.UseApiRequestProtection();
 if (allowedOrigins.Length == 0)
 {
     app.Logger.LogWarning("No browser origins are configured; CORS will block browser API calls.");
 }
 
-app.Use(async (context, next) =>
-{
-    await next(context);
-    if (context.Request.Path.StartsWithSegments("/api/seller/trove/products"))
-    {
-        app.Logger.LogInformation(
-            "TROVE product request {Reference}: {Method} {Path} returned {StatusCode}.",
-            Activity.Current?.Id ?? context.TraceIdentifier,
-            context.Request.Method,
-            context.Request.Path,
-            context.Response.StatusCode);
-    }
-});
 app.UseExceptionHandler(exceptionApp =>
 {
     exceptionApp.Run(async context =>
     {
         var exception = context.Features.Get<IExceptionHandlerFeature>()?.Error;
-        var reference = Activity.Current?.Id ?? context.TraceIdentifier;
+        var reference = context.Items["Conflumix.RequestReference"] as string ?? Activity.Current?.TraceId.ToHexString() ?? context.TraceIdentifier;
+        var route = (context.GetEndpoint() as Microsoft.AspNetCore.Routing.RouteEndpoint)?.RoutePattern.RawText ?? "unmatched";
         var logger = context.RequestServices.GetRequiredService<ILoggerFactory>()
             .CreateLogger("Conflumix.Api.UnhandledException");
         if(context.RequestAborted.IsCancellationRequested)
         {
-            logger.LogDebug("Client cancelled {Method} {Path}, reference {Reference}.",context.Request.Method,context.Request.Path,reference);
+            logger.LogDebug("Client cancelled {Method} {Route}, reference {Reference}.",context.Request.Method,route,reference);
             context.Response.StatusCode=499;
             return;
         }
         if (exception is BadHttpRequestException badRequest)
         {
-            logger.LogWarning(exception,
-                "Invalid API request {Reference} for {Method} {Path}.",
-                reference, context.Request.Method, context.Request.Path);
+            logger.LogWarning("Invalid API request {Reference} for {Method} {Route}; category {Category}.",
+                reference, context.Request.Method, route, exception.GetType().Name);
             await Results.Json(new
             {
                 error = "The request contains invalid or malformed information.",
@@ -165,7 +176,7 @@ app.UseExceptionHandler(exceptionApp =>
         if (exception is PostgresException { SqlState: "P2006" })
         {
             logger.LogWarning("A promotion invariant rejected {Method} {Path}, reference {Reference}.",
-                context.Request.Method, context.Request.Path, reference);
+                context.Request.Method, route, reference);
             await Results.Json(new
             {
                 error = "This product change conflicts with an enabled promotion. Review or deactivate the promotion, then try again.",
@@ -176,8 +187,8 @@ app.UseExceptionHandler(exceptionApp =>
 
         if (DatabaseConnectionPolicy.CapacityFailure(exception)||DatabaseConnectionPolicy.TransportFailure(exception))
         {
-            logger.LogWarning("Transient database transport failure for {Method} {Path}, reference {Reference}.",
-                context.Request.Method, context.Request.Path, reference);
+            logger.LogWarning("Transient database dependency failure for {Method} {Route}, reference {Reference}; dependency {Dependency}, category {Category}.",
+                context.Request.Method, route, reference,"postgresql",exception?.GetType().Name);
             context.Response.Headers.RetryAfter="5";
             await Results.Json(new
             {
@@ -187,9 +198,8 @@ app.UseExceptionHandler(exceptionApp =>
             return;
         }
 
-        logger.LogError(exception,
-            "Unhandled API exception {Reference} for {Method} {Path}.",
-            reference, context.Request.Method, context.Request.Path);
+        logger.LogError("Unhandled API exception {Reference} for {Method} {Route}; category {Category}, SQL state {SqlState}.",
+            reference, context.Request.Method, route, exception?.GetType().Name ?? "unknown", (exception as PostgresException)?.SqlState);
 
         await Results.Json(new
         {
@@ -200,8 +210,13 @@ app.UseExceptionHandler(exceptionApp =>
 });
 app.UseCors(corsPolicy);
 app.UseAuthentication();
-app.UseAuthorization();
+// Public, anonymous JSON only. Cookie/bearer/private/payment responses and image
+// formats are deliberately excluded from HTTPS compression.
+app.UseWhen(PublicResponseCompression.Eligible, branch => branch.UseResponseCompression());
 app.UseRateLimiter();
+app.UseAuthorization();
+app.UseMiddleware<ImmediateSessionRevocationMiddleware>();
+app.UseMiddleware<UploadScanMiddleware>();
 
 app.MapGet("/", () => Results.Ok(new
 {
@@ -222,6 +237,7 @@ app.MapHavenRelayEndpoints();
 app.MapHavenForgeEndpoints();
 app.MapHavenFulfillmentEndpoints();
 app.MapHavenMatchingEndpoints();
+app.MapHavenIntelligenceEndpoints();
 app.MapLocationEndpoints();
 app.MapSellerShopEndpoints();
 app.MapSellerOnboardingEndpoints();
@@ -238,6 +254,7 @@ app.MapReuseReturnEndpoints();
 app.MapReuseReviewEndpoints();
 app.MapReusePublicListingEndpoints();
 app.MapReuseEngagementEndpoints();
+app.MapMarketplaceIntelligenceEndpoints();
 app.MapReuseDiscoveryEndpoints();
 app.MapReuseBenchmarkEndpoints();
 app.MapReuseSavedEndpoints();
@@ -253,6 +270,7 @@ app.MapOwnedItemEndpoints();
 app.MapSellerReviewEndpoints();
 app.MapTroveAnalyticsEndpoints();
 app.MapTroveSellerInsightsEndpoints();
+app.MapTroveCommercialIntelligenceEndpoints();
 app.MapSafepayWebhookEndpoints();
 app.MapTroveCartEndpoints();
 app.MapTroveCheckoutEndpoints();
@@ -278,7 +296,14 @@ app.MapTaskProposalEndpoints();
 app.MapTaskExecutionEndpoints();
 app.MapForgePaymentEndpoints();
 app.MapTaskAnalyticsEndpoints();
+app.MapForgeIntelligenceEndpoints();
 
+var endpointAuditPath = app.Configuration["EndpointAudit:Path"];
+if (!string.IsNullOrWhiteSpace(endpointAuditPath))
+{
+    EndpointAudit.Export(app, endpointAuditPath);
+    return;
+}
 app.Run();
 
 internal sealed class ConflumixDatabase(NpgsqlDataSource? dataSource)

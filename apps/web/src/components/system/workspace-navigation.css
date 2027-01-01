@@ -1,0 +1,109 @@
+/* TROVE's existing teal states, shared only by marketplace management navigation. */
+.seller-sidebar,
+.workspace-identity,
+.workspace-management-nav {
+  --workspace-nav-surface: var(--surface);
+  --workspace-nav-text: #355457; /* Extracted from the original TROVE sidebar. */
+  --workspace-nav-heading: var(--brand);
+  --workspace-nav-selected: var(--brand-light);
+  --workspace-nav-active: var(--brand-active);
+  --workspace-nav-border: var(--border);
+  --workspace-nav-muted: #6a7e80; /* Original TROVE section headings. */
+  --workspace-nav-focus: var(--brand);
+}
+.seller-sidebar {
+  background: var(--workspace-nav-surface);
+  color: var(--workspace-nav-text);
+  border-color: #d4e0e0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) var(--workspace-nav-surface);
+  scroll-padding-block: 16px;
+}
+.workspace-identity { color: var(--workspace-nav-text); min-width: 0; }
+.seller-sidebar .workspace-identity { position: relative; padding: 8px 10px 18px; border-color: #dfe8e8; }
+.workspace-identity__designation {
+  margin: 0 0 12px;
+  color: var(--workspace-nav-heading);
+  font-size: .72rem;
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.workspace-identity__row { display: flex; align-items: center; gap: 11px; min-width: 0; }
+.workspace-identity__image {
+  display: grid; place-items: center; flex: 0 0 44px; width: 44px; height: 44px;
+  overflow: hidden; border: 1px solid var(--workspace-nav-border); border-radius: 10px;
+  background: var(--workspace-nav-surface);
+}
+.workspace-identity__image img { display: block; width: 44px; height: 44px; object-fit: contain; }
+.workspace-identity__image .workspace-identity__initials {
+  display: grid; place-items: center; width: 100%; height: 100%; margin: 0;
+  color: var(--workspace-nav-active); background: var(--workspace-nav-selected);
+  font-size: .88rem; line-height: 1; font-weight: 800; letter-spacing: .025em;
+}
+.workspace-identity .workspace-identity__name, .seller-sidebar .workspace-identity .workspace-identity__name {
+  display: block; min-width: 0; margin: 0; color: var(--workspace-nav-text);
+  font-size: .95rem; font-weight: 650; line-height: 1.45;
+  white-space: normal; overflow-wrap: anywhere;
+}
+.workspace-identity--inline { max-width: 380px; margin-bottom: 20px; }
+.seller-sidebar nav section { margin-top: 18px; }
+.seller-sidebar nav h2 { color: var(--workspace-nav-muted); line-height: 1.5; }
+.seller-sidebar nav a, .seller-sidebar .seller-sidebar__marketplace {
+  gap: 10px; min-height: 44px; padding: 9px 10px; line-height: 1.4;
+  color: var(--workspace-nav-text); border-color: var(--workspace-nav-border);
+}
+.seller-sidebar nav a > span { min-width: 0; }
+.seller-sidebar nav a > svg, .seller-sidebar__marketplace > svg, .workspace-management-nav a > svg {
+  flex: 0 0 20px; width: 20px; height: 20px;
+}
+.seller-sidebar nav a:hover, .seller-sidebar nav a.is-active,
+.seller-sidebar .seller-sidebar__marketplace:hover {
+  color: var(--workspace-nav-active); background: var(--workspace-nav-selected);
+}
+.seller-sidebar nav a.is-active { box-shadow: inset 3px 0 var(--workspace-nav-heading); }
+.seller-sidebar :is(a,button):focus-visible,
+.workspace-management-nav a:focus-visible {
+  outline: 3px solid var(--workspace-nav-focus); outline-offset: 2px;
+}
+.haven-contributor-workspace .workspace-management-nav a:focus-visible,
+.haven-resources .workspace-management-nav a:focus-visible,
+.reuse-management .workspace-management-nav a:focus-visible {
+  outline: 3px solid var(--workspace-nav-focus); outline-offset: 2px;
+}
+.seller-nav-toggle { color: var(--brand); background: var(--surface); }
+.seller-sidebar .haven-studio-close { color: var(--workspace-nav-heading); background: var(--workspace-nav-surface); border-color: var(--workspace-nav-border); }
+.seller-sidebar .haven-studio-close:focus-visible { outline-color: var(--workspace-nav-focus); }
+@media (max-width: 1100px) { .haven-organization-workspace .workspace-identity { padding-right: 44px; } }
+.workspace-management-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.workspace-management-nav a {
+  display: inline-flex; align-items: center; gap: 10px; min-height: 44px;
+  line-height: 1.4;
+}
+.workspace-management-nav a:not(.button--primary) { color: var(--workspace-nav-text); }
+.workspace-management-nav a:not(.button--primary):hover, .workspace-management-nav a[aria-current=page] {
+  color: var(--workspace-nav-active); background: var(--workspace-nav-selected);
+}
+.workspace-management-nav a[aria-current=page] { border-color: var(--workspace-nav-heading); }
+/* Outrank existing page-local tab/tool rules without recolouring their content. */
+.haven-contributor-workspace nav.workspace-management-nav,
+.haven-resources nav.workspace-management-nav { background: var(--workspace-nav-surface); border-color: var(--workspace-nav-border); }
+.haven-contributor-workspace nav.workspace-management-nav a,
+.haven-resources nav.workspace-management-nav a {
+  color: var(--workspace-nav-text); background: transparent; border-color: var(--workspace-nav-border);
+}
+.haven-contributor-workspace nav.workspace-management-nav a:hover,
+.haven-resources nav.workspace-management-nav a:hover,
+.haven-contributor-workspace nav.workspace-management-nav a[aria-current=page],
+.haven-resources nav.workspace-management-nav a[aria-current=page] {
+  color: var(--workspace-nav-active); background: var(--workspace-nav-selected); border-color: var(--workspace-nav-heading);
+}
+/* Management navigation retains TROVE's original light design under either OS
+   preference. Existing analytical themes remain scoped to their own panels. */
+@media (max-width: 1100px) {
+  /* All existing workspace drawers share the established 1100px breakpoint. */
+  .seller-sidebar:not(.is-open) { visibility: hidden; pointer-events: none; box-shadow: none; }
+  .seller-sidebar.is-open { visibility: visible; pointer-events: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .seller-sidebar { transition: none; } }

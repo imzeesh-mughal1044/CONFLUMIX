@@ -1,0 +1,73 @@
+{
+  "startedAt": "2026-12-24T18:41:51.200Z",
+  "entityType": "need",
+  "entityId": "9960d274-c954-4a43-bb66-84a13ae7378b",
+  "checks": [
+    {
+      "name": "Genuine authenticated expected owner account",
+      "passed": true
+    },
+    {
+      "name": "Existing organization owner summary",
+      "passed": true,
+      "detail": 200
+    },
+    {
+      "name": "Owner summary is private no-store",
+      "passed": true
+    },
+    {
+      "name": "No visitor history in aggregate",
+      "passed": true
+    },
+    {
+      "name": "Genuine owner impression/click/detail batches accepted",
+      "passed": true
+    },
+    {
+      "name": "Authenticated owner visits excluded from analytical totals",
+      "passed": true,
+      "detail": {
+        "totals": {
+          "impression": 0,
+          "listing_click": 0,
+          "detail_view": 0,
+          "contact_initiation": 0
+        },
+        "associatedClicks": 0,
+        "uniqueIdentifiableViewers": 0
+      }
+    },
+    {
+      "name": "Owner refresh leaves persisted analytical totals unchanged",
+      "passed": true
+    },
+    {
+      "name": "Anonymous summary denied",
+      "passed": true,
+      "detail": 401
+    },
+    {
+      "name": "Existing foreign account summary denied",
+      "passed": true,
+      "detail": 404
+    }
+  ],
+  "attempts": [
+    {
+      "checks": [
+        {
+          "name": "Genuine authenticated expected owner account",
+          "passed": true
+        },
+        {
+          "name": "Existing organization owner summary",
+          "passed": false,
+          "detail": 404
+        }
+      ],
+      "failure": "Existing organization owner summary"
+    }
+  ],
+  "finishedAt": "2026-12-24T18:51:48.254Z"
+}

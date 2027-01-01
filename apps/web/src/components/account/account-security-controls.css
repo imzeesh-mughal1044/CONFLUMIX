@@ -1,0 +1,10 @@
+.account-security-disclosure { min-width: 0; }
+.account-security-disclosure > summary { cursor: pointer; color: var(--brand, #0B5D63); font-weight: 600; padding-block: .75rem; }
+.settings-security-controls { display: grid; gap: 1rem; min-width: 0; margin-top: .75rem; }
+.settings-security-controls form { display: grid; gap: 1rem; max-width: 42rem; }
+.settings-security-controls ul { padding-left: 1.25rem; }
+.settings-security-controls li { margin-block: .75rem; overflow-wrap: anywhere; }
+.settings-security-controls code { overflow-wrap: anywhere; white-space: normal; }
+.settings-security-controls button { min-height: 44px; max-width: 100%; white-space: normal; }
+.settings-security-controls > button { justify-self: start; }
+.account-security-disclosure summary:focus-visible { outline: 2px solid var(--brand, #0B5D63); outline-offset: 4px; }

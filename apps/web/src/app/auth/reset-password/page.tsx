@@ -6,7 +6,8 @@ import { AuthHeader, AuthShell } from "@/components/auth/auth-shell";
 import { PasswordField, SubmitButton } from "@/components/auth/form-controls";
 import { StatusPanel } from "@/components/auth/status-panel";
 import { authSessionEvent, errorMessage, getAuthClient, readAuthSession } from "@/lib/auth";
-import { validatePassword } from "@/lib/validation";
+import { PASSWORD_MIN_LENGTH, PASSWORD_REQUIREMENTS, validatePassword } from "@/lib/validation";
+import { accountSecurityAction } from "@/services/account-security";
 
 type SessionState = "checking" | "valid" | "invalid" | "success";
 
@@ -56,8 +57,7 @@ export default function ResetPasswordPage() {
     if (Object.values(nextErrors).some(Boolean)) return;
     setLoading(true);
     try {
-      const { error } = await getAuthClient().auth.updateUser({ password });
-      if (error) throw error;
+      await accountSecurityAction("change-password", { password, confirmPassword });
       await readAuthSession();
       window.dispatchEvent(new Event(authSessionEvent));
       setSessionState("success");
@@ -68,5 +68,5 @@ export default function ResetPasswordPage() {
     }
   }
 
-  return <AuthShell brandTitle="Secure your account." brandCopy="Choose a new password to continue." compact><AuthHeader title={sessionState === "success" ? "Password updated" : "Set a new password"} description={sessionState === "success" ? "Your new password is ready to use." : "Use a strong password you haven't used here before."}/>{sessionState === "checking" && <StatusPanel>Checking your reset link…</StatusPanel>}{sessionState === "invalid" && <StatusPanel tone="warning" title="Reset link required">{failure || "This reset link is missing, invalid, or expired. Request a new link to continue."}</StatusPanel>}{failure && sessionState === "valid" && <StatusPanel tone="error">{failure}</StatusPanel>}{sessionState === "success" && <StatusPanel tone="success">Your password was updated successfully.</StatusPanel>}{sessionState === "valid" && <form onSubmit={submit} noValidate><PasswordField label="New password" name="password" autoComplete="new-password" placeholder="At least 8 characters" error={errors.password} hint="Use 8 or more characters."/><PasswordField label="Confirm new password" name="confirmPassword" autoComplete="new-password" placeholder="Repeat your new password" error={errors.confirmPassword}/><SubmitButton loading={loading}>Update password</SubmitButton></form>}<div className="link-stack">{sessionState === "invalid" && <Link href="/auth/forgot-password">Request a new reset link</Link>}<Link className="quiet-link" href="/auth/login">← Back to sign in</Link></div></AuthShell>;
+  return <AuthShell brandTitle="Secure your account." brandCopy="Choose a new password to continue." compact><AuthHeader title={sessionState === "success" ? "Password updated" : "Set a new password"} description={sessionState === "success" ? "Your new password is ready to use." : "Use a strong password you haven't used here before."}/>{sessionState === "checking" && <StatusPanel>Checking your reset link…</StatusPanel>}{sessionState === "invalid" && <StatusPanel tone="warning" title="Reset link required">{failure || "This reset link is missing, invalid, or expired. Request a new link to continue."}</StatusPanel>}{failure && sessionState === "valid" && <StatusPanel tone="error">{failure}</StatusPanel>}{sessionState === "success" && <StatusPanel tone="success">Your password was updated successfully.</StatusPanel>}{sessionState === "valid" && <form onSubmit={submit} noValidate><PasswordField label="New password" name="password" autoComplete="new-password" placeholder={`At least ${PASSWORD_MIN_LENGTH} characters`} minLength={PASSWORD_MIN_LENGTH} error={errors.password} hint={PASSWORD_REQUIREMENTS}/><PasswordField label="Confirm new password" name="confirmPassword" autoComplete="new-password" placeholder="Repeat your new password" error={errors.confirmPassword}/><SubmitButton loading={loading}>Update password</SubmitButton></form>}<div className="link-stack">{sessionState === "invalid" && <Link href="/auth/forgot-password">Request a new reset link</Link>}<Link className="quiet-link" href="/auth/login">← Back to sign in</Link></div></AuthShell>;
 }

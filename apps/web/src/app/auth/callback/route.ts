@@ -12,8 +12,10 @@ function wait(ms: number) {
 }
 
 function logCallbackError(stage: string, error: unknown) {
-  const message = error instanceof Error ? error.message : String(error);
-  console.error(`[auth/callback] ${stage}: ${message}`);
+  // Provider/query error text can contain user-controlled or sensitive values.
+  const candidate = error && typeof error === "object" && "code" in error ? String(error.code) : "callback_failure";
+  const category = /^[a-z_]{1,64}$/.test(candidate) ? candidate : "callback_failure";
+  console.error(JSON.stringify({ utc: new Date().toISOString(), service: "web", component: "auth_callback", severity: "ERROR", stage, category }));
 }
 
 export async function GET(request: NextRequest) {

@@ -126,7 +126,9 @@ public static class ReuseDiscoveryEndpoints
               r.media_id,r.previous_price,r.seller_pathway,r.description,r.quantity,r.store_id,r.public_seller,r.public_photo,r.published_at,r.location_id,r.locality_id,r.location_context from totals left join ranked r
               on r.row_number>@offset and r.row_number<=@offset+@size order by r.row_number;
             """;
-        await using var connection=await db.DataSource.OpenConnectionAsync(ct);
+        var items=new List<object>();long total=0;Guid[] ids=[];decimal[] prices=[];
+        {
+        await using var connection=await db.DataSource.OpenObservedConnectionAsync(ct);
         await using var command=new NpgsqlCommand(GeographicScope.InsertPredicate(sql,"and (@locality is null or locality.name=@locality or l.community_city=@locality or l.community_area=@locality)","l"),connection);
         command.CommandText=SpecificationRange.Insert(command.CommandText,"and (@locality is null or locality.name=@locality or l.community_city=@locality or l.community_area=@locality)",SpecificationRange.Reuse("l"));
         if(!SpecificationRange.Bind(query,command))return Results.BadRequest(new{error="Invalid numeric specification filter."});
@@ -149,7 +151,6 @@ public static class ReuseDiscoveryEndpoints
         command.Parameters.Add("min",NpgsqlDbType.Numeric).Value=minOk?minValue:DBNull.Value;
         command.Parameters.Add("max",NpgsqlDbType.Numeric).Value=maxOk?maxValue:DBNull.Value;
         command.Parameters.AddWithValue("sort",sort);command.Parameters.AddWithValue("offset",(page-1)*size);command.Parameters.AddWithValue("size",size);
-        var items=new List<object>();long total=0;Guid[] ids=[];decimal[] prices=[];
         await using(var reader=await command.ExecuteReaderAsync(ct))
             while(await reader.ReadAsync(ct))
             {
@@ -165,13 +166,14 @@ public static class ReuseDiscoveryEndpoints
                     previousAskingPrice=reader.IsDBNull(16)?(decimal?)null:reader.GetDecimal(16),
                     sellerPathway=reader.GetString(17),description=reader.GetString(18),quantity=reader.GetString(8)=="available"?reader.GetInt32(19):0,storeId=reader.IsDBNull(20)?(Guid?)null:reader.GetGuid(20),sellerUserId=reader.IsDBNull(21)?(Guid?)null:reader.GetGuid(21),sellerPhotoUrl=!reader.IsDBNull(21)&&!reader.IsDBNull(22)&&reader.GetBoolean(22)?$"/api/reuse/personal-sellers/{reader.GetGuid(21)}/photo":null,publishedAt=reader.GetDateTime(23),locationId=reader.IsDBNull(24)?(Guid?)null:reader.GetGuid(24),localityId=reader.IsDBNull(25)?(Guid?)null:reader.GetGuid(25),locationContext=reader.IsDBNull(26)?null:reader.GetString(26)});
             }
+        }
         object analysis=new{status="service_unavailable"};
         if(total==0)analysis=new{status="no_data"};
         else if(Uri.TryCreate(config["Analytics:BaseUrl"],UriKind.Absolute,out var uri) && uri.Scheme is "http" or "https")
         {
             try
             {
-                using var response=await clients.CreateClient().PostAsJsonAsync(new Uri(uri,"/v1/reuse/browse-analysis"),
+                using var response=await clients.CreateClient(ProductionDeployment.AnalyticsClient).PostAsJsonAsync(new Uri(uri,"/v1/reuse/browse-analysis"),
                     new{items=prices.Select((price,index)=>new{id=ids[index].ToString(),askingPrice=price,currency="PKR"})},ct);
                 if(response.IsSuccessStatusCode)
                     analysis=await response.Content.ReadFromJsonAsync<System.Text.Json.JsonElement>(cancellationToken:ct);
@@ -185,7 +187,7 @@ public static class ReuseDiscoveryEndpoints
     {
         if(pathway is not (null or "personal" or "professional")) return Results.BadRequest(new{error="Invalid listing pathway."});
         if(db.DataSource is null)return Results.Problem(statusCode:503);
-        await using var connection=await db.DataSource.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource.OpenObservedConnectionAsync(ct);
         await using var command=new NpgsqlCommand("WITH listed AS (SELECT DISTINCT l.id,l.category_id "+Eligible+" AND "+GeographicScope.Predicate("l")+"""
             AND (@pathway IS NULL OR (@pathway='personal' AND l.owner_user_id IS NOT NULL)
               OR (@pathway='professional' AND l.seller_profile_id IS NOT NULL)))
@@ -207,7 +209,7 @@ public static class ReuseDiscoveryEndpoints
         if(string.IsNullOrWhiteSpace(category)||category.Length>120)return Results.BadRequest(new{error="Choose a category."});
         if(pathway is not (null or "personal" or "professional"))return Results.BadRequest(new{error="Invalid listing pathway."});
         if(db.DataSource is null)return Results.Problem(statusCode:503);
-        await using var connection=await db.DataSource.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource.OpenObservedConnectionAsync(ct);
         await using var command=new NpgsqlCommand(GeographicScope.InsertPredicate("""
             select distinct d.id,d.label,d.data_type,l.attributes ->> d.id::text as value,(l.attributes->d.id::text)::text AS raw_value,
               d.validation->'typed'->>'type' AS numeric_type,(d.validation->'typed'->'units')::text AS units
@@ -238,7 +240,7 @@ public static class ReuseDiscoveryEndpoints
     private static async Task<IResult> Related(Guid id,ConflumixDatabase db,CancellationToken ct)
     {
         if(db.DataSource is null)return Results.Problem(statusCode:503);
-        await using var connection=await db.DataSource.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource.OpenObservedConnectionAsync(ct);
         await using var command=new NpgsqlCommand("""
             select l.id,l.title,l.asking_price,l.condition,l.classification,l.availability,l.created_at,
               coalesce(c.name,cc.name,'Uncategorized'),coalesce(l.community_area,l.community_city,loc.name,''),

@@ -1,0 +1,227 @@
+{
+  "checks": [
+    {
+      "name": "Latest live API",
+      "pass": true,
+      "detail": 200
+    },
+    {
+      "name": "Latest commercial trends contract",
+      "pass": true
+    },
+    {
+      "name": "Filter boundary ?from=2026-12-31",
+      "pass": true,
+      "detail": 400
+    },
+    {
+      "name": "Filter boundary ?from=2026-12-24&to=2026-12-01",
+      "pass": true,
+      "detail": 400
+    },
+    {
+      "name": "Filter boundary ?from=2024-01-01&to=2026-12-01",
+      "pass": true,
+      "detail": 400
+    },
+    {
+      "name": "Filter boundary ?status=invalid",
+      "pass": true,
+      "detail": 400
+    },
+    {
+      "name": "Filter boundary ?productId=bad",
+      "pass": true,
+      "detail": 400
+    },
+    {
+      "name": "Filter boundary ?sellerId=other",
+      "pass": true,
+      "detail": 400
+    },
+    {
+      "name": "Non-TROVE visitor rejected",
+      "pass": true,
+      "detail": 403
+    },
+    {
+      "name": "Visitor cannot read actual seller product analytics",
+      "pass": true,
+      "detail": 403
+    },
+    {
+      "name": "Section changes reuse loaded response",
+      "pass": true,
+      "detail": {
+        "before": 2,
+        "after": 2
+      }
+    },
+    {
+      "name": "Genuine empty scope",
+      "pass": true
+    },
+    {
+      "name": "Custom date period applied",
+      "pass": true
+    },
+    {
+      "name": "Unavailable distinct from zero",
+      "pass": true
+    },
+    {
+      "name": "Regression route /dashboard/new-products/products",
+      "pass": true,
+      "detail": 200
+    },
+    {
+      "name": "Regression route /dashboard/new-products/orders",
+      "pass": true,
+      "detail": 200
+    },
+    {
+      "name": "Regression route /new-products/browse",
+      "pass": true,
+      "detail": 200
+    },
+    {
+      "name": "Regression route /new-products/cart",
+      "pass": true,
+      "detail": 200
+    },
+    {
+      "name": "Isolated Audience & Engagement overflow 1920",
+      "pass": true
+    },
+    {
+      "name": "Isolated Product Performance overflow 1920",
+      "pass": true
+    },
+    {
+      "name": "Isolated Sales & Revenue overflow 1920",
+      "pass": true
+    },
+    {
+      "name": "Isolated Inventory overflow 1920",
+      "pass": true
+    },
+    {
+      "name": "Isolated Pricing Intelligence overflow 1920",
+      "pass": true
+    },
+    {
+      "name": "Isolated Category & Market Insights overflow 1920",
+      "pass": true
+    },
+    {
+      "name": "Isolated Audience & Engagement overflow 1440",
+      "pass": true
+    },
+    {
+      "name": "Isolated Product Performance overflow 1440",
+      "pass": true
+    },
+    {
+      "name": "Isolated Sales & Revenue overflow 1440",
+      "pass": true
+    },
+    {
+      "name": "Isolated Inventory overflow 1440",
+      "pass": true
+    },
+    {
+      "name": "Isolated Pricing Intelligence overflow 1440",
+      "pass": true
+    },
+    {
+      "name": "Isolated Category & Market Insights overflow 1440",
+      "pass": true
+    },
+    {
+      "name": "Isolated Audience & Engagement overflow 1024",
+      "pass": true
+    },
+    {
+      "name": "Isolated Product Performance overflow 1024",
+      "pass": true
+    },
+    {
+      "name": "Isolated Sales & Revenue overflow 1024",
+      "pass": true
+    },
+    {
+      "name": "Isolated Inventory overflow 1024",
+      "pass": true
+    },
+    {
+      "name": "Isolated Pricing Intelligence overflow 1024",
+      "pass": true
+    },
+    {
+      "name": "Isolated Category & Market Insights overflow 1024",
+      "pass": true
+    },
+    {
+      "name": "Isolated Audience & Engagement overflow 768",
+      "pass": true
+    },
+    {
+      "name": "Isolated Product Performance overflow 768",
+      "pass": true
+    },
+    {
+      "name": "Isolated Sales & Revenue overflow 768",
+      "pass": true
+    },
+    {
+      "name": "Isolated Inventory overflow 768",
+      "pass": true
+    },
+    {
+      "name": "Isolated Pricing Intelligence overflow 768",
+      "pass": true
+    },
+    {
+      "name": "Isolated Category & Market Insights overflow 768",
+      "pass": true
+    },
+    {
+      "name": "Isolated Audience & Engagement overflow 390",
+      "pass": true
+    },
+    {
+      "name": "Isolated Product Performance overflow 390",
+      "pass": true
+    },
+    {
+      "name": "Isolated Sales & Revenue overflow 390",
+      "pass": true
+    },
+    {
+      "name": "Isolated Inventory overflow 390",
+      "pass": true
+    },
+    {
+      "name": "Isolated Pricing Intelligence overflow 390",
+      "pass": true
+    },
+    {
+      "name": "Isolated Category & Market Insights overflow 390",
+      "pass": true
+    },
+    {
+      "name": "Four defensible fixture groups",
+      "pass": true
+    },
+    {
+      "name": "Matrix tooltip identifies product",
+      "pass": true
+    },
+    {
+      "name": "No browser runtime errors",
+      "pass": true,
+      "detail": []
+    }
+  ],
+  "errors": []
+}

@@ -71,7 +71,7 @@ public static class ReuseReservationEndpoints
     {
         var actor=await Account(principal,profiles,database,ct);
         if(actor.Error is not null)return actor.Error;
-        await using var db=await database.DataSource!.OpenConnectionAsync(ct);
+        await using var db=await database.DataSource!.OpenObservedConnectionAsync(ct);
         var hold=await Read(db,null,id,actor.Id!.Value,false,ct);
         return hold is null?Results.NotFound():Results.Ok(Describe(hold,actor.Id.Value));
     }
@@ -81,7 +81,7 @@ public static class ReuseReservationEndpoints
     {
         var actor=await Account(principal,profiles,database,ct);
         if(actor.Error is not null)return actor.Error;
-        await using var db=await database.DataSource!.OpenConnectionAsync(ct);
+        await using var db=await database.DataSource!.OpenObservedConnectionAsync(ct);
         await using var cmd=new NpgsqlCommand("""
             SELECT id FROM app.reuse_reservation
             WHERE holder_user_id=@actor OR seller_user_id=@actor
@@ -109,7 +109,7 @@ public static class ReuseReservationEndpoints
             return Results.BadRequest(new{error="Choose a valid RELAY item and quantity."});
         var actor=await Account(principal,profiles,database,ct);
         if(actor.Error is not null)return actor.Error;
-        await using var db=await database.DataSource!.OpenConnectionAsync(ct);
+        await using var db=await database.DataSource!.OpenObservedConnectionAsync(ct);
         await using var tx=await db.BeginTransactionAsync(ct);
         // Listing is locked first, as in offer acceptance, so only one buyer can
         // establish an exclusive commitment for this listing at a time.
@@ -186,7 +186,7 @@ public static class ReuseReservationEndpoints
     {
         var actor=await Account(principal,profiles,database,ct);
         if(actor.Error is not null)return actor.Error;
-        await using var db=await database.DataSource!.OpenConnectionAsync(ct);
+        await using var db=await database.DataSource!.OpenObservedConnectionAsync(ct);
         await using var tx=await db.BeginTransactionAsync(ct);
         var hold=await Read(db,tx,id,actor.Id!.Value,true,ct);
         if(hold is null)return Results.NotFound();
@@ -224,7 +224,7 @@ public static class ReuseReservationEndpoints
             return Results.BadRequest(new{error="Explain the cancellation in 5–500 characters."});
         var actor=await Account(principal,profiles,database,ct);
         if(actor.Error is not null)return actor.Error;
-        await using var db=await database.DataSource!.OpenConnectionAsync(ct);
+        await using var db=await database.DataSource!.OpenObservedConnectionAsync(ct);
         await using var tx=await db.BeginTransactionAsync(ct);
         var hold=await Read(db,tx,id,actor.Id!.Value,true,ct);
         if(hold is null)return Results.NotFound();

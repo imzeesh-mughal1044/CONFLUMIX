@@ -1,0 +1,11 @@
+{
+  "source_files": 576,
+  "direct_sites_files": 63,
+  "transitive_inventory_files": 421,
+  "classification": {
+    "transitive_import": 358,
+    "server_boundary": 6,
+    "direct_sdk_or_token": 57
+  },
+  "limitation": "Static import/reference graph; not proof every dynamic/runtime path is accepted. Existing browser-token path remains active."
+}

@@ -1,6 +1,12 @@
 .git
 .tmp
+**/.tmp
 tmp
+.agents
+.codex
+.aws
+tests
+docs/testing/evidence
 **/node_modules
 **/.next
 **/.venv
@@ -15,3 +21,9 @@ tmp
 **/*.log
 **/*.pfx
 **/*.pem
+**/*.key
+**/*.har
+**/storage-state*.json
+**/playwright-report
+**/test-results
+**/Properties/launchSettings.json

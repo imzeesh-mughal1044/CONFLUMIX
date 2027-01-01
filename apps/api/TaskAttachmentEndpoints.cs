@@ -36,7 +36,7 @@ public static class TaskAttachmentEndpoints
     {
         var profile = await profiles.EnsureAsync(user, ct); if (profile is null) return Results.Unauthorized();
         if (db.DataSource is null) return Results.StatusCode(503);
-        await using var connection = await db.DataSource.OpenConnectionAsync(ct);
+        await using var connection = await db.DataSource.OpenObservedConnectionAsync(ct);
         if (!await Own(connection, taskId, profile.AccountId, false, ct)) return Results.NotFound();
         await using var command = connection.CreateCommand();
         command.CommandText = "SELECT a.id,u.original_filename,u.mime_type,u.byte_size FROM app.task_attachment a JOIN app.uploaded_asset u ON u.id=a.asset_id WHERE a.task_id=@task AND u.deleted_at IS NULL ORDER BY a.created_at;";
@@ -57,7 +57,7 @@ public static class TaskAttachmentEndpoints
         using var buffer = new MemoryStream(); await file.CopyToAsync(buffer, ct); var bytes=buffer.ToArray();
         var mime = Signature(bytes);
         if (mime is null || mime != file.ContentType) return Results.BadRequest(new {error="Choose a valid PNG, JPEG, WebP or PDF file."});
-        await using var connection = await db.DataSource.OpenConnectionAsync(ct);
+        await using var connection = await db.DataSource.OpenObservedConnectionAsync(ct);
         await using var transaction = await connection.BeginTransactionAsync(ct);
         await using var gate=connection.CreateCommand(); gate.Transaction=transaction;
         gate.CommandText="SELECT id FROM app.task WHERE id=@task AND owner_user_id=@owner AND status IN ('draft','published','receiving_proposals') FOR UPDATE;";
@@ -84,21 +84,22 @@ public static class TaskAttachmentEndpoints
         }
     }
 
-    private static async Task<IResult> Download(Guid taskId, Guid attachmentId, HttpContext context, ClaimsPrincipal user, ProfileStore profiles, ConflumixDatabase db, IConfiguration config, CancellationToken ct)
+    private static async Task<IResult> Download(Guid taskId, Guid attachmentId, HttpContext context, ClaimsPrincipal user, ProfileStore profiles, ConflumixDatabase db, IConfiguration config, IHttpClientFactory clients, CancellationToken ct)
     {
         var profile=await profiles.EnsureAsync(user,ct); if(profile is null)return Results.Unauthorized(); if(db.DataSource is null)return Results.StatusCode(503);
-        await using var connection=await db.DataSource.OpenConnectionAsync(ct);
+        (string Path,string Name,string Mime)? asset;
+        await using (var connection=await db.DataSource.OpenObservedConnectionAsync(ct)) {
         if(!await Own(connection,taskId,profile.AccountId,false,ct))return Results.NotFound();
-        var asset=await Find(connection,taskId,attachmentId,ct); if(asset is null)return Results.NotFound();
-        using var http=new HttpClient(); using var request=Storage(context,config,HttpMethod.Get,$"authenticated/{Bucket}/{asset.Value.Path}");
-        using var response=await http.SendAsync(request,ct); if(!response.IsSuccessStatusCode)return Results.NotFound();
-        return Results.File(await response.Content.ReadAsByteArrayAsync(ct),asset.Value.Mime,asset.Value.Name);
+        asset=await Find(connection,taskId,attachmentId,ct); if(asset is null)return Results.NotFound();
+        }
+        using var request=Storage(context,config,HttpMethod.Get,$"authenticated/{Bucket}/{asset.Value.Path}");
+        return await ForgePrivateStorage.DownloadAsync(clients.CreateClient(),request,asset.Value.Mime,asset.Value.Name,context,ct);
     }
 
     private static async Task<IResult> Remove(Guid taskId, Guid attachmentId, HttpContext context, ClaimsPrincipal user, ProfileStore profiles, ConflumixDatabase db, IConfiguration config, CancellationToken ct)
     {
         var profile=await profiles.EnsureAsync(user,ct); if(profile is null)return Results.Unauthorized(); if(profile.Status is "suspended" or "deleted")return Results.Forbid(); if(db.DataSource is null)return Results.StatusCode(503);
-        await using var connection=await db.DataSource.OpenConnectionAsync(ct);
+        await using var connection=await db.DataSource.OpenObservedConnectionAsync(ct);
         if(!await Own(connection,taskId,profile.AccountId,true,ct))return Results.NotFound();
         var asset=await Find(connection,taskId,attachmentId,ct); if(asset is null)return Results.NotFound();
         using var http=new HttpClient(); using var request=Storage(context,config,HttpMethod.Delete,$"{Bucket}/{asset.Value.Path}");

@@ -1,3 +1,4 @@
+import __demoCredentialProtection from '../local-demo-credentials.cjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -5,8 +6,8 @@ import {createRequire} from 'node:module';
 const require=createRequire(path.resolve(process.env.PLAYWRIGHT_PACKAGE_ROOT||'.tmp/playwright','package.json'));
 const {chromium}=require('playwright');
 const demo=process.env.CONFLUMIX_DEMO_DIR||'F:/CONFLUMIX-DEMO';
-const env=Object.fromEntries(fs.readFileSync(path.join(demo,'.env'),'utf8').split(/\r?\n/).filter(x=>x&&!x.startsWith('#')&&x.includes('=')).map(x=>[x.slice(0,x.indexOf('=')).trim(),x.slice(x.indexOf('=')+1).trim()]));
-const other=JSON.parse(fs.readFileSync(path.join(demo,'relay/credentials.local.json'),'utf8'));
+const env=__demoCredentialProtection.loadDemoEnvironment('community');
+const other=__demoCredentialProtection.readDemoCredential('professional');
 const record=JSON.parse(fs.readFileSync('.tmp/forge-manual-acceptance.json','utf8'));
 const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME_PATH||'C:/Program Files/Google/Chrome/Application/chrome.exe'});
 const results=[],errors=[],paymentRequests=[];

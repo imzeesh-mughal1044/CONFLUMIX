@@ -724,11 +724,198 @@ not falsely claimed as already constrained dropdowns. No readiness claim.
 Public-profile geographic IDs resolve through the public catalogue with legacy/failure fallback. Seller charts retain filters, cancel stale requests and refresh on focus/listing changes; actual error/retry behavior passed. Private authoring/organization acceptance remains incomplete. Marketplace CSS/navigation preserved. [Evidence](testing/FINAL_SHARED_PLATFORM_ACCEPTANCE.md).
 
 
-## Shared appearance and FORGE ratings — 2026-12-25
+## Academic deployment preparation checkpoint — 2026-12-22
 
-Account appearance cards and footer selector share one provider. Server preference/pre-paint resolution, independent guest cookie, auth/OS/focus updates and failed-save rollback are implemented. FORGE workroom and role profiles/overviews reuse graphical stars and genuine reputation reads. [Implementation, tests and approval limits](testing/SHARED_APPEARANCE_FORGE_RATINGS.md).
+Vercel validates public HTTPS origins/public-key configuration during builds. Browser still calls API, never Python. TROVE CSV/XLSX reuses existing ExcelJS; literal export and real workbook regressions pass. Routes/layouts unchanged. [Guide/evidence](deployment/FINAL_DEPLOYMENT_GUIDE.md).
 
 
-## CONFLUMIX Deep Teal Graphite — 2026-12-26
+## Shared intelligence foundation — 24 December 2026
 
-Deep Teal Graphite replaces provisional palettes. Shared controls, overlays, native input states, official Light logo mastheads, analytics SVG/heatmaps and FORGE stars use semantic tokens. Guest/account tab invalidation is centralized; layout and review contracts are preserved. [Report and verification limits](testing/DEEP_TEAL_GRAPHITE_HANDOVER.md).
+Root EngagementObserver reads the server enable flag (defaultfalse), then observes existing public card markers with IntersectionObserver. Only qualified visible cards, trusted detail activations, successful public detail markers and applicable community contacts enter a bounded retry-stable batch queue. Existing card classes/layouts and workspace styles are preserved. Existing daily RELAY view tracking is visible-detail-only and disabled server-side at shared activation. New shared charts/filters/insights have no disconnected production dashboard. `useIntelligence` aborts/ignores stale filtered responses. [Exact frontend contracts](data-science/MARKETPLACE_INTELLIGENCE_INTEGRATION_CONTRACTS.md); [five-width isolated acceptance and unavailable coverage](testing/SHARED_MARKETPLACE_INTELLIGENCE_VERIFICATION.md). Approved migration20261224172243 and real restricted-role verification are complete; local persistence is enabled. Genuine Next Link activations are retained even though Next prevents native navigation; modified clicks are excluded. The bounded timeout is30s, with2stable-ID retries.18live browser flows, account identity/self-exclusion and refresh/restart persistence are recorded in the linked final report.
+
+## TROVE Prompt02 — 25 December 2026
+
+Shop Manager → TROVE → Analytics → Audience & Engagement. Existing guarded SellerWorkspace remains; shared analytical controls and abort/sequence loader consume one owner-authorized response. Native history updates section query state without refetching unchanged data. Product action/drill-down uses productId; private results never mount in public product details. Real zero/insufficient/error states and snapshot/history distinctions remain explicit. [Contract and limits](data-science/TROVE_COMMERCIAL_INTELLIGENCE.md).
+
+## TROVE dashboard GUI refinement — 25 December 2026
+
+The existing store overview adds direct catalogue, orders, audience and commercial-analytics shortcuts. The commercial page retains section URLs and query navigation; native keyboard-operable disclosure panels now group reporting filters and collection coverage. Metric definitions and reporting periods remain available in each card; unavailable comparisons remain explicit. Page-scoped CSS preserves the shared shell and other marketplaces. No API contract, calculation, authorization or persistence change. See the TROVE commercial verification report for current browser evidence.
+
+SS1–SS3 refinement: seller identity/status/count cards use distinct presentation; TROVE observation/methodology disclosures group existing evidence into labeled sections. Native checkbox state, keyboard operation and analytical query contracts are unchanged. All styles are scoped to the existing TROVE pages.
+
+TROVE product performance now uses responsive product rows rather than an eleven-column scrolling table. Four primary engagement measures stay visible; six secondary measures expand per product. Pagination defaults to5with5/10/20choices; search, sorting and owner-scoped drill-down remain unchanged.
+
+At desktop widths the TROVE analytics pane suppresses its visible vertical scrollbar as requested, retaining native scrolling. The sidebar and other workspaces are unchanged.
+
+TROVE pricing GUI: a visible product picker navigates the existing owner-scoped productId query. Selected product metadata, asking price, matched cohort count and comparable median are grouped above the range and matching criteria. Pricing state is independent of engagement activity; insufficient data has no fabricated numeric scale. The engagement-only collection notice is omitted on pricing; other sections retain it.
+
+TROVE inventory stock overview now uses responsive five-row pages with search and stock/name/reservation/age sorting. Current sellable stock, reserved quantity, eligible net units and descriptive coverage stay visible; listing age, unchanged attention rules and variant stock expand via Stock details. The list consumes the existing globally filtered response directly, avoiding hidden audience-search state. Search accepts readable statuses (for example sold out). Default order is available stock descending;5/10/20page sizes and existing product-to-audience drill-down remain.
+
+
+## Prompt03 RELAY resale intelligence - 25 December 2026
+
+Shop Manager -> RELAY -> Seller Analytics -> Audience & Engagement; My Listings -> Listing Engagement for ordinary Community owners. Shared reporting controls and `useIntelligence` abort/sequence guards feed compact searchable/sortable 5/10/20 rows and owned listing drill-down. Mobile has a labeled section selector. Existing Professional Reports retains its separate legacy filters/metrics. Price Intelligence links to the existing exact-default benchmark, including owned drafts. No community checkout, offers, revenue or Professional eligibility is introduced. The source diagram remains browser -> authenticated ASP.NET -> private Python -> aggregate Recharts rendering.
+
+
+## FORGE Skill & Opportunity Intelligence — Prompt04 (25 December 2026)
+
+Publisher Studio → Audience & Engagement → /dashboard/tasks/publisher/analytics?section=audience; Solver Studio → Opportunity Intelligence → /dashboard/tasks/solver/analytics?section=opportunities. Existing operational/proposal/review/workroom/HAVEN navigation remains. Individual owned taskId drill-down uses backend authorization. Shared cancellation/sequence guards feed all charts from one selected snapshot; mobile section selector,5/10/20rows and local light/dark/system analytical surfaces are scoped to FORGE. No business-write handler or global theme rewrite. [Exact consolidated lead tests](testing/RELAY_FORGE_CONSOLIDATED_MANUAL_ACCEPTANCE.md).
+
+
+## Semantic FORGE/main merge reconciliation — 25 December 2026
+
+Reviewed and resolved 25 files / 30 hunks while preserving Prompt01–04, shared contracts, private ownership boundaries, two-reader FORGE backpressure, connection release and existing HAVEN. No migration, grant, credential, payment, deployment or Git write operation. Earlier reports and the 28-case RELAY/FORGE manual checklist remain preserved; lead sign-off remains pending. [Complete semantic inventory, fresh verification, limitations and merge handover](testing/FORGE_MAIN_MERGE_RESOLUTION_20261225.md). Runtime overlap acceptance remains limited by observed four-connection pool exhaustion; the linked handover distinguishes passed, partial, failed and unavailable checks.
+
+
+## HAVEN intelligence Prompt05 — 26 December 2026
+
+Organization Studio Analytics now hosts seven HAVEN analytical sections; sidebar Reach & Engagement and owned need management deep-link to `/dashboard/donations/analytics?section=audience&entityId=<owned UUID>`. The existing independent contributor Impact Analytics tab hosts the separate resource report; contextual seller/FORGE workspaces retain their scopes. Secondary filters expand, current snapshots are labelled separately from event periods, shared abort/sequence guards and a deadline prevent stale/unbounded UI. A Suspense boundary covers query-driven OrganizationShell navigation. Existing summaries load only when their disclosure opens. [Methods](data-science/HAVEN_RESOURCE_AND_SOCIAL_IMPACT_INTELLIGENCE.md); [manual instructions](testing/FINAL_MARKETPLACE_INTELLIGENCE_MANUAL_ACCEPTANCE.md).
+
+## TROVE/RELAY report recovery — 26 December 2026
+
+Existing report routes/layouts stay intact. TROVE dashboard/commercial and RELAY seller/model-specific service readers use bounded GET-only transient recovery, no-store, cancellation and a 30second transport deadline. Authorization/validation failures and writes are not retried; no fake zero or cached private response fallback. [Acceptance and limitations](testing/ANALYTICS_RELIABILITY_20261226.md).
+
+Whole-load analytical deadlines include session lookup and JSON, retaining sequence guards and existing layouts. TROVE/RELAY report429 now asks the user to wait; it is never auto-retried.
+
+
+## RELAY analytical GUI consistency — 26 December 2026
+
+RELAY analytics changes only the section URL through native history, reusing the current authenticated report and filters. Data-filter changes still call the existing service. Store Settings retains /dashboard/reuse#reuse-shop-configuration, which now exposes an explicit Edit shop details dialog rather than an embedded disclosure form. [Actual checks, limits and manual steps](testing/RELAY_ANALYTICS_GUI_20261226.md).
+
+
+## Marketplace workspace navigation refinement — 28 December 2026
+
+Marketplace management navigation reuses a shared teal identity/header presentation. TROVE/RELAY read their existing owned store/logo, FORGE its existing profile/photo, HAVEN its owned organization name (no logo field), and Community/contributor pages their existing account profile/photo. Routes, role eligibility and analytical flow remain unchanged; seller/FORGE drawers add keyboard containment and focus return. [Sidebar handover](testing/WORKSPACE_SIDEBARS_20261228.md).
+
+
+HAVEN local acceptance authentication is now reusable: owner-entered password is DPAPI-encrypted outside the repository with owner/SYSTEM-only ACL. The existing Python and browser login methods load it privately in memory; genuine API identity/organization ownership and two fresh browser sign-ins passed. No password reset, account creation, auth-policy change, cookie/token export or Git write occurred. Final sidebar evidence is recorded in the 28 December sidebar handover.
+
+
+## Corrective theme restoration — 28 December 2026
+
+Removed the unintended device-dark management navigation override and restored original TROVE tokens/proportions. Preserved identities, semantic icons, existing local analytical dark palettes and all domain contracts. Analytical appearance now persists through the existing panel selectors using a non-sensitive local preference. No API, schema, dataset, calculation, privilege or deployment change. This supersedes earlier sidebar dark-mode acceptance claims. [Evidence and verification](testing/THEME_RESTORATION_20261228.md).
+
+
+## Non-functional boundary update — 29 December 2026
+
+Registration/reset share the approved eight-character prospective validator; login is unchanged. Local-scope logout preserves other sessions. GeographicLink prefetch starts on pointer/keyboard intent; public location reads use bounded single-flight/LRU/TTL caching. Private auth responses remain no-store. Basic CSP restrictions are enforced, full script CSP is report-only. No UI theme/chart redesign. See testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md.
+
+
+## Non-functional continuation checkpoint — 29 December 2026
+
+Current verified continuation supersedes the initial non-functional handover: enforced production script nonce CSP; optional provider TOTP and recent-AMR account-security actions; actual JWT-policy fixtures; bounded account/reference read coalescing and owner-only media-signing batches; account/input-scoped Python result caching; safe telemetry and actual Npgsql pool observations; fail-closed local clamd adapter with simulated protocol coverage. Media and selected analytical handlers release read-only DB leases before external I/O; upload/mutation transaction boundaries remain unchanged.
+
+The [final handover](testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md), [96-point ledger](testing/NON_FUNCTIONAL_96_POINT_ACCEPTANCE_LEDGER.md), [247-control matrix](security/SECURITY_CONTROL_COMPLIANCE_MATRIX.csv), [performance measurements](performance/FINAL_PERFORMANCE_BENCHMARKS.md) and [read-only database audit](database/NON_FUNCTIONAL_READONLY_AUDIT_20261229.md) distinguish evidence from incomplete coverage. The explicit password minimum is8characters; existing login unchanged. No Git writes, migrations, provider settings, new payments, genuine record deletion or BFF activation. Production approval is not granted.
+
+## Verified continuation flow - 30 December 2026
+
+Root server route resolves location search parameters before rendering HomePage, avoiding whole-hero client suspension. Four public discovery sources publish progressively with at most2 in flight; the exact global date/mode/ID top4 derives from existing samples rather than a fifth federation. Mode-tab selection does not refetch all sources. Product/RELAY card and seller identity links use existing intent prefetch. Only first2 RELAY browse card images become eager/high priority; dimensions, image byte optimization, default lazy behavior elsewhere and CSS remain.
+
+SellerRouteGuard obtains only version/completedAt through authenticated same-mode categories/status; full category authoring remains unchanged. Password interfaces keep shared8Unicode/72UTF8-byte policy and advisory accessibility controls. Normal Supabase cookie ownership stays unchanged; the BFF laboratory has its own origin/cookie and requires lead-approved rollout. Latest production content acceptance:10 routes/50 widths,3 existing accounts, both FORGE roles and HAVEN legacy disclosure, no failures. Details and caveats: testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md.
+
+
+## Configuration 01 preservation - 30 December 2026
+
+No UI, route, branding, authentication contract or browser credential ownership change. The native API database connection now verifies its server certificate; browser and Python service paths remain unchanged. Genuine existing-account/read/analytical verification is recorded in the Configuration01 report; this does not certify every domain mutation.
+
+
+## Configuration 03 preservation - 30 December 2026
+
+No route, component, theme, sidebar, pricing display or browser auth behavior was changed. No post-removal browser acceptance occurred because index removal is gated before execution. Lead-reported hosted settings do not establish genuine MFA or pricing acceptance. See database/CONFIGURATION_03_INDEXING_HANDOVER.md.
+
+
+## Configurations 04/05 authentication preservation - 30 December 2026
+
+Existing normal browser-to-API/JWT/Supabase flow remains; no global BFF rewrite or application-cookie change. Login/Google callbacks/profile synchronization, new-password validator/manager controls, optional security UI and four-mode shells are preserved. All credential adapters stay in scripts/tests, never imported into application bundles. Real3account/10workspace observations and current-session logout/switching are distinct from isolated password/MFA/rate-limit fixtures and unperformed genuine Google/MFA/recovery. See security/CONFIGURATION_04_AUTHENTICATION_VERIFICATION.md.
+
+
+## Configuration06 backup/recovery preparation - 30 December 2026
+
+Configuration06 changes no UI/authentication/marketplace flow. Recovery must preserve existing callbacks/UUID ownership/private media and independently restore approved frontend configuration. No cookie/session export or source-theme change; isolated acceptance remains future work.
+
+## Security hardening merge resolution - 30 December2026
+
+Merge preserves incoming HAVEN/FORGE analytical navigation alongside persistent analytical appearance, deferred organization charts, workspace identity and keyboard/mobile drawer behavior. No shared CSS redesign or API contract change. Genuine read-only sidebar and production-CSP acceptance is in testing/SECURITY_HARDENING_MERGE_RESOLUTION.md.
+
+
+## Configuration07 boundary — 30 December2026
+
+No frontend routes, CSS, workspace/sidebar, forms, cookies or account-switching flows changed. Business data remains API-mediated; private media uses existing authorized proxies. The new backend revocation marker is not attached to live routes; no new frontend logout/global BFF path is activated. A future pilot must explicitly preserve local current-session logout and independent devices, and handle401/503 accurately. See docs/security/CONFIGURATION_07_SESSION_REVOCATION.md. UI/browser layout reacceptance is not claimed for an unchanged frontend.
+
+
+## Configuration08 isolated transport — 31 December2026 PKT
+
+Existing UI, forms, four-mode designs, sidebar and browser Supabase/Storage/payment transports unchanged. New default-off `/api/bff-pilot/*` Next route has separate HttpOnly session/flow handles and synchronizer CSRF. proxy.ts skips legacy getUser/refresh only for that new prefix, preventing duplicate provider verification and legacy-cookie modification. No normal consumer migrated. Actual pilot3account/multi-tab/switch/cache/media acceptance is separate from unavailable genuine Google/MFA/recovery/upload and visual rollout acceptance. Read security/CONFIGURATION_08_HTTPONLY_AND_BFF.md before expanding routes; cannot just mark legacy browser SDK cookies HttpOnly.
+
+
+## Configuration08B — 31 December 2026 PKT
+
+No frontend, CSS, chart, BFF, cookie or marketplace workflow changes. Existing web/API/analytics remain healthy. Scheduler-pause and telemetry changes are backend preparation only; no controlled refresh or service restart occurred.
+
+
+### Configuration08B authorized independent-runtime continuation —31 December2026
+
+The lead authorized graceful separation of the concurrently -k group. Web3000
+PID23688 and analytics8000 PID19720 now survive API-only restart. A normal
+scheduled API12988 cycle directly correlated PostgreSQL backend3981385 and lock
+72006001/transaction05:38:08.221295Z; it committed in47.730s with227 commands.
+Current API11704 logs one worker, scheduling explicitly paused. Read-only samples
+over a full scheduler interval found no matching lock or stamp advance. All
+general/DB health checks200 and approved HAVEN identity/ownership reads passed.
+VerifyFull/session5432/pool4 retained. No refresh POST has been issued. Previous
+orchestration-permission/unloaded-source blockers are superseded; explicit one-POST
+approval and genuine isolated PostgreSQL equivalence remain outstanding. Snapshot
+age grows beyond120s while paused, as designed; no freshness extension. See
+docs/testing/CONFIGURATION_08B_HAVEN_EVALUATOR_ACCEPTANCE.md for current evidence,
+operational side effects and default-scheduler restoration. No acceptance totals
+changed, Configuration06 backup still deferred, Configuration09 not started.
+
+
+### Configuration08B final approved operational execution —31 December2026
+
+Exactly one explicitly approved prepared-runner refresh POST returned200 in
+87.979s; API11704/backend3984711 committed,229 measured client commands,
+87.460s post-commit snapshot age and32.540s remaining freshness. No retry.
+Protected counts, decisions, notification uniqueness and financial/sponsorship/
+allocation canonical digests matched before, immediately after and after observation.
+
+Normal scheduling is restored on independent API18936 (one worker/true);
+web23688 and analytics19720 retained their identities; final general/DB health200.
+The365.939s authenticated observation records all19 samples per endpoint:
+matching13x200/6x503, analytics12x200/7x503; six worker cycles committed, recorded
+acquisition failures/pool timeouts0. Overall PARTIAL; sustained120s freshness FAIL.
+No semantics extension or clean-window resampling. Genuine isolated PostgreSQL
+equivalence remains unverified; Configuration06 backup remains deferred.
+
+Unexpected hosted history drift:83 before/immediately after POST,84 after the
+window; new20261231060331 shared_account_theme_preference, actor unverified.
+This agent performed no migration/DDL/history write; no repair attempted. Treat
+environment isolation as PARTIAL and seek lead review. Exact current criteria,
+all response samples, durations, metrics, digests and limitations:
+docs/testing/CONFIGURATION_08B_HAVEN_EVALUATOR_ACCEPTANCE.md. Previous waiting-
+approval/paused-service notes are historical. No Git writes or Configuration09;
+96/247 acceptance totals unchanged.
+
+
+### Configuration09 upload and resource security —31 December2026
+
+Existing clamd adapter reused, still default-off. Multipart filename/type/content/
+size admission now runs even without scanning; two active upload requests and two
+direct-object verifications, no waiting queues, bounded deadlines and actual-byte
+validation. WebP dimensions and CSV formula-prefix escaping strengthened.
+Backend build0 warnings/errors; UploadScanning55 isolated (including real ASP.NET
+buffer cleanup, fake engine/Storage); SharedAccount50; Python23; frontend typecheck
+pass/lint0 errors5 unchanged-file warnings; live12/12 negative/read-only checks.
+No genuine engine/EICAR or durable quarantine acceptance. No private files sent
+externally. Seven buckets private, shop bucket public, hosted limits/policies
+unchanged. Current machine8072MiB total/941MiB available; installation not safe
+against cited engine guidance. See CONFIGURATION_09_HANDOVER.md,
+CONFIGURATION_09_RESOURCE_CAPACITY.md and CONFIGURATION_09_MALWARE_SCANNING.md
+under docs/security. No status promotion:96 totals23/71/2;247 totals5/2/174/35/31.
+Full requirement bodies preserved. No evaluator/freshness changes or additional
+refresh; backup/global security activations remain deferred. Stop at09.
+
+
+### 2026-12-31 — Configuration09 controlled merge checkpoint
+
+Resolved 27 conflicted files / 51 hunks against both branches and ancestor; preserved marketplace implementations and Configuration01–09 security contracts. Original 96/247 classifications are unchanged. Hosted theme migration 20261231060331 exists but is absent from both inspected branch trees; no history repair performed. See [controlled merge handover](testing/CONFIGURATION_09_MERGE_RESOLUTION.md) for per-file decisions, tests, service observations and limitations. No Git writes or Configuration10 work.

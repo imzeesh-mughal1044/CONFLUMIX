@@ -1,0 +1,77 @@
+{
+  "checks": [
+    {
+      "name": "Five rows by default",
+      "pass": true
+    },
+    {
+      "name": "No document overflow 1440",
+      "pass": true
+    },
+    {
+      "name": "No product scrollbar 1440",
+      "pass": true
+    },
+    {
+      "name": "No document overflow 1024",
+      "pass": true
+    },
+    {
+      "name": "No product scrollbar 1024",
+      "pass": true
+    },
+    {
+      "name": "No document overflow 768",
+      "pass": true
+    },
+    {
+      "name": "No product scrollbar 768",
+      "pass": true
+    },
+    {
+      "name": "No document overflow 390",
+      "pass": true
+    },
+    {
+      "name": "No product scrollbar 390",
+      "pass": true
+    },
+    {
+      "name": "All six secondary metrics accessible",
+      "pass": true
+    },
+    {
+      "name": "Expanded row fits mobile",
+      "pass": true
+    },
+    {
+      "name": "Next page changes products",
+      "pass": true
+    },
+    {
+      "name": "Previous restores first page",
+      "pass": true
+    },
+    {
+      "name": "Page size ten",
+      "pass": true
+    },
+    {
+      "name": "Search empty state",
+      "pass": true
+    },
+    {
+      "name": "Unavailable CTR fits one mobile line",
+      "pass": true
+    },
+    {
+      "name": "Requested vertical scrollbar hidden",
+      "pass": true
+    },
+    {
+      "name": "Native wheel scrolling retained",
+      "pass": true
+    }
+  ],
+  "errors": []
+}

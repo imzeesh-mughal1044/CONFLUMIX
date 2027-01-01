@@ -1,5 +1,7 @@
 # Migration Plan
 
+> **Configuration12 current reconciliation,1January2027:** Historical design/review text below is not the current deployed inventory. Current local/live-main migration sources83; last privileged hosted evidence84, fresh count UNVERIFIED because restricted history access is denied. Theme column exists but original20261231060331SQL/provenance and preference API/UI persistence source are absent. Preserve both promotion indexes and five timestamp mappings; no repair/replay/DDL. Exact owner recovery plan: [final handover](../testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md#configuration12--final-integration-and-release-gates--1-january-2027).
+
 ## BE-DON-01 applied migration (2026-12-18)
 
 Lead-approved `20261218054915_haven_organization_profiles` is applied through Supabase MCP. It adds private organization profile/document extensions, creator-composite FK, owner RLS/scoped grants and a private server-only Storage bucket. Canonical SQL is in `supabase/migrations/20261218054915_haven_organization_profiles.sql`; do not replay the historical review candidate. Actual persistence/concurrency/isolation/Storage and controlled analytics verification passed; temporary records/objects were removed. [Evidence](BE_DON_01_VERIFICATION.md). The original baseline planning passages below are historical.
@@ -236,3 +238,27 @@ Lead authorized routine additive Group 2 migrations. Supabase MCP applied `20261
 ## Pending shared address archive (2026-12-18)
 
 Candidate: `docs/database/migrations/SHARED_ACCOUNT_ADDRESS_ARCHIVE_PENDING.sql`. Adds nullable `app.user_address.archived_at` and prevents archived defaults, using existing UPDATE privileges without DELETE/table/Storage grants. It preserves historical order snapshots and requires fresh hosted history/constraints/default-ACL/Storage inspection via Supabase MCP. **The lead explicitly instructed not to apply this migration. It is not an applied migration and must not be replayed as one.** Existing address reads/creation/edit/defaults work without it; removal returns an explicit dependency response. [Verification](SHARED_ACCOUNT_VERIFICATION.md).
+
+## Analytical runtime correction — 26 December 2026
+
+No migration is needed or applied for the analytical availability correction. Existing authorized extraction now releases legacy TROVE/RELAY SQL leases before Python HTTP; schema, indexes, grants, ownership predicates, session5432/TLS/reset and pool4 remain unchanged. [Runtime evidence and remaining hosted connectivity limitations](../testing/ANALYTICS_RELIABILITY_20261226.md).
+
+
+## RELAY analytical GUI consistency — 26 December 2026
+
+The RELAY analytics GUI correction requires no SQL migration, new query, index, grant or Storage policy. Persisted shop descriptions and analytical observations remain unchanged; browser acceptance submits no business writes. [Actual checks, limits and manual steps](../testing/RELAY_ANALYTICS_GUI_20261226.md).
+
+
+## Configuration 03 standalone DDL procedure pending - 30 December 2026
+
+No schema/history change was made. The current MCP maintenance identity is available, but no approved standalone concurrent-DDL plus history-only repair/replay procedure exists in the inspected project. Per Configuration03 section6 execution stops before DROP. [The concrete proposal](CONFIGURATION_03_INDEXING_HANDOVER.md) requires dedicated autocommit maintenance execution, successful postflight, then exactly one verified version recorded with approved CLI history repair without replay. No pending version/file was introduced;83 hosted history rows remain unchanged. Do not feed concurrent DROP/CREATE to a transaction wrapper.
+
+
+## Configuration 03 closed without DDL - 30 December 2026
+
+Configuration04/05 supersedes the earlier execution-procedure gate: index removal is deferred by the lead, selection/evaluation complete. Preserve both indexes/all83migrations. No pending migration file/history repair/client installation was introduced or authorized; no procedure approval is requested to finish this assignment.
+
+
+## Configuration06 backup/recovery preparation - 30 December 2026
+
+Configuration06 found83hosted/83local SQL migrations but five differing version timestamps. Preserve actual hosted history and local filenames separately; review statement/content equivalence before reconstruction. No repair/replay/rename authorized. See Configuration06 recovery report and full sanitized catalogue; migration reconstruction alone is not data/Auth/Storage restoration.

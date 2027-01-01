@@ -1,0 +1,33 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const Module = require('node:module');
+const path = require('node:path');
+const ts = require('../../apps/web/node_modules/typescript');
+const filename = path.resolve('apps/web/src/lib/identity-read-coordinator.ts');
+const loaded = new Module(filename, module);
+loaded.filename = filename;
+loaded._compile(ts.transpileModule(fs.readFileSync(filename, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 } }).outputText, filename);
+const { IdentityReadCoordinator } = loaded.exports;
+(async () => {
+  const reads = new IdentityReadCoordinator();
+  let calls = 0, commits = 0, release;
+  const pending = new Promise(resolve => { release = resolve; });
+  const a = reads.run('user', async () => { calls++; return pending; }, () => commits++);
+  const b = reads.run('user', () => { throw Error('Duplicate identity network call'); });
+  release({ account: 'one' });
+  assert.deepEqual(await a, await b);
+  assert.equal(calls, 1); assert.equal(commits, 1);
+  await reads.run('user', async () => { calls++; return {}; });
+  assert.equal(calls, 2); // No TTL cache of an authorization decision.
+  let finish;
+  const old = reads.run('profile:one', () => new Promise(resolve => { finish = resolve; }), () => commits++);
+  await Promise.resolve();
+  reads.invalidate();
+  const fresh = await reads.run('profile:two', async () => ({ account: 'two' }));
+  finish({ account: 'one' });
+  await assert.rejects(old, /account changed/);
+  assert.equal(fresh.account, 'two'); assert.equal(commits, 1);
+  await assert.rejects(reads.run('failed', async () => { throw Error('temporary'); }), /temporary/);
+  assert.equal(await reads.run('failed', async () => 'recovered'), 'recovered');
+  console.log('PASS: 9 identity coalescing, no-TTL, generation, logout/account-switch and recovery assertions.');
+})().catch(error => { console.error(error.message); process.exitCode = 1; });

@@ -1,7 +1,8 @@
+import __demoCredentialProtection from '../local-demo-credentials.cjs';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';import path from 'node:path';import {createRequire} from 'node:module';
 const require=createRequire(path.resolve('.tmp/playwright/package.json'));const {chromium}=require('playwright');
-const dir=process.env.CONFLUMIX_DEMO_DIR;const env=Object.fromEntries(fs.readFileSync(path.join(dir,'.env'),'utf8').split(/\r?\n/).filter(s=>s&&!s.startsWith('#')&&s.includes('=')).map(s=>[s.slice(0,s.indexOf('=')).trim(),s.slice(s.indexOf('=')+1).trim()]));
+const dir=process.env.CONFLUMIX_DEMO_DIR;const env=__demoCredentialProtection.loadDemoEnvironment('community');
 const manifestPath='.tmp/haven-g2-live.json';let manifest=JSON.parse(fs.readFileSync(manifestPath,'utf8'));const title=manifest.prefix+' browser desks';const errors=[];const results=[];
 const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});
 try{const context=await browser.newContext({viewport:{width:1440,height:1000}});const page=await context.newPage();page.setDefaultTimeout(60000);page.setDefaultNavigationTimeout(120000);page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.accept());

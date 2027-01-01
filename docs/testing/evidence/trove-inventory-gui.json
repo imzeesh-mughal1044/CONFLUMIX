@@ -1,0 +1,117 @@
+{
+  "checks": [
+    {
+      "name": "Inventory defaults to five rows",
+      "pass": true
+    },
+    {
+      "name": "Persisted stock quantities unchanged",
+      "pass": true
+    },
+    {
+      "name": "Coverage availability unchanged",
+      "pass": true
+    },
+    {
+      "name": "Inventory document fits 1440",
+      "pass": true
+    },
+    {
+      "name": "No inventory row scrollbar 1440",
+      "pass": true
+    },
+    {
+      "name": "Inventory document fits 1024",
+      "pass": true
+    },
+    {
+      "name": "No inventory row scrollbar 1024",
+      "pass": true
+    },
+    {
+      "name": "Inventory document fits 768",
+      "pass": true
+    },
+    {
+      "name": "No inventory row scrollbar 768",
+      "pass": true
+    },
+    {
+      "name": "Inventory document fits 390",
+      "pass": true
+    },
+    {
+      "name": "No inventory row scrollbar 390",
+      "pass": true
+    },
+    {
+      "name": "Keyboard stock details",
+      "pass": true
+    },
+    {
+      "name": "Age and attention retained",
+      "pass": true
+    },
+    {
+      "name": "Next inventory page",
+      "pass": true
+    },
+    {
+      "name": "Previous inventory page",
+      "pass": true
+    },
+    {
+      "name": "Ten-row option",
+      "pass": true
+    },
+    {
+      "name": "Stock sort uses real quantities",
+      "pass": true
+    },
+    {
+      "name": "Persisted variant stock retained",
+      "pass": true
+    },
+    {
+      "name": "Inventory search empty state",
+      "pass": true
+    },
+    {
+      "name": "Search clearing restores products",
+      "pass": true
+    },
+    {
+      "name": "Inventory failure is not zero stock",
+      "pass": true
+    },
+    {
+      "name": "Useful default stock sort",
+      "pass": true
+    },
+    {
+      "name": "Highest persisted stock first",
+      "pass": true
+    },
+    {
+      "name": "Final layout fits 1440",
+      "pass": true
+    },
+    {
+      "name": "Final layout fits 1024",
+      "pass": true
+    },
+    {
+      "name": "Final layout fits 768",
+      "pass": true
+    },
+    {
+      "name": "Final layout fits 390",
+      "pass": true
+    },
+    {
+      "name": "Natural status search",
+      "pass": true
+    }
+  ],
+  "errors": []
+}

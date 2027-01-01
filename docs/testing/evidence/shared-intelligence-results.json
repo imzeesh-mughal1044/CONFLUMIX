@@ -1,0 +1,67 @@
+{
+  "date": "2026-12-24",
+  "fixtureOnly": true,
+  "browser": {
+    "checks": 47,
+    "events": [
+      {
+        "type": "impression",
+        "entityType": "product",
+        "attributed": false
+      },
+      {
+        "type": "listing_click",
+        "entityType": "product",
+        "attributed": true
+      },
+      {
+        "type": "detail_view",
+        "entityType": "resource",
+        "attributed": false
+      }
+    ],
+    "requests": 15,
+    "errors": [],
+    "actualHiddenTabObserved": false,
+    "fixtureOnly": true
+  },
+  "services": {
+    "ports": [
+      {
+        "port": 3000,
+        "http": "not reachable"
+      },
+      {
+        "port": 5000,
+        "http": "not reachable"
+      },
+      {
+        "port": 8000,
+        "http": "not reachable"
+      }
+    ],
+    "normalServicesStartedByTask": false,
+    "temporaryFixtureServers": "closed after tests",
+    "listenerInspection": "netstat -ano -p tcp returned no matches for 3000/5000/8000"
+  },
+  "pythonFullSuite": {
+    "passed": 221,
+    "existingWarnings": 1
+  },
+  "pythonLatestTargeted": {
+    "passed": 25,
+    "existingWarnings": 1
+  },
+  "csharpIsolatedAssertions": 39,
+  "persistentEngagement": "disabled; SQL proposal not applied",
+  "hostedAcceptance": "not executed; MCP unavailable and migration requires lead approval",
+  "frontend": {
+    "typecheck": "passed",
+    "lintErrors": 0,
+    "preExistingLintWarnings": 5,
+    "productionBuild": "passed",
+    "staticPages": 119,
+    "verificationBuildIsolated": true,
+    "generatedDevTypePathsRestored": true
+  }
+}

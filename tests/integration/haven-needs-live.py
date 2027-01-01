@@ -8,7 +8,7 @@ import httpx
 demo=Path(os.environ["CONFLUMIX_DEMO_DIR"]);sys.path.insert(0,str(demo/"scripts"))
 from conflumix_demo import Client
 base=os.environ.get("CONFLUMIX_API_URL","http://localhost:5000")
-a=Client();other=json.loads((demo/"relay/credentials.local.json").read_text());b=Client(env={**a.env,**other})
+a=Client();other=__import__("conflumix_demo").load_demo_credentials("professional");b=Client(env={**a.env,**other})
 manifest_path=Path('.tmp/haven-g2-live.json')
 manifest={"prefix":"HAVEN G2 acceptance "+uuid.uuid4().hex[:10],"createdOrganizations":[],"organizations":[],"needs":[],"documents":[],"checks":[]}
 transport=httpx.Client(timeout=60,trust_env=False)

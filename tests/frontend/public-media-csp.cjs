@@ -1,0 +1,21 @@
+const assert=require('node:assert/strict'),fs=require('node:fs');
+const ts=require('../../apps/web/node_modules/typescript');
+require.extensions['.ts']=(m,f)=>m._compile(ts.transpileModule(fs.readFileSync(f,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022}}).outputText,f);
+const{canOptimizePublicMedia,publicMediaPatterns}=require('../../apps/web/src/lib/public-media-optimization.ts');
+const{nonceScriptPolicy}=require('../../apps/web/src/lib/security-headers.ts');
+let checks=0;function check(value,label){assert.ok(value,label);checks++}
+const base='https://api.example.invalid',id='11111111-1111-4111-8111-111111111111';
+check(canOptimizePublicMedia(`${base}/api/trove/products/${id}/images/${id}`,base),'Eligible public TROVE proxy');
+check(canOptimizePublicMedia(`${base}/api/reuse/listings/${id}/images/${id}`,base),'Eligible public RELAY proxy');
+for(const source of [`${base}/api/account/profile/photo`,`${base}/api/haven/organization/documents/${id}`,`${base}/api/trove/products/${id}/images/${id}?token=private`,'http://127.0.0.1/private',`${base}/api/trove/products/not-a-guid/images/${id}`,'data:image/svg+xml,fixture'])check(!canOptimizePublicMedia(source,base),'Private/signed/invalid media excluded');
+check(canOptimizePublicMedia('/brand/conflumix.png',base),'Local static public brand media');
+check(publicMediaPatterns(base).length===2&&publicMediaPatterns(base).every(p=>p.search===''&&p.hostname==='api.example.invalid'),'Only exact public remote media origins without query strings');
+const policy=nonceScriptPolicy('abcdefghijklmnopqrstuv==',base,'https://auth.example.invalid');
+const script=policy.split(';').map(d=>d.trim()).find(d=>d.startsWith('script-src '));
+check(script.includes("'nonce-abcdefghijklmnopqrstuv=='")&&script.includes("'strict-dynamic'"),'Nonce and strict-dynamic authorize bootstrap');
+check(!script.includes('unsafe-inline')&&!script.includes('unsafe-eval'),'No unsafe production script execution');
+check(policy.includes("script-src-attr 'none'"),'Inline HTML script attributes denied');
+check(policy.includes(base)&&policy.includes('https://auth.example.invalid'),'Actual API/Auth connections allowed');
+check(policy.includes("style-src 'self' 'unsafe-inline'"),'Existing chart/style attributes explicitly supported');
+assert.throws(()=>nonceScriptPolicy('caller supplied nonce'),/cryptographic/);checks++;
+console.log(`PASS: ${checks} public-media authorization exclusions and nonce-CSP policy assertions.`);

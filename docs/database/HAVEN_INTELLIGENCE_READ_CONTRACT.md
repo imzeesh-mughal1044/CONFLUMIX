@@ -1,0 +1,15 @@
+# HAVEN intelligence read contract — 26 December 2026
+
+No migration is proposed, created, applied or replayed. Existing `20261224172243` remains the previously accepted shared engagement migration; this task does not assert a freshly retrieved hosted migration history.
+
+Supabase MCP `execute_sql` and `list_migrations` both failed OAuth refresh (`Failed to parse server response`). The existing authorized restricted database configuration was used for read-only transactions, without credential output. Runtime remains `conflumix_api_login`, non-superuser/non-bypass-RLS/non-create-role/non-create-database. Fresh catalog checks found29default ACL entries and13Storage policies; private event SELECT and required scoped HAVEN reader execution are available, browser event SELECT denied. Migration-history schema usage is denied to this login, and was not bypassed. No grants/default ACL/Storage policy changes were made.
+
+Inspected actual columns and existing need quantity/status/urgency/category/organization/reference checks, request uniqueness, ownership/status/public/location indexes. `saved_item` has product/reuse references, no HAVEN need/resource references. The analytics therefore report HAVEN saves unavailable rather than adding schema. Existing handover/financial functions remain the business authority.
+
+Read model: [HavenIntelligenceEndpoints.cs](../../apps/api/HavenIntelligenceEndpoints.cs). JWT-derived actor; explicit completed active organization-owner predicate or direct resource ownership; bounded read-only repeatable-read snapshot. Existing `app.haven_impact_observations('organization'|'donor')` preserves natural grains and participant scope. Commercial physical source is classified by the actual RELAY ownership model. Internal pseudonymous engagement identifiers are transferred only to protected Python, never returned to browsers.
+
+A sanitized actor-context SQL audit confirmed the existing organization profile is eligible and has seven owned published needs and27authorized observations (7need,1handover,3financial,14opportunity,1sponsorship,1physical contribution). This is SQL source availability, **not authenticated owner-browser acceptance**, and the counts do not claim received resources or confirmed money. A context-free RLS query returned0needs; that result must not be described as an empty database/global count.
+
+Two simultaneous new HAVEN source readers are admitted; excess requests503/Retry-After2. Row caps reject incomplete snapshots. Pool4/session configuration and separate FORGE cap2 remain unchanged. New source connections close before Python; existing need-progress/impact readers also return their committed SQL leases before awaiting Python. The prior overlapping-browser pool exhaustion remains a separate operational limitation until freshly verified.
+
+No historical backfill, business write, allocation/matching decision, payment, receipt, account, membership, image or disabled lifecycle transition is changed. [Methods](../data-science/HAVEN_RESOURCE_AND_SOCIAL_IMPACT_INTELLIGENCE.md), [executed verification](../testing/HAVEN_RESOURCE_AND_SOCIAL_IMPACT_INTELLIGENCE_VERIFICATION.md).

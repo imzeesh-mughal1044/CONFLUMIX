@@ -206,3 +206,44 @@ Both branch histories are preserved above. Later applied-migration evidence supe
 ## Final shared-platform demonstration checkpoint — 2026-12-21
 
 [x] Explicit numeric/unit predicates verified before SQL count/order/pagination; compatible bounds, malformed values and category isolation tested. [x]64 restricted checks include actual catalogue totals and normalized SQL comparisons. Existing dictionary/adjacency/hierarchy evidence retained; database/library behavior is not relabelled as custom code. No new unmeasured complexity or performance claim. [Evidence](../testing/FINAL_SHARED_PLATFORM_ACCEPTANCE.md).
+
+
+## Academic deployment preparation checkpoint — 2026-12-22
+
+Infrastructure group preserves hierarchy/filtering/ranking/matching algorithms. No new DSA completion claim; targeted checks cover CSV quoting/workbook boundaries. Hosted network/container acceptance remains separate. [Guide/evidence](../deployment/PREPARATION_CHECKS.md).
+
+
+## Prompt01 shared intelligence — 24 December 2026
+
+C# ingestion uses a dictionary for one public-eligibility lookup per distinct entity in a <=24event batch (expectedO(B)lookup/dedup bookkeeping, at mostBdatabase lookups); SQL/API source is capped20000. Browser queue/ledgers are bounded; Python uses sets/dictionaries, deterministic category ordering and indexed time bins. Entity-time B-tree and uniqueness constraints are applied in migration20261224172243. Two real restricted runtime connections demonstrated unique-window serialization in rollback-only fixtures; genuine HTTP retries also preserved totals. This is practical ingestion/grouping, not a new custom ranking/search algorithm.39isolated C# policy/HTTP assertions and shared numerical/browser tests are recorded in [verification](../testing/SHARED_MARKETPLACE_INTELLIGENCE_VERIFICATION.md). No academic database/concurrency criterion is declared satisfied solely from proposal SQL.
+
+
+## Prompt03 RELAY resale intelligence - 25 December 2026
+
+RELAY uses parameterized PostgreSQL owner/filter/order operations with explicit caps, Python dictionaries/sets for ID membership/event grouping/transaction and proposal linkage, and Counter for retained saves. Per-thread proposal sort is bounded to200; total20000. Matrix category scans, library quantiles/histograms and browser response-local sort/search/page slicing are explicit, not claimed as new custom algorithms or unmeasured performance improvements. C# tests verify typed unit canonicalization, unknown exclusion and complete specification equality; HTTP tests verify bounded ownership/filter behavior and concurrent reads. See the RELAY methods and executed verification.
+
+
+## FORGE Skill & Opportunity Intelligence — Prompt04 (25 December 2026)
+
+Prompt04 actual FORGE DSA evidence: C# hash-set parameter membership and immutable ownership predicates; indexed parameterized SQL filtering/join/order with overflow sentinels; two-reader semaphore; Python dictionaries/sets/Counter for ID/key deduplication, grouping, pair linkage and frequency; bounded top-ten binary skill outer products; frontend scoped search/sort/pagination5/10/20. No artificial solver ranking/matching algorithm, predictive model or unmeasured complexity claim. [Academic and test traceability](../data-science/FORGE_SKILL_AND_OPPORTUNITY_INTELLIGENCE.md).
+
+
+## HAVEN intelligence Prompt05 — 26 December 2026
+
+HAVEN Prompt05 uses C# HashSet query allowlists, authenticated ownership predicates, bounded List/reader materialization and existing SQL indexes/joins. Python dictionaries/sets deduplicate natural `(kind,id)` and underlying resource pools; Pandas cross-tabulation counts needs rather than mixed quantities. The UI searches/paginates compact comparisons. Existing deterministic matching weights/mandatory eligibility are preserved, with no optimizer/ML/ranking change. No performance complexity or throughput result is claimed without measurement. [Methods/security/network/DB traceability](../data-science/HAVEN_RESOURCE_AND_SOCIAL_IMPACT_INTELLIGENCE.md).
+
+
+## Non-functional bounded-data checkpoint — 29 December 2026
+
+Public geographic reference caching adds exact-key Map lookup, bounded LRU eviction, shared pending promise deduplication and isolated clones; tests cover expiry/cancellation/error/capacity. Existing C#/SQL filtering, hierarchy and ownership algorithms remain unchanged. No invented complexity, ranking or query-speed claim; no plan-backed index migration. See ../performance/CACHING_ARCHITECTURE.md.
+
+
+## Non-functional continuation checkpoint — 29 December 2026
+
+Current verified continuation supersedes the initial non-functional handover: enforced production script nonce CSP; optional provider TOTP and recent-AMR account-security actions; actual JWT-policy fixtures; bounded account/reference read coalescing and owner-only media-signing batches; account/input-scoped Python result caching; safe telemetry and actual Npgsql pool observations; fail-closed local clamd adapter with simulated protocol coverage. Media and selected analytical handlers release read-only DB leases before external I/O; upload/mutation transaction boundaries remain unchanged.
+
+The [final handover](../testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md), [96-point ledger](../testing/NON_FUNCTIONAL_96_POINT_ACCEPTANCE_LEDGER.md), [247-control matrix](../security/SECURITY_CONTROL_COMPLIANCE_MATRIX.csv), [performance measurements](../performance/FINAL_PERFORMANCE_BENCHMARKS.md) and [read-only database audit](../database/NON_FUNCTIONAL_READONLY_AUDIT_20261229.md) distinguish evidence from incomplete coverage. The explicit password minimum is8characters; existing login unchanged. No Git writes, migrations, provider settings, new payments, genuine record deletion or BFF activation. Production approval is not granted.
+
+## Measured continuation algorithms - 30 December 2026
+
+Homepage uses a bounded2-worker queue and exact date/mode/ID sort to derive global top4 from4 existing per-mode top5samples.204 assertions compare40 generated populations across5mode selections and cover cancellation/partial failure. SQL category selection batching eliminates a category-times-attribute cross product;3 persisted configurations retain exact sets. Initialized-profile CTE reduces network round trips without replacing fresh server ownership. Index selection evaluation covers actual Btree/GIN/partial/expression/composite/FK/covering tradeoffs; no speculative index or asymptotic claim. Three read-only profile/seller projections match. See ../testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md.

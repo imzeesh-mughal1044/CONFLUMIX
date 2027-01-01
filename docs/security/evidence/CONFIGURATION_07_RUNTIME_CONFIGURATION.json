@@ -1,0 +1,28 @@
+{
+  "scope": "Existing whole-process cumulative telemetry after final restart, not installed RLS/revocation SQL overhead. No new diagnostic pool.",
+  "tls_mode_inspection": "VerifyFull",
+  "root_certificate_configured": true,
+  "runtime_maximum_pool_size": 4,
+  "runtime_minimum_pool_size": 0,
+  "reset_on_close": true,
+  "session_pooler_port": 5432,
+  "pool": {
+    "Used": 3,
+    "Idle": 0,
+    "Maximum": 4
+  },
+  "pool_captured_at": "2026-12-30T18:10:08.4810238+00:00",
+  "activity": {
+    "QueryCount": 187,
+    "QuerySeconds": 63.268271999999975,
+    "QueryMax": 4.4881584,
+    "AcquisitionCount": 28,
+    "AcquireSeconds": 12.825188500000001,
+    "AcquireMax": 4.3751175,
+    "FailedCommands": 0,
+    "FailedAcquisitions": 0,
+    "PoolTimeouts": 0,
+    "PendingRentals": 0
+  },
+  "activity_captured_at": "2026-12-30T18:10:08.4824712+00:00"
+}

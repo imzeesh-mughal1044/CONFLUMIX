@@ -1,3 +1,5 @@
+
+import {engagementAttributes} from "@/services/engagement-tracking";
 import { forgeMoney as money } from "@/lib/forge-pricing";
 import Link from "next/link";
 import type { TaskOpportunity } from "@/types/tasks";
@@ -24,7 +26,7 @@ export function TaskCard({
 }) {
   const unavailable = task.status === "closed" || task.status === "expired";
   return (
-    <article
+    <article {...engagementAttributes("task",task.id,`/tasks/${task.slug}`)}
       className={`task-card${compact ? " task-card--compact" : ""}${unavailable ? " is-unavailable" : ""}`}
     >
       <div className="task-card__top">

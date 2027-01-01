@@ -96,7 +96,7 @@ public static class ReuseOfferEndpoints
         var invalid = ValidateAmount(request.Amount, request.Message);
         if (request.ClientId == Guid.Empty || invalid is not null)
             return Results.BadRequest(new { error = invalid ?? "A valid request identifier is required." });
-        await using var db = await database.DataSource!.OpenConnectionAsync(ct);
+        await using var db = await database.DataSource!.OpenObservedConnectionAsync(ct);
         await using var tx = await db.BeginTransactionAsync(ct);
         var listing = await ReadListing(db, tx, listingId, true, ct);
         if (listing is null) return Results.NotFound();
@@ -154,7 +154,7 @@ public static class ReuseOfferEndpoints
         if (account.Error is not null) return account.Error;
         if (role is not (null or "buying" or "selling") || page is < 1 or > 10000 || pageSize is < 1 or > 50)
             return Results.BadRequest(new { error = "Invalid offer filters." });
-        await using var db = await database.DataSource!.OpenConnectionAsync(ct);
+        await using var db = await database.DataSource!.OpenObservedConnectionAsync(ct);
         await using var cmd = new NpgsqlCommand("""
             select n.id,n.listing_id,l.title,n.status,n.version,n.asking_price_snapshot,
               n.buyer_user_id,n.seller_user_id,o.amount,o.actor_user_id,o.created_at,
@@ -189,7 +189,7 @@ public static class ReuseOfferEndpoints
     {
         var account = await Account(principal, profiles, database, ct);
         if (account.Error is not null) return account.Error;
-        await using var db = await database.DataSource!.OpenConnectionAsync(ct);
+        await using var db = await database.DataSource!.OpenObservedConnectionAsync(ct);
         var thread = await ReadThread(db, null, id, account.Id!.Value, false, ct);
         if (thread is null) return Results.NotFound();
         await using var cmd = new NpgsqlCommand("""
@@ -255,7 +255,7 @@ public static class ReuseOfferEndpoints
         if (request.ExpectedVersion < 1 || request.Message?.Length > 500 ||
             action == "countered" && (request.ClientId is null || request.ClientId == Guid.Empty || request.Amount is null || ValidateAmount(request.Amount.Value, request.Message) is not null))
             return Results.BadRequest(new { error = "Invalid negotiation action." });
-        await using var db = await database.DataSource!.OpenConnectionAsync(ct);
+        await using var db = await database.DataSource!.OpenObservedConnectionAsync(ct);
         await using var tx = await db.BeginTransactionAsync(ct);
         Guid listingId;
         await using (var lookup = new NpgsqlCommand("select listing_id from app.reuse_negotiation where id=@id and (buyer_user_id=@actor or seller_user_id=@actor)", db, tx))

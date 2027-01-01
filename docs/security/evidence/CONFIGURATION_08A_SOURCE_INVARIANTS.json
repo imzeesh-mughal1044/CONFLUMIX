@@ -1,0 +1,42 @@
+[
+  {
+    "name": "opportunity upsert SQL unchanged",
+    "passed": true
+  },
+  {
+    "name": "native upsert SQL unchanged",
+    "passed": true
+  },
+  {
+    "name": "apps/api/HavenMatchingRules.cs unchanged",
+    "passed": true
+  },
+  {
+    "name": "apps/api/HavenMatchingSource.cs unchanged",
+    "passed": true
+  },
+  {
+    "name": "apps/api/GeographicMatching.cs unchanged",
+    "passed": true
+  },
+  {
+    "name": "apps/api/HavenRequirementValidation.cs unchanged",
+    "passed": true
+  },
+  {
+    "name": "base fingerprint unchanged",
+    "passed": true
+  },
+  {
+    "name": "decline preservation unchanged",
+    "passed": true
+  },
+  {
+    "name": "deactivation and transaction stamp unchanged",
+    "passed": true
+  },
+  {
+    "name": "120-second SQL gate unchanged",
+    "passed": true
+  }
+]

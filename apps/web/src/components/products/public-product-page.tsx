@@ -1,4 +1,5 @@
 "use client";
+import {DetailEngagement} from "@/components/system/engagement-observer";
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -29,5 +30,5 @@ export function PublicProductPage({ identifier }: { identifier: string }) {
   if (state === "loading") return <PublicShell><main className="page-container" role="status">Loading product…</main></PublicShell>;
   if (state === "missing") return <ProductNotFound />;
   if (state === "error" || !product) return <PublicShell><main className="page-container" role="alert"><h1>Product details unavailable</h1><p>We could not load this product right now.</p><Link href="/new-products/browse">Browse TROVE</Link></main></PublicShell>;
-  return <ProductDetailsPage key={`${product.id}:${product.stock}:${product.detail?.variants?.map(item=>`${item.id}:${item.stock}`).join(",")??""}`} product={product} />;
+  return <><DetailEngagement entityType="product" entityId={product.id}/><ProductDetailsPage key={`${product.id}:${product.stock}:${product.detail?.variants?.map(item=>`${item.id}:${item.stock}`).join(",")??""}`} product={product} /></>;
 }

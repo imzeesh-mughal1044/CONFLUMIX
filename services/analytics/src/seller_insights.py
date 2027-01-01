@@ -12,6 +12,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 from pydantic import BaseModel, Field
+from .intelligence_statistics import describe
 
 
 class SellerInsightsRequest(BaseModel):
@@ -63,11 +64,11 @@ def _dedupe(rows: list[dict[str, Any]]) -> tuple[list[dict[str, Any]], int]:
 def _series(values: list[float], minimum: int = 1) -> dict[str, Any]:
     if len(values) < minimum:
         return {"status": "insufficient_data", "count": len(values)}
-    array = np.asarray(values, dtype=float)
-    return {"status": "available", "count": len(values),
-            "mean": float(np.mean(array)), "median": float(np.median(array)),
-            "minimum": float(np.min(array)), "maximum": float(np.max(array)),
-            "populationStdDev": float(np.std(array, ddof=0))}
+    summary = describe(values)
+    return {"status": "available", "count": summary["count"],
+            "mean": summary["mean"], "median": summary["median"],
+            "minimum": summary["minimum"], "maximum": summary["maximum"],
+            "populationStdDev": summary["standardDeviation"]}
 
 
 def _iqr(values: list[float], minimum: int = 8) -> dict[str, Any]:

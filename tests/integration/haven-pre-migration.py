@@ -1,4 +1,6 @@
 """Read-only pre-migration acceptance. Uses approved existing demo credentials; never prints them."""
+import sys as __credential_sys, os as __credential_os
+__credential_sys.path.insert(0,__credential_os.path.join(__credential_os.environ.get("CONFLUMIX_DEMO_DIR","F:/CONFLUMIX-DEMO"),"scripts"))
 import json
 import os
 from pathlib import Path
@@ -8,7 +10,7 @@ import uuid
 
 base = os.environ.get("CONFLUMIX_API_URL", "http://localhost:5000").rstrip("/")
 demo = Path(os.environ["CONFLUMIX_DEMO_DIR"])
-env = dict(line.split("=", 1) for line in (demo / ".env").read_text().splitlines() if line and not line.startswith("#") and "=" in line)
+env = __import__("conflumix_demo").load_env()
 checks = 0
 
 
@@ -34,7 +36,7 @@ def check(condition, label):
 for path, method in [("/me", "GET"), ("/analytics", "GET"), ("/documents/" + str(uuid.uuid4()), "GET"), ("/documents/" + str(uuid.uuid4()), "DELETE")]:
     check(request("/api/haven/organization" + path, method)[0] == 401, "Anonymous route must reject")
 
-accounts = [env, {**env, **json.loads((demo / "relay/credentials.local.json").read_text())}]
+accounts = [env, {**env, **__import__("conflumix_demo").load_demo_credentials("professional")}]
 for credentials in accounts:
     req = urllib.request.Request(env["SUPABASE_URL"].rstrip("/") + "/auth/v1/token?grant_type=password",
                                  data=json.dumps({"email": credentials["DEMO_EMAIL"], "password": credentials["DEMO_PASSWORD"]}).encode(),

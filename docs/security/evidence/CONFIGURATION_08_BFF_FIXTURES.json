@@ -1,0 +1,9 @@
+{
+  "assertions": 110,
+  "fixtureLatency": {
+    "samples": 50,
+    "medianMs": 0.6587000000000103,
+    "p95Ms": 0.7744999999999891
+  },
+  "scope": "Actual Next BFF core; synthetic provider, uploads, recovery, registration, MFA and transport only. No genuine mutation or production latency claim."
+}

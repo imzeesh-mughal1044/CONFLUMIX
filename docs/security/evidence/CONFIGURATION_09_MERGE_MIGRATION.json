@@ -1,0 +1,19 @@
+{
+  "observedUtc": "2026-12-31T06:49:42.545857+00:00",
+  "source": "Read-only Supabase MCP query before execution interruption; connector unavailable after resumption",
+  "hostedMigrationCount": 84,
+  "themeMigration": {
+    "version": "20261231060331",
+    "name": "shared_account_theme_preference",
+    "statementCount": 1,
+    "statementSha256": "e5d90287f4897c4f1b930b26f0e8dc236cb07b5d376d02efd655396128d88bb5"
+  },
+  "column": {
+    "schema": "app",
+    "table": "user_setting",
+    "name": "theme_preference",
+    "type": "text",
+    "default": "'light'::text"
+  },
+  "repositoryReconciliation": "Migration filename and persisted preference API/UI references absent from both inspected branch trees. Existing generic theme UI retained. No migration replay or history repair performed."
+}

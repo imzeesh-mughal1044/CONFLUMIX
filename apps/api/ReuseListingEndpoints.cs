@@ -22,9 +22,10 @@ public static class ReuseListingEndpoints
     public static void MapReuseListingEndpoints(this IEndpointRouteBuilder app)
     {
         var group = app.MapGroup("/api/seller/reuse/listings").RequireAuthorization().RequireRateLimiting("seller");
-        group.MapGet("", List);
-        group.MapGet("/management", Management);
-        group.MapGet("/analytics", Analytics);
+        group.MapGet("", List).RequireRateLimiting(AnalyticsRateLimiting.WorkspacePolicy);
+        group.MapGet("/management", Management).RequireRateLimiting(AnalyticsRateLimiting.WorkspacePolicy);
+        group.MapGet("/analytics", Analytics).RequireRateLimiting(AnalyticsRateLimiting.Policy);
+        group.MapGet("/intelligence", ReuseResaleIntelligenceEndpoints.Get).RequireRateLimiting(AnalyticsRateLimiting.Policy);
         group.MapGet("/{id:guid}", Get);
         group.MapPost("", Create);
         group.MapPut("/{id:guid}", Update);
@@ -38,8 +39,9 @@ public static class ReuseListingEndpoints
         group.MapDelete("/{id:guid}/media/{mediaId:guid}", RemoveMedia);
 
         var personal = app.MapGroup("/api/account/reuse/listings").RequireAuthorization().RequireRateLimiting("seller");
-        personal.MapGet("", List);
-        personal.MapGet("/management", Management);
+        personal.MapGet("", List).RequireRateLimiting(AnalyticsRateLimiting.WorkspacePolicy);
+        personal.MapGet("/management", Management).RequireRateLimiting(AnalyticsRateLimiting.WorkspacePolicy);
+        personal.MapGet("/intelligence", ReuseResaleIntelligenceEndpoints.Get).RequireRateLimiting(AnalyticsRateLimiting.Policy);
         personal.MapGet("/categories", PersonalCategories);
         personal.MapGet("/location-suggestion", PersonalLocationSuggestion);
         personal.MapGet("/{id:guid}", Get);
@@ -55,7 +57,7 @@ public static class ReuseListingEndpoints
         personal.MapDelete("/{id:guid}/media/{mediaId:guid}", RemoveMedia);
     }
 
-    private static async Task<(Context? Value, IResult? Error)> Authorize(ClaimsPrincipal principal, ProfileStore profiles, ConflumixDatabase database, HttpContext http, CancellationToken ct)
+    internal static async Task<(Context? Value, IResult? Error)> Authorize(ClaimsPrincipal principal, ProfileStore profiles, ConflumixDatabase database, HttpContext http, CancellationToken ct)
     {
         if (database.DataSource is null) return (null, Results.Problem(statusCode: 503, title: "RELAY listing service unavailable"));
         var profile = await profiles.EnsureAsync(principal, ct);
@@ -64,7 +66,7 @@ public static class ReuseListingEndpoints
         if (http.Request.Path.StartsWithSegments("/api/account/reuse/listings"))
             return (new Context(profile.AccountId, profile.AccountId, "individual", Guid.Empty, true), null);
         if (!profile.SellerAccess.HasSellerWorkspace) return (null, Results.Forbid());
-        await using var db = await database.DataSource.OpenConnectionAsync(ct);
+        await using var db = await database.DataSource.OpenObservedConnectionAsync(ct);
         await using var cmd = new NpgsqlCommand("""
             select s.id,s.user_id,s.seller_type,st.id from app.seller_profile s
             join app.seller_participation p on p.seller_profile_id=s.id and p.mode='reuse' and p.status='active'
@@ -82,7 +84,7 @@ public static class ReuseListingEndpoints
     private static async Task<IResult> List(ClaimsPrincipal principal, ProfileStore profiles, ConflumixDatabase database, HttpContext http, CancellationToken ct)
     {
         var auth = await Authorize(principal, profiles, database, http, ct); if (auth.Error is not null) return auth.Error;
-        await using var db = await database.DataSource!.OpenConnectionAsync(ct);
+        await using var db = await database.DataSource!.OpenObservedConnectionAsync(ct);
         await using var cmd = new NpgsqlCommand("select id from app.reuse_listing where ((not @personal and seller_profile_id=@seller) or (@personal and owner_user_id=@seller)) order by updated_at desc,id desc limit 200", db);
         cmd.Parameters.AddWithValue("seller", auth.Value!.Value.SellerId);
         cmd.Parameters.AddWithValue("personal", auth.Value.Value.Personal);
@@ -97,7 +99,7 @@ public static class ReuseListingEndpoints
         if (database.DataSource is null) return Results.StatusCode(503);
         var profile = await profiles.EnsureAsync(principal, ct);
         if (profile is not { Status: "active" }) return Results.Forbid();
-        await using var db = await database.DataSource.OpenConnectionAsync(ct);
+        await using var db = await database.DataSource.OpenObservedConnectionAsync(ct);
         await using var cmd = new NpgsqlCommand("""
             select c.id,c.name,d.id,d.label,d.data_type,d.is_required,d.allowed_values::text,d.sort_order,d.unit,d.validation::text
             from ref.category c
@@ -129,7 +131,7 @@ public static class ReuseListingEndpoints
         if (database.DataSource is null) return Results.StatusCode(503);
         var account = await profiles.EnsureAsync(principal, ct);
         if (account is not { Status: "active" }) return Results.Unauthorized();
-        await using var db = await database.DataSource.OpenConnectionAsync(ct);
+        await using var db = await database.DataSource.OpenObservedConnectionAsync(ct);
         await using var command = new NpgsqlCommand("""
             select coalesce(nullif(p.city,''),loc.city),loc.name
             from app.user_profile p left join ref.locality loc on loc.id=p.locality_id
@@ -155,7 +157,7 @@ public static class ReuseListingEndpoints
         var offset = ((page ?? 1) - 1) * (pageSize ?? 20);
         var status = section switch { "published" => "active", "drafts" => "draft", "reserved" => "reserved", "sold" => "sold", "deactivated" => "removed", _ => null };
         var order = sort switch { "newest" => "created_at desc,id desc", "oldest" => "created_at asc,id asc", "price_asc" => "asking_price asc,id asc", "price_desc" => "asking_price desc,id desc", "title" => "lower(title) asc,id asc", _ => "updated_at desc,id desc" };
-        await using var db = await database.DataSource!.OpenConnectionAsync(ct);
+        await using var db = await database.DataSource!.OpenObservedConnectionAsync(ct);
         await using var cmd = new NpgsqlCommand($"""
             with owned as (select * from app.reuse_listing where ((not @personal and seller_profile_id=@seller) or (@personal and owner_user_id=@seller)) and (status<>'removed' or published_at is not null)),
             filtered as (select * from owned where (@status is null or status=@status)
@@ -216,7 +218,7 @@ public static class ReuseListingEndpoints
         var productId = request.Query["productId"].ToString();
         if (category.Length > 100 || condition.Length > 40 || listingStatus.Length > 40 ||
             (productId.Length > 0 && !Guid.TryParse(productId, out _))) return Bad("Invalid analytics filter.");
-        await using var db = await database.DataSource!.OpenConnectionAsync(ct);
+        await using var db = await database.DataSource!.OpenObservedConnectionAsync(ct);
         await using var cmd = new NpgsqlCommand("""
             select l.id,l.status,l.availability,l.asking_price,l.condition,
               coalesce(c.name,cc.name,'Uncategorized') category,l.created_at,l.published_at,
@@ -355,6 +357,7 @@ public static class ReuseListingEndpoints
                 source_mode=rows.GetString(2),target_mode=rows.GetString(3),confirmed_at=rows.GetDateTime(4).ToUniversalTime() });
         }
         if(lifecycle.Count>10000) return Results.Json(new { status="unavailable", error="Analytical lifecycle source exceeds the bounded request size." }, statusCode:503);
+        await db.DisposeAsync();
         return await TroveAnalyticsEndpoints.ForwardAsync(clients, configuration, "/v1/reuse/seller-dashboard-analysis",
             new { listings, offers, transactions, engagement, engagement_cohorts=engagementCohorts, lifecycle, engagement_available=engagementAvailable, from_date=fromText.Length > 0 ? fromText : null, to_date=toText.Length > 0 ? toText : null,
                 category=category.Length > 0 ? category : null, condition=condition.Length > 0 ? condition : null,
@@ -371,7 +374,7 @@ public static class ReuseListingEndpoints
     {
         var auth = await Authorize(principal, profiles, database, http, ct); if (auth.Error is not null) return auth.Error;
         if (!auth.Value!.Value.Personal) return Results.Forbid();
-        await using var db = await database.DataSource!.OpenConnectionAsync(ct);
+        await using var db = await database.DataSource!.OpenObservedConnectionAsync(ct);
         await using var cmd = new NpgsqlCommand("""
             update app.reuse_listing set status='sold',availability='unavailable',version=version+1,updated_at=now()
             where id=@id and owner_user_id=@owner and status='active' and availability='available' and version=@version
@@ -389,7 +392,7 @@ public static class ReuseListingEndpoints
     private static async Task<IResult> RemoveDraft(Guid id, [FromBody] VersionRequest request, ClaimsPrincipal principal, ProfileStore profiles, ConflumixDatabase database, HttpContext http, CancellationToken ct)
     {
         var auth = await Authorize(principal, profiles, database, http, ct); if (auth.Error is not null) return auth.Error;
-        await using var db = await database.DataSource!.OpenConnectionAsync(ct);
+        await using var db = await database.DataSource!.OpenObservedConnectionAsync(ct);
         if (await Read(db, null, auth.Value!.Value, id, false, ct) is null) return Results.NotFound();
         await using var cmd = new NpgsqlCommand("""
             update app.reuse_listing set status='removed',version=version+1,updated_at=now()
@@ -407,7 +410,7 @@ public static class ReuseListingEndpoints
     private static async Task<IResult> ChangeStatus(Guid id, VersionRequest request, string from, string to, ClaimsPrincipal principal, ProfileStore profiles, ConflumixDatabase database, HttpContext http, CancellationToken ct)
     {
         var auth = await Authorize(principal, profiles, database, http, ct); if (auth.Error is not null) return auth.Error;
-        await using var db = await database.DataSource!.OpenConnectionAsync(ct); await using var tx = await db.BeginTransactionAsync(ct);
+        await using var db = await database.DataSource!.OpenObservedConnectionAsync(ct); await using var tx = await db.BeginTransactionAsync(ct);
         var item = await Read(db, tx, auth.Value!.Value, id, true, ct);
         if (item is null) return Results.NotFound();
         if (item.Status != from || item.Availability != "available") return Results.Conflict(new { error = "This listing cannot change status while unavailable or in its current lifecycle state." });
@@ -430,7 +433,7 @@ public static class ReuseListingEndpoints
     private static async Task<IResult> Get(Guid id, ClaimsPrincipal principal, ProfileStore profiles, ConflumixDatabase database, HttpContext http, CancellationToken ct)
     {
         var auth = await Authorize(principal, profiles, database, http, ct); if (auth.Error is not null) return auth.Error;
-        await using var db = await database.DataSource!.OpenConnectionAsync(ct);
+        await using var db = await database.DataSource!.OpenObservedConnectionAsync(ct);
         return await Read(db, null, auth.Value!.Value, id, false, ct) is { } item ? Results.Ok(item) : Results.NotFound();
     }
 
@@ -443,7 +446,7 @@ public static class ReuseListingEndpoints
         if (auth.Value.Value.Personal && (request.HandoverMethods.Length != 0 || request.PaymentMethods.Length != 0)) return Bad("Community listings do not configure payment or delivery.");
         if (auth.Value.Value.Personal && ValidateContact(request.Contact) is { } contactError) return Bad(contactError);
         if (auth.Value.Value.Personal && ValidateCommunityLocation(request) is { } locationError) return Bad(locationError);
-        await using var db = await database.DataSource!.OpenConnectionAsync(ct);
+        await using var db = await database.DataSource!.OpenObservedConnectionAsync(ct);
         await using var tx = await db.BeginTransactionAsync(ct);
         if (await Read(db, tx, auth.Value!.Value, request.ClientId, false, ct) is { } previous) { await tx.CommitAsync(ct); return Results.Ok(previous); }
         if (await ValidateReferences(db, tx, auth.Value.Value, request, ct) is { } reference) return Bad(reference);
@@ -474,7 +477,7 @@ public static class ReuseListingEndpoints
         if (auth.Value.Value.Personal && (request.HandoverMethods.Length != 0 || request.PaymentMethods.Length != 0)) return Bad("Community listings do not configure payment or delivery.");
         if (auth.Value.Value.Personal && ValidateContact(request.Contact) is { } contactError) return Bad(contactError);
         if (auth.Value.Value.Personal && ValidateCommunityLocation(request) is { } locationError) return Bad(locationError);
-        await using var db = await database.DataSource!.OpenConnectionAsync(ct);
+        await using var db = await database.DataSource!.OpenObservedConnectionAsync(ct);
         await using var tx = await db.BeginTransactionAsync(ct);
         var before = await Read(db, tx, auth.Value!.Value, id, true, ct);
         if (before is null) return Results.NotFound();
@@ -514,7 +517,7 @@ public static class ReuseListingEndpoints
             request.PaymentMethods.Any(method => !CommercialPaymentOptions.Contains(method)) ||
             request.PaymentMethods.Distinct().Count() != request.PaymentMethods.Length)
             return Bad("Choose COD, Safepay, or both for seller delivery.");
-        await using var db = await database.DataSource!.OpenConnectionAsync(ct);
+        await using var db = await database.DataSource!.OpenObservedConnectionAsync(ct);
         await using (var policy = new NpgsqlCommand(
             "select exists(select 1 from app.store_shipping_policy where store_id=@store)", db))
         {
@@ -541,7 +544,7 @@ public static class ReuseListingEndpoints
     private static async Task<IResult> Publish(Guid id, VersionRequest request, ClaimsPrincipal principal, ProfileStore profiles, ConflumixDatabase database, HttpContext http, CancellationToken ct)
     {
         var auth = await Authorize(principal, profiles, database, http, ct); if (auth.Error is not null) return auth.Error;
-        await using var db = await database.DataSource!.OpenConnectionAsync(ct); await using var tx = await db.BeginTransactionAsync(ct);
+        await using var db = await database.DataSource!.OpenObservedConnectionAsync(ct); await using var tx = await db.BeginTransactionAsync(ct);
         var item = await Read(db, tx, auth.Value!.Value, id, true, ct);
         if (item is null) return Results.NotFound();
         if (item.Status == "active") { await tx.CommitAsync(ct); return Results.Ok(item); }
@@ -566,7 +569,7 @@ public static class ReuseListingEndpoints
         var verified = await verifier.VerifyProductMediaAsync(Guid.TryParse(principal.FindFirstValue("sub"), out var sub) ? sub : Guid.Empty, input.ObjectPath, token, ct);
         if (verified is null) return Bad("The uploaded image could not be verified for this account.");
         if (verified.MimeType == "video/mp4" && !auth.Value!.Value.Personal) return Bad("Video uploads are available for community listings.");
-        await using var db = await database.DataSource!.OpenConnectionAsync(ct); await using var tx = await db.BeginTransactionAsync(ct);
+        await using var db = await database.DataSource!.OpenObservedConnectionAsync(ct); await using var tx = await db.BeginTransactionAsync(ct);
         var item = await Read(db, tx, auth.Value!.Value, id, true, ct); if (item is null) return Results.NotFound();
         if (item.Status is not ("draft" or "active")) return Results.Conflict(new { error = "This listing cannot accept images." });
         await using var count = new NpgsqlCommand("select count(*),count(*) filter(where a.mime_type='video/mp4') from app.reuse_media m join app.uploaded_asset a on a.id=m.asset_id where m.listing_id=@id", db, tx); count.Parameters.AddWithValue("id", id);
@@ -607,7 +610,7 @@ public static class ReuseListingEndpoints
     {
         var auth = await Authorize(principal, profiles, database, http, ct); if (auth.Error is not null) return auth.Error;
         if (input.MediaIds is null || input.MediaIds.Length > MaxImages || input.MediaIds.Distinct().Count() != input.MediaIds.Length) return Bad("Provide each image once in display order.");
-        await using var db = await database.DataSource!.OpenConnectionAsync(ct); await using var tx = await db.BeginTransactionAsync(ct);
+        await using var db = await database.DataSource!.OpenObservedConnectionAsync(ct); await using var tx = await db.BeginTransactionAsync(ct);
         var item = await Read(db, tx, auth.Value!.Value, id, true, ct); if (item is null) return Results.NotFound();
         if (item.Status is not ("draft" or "active")) return Results.Conflict(new { error = "This listing cannot change images." });
         if (item.Media.Select(x => x.Id).ToHashSet().SetEquals(input.MediaIds) is false) return Bad("The media set changed. Refresh before reordering.");
@@ -625,7 +628,7 @@ public static class ReuseListingEndpoints
     private static async Task<IResult> RemoveMedia(Guid id, Guid mediaId, ClaimsPrincipal principal, ProfileStore profiles, ConflumixDatabase database, HttpContext http, CancellationToken ct)
     {
         var auth = await Authorize(principal, profiles, database, http, ct); if (auth.Error is not null) return auth.Error;
-        await using var db = await database.DataSource!.OpenConnectionAsync(ct); await using var tx = await db.BeginTransactionAsync(ct);
+        await using var db = await database.DataSource!.OpenObservedConnectionAsync(ct); await using var tx = await db.BeginTransactionAsync(ct);
         var item = await Read(db, tx, auth.Value!.Value, id, true, ct); if (item is null) return Results.NotFound();
         if (item.Status is not ("draft" or "active")) return Results.Conflict(new { error = "This listing cannot change images." });
         if (item.Status == "active" && item.Media.FirstOrDefault(media => media.Id == mediaId) is { MimeType: not "video/mp4" }
@@ -937,7 +940,7 @@ public static class ReuseListingEndpoints
     private static string Slug(string title) { var s = System.Text.RegularExpressions.Regex.Replace(title.Trim().ToLowerInvariant(), "[^a-z0-9]+", "-").Trim('-'); return s.Length == 0 ? "reuse" : s[..Math.Min(s.Length, 70)]; }
     private static void Nullable(NpgsqlCommand cmd, string name, NpgsqlDbType type, object? value) { var p = cmd.Parameters.Add(name, type); p.Value = value ?? DBNull.Value; }
     private static IResult Bad(string message) => Results.BadRequest(new { error = message });
-    private readonly record struct Context(Guid SellerId, Guid UserId, string SellerType, Guid StoreId, bool Personal);
+    internal readonly record struct Context(Guid SellerId, Guid UserId, string SellerType, Guid StoreId, bool Personal);
     public sealed record ListingWrite(Guid ClientId, int Version, Guid? CategoryId, Guid? CustomCategoryId, string Title, string Description, decimal AskingPrice, string Condition, string Classification, string? Brand, string? Model, string? PurchaseDate, string? UsageDuration, string? ReasonForSelling, string? WarrantyStatus, string[] Accessories, string[] Defects, Dictionary<string, JsonElement> Attributes, string? SellerNotes, int Quantity, bool Negotiable, string[] HandoverMethods, string[] PaymentMethods, string? Locality, RepairInput[] Repairs, CommunityContactInput? Contact = null, string? CommunityRegion = null, string? CommunityCity = null, string? CommunityArea = null, Guid? TransitionId = null,Guid? LocationId = null,bool ClearLocation = false);
     public sealed record CommunityContactInput(string? Phone, string? Whatsapp, string? Email, bool Consent);
     public sealed record RepairInput(Guid? Id, string Date, string Component, string Type, string? Notes, string? PartsWarranty);

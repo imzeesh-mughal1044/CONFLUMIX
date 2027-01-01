@@ -33,7 +33,7 @@ public static class HavenOrganizationEndpoints
     {
         var actor=await Identity(user,profiles,ct);if(actor is null)return Results.Unauthorized();if(db.DataSource is null)return Unavailable();
         context.Response.Headers.CacheControl="private, no-store";
-        await using var c=await db.DataSource.OpenConnectionAsync(ct);if(!await Ready(c,ct))return Unavailable();
+        await using var c=await db.DataSource.OpenObservedConnectionAsync(ct);if(!await Ready(c,ct))return Unavailable();
         await using var tx=await c.BeginTransactionAsync(ct);await Actor(c,tx,actor.AccountId,ct);
         await using var q=new NpgsqlCommand("""
             SELECT jsonb_build_object('id',o.id,'profile',p.data,'version',p.version,'completedAt',p.completed_at,
@@ -64,7 +64,7 @@ public static class HavenOrganizationEndpoints
         var p=HavenProfileRules.Clean(input.Profile);var errors=HavenProfileRules.Validate(p,input.Complete,DateTime.UtcNow.Year);
         if(input.Version<0)errors["version"]=["Invalid profile version."];
         if(errors.Count>0)return Results.ValidationProblem(errors);
-        await using var c=await db.DataSource.OpenConnectionAsync(ct);if(!await Ready(c,ct))return Unavailable();
+        await using var c=await db.DataSource.OpenObservedConnectionAsync(ct);if(!await Ready(c,ct))return Unavailable();
         await using var tx=await c.BeginTransactionAsync(ct);await Actor(c,tx,actor.AccountId,ct);
         // Serialize same-account creation, including document operations, without locking other accounts.
         await using(var gate=new NpgsqlCommand("SELECT id FROM app.app_user WHERE id=@id AND status='active' FOR UPDATE",c,tx))
@@ -129,7 +129,7 @@ public static class HavenOrganizationEndpoints
         if(file.Length is <=0 or >5242880)return Results.BadRequest(new{error="Choose a document up to 5 MB."});
         using var buffer=new MemoryStream();await file.CopyToAsync(buffer,ct);var bytes=buffer.ToArray();var mime=TaskAttachmentEndpoints.Signature(bytes);
         if(mime is null||mime!=file.ContentType||(kind=="logo"&&mime=="application/pdf"))return Results.BadRequest(new{error="Choose a valid PNG, JPEG, WebP or PDF. Logos must be images."});
-        await using var c=await db.DataSource.OpenConnectionAsync(ct);if(!await Ready(c,ct))return Unavailable();
+        await using var c=await db.DataSource.OpenObservedConnectionAsync(ct);if(!await Ready(c,ct))return Unavailable();
         await using var tx=await c.BeginTransactionAsync(ct);await Actor(c,tx,actor.AccountId,ct);
         var org=await Owned(c,tx,actor.AccountId,false,ct);if(org is null)return Results.NotFound();
         await using(var count=new NpgsqlCommand("SELECT count(*) FROM app.haven_organization_document WHERE organization_id=@org AND deleted_at IS NULL",c,tx))
@@ -154,19 +154,21 @@ public static class HavenOrganizationEndpoints
     private static async Task<IResult> Download(Guid id,ClaimsPrincipal user,ProfileStore profiles,ConflumixDatabase db,IConfiguration config,IHttpClientFactory clients,HttpContext context,CancellationToken ct)
     {
         var actor=await Identity(user,profiles,ct);if(actor is null)return Results.Unauthorized();if(db.DataSource is null)return Unavailable();
-        await using var c=await db.DataSource.OpenConnectionAsync(ct);if(!await Ready(c,ct))return Unavailable();
+        string path,mime,name;
+        await using(var c=await db.DataSource.OpenObservedConnectionAsync(ct)){if(!await Ready(c,ct))return Unavailable();
         await using var tx=await c.BeginTransactionAsync(ct);await Actor(c,tx,actor.AccountId,ct);
         var org=await Owned(c,tx,actor.AccountId,false,ct);if(org is null)return Results.NotFound();
         await using var q=new NpgsqlCommand("SELECT object_path,mime_type,name FROM app.haven_organization_document WHERE id=@id AND organization_id=@org AND deleted_at IS NULL",c,tx);
         q.Parameters.AddWithValue("id",id);q.Parameters.AddWithValue("org",org.Value);
-        string path,mime,name;await using(var r=await q.ExecuteReaderAsync(ct)){if(!await r.ReadAsync(ct))return Results.NotFound();path=r.GetString(0);mime=r.GetString(1);name=r.GetString(2);}
+        await using(var r=await q.ExecuteReaderAsync(ct)){if(!await r.ReadAsync(ct))return Results.NotFound();path=r.GetString(0);mime=r.GetString(1);name=r.GetString(2);}
+        }
         using var request=Storage(config,HttpMethod.Get,path);if(request is null)return Unavailable();using var http=clients.CreateClient();http.Timeout=TimeSpan.FromSeconds(20);
         return await ForgePrivateStorage.DownloadAsync(http,request,mime,name,context,ct);
     }
     private static async Task<IResult> Remove(Guid id,ClaimsPrincipal user,ProfileStore profiles,ConflumixDatabase db,CancellationToken ct)
     {
         var actor=await Identity(user,profiles,ct);if(actor is null)return Results.Unauthorized();if(db.DataSource is null)return Unavailable();
-        await using var c=await db.DataSource.OpenConnectionAsync(ct);if(!await Ready(c,ct))return Unavailable();
+        await using var c=await db.DataSource.OpenObservedConnectionAsync(ct);if(!await Ready(c,ct))return Unavailable();
         await using var tx=await c.BeginTransactionAsync(ct);await Actor(c,tx,actor.AccountId,ct);var org=await Owned(c,tx,actor.AccountId,false,ct);if(org is null)return Results.NotFound();
         await using var q=new NpgsqlCommand("UPDATE app.haven_organization_document SET deleted_at=now() WHERE id=@id AND organization_id=@org AND deleted_at IS NULL",c,tx);
         q.Parameters.AddWithValue("id",id);q.Parameters.AddWithValue("org",org.Value);if(await q.ExecuteNonQueryAsync(ct)==0)return Results.NotFound();await tx.CommitAsync(ct);return Results.NoContent();
@@ -174,13 +176,16 @@ public static class HavenOrganizationEndpoints
     private static async Task<IResult> Analytics(ClaimsPrincipal user,ProfileStore profiles,ConflumixDatabase db,IConfiguration config,IHttpClientFactory clients,CancellationToken ct)
     {
         var actor=await Identity(user,profiles,ct);if(actor is null)return Results.Unauthorized();if(db.DataSource is null)return Unavailable();
-        await using var c=await db.DataSource.OpenConnectionAsync(ct);if(!await Ready(c,ct))return Unavailable();
+        object? payload;
+        {
+        await using var c=await db.DataSource.OpenObservedConnectionAsync(ct);if(!await Ready(c,ct))return Unavailable();
         await using var tx=await c.BeginTransactionAsync(System.Data.IsolationLevel.RepeatableRead,ct);await Actor(c,tx,actor.AccountId,ct);
         var org=await Owned(c,tx,actor.AccountId,true,ct);if(org is null)return Results.Problem(statusCode:409,title:"Complete your organization profile to open Organization Studio");
-        var payload=await HavenAnalyticsSource.Read(c,tx,org.Value,ct);if(payload is null)return Results.Problem(statusCode:503,title:"Organization analytics exceeds the supported dataset limit");
+        payload=await HavenAnalyticsSource.Read(c,tx,org.Value,ct);if(payload is null)return Results.Problem(statusCode:503,title:"Organization analytics exceeds the supported dataset limit");
         await tx.CommitAsync(ct);
+        }
         if(!Uri.TryCreate(config["Analytics:BaseUrl"],UriKind.Absolute,out var uri)||uri.Scheme is not ("http" or "https"))return Results.Problem(statusCode:503,title:"HAVEN analytics unavailable");
-        using var http=clients.CreateClient();http.Timeout=TimeSpan.FromSeconds(12);
+        using var http=clients.CreateClient(ProductionDeployment.AnalyticsClient);http.Timeout=TimeSpan.FromSeconds(12);
         try {using var response=await http.PostAsJsonAsync(new Uri(uri,"/v1/haven/organization-dashboard"),payload,ct);
             if(!response.IsSuccessStatusCode)return Results.Problem(statusCode:503,title:"HAVEN analytics unavailable");
             return Results.Ok(await response.Content.ReadFromJsonAsync<JsonElement>(ct));}

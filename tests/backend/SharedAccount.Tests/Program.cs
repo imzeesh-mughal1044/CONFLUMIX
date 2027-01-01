@@ -115,4 +115,8 @@ if(args.Contains("--database")){
  await ReviewProjectionChecks.Run(c,tx,Check);
  await tx.RollbackAsync();
 }
+var csvCell=typeof(TroveTransferEndpoints).GetMethod("CsvCell",System.Reflection.BindingFlags.Static|System.Reflection.BindingFlags.NonPublic)!;
+foreach(var text in new[]{"=1+1","  =1+1","\n@SUM(A1)","\t+1","\r-1"})
+    Check(((string)csvCell.Invoke(null,[text])!).StartsWith("\"'",StringComparison.Ordinal),"CSV formula-like values escaped including leading whitespace");
+Check((string)csvCell.Invoke(null,["ordinary product"])! == "\"ordinary product\"","Ordinary CSV values preserved");
 Console.WriteLine($"{checks} shared account checks passed. Authenticated HTTP/isolation writes were not executed.");

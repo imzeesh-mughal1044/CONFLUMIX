@@ -65,7 +65,7 @@ services/analytics/.venv/Scripts/python.exe -m pip install -r services/analytics
 services/analytics/.venv/Scripts/python.exe -m pip check
 ```
 
-Standalone analytics: `services/analytics/.venv/Scripts/python.exe -m uvicorn src.main:app --app-dir services/analytics --host 127.0.0.1 --port 8000`. Standalone API: `dotnet run --project apps/api/Conflumix.Api.csproj --urls http://localhost:5000` with Development environment set. Standalone web: `npm.cmd --prefix apps/web run dev`. Do not start duplicates when the unified command or existing teammate processes own these ports. Run Python tests from services/analytics (`.venv/Scripts/python.exe -m pytest`), not the repository root. Group verification/deployment limits: [06](database/BE_TSM_06_VERIFICATION.md), [07](database/BE_TSM_07_VERIFICATION.md), [08](database/BE_TSM_08_VERIFICATION.md).
+Standalone analytics: `npm.cmd run dev:analytics` (or `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Start-ConflumixAnalytics.ps1`). It loads the existing API Development `Analytics:ApiKey` from User Secrets, respecting `Analytics__ApiKey`, refuses a missing/short/mismatched key, binds loopback and restarts an unexpectedly exited worker with 1–15 second backoff. It never writes or prints credentials. Use `-ValidateOnly` for sanitized configuration checks; optional `-Reload` watches only analytical source. Standalone API: `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/Start-ConflumixApi.ps1` to preserve the approved pool budget. Standalone web: `npm.cmd --prefix apps/web run dev`. Do not start duplicates when the unified command or existing teammate processes own these ports. Run Python tests from services/analytics (`.venv/Scripts/python.exe -m pytest`), not the repository root. Group verification/deployment limits: [06](database/BE_TSM_06_VERIFICATION.md), [07](database/BE_TSM_07_VERIFICATION.md), [08](database/BE_TSM_08_VERIFICATION.md).
 
 Before using any startup command, inspect listeners and process ownership for
 ports 3000 (web), 5000 (API), and 8000 (analytics):
@@ -97,6 +97,8 @@ This starts WEB on `http://localhost:3000`, API on
 Stopping the command stops all three processes. Analytics is an internal
 development service; do not expose it publicly without an approved service
 authentication and network design.
+
+Starting only the web/API does not start analytical computation. Check all three services, including `http://localhost:8000/health`, and the API's `/health/db` before diagnosing a report. An API `/health` 200 alone does not establish analytical readiness. Do not keep refreshing reports while a dependency is stopped. [26 December reliability correction, tests and remaining network limits](testing/ANALYTICS_RELIABILITY_20261226.md).
 
 ## 1. Clone the repository
 
@@ -247,6 +249,52 @@ version-controlled. See [`supabase/README.md`](../supabase/README.md) and
 anything to the shared hosted project. `supabase start` requires Docker but is
 optional; the team uses hosted Supabase.
 
+## Isolated PostgreSQL acceptance (Configuration11A)
+
+The ordinary application still uses hosted Supabase. PostgreSQL mutation acceptance
+is separate: `SharedLifecycle.Tests` now requires `--isolated` and never reads API
+User Secrets. Both PostgreSQL runners accept only the explicitly configured
+`CONFLUMIX_ISOLATED_POSTGRES` process environment variable, literal loopback
+`127.0.0.1:55432`, database `conflumix_11a_synthetic`, PostgreSQL major17 and the
+restricted `conflumix_api_login` role. They verify the server address, role and
+database comment `CONFLUMIX Configuration11A synthetic-only disposable database`
+before mutation. Keep the isolated password outside Git/history; do not copy the
+hosted connection or enable these tests against Supabase.
+
+No suitable server exists on the inspected machine. Installation and isolated
+schema/role provisioning require lead approval. Repository migrations depend on
+managed Auth/Storage schemas, so plain PostgreSQL installation alone is not a
+validated schema bootstrap. The synthetic fixture specification is
+`tests/integration/haven_matching_isolated_fixtures.json`; it is **not an executable
+SQL seed**. Full schema/seed and cross-version/concurrency acceptance remain pending.
+
+Offline safety checks (no PostgreSQL required):
+
+```powershell
+dotnet run --project tests/backend/HavenMatching.Postgres.Tests -- --isolation-self-test
+dotnet run --project tests/backend/SharedLifecycle.Tests -- --isolation-self-test
+```
+
+Only after approved provisioning, reviewed synthetic fixtures and secure process
+configuration, run from the repository root:
+
+```powershell
+dotnet run --project tests/backend/HavenMatching.Postgres.Tests -- --preflight
+dotnet run --project tests/backend/HavenMatching.Postgres.Tests -- --baseline-rollback
+dotnet run --project tests/backend/SharedLifecycle.Tests -- --isolated
+dotnet run --project tests/backend/SharedLifecycle.Tests -- --isolated --extended
+```
+
+The baseline runner invokes the actual evaluator without starting the API host or
+provider workers, takes three REPEATABLE READ samples and verifies matching-state
+rollback. It deliberately supports only small fixtures (256 rows per compared
+table/4MiB serialized digest input), and is **not** a complete transactional
+equivalence, commit, cancellation, financial-integrity or concurrency suite. The
+extended lifecycle suite can commit isolated technical fixtures/fence revisions;
+keep its cleanup and original failed evidence. Never run the old hosted rollback
+command as a substitute. See the current
+[Configuration11A gate](testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md#configuration11a--1-january-2027).
+
 ## Environment variable ownership
 
 ### Safepay Sandbox webhook testing
@@ -270,7 +318,7 @@ cloudflared tunnel --url http://127.0.0.1:5001
 ```
 
 Copy the printed `https://<random>.trycloudflare.com` hostname. In Safepay
-**Sandbox â†’ Developer â†’ Endpoints â†’ Add an endpoint**, enter
+**Sandbox → Developer → Endpoints → Add an endpoint**, enter
 `https://<random>.trycloudflare.com/api/payments/safepay/webhook`. Select the
 version 2.0.0 `payment.succeeded` and `payment.failed` events. After endpoint
 creation, open its details, reveal the genuine shared webhook secret, and set
@@ -362,7 +410,7 @@ Use `http://127.0.0.1:3000/dashboard/new-products/shipping` to set genuine selle
 Use `http://127.0.0.1:3000/account/reviews?tab=pending` for buyer-owned delivered purchase review and return actions, `http://127.0.0.1:3000/dashboard/new-products/reviews` for owned-store customer feedback and return decisions, `http://127.0.0.1:3000/dashboard/new-products/returns` for NPM-15 descriptive insights, and `/new-products/{publishedProductId}` for published-only product reviews. A completed, delivered order from a distinct buyer is required for positive submission. No Safepay payment or refund is needed. Check port owners before starting or restarting services and stop only temporary processes you started. See [BE-NPM-09 verification](database/BE_NPM_09_VERIFICATION.md).
 ### TROVE operational refinement
 
-Set `Trove:ReturnWindowDays` on the ASP.NET API to override the approved seven-day return request window (accepted range 1â€“90). The API stores UTC delivery timestamps and calculates `delivered_at + configured days`; the web formats deadlines in `Asia/Karachi`. Do not place this setting or any server secret in a `NEXT_PUBLIC_*` variable. Use [operational verification](database/TROVE_OPERATIONAL_REFINEMENT.md) for endpoints, manual checks and limits. Follow the port ownership and temporary-service lifecycle rules above before integration testing.
+Set `Trove:ReturnWindowDays` on the ASP.NET API to override the approved seven-day return request window (accepted range 1–90). The API stores UTC delivery timestamps and calculates `delivered_at + configured days`; the web formats deadlines in `Asia/Karachi`. Do not place this setting or any server secret in a `NEXT_PUBLIC_*` variable. Use [operational verification](database/TROVE_OPERATIONAL_REFINEMENT.md) for endpoints, manual checks and limits. Follow the port ownership and temporary-service lifecycle rules above before integration testing.
 
 ## Approved FORGE recovery checkpoint - 13 December 2026
 
@@ -406,7 +454,7 @@ If HAVEN charts remain loading, check both API5000/health and analytics8000/heal
 Both approved migrations remain applied; no replay or new migration. Restricted-role lifecycle tests now pass47 assertions including8 competing-writer schedules, with verified fixture cleanup. Manual account failures exposed unauthorized direct handover-event SELECT in the shared read UNION; use the existing participant-scoped HAVEN reader, without changing grants or HAVEN functions. Actual acquisition errors were EMAXCONNSESSION at connection opening. API Database:MaxPoolSize now defaults8 (respects lower existing limits) against observed hosted15-session budget; specific capacity failures return503/Retry-After5, never zero data. Coordinate budgets across developer processes; no hosted quota increase. Read-model queries pass18 cases and Python returns real ready data. Scoped account CSS fixes marker-column text wrapping, controls, modal address confirmation and shared pagination;50 controlled screenshots now assert body/title width and card height. Not authenticated browser acceptance: photo/address persistence and lifecycle HTTP acceptance remain manual gates. Writes disabled; commit NOT READY. Full results/files/evidence: docs/testing/SHARED_ACCOUNT_DEFECT_CORRECTIONS_20261220.md. Original root concurrently -k links child lifetimes; do not restart one child without accounting for sibling cleanup, and do not duplicate current standalone listeners.
 
 
-## HAVEN matching connection/chart recovery â€” 20 December 2026
+## HAVEN matching connection/chart recovery — 20 December 2026
 
 Latest evidence: docs/testing/HAVEN_MATCHING_RECOVERY_20261220.md. Session-pool exhaustion and the Npgsql transaction-pool client-reset-batch incompatibility were reproduced separately. Current API uses the same restricted credentials through transaction pooling, cap4, prepared statements/multiplexing off and NoResetOnClose=true only in transaction mode. Actor settings remain transaction-local;8 pooled identity resets and31 rollback plus2 locking checks pass. No TLS/RLS/grant change or migration. Matching releases its DB lease before Python and uses existing matching-specific charts/scoped CSS with Retry. The lead manually confirms Matched Listings charts load. Remaining account/lifecycle authenticated acceptance stays pending; writes disabled.
 
@@ -418,3 +466,18 @@ Both branch histories are preserved above. Later applied-migration evidence supe
 ## Final shared-platform demonstration checkpoint — 2026-12-21
 
 Deployment templates are preparation only. Keep Database:UseTransactionPool=false with the approved session endpoint, cap4 and reset enabled; coordinate the shared15-session budget. Do not set CONFLUMIX_VERIFY_BUILD on a deployed frontend. Actual hosts/callbacks/quotas/private analytics and security-advisory correction still require acceptance. [Evidence](../deploy/README.md).
+
+
+## Academic deployment preparation checkpoint — 2026-12-22
+
+Local loopback development retained. Hosted API requires HTTPS/exact CORS/server-only analytics key and existing restricted session5432/TLS pool capped4; Python gets matching key only. Vercel Node24, Render assignedPORT, lifecycle disabled. See exact commands, hour/connection budgets and callback sources. [Guide/evidence](deployment/FINAL_DEPLOYMENT_GUIDE.md).
+
+
+## FORGE Skill & Opportunity Intelligence — Prompt04 (25 December 2026)
+
+FORGE intelligence needs no new dependency, migration or environment variable: reuse the existing API restricted connection/Analytics private key and Python ANALYTICS_API_KEY. Preserve pool4/session5432/TLS/reset behavior; new analytical source-reader cap2 returns503/Retry-After2 under overlap. Existing FORGE readers release DB before Python HTTP. Inspect ports/process ownership before any restart and reuse healthy services; leave3000/5000/8000 available for this lead acceptance. Source defaults for shared engagement remain disabled outside explicit existing environment activation. [Exact manual tests and service evidence](testing/FORGE_SKILL_AND_OPPORTUNITY_INTELLIGENCE_VERIFICATION.md).
+
+
+## Configurations 04/05 encrypted local acceptance - 30 December 2026
+
+Use the established root npm run dev launcher after inspecting3000/5000/8000 ownership. Existing VerifyFull/restricted session5432/pool4 retained. Approved demo passwords are no longer in the external .env/professional JSON: shared browser/Python/C# harnesses retrieve the existing HAVEN-derived CurrentUserDPAPI records. No password in argv/history/reports or browser cookie export. For future masked re-entry only use scripts/Set-ConflumixDemoCredential.ps1 -Role community|professional|haven as documented; no repeated setup is needed now. [Exact working configuration and recovery commands](security/CONFIGURATION_05_LOCAL_CREDENTIAL_PROTECTION.md).

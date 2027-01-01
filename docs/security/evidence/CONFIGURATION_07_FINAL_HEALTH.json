@@ -1,0 +1,50 @@
+{
+  "captured_at": "2026-12-30T18:09:37.1314723+00:00",
+  "tools_on_path": {
+    "postgres": false,
+    "supabase": false,
+    "psql": false,
+    "docker": false
+  },
+  "listeners": [
+    {
+      "LocalPort": 5000,
+      "OwningProcess": 20240
+    },
+    {
+      "LocalPort": 3000,
+      "OwningProcess": 21884
+    },
+    {
+      "LocalPort": 8000,
+      "OwningProcess": 9524
+    },
+    {
+      "LocalPort": 5000,
+      "OwningProcess": 20240
+    }
+  ],
+  "health": [
+    {
+      "port": 3000,
+      "path": "/",
+      "status": 200
+    },
+    {
+      "port": 5000,
+      "path": "/health",
+      "status": 200
+    },
+    {
+      "port": 5000,
+      "path": "/health/db",
+      "status": 200
+    },
+    {
+      "port": 8000,
+      "path": "/health",
+      "status": 200
+    }
+  ],
+  "scope": "Final source loaded through the identified existing owned launcher; no additional PostgreSQL instance or pool started."
+}

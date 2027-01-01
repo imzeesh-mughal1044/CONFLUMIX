@@ -25,7 +25,7 @@ public static partial class TaskExecutionEndpoints
         if(tab is not ("received" or "submitted" or "pending") || currentPage is <1 or >10000)return Invalid("Choose a valid feedback section and page.");
         var profile=await profiles.EnsureAsync(user,ct);if(profile is null)return Results.Unauthorized();
         if(profile.Status is "suspended" or "deleted")return Results.Forbid();if(db.DataSource is null)return Unavailable();
-        await using var c=await db.DataSource.OpenConnectionAsync(ct);
+        await using var c=await db.DataSource.OpenObservedConnectionAsync(ct);
         await using var tx=await c.BeginTransactionAsync(IsolationLevel.RepeatableRead,ct);
         await using var q=c.CreateCommand();q.Transaction=tx;q.Parameters.AddWithValue("actor",profile.AccountId);
         q.CommandText=TaskFeedbackSql.AccountSummary;
@@ -58,7 +58,7 @@ public static partial class TaskExecutionEndpoints
         var profile=await profiles.EnsureAsync(user,ct);if(profile is null)return Results.Unauthorized();
         if(profile.Status is "suspended" or "deleted")return Results.Forbid();
         if(db.DataSource is null)return Unavailable();
-        await using var c=await db.DataSource.OpenConnectionAsync(ct);
+        await using var c=await db.DataSource.OpenObservedConnectionAsync(ct);
         await using var tx=await c.BeginTransactionAsync(IsolationLevel.RepeatableRead,ct);
         var gate=await Gate(c,tx,taskId,profile.AccountId,false,ct);if(gate is null)return Results.NotFound();
         if(!await ExecutionSchemaReady(c,tx,ct))return SchemaPending();
@@ -120,7 +120,7 @@ public static partial class TaskExecutionEndpoints
     private static async Task<IResult> EarlierActivity(Guid taskId,DateTimeOffset before,Guid beforeId,ClaimsPrincipal user,ProfileStore profiles,ConflumixDatabase db,CancellationToken ct)
     {
         var profile=await profiles.EnsureAsync(user,ct);if(profile is null)return Results.Unauthorized();if(profile.Status is "suspended" or "deleted")return Results.Forbid();if(db.DataSource is null)return Unavailable();
-        await using var c=await db.DataSource.OpenConnectionAsync(ct);await using var tx=await c.BeginTransactionAsync(ct);
+        await using var c=await db.DataSource.OpenObservedConnectionAsync(ct);await using var tx=await c.BeginTransactionAsync(ct);
         var gate=await Gate(c,tx,taskId,profile.AccountId,false,ct);if(gate is null)return Results.NotFound();
         await using var q=c.CreateCommand();q.Transaction=tx;q.CommandText="""
             SELECT jsonb_build_object('id',a.id,'taskId',a.task_id,'type',a.event_type,
@@ -161,7 +161,7 @@ public static partial class TaskExecutionEndpoints
         var profile=await profiles.EnsureAsync(user,ct);if(profile is null)return Results.Unauthorized();
         if(profile.Status is "suspended" or "deleted")return Results.Forbid();
         if(db.DataSource is null)return Unavailable();
-        await using var c=await db.DataSource.OpenConnectionAsync(ct);await using var tx=await c.BeginTransactionAsync(ct);
+        await using var c=await db.DataSource.OpenObservedConnectionAsync(ct);await using var tx=await c.BeginTransactionAsync(ct);
         var logger=logs.CreateLogger("Conflumix.Api.TaskExecution");
         try
         {

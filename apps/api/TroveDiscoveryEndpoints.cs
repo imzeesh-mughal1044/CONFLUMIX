@@ -151,7 +151,7 @@ public static class TroveDiscoveryEndpoints
                   and r.product_listing_id=f.id) rating on true
             order by f.row_number nulls last;
             """;
-        await using var connection = await database.DataSource.OpenConnectionAsync(ct);
+        await using var connection = await database.DataSource.OpenObservedConnectionAsync(ct);
         await using var command = new NpgsqlCommand(GeographicScope.InsertPredicate(sql,"and (@locality is null or loc.name=@locality)","p"), connection);
         command.CommandText=SpecificationRange.Insert(command.CommandText,"and (@locality is null or loc.name=@locality)",SpecificationRange.Trove("p"));
         if(!SpecificationRange.Bind(args,command))return Results.BadRequest(new{error="Invalid numeric specification filter."});
@@ -214,7 +214,7 @@ public static class TroveDiscoveryEndpoints
             group by c.id,c.parent_id,c.name,c.slug,c.sort_order
             order by c.sort_order,c.name,c.id;
             """;
-        await using var connection = await database.DataSource.OpenConnectionAsync(ct);
+        await using var connection = await database.DataSource.OpenObservedConnectionAsync(ct);
         await using var command = new NpgsqlCommand(GeographicScope.InsertPredicate(sql,"where p.status in ('published','sold_out') AND p.published_at IS NOT NULL","p"), connection);
         if(!GeographicScope.Bind(request.Query,command))return Results.BadRequest(new{error="Invalid location identifier."});
         if(!await GeographicScope.Valid(command,ct))return Results.NotFound(new{error="Unknown or retired location."});
@@ -231,7 +231,7 @@ public static class TroveDiscoveryEndpoints
         category = category?.Trim();
         if (category?.Length > 120) return Results.BadRequest(new { error = "Invalid category." });
         if (database.DataSource is null) return Results.Problem(statusCode: 503);
-        await using var connection = await database.DataSource.OpenConnectionAsync(ct);
+        await using var connection = await database.DataSource.OpenObservedConnectionAsync(ct);
         await using(var check=new NpgsqlCommand("SELECT 1",connection)){if(!GeographicScope.Bind(request.Query,check))return Results.BadRequest();if(!await GeographicScope.Valid(check,ct))return Results.NotFound();}
         const string sellersSql = """
             select distinct s.name from app.product_listing p join app.store s on s.id=p.store_id

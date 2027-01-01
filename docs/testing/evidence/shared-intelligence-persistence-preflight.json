@@ -1,0 +1,728 @@
+{
+  "preflight": {
+    "tables": [
+      {
+        "relname": "donation_need",
+        "relrowsecurity": true,
+        "relacl": "{postgres=arwdDxtm/postgres,conflumix_migrator=a*r*w*d*D*x*t*m*/postgres,conflumix_app=ar/postgres}"
+      },
+      {
+        "relname": "donation_resource",
+        "relrowsecurity": true,
+        "relacl": "{postgres=arwdDxtm/postgres,conflumix_migrator=a*r*w*d*D*x*t*m*/postgres,conflumix_app=ar/postgres}"
+      },
+      {
+        "relname": "idx_reuse_engagement_listing_time",
+        "relrowsecurity": false,
+        "relacl": null
+      },
+      {
+        "relname": "product_listing",
+        "relrowsecurity": false,
+        "relacl": "{postgres=arwdDxtm/postgres,conflumix_migrator=a*r*w*d*D*x*t*m*/postgres,conflumix_app=arwd/postgres}"
+      },
+      {
+        "relname": "reuse_engagement_event",
+        "relrowsecurity": false,
+        "relacl": "{postgres=arwdDxtm/postgres,conflumix_api_login=ar/postgres,conflumix_analytics=r/postgres}"
+      },
+      {
+        "relname": "reuse_engagement_event_pkey",
+        "relrowsecurity": false,
+        "relacl": null
+      },
+      {
+        "relname": "reuse_listing",
+        "relrowsecurity": false,
+        "relacl": "{postgres=arwdDxtm/postgres,conflumix_migrator=a*r*w*d*D*x*t*m*/postgres,conflumix_app=arwd/postgres}"
+      },
+      {
+        "relname": "task",
+        "relrowsecurity": false,
+        "relacl": "{postgres=arwdDxtm/postgres,conflumix_migrator=a*r*w*d*D*x*t*m*/postgres,conflumix_app=arwd/postgres}"
+      },
+      {
+        "relname": "uq_reuse_engagement_daily",
+        "relrowsecurity": false,
+        "relacl": null
+      }
+    ],
+    "roles": [
+      {
+        "rolname": "anon",
+        "rolsuper": false,
+        "rolcreaterole": false,
+        "rolcreatedb": false,
+        "rolreplication": false,
+        "rolbypassrls": false
+      },
+      {
+        "rolname": "authenticated",
+        "rolsuper": false,
+        "rolcreaterole": false,
+        "rolcreatedb": false,
+        "rolreplication": false,
+        "rolbypassrls": false
+      },
+      {
+        "rolname": "conflumix_analytics",
+        "rolsuper": false,
+        "rolcreaterole": false,
+        "rolcreatedb": false,
+        "rolreplication": false,
+        "rolbypassrls": false
+      },
+      {
+        "rolname": "conflumix_api_login",
+        "rolsuper": false,
+        "rolcreaterole": false,
+        "rolcreatedb": false,
+        "rolreplication": false,
+        "rolbypassrls": false
+      },
+      {
+        "rolname": "conflumix_app",
+        "rolsuper": false,
+        "rolcreaterole": false,
+        "rolcreatedb": false,
+        "rolreplication": false,
+        "rolbypassrls": false
+      },
+      {
+        "rolname": "service_role",
+        "rolsuper": false,
+        "rolcreaterole": false,
+        "rolcreatedb": false,
+        "rolreplication": false,
+        "rolbypassrls": true
+      }
+    ],
+    "defaults": [
+      {
+        "owner": "postgres",
+        "schema": "-",
+        "defaclobjtype": "f",
+        "defaclacl": "{postgres=X/postgres}"
+      },
+      {
+        "owner": "postgres",
+        "schema": "analytics",
+        "defaclobjtype": "r",
+        "defaclacl": "{conflumix_analytics=r/postgres}"
+      },
+      {
+        "owner": "postgres",
+        "schema": "app",
+        "defaclobjtype": "S",
+        "defaclacl": "{conflumix_app=rU/postgres}"
+      },
+      {
+        "owner": "postgres",
+        "schema": "app",
+        "defaclobjtype": "r",
+        "defaclacl": "{conflumix_app=arwd/postgres}"
+      },
+      {
+        "owner": "postgres",
+        "schema": "public",
+        "defaclobjtype": "S",
+        "defaclacl": "{postgres=rwU/postgres}"
+      },
+      {
+        "owner": "postgres",
+        "schema": "public",
+        "defaclobjtype": "f",
+        "defaclacl": "{postgres=X/postgres}"
+      },
+      {
+        "owner": "postgres",
+        "schema": "public",
+        "defaclobjtype": "r",
+        "defaclacl": "{postgres=arwdDxtm/postgres,anon=Dxtm/postgres,authenticated=Dxtm/postgres,service_role=Dxtm/postgres}"
+      },
+      {
+        "owner": "postgres",
+        "schema": "ref",
+        "defaclobjtype": "r",
+        "defaclacl": "{conflumix_app=r/postgres}"
+      },
+      {
+        "owner": "postgres",
+        "schema": "storage",
+        "defaclobjtype": "S",
+        "defaclacl": "{postgres=rwU/postgres,anon=rwU/postgres,authenticated=rwU/postgres,service_role=rwU/postgres}"
+      },
+      {
+        "owner": "postgres",
+        "schema": "storage",
+        "defaclobjtype": "f",
+        "defaclacl": "{postgres=X/postgres,anon=X/postgres,authenticated=X/postgres,service_role=X/postgres}"
+      },
+      {
+        "owner": "postgres",
+        "schema": "storage",
+        "defaclobjtype": "r",
+        "defaclacl": "{postgres=arwdDxtm/postgres,anon=arwdDxtm/postgres,authenticated=arwdDxtm/postgres,service_role=arwdDxtm/postgres}"
+      },
+      {
+        "owner": "supabase_admin",
+        "schema": "extensions",
+        "defaclobjtype": "S",
+        "defaclacl": "{postgres=r*w*U*/supabase_admin}"
+      },
+      {
+        "owner": "supabase_admin",
+        "schema": "extensions",
+        "defaclobjtype": "f",
+        "defaclacl": "{postgres=X*/supabase_admin}"
+      },
+      {
+        "owner": "supabase_admin",
+        "schema": "extensions",
+        "defaclobjtype": "r",
+        "defaclacl": "{postgres=a*r*w*d*D*x*t*m*/supabase_admin}"
+      },
+      {
+        "owner": "supabase_admin",
+        "schema": "graphql",
+        "defaclobjtype": "S",
+        "defaclacl": "{postgres=rwU/supabase_admin,anon=rwU/supabase_admin,authenticated=rwU/supabase_admin,service_role=rwU/supabase_admin}"
+      },
+      {
+        "owner": "supabase_admin",
+        "schema": "graphql",
+        "defaclobjtype": "f",
+        "defaclacl": "{postgres=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin}"
+      },
+      {
+        "owner": "supabase_admin",
+        "schema": "graphql",
+        "defaclobjtype": "r",
+        "defaclacl": "{postgres=arwdDxtm/supabase_admin,anon=arwdDxtm/supabase_admin,authenticated=arwdDxtm/supabase_admin,service_role=arwdDxtm/supabase_admin}"
+      },
+      {
+        "owner": "supabase_admin",
+        "schema": "graphql_public",
+        "defaclobjtype": "S",
+        "defaclacl": "{postgres=rwU/supabase_admin,anon=rwU/supabase_admin,authenticated=rwU/supabase_admin,service_role=rwU/supabase_admin}"
+      },
+      {
+        "owner": "supabase_admin",
+        "schema": "graphql_public",
+        "defaclobjtype": "f",
+        "defaclacl": "{postgres=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin}"
+      },
+      {
+        "owner": "supabase_admin",
+        "schema": "graphql_public",
+        "defaclobjtype": "r",
+        "defaclacl": "{postgres=arwdDxtm/supabase_admin,anon=arwdDxtm/supabase_admin,authenticated=arwdDxtm/supabase_admin,service_role=arwdDxtm/supabase_admin}"
+      },
+      {
+        "owner": "supabase_admin",
+        "schema": "public",
+        "defaclobjtype": "S",
+        "defaclacl": "{postgres=rwU/supabase_admin,anon=rwU/supabase_admin,authenticated=rwU/supabase_admin,service_role=rwU/supabase_admin}"
+      },
+      {
+        "owner": "supabase_admin",
+        "schema": "public",
+        "defaclobjtype": "f",
+        "defaclacl": "{postgres=X/supabase_admin,anon=X/supabase_admin,authenticated=X/supabase_admin,service_role=X/supabase_admin}"
+      },
+      {
+        "owner": "supabase_admin",
+        "schema": "public",
+        "defaclobjtype": "r",
+        "defaclacl": "{postgres=arwdDxtm/supabase_admin,anon=arwdDxtm/supabase_admin,authenticated=arwdDxtm/supabase_admin,service_role=arwdDxtm/supabase_admin}"
+      },
+      {
+        "owner": "supabase_admin",
+        "schema": "realtime",
+        "defaclobjtype": "S",
+        "defaclacl": "{postgres=rwU/supabase_admin,dashboard_user=rwU/supabase_admin}"
+      },
+      {
+        "owner": "supabase_admin",
+        "schema": "realtime",
+        "defaclobjtype": "f",
+        "defaclacl": "{postgres=X/supabase_admin,dashboard_user=X/supabase_admin}"
+      },
+      {
+        "owner": "supabase_admin",
+        "schema": "realtime",
+        "defaclobjtype": "r",
+        "defaclacl": "{postgres=a*r*wdDxtm/supabase_admin,dashboard_user=arwdDxtm/supabase_admin}"
+      },
+      {
+        "owner": "supabase_auth_admin",
+        "schema": "auth",
+        "defaclobjtype": "S",
+        "defaclacl": "{postgres=rwU/supabase_auth_admin,dashboard_user=rwU/supabase_auth_admin}"
+      },
+      {
+        "owner": "supabase_auth_admin",
+        "schema": "auth",
+        "defaclobjtype": "f",
+        "defaclacl": "{postgres=X/supabase_auth_admin,dashboard_user=X/supabase_auth_admin}"
+      },
+      {
+        "owner": "supabase_auth_admin",
+        "schema": "auth",
+        "defaclobjtype": "r",
+        "defaclacl": "{postgres=arwdDxtm/supabase_auth_admin,dashboard_user=arwdDxtm/supabase_auth_admin}"
+      }
+    ],
+    "constraints": [
+      {
+        "relation": "app.donation_need",
+        "conname": "donation_need_approved_by_fkey",
+        "definition": "FOREIGN KEY (approved_by) REFERENCES app.app_user(id) ON DELETE SET NULL"
+      },
+      {
+        "relation": "app.donation_need",
+        "conname": "donation_need_category_id_fkey",
+        "definition": "FOREIGN KEY (category_id) REFERENCES ref.category(id) ON DELETE RESTRICT"
+      },
+      {
+        "relation": "app.donation_need",
+        "conname": "donation_need_locality_id_fkey",
+        "definition": "FOREIGN KEY (locality_id) REFERENCES ref.locality(id) ON DELETE SET NULL"
+      },
+      {
+        "relation": "app.donation_need",
+        "conname": "donation_need_location_id_fkey",
+        "definition": "FOREIGN KEY (location_id) REFERENCES ref.geo_location(id)"
+      },
+      {
+        "relation": "app.donation_need",
+        "conname": "donation_need_organization_id_fkey",
+        "definition": "FOREIGN KEY (organization_id) REFERENCES app.organization(id) ON DELETE SET NULL"
+      },
+      {
+        "relation": "app.donation_need",
+        "conname": "donation_need_pkey",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "relation": "app.donation_need",
+        "conname": "donation_need_requester_user_id_fkey",
+        "definition": "FOREIGN KEY (requester_user_id) REFERENCES app.app_user(id) ON DELETE RESTRICT"
+      },
+      {
+        "relation": "app.donation_need",
+        "conname": "uq_need_request",
+        "definition": "UNIQUE (requester_user_id, client_request_id)"
+      },
+      {
+        "relation": "app.donation_resource",
+        "conname": "donation_resource_category_id_fkey",
+        "definition": "FOREIGN KEY (category_id) REFERENCES ref.category(id) ON DELETE RESTRICT"
+      },
+      {
+        "relation": "app.donation_resource",
+        "conname": "donation_resource_donor_organization_id_fkey",
+        "definition": "FOREIGN KEY (donor_organization_id) REFERENCES app.organization(id) ON DELETE SET NULL"
+      },
+      {
+        "relation": "app.donation_resource",
+        "conname": "donation_resource_donor_user_id_fkey",
+        "definition": "FOREIGN KEY (donor_user_id) REFERENCES app.app_user(id) ON DELETE RESTRICT"
+      },
+      {
+        "relation": "app.donation_resource",
+        "conname": "donation_resource_item_id_fkey",
+        "definition": "FOREIGN KEY (item_id) REFERENCES app.item(id) ON DELETE SET NULL"
+      },
+      {
+        "relation": "app.donation_resource",
+        "conname": "donation_resource_locality_id_fkey",
+        "definition": "FOREIGN KEY (locality_id) REFERENCES ref.locality(id) ON DELETE SET NULL"
+      },
+      {
+        "relation": "app.donation_resource",
+        "conname": "donation_resource_location_id_fkey",
+        "definition": "FOREIGN KEY (location_id) REFERENCES ref.geo_location(id)"
+      },
+      {
+        "relation": "app.donation_resource",
+        "conname": "donation_resource_pkey",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "relation": "app.donation_resource",
+        "conname": "uq_donation_donor_slug",
+        "definition": "UNIQUE (donor_user_id, slug)"
+      },
+      {
+        "relation": "app.product_listing",
+        "conname": "product_listing_category_id_fkey",
+        "definition": "FOREIGN KEY (category_id) REFERENCES ref.category(id) ON DELETE RESTRICT"
+      },
+      {
+        "relation": "app.product_listing",
+        "conname": "product_listing_custom_category_id_fkey",
+        "definition": "FOREIGN KEY (custom_category_id) REFERENCES app.seller_custom_category(id) ON DELETE RESTRICT"
+      },
+      {
+        "relation": "app.product_listing",
+        "conname": "product_listing_import_operation_id_fkey",
+        "definition": "FOREIGN KEY (import_operation_id) REFERENCES app.bulk_operation(id) ON DELETE RESTRICT"
+      },
+      {
+        "relation": "app.product_listing",
+        "conname": "product_listing_item_id_fkey",
+        "definition": "FOREIGN KEY (item_id) REFERENCES app.item(id) ON DELETE SET NULL"
+      },
+      {
+        "relation": "app.product_listing",
+        "conname": "product_listing_locality_id_fkey",
+        "definition": "FOREIGN KEY (locality_id) REFERENCES ref.locality(id) ON DELETE SET NULL"
+      },
+      {
+        "relation": "app.product_listing",
+        "conname": "product_listing_location_id_fkey",
+        "definition": "FOREIGN KEY (location_id) REFERENCES ref.geo_location(id)"
+      },
+      {
+        "relation": "app.product_listing",
+        "conname": "product_listing_pkey",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "relation": "app.product_listing",
+        "conname": "product_listing_section_id_fkey",
+        "definition": "FOREIGN KEY (section_id) REFERENCES app.shop_section(id) ON DELETE SET NULL"
+      },
+      {
+        "relation": "app.product_listing",
+        "conname": "product_listing_seller_profile_id_fkey",
+        "definition": "FOREIGN KEY (seller_profile_id) REFERENCES app.seller_profile(id) ON DELETE RESTRICT"
+      },
+      {
+        "relation": "app.product_listing",
+        "conname": "product_listing_store_id_fkey",
+        "definition": "FOREIGN KEY (store_id) REFERENCES app.store(id) ON DELETE RESTRICT"
+      },
+      {
+        "relation": "app.product_listing",
+        "conname": "uq_product_listing_id_store",
+        "definition": "UNIQUE (id, store_id)"
+      },
+      {
+        "relation": "app.product_listing",
+        "conname": "uq_product_listing_owner",
+        "definition": "UNIQUE (id, seller_profile_id, store_id)"
+      },
+      {
+        "relation": "app.product_listing",
+        "conname": "uq_product_store_slug",
+        "definition": "UNIQUE (store_id, slug)"
+      },
+      {
+        "relation": "app.reuse_engagement_event",
+        "conname": "reuse_engagement_event_actor_user_id_fkey",
+        "definition": "FOREIGN KEY (actor_user_id) REFERENCES app.app_user(id) ON DELETE CASCADE"
+      },
+      {
+        "relation": "app.reuse_engagement_event",
+        "conname": "reuse_engagement_event_listing_id_fkey",
+        "definition": "FOREIGN KEY (listing_id) REFERENCES app.reuse_listing(id) ON DELETE RESTRICT"
+      },
+      {
+        "relation": "app.reuse_engagement_event",
+        "conname": "reuse_engagement_event_pkey",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "relation": "app.reuse_engagement_event",
+        "conname": "uq_reuse_engagement_daily",
+        "definition": "UNIQUE (listing_id, actor_user_id, event_type, event_day)"
+      },
+      {
+        "relation": "app.reuse_listing",
+        "conname": "reuse_listing_category_id_fkey",
+        "definition": "FOREIGN KEY (category_id) REFERENCES ref.category(id) ON DELETE RESTRICT"
+      },
+      {
+        "relation": "app.reuse_listing",
+        "conname": "reuse_listing_custom_category_id_fkey",
+        "definition": "FOREIGN KEY (custom_category_id) REFERENCES app.seller_custom_category(id) ON DELETE RESTRICT"
+      },
+      {
+        "relation": "app.reuse_listing",
+        "conname": "reuse_listing_item_id_fkey",
+        "definition": "FOREIGN KEY (item_id) REFERENCES app.item(id) ON DELETE SET NULL"
+      },
+      {
+        "relation": "app.reuse_listing",
+        "conname": "reuse_listing_locality_id_fkey",
+        "definition": "FOREIGN KEY (locality_id) REFERENCES ref.locality(id) ON DELETE SET NULL"
+      },
+      {
+        "relation": "app.reuse_listing",
+        "conname": "reuse_listing_location_id_fkey",
+        "definition": "FOREIGN KEY (location_id) REFERENCES ref.geo_location(id)"
+      },
+      {
+        "relation": "app.reuse_listing",
+        "conname": "reuse_listing_owner_user_id_fkey",
+        "definition": "FOREIGN KEY (owner_user_id) REFERENCES app.app_user(id) ON DELETE RESTRICT"
+      },
+      {
+        "relation": "app.reuse_listing",
+        "conname": "reuse_listing_pkey",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "relation": "app.reuse_listing",
+        "conname": "reuse_listing_seller_profile_id_fkey",
+        "definition": "FOREIGN KEY (seller_profile_id) REFERENCES app.seller_profile(id) ON DELETE RESTRICT"
+      },
+      {
+        "relation": "app.reuse_listing",
+        "conname": "uq_reuse_seller_slug",
+        "definition": "UNIQUE (seller_profile_id, slug)"
+      },
+      {
+        "relation": "app.task",
+        "conname": "task_category_id_fkey",
+        "definition": "FOREIGN KEY (category_id) REFERENCES ref.category(id) ON DELETE RESTRICT"
+      },
+      {
+        "relation": "app.task",
+        "conname": "task_locality_id_fkey",
+        "definition": "FOREIGN KEY (locality_id) REFERENCES ref.locality(id) ON DELETE SET NULL"
+      },
+      {
+        "relation": "app.task",
+        "conname": "task_location_id_fkey",
+        "definition": "FOREIGN KEY (location_id) REFERENCES ref.geo_location(id)"
+      },
+      {
+        "relation": "app.task",
+        "conname": "task_owner_user_id_fkey",
+        "definition": "FOREIGN KEY (owner_user_id) REFERENCES app.app_user(id) ON DELETE RESTRICT"
+      },
+      {
+        "relation": "app.task",
+        "conname": "task_pkey",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "relation": "app.task",
+        "conname": "uq_task_owner_slug",
+        "definition": "UNIQUE (owner_user_id, slug)"
+      }
+    ],
+    "columns": [
+      {
+        "table_name": "reuse_engagement_event",
+        "column_name": "id",
+        "udt_name": "uuid",
+        "is_nullable": "NO"
+      },
+      {
+        "table_name": "reuse_engagement_event",
+        "column_name": "listing_id",
+        "udt_name": "uuid",
+        "is_nullable": "NO"
+      },
+      {
+        "table_name": "reuse_engagement_event",
+        "column_name": "actor_user_id",
+        "udt_name": "uuid",
+        "is_nullable": "NO"
+      },
+      {
+        "table_name": "reuse_engagement_event",
+        "column_name": "event_type",
+        "udt_name": "text",
+        "is_nullable": "NO"
+      },
+      {
+        "table_name": "reuse_engagement_event",
+        "column_name": "occurred_at",
+        "udt_name": "timestamptz",
+        "is_nullable": "NO"
+      },
+      {
+        "table_name": "reuse_engagement_event",
+        "column_name": "event_day",
+        "udt_name": "date",
+        "is_nullable": "NO"
+      }
+    ],
+    "preservation": [
+      {
+        "products": 40,
+        "reuse": 15,
+        "tasks": 11,
+        "needs": 8,
+        "resources": 1,
+        "accounts": 8,
+        "payments": 11,
+        "media_objects": 123,
+        "storage_policy_fingerprint": "2935dbed692e118b15605b52e6283a7e"
+      }
+    ]
+  },
+  "postflight": {
+    "schema": [
+      {
+        "relname": "marketplace_engagement_collection",
+        "relrowsecurity": true,
+        "relacl": "{postgres=arwdDxtm/postgres,conflumix_api_login=ar/postgres}"
+      },
+      {
+        "relname": "marketplace_engagement_event",
+        "relrowsecurity": true,
+        "relacl": "{postgres=arwdDxtm/postgres,conflumix_api_login=ar/postgres}"
+      }
+    ],
+    "grants": [
+      {
+        "role_name": "conflumix_api_login",
+        "read": true,
+        "append": true,
+        "update": false,
+        "delete": false
+      },
+      {
+        "role_name": "conflumix_app",
+        "read": false,
+        "append": false,
+        "update": false,
+        "delete": false
+      },
+      {
+        "role_name": "conflumix_analytics",
+        "read": false,
+        "append": false,
+        "update": false,
+        "delete": false
+      },
+      {
+        "role_name": "anon",
+        "read": false,
+        "append": false,
+        "update": false,
+        "delete": false
+      },
+      {
+        "role_name": "authenticated",
+        "read": false,
+        "append": false,
+        "update": false,
+        "delete": false
+      },
+      {
+        "role_name": "service_role",
+        "read": false,
+        "append": false,
+        "update": false,
+        "delete": false
+      }
+    ],
+    "constraints": [
+      {
+        "conname": "marketplace_engagement_event_check",
+        "definition": "CHECK (((occurred_at >= (received_at - '00:05:00'::interval)) AND (occurred_at <= (received_at + '00:00:30'::interval))))"
+      },
+      {
+        "conname": "marketplace_engagement_event_check1",
+        "definition": "CHECK (((impression_id IS NULL) OR (event_type = 'listing_click'::text)))"
+      },
+      {
+        "conname": "marketplace_engagement_event_check2",
+        "definition": "CHECK (((event_type <> 'impression'::text) OR (source <> 'direct'::text)))"
+      },
+      {
+        "conname": "marketplace_engagement_event_entity_type_check",
+        "definition": "CHECK ((entity_type = ANY (ARRAY['product'::text, 'reuse_listing'::text, 'task'::text, 'need'::text, 'resource'::text])))"
+      },
+      {
+        "conname": "marketplace_engagement_event_entity_type_entity_id_event_ty_key",
+        "definition": "UNIQUE (entity_type, entity_id, event_type, source, visitor_key, window_bucket)"
+      },
+      {
+        "conname": "marketplace_engagement_event_event_type_check",
+        "definition": "CHECK ((event_type = ANY (ARRAY['impression'::text, 'listing_click'::text, 'detail_view'::text, 'contact_initiation'::text])))"
+      },
+      {
+        "conname": "marketplace_engagement_event_impression_id_fkey",
+        "definition": "FOREIGN KEY (impression_id) REFERENCES app.marketplace_engagement_event(id) ON DELETE RESTRICT"
+      },
+      {
+        "conname": "marketplace_engagement_event_need_id_fkey",
+        "definition": "FOREIGN KEY (need_id) REFERENCES app.donation_need(id) ON DELETE RESTRICT"
+      },
+      {
+        "conname": "marketplace_engagement_event_pkey",
+        "definition": "PRIMARY KEY (id)"
+      },
+      {
+        "conname": "marketplace_engagement_event_product_id_fkey",
+        "definition": "FOREIGN KEY (product_id) REFERENCES app.product_listing(id) ON DELETE RESTRICT"
+      },
+      {
+        "conname": "marketplace_engagement_event_resource_id_fkey",
+        "definition": "FOREIGN KEY (resource_id) REFERENCES app.donation_resource(id) ON DELETE RESTRICT"
+      },
+      {
+        "conname": "marketplace_engagement_event_reuse_listing_id_fkey",
+        "definition": "FOREIGN KEY (reuse_listing_id) REFERENCES app.reuse_listing(id) ON DELETE RESTRICT"
+      },
+      {
+        "conname": "marketplace_engagement_event_source_check",
+        "definition": "CHECK ((source = ANY (ARRAY['search'::text, 'category'::text, 'homepage'::text, 'related'::text, 'saved'::text, 'discovery'::text, 'direct'::text, 'other'::text])))"
+      },
+      {
+        "conname": "marketplace_engagement_event_task_id_fkey",
+        "definition": "FOREIGN KEY (task_id) REFERENCES app.task(id) ON DELETE RESTRICT"
+      },
+      {
+        "conname": "marketplace_engagement_event_visitor_key_check",
+        "definition": "CHECK ((visitor_key ~ '^[au]:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$'::text))"
+      }
+    ],
+    "indexes": [
+      {
+        "indexname": "marketplace_engagement_entity_time",
+        "indexdef": "CREATE INDEX marketplace_engagement_entity_time ON app.marketplace_engagement_event USING btree (entity_type, entity_id, occurred_at, id)"
+      },
+      {
+        "indexname": "marketplace_engagement_event_pkey",
+        "indexdef": "CREATE UNIQUE INDEX marketplace_engagement_event_pkey ON app.marketplace_engagement_event USING btree (id)"
+      },
+      {
+        "indexname": "marketplace_engagement_event_entity_type_entity_id_event_ty_key",
+        "indexdef": "CREATE UNIQUE INDEX marketplace_engagement_event_entity_type_entity_id_event_ty_key ON app.marketplace_engagement_event USING btree (entity_type, entity_id, event_type, source, visitor_key, window_bucket)"
+      },
+      {
+        "indexname": "marketplace_engagement_attributed_click",
+        "indexdef": "CREATE UNIQUE INDEX marketplace_engagement_attributed_click ON app.marketplace_engagement_event USING btree (impression_id) WHERE (impression_id IS NOT NULL)"
+      }
+    ],
+    "preservation": [
+      {
+        "products": 40,
+        "reuse": 15,
+        "tasks": 11,
+        "needs": 8,
+        "resources": 1,
+        "accounts": 8,
+        "payments": 11,
+        "media_objects": 123,
+        "storage_policy_fingerprint": "2935dbed692e118b15605b52e6283a7e"
+      }
+    ],
+    "empty": [
+      {
+        "events": 0,
+        "collection_rows": 0
+      }
+    ]
+  },
+  "migration": "20261224172243_shared_marketplace_engagement"
+}

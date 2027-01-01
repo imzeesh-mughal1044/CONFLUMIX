@@ -10,9 +10,8 @@ using Npgsql;
 // Mark All deliberately acknowledges existing demo-account unread history too.
 var demo=Environment.GetEnvironmentVariable("CONFLUMIX_DEMO_DIR") ?? throw new Exception("Set CONFLUMIX_DEMO_DIR.");
 var api=Environment.GetEnvironmentVariable("CONFLUMIX_API_BASE") ?? "http://localhost:5000";
-var env=File.ReadAllLines(Path.Combine(demo,".env")).Where(x=>!string.IsNullOrWhiteSpace(x)&&!x.StartsWith('#')&&x.Contains('='))
-    .Select(x=>x.Split('=',2)).ToDictionary(x=>x[0].Trim(),x=>x[1].Trim());
-var otherConfig=JsonDocument.Parse(File.ReadAllText(Path.Combine(demo,"relay","credentials.local.json"))).RootElement;
+var env=Conflumix.Testing.LocalDemoCredentials.Load("community",demo);
+var otherConfig=JsonSerializer.SerializeToElement(Conflumix.Testing.LocalDemoCredentials.Load("professional",demo));
 var config=new ConfigurationBuilder().AddUserSecrets("358379f0-303c-4c1f-93b2-43f9d9d8cb9e").AddEnvironmentVariables().Build();
 var source=NpgsqlDataSource.Create(config.GetConnectionString("Conflumix") ?? throw new Exception("Missing configured DB."));
 var a=await Login(env["DEMO_EMAIL"],env["DEMO_PASSWORD"]);

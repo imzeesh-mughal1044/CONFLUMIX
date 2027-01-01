@@ -1,0 +1,1446 @@
+{
+  "scope": "Prompt03 RELAY Professional and Community resale intelligence",
+  "verifiedAt": "2026-12-25T15:03:50.7926379Z",
+  "numericalTests": {
+    "python": 41,
+    "csharp": 19
+  },
+  "builds": {
+    "api": "passed; zero warnings/errors",
+    "frontend": "passed; TypeScript and 121 static pages",
+    "independentTypecheck": "passed",
+    "lint": {
+      "errors": 0,
+      "existingWarnings": 5
+    }
+  },
+  "groups": {
+    "browser-live": {
+      "passed": 94,
+      "checks": [
+        {
+          "name": "professional live gateway",
+          "pass": true,
+          "detail": 200
+        },
+        {
+          "name": "professional dedicated engagement",
+          "pass": true
+        },
+        {
+          "name": "professional compact first page",
+          "pass": true
+        },
+        {
+          "name": "professional page fits 1920",
+          "pass": true
+        },
+        {
+          "name": "professional listing rows fit 1920",
+          "pass": true
+        },
+        {
+          "name": "professional page fits 1440",
+          "pass": true
+        },
+        {
+          "name": "professional listing rows fit 1440",
+          "pass": true
+        },
+        {
+          "name": "professional page fits 1024",
+          "pass": true
+        },
+        {
+          "name": "professional listing rows fit 1024",
+          "pass": true
+        },
+        {
+          "name": "professional page fits 768",
+          "pass": true
+        },
+        {
+          "name": "professional listing rows fit 768",
+          "pass": true
+        },
+        {
+          "name": "professional page fits 390",
+          "pass": true
+        },
+        {
+          "name": "professional listing rows fit 390",
+          "pass": true
+        },
+        {
+          "name": "professional search empty",
+          "pass": true
+        },
+        {
+          "name": "professional secondary metrics expand",
+          "pass": true
+        },
+        {
+          "name": "professional rolling control keyboard/native",
+          "pass": true
+        },
+        {
+          "name": "professional pricing fits 1920",
+          "pass": true
+        },
+        {
+          "name": "professional pricing fits 1440",
+          "pass": true
+        },
+        {
+          "name": "professional pricing fits 1024",
+          "pass": true
+        },
+        {
+          "name": "professional pricing fits 768",
+          "pass": true
+        },
+        {
+          "name": "professional pricing fits 390",
+          "pass": true
+        },
+        {
+          "name": "professional duration fits 1920",
+          "pass": true
+        },
+        {
+          "name": "professional duration fits 1440",
+          "pass": true
+        },
+        {
+          "name": "professional duration fits 1024",
+          "pass": true
+        },
+        {
+          "name": "professional duration fits 768",
+          "pass": true
+        },
+        {
+          "name": "professional duration fits 390",
+          "pass": true
+        },
+        {
+          "name": "professional performance fits 1920",
+          "pass": true
+        },
+        {
+          "name": "professional performance fits 1440",
+          "pass": true
+        },
+        {
+          "name": "professional performance fits 1024",
+          "pass": true
+        },
+        {
+          "name": "professional performance fits 768",
+          "pass": true
+        },
+        {
+          "name": "professional performance fits 390",
+          "pass": true
+        },
+        {
+          "name": "professional geography fits 1920",
+          "pass": true
+        },
+        {
+          "name": "professional geography fits 1440",
+          "pass": true
+        },
+        {
+          "name": "professional geography fits 1024",
+          "pass": true
+        },
+        {
+          "name": "professional geography fits 768",
+          "pass": true
+        },
+        {
+          "name": "professional geography fits 390",
+          "pass": true
+        },
+        {
+          "name": "professional reuse fits 1920",
+          "pass": true
+        },
+        {
+          "name": "professional reuse fits 1440",
+          "pass": true
+        },
+        {
+          "name": "professional reuse fits 1024",
+          "pass": true
+        },
+        {
+          "name": "professional reuse fits 768",
+          "pass": true
+        },
+        {
+          "name": "professional reuse fits 390",
+          "pass": true
+        },
+        {
+          "name": "professional negotiations fits 1920",
+          "pass": true
+        },
+        {
+          "name": "professional negotiations fits 1440",
+          "pass": true
+        },
+        {
+          "name": "professional negotiations fits 1024",
+          "pass": true
+        },
+        {
+          "name": "professional negotiations fits 768",
+          "pass": true
+        },
+        {
+          "name": "professional negotiations fits 390",
+          "pass": true
+        },
+        {
+          "name": "professional sales fits 1920",
+          "pass": true
+        },
+        {
+          "name": "professional sales fits 1440",
+          "pass": true
+        },
+        {
+          "name": "professional sales fits 1024",
+          "pass": true
+        },
+        {
+          "name": "professional sales fits 768",
+          "pass": true
+        },
+        {
+          "name": "professional sales fits 390",
+          "pass": true
+        },
+        {
+          "name": "professional no runtime errors",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "community live gateway",
+          "pass": true,
+          "detail": 200
+        },
+        {
+          "name": "community dedicated engagement",
+          "pass": true
+        },
+        {
+          "name": "community compact first page",
+          "pass": true
+        },
+        {
+          "name": "community page fits 1920",
+          "pass": true
+        },
+        {
+          "name": "community listing rows fit 1920",
+          "pass": true
+        },
+        {
+          "name": "community page fits 1440",
+          "pass": true
+        },
+        {
+          "name": "community listing rows fit 1440",
+          "pass": true
+        },
+        {
+          "name": "community page fits 1024",
+          "pass": true
+        },
+        {
+          "name": "community listing rows fit 1024",
+          "pass": true
+        },
+        {
+          "name": "community page fits 768",
+          "pass": true
+        },
+        {
+          "name": "community listing rows fit 768",
+          "pass": true
+        },
+        {
+          "name": "community page fits 390",
+          "pass": true
+        },
+        {
+          "name": "community listing rows fit 390",
+          "pass": true
+        },
+        {
+          "name": "community search empty",
+          "pass": true
+        },
+        {
+          "name": "community secondary metrics expand",
+          "pass": true
+        },
+        {
+          "name": "community rolling control keyboard/native",
+          "pass": true
+        },
+        {
+          "name": "community pricing fits 1920",
+          "pass": true
+        },
+        {
+          "name": "community pricing fits 1440",
+          "pass": true
+        },
+        {
+          "name": "community pricing fits 1024",
+          "pass": true
+        },
+        {
+          "name": "community pricing fits 768",
+          "pass": true
+        },
+        {
+          "name": "community pricing fits 390",
+          "pass": true
+        },
+        {
+          "name": "community duration fits 1920",
+          "pass": true
+        },
+        {
+          "name": "community duration fits 1440",
+          "pass": true
+        },
+        {
+          "name": "community duration fits 1024",
+          "pass": true
+        },
+        {
+          "name": "community duration fits 768",
+          "pass": true
+        },
+        {
+          "name": "community duration fits 390",
+          "pass": true
+        },
+        {
+          "name": "community performance fits 1920",
+          "pass": true
+        },
+        {
+          "name": "community performance fits 1440",
+          "pass": true
+        },
+        {
+          "name": "community performance fits 1024",
+          "pass": true
+        },
+        {
+          "name": "community performance fits 768",
+          "pass": true
+        },
+        {
+          "name": "community performance fits 390",
+          "pass": true
+        },
+        {
+          "name": "community geography fits 1920",
+          "pass": true
+        },
+        {
+          "name": "community geography fits 1440",
+          "pass": true
+        },
+        {
+          "name": "community geography fits 1024",
+          "pass": true
+        },
+        {
+          "name": "community geography fits 768",
+          "pass": true
+        },
+        {
+          "name": "community geography fits 390",
+          "pass": true
+        },
+        {
+          "name": "community reuse fits 1920",
+          "pass": true
+        },
+        {
+          "name": "community reuse fits 1440",
+          "pass": true
+        },
+        {
+          "name": "community reuse fits 1024",
+          "pass": true
+        },
+        {
+          "name": "community reuse fits 768",
+          "pass": true
+        },
+        {
+          "name": "community reuse fits 390",
+          "pass": true
+        },
+        {
+          "name": "community no runtime errors",
+          "pass": true,
+          "detail": []
+        }
+      ]
+    },
+    "browser-supplement": {
+      "passed": 24,
+      "checks": [
+        {
+          "name": "professional isolated label present",
+          "pass": true
+        },
+        {
+          "name": "professional isolated five-row default",
+          "pass": true
+        },
+        {
+          "name": "professional isolated ten-row paging",
+          "pass": true
+        },
+        {
+          "name": "professional next page",
+          "pass": true
+        },
+        {
+          "name": "professional sorting resets page",
+          "pass": true
+        },
+        {
+          "name": "professional populated pricing",
+          "pass": true
+        },
+        {
+          "name": "professional populated performance",
+          "pass": true
+        },
+        {
+          "name": "professional service failure explicit",
+          "pass": true
+        },
+        {
+          "name": "professional no stale populated matrix",
+          "pass": true
+        },
+        {
+          "name": "community isolated label present",
+          "pass": true
+        },
+        {
+          "name": "community isolated five-row default",
+          "pass": true
+        },
+        {
+          "name": "community isolated ten-row paging",
+          "pass": true
+        },
+        {
+          "name": "community next page",
+          "pass": true
+        },
+        {
+          "name": "community sorting resets page",
+          "pass": true
+        },
+        {
+          "name": "community populated pricing",
+          "pass": true
+        },
+        {
+          "name": "community populated performance",
+          "pass": true
+        },
+        {
+          "name": "Community commercial sections absent",
+          "pass": true
+        },
+        {
+          "name": "community service failure explicit",
+          "pass": true
+        },
+        {
+          "name": "community no stale populated matrix",
+          "pass": true
+        },
+        {
+          "name": "Benchmark shared range populated",
+          "pass": true
+        },
+        {
+          "name": "Benchmark unusual price retained",
+          "pass": true
+        },
+        {
+          "name": "Benchmark fits 1440",
+          "pass": true
+        },
+        {
+          "name": "Benchmark fits 390",
+          "pass": true
+        },
+        {
+          "name": "No fixture runtime errors",
+          "pass": true
+        }
+      ]
+    },
+    "genuine-combined": {
+      "passed": 33,
+      "checks": [
+        {
+          "name": "professional authenticated detail receipt",
+          "pass": true
+        },
+        {
+          "name": "professional genuine impression",
+          "pass": true,
+          "detail": {
+            "baseline": 5,
+            "beforeAttempt": 7,
+            "after": 7
+          }
+        },
+        {
+          "name": "professional genuine listing_click",
+          "pass": true,
+          "detail": {
+            "baseline": 0,
+            "beforeAttempt": 2,
+            "after": 3
+          }
+        },
+        {
+          "name": "professional genuine detail_view",
+          "pass": true,
+          "detail": {
+            "baseline": 0,
+            "beforeAttempt": 3,
+            "after": 3
+          }
+        },
+        {
+          "name": "professional linked CTR numerator",
+          "pass": true,
+          "detail": {
+            "baseline": 0,
+            "after": 2
+          }
+        },
+        {
+          "name": "professional refresh deduplicated detail",
+          "pass": true
+        },
+        {
+          "name": "professional refresh identity stable",
+          "pass": true
+        },
+        {
+          "name": "professional authenticated owner excluded",
+          "pass": true
+        },
+        {
+          "name": "professional anonymous detail receipt",
+          "pass": true
+        },
+        {
+          "name": "professional anonymous direct detail persisted",
+          "pass": true
+        },
+        {
+          "name": "professional anonymous identifiable browser",
+          "pass": true
+        },
+        {
+          "name": "professional anonymous click receipt",
+          "pass": true
+        },
+        {
+          "name": "professional fresh anonymous impression persisted",
+          "pass": true
+        },
+        {
+          "name": "professional fresh anonymous click linked",
+          "pass": true
+        },
+        {
+          "name": "community authenticated detail receipt",
+          "pass": true
+        },
+        {
+          "name": "community genuine impression",
+          "pass": true,
+          "detail": {
+            "baseline": 4,
+            "beforeAttempt": 5,
+            "after": 5
+          }
+        },
+        {
+          "name": "community genuine listing_click",
+          "pass": true,
+          "detail": {
+            "baseline": 0,
+            "beforeAttempt": 1,
+            "after": 2
+          }
+        },
+        {
+          "name": "community genuine detail_view",
+          "pass": true,
+          "detail": {
+            "baseline": 0,
+            "beforeAttempt": 1,
+            "after": 2
+          }
+        },
+        {
+          "name": "community linked CTR numerator",
+          "pass": true,
+          "detail": {
+            "baseline": 0,
+            "after": 1
+          }
+        },
+        {
+          "name": "community refresh deduplicated detail",
+          "pass": true
+        },
+        {
+          "name": "community refresh identity stable",
+          "pass": true
+        },
+        {
+          "name": "Community consented contact control",
+          "pass": true
+        },
+        {
+          "name": "Contact receipt accepted",
+          "pass": true
+        },
+        {
+          "name": "Community genuine contact start",
+          "pass": true
+        },
+        {
+          "name": "Community contact remained activity",
+          "pass": true,
+          "detail": "External destination intercepted; no conversation, sold update or order created."
+        },
+        {
+          "name": "community authenticated owner excluded",
+          "pass": true
+        },
+        {
+          "name": "No browser runtime errors",
+          "pass": true,
+          "detail": []
+        },
+        {
+          "name": "community anonymous detail receipt",
+          "pass": true
+        },
+        {
+          "name": "community anonymous direct detail persisted",
+          "pass": true
+        },
+        {
+          "name": "community anonymous identifiable browser",
+          "pass": true
+        },
+        {
+          "name": "community anonymous click receipt",
+          "pass": true
+        },
+        {
+          "name": "community fresh anonymous impression persisted",
+          "pass": true
+        },
+        {
+          "name": "community fresh anonymous click linked",
+          "pass": true
+        }
+      ]
+    },
+    "http-before": {
+      "passed": 48,
+      "checks": [
+        {
+          "name": "community owner response",
+          "pass": true
+        },
+        {
+          "name": "community model scope",
+          "pass": true
+        },
+        {
+          "name": "community private response",
+          "pass": true
+        },
+        {
+          "name": "community no private fields",
+          "pass": true
+        },
+        {
+          "name": "community impression aggregate reconciles",
+          "pass": true
+        },
+        {
+          "name": "community listing_click aggregate reconciles",
+          "pass": true
+        },
+        {
+          "name": "community detail_view aggregate reconciles",
+          "pass": true
+        },
+        {
+          "name": "community contact_initiation aggregate reconciles",
+          "pass": true
+        },
+        {
+          "name": "community current saves reconcile",
+          "pass": true
+        },
+        {
+          "name": "community retained saves reconcile",
+          "pass": true
+        },
+        {
+          "name": "community geographic suppression",
+          "pass": true
+        },
+        {
+          "name": "Community commerce absent",
+          "pass": true
+        },
+        {
+          "name": "community rejects ?frequency=hourly",
+          "pass": true
+        },
+        {
+          "name": "community rejects ?status=completed",
+          "pass": true
+        },
+        {
+          "name": "community rejects ?listingId=bad",
+          "pass": true
+        },
+        {
+          "name": "community rejects ?frequency=daily&frequency=weekly",
+          "pass": true
+        },
+        {
+          "name": "community rejects ?from=2025-01-01&to=2026-12-25",
+          "pass": true
+        },
+        {
+          "name": "community rejects ?from=2026-12-31&to=2026-12-01",
+          "pass": true
+        },
+        {
+          "name": "community rejects ?unknown=1",
+          "pass": true
+        },
+        {
+          "name": "community anonymous rejected",
+          "pass": true
+        },
+        {
+          "name": "community individual listing",
+          "pass": true
+        },
+        {
+          "name": "community concurrent reads",
+          "pass": true
+        },
+        {
+          "name": "professional owner response",
+          "pass": true
+        },
+        {
+          "name": "professional model scope",
+          "pass": true
+        },
+        {
+          "name": "professional private response",
+          "pass": true
+        },
+        {
+          "name": "professional no private fields",
+          "pass": true
+        },
+        {
+          "name": "professional impression aggregate reconciles",
+          "pass": true
+        },
+        {
+          "name": "professional listing_click aggregate reconciles",
+          "pass": true
+        },
+        {
+          "name": "professional detail_view aggregate reconciles",
+          "pass": true
+        },
+        {
+          "name": "professional contact_initiation aggregate reconciles",
+          "pass": true
+        },
+        {
+          "name": "professional current saves reconcile",
+          "pass": true
+        },
+        {
+          "name": "professional retained saves reconcile",
+          "pass": true
+        },
+        {
+          "name": "professional geographic suppression",
+          "pass": true
+        },
+        {
+          "name": "Professional owner sale absent",
+          "pass": true
+        },
+        {
+          "name": "professional rejects ?frequency=hourly",
+          "pass": true
+        },
+        {
+          "name": "professional rejects ?status=completed",
+          "pass": true
+        },
+        {
+          "name": "professional rejects ?listingId=bad",
+          "pass": true
+        },
+        {
+          "name": "professional rejects ?frequency=daily&frequency=weekly",
+          "pass": true
+        },
+        {
+          "name": "professional rejects ?from=2025-01-01&to=2026-12-25",
+          "pass": true
+        },
+        {
+          "name": "professional rejects ?from=2026-12-31&to=2026-12-01",
+          "pass": true
+        },
+        {
+          "name": "professional rejects ?unknown=1",
+          "pass": true
+        },
+        {
+          "name": "professional anonymous rejected",
+          "pass": true
+        },
+        {
+          "name": "professional individual listing",
+          "pass": true
+        },
+        {
+          "name": "professional concurrent reads",
+          "pass": true
+        },
+        {
+          "name": "community cross-model listing rejected",
+          "pass": true
+        },
+        {
+          "name": "community cross-account listing rejected",
+          "pass": true
+        },
+        {
+          "name": "professional cross-model listing rejected",
+          "pass": true
+        },
+        {
+          "name": "professional cross-account listing rejected",
+          "pass": true
+        }
+      ]
+    },
+    "http-after": {
+      "passed": 64,
+      "checks": [
+        {
+          "name": "community owner response",
+          "pass": true
+        },
+        {
+          "name": "community model scope",
+          "pass": true
+        },
+        {
+          "name": "community private response",
+          "pass": true
+        },
+        {
+          "name": "community no private fields",
+          "pass": true
+        },
+        {
+          "name": "community impression aggregate reconciles",
+          "pass": true
+        },
+        {
+          "name": "community listing_click aggregate reconciles",
+          "pass": true
+        },
+        {
+          "name": "community detail_view aggregate reconciles",
+          "pass": true
+        },
+        {
+          "name": "community contact_initiation aggregate reconciles",
+          "pass": true
+        },
+        {
+          "name": "community current saves reconcile",
+          "pass": true
+        },
+        {
+          "name": "community retained saves reconcile",
+          "pass": true
+        },
+        {
+          "name": "community geographic suppression",
+          "pass": true
+        },
+        {
+          "name": "Community commerce absent",
+          "pass": true
+        },
+        {
+          "name": "community rejects ?frequency=hourly",
+          "pass": true
+        },
+        {
+          "name": "community rejects ?status=completed",
+          "pass": true
+        },
+        {
+          "name": "community rejects ?listingId=bad",
+          "pass": true
+        },
+        {
+          "name": "community rejects ?frequency=daily&frequency=weekly",
+          "pass": true
+        },
+        {
+          "name": "community rejects ?from=2025-01-01&to=2026-12-25",
+          "pass": true
+        },
+        {
+          "name": "community rejects ?from=2026-12-31&to=2026-12-01",
+          "pass": true
+        },
+        {
+          "name": "community rejects ?unknown=1",
+          "pass": true
+        },
+        {
+          "name": "community anonymous rejected",
+          "pass": true
+        },
+        {
+          "name": "community individual listing",
+          "pass": true
+        },
+        {
+          "name": "community concurrent reads",
+          "pass": true
+        },
+        {
+          "name": "professional owner response",
+          "pass": true
+        },
+        {
+          "name": "professional model scope",
+          "pass": true
+        },
+        {
+          "name": "professional private response",
+          "pass": true
+        },
+        {
+          "name": "professional no private fields",
+          "pass": true
+        },
+        {
+          "name": "professional impression aggregate reconciles",
+          "pass": true
+        },
+        {
+          "name": "professional listing_click aggregate reconciles",
+          "pass": true
+        },
+        {
+          "name": "professional detail_view aggregate reconciles",
+          "pass": true
+        },
+        {
+          "name": "professional contact_initiation aggregate reconciles",
+          "pass": true
+        },
+        {
+          "name": "professional current saves reconcile",
+          "pass": true
+        },
+        {
+          "name": "professional retained saves reconcile",
+          "pass": true
+        },
+        {
+          "name": "professional geographic suppression",
+          "pass": true
+        },
+        {
+          "name": "Professional owner sale absent",
+          "pass": true
+        },
+        {
+          "name": "professional rejects ?frequency=hourly",
+          "pass": true
+        },
+        {
+          "name": "professional rejects ?status=completed",
+          "pass": true
+        },
+        {
+          "name": "professional rejects ?listingId=bad",
+          "pass": true
+        },
+        {
+          "name": "professional rejects ?frequency=daily&frequency=weekly",
+          "pass": true
+        },
+        {
+          "name": "professional rejects ?from=2025-01-01&to=2026-12-25",
+          "pass": true
+        },
+        {
+          "name": "professional rejects ?from=2026-12-31&to=2026-12-01",
+          "pass": true
+        },
+        {
+          "name": "professional rejects ?unknown=1",
+          "pass": true
+        },
+        {
+          "name": "professional anonymous rejected",
+          "pass": true
+        },
+        {
+          "name": "professional individual listing",
+          "pass": true
+        },
+        {
+          "name": "professional concurrent reads",
+          "pass": true
+        },
+        {
+          "name": "community cross-model listing rejected",
+          "pass": true
+        },
+        {
+          "name": "community cross-account listing rejected",
+          "pass": true
+        },
+        {
+          "name": "professional cross-model listing rejected",
+          "pass": true
+        },
+        {
+          "name": "professional cross-account listing rejected",
+          "pass": true
+        },
+        {
+          "name": "community restart persisted totals",
+          "pass": true
+        },
+        {
+          "name": "community restart persisted unique",
+          "pass": true
+        },
+        {
+          "name": "community restart persisted linked",
+          "pass": true
+        },
+        {
+          "name": "community restart persisted saves",
+          "pass": true
+        },
+        {
+          "name": "community restart persisted retained",
+          "pass": true
+        },
+        {
+          "name": "community restart persisted commercial",
+          "pass": true
+        },
+        {
+          "name": "community restart persisted sold",
+          "pass": true
+        },
+        {
+          "name": "community restart persisted ids",
+          "pass": true
+        },
+        {
+          "name": "professional restart persisted totals",
+          "pass": true
+        },
+        {
+          "name": "professional restart persisted unique",
+          "pass": true
+        },
+        {
+          "name": "professional restart persisted linked",
+          "pass": true
+        },
+        {
+          "name": "professional restart persisted saves",
+          "pass": true
+        },
+        {
+          "name": "professional restart persisted retained",
+          "pass": true
+        },
+        {
+          "name": "professional restart persisted commercial",
+          "pass": true
+        },
+        {
+          "name": "professional restart persisted sold",
+          "pass": true
+        },
+        {
+          "name": "professional restart persisted ids",
+          "pass": true
+        }
+      ]
+    },
+    "private-access": {
+      "passed": 2,
+      "checks": [
+        {
+          "name": "Private analytics rejects missing key",
+          "pass": true
+        },
+        {
+          "name": "Private analytics rejects wrong key",
+          "pass": true
+        }
+      ]
+    },
+    "readonly-regressions": {
+      "passed": 14,
+      "checks": [
+        {
+          "name": "community existing GET /api/reuse/offers",
+          "pass": true
+        },
+        {
+          "name": "community existing GET /api/reuse/orders",
+          "pass": true
+        },
+        {
+          "name": "community existing GET /api/reuse/reservations",
+          "pass": true
+        },
+        {
+          "name": "community existing GET /api/reuse/saved-listings",
+          "pass": true
+        },
+        {
+          "name": "community existing GET /api/seller/trove/intelligence",
+          "pass": true
+        },
+        {
+          "name": "community existing GET /api/haven/community/opportunities",
+          "pass": true
+        },
+        {
+          "name": "community private media proxy",
+          "pass": true
+        },
+        {
+          "name": "professional existing GET /api/reuse/offers",
+          "pass": true
+        },
+        {
+          "name": "professional existing GET /api/reuse/orders",
+          "pass": true
+        },
+        {
+          "name": "professional existing GET /api/reuse/reservations",
+          "pass": true
+        },
+        {
+          "name": "professional existing GET /api/reuse/saved-listings",
+          "pass": true
+        },
+        {
+          "name": "professional existing GET /api/seller/reuse/orders",
+          "pass": true
+        },
+        {
+          "name": "professional existing GET /api/haven/relay/opportunities",
+          "pass": true
+        },
+        {
+          "name": "professional private media proxy",
+          "pass": true
+        }
+      ]
+    },
+    "post-restart-browser": {
+      "passed": 3,
+      "checks": [
+        {
+          "name": "professional browser refresh after service restart",
+          "pass": true
+        },
+        {
+          "name": "community browser refresh after service restart",
+          "pass": true
+        },
+        {
+          "name": "Post-restart browser runtime",
+          "pass": true
+        }
+      ]
+    }
+  },
+  "identityAggregatesForTwoPublicAcceptanceListings": [
+    {
+      "model": "community",
+      "event_type": "contact_initiation",
+      "events": 2,
+      "authenticated": 2,
+      "anonymous": 0,
+      "owner_events": 0
+    },
+    {
+      "model": "community",
+      "event_type": "detail_view",
+      "events": 4,
+      "authenticated": 1,
+      "anonymous": 3,
+      "owner_events": 0
+    },
+    {
+      "model": "community",
+      "event_type": "impression",
+      "events": 6,
+      "authenticated": 2,
+      "anonymous": 4,
+      "owner_events": 0
+    },
+    {
+      "model": "community",
+      "event_type": "listing_click",
+      "events": 5,
+      "authenticated": 4,
+      "anonymous": 1,
+      "owner_events": 0
+    },
+    {
+      "model": "professional",
+      "event_type": "detail_view",
+      "events": 5,
+      "authenticated": 1,
+      "anonymous": 4,
+      "owner_events": 0
+    },
+    {
+      "model": "professional",
+      "event_type": "impression",
+      "events": 8,
+      "authenticated": 3,
+      "anonymous": 5,
+      "owner_events": 0
+    },
+    {
+      "model": "professional",
+      "event_type": "listing_click",
+      "events": 4,
+      "authenticated": 2,
+      "anonymous": 2,
+      "owner_events": 0
+    }
+  ],
+  "restrictedRoleAudit": [
+    {
+      "role": "conflumix_api_login",
+      "rolsuper": false,
+      "rolbypassrls": false,
+      "rolcreatedb": false,
+      "rolcreaterole": false
+    },
+    {
+      "table_name": "marketplace_engagement_collection",
+      "role_name": "anon",
+      "can_select": false,
+      "can_insert": false,
+      "can_update": false,
+      "can_delete": false
+    },
+    {
+      "table_name": "marketplace_engagement_collection",
+      "role_name": "authenticated",
+      "can_select": false,
+      "can_insert": false,
+      "can_update": false,
+      "can_delete": false
+    },
+    {
+      "table_name": "marketplace_engagement_collection",
+      "role_name": "conflumix_analytics",
+      "can_select": false,
+      "can_insert": false,
+      "can_update": false,
+      "can_delete": false
+    },
+    {
+      "table_name": "marketplace_engagement_collection",
+      "role_name": "conflumix_api_login",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": false,
+      "can_delete": false
+    },
+    {
+      "table_name": "marketplace_engagement_collection",
+      "role_name": "conflumix_app",
+      "can_select": false,
+      "can_insert": false,
+      "can_update": false,
+      "can_delete": false
+    },
+    {
+      "table_name": "marketplace_engagement_collection",
+      "role_name": "service_role",
+      "can_select": false,
+      "can_insert": false,
+      "can_update": false,
+      "can_delete": false
+    },
+    {
+      "table_name": "marketplace_engagement_event",
+      "role_name": "anon",
+      "can_select": false,
+      "can_insert": false,
+      "can_update": false,
+      "can_delete": false
+    },
+    {
+      "table_name": "marketplace_engagement_event",
+      "role_name": "authenticated",
+      "can_select": false,
+      "can_insert": false,
+      "can_update": false,
+      "can_delete": false
+    },
+    {
+      "table_name": "marketplace_engagement_event",
+      "role_name": "conflumix_analytics",
+      "can_select": false,
+      "can_insert": false,
+      "can_update": false,
+      "can_delete": false
+    },
+    {
+      "table_name": "marketplace_engagement_event",
+      "role_name": "conflumix_api_login",
+      "can_select": true,
+      "can_insert": true,
+      "can_update": false,
+      "can_delete": false
+    },
+    {
+      "table_name": "marketplace_engagement_event",
+      "role_name": "conflumix_app",
+      "can_select": false,
+      "can_insert": false,
+      "can_update": false,
+      "can_delete": false
+    },
+    {
+      "table_name": "marketplace_engagement_event",
+      "role_name": "service_role",
+      "can_select": false,
+      "can_insert": false,
+      "can_update": false,
+      "can_delete": false
+    },
+    {
+      "listings": 15,
+      "transactions": 4
+    }
+  ],
+  "services": {
+    "services": [
+      {
+        "port": 3000,
+        "url": "http://localhost:3000/reuse/community",
+        "status": 200,
+        "pid": 15416,
+        "parent": 19948,
+        "startedUtc": "2026-12-25T10:47:58.2552777Z"
+      },
+      {
+        "port": 5000,
+        "url": "http://localhost:5000/health",
+        "status": 200,
+        "pid": 21472,
+        "parent": 1328,
+        "startedUtc": "2026-12-25T15:01:43.7349460Z"
+      },
+      {
+        "port": 8000,
+        "url": "http://localhost:8000/health",
+        "status": 200,
+        "pid": 7208,
+        "parent": 11152,
+        "startedUtc": "2026-12-25T15:01:43.9410348Z"
+      }
+    ],
+    "verifiedAt": "2026-12-25T15:03:50.7926379Z"
+  },
+  "migration": {
+    "appliedInThisGroup": false,
+    "required": false,
+    "existingAcceptedVersion": "20261224172243",
+    "freshHistoryRead": "blocked: CLI 403 missing database_write; MCP transport unavailable; no bypass"
+  },
+  "knownLimits": [
+    "Existing four-connection runtime pool exhausted during heavier overlapping browser QA; sequential completed paths and three concurrent intelligence reads passed. No capacity/load certification or pool expansion.",
+    "No second active Professional shop for live same-model seller-versus-seller acceptance; available cross-account and cross-model cases passed.",
+    "Genuine benchmark, controlled-condition and performance-matrix cohorts remain below evidence thresholds; populated UI and numerical cases are isolated fixtures only.",
+    "Community immutable sold timestamp and actual sold amount absent; no inferred sold chronology, verified revenue or commercial workflows.",
+    "Existing completed merchandise example uses sandbox_confirmed payment, not live bank settlement.",
+    "Production deployment, containers, host quotas and project-lead manual acceptance not executed."
+  ],
+  "earlierAttempts": [
+    "Original combined genuine browser run recorded 26 passing assertions then timed out loading Community anonymous detail; completed isolated Community paths supersede the unfinished path.",
+    "One Community contact retry received a non-204 response under observed pool pressure; exact failed response status was not retained in that attempt. Final isolated authenticated path captured 204 and persisted contact.",
+    "Fixture harness exact-label and homogeneous-ratio failures corrected in the fixtures/test waits; final 24 fixture checks passed."
+  ]
+}

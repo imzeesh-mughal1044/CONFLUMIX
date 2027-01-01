@@ -1,0 +1,96 @@
+{
+  "period": {
+    "start": "2026-11-25T19:00:00+00:00",
+    "endExclusive": "2026-12-25T19:00:00+00:00",
+    "timezone": "Asia/Karachi",
+    "incomplete": true,
+    "collectionStartedAt": "2026-12-24T17:30:52.423000+00:00",
+    "comparisonAvailable": false
+  },
+  "productStates": {
+    "deactivated": 5,
+    "draft": 14,
+    "published": 19,
+    "sold_out": 2
+  },
+  "geography": {
+    "locationKind": "listing",
+    "minimum": 5,
+    "status": "available",
+    "suppressionApplied": false,
+    "regions": [
+      {
+        "label": "Lahore",
+        "level": "city",
+        "count": 6
+      }
+    ]
+  },
+  "pareto": [
+    {
+      "product": "Apple iPhone 15 Pro Max 256GB",
+      "revenue": 474999.0,
+      "classification": "Insufficient data"
+    },
+    {
+      "product": "Samsung Galaxy Tab A9 4GB/64GB",
+      "revenue": 54999.0,
+      "classification": "Insufficient data"
+    }
+  ],
+  "matrixEligibleProducts": 0,
+  "categories": [
+    {
+      "label": "Feature Phones",
+      "activeProducts": 3,
+      "impressions": 18,
+      "count": 3,
+      "saves": 0,
+      "units": 0,
+      "revenue": 0.0,
+      "viewsPerActiveProduct": 1.0,
+      "completedPurchases": 0,
+      "engagementShare": 42.857142857142854,
+      "revenueShare": 0.0
+    },
+    {
+      "label": "Smartphones",
+      "activeProducts": 11,
+      "impressions": 4,
+      "count": 0,
+      "saves": 1,
+      "units": 1,
+      "revenue": 474999.0,
+      "viewsPerActiveProduct": 0.0,
+      "completedPurchases": 1,
+      "engagementShare": 0.0,
+      "revenueShare": 89.6227910294001
+    },
+    {
+      "label": "Tablets",
+      "activeProducts": 5,
+      "impressions": 16,
+      "count": 4,
+      "saves": 0,
+      "units": 1,
+      "revenue": 54999.0,
+      "viewsPerActiveProduct": 0.8,
+      "completedPurchases": 1,
+      "engagementShare": 57.14285714285714,
+      "revenueShare": 10.37720897059989
+    },
+    {
+      "label": "Uncategorized",
+      "activeProducts": 0,
+      "impressions": 0,
+      "count": 0,
+      "saves": 0,
+      "units": 0,
+      "revenue": 0.0,
+      "viewsPerActiveProduct": null,
+      "completedPurchases": 0,
+      "engagementShare": 0.0,
+      "revenueShare": 0.0
+    }
+  ]
+}

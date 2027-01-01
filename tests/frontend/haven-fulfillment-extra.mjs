@@ -1,8 +1,9 @@
+import __demoCredentialProtection from '../local-demo-credentials.cjs';
 // Additional BE-DON-09/10 real-data public/contributor and post-cleanup empty acceptance.
 import fs from 'node:fs';import path from 'node:path';import{createRequire}from'node:module';
 const require=createRequire(path.resolve('.tmp/playwright/package.json'));const{chromium}=require('playwright');
-const env=Object.fromEntries(fs.readFileSync('F:/CONFLUMIX-DEMO/.env','utf8').split(/\r?\n/).filter(l=>l.includes('=')&&!l.startsWith('#')).map(l=>[l.slice(0,l.indexOf('=')).trim(),l.slice(l.indexOf('=')+1).trim().replace(/^["']|["']$/g,'')]));
-const empty=process.argv.includes('--empty'),creds=empty?{...env,...JSON.parse(fs.readFileSync('F:/CONFLUMIX-DEMO/relay/credentials.local.json','utf8'))}:env;
+const env=__demoCredentialProtection.loadDemoEnvironment('community');
+const empty=process.argv.includes('--empty'),creds=empty?{...env,...__demoCredentialProtection.readDemoCredential('professional')}:env;
 const browser=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'}),results=[];
 function check(ok,label){if(!ok)throw new Error(label);results.push(label);console.log('PASS',label);fs.writeFileSync('.tmp/haven-final/browser-extra'+(empty?'-empty':'')+'.json',JSON.stringify(results,null,2));}
 try{

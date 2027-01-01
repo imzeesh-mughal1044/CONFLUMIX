@@ -1,0 +1,85 @@
+{
+  "checks": [
+    {
+      "name": "audience",
+      "pass": true
+    },
+    {
+      "name": "uniqueViewers",
+      "pass": true
+    },
+    {
+      "name": "associatedClicks",
+      "pass": true
+    },
+    {
+      "name": "sales",
+      "pass": true
+    },
+    {
+      "name": "products",
+      "pass": true
+    },
+    {
+      "name": "currentSaves",
+      "pass": true
+    },
+    {
+      "name": "currentCartLines",
+      "pass": true
+    },
+    {
+      "name": "collectionStartedAt",
+      "pass": true
+    }
+  ],
+  "before": {
+    "audience": {
+      "impression": 38,
+      "listing_click": 6,
+      "detail_view": 7,
+      "contact_initiation": 0
+    },
+    "uniqueViewers": 3,
+    "associatedClicks": 3,
+    "sales": {
+      "completedOrders": 2,
+      "eligibleOrders": 2,
+      "orders": 4,
+      "cancelledOrders": 1,
+      "returnedUnits": 0,
+      "units": 2,
+      "revenue": 529998.0,
+      "averageOrderValue": 264999.0
+    },
+    "products": 40,
+    "currentSaves": 1,
+    "currentCartLines": 1,
+    "collectionStartedAt": "2026-12-24T17:30:52.423000+00:00"
+  },
+  "after": {
+    "audience": {
+      "impression": 38,
+      "listing_click": 6,
+      "detail_view": 7,
+      "contact_initiation": 0
+    },
+    "uniqueViewers": 3,
+    "associatedClicks": 3,
+    "sales": {
+      "completedOrders": 2,
+      "eligibleOrders": 2,
+      "orders": 4,
+      "cancelledOrders": 1,
+      "returnedUnits": 0,
+      "units": 2,
+      "revenue": 529998.0,
+      "averageOrderValue": 264999.0
+    },
+    "products": 40,
+    "currentSaves": 1,
+    "currentCartLines": 1,
+    "collectionStartedAt": "2026-12-24T17:30:52.423000+00:00"
+  },
+  "passed": true
+}

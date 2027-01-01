@@ -1,0 +1,122 @@
+{
+  "app_users": 8,
+  "auth_users": 7,
+  "schema_grants": [
+    {
+      "schema": "app",
+      "grantee": "postgres",
+      "privilege": "USAGE"
+    },
+    {
+      "schema": "app",
+      "grantee": "postgres",
+      "privilege": "CREATE"
+    },
+    {
+      "schema": "app",
+      "grantee": "conflumix_migrator",
+      "privilege": "USAGE"
+    },
+    {
+      "schema": "app",
+      "grantee": "conflumix_migrator",
+      "privilege": "CREATE"
+    },
+    {
+      "schema": "app",
+      "grantee": "conflumix_app",
+      "privilege": "USAGE"
+    },
+    {
+      "schema": "ref",
+      "grantee": "postgres",
+      "privilege": "USAGE"
+    },
+    {
+      "schema": "ref",
+      "grantee": "postgres",
+      "privilege": "CREATE"
+    },
+    {
+      "schema": "ref",
+      "grantee": "conflumix_migrator",
+      "privilege": "USAGE"
+    },
+    {
+      "schema": "ref",
+      "grantee": "conflumix_migrator",
+      "privilege": "CREATE"
+    },
+    {
+      "schema": "ref",
+      "grantee": "conflumix_app",
+      "privilege": "USAGE"
+    }
+  ],
+  "managed_counts": [
+    {
+      "kind": "S",
+      "schema_name": "auth",
+      "object_count": 1
+    },
+    {
+      "kind": "i",
+      "schema_name": "auth",
+      "object_count": 112
+    },
+    {
+      "kind": "r",
+      "schema_name": "auth",
+      "object_count": 27
+    },
+    {
+      "kind": "i",
+      "schema_name": "storage",
+      "object_count": 27
+    },
+    {
+      "kind": "r",
+      "schema_name": "storage",
+      "object_count": 10
+    },
+    {
+      "kind": "i",
+      "schema_name": "supabase_migrations",
+      "object_count": 2
+    },
+    {
+      "kind": "r",
+      "schema_name": "supabase_migrations",
+      "object_count": 1
+    }
+  ],
+  "auth_identities": 7,
+  "role_memberships": [
+    {
+      "role": "conflumix_migrator",
+      "admin": true,
+      "member": "postgres"
+    },
+    {
+      "role": "conflumix_app",
+      "admin": true,
+      "member": "postgres"
+    },
+    {
+      "role": "conflumix_analytics",
+      "admin": true,
+      "member": "postgres"
+    },
+    {
+      "role": "conflumix_api_login",
+      "admin": true,
+      "member": "postgres"
+    },
+    {
+      "role": "conflumix_app",
+      "admin": false,
+      "member": "conflumix_api_login"
+    }
+  ],
+  "vault_secret_count": 0
+}

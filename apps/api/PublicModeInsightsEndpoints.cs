@@ -54,7 +54,7 @@ public static class PublicModeInsightsEndpoints
                     if(rows.Length==0||page==42)throw new InvalidOperationException("Incomplete public source.");
                 }
             }
-            using var http=clients.CreateClient();http.Timeout=TimeSpan.FromSeconds(15);
+            using var http=clients.CreateClient(ProductionDeployment.AnalyticsClient);http.Timeout=TimeSpan.FromSeconds(15);
             using var result=await http.PostAsJsonAsync(new Uri(uri,"/v1/public/mode-insights"),new{mode,records,filters=request.Query.ToDictionary(x=>x.Key,x=>x.Value.ToString()),asOf=DateTimeOffset.UtcNow},ct);
             return result.IsSuccessStatusCode?Results.Ok(await result.Content.ReadFromJsonAsync<JsonElement>(ct)):Unavailable();
         }

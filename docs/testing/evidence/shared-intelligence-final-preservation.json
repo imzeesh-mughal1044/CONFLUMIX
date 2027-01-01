@@ -1,0 +1,16 @@
+[
+  {
+    "actual_prospective_events": 89,
+    "authenticated_owner_self_events": 0,
+    "products": 40,
+    "reuse": 15,
+    "tasks": 11,
+    "needs": 8,
+    "resources": 1,
+    "accounts": 8,
+    "payments": 11,
+    "media_objects": 123,
+    "product_media_private": true,
+    "collection_started": "2026-12-24 17:30:52.423+00"
+  }
+]

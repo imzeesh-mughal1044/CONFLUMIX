@@ -1,0 +1,25 @@
+import { taskRequest } from "./task-api";
+import type { EntityIntelligence, AnalyticalValue } from "./marketplace-intelligence";
+import type { FunnelData, TrendPoint } from "@/components/intelligence/intelligence-charts";
+export type ForgeIntelligenceRole = "publisher" | "solver";
+export type ForgeStatistics = {status:string;count:number;excluded:number;minimum:number|null;maximum:number|null;mean:number|null;median:number|null;quartiles:number[]|null;iqr:number|null;standardDeviation:number|null;percentiles?:Record<string,number>;unusual?:{status:string;values:number[]}};
+export type ForgeDistribution = {statistics:ForgeStatistics;histogram:{status:string;bins:{label:string;count:number}[]}};
+type Frequency = {label:string;count:number;percentage?:number|null};
+type Series = {points:TrendPoint[];heatmap:{day:number;hour:number;count:number|null}[]};
+export type ForgeTaskIntelligence = {id:string;title:string;status:string;categoryId:string;category:string;skills:{key:string;label:string}[];publishedAt:string;deadline:string|null;budget:number|null;currency:string;basis:string;arrangement:string;ageDays:number|null;isOpen:boolean;proposals:number;allRecordedProposals:number;uniqueApplicants:number;engagement:Pick<EntityIntelligence,"totals"|"uniqueIdentifiableViewers"|"associatedClicks"|"ctr">|null;proposalViewRatio:AnalyticalValue|null;benchmark:{status:string;minimum:number;statistics:ForgeStatistics;definition:string}};
+type Geography = {status:string;minimum:number;regions:{locationId:string;label:string;count:number}[]};
+export type ForgeIntelligence = {
+ role:ForgeIntelligenceRole;period:{start:string;endExclusive:string;timezone:string;incomplete:boolean};historyStartedAt:string;collectionStartedAt:string;
+ scope:{publicationTasks:number;selectedTasks:number;openTasks:number;previousPublicationTasks:number;publicationComparison:{absolute:number;percentage:number|null};definition:string};
+ options:{id:string;title:string;categoryId:string;category:string;skills:{key:string;label:string}[];locationId:string|null;location:string|null}[];ownSkills:{key:string;label:string}[];
+ audience:EntityIntelligence|null;trends:Record<string,Series>;sources:Record<string,Frequency[]>|null;saveMetrics:{status:string;events:null;current:null;reason:string};proposalViewRatio:AnalyticalValue|null;attributedProposalConversion:{status:string;value:null;reason:string};tasks:ForgeTaskIntelligence[];
+ skills:{frequencies:(Frequency&{key:string})[];trend:Series;cooccurrence:{status:string;labels:string[];keys:string[];values:number[][];taskCount:number;multiSkillTasks:number;minimumMultiSkillTasks:number;definition:string};categories:{labels:string[];columns:string[];values:number[][]};supply:{status:string;reason:string}};
+ budgets:(ForgeDistribution&{label:string;currency:string;basis:string;categories:{label:string;statistics:ForgeStatistics;status:string}[]})[];
+ proposals:{submitted:number;uniqueApplicants:number;active:number;selected:number;resolved:number;selectionRate:AnalyticalValue;statuses:Frequency[];activity:Series;progression:FunnelData;definition:string}|null;
+ duration:{groups:(ForgeDistribution&{label:string})[];categories:{label:string;statistics:ForgeStatistics}[];definition:string};competition:ForgeDistribution&{zeroProposalTasks:number;definition:string};
+ matrix:{status:string;points:{id:string;label:string;x:number;y:number;size:number;segment:string;xMedian:number;yMedian:number}[];definition:string};correlations:{label:string;statistics:{status:string;count:number;value:number|null};points:{x:number;y:number}[];minimum:number}[];
+ geography:{published:Geography;open:Geography;completed:Geography;remoteTasks:number;definition:string};
+ personal:{submitted:number;resolved:number;selected:number;selectionRate:AnalyticalValue;statuses:Frequency[];assigned:number;completed:number;activeAssignments:number;compensation:{label:string;agreed:ForgeStatistics;agreedTotal:number;confirmedCount:number;sandboxConfirmedAmount:number}[];ratings:{count:number;average:number|null;distribution:Frequency[]};proposalTrend:Series;completionTrend:Series;definition:string};
+ insights:{ruleId:string;title:string;message:string;observationCount:number;minimum?:number;calculation?:string}[];
+};
+export const getForgeIntelligence = (query:URLSearchParams,signal?:AbortSignal) => taskRequest<ForgeIntelligence>(`/api/tasks/analytics/intelligence?${query}`,{signal});

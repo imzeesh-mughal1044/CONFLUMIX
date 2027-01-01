@@ -34,7 +34,7 @@ public static class SellerReviewEndpoints
         if (reviewer is null) return Results.Unauthorized();
         if (reviewer.Status is "suspended" or "deleted") return Results.Forbid();
         if (database.DataSource is null) return Unavailable();
-        await using var connection = await database.DataSource.OpenConnectionAsync(cancellationToken);
+        await using var connection = await database.DataSource.OpenObservedConnectionAsync(cancellationToken);
         if (!await IsReviewer(connection, reviewer.AccountId, cancellationToken)) return Results.Forbid();
         await using var command = connection.CreateCommand();
         command.CommandText = """
@@ -66,7 +66,7 @@ public static class SellerReviewEndpoints
         if (reviewer is null) return Results.Unauthorized();
         if (reviewer.Status is "suspended" or "deleted") return Results.Forbid();
         if (database.DataSource is null) return Unavailable();
-        await using var connection = await database.DataSource.OpenConnectionAsync(cancellationToken);
+        await using var connection = await database.DataSource.OpenObservedConnectionAsync(cancellationToken);
         if (!await IsReviewer(connection, reviewer.AccountId, cancellationToken)) return Results.Forbid();
         await using var command = connection.CreateCommand();
         command.CommandText = """
@@ -116,7 +116,7 @@ public static class SellerReviewEndpoints
         if (reviewer is null) return Results.Unauthorized();
         if (reviewer.Status is "suspended" or "deleted") return Results.Forbid();
         if (database.DataSource is null) return Unavailable();
-        await using var connection = await database.DataSource.OpenConnectionAsync(cancellationToken);
+        await using var connection = await database.DataSource.OpenObservedConnectionAsync(cancellationToken);
         if (!await IsReviewer(connection, reviewer.AccountId, cancellationToken)) return Results.Forbid();
         await using var command = connection.CreateCommand();
         command.CommandText = """
@@ -148,7 +148,7 @@ public static class SellerReviewEndpoints
         if (reviewer is null) return Results.Unauthorized();
         if (reviewer.Status is "suspended" or "deleted") return Results.Forbid();
         if (database.DataSource is null) return Unavailable();
-        await using var connection = await database.DataSource.OpenConnectionAsync(cancellationToken);
+        await using var connection = await database.DataSource.OpenObservedConnectionAsync(cancellationToken);
         if (!await IsReviewer(connection, reviewer.AccountId, cancellationToken)) return Results.Forbid();
         await using var transaction = await connection.BeginTransactionAsync(cancellationToken);
         Guid subjectId;
