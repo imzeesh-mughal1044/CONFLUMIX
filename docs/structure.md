@@ -1,5 +1,15 @@
 # CONFLUMIX - Repository Structure
 
+## Configuration11A isolated matching preparation — 1 January2027
+
+`tests/backend/PostgresIsolation.cs` gates the new `HavenMatching.Postgres.Tests`
+baseline runner and existing `SharedLifecycle.Tests` to a marked, restricted,
+loopback-only PostgreSQL17 synthetic database. No hosted credential fallback or
+application evaluator change. `tests/integration/haven_matching_isolated_fixtures.json`
+is the pending seed/scenario specification, not an executed database fixture.
+Setup/commands: [development guide](DEVELOPMENT.md#isolated-postgresql-acceptance-configuration11a).
+Acceptance remains blocked by isolated provisioning; see the existing handover.
+
 ## BE-DON-01 Organization Studio (2026-12-18)
 
 BE-DON-01 is applied and accepted for the current organization-only scope. `HavenOrganizationEndpoints.cs`, `HavenProfileRules.cs`, `HavenAnalyticsSource.cs`, the organization components/service and `services/analytics/src/haven.py` implement profiles, private documents, Studio and DON-12 B.2. Canonical migration: `supabase/migrations/20261218054915_haven_organization_profiles.sql`. Real API/browser persistence, private file isolation, runtime RLS and controlled analytics tests passed; temporary fixtures were removed. [Contract and evidence](database/BE_DON_01_VERIFICATION.md).

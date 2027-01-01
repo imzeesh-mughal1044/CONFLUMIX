@@ -4374,5 +4374,583 @@
     "findings": [],
     "limitation": "Pattern guard only; no values printed. Does not certify history, arbitrary passwords, provider logs, or all secret formats."
   },
-  "verificationScope": "Local Windows workflow-equivalent checks; Python3.14.7 used, CI Linux/Python3.13 and containers not exercised. No actual GitHub Actions run initiated."
+  "verificationScope": "Local Windows workflow-equivalent checks; Python3.14.7 used, CI Linux/Python3.13 and containers not exercised. No actual GitHub Actions run initiated.",
+  "configuration11A": {
+    "datePKT": "2027-01-01",
+    "branch": "feature/integrated-security-acceptance",
+    "head": "601af5b",
+    "verdict": "BLOCKED_AT_ISOLATED_POSTGRESQL_PREREQUISITE",
+    "baseline": {
+      "source": "Preserved Configuration11 capture; no new evaluator execution requested",
+      "committedSamples": 24,
+      "commandCounts": [
+        227
+      ],
+      "cycleMs": {
+        "min": 26842.7616,
+        "median": 30586.71985,
+        "max": 107601.4627
+      },
+      "slowCommand": {
+        "ordinal": 158,
+        "phase": "opportunity_upsert",
+        "clientMs": 75024.78499999999
+      },
+      "slowCycle": {
+        "cycleId": "565d7bc8-53d5-4c0f-b7fc-6986fa66be9c",
+        "source": "worker",
+        "processId": 11200,
+        "backendPid": 4134051,
+        "snapshotStartedAt": "2027-01-01T12:45:07.733769Z",
+        "outcome": "committed",
+        "wallMs": 107601.4627,
+        "acquisitionMs": 1560.0972,
+        "transactionMs": 105728.1203,
+        "transactionDurationIsUpperBound": false,
+        "commandCount": 227,
+        "clientCommandMs": 105288.69839999998,
+        "acquisitionCompleted": true,
+        "acquisitionAttemptUpperBoundMs": 1560.0972,
+        "outsideClientCommandsMs": 752.6671000000206,
+        "snapshotAgeBeforeCommitSeconds": 106.049007,
+        "snapshotAgeAfterCommitSeconds": 106.268513,
+        "remainingFreshnessAfterCommitSeconds": 13.731487000000001,
+        "commandsTruncated": false,
+        "timingScope": "Client operations include network and reader residence; outside time includes application, scheduling and uninstrumented transaction control. Not PostgreSQL CPU."
+      },
+      "upsertExecutionsPerCycle": [
+        86
+      ],
+      "representativePhaseMeasurements": {
+        "admission": {
+          "commands": 2,
+          "clientMs": 592.3553999999999
+        },
+        "needs": {
+          "commands": 1,
+          "clientMs": 545.2531
+        },
+        "category_tree": {
+          "commands": 1,
+          "clientMs": 121.745
+        },
+        "native": {
+          "commands": 50,
+          "clientMs": 5607.8719
+        },
+        "definitions": {
+          "commands": 6,
+          "clientMs": 698.1225
+        },
+        "candidates": {
+          "commands": 25,
+          "clientMs": 3364.8845
+        },
+        "geography": {
+          "commands": 4,
+          "clientMs": 430.529
+        },
+        "opportunity_upsert": {
+          "commands": 86,
+          "clientMs": 9093.6038
+        },
+        "prior_evidence": {
+          "commands": 9,
+          "clientMs": 963.4068
+        },
+        "notification": {
+          "commands": 38,
+          "clientMs": 4232.1487
+        },
+        "deactivate_and_stamp": {
+          "commands": 3,
+          "clientMs": 331.4174
+        },
+        "snapshot_age": {
+          "commands": 1,
+          "clientMs": 107.42150000000001
+        },
+        "after_commit_age": {
+          "commands": 1,
+          "clientMs": 100.9558
+        }
+      },
+      "phaseLimit": "Native evaluation changes phase for notifications without restoring it before every native write. Coarse phase totals do not identify SQL statement types or exact native/notification query counts.",
+      "sqlStatements": "Not separately counted",
+      "networkRoundTrips": "Not directly measured; Npgsql operation count is not wire telemetry",
+      "serverExecutionCause": "Historical 75-second stall not attributable from retained client measurements"
+    },
+    "readOnlyDatabase": {
+      "acquisitionClientMs": 1416.1332,
+      "verifyFull": true,
+      "port": 5432,
+      "diagnosticConnections": 1,
+      "utc": "2027-01-01T13:39:08.5841059+00:00",
+      "server": {
+        "version": "17.12",
+        "versionNumber": "170012",
+        "restricted": true,
+        "runtimeMember": true
+      },
+      "indexes": [
+        {
+          "table": "donation_match",
+          "name": "donation_match_pkey",
+          "definition": "CREATE UNIQUE INDEX donation_match_pkey ON app.donation_match USING btree (id)"
+        },
+        {
+          "table": "donation_match",
+          "name": "uq_match_need_resource",
+          "definition": "CREATE UNIQUE INDEX uq_match_need_resource ON app.donation_match USING btree (need_id, resource_id)"
+        },
+        {
+          "table": "donation_match",
+          "name": "haven_native_match_active",
+          "definition": "CREATE INDEX haven_native_match_active ON app.donation_match USING btree (need_id, resource_id) WHERE is_active"
+        },
+        {
+          "table": "haven_listing_opportunity",
+          "name": "haven_listing_opportunity_pkey",
+          "definition": "CREATE UNIQUE INDEX haven_listing_opportunity_pkey ON app.haven_listing_opportunity USING btree (id)"
+        },
+        {
+          "table": "haven_listing_opportunity",
+          "name": "haven_opportunity_trove_unique",
+          "definition": "CREATE UNIQUE INDEX haven_opportunity_trove_unique ON app.haven_listing_opportunity USING btree (need_id, product_listing_id) WHERE (mode = 'trove'::text)"
+        },
+        {
+          "table": "haven_listing_opportunity",
+          "name": "haven_opportunity_reuse_unique",
+          "definition": "CREATE UNIQUE INDEX haven_opportunity_reuse_unique ON app.haven_listing_opportunity USING btree (need_id, reuse_listing_id) WHERE (mode = 'reuse'::text)"
+        },
+        {
+          "table": "haven_listing_opportunity",
+          "name": "haven_opportunity_seller_active",
+          "definition": "CREATE INDEX haven_opportunity_seller_active ON app.haven_listing_opportunity USING btree (seller_user_id, score DESC, id) WHERE active"
+        },
+        {
+          "table": "haven_listing_opportunity",
+          "name": "haven_opportunity_need_active",
+          "definition": "CREATE INDEX haven_opportunity_need_active ON app.haven_listing_opportunity USING btree (need_id, score DESC, id) WHERE active"
+        },
+        {
+          "table": "haven_listing_opportunity",
+          "name": "idx_haven_trove_sponsor_need",
+          "definition": "CREATE INDEX idx_haven_trove_sponsor_need ON app.haven_listing_opportunity USING btree (need_id, product_listing_id) WHERE ((mode = 'trove'::text) AND sponsorship_enabled)"
+        },
+        {
+          "table": "haven_listing_opportunity",
+          "name": "idx_haven_relay_sponsor_need",
+          "definition": "CREATE INDEX idx_haven_relay_sponsor_need ON app.haven_listing_opportunity USING btree (need_id, reuse_listing_id) WHERE ((mode = 'reuse'::text) AND sponsorship_enabled)"
+        },
+        {
+          "table": "notification",
+          "name": "notification_pkey",
+          "definition": "CREATE UNIQUE INDEX notification_pkey ON app.notification USING btree (id)"
+        },
+        {
+          "table": "notification",
+          "name": "idx_notification_recipient_created",
+          "definition": "CREATE INDEX idx_notification_recipient_created ON app.notification USING btree (recipient_user_id, created_at DESC)"
+        },
+        {
+          "table": "notification",
+          "name": "idx_notification_unread",
+          "definition": "CREATE INDEX idx_notification_unread ON app.notification USING btree (recipient_user_id) WHERE (read_at IS NULL)"
+        },
+        {
+          "table": "notification",
+          "name": "uq_notification_recipient_dedupe",
+          "definition": "CREATE UNIQUE INDEX uq_notification_recipient_dedupe ON app.notification USING btree (recipient_user_id, dedupe_key) WHERE (dedupe_key IS NOT NULL)"
+        },
+        {
+          "table": "notification",
+          "name": "idx_notification_recipient_mode",
+          "definition": "CREATE INDEX idx_notification_recipient_mode ON app.notification USING btree (recipient_user_id, mode, created_at DESC)"
+        },
+        {
+          "table": "notification",
+          "name": "idx_notification_unseen",
+          "definition": "CREATE INDEX idx_notification_unseen ON app.notification USING btree (recipient_user_id) WHERE (seen_at IS NULL)"
+        }
+      ],
+      "triggers": [
+        {
+          "table": "haven_listing_opportunity",
+          "name": "trg_haven_trove_participation",
+          "function": "haven_trove_participation_guard",
+          "definition": "CREATE TRIGGER trg_haven_trove_participation BEFORE UPDATE ON app.haven_listing_opportunity FOR EACH ROW EXECUTE FUNCTION app.haven_trove_participation_guard()"
+        }
+      ],
+      "counts": {
+        "needs": 16,
+        "opportunities": 89,
+        "nativeMatches": 28,
+        "matchingNotifications": 115,
+        "uniqueMatchingNotifications": 115
+      },
+      "samples": [
+        {
+          "sampledAt": "2027-01-01T13:39:10.863149+00:00",
+          "snapshotAgeSeconds": 66.400795,
+          "owners": [
+            {
+              "pid": 4134021,
+              "application": "Supavisor",
+              "state": "idle in transaction",
+              "waitType": "Client",
+              "wait": "ClientRead",
+              "transactionAgeSeconds": 6.401603,
+              "queryAgeSeconds": 0.093583,
+              "blockingPids": [],
+              "operation": "other"
+            }
+          ]
+        }
+      ],
+      "mutations": 0,
+      "wallMs": 3319.2434
+    },
+    "boundedActivityObservation": {
+      "utc": "2027-01-01T13:36:54.3868451+00:00",
+      "acquisitionClientMs": 1454.5238,
+      "samples": [
+        {
+          "sampledAt": "2027-01-01T13:36:56.596914+00:00",
+          "snapshotAgeSeconds": 52.107998,
+          "owners": []
+        },
+        {
+          "sampledAt": "2027-01-01T13:37:02.182008+00:00",
+          "snapshotAgeSeconds": 57.69309,
+          "owners": []
+        },
+        {
+          "sampledAt": "2027-01-01T13:37:07.596654+00:00",
+          "snapshotAgeSeconds": 63.107738,
+          "owners": [
+            {
+              "pid": 4140069,
+              "application": "Supavisor",
+              "state": "idle in transaction",
+              "waitType": "Client",
+              "wait": "ClientRead",
+              "transactionAgeSeconds": 2.96212,
+              "queryAgeSeconds": 0.107187,
+              "blockingPids": [],
+              "operation": "other"
+            }
+          ]
+        },
+        {
+          "sampledAt": "2027-01-01T13:37:12.896348+00:00",
+          "snapshotAgeSeconds": 68.407431,
+          "owners": [
+            {
+              "pid": 4140069,
+              "application": "Supavisor",
+              "state": "active",
+              "waitType": null,
+              "wait": null,
+              "transactionAgeSeconds": 8.261165,
+              "queryAgeSeconds": 0.002031,
+              "blockingPids": [],
+              "operation": "other"
+            }
+          ]
+        },
+        {
+          "sampledAt": "2027-01-01T13:37:18.193629+00:00",
+          "snapshotAgeSeconds": 73.704712,
+          "owners": [
+            {
+              "pid": 4140069,
+              "application": "Supavisor",
+              "state": "idle in transaction",
+              "waitType": "Client",
+              "wait": "ClientRead",
+              "transactionAgeSeconds": 13.55912,
+              "queryAgeSeconds": 0.020016,
+              "blockingPids": [],
+              "operation": "other"
+            }
+          ]
+        },
+        {
+          "sampledAt": "2027-01-01T13:37:23.495504+00:00",
+          "snapshotAgeSeconds": 79.006588,
+          "owners": [
+            {
+              "pid": 4140069,
+              "application": "Supavisor",
+              "state": "idle in transaction",
+              "waitType": "Client",
+              "wait": "ClientRead",
+              "transactionAgeSeconds": 18.860327,
+              "queryAgeSeconds": 0.879806,
+              "blockingPids": [],
+              "operation": "other"
+            }
+          ]
+        },
+        {
+          "sampledAt": "2027-01-01T13:37:28.803209+00:00",
+          "snapshotAgeSeconds": 84.314294,
+          "owners": [
+            {
+              "pid": 4140069,
+              "application": "Supavisor",
+              "state": "idle in transaction",
+              "waitType": "Client",
+              "wait": "ClientRead",
+              "transactionAgeSeconds": 24.168043,
+              "queryAgeSeconds": 0.067444,
+              "blockingPids": [],
+              "operation": "other"
+            }
+          ]
+        },
+        {
+          "sampledAt": "2027-01-01T13:37:34.2336+00:00",
+          "snapshotAgeSeconds": 29.598163,
+          "owners": []
+        },
+        {
+          "sampledAt": "2027-01-01T13:37:39.530802+00:00",
+          "snapshotAgeSeconds": 34.895362,
+          "owners": []
+        },
+        {
+          "sampledAt": "2027-01-01T13:37:44.832596+00:00",
+          "snapshotAgeSeconds": 40.197156,
+          "owners": []
+        },
+        {
+          "sampledAt": "2027-01-01T13:37:50.136712+00:00",
+          "snapshotAgeSeconds": 45.501273,
+          "owners": []
+        },
+        {
+          "sampledAt": "2027-01-01T13:37:55.430561+00:00",
+          "snapshotAgeSeconds": 50.795121,
+          "owners": []
+        }
+      ],
+      "counts": {
+        "needs": 0,
+        "opportunities": 0,
+        "nativeMatches": 28,
+        "matchingNotifications": 115,
+        "uniqueMatchingNotifications": 115
+      },
+      "mutations": 0,
+      "wallMs": 62109.5268
+    },
+    "initialCountCorrection": "First diagnostic omitted evaluator transaction-local RLS context and saw zero needs/opportunities. Corrected READ ONLY context returned16/89; no data loss or mutation inferred.",
+    "availability": {
+      "serverExecutableOnPath": false,
+      "psqlOnPath": false,
+      "dockerOrPodmanOnPath": false,
+      "localPostgresProcessOrService": false,
+      "configuredIsolatedConnection": false,
+      "isolatedListener5432_5433_55432": false,
+      "availableMemoryKiB": 1176404,
+      "physicalMemoryKiB": 8265876,
+      "softwareInstalled": false
+    },
+    "implementation": {
+      "productionEvaluatorChanged": false,
+      "optimizationActivated": false,
+      "prepared": "Actual production evaluator reflection entry point, restricted loopback/version/marker gate, three rollback samples, stored-row rollback digests, isolated-only lifecycle runner and synthetic fixture specification",
+      "notPrepared": "Complete compatible schema bootstrap and SQL fixture loader; full candidate-vs-baseline concurrency/commit/cancellation equivalence executor"
+    },
+    "acceptance": {
+      "investigation": "PARTIAL",
+      "testSafetyPreparation": "PASS",
+      "actualPostgresEquivalence": "BLOCKED",
+      "sharedLifecycleMutationConcurrency": "BLOCKED",
+      "optimizationPerformanceComparison": "BLOCKED",
+      "twentyMinuteTenCycleAcceptance": "NOT_STARTED_PREREQUISITE_BLOCKED",
+      "freshnessContractPreserved": "PASS",
+      "configuration12Ready": "NO"
+    },
+    "checks": {
+      "apiRelease": {
+        "result": "PASS",
+        "warnings": 0,
+        "errors": 0
+      },
+      "newRunnerBuild": "PASS",
+      "lifecycleBuild": "PASS",
+      "offlineGateChecks": {
+        "matching": 9,
+        "lifecycle": 9,
+        "scope": "Option parsing/connection bounds; no real server identity or SQL acceptance"
+      },
+      "missingConfigurationExit": 1,
+      "lifecycleNoArgumentsExit": 2,
+      "backend": {
+        "HavenMatchingPerformance.Tests": "299 including288 fixture comparisons plus41 rule assertions",
+        "HavenMatchingFreshness.Tests": 12,
+        "HavenNeedRules.Tests": 70,
+        "HavenResourceRules.Tests": 11,
+        "HavenSharedPaymentContractChecks": 32,
+        "RequestProtection.Tests": 70,
+        "SharedAccount.Tests": 50
+      },
+      "python": {
+        "passed": 435,
+        "warnings": 2,
+        "durationSeconds": 93.7,
+        "runtime": "3.14.7; workflow Linux3.13 not reproduced"
+      },
+      "operationalSignals": 18,
+      "frontend": {
+        "bffPrototype": 20,
+        "identitySingleflight": 9,
+        "typecheckLintBuild": "Not repeated; no frontend or dependency changes"
+      },
+      "initialFailures": [
+        "Sandbox NuGet restore unavailable; approved online build passed",
+        "Initial pytest launcher used wrong relative working directory; corrected absolute executable ran all435tests"
+      ],
+      "pillow": "Existing vulnerability not suppressed or re-investigated",
+      "secretPatternGuard": {
+        "reviewed_text_files": 1738,
+        "findings": [],
+        "limitation": "Pattern guard only; no values printed. Does not certify history, arbitrary passwords, provider logs, or all secret formats."
+      },
+      "ledgerBodyVerification": {
+        "assignment_points": 96,
+        "security_controls": 247,
+        "sections": 18,
+        "full_requirement_bodies_match": true
+      },
+      "whitespace": "PASS git diff --check; CRLF normalization notices only",
+      "conflictMarkers": "None in affected source/document scan"
+    },
+    "currentAuthenticatedReads": {
+      "utc": "2027-01-01T13:42:56.619395+00:00",
+      "samples": [
+        {
+          "path": "/api/auth/me",
+          "status": 200,
+          "clientMs": 299.178
+        },
+        {
+          "path": "/api/haven/organization/me",
+          "status": 200,
+          "clientMs": 548.083
+        },
+        {
+          "path": "/api/haven/matching?role=organization",
+          "status": 200,
+          "clientMs": 1879.745
+        },
+        {
+          "path": "/api/haven/matching/analytics",
+          "status": 200,
+          "clientMs": 1561.396
+        }
+      ],
+      "businessWrites": 0,
+      "scope": "One current read per endpoint; not sustained acceptance",
+      "identityVerified": true,
+      "organizationAccessVerified": true
+    },
+    "serviceHealth": {
+      "MeasuredUtc": "2027-01-01T13:46:33.9321900Z",
+      "Checks": [
+        {
+          "Url": "http://localhost:3000",
+          "Status": 200,
+          "ElapsedMs": 393.146
+        },
+        {
+          "Url": "http://localhost:5000/health",
+          "Status": 200,
+          "ElapsedMs": 16.7191
+        },
+        {
+          "Url": "http://localhost:5000/health/db",
+          "Status": 200,
+          "ElapsedMs": 133.11020000000002
+        },
+        {
+          "Url": "http://localhost:8000/health",
+          "Status": 200,
+          "ElapsedMs": 2072.1819
+        }
+      ],
+      "Listeners": [
+        {
+          "LocalPort": 5000,
+          "OwningProcess": 22120
+        },
+        {
+          "LocalPort": 3000,
+          "OwningProcess": 5620
+        },
+        {
+          "LocalPort": 8000,
+          "OwningProcess": 21548
+        },
+        {
+          "LocalPort": 5000,
+          "OwningProcess": 22120
+        }
+      ],
+      "ProcessObservations": [
+        {
+          "ProcessId": 5620,
+          "Name": "node",
+          "WorkingSetBytes": 110448640,
+          "CumulativeCpuSeconds": 38.9375
+        },
+        {
+          "ProcessId": 21548,
+          "Name": "python",
+          "WorkingSetBytes": 26087424,
+          "CumulativeCpuSeconds": 58.0625
+        },
+        {
+          "ProcessId": 22120,
+          "Name": "Conflumix.Api",
+          "WorkingSetBytes": 147128320,
+          "CumulativeCpuSeconds": 72.3125
+        }
+      ]
+    },
+    "restrictions": {
+      "gitWrites": 0,
+      "hostedMutations": 0,
+      "manualRefreshPosts": 0,
+      "softwareInstalls": 0,
+      "schemaChanges": 0,
+      "poolMaximum": 4,
+      "freshnessSeconds": 120,
+      "apiRestarted": false
+    },
+    "setupRequest": {
+      "software": "Native Windows PostgreSQL17.12 server and client tools; no Docker required",
+      "proposedBinaries": "F:/CONFLUMIX-DEMO/TOOLS/PostgreSQL/17",
+      "proposedData": "F:/CONFLUMIX-DEMO/SECURITY/postgres11a",
+      "endpoint": "127.0.0.1:55432",
+      "database": "conflumix_11a_synthetic",
+      "diskReserveGiB": 4,
+      "postgresMemoryBudgetMiB": 512,
+      "minimumAvailableMemoryGiB": 2,
+      "estimatedSetupMinutes": "30\u201360 excluding schema/fixture acceptance",
+      "permissions": "Approve verified software download/install and external test directory writes, local-only schema/role/fixture provisioning. Administrator only if installer/service requires it. No shared Supabase changes.",
+      "isolation": "Separate native cluster, loopback bind, isolated credentials outside Git, restricted role, reviewed original schema/constraints/RLS/triggers, synthetic records only; no workers/provider egress. Auth/Storage migration dependencies need reviewed local substitutes, not a production export."
+    },
+    "sourceHashes": {
+      "tests/backend/PostgresIsolation.cs": "303bbc3e40157f716354464d57e830294aafbde6b579088c2e4a9f0cd6fc84e8",
+      "tests/backend/HavenMatching.Postgres.Tests/Program.cs": "035eb744efd9c9cc1afbbf0bacab7963cc9e21953cd13bf8a8bdf81dadae9f67",
+      "tests/backend/HavenMatching.Postgres.Tests/HavenMatching.Postgres.Tests.csproj": "c6a5d28f4307a3cf57a25cece79131f10c68667e3485b8293a81adf6c5d9593c",
+      "tests/backend/SharedLifecycle.Tests/Program.cs": "4279b60a97fb18af1cb5fce062b3afb34e8df45ffb4f4a74a35256aa36717816",
+      "tests/backend/SharedLifecycle.Tests/SharedLifecycle.Tests.csproj": "bb9f59581cd6a277cb728e83c8a4b173eb2728013d26f60c5a5da00c6b564636",
+      "tests/integration/haven_matching_isolated_fixtures.json": "e798aa179cc9fb7692f49083e40cdff590e475eb6db470cfcb1b8c5a963f5153"
+    }
+  }
 }

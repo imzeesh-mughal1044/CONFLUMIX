@@ -769,3 +769,12 @@ Configuration10 adds local privacy/correlation, alert-state and retention-previe
 ## Configuration11 — 1 January 2027
 
 All96points/247Word controls reassessed without changing original text. A remains23/71/2; B becomes6verified/1unverified/174partial/35blocked/31N/A, solely10.1AIapplicability. OverallPARTIAL/productionNOTREADY. Semver lock patches, bounded lifecycle fixture selection and genuine read/browser acceptance are scoped and verified; full lifecycle mutations remain unverified. HAVEN reliability still fails beyond its passing364sHTTPwindow. [Exact tests, failures,35blocked-control prerequisites and lead actions](../testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md#configuration11-integrated-acceptance--1-january-2027).
+
+### Configuration11A — 1 January2027
+
+Mutation acceptance is now explicitly isolated-only: SharedLifecycle.Tests cannot
+read hosted User Secrets or silently choose the shared pooler. Offline gate checks
+pass; real PostgreSQL server identity and transaction acceptance are still blocked
+by missing approved provisioning. No application security activation, evaluator
+rewrite or96/247classification change. See the existing integrated handover's
+Configuration11A section for evidence and the single setup request.

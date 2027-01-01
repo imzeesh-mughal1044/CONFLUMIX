@@ -1,0 +1,50 @@
+{
+  "purpose": "Configuration11A deterministic synthetic fixture specification; not a database seed or executed acceptance",
+  "status": "PREPARED_NOT_LOADED",
+  "database": "conflumix_11a_synthetic",
+  "postgresMajor": 17,
+  "databaseComment": "CONFLUMIX Configuration11A synthetic-only disposable database",
+  "externalEffects": "No API host, workers, Auth provider, Storage, payment, email or notification delivery process",
+  "schemaSource": "Reviewed repository migrations, retaining actual RLS, functions, triggers, constraints and indexes; never production records",
+  "syntheticEntities": {
+    "organizationOwner": "11000000-0000-4000-8000-000000000001",
+    "foreignOrganizationOwner": "11000000-0000-4000-8000-000000000002",
+    "professionalSeller": "11000000-0000-4000-8000-000000000003",
+    "communityOwner": "11000000-0000-4000-8000-000000000004",
+    "needA": { "id": "12000000-0000-4000-8000-000000000001", "title": "Laptop for learning", "description": "Laptop RAM 16 GB", "quantityRequired": 4, "quantityFulfilled": 0, "unit": "items", "acceptedModes": ["trove", "reuse"] },
+    "needB": { "id": "12000000-0000-4000-8000-000000000002", "title": "Laptop for learning", "description": "Laptop RAM 16 GB", "quantityRequired": 2, "quantityFulfilled": 0, "unit": "items", "acceptedModes": ["trove", "reuse"] },
+    "listings": [
+      { "key": "trove", "id": "13000000-0000-4000-8000-000000000001", "title": "Laptop for learning", "quantity": 8, "pricePKR": 70000, "ram": "16 GB", "condition": "new" },
+      { "key": "professionalReuse", "id": "13000000-0000-4000-8000-000000000002", "title": "Laptop for learning", "quantity": 2, "pricePKR": 40000, "ram": "16 GB", "condition": "good" },
+      { "key": "communityReuse", "id": "13000000-0000-4000-8000-000000000003", "title": "Laptop for learning", "quantity": 1, "pricePKR": 30000, "ram": "16 GB", "condition": "good" },
+      { "key": "incompatible", "id": "13000000-0000-4000-8000-000000000004", "title": "Laptop bag", "quantity": 5, "pricePKR": 1000, "ram": null, "condition": "new" }
+    ],
+    "nativeResource": { "id": "14000000-0000-4000-8000-000000000001", "title": "Laptop for learning", "unit": "items", "availableQuantity": 2, "condition": "good_functional", "ram": "16 GB" },
+    "lifecycle": "Independently seed exactly one completed eligible synthetic TROVE acquisition with delivered shipment and one completed RELAY acquisition, plus synthetic historical payment states. No provider calls. Preserve all existing source eligibility constraints."
+  },
+  "requiredCases": [
+    { "id": "sets_scores_order", "assert": "Compare exact eligible/unconfirmed candidate keys, six-decimal persisted scores, full explanations and deterministic result order" },
+    { "id": "repeat_cycle", "assert": "Repeat committed cycles; compare opportunity identities, relationships and recipient/dedupe notification identities and counts" },
+    { "id": "same_fingerprint_decline", "assert": "An unchanged declined decision and notice suppression survive reevaluation" },
+    { "id": "changed_fingerprint", "assert": "Changed material evidence resets decisions exactly as baseline; quantity-only changes do not reset declines" },
+    { "id": "disclosure", "assert": "RELAY disclosure changes and legacy evidence enrichment preserve existing fingerprint rules" },
+    { "id": "eligibility", "assert": "Withdraw publication, suspend owner and activate reservation separately; exact candidate removals and stale deactivation match" },
+    { "id": "units_attributes_geography", "assert": "Different units, unknown/contradictory/mandatory attributes, variants, same/different/missing location remain equivalent" },
+    { "id": "native_resources", "assert": "Availability/quantity/category changes and mapped/native resources preserve exact matches and notices" },
+    { "id": "ownership", "assert": "Foreign actor cannot read or decide private opportunities; organization and seller paths remain independently scoped" },
+    { "id": "sponsorship_allocations", "assert": "Enabled sponsorship consent, reserved/handed-over allocations, financial rows and fulfillment states remain unchanged" },
+    { "id": "admission", "assert": "Two real sessions contend on advisory key72006001: one evaluator admitted, loser has no mutations; lock releases on transaction end" },
+    { "id": "cancellation", "assert": "Cancel during a known isolated mutation phase; await transaction disposal and verify full stored-state rollback" },
+    { "id": "failure", "assert": "Inject isolated transaction failure after some writes; verify rollback of opportunities, state and notifications" },
+    { "id": "concurrent_change", "assert": "Concurrent eligibility/decision/allocation changes under actual REPEATABLE READ retain baseline serialization/conflict behavior" },
+    { "id": "lifecycle", "assert": "Run corrected shared lifecycle rollback and separate-session fence matrix, then extended synthetic-only concurrency cases" },
+    { "id": "bounds", "assert": "Dataset and memoization bounds including1000needs,10000candidate/prior/notification bounds and256memo entries fail or fall back without truncating semantics" },
+    { "id": "freshness", "assert": "Exact120-second boundary and original transaction-start timestamps unchanged" }
+  ],
+  "comparisonProtocol": {
+    "inputs": "Reset each reviewed isolated baseline and candidate run to identical synthetic states; no candidate evaluator exists yet",
+    "normalization": "Preserve all seeded IDs. Map newly generated opportunity IDs by need/mode/listing or need/resource natural key and notification references through that mapping. Compare transaction-relative timestamps as typed events while separately asserting actual clock/freshness semantics. Never discard decision, consent, allocation, score or evidence differences.",
+    "measurements": "Multiple runs with equal fixtures and runtime; client commands, SQL statements and measured network exchanges are separate. Npgsql metrics do not measure PostgreSQL CPU or network round trips.",
+    "remainingWork": "Review schema bootstrap/auth stubs and write complete SQL seed/loader once isolated provisioning is approved; this JSON alone does not provision or establish equivalence. Prepared baseline runner covers only real evaluator rollback samples, not this complete matrix."
+  }
+}

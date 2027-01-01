@@ -1569,3 +1569,14 @@ Configuration10 verification completed 1 January 2027 (PKT): API Release build p
 ## 2027-01-01 — Configuration11 integrated acceptance
 
 Clean baseline02ab5d1; read-only history/migration/source review and343individual requirement reassessments. Compatible semver lock patches, deterministic lifecycle fixture SELECT and reusable DPAPI GET/browser acceptance added; no application/statistical/UI rewrite.22backend projects/435Python tests pass; the legacy FORGE adapter metadata assertion was corrected and reverified, while the original lifecycle rollback test failed its dataset-count assumption, rolled back, and only corrected SELECT was reverified. Final frontend CI-equivalent checks and13settled-content pages pass; initial false-positive/loading captures remain. A stays23/71/2; B becomes6/1/174/35/31solely10.1applicability. OverallPARTIAL/productionNOTREADY; longer HAVEN trace implies stale intervals despite passing364sHTTPwindow. [Single integrated handover](docs/testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md#configuration11-integrated-acceptance--1-january-2027). No Git/hosted/DDL/payment/destructive retention/controlled refresh or Config12work.
+
+## 2027-01-01 — Configuration11A bounded matching investigation/preparation
+
+Historical slow upsert mapped and restricted read-only catalog/wait sample captured;
+root cause of75sclient stall remains unknown. No evaluator rewrite or activation.
+New isolated PostgreSQL baseline/safety entry point and synthetic scenario specification
+prepared; existing lifecycle mutation runner now refuses hosted fallback. API and
+seven backend projects,435Python tests and targeted offline/security checks pass.
+Full PostgreSQL equivalence, lifecycle matrix and20minute acceptance stop at the
+missing isolated-environment approval gate. Counts/classifications unchanged.
+[Current findings and exact setup request](docs/testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md#configuration11a--1-january-2027).

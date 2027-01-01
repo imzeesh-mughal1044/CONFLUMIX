@@ -331,3 +331,155 @@ Normal independent development web3000/API5000/analytics8000 were restored; temp
 Final isolated follow-up found and corrected a stale FORGE adapter assertion expecting unsupported `assignment_id` provider metadata. The established adapter and shared contract use `source`/`order_id`; the legacy test now verifies the exact supported reference and forbids extra keys. Its12intercepted-provider assertions and the existing32shared-contract assertions pass; original KeyNotFoundException remains recorded. No production payment code changed. Final warm development homepage observation:200/1180.70ms at13:09:00UTC; retain the earlier26.77sfirst-request observation.
 
 Closing snapshot1January2027,18:12:18PKT/13:12:18UTC: normal web3000/PID5620=200/210.89ms; API5000/PID22120=200/3.24ms; database readiness200/102.98ms; analytics8000/PID21548=200/28.38ms. Secret-pattern guard1734text files/0findings (not arbitrary-secret/history certification); diff whitespace passes, no unmerged files or conflict markers. Application/statistical/migration source remains unchanged. Temporary production/browser processes and disk capture ended; normal independent services remain available.
+
+## Configuration11A — 1 January 2027
+
+**PARTIAL investigation/preparation; BLOCKED at isolated PostgreSQL prerequisite.**
+Branch `feature/integrated-security-acceptance`, clean entry commit `601af5b`.
+No production evaluator, scores, eligibility, timestamps, worker interval, API
+contract, pool4, VerifyFull/session5432 or hosted data changed. Normal scheduling
+was left enabled; no restart, additional refresh POST or20-minute acceptance was
+performed. Configuration12 is not ready or begun. Original96/247 bodies and
+23/71/2,6/1/174/35/31 classifications remain unchanged.
+
+### Findings and confidence
+
+The historical slow command is `HavenMatchingService.Run`'s marketplace
+`INSERT INTO app.haven_listing_opportunity ... ON CONFLICT ... DO UPDATE ...
+RETURNING id,decision`: ordinal158,75024.785ms client duration in the107601.463ms
+cycle. All24committed Configuration11 cycles contain227client command operations
+and86opportunity-upsert executions. Exact historical need/listing/mode cannot be
+recovered from deliberately identity-free telemetry. Mapping to this SQL template
+is high confidence; PostgreSQL execution time and the75second stall's cause are
+**unresolved**. No retrospective lock/network/CPU attribution is justified.
+
+The conflict targets are `(need_id,product_listing_id) WHERE mode='trove'` and
+`(need_id,reuse_listing_id) WHERE mode='reuse'`. Restricted read-only catalog
+inspection confirms `haven_opportunity_trove_unique` and
+`haven_opportunity_reuse_unique`, plus seller/need active-score and sponsorship
+indexes. Native matches have unique `(need_id,resource_id)`; notifications retain
+unique recipient/dedupe with the nonnull predicate. No index/migration change.
+
+The upsert updates even unchanged opportunities: refreshes transaction-time
+`evaluated_at`, reactivates rows and returns their existing identity/decision for
+keep/deactivation and notification logic. Fingerprint equality preserves decisions;
+changed evidence resets them. Freshness and sponsorship consumers use the two-minute
+row age, and a sponsorship participation trigger guards consent changes. Removing
+these writes/RETURNING or timestamp updates is not a safe no-op optimization.
+Participant decisions can contend on the same rows; potential contention is not
+proof of a historical block. Existing REPEATABLE READ/advisory72006001 remain.
+
+A bounded62.11second READ ONLY diagnostic used one extra nonpooled restricted
+VerifyFull5432connection. Twelve samples observed one lock-holder backend4140069
+in five samples: four idle-in-transaction/ClientRead, one active/no wait, no
+blocking PIDs. A later corrected-context sample saw backend4134021 in ClientRead
+without blockers. These are PostgreSQL/pooler PIDs, not proof of another runtime.
+No75second stall was reproduced. No settings/extensions, EXPLAIN ANALYZE, forced
+unlocks, session termination or privileged diagnostics were used.
+
+The first count query omitted evaluator-local RLS context and returned zero needs/
+opportunities; it is retained as a diagnostic error, not data-loss evidence.
+Corrected READ ONLY transaction-local matching/public context returned16needs,
+89opportunities,28native matches and115matching notifications/115distinct keys.
+Server version17.12; restricted login/member verification passed. No data export.
+
+### Measurement and optimization decision
+
+Historical cycle min/median/max26.84/30.59/107.60seconds; transaction max105.73s,
+worst after-commit snapshot age106.27s, remaining budget13.73s. The representative
+phase totals include86upserts/9.79s, native-phase50commands/6.17s, candidate-phase
+25commands/5.62s and notification-phase38commands/4.24s. **Phase labels are coarse**:
+native evaluation changes phase for notifications without restoring it before
+every later native write. Therefore50native-phase commands are not50resource
+reads, and38notification-phase commands are not38notification INSERTs. Do not use
+these counts as exact statement-type or network-round-trip measurements.
+
+Sequential commands and the previously measured WAN SELECT1 floor support ordinary
+round-trip cost with moderate confidence; they do not explain the isolated tail.
+SQL statement and actual network exchange counts were not separately measured.
+Definitions/tree/candidates/priors/geography/personal-owner/notice-key memoization
+is transaction-local and bounded; candidate keys preserve exact title/mode/category
+semantics. Existing fixture tests confirm reuse, cancellation/fallback/bound
+behavior; no production cache-hit counter proves an additional reuse estimate.
+Native resource reads remain per need and depend on category, unit and owner;
+blindly sharing them would change self-exclusion/eligibility.
+
+The smallest next candidate is bounded native resource lookup reuse for identical
+query keys, followed by measured candidate/read reduction; only then bounded
+opportunity batching preserving order, RETURNING identities and per-row decisions.
+Batching must report statements separately from exchanges. No speculative batching,
+unchanged-row suppression or evaluator rewrite was implemented/activated. There
+is consequently **no before/after speedup,50%round-trip reduction or tail fix**.
+
+### Isolated PostgreSQL gate and prepared work
+
+No postgres/psql/pg_ctl/Docker/Podman command, native server process/service,
+conventional installation, isolated listener or test-connection variable was found.
+Only about1.12GiB of8GiB physical RAM was available. No software was installed.
+
+Prepared code: `PostgresIsolation.cs` and `HavenMatching.Postgres.Tests` use an
+explicit loopback-only, PostgreSQL17, marked synthetic database and restricted
+role; no hosted User Secrets fallback. The baseline entry point invokes the actual
+production evaluator without launching the API/workers/provider clients, prepares
+three rollback samples and compares complete bounded matching/native/notification/
+state rows before/after rollback. It does not compare a candidate implementation,
+normalize new UUIDs into an equivalence claim, or establish commit/financial/
+cancellation/concurrency correctness. Runtime PostgreSQL assertions are unexecuted.
+
+The existing lifecycle runner now requires `--isolated`, uses the same verified
+target, and retains corrected deterministic source selection and all mutation/fence/
+extended cases. The fixture JSON provides deterministic identities, seed values,
+17required scenarios and a normalization protocol. It is a specification, **not a
+complete executable SQL seed or loader**. Managed Auth/Storage schema dependencies,
+full seed, failure injection and cross-version comparator remain preparation work
+for the approved environment. No synthetic business records were added to Supabase.
+
+One setup request: approve native Windows PostgreSQL17.12 server/client tools at
+`F:\CONFLUMIX-DEMO\TOOLS\PostgreSQL\17` and an independent cluster under
+`F:\CONFLUMIX-DEMO\SECURITY\postgres11a`, listening only127.0.0.1:55432 with database
+`conflumix_11a_synthetic`. Reserve4GiB disk and roughly512MiB PostgreSQL memory;
+require at least2GiB available host RAM before starting alongside the application.
+Current F:free space is about174GiB; available RAM is below that proposed threshold.
+Estimated initial setup30–60minutes excludes schema/fixture acceptance. Permission
+covers verified download/install, external directories and isolated-only schemas/
+roles/fixtures; administrator privileges only if installer/service requires them.
+No Docker, hosted project, production export, genuine payment/email/Storage calls
+or shared Supabase changes. Reproduce actual relevant RLS/functions/triggers/
+constraints/indexes and use only authored synthetic records. Real MVCC, unique
+conflicts, advisory locks, serialization and rollback cannot be certified by the
+current scoring fixtures/SQLite. Setup/commands: docs/DEVELOPMENT.md.
+
+### Fresh verification and remaining acceptance
+
+- API Release and both preparation-runner builds PASS,0warnings/0errors. Initial
+  sandbox NuGet restore failed network/package resolution; approved online build
+  passed without dependency changes.
+- Offline isolation configuration checks9per runner PASS. Missing configuration
+  exits1; lifecycle without --isolated exits2 before any DB connection. Actual
+  server-marker/role/version acceptance remains unexecuted without PostgreSQL.
+- Backend matching performance299(including288fixtures)+41rules; freshness12;
+  need70; resource11; shared payment32; request/security/telemetry70; shared-account50
+  PASS. Existing CS8625 matching-fixture warning retained.
+- Complete Python435tests PASS in93.70s,2existing deprecation warnings, on3.14.7;
+  this does not reproduce Linux3.13. Initial relative launcher failed before pytest,
+  corrected absolute executable ran the entire suite. Numerical/cache tests included.
+- Operational signals18,frontend BFF20and identity-singleflight9 PASS. No frontend
+  source/shared behavior/dependency change; typecheck/lint/production web build not
+  repeated from Configuration11. Pillow gate remains unsuppressed/unresolved.
+- Full isolated PostgreSQL equivalence and corrected lifecycle mutation/concurrency
+  matrix: BLOCKED, not rerun on hosted DB. Optimized performance comparison and
+  approximately20-minute/10committed-cycle operational acceptance: BLOCKED/not begun.
+- One current approved HAVEN sign-in, API identity and organization access passed;
+  matching200/1879.75ms and analytics200/1561.40ms. These two responses are not
+  sustained freshness acceptance. No current HTTP503 in this one-pair sample.
+  Historical Configuration11 derived46.65s/38.21s stale intervals and prior08B
+  HTTP503s remain failures; they are not relabelled as current sampled responses.
+- Final recorded services: web3000/PID5620,API5000/PID22120,analytics8000/PID21548,
+  all health200 including DB readiness; normal independent scheduling preserved.
+
+Sanitized measurements, all13database wait/age samples, failed diagnostic correction,
+current authenticated statuses and source hashes are appended under configuration11A
+in the **existing** evidence/CONFIGURATION_11_INTEGRATED_ACCEPTANCE.json; historical
+Configuration11 data/hashes are preserved. No standalone Markdown report created.
+No classifications promoted, hosted mutation, software installation, Git write,
+manual refresh, backup claim or Configuration12 work. Stop at isolated setup approval.
