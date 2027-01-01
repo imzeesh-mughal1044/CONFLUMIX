@@ -820,3 +820,8 @@ Resolved 27 conflicted files / 51 hunks against both branches and ancestor; pres
 ### Configuration10 — 31 December 2026
 
 Operational implementation lives in SafeOperationalConsoleFormatter, the existing analytics telemetry/retention modules and Review-OperationalSignals.LocalAlertEvaluator; isolated coverage is in RequestProtection.Tests and test_operational_monitoring.py. [Operational contracts and limitations](security/MONITORING_BACKUP_AND_RETENTION.md#configuration10--31-december-2026).
+
+
+### Configuration11 acceptance infrastructure — 1 January 2027
+
+`tests/integration/configuration11_readonly.py` reuses external DPAPI identities for genuine GETs/optional matching observation. `tests/frontend/configuration11-acceptance.cjs` requires actual data responses and settled content while blocking business writes. Existing lifecycle rollback SQL selects one deterministic source/mode. [Integrated evidence and scope](testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md#configuration11-integrated-acceptance--1-january-2027). Application architecture, routes and frontend/backend flows are unchanged.

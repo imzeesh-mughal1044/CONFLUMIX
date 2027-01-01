@@ -196,3 +196,138 @@ CONFIGURATION_09_RESOURCE_CAPACITY.md and CONFIGURATION_09_MALWARE_SCANNING.md
 under docs/security. No status promotion:96 totals23/71/2;247 totals5/2/174/35/31.
 Full requirement bodies preserved. No evaluator/freshness changes or additional
 refresh; backup/global security activations remain deferred. Stop at09.
+
+
+## Configuration11 integrated acceptance — 1 January 2027
+
+**Verdict: PARTIAL. Conditional local academic demonstration; production NOT READY.** This is the latest integrated acceptance, not a replacement for historical failed evidence. Exact samples, cycles, classifications, blocked controls, source hashes and commands/results are retained in [one sanitized evidence artifact](evidence/CONFIGURATION_11_INTEGRATED_ACCEPTANCE.json). No additional standalone Markdown report was created.
+
+### Repository and migration baseline
+
+Entry was clean at `02ab5d1` on `feature/monitoring-and-data-retention`. Config09 integration `5330000`, dependency fix `87f5ebf`, documentation policy `03ece9c` and Config10 `02ab5d1` are locally available; latest cached `origin/main` is `052e886`. No fetch, branch operation, integration, deployment or other Git write occurred. Application/API/analytics/CSS/statistical source is unchanged by Configuration11; changes are compatible lock entries, test infrastructure and acceptance evidence.
+
+There are83local SQL migrations. All-reference source-history search found no original `20261231060331_shared_account_theme_preference` migration. The current schema contains `app.user_setting.theme_preference text DEFAULT 'light'`, while corresponding persisted preference API/UI code is absent. Last privileged evidence records84hosted migrations; current restricted role cannot access hosted migration history, and no Supabase MCP management tool is available. This is not a fresh84-entry census. Lead must obtain the exact original SQL, originating commit, applied-statement checksum and actor/contract from its author; never reconstruct it from the column.
+
+Both promotion indexes remain present. Preserve the five hosted→local mappings: `20261206065757→20261206070000`, `20261210134324→20261210180000`, `20261212175130→20261212170000`, `20261212204039→20261213000000`, `20261212205136→20261213010000`. No replay, DDL, grants, history repair or hosted setting change occurred.
+
+### Marketplace and shared-platform acceptance
+
+| Area | Genuine current coverage | Important unexecuted coverage |
+|---|---|---|
+| TROVE | Public catalogue/analytics, seller products/intelligence and settled production UI | Product/variant mutations, imports/exports, checkout/order/review operations and inventory races |
+| RELAY Professional | Professional intelligence, seller analytics UI,19policy/cohort fixtures | Offers/counteroffers, reservations, inspection, handover and transaction mutations |
+| RELAY Community | Separate personal intelligence and management analytics UI | Personal listing/save/sale-state mutations; no professional commerce was added |
+| FORGE | Genuine publisher/solver analytical reads/UI, publisher/execution policies,28filter assertions | Publication, proposal/selection, workroom/file/completion/payment mutations |
+| HAVEN | Organization/needs/contribution-claim/intelligence reads; actual owned need200/foreign403; populated Studio overview/analytics | Native-resource foreign-ID test lacked an owned candidate; financial/allocation/receipt mutations not repeated; sustained matching reliability fails below |
+| Shared | Three real DPAPI password identities, expected API identity/profile, private/no-store responses, navigation, anonymous denials | Interactive Google, genuine MFA/recovery, all team/admin identities and global immediate revocation |
+
+Final browser run verifies13pages,65width observations (1920/1440/1024/768/390), three auth-document security checks and zero runtime-error categories. Required API responses are awaited before settled-content acceptance;39desktop/tablet/mobile captures were made. One attempted business POST was intercepted locally, not sent to the API. The initial checker wrongly counted heading/layout readiness despite a TROVE error screenshot; the next version still captured a Studio loading placeholder. Both histories remain. Final waits require actual data responses; visual review confirms populated TROVE and HAVEN. Separate public network inspection returned catalogue requests200/no CSP failures. The initial transient catalogue failure's application cause is unproven; no speculative source fix was made.
+
+JWT, ownership, request limits, input validation, cache separation, CSP/CSRF, upload/scanner verdicts, payment transport and log/privacy controls pass their scoped fixtures. Live invalid JWT401, invalid sort400, private analytics docs401 and metrics404 pass. Approved CORS preflight204 carries the exact approved origin; unapproved-origin204 omits allow-origin (browser CORS denial, not server authentication). Prior Config04 actual provider refresh/logout/switching evidence remains distinct from this run's sign-ins. Google callback/initiation and optional MFA code are reviewed, not genuine provider acceptance. No comprehensive penetration-test, all-endpoint IDOR or full Storage-mutation certification follows.
+
+### Exact build and test verification
+
+Local versions: Node24.19.0/npm12.2.0/.NET10.0.405/Python3.14.7. CI targets Linux/Python3.13; no installed3.13 or Docker runtime was available. These are local workflow-equivalent checks, not a new GitHub Actions run. Initial sandbox NuGet/npm/pip connectivity errors were retained before authorized online reruns.
+
+| Command / group | Result |
+|---|---|
+| `dotnet build apps/api/Conflumix.Api.csproj -c Release --artifacts-path .tmp/config11/build` | PASS;0warnings/errors,63.65s successful restore/build |
+| `dotnet run --project tests/backend/<project> --artifacts-path .tmp/config11/online-tests` | All9CIprojects plus13additional non-mutating projects PASS (22total); original rollback-matrix and stale adapter-test failures are separately retained in evidence |
+| Additional `SharedLifecycle.Tests` | Original hosted rollback matrix FAIL: expected2eligible sources,got3. Transaction rolled back. Corrected deterministic source SELECT verifies2rows/2modes in real READ ONLY PostgreSQL. Full mutation/concurrency test not rerun; no transaction-equivalence claim |
+| `npm ci --prefix apps/web --offline --no-audit --no-fund --cache .tmp/config11/npm-cache` | PASS with registry-populated integrity cache. Existing npm policy blocked unrs-resolver postinstall; no policy bypass; production build passed |
+| Seven `node tests/frontend/<script>.cjs` workflow regressions | All PASS: password-location-security36,identity-singleflight9,account-metadata-reads11,private-product-media8,public-media-csp16,account-security-policy19,bff-session-prototype20 |
+| `npm --prefix apps/web run typecheck`; `run lint`; `run build` | PASS; lint0errors/5existing warnings; final webpack61s,TypeScript30.2s,124static pages. Workspace-lockfile inference warning retained |
+| Python `-m pip check`; `-m pytest tests -q --durations=10 -p no:cacheprovider` in services/analytics | PASS;435tests/224.77s/2dependency deprecation warnings (OpenTelemetry,Starlette/httpx) |
+| Python `-m bandit -r services/analytics/src -ll`; `python tests/operations/operational-signals.py` | PASS;0issues/0skipped;18operational assertions |
+| `python tests/integration/configuration11_readonly.py --output .tmp/config11/live-readonly.json` |70/70checks, including19matching/19analytics samples across364.236s |
+| Same script `--observe-seconds 0 --output .tmp/config11/live-supplemental.json` |36/36executed checks; unavailable native-resource candidate not counted as an executed denial |
+| `node tests/frontend/configuration11-acceptance.cjs .tmp/config11/browser-final http://localhost:3000` | PASS;13settled-content pages,65width observations,3strict authentication CSP/header checks |
+| `python scripts/Verify-NonFunctionalLedgers.py --assignment <original96attachment> --security-document "FOR AGENT/Conflumix_Security.docx"` |96original bodies/247Word bodies/18sections match exactly; statuses/counts reconciled |
+
+Backend details include RequestProtection70,AnalyticsRuntime32,Deployment29,JWT14,Upload55,payment transport32,AccessIsolation207+18recording-ADO,SharedAccount50,matching performance299(including288fixtures)+41rules,geography101. The existing CS8625 matching-test warning remains. The20base passing projects plus isolated FORGE adapter-only and actual DPAPI-reader checks give22passing projects. The adapter12assertions and3protected credential-reader roles pass; startup serialization13assertions also pass. No skipped/failed project is counted as passed.
+
+Pandas/NumPy descriptive definitions, missing/duplicate handling, units, quantiles/IQR, correlation, time coverage, chart/PNG generation and cache equivalence remain covered by the435-test suite. DSA/source contracts and marketplace/financial distinctions are unchanged. No analytical observations or business records were manufactured.
+
+### Dependency security and fixes
+
+Four semver lock entries changed6.3.1→6.3.2 or7.8.5→7.8.6 using official registry tarball/integrity metadata. Direct framework versions are unchanged; npm ci and all frontend checks pass. Root audit0; web audit10→9moderate,0high/critical; high gate passes. Remaining minimatch10.x findings propagate through development TypeScript-ESLint packages; patched11.0.8 is outside current constraints. UUID/ExcelJS needs coordinated upstream/major resolution; inspected ExcelJS uses UUIDv4 rather than vulnerable v3/v5/v6 external-buffer APIs. Exposure limits do not suppress advisories. Resolver attempts hit existing EALLOWREMOTE on the bundled optional Tailwind WASM package even when omitting optional installation/using cache; that security setting was not relaxed. Do not force the suggested ExcelJS3.4.0downgrade.
+
+NuGet reports no known vulnerable API packages. `pip_audit -r services/analytics/requirements.txt` still FAILS solely on Pillow13.0.0/CVE-2026-137940/GHSA-rr9w-vmjp-9cg9. Official PyPI latest is13.0.0/requiresPython>=3.11;13.1.0metadata returns404. Maintainer advertises13.1.0as patched and rates the ImageMath issue Low; no published fix is returned by the audit. Analytics source has no ImageMath/untrusted-TIFF path, while required Matplotlib PNG functionality remains. No unavailable pin, unofficial backport, functionality removal or audit exception was introduced.
+
+Sources rechecked1January2027: [official Pillow metadata](https://pypi.org/pypi/Pillow/json), [maintainer GHSA](https://github.com/python-pillow/Pillow/security/advisories/GHSA-rr9w-vmjp-9cg9), [semver](https://github.com/advisories/GHSA-rfgr-cjwv-66j6), [minimatch](https://github.com/advisories/GHSA-c859-jr93-m5j4), [UUID](https://github.com/advisories/GHSA-w5hq-g745-h8pq).
+
+Another confirmed defect was the lifecycle rollback test's unbounded fixture/count assumption. Its query now selects one deterministic source/mode. Only that SELECT was reverified on hosted PostgreSQL; full transactional acceptance needs an approved isolated population.
+
+### Measurements and HAVEN reliability
+
+Five sequential successful local production samples/service, min/median/max milliseconds: web23.24/41.29/119.47; API health2.28/3.98/26.34; DB readiness109.37/110.04/114.09; TROVE discovery121.48/143.28/194.23; analytics liveness4.12/16.00/139.32. n5does not support a production p95. Physical diagnostic acquisition1744.53ms and2062.13ms; second aggregate READ ONLY transaction wall4306.71ms. These are client timings, not PostgreSQL CPU/execution time or paired optimization evidence.
+
+The19matching reads had median1803.38ms/empiricalp953746.56ms;19analytics reads median1443.18ms/empiricalp952626.04ms. With n19the empiricalp95equals the maximum. Every sample is retained; all38in364.236sreturned200: a scoped HTTP-window PASS.
+
+**Sustained freshness remains FAIL overall.** Longer bounded capture has24committed cycles and1cancellation caused by graceful API restart;227commands per committed cycle. Wall min/median/max26.84/30.59/107.60s; transaction max105.73s; acquisition max2746.71ms; worst after-commit age106.27s/remaining budget13.73s. One client-observed upsert took75024.78ms. Consecutive snapshot stamps/precommit database ages imply prior-snapshot ages166.65s and158.21s before subsequent commits, with derived stale lower bounds46.65s and38.21s. These are telemetry-derived intervals, not invented HTTP503samples. No HTTP sample was taken in those intervals. Prior08Band Config10failures remain historical evidence.
+
+One registered worker at API PID11200 correlated with backend PIDs4134021/4134040/4134051;25lock observations acquired. No lock conflict/acquisition failure was recorded in that bounded capture. Normal independent console-only API was restored afterwards; no continuing disk-log service remains. No additional refresh POST, evaluator rewrite, score/eligibility/decision/deduplication or exact120-second gate change occurred.
+
+Next optimization plan: first distinguish server waits/locks/network/client scheduling for the long upsert in an approved isolated PostgreSQL environment. Then compare batched86opportunity upserts,50native lookups,25candidate reads and38notification checks against identical transaction fixtures. One representative cycle spent9.79s/6.17s/5.62s/4.24sin those phases. Preserve actor/ownership, advisory lock, conflict ordering, decision fingerprints, notification idempotency and rollback. Substantive changes require separate assignment and genuine PostgreSQL equivalence, not synthetic fixtures alone.
+
+A2.04-second production-process observation on8logical processors measured web206.73MiB/API145.17MiB/Python43.37MiB working set, normalized CPU about0/0.096/0percent. This is not peak memory or deployment capacity. Formatter51.38ms/1000in-memory fixtures excludes console I/O. Python tests ran alongside other checks; no unsupported overhead/regression attribution or cold-versus-warm speedup claim is made.
+
+
+### Deferred controls, costs and exact lead gates
+
+Restricted VerifyFull/session5432/effective pool4 is preserved. READ ONLY catalog found115app tables/25RLS tables/zero anon-or-authenticated SELECT grants,859validated constraints/332foreign keys. Validation flags do not prove a complete orphan census. Both promotion indexes remain. Pooler-side `pg_stat_ssl=false` persists: client VerifyFull does not prove second-segment encryption. Do not activate hosted enforcement until native/team/deployed clients and a reconnect window are reviewed.
+
+Every one of the35blocked controls retains its exact prerequisite in the evidence and original matrix. They are grouped operationally below; no blocked control was silently promoted.
+
+| Gate / control IDs | Exact prerequisite / future action | Cost and risk |
+|---|---|---|
+| Encryption6.4 | Owner dashboard encryption/key evidence | Provider entitlement/cost unverified; no purchase |
+| Backup6.10/6.11/12.10/16.10/18.16 | Approve external destination, encryption/key custody, native identity/tools, Storage copies and isolated restore; execute Config06operator procedure | Existing storage may avoid purchase; capacity/RPO/RTO unknown. Never restore over shared DB |
+| Bot protection11.5 | Approved provider keys/dashboard and isolated testing; no production bypass | Entitlement/limits/cost require owner review |
+| Production12.1–12.4/12.6–12.8/12.11/12.12/12.14/12.15;16.1/16.2/16.4–16.6/16.8/16.9/16.12/16.14/16.15 | Lead deployment, actual HTTPS/origins/secrets/debug/headers/rollback smoke checks | Free hours/memory/build limits and production configuration unconfirmed; local memory is not hosting acceptance |
+| Demo accounts12.5/16.3 | Explicit environment-specific account decision | No deletion/deactivation approval; preserve academic identities |
+| Repository/deployment access12.13/15.12/16.11 | Lead inspects actual repository/hosting membership and protected configuration | Owner evidence; no Git/hosting operation authorized here |
+| Alert delivery14.11 | Approved destination/data policy, actual failure/recovery delivery receipt | No external sender/export or paid service; local evaluator only |
+| Final sign-off18.18 | Lead reviews all unresolved release gates and failures | A passing build cannot establish security sign-off |
+
+Partial-control gates remain genuine Google/MFA/recovery, global BFF/RLS/revocation, actual AV engine/signatures/EICAR, durable quarantine, append-only audit permissions and approved operational retention/recovery. No infrastructure installation, paid service, migrations, hosted changes, grants, genuine payments/refunds, account changes, destructive cleanup or extra controlled refresh occurred. Normal scheduled workers continued their existing business operations; the disclosed lifecycle test's attempted fixtures were rolled back.
+
+### Original and revised classifications
+
+Ledger A remains23complete/71partial/2blocked,96total. Every point has a fresh individual evidence assignment in its existing ledger; all original text/IDs remain. Point77was already complete as retention preparation and was not newly promoted. Broader performance/account/CRUD requirements remain partial because their complete applicable scope is not accepted by sampled reads.
+
+Ledger B moves5verified/2unverified to6verified/1unverified, with174partial/35blocked/31justified N/Aunchanged,247total. The only transition is10.1: implemented-unverified→complete-and-verified after current descriptive-only AI applicability verification. This does not implement or secure an AI feature. Remaining unverified16.13requires actual container execution. Blockers remain31external+4approval. Every original Word body matches exactly.
+
+| Section | Verified | Unverified | Partial | Blocked | N/A |
+|---|---:|---:|---:|---:|---:|
+| 1. SECURE DEVELOPMENT & CODE HYGIENE | 1 | 0 | 9 | 0 | 0 |
+| 2. INJECTION & INPUT SECURITY | 0 | 0 | 15 | 0 | 3 |
+| 3. AUTHENTICATION & IDENTITY SECURITY | 1 | 0 | 20 | 0 | 0 |
+| 4. AUTHORIZATION & ACCESS CONTROL | 0 | 0 | 12 | 0 | 0 |
+| 5. API & BACKEND SECURITY | 0 | 0 | 16 | 0 | 0 |
+| 6. DATABASE & DATA SECURITY | 0 | 0 | 14 | 3 | 0 |
+| 7. FILE UPLOAD SECURITY | 0 | 0 | 9 | 0 | 0 |
+| 8. FRONTEND SECURITY | 1 | 0 | 8 | 0 | 0 |
+| 9. SECRETS & ENVIRONMENT VARIABLES | 0 | 0 | 9 | 0 | 0 |
+| 10. AI FEATURE SECURITY | 1 | 0 | 0 | 0 | 14 |
+| 11. ABUSE PROTECTION & DoS PREVENTION | 1 | 0 | 10 | 1 | 0 |
+| 12. SECURE DEPLOYMENT & PRODUCTION CONFIGURATION | 0 | 0 | 1 | 14 | 0 |
+| 13. AI & MACHINE LEARNING SECURITY | 0 | 0 | 0 | 0 | 14 |
+| 14. LOGGING, MONITORING & INCIDENT DETECTION | 1 | 0 | 13 | 1 | 0 |
+| 15. DEPENDENCY & SOFTWARE SUPPLY CHAIN SECURITY | 0 | 0 | 11 | 1 | 0 |
+| 16. SECURE DEPLOYMENT & PRODUCTION CONFIGURATION | 0 | 1 | 1 | 13 | 0 |
+| 17. PRIVACY & PERSONAL DATA PROTECTION | 0 | 0 | 10 | 0 | 0 |
+| 18. SECURITY TESTING & FINAL AUDIT | 0 | 0 | 16 | 2 | 0 |
+
+
+### Final readiness and service restoration
+
+Academic evaluation is conditional: genuine password identities, four-marketplace read/UI workflows, descriptive calculations and traceability are available. Demonstrate failed/deferred controls honestly; do not claim unexercised financial/fulfillment/Google/AV/backup operations. Production deployment is NOT READY.
+
+Configuration12recommendation only: focused HAVEN tail-latency/freshness investigation with isolated PostgreSQL transactional acceptance, alongside lead closure of migration provenance, official dependency patches and infrastructure gates. Configuration12was not begun.
+
+Normal independent development web3000/API5000/analytics8000 were restored; temporary production web and finite browsers/tests completed. The first post-restart development homepage read returned200in26767.83ms; this cold observation is not production latency or a fair paired improvement claim. API/DB/analytics returned200; protected anonymous account/docs401; metrics404. Exact UTC and final warm observations are retained in the evidence. No extra monitoring service or ongoing disk-log capture remains. No Git writes occurred; the lead alone stages/reviews/integrates changes.
+
+Final isolated follow-up found and corrected a stale FORGE adapter assertion expecting unsupported `assignment_id` provider metadata. The established adapter and shared contract use `source`/`order_id`; the legacy test now verifies the exact supported reference and forbids extra keys. Its12intercepted-provider assertions and the existing32shared-contract assertions pass; original KeyNotFoundException remains recorded. No production payment code changed. Final warm development homepage observation:200/1180.70ms at13:09:00UTC; retain the earlier26.77sfirst-request observation.
+
+Closing snapshot1January2027,18:12:18PKT/13:12:18UTC: normal web3000/PID5620=200/210.89ms; API5000/PID22120=200/3.24ms; database readiness200/102.98ms; analytics8000/PID21548=200/28.38ms. Secret-pattern guard1734text files/0findings (not arbitrary-secret/history certification); diff whitespace passes, no unmerged files or conflict markers. Application/statistical/migration source remains unchanged. Temporary production/browser processes and disk capture ended; normal independent services remain available.

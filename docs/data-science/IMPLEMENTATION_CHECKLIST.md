@@ -757,3 +757,8 @@ CONFIGURATION_09_RESOURCE_CAPACITY.md and CONFIGURATION_09_MALWARE_SCANNING.md
 under docs/security. No status promotion:96 totals23/71/2;247 totals5/2/174/35/31.
 Full requirement bodies preserved. No evaluator/freshness changes or additional
 refresh; backup/global security activations remain deferred. Stop at09.
+
+
+### Configuration11 regression — 1 January 2027
+
+Complete435-test numerical/chart/cache suite passes for shared and four-marketplace descriptive adapters. No formula, score, eligibility, DSA or analytics source changed. Genuine analytical reads and settled-content browser checks remain distinct from fixtures. Sustained matching reliability and full isolated PostgreSQL equivalence are unaccepted; no synthetic observations were persisted as business data. [Integrated scope/limitations](../testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md#configuration11-integrated-acceptance--1-january-2027).

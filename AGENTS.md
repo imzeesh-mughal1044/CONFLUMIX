@@ -399,3 +399,8 @@ Configuration06 recovery preparation is documented in docs/security/CONFIGURATIO
 ## Security hardening merge resolution - 30 December2026
 
 Security hardening/main merge resolved through working-tree edits only;26index conflicts await lead staging. Preserve combined incoming marketplace intelligence and current security/UX/DPAPI/VerifyFull/pool4/backup work. See docs/testing/SECURITY_HARDENING_MERGE_RESOLUTION.md; no Git write or DB mutation authorized by resolution.
+
+
+## Configuration11 checkpoint — 1 January 2027
+
+Integrated acceptance is PARTIAL; production is not ready. Read docs/testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md#configuration11-integrated-acceptance--1-january-2027 before further work. Ledger A remains23/71/2; B is6verified/1unverified/174partial/35blocked/31N/A (only10.1applicability promoted). Preserve the passing364sHTTPwindow and longer telemetry-derived stale intervals together. Theme provenance, Pillow release, operational backup and deferred global controls remain unresolved. No further controlled refresh or Config12authorization is inferred.
