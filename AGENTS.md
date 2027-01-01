@@ -404,10 +404,3 @@ Security hardening/main merge resolved through working-tree edits only;26index c
 ## Configuration11 checkpoint — 1 January 2027
 
 Integrated acceptance is PARTIAL; production is not ready. Read docs/testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md#configuration11-integrated-acceptance--1-january-2027 before further work. Ledger A remains23/71/2; B is6verified/1unverified/174partial/35blocked/31N/A (only10.1applicability promoted). Preserve the passing364sHTTPwindow and longer telemetry-derived stale intervals together. Theme provenance, Pillow release, operational backup and deferred global controls remain unresolved. No further controlled refresh or Config12authorization is inferred.
-
-Configuration11A preparation: matching optimization and full PostgreSQL equivalence
-remain blocked pending an approved isolated PostgreSQL17 synthetic environment.
-SharedLifecycle.Tests requires --isolated and must never fall back to hosted
-User Secrets, even for rollback tests. No evaluator rewrite/activation, refresh,
-schema installation or Configuration12 approval is inferred. Use the existing
-handover's Configuration11A section and docs/DEVELOPMENT.md isolated-test procedure.
