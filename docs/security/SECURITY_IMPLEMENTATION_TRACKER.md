@@ -778,3 +778,12 @@ pass; real PostgreSQL server identity and transaction acceptance are still block
 by missing approved provisioning. No application security activation, evaluator
 rewrite or96/247classification change. See the existing integrated handover's
 Configuration11A section for evidence and the single setup request.
+
+### Configuration12 — 1 January2027
+
+Read-only GitHub inventory verifies58merged PRs and exact CI/main tree identity.
+Main's narrow observability/documentation losses and stale10.1classification need
+lead-prepared reconciliation. Accepted/local6/1/174/35/31and96totals unchanged;
+all original bodies verified both locally and from main. Latest Python audit still
+fails solely on Pillow13.0.0;13.1.0unpublished. No source/global activation or
+hosted/Git change. [Single final handover](../testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md#configuration12--final-integration-and-release-gates--1-january-2027).

@@ -1,5 +1,7 @@
 # Final security verification — 29 December 2026
 
+> **Historical report clarification,1January2027:** The dated29December test/count statements below are historical. Current accepted/local247totals are6verified/1unverified/174partial/35blocked/31N/A;96totals23/71/2. Main has documented integration regressions and Python audit failure. Current source-bound evidence and all release gates are in the existing non-functional handover's Configuration12section; no comprehensive security sign-off.
+
 All 247 original Word control texts across 18 sections are retained in the [independent matrix](SECURITY_CONTROL_COMPLIANCE_MATRIX.csv). The original 96 assignment points are a separate [ledger](../testing/NON_FUNCTIONAL_96_POINT_ACCEPTANCE_LEDGER.md). A partial whole control does not mean its individual protections are absent. No overall security percentage, penetration-test certification or production sign-off is claimed.
 
 ## Whole-control counts

@@ -411,3 +411,14 @@ SharedLifecycle.Tests requires --isolated and must never fall back to hosted
 User Secrets, even for rollback tests. No evaluator rewrite/activation, refresh,
 schema installation or Configuration12 approval is inferred. Use the existing
 handover's Configuration11A section and docs/DEVELOPMENT.md isolated-test procedure.
+
+## Configuration12 integration checkpoint — 1 January2027
+
+All58GitHub PRs are merged; current local HEAD8c50174 differs from live main61b1708d
+in15blobs. Do not remerge historical branches. Main lost accepted worker failure/
+cancellation classification,scanner startup marker and11/11Adocumentation/evidence;
+its247CSV is stale5/2versus accepted/local6/1. See existing final handover's
+Configuration12section. Agent source reconciliation waits for a lead-prepared fresh
+main-based branch; no Git/PR writes, hosted changes or deployment are authorized.
+PostgreSQL installation/transactional acceptance are DEFERRED after resource review,
+not a repeated setup request. Academic conditional; production NOT READY. Stop12.

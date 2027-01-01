@@ -1,5 +1,7 @@
 # Migration Plan
 
+> **Configuration12 current reconciliation,1January2027:** Historical design/review text below is not the current deployed inventory. Current local/live-main migration sources83; last privileged hosted evidence84, fresh count UNVERIFIED because restricted history access is denied. Theme column exists but original20261231060331SQL/provenance and preference API/UI persistence source are absent. Preserve both promotion indexes and five timestamp mappings; no repair/replay/DDL. Exact owner recovery plan: [final handover](../testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md#configuration12--final-integration-and-release-gates--1-january-2027).
+
 ## BE-DON-01 applied migration (2026-12-18)
 
 Lead-approved `20261218054915_haven_organization_profiles` is applied through Supabase MCP. It adds private organization profile/document extensions, creator-composite FK, owner RLS/scoped grants and a private server-only Storage bucket. Canonical SQL is in `supabase/migrations/20261218054915_haven_organization_profiles.sql`; do not replay the historical review candidate. Actual persistence/concurrency/isolation/Storage and controlled analytics verification passed; temporary records/objects were removed. [Evidence](BE_DON_01_VERIFICATION.md). The original baseline planning passages below are historical.

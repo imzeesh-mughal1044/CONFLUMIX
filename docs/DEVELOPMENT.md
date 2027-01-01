@@ -251,6 +251,8 @@ optional; the team uses hosted Supabase.
 
 ## Isolated PostgreSQL acceptance (Configuration11A)
 
+Configuration12 disposition: isolated installation remains DEFERRED after the accepted resource assessment (stopped-services available RAM1.59–1.79GiB,below the required testing headroom). Do not install or repeat resource measurement under Configuration12. The preparation commands below are future gated procedures, not current authorization.
+
 The ordinary application still uses hosted Supabase. PostgreSQL mutation acceptance
 is separate: `SharedLifecycle.Tests` now requires `--isolated` and never reads API
 User Secrets. Both PostgreSQL runners accept only the explicitly configured

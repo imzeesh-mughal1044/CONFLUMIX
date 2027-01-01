@@ -119,3 +119,13 @@ CONFIGURATION_09_RESOURCE_CAPACITY.md and CONFIGURATION_09_MALWARE_SCANNING.md
 under docs/security. No status promotion:96 totals23/71/2;247 totals5/2/174/35/31.
 Full requirement bodies preserved. No evaluator/freshness changes or additional
 refresh; backup/global security activations remain deferred. Stop at09.
+
+## Configuration12 scoped boundary — 1 January2027
+
+Earlier broad setup/activation proposals are not authorization. Isolated PostgreSQL
+installation/transactional acceptance stays deferred after the accepted resource
+assessment. Current executable boundary is lead-controlled Git preparation for
+narrow reconciliation and authorized owner-only read access to missing migration
+history/source. No global control,provider,DDL,deployment or payment activation.
+See the existing final non-functional handover for exact actions; do not request
+the consumed matching refresh again.

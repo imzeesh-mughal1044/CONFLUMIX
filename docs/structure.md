@@ -1,5 +1,7 @@
 # CONFLUMIX - Repository Structure
 
+> **Configuration12,1January2027:** Existing four-mode architecture is preserved. All58PRs are merged, but actual main has narrow observability/documentation regressions; source/ancestry/test binding and the exact lead-controlled plan are in [Configuration12 final integration/release gates](testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md#configuration12--final-integration-and-release-gates--1-january-2027). No application files added or rewritten in12.
+
 ## Configuration11A isolated matching preparation — 1 January2027
 
 `tests/backend/PostgresIsolation.cs` gates the new `HavenMatching.Postgres.Tests`

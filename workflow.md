@@ -1580,3 +1580,19 @@ seven backend projects,435Python tests and targeted offline/security checks pass
 Full PostgreSQL equivalence, lifecycle matrix and20minute acceptance stop at the
 missing isolated-environment approval gate. Counts/classifications unchanged.
 [Current findings and exact setup request](docs/testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md#configuration11a--1-january-2027).
+
+## 2027-01-01 — Configuration12 final repository/release-gate assessment
+
+Clean feature/haven-postgres-acceptance8c50174baseline. Read-only GitHub inventory:
+58/58PRs merged,42local/46remote branches; cached main052e886stale versus live61b1708d.
+Direct1944blob comparison found15differences including2observability regressions
+and lost11/11Adocs/evidence; no automatic source reconciliation. Exact Actions
+checkout5c011fc/tree8842b4b2equals main tree: API/Web/guard PASS,Python435tests PASS
+then sole Pillow audit FAIL; Bandit/operations skipped remotely but fresh local
+checks pass. Local APIRelease/offline gates/7frontend scripts/36authorized GETs/
+original96and247body checks pass. Classifications remain23/71/2and6/1/174/35/31;
+main's stale5/2must be reconciled. Fresh restricted DB catalog confirms themecolumn/
+both indexes; current hosted history remains inaccessible. Installation/resource/
+performance/provider/global-control deferrals preserved. Existing handover/evidence
+updated only; no Git/PR/DB/deploy/refresh/payment writes. Configuration12PARTIAL,
+not closed until lead-prepared reconciliation and actual repaired main acceptance.

@@ -4952,5 +4952,3546 @@
       "tests/backend/SharedLifecycle.Tests/SharedLifecycle.Tests.csproj": "bb9f59581cd6a277cb728e83c8a4b173eb2728013d26f60c5a5da00c6b564636",
       "tests/integration/haven_matching_isolated_fixtures.json": "e798aa179cc9fb7692f49083e40cdff590e475eb6db470cfcb1b8c5a963f5153"
     }
+  },
+  "configuration12": {
+    "configuration": "12",
+    "observedUtc": "2027-01-01T14:30:54.314680+00:00",
+    "verdict": "PARTIAL_FINAL_INTEGRATION_ACCEPTANCE_BLOCKED",
+    "repository": {
+      "branch": "feature/haven-postgres-acceptance",
+      "localHead": "8c50174905404aae85964dfcf00713aded5dcc0c",
+      "entryStatus": [],
+      "entryStaged": [],
+      "entryUntracked": [],
+      "mergeOrRebaseState": "None observed",
+      "cachedMain": "052e886d",
+      "liveMain": "61b1708d05d327f1530be261d81317749e103009",
+      "liveMainTree": "8842b4b26132966549f61fe65b8a2a41f2fc0bd6",
+      "liveMainUnchangedAtRecheck": true,
+      "localAppWebAnalyticsWorkflowMatch601af5b": true,
+      "gitWrites": 0,
+      "githubMutations": 0,
+      "remoteWorkflowsRerun": 0,
+      "localOnlyCommitsOutsideAllCachedRemotes": []
+    },
+    "branchInventory": {
+      "remoteBranches": [
+        {
+          "name": "feature/bff-and-haven-matching-stabilization",
+          "protected": false,
+          "sha": "921ab7745050bfa357238c87b85f7b586dbcb160",
+          "cached": "921ab7745050bfa357238c87b85f7b586dbcb160",
+          "cacheMatches": true,
+          "latestPR": 54,
+          "headMatchesMergedPR": true
+        },
+        {
+          "name": "feature/final-platform-and-showcase-readiness",
+          "protected": false,
+          "sha": "363f585d0e50a2719f715786e4436483e50dc101",
+          "cached": "363f585d0e50a2719f715786e4436483e50dc101",
+          "cacheMatches": true,
+          "latestPR": 45,
+          "headMatchesMergedPR": true
+        },
+        {
+          "name": "feature/forge-execution-and-analytics",
+          "protected": false,
+          "sha": "3d1486557fc5a5a5c740d9dd8189dc9da9913555",
+          "cached": "3d1486557fc5a5a5c740d9dd8189dc9da9913555",
+          "cacheMatches": true,
+          "latestPR": 26,
+          "headMatchesMergedPR": true
+        },
+        {
+          "name": "feature/forge-haven-contribution-refinement",
+          "protected": false,
+          "sha": "c89db53d9826bc733eeb4c9085ab7a932d913641",
+          "cached": "c89db53d9826bc733eeb4c9085ab7a932d913641",
+          "cacheMatches": true,
+          "latestPR": 40,
+          "headMatchesMergedPR": true
+        },
+        {
+          "name": "feature/forge-notification-integration",
+          "protected": false,
+          "sha": "1dfc52406f870e2c05f486089b9b67ada716112b",
+          "cached": "1dfc52406f870e2c05f486089b9b67ada716112b",
+          "cacheMatches": true,
+          "latestPR": 31,
+          "headMatchesMergedPR": true
+        },
+        {
+          "name": "feature/forge-proposal-management-and-selection",
+          "protected": false,
+          "sha": "b422bc0c526365ab16ce8d9a14bf969016b772d4",
+          "cached": "b422bc0c526365ab16ce8d9a14bf969016b772d4",
+          "cacheMatches": true,
+          "latestPR": null,
+          "headMatchesMergedPR": false,
+          "sameHeadUnderPreviousBranchName": [
+            17
+          ]
+        },
+        {
+          "name": "feature/forge-skill-opportunity-intelligence",
+          "protected": false,
+          "sha": "0e3d7c13794fa7de3d16c86ae0ed80d27f5e8ee4",
+          "cached": "0e3d7c13794fa7de3d16c86ae0ed80d27f5e8ee4",
+          "cacheMatches": true,
+          "latestPR": 50,
+          "headMatchesMergedPR": true
+        },
+        {
+          "name": "feature/forge-task-management-and-discovery",
+          "protected": false,
+          "sha": "7197b8c0a3f56997fd4e293399207f5289204de6",
+          "cached": "7197b8c0a3f56997fd4e293399207f5289204de6",
+          "cacheMatches": true,
+          "latestPR": null,
+          "headMatchesMergedPR": false,
+          "sameHeadUnderPreviousBranchName": [
+            15
+          ]
+        },
+        {
+          "name": "feature/haven-contributions-claims-and-allocation",
+          "protected": false,
+          "sha": "20711c4137b2ecb35297d4290956fb8863122e36",
+          "cached": "20711c4137b2ecb35297d4290956fb8863122e36",
+          "cacheMatches": true,
+          "latestPR": 37,
+          "headMatchesMergedPR": true
+        },
+        {
+          "name": "feature/haven-final-stabilization",
+          "protected": false,
+          "sha": "e9f36ca5f1cc28b1d47f465ca0a3ce90416f9dce",
+          "cached": "e9f36ca5f1cc28b1d47f465ca0a3ce90416f9dce",
+          "cacheMatches": true,
+          "latestPR": 44,
+          "headMatchesMergedPR": true
+        },
+        {
+          "name": "feature/haven-fulfillment-and-social-impact",
+          "protected": false,
+          "sha": "0ae858934a89955795fea57b387c7bf18cef3cd8",
+          "cached": "0ae858934a89955795fea57b387c7bf18cef3cd8",
+          "cacheMatches": true,
+          "latestPR": 41,
+          "headMatchesMergedPR": true
+        },
+        {
+          "name": "feature/haven-need-management-and-matching",
+          "protected": false,
+          "sha": "2855af60e7a1de55778cdee54576ac29b0498bad",
+          "cached": "2855af60e7a1de55778cdee54576ac29b0498bad",
+          "cacheMatches": true,
+          "latestPR": 35,
+          "headMatchesMergedPR": true
+        },
+        {
+          "name": "feature/haven-organization-onboarding",
+          "protected": false,
+          "sha": "bdb84ba44f853874314fd22c380fdf769e257efa",
+          "cached": "bdb84ba44f853874314fd22c380fdf769e257efa",
+          "cacheMatches": true,
+          "latestPR": 34,
+          "headMatchesMergedPR": true
+        },
+        {
+          "name": "feature/haven-postgres-acceptance",
+          "protected": false,
+          "sha": "06c82a7d20cf16a935da0891ee4b8dd2cd3d3c40",
+          "cached": "8c50174905404aae85964dfcf00713aded5dcc0c",
+          "cacheMatches": false,
+          "latestPR": 58,
+          "headMatchesMergedPR": true
+        },
+        {
+          "name": "feature/haven-resource-management-and-discovery",
+          "protected": false,
+          "sha": "c35c674b0321fa04b13af72b873ae9289ee35bf9",
+          "cached": "c35c674b0321fa04b13af72b873ae9289ee35bf9",
+          "cacheMatches": true,
+          "latestPR": 36,
+          "headMatchesMergedPR": true
+        },
+        {
+          "name": "feature/haven-resource-social-impact-intelligence",
+          "protected": false,
+          "sha": "661884e9513df02c6fdbe215a66ecab311b32337",
+          "cached": "661884e9513df02c6fdbe215a66ecab311b32337",
+          "cacheMatches": true,
+          "latestPR": 51,
+          "headMatchesMergedPR": true
+        },
+        {
+          "name": "feature/integrated-security-acceptance",
+          "protected": false,
+          "sha": "0fffc91bc22e1ce94871c374ab84fe5a6bd12c53",
+          "cached": "601af5b8f3d7c8e988a30f6c78cd65edc70a8f34",
+          "cacheMatches": false,
+          "latestPR": 57,
+          "headMatchesMergedPR": true
+        },
+        {
+          "name": "feature/monitoring-and-data-retention",
+          "protected": false,
+          "sha": "5b92a0f9b9b84c3549c99cbab8ecb7e6e63736e0",
+          "cached": "02ab5d13a02620a84e3b99e5ced2a99b6cc1544d",
+          "cacheMatches": false,
+          "latestPR": 56,
+          "headMatchesMergedPR": true
+        },
+        {
+          "name": "feature/nationwide-location-and-smart-attributes",
+          "protected": false,
+          "sha": "e92202e638ffd076cff61aadaa253b51cdf59be7",
+          "cached": "e92202e638ffd076cff61aadaa253b51cdf59be7",
+          "cacheMatches": true,
+          "latestPR": 43,
+          "headMatchesMergedPR": true
+        },
+        {
+          "name": "feature/production-deployment-readiness",
+          "protected": false,
+          "sha": "63349715d2c20042096d603f32e2401c19dd5f5d",
+          "cached": "63349715d2c20042096d603f32e2401c19dd5f5d",
+          "cacheMatches": true,
+          "latestPR": 46,
+          "headMatchesMergedPR": true
+        },
+        {
+          "name": "feature/relay-commercial-transaction-lifecycle",
+          "protected": false,
+          "sha": "5e251e305090b4f4b83b860b80f80b2d609ba036",
+          "cached": "5e251e305090b4f4b83b860b80f80b2d609ba036",
+          "cacheMatches": true,
+          "latestPR": 28,
+          "headMatchesMergedPR": true
+        },
+        {
+          "name": "feature/relay-fair-market-price-benchmark",
+          "protected": false,
+          "sha": "d34094d49ab9498a203381a5c2c7095b11b43c70",
+          "cached": "d34094d49ab9498a203381a5c2c7095b11b43c70",
+          "cacheMatches": true,
+          "latestPR": 29,
+          "headMatchesMergedPR": true
+        },
+        {
+          "name": "feature/relay-individual-selling-and-community-listings",
+          "protected": false,
+          "sha": "c872233da8a1345b6695b4dd818db369b89b573b",
+          "cached": "c872233da8a1345b6695b4dd818db369b89b573b",
+          "cacheMatches": true,
+          "latestPR": 32,
+          "headMatchesMergedPR": true
+        },
+        {
+          "name": "feature/relay-listing-creation-and-editing",
+          "protected": false,
+          "sha": "2e3a6f68638e8e401c4d1cbad622c78702903844",
+          "cached": "2e3a6f68638e8e401c4d1cbad622c78702903844",
+          "cacheMatches": true,
+          "latestPR": 22,
+          "headMatchesMergedPR": true
+        },
+        {
+          "name": "feature/relay-product-discovery-and-analytics",
+          "protected": false,
+          "sha": "c28cecdf2bd7110ff4278f4439a6e41fcb248062",
+          "cached": "c28cecdf2bd7110ff4278f4439a6e41fcb248062",
+          "cacheMatches": true,
+          "latestPR": 25,
+          "headMatchesMergedPR": true
+        },
+        {
+          "name": "feature/relay-resale-intelligence",
+          "protected": false,
+          "sha": "eed5b51a5d52d3c175cbc0f2e0cfb454c73256e7",
+          "cached": "eed5b51a5d52d3c175cbc0f2e0cfb454c73256e7",
+          "cacheMatches": true,
+          "latestPR": 49,
+          "headMatchesMergedPR": true
+        },
+        {
+          "name": "feature/relay-seller-analytics-and-reuse-insights",
+          "protected": false,
+          "sha": "33c42a14224c2a06ac266069ce3f7314efb929e9",
+          "cached": "33c42a14224c2a06ac266069ce3f7314efb929e9",
+          "cacheMatches": true,
+          "latestPR": 30,
+          "headMatchesMergedPR": true
+        },
+        {
+          "name": "feature/relay-seller-dashboard-analytics-and-listing-management",
+          "protected": false,
+          "sha": "bf6f97995c4989f3572c966c0d8fc14c233079a8",
+          "cached": "bf6f97995c4989f3572c966c0d8fc14c233079a8",
+          "cacheMatches": true,
+          "latestPR": 23,
+          "headMatchesMergedPR": true
+        },
+        {
+          "name": "feature/relay-seller-onboarding-and-category-configuration",
+          "protected": false,
+          "sha": "065d7651c8a8157df1f67c6e5fdc0c238b242286",
+          "cached": "065d7651c8a8157df1f67c6e5fdc0c238b242286",
+          "cacheMatches": true,
+          "latestPR": 21,
+          "headMatchesMergedPR": true
+        },
+        {
+          "name": "feature/rls-and-session-revocation",
+          "protected": false,
+          "sha": "3c5c7136ec58c4daa1897f4ae4ffab7db20416c6",
+          "cached": "3c5c7136ec58c4daa1897f4ae4ffab7db20416c6",
+          "cacheMatches": true,
+          "latestPR": 53,
+          "headMatchesMergedPR": true
+        },
+        {
+          "name": "feature/security-and-nonfunctional-hardening",
+          "protected": false,
+          "sha": "2bac936b853a79a799556f04f004356deef1c468",
+          "cached": "2bac936b853a79a799556f04f004356deef1c468",
+          "cacheMatches": true,
+          "latestPR": 52,
+          "headMatchesMergedPR": true
+        },
+        {
+          "name": "feature/shared-discovery-lifecycle",
+          "protected": false,
+          "sha": "e6e953caaeb82bcefd22b1a2f22980db8e8ce324",
+          "cached": "e6e953caaeb82bcefd22b1a2f22980db8e8ce324",
+          "cacheMatches": true,
+          "latestPR": 42,
+          "headMatchesMergedPR": true
+        },
+        {
+          "name": "feature/shared-marketplace-intelligence",
+          "protected": false,
+          "sha": "3c23820c42726d4e9fa01082002e6ba55e7d37cb",
+          "cached": "3c23820c42726d4e9fa01082002e6ba55e7d37cb",
+          "cacheMatches": true,
+          "latestPR": 47,
+          "headMatchesMergedPR": true
+        },
+        {
+          "name": "feature/shared-notification-system",
+          "protected": false,
+          "sha": "e037a01319ea1376d5d24cec63852b309114dd3a",
+          "cached": "e037a01319ea1376d5d24cec63852b309114dd3a",
+          "cacheMatches": true,
+          "latestPR": 24,
+          "headMatchesMergedPR": true
+        },
+        {
+          "name": "feature/shared-notifications-navigation-and-forge-payments",
+          "protected": false,
+          "sha": "bcae8f2b3ef8fc8ddf41a5525b6b316a615329ae",
+          "cached": "bcae8f2b3ef8fc8ddf41a5525b6b316a615329ae",
+          "cacheMatches": true,
+          "latestPR": 33,
+          "headMatchesMergedPR": true
+        },
+        {
+          "name": "feature/shared-platform-integration",
+          "protected": false,
+          "sha": "4bdb9398b939b3e66fac5e3c684d5dfc3779811d",
+          "cached": "4bdb9398b939b3e66fac5e3c684d5dfc3779811d",
+          "cacheMatches": true,
+          "latestPR": 38,
+          "headMatchesMergedPR": true
+        },
+        {
+          "name": "feature/shared-safepay-configuration",
+          "protected": false,
+          "sha": "2a13b5667881b0a66e3bff044a2871a441cc55e5",
+          "cached": "2a13b5667881b0a66e3bff044a2871a441cc55e5",
+          "cacheMatches": true,
+          "latestPR": 27,
+          "headMatchesMergedPR": true
+        },
+        {
+          "name": "feature/trove-analytics-and-product-insights",
+          "protected": false,
+          "sha": "7807211e313737bccaedd059b08bb842014aba6e",
+          "cached": "7807211e313737bccaedd059b08bb842014aba6e",
+          "cacheMatches": true,
+          "latestPR": 20,
+          "headMatchesMergedPR": true
+        },
+        {
+          "name": "feature/trove-commercial-intelligence",
+          "protected": false,
+          "sha": "abaad0f9a8faa8009b4f21e3de84aecf1762db2c",
+          "cached": "abaad0f9a8faa8009b4f21e3de84aecf1762db2c",
+          "cacheMatches": true,
+          "latestPR": 48,
+          "headMatchesMergedPR": true
+        },
+        {
+          "name": "feature/trove-payments-orders-tracking-notifications",
+          "protected": false,
+          "sha": "4fe7e6221c20f61b5635daa22fd9f05fee99c9b9",
+          "cached": "4fe7e6221c20f61b5635daa22fd9f05fee99c9b9",
+          "cacheMatches": true,
+          "latestPR": 18,
+          "headMatchesMergedPR": true
+        },
+        {
+          "name": "feature/trove-post-purchase-refinements",
+          "protected": false,
+          "sha": "6bcf580a427bee4426d8e1dab529d2d55dd980eb",
+          "cached": "6bcf580a427bee4426d8e1dab529d2d55dd980eb",
+          "cacheMatches": true,
+          "latestPR": 19,
+          "headMatchesMergedPR": true
+        },
+        {
+          "name": "feature/trove-product-discovery",
+          "protected": false,
+          "sha": "1b8f3d9c3afe8910e6febe7fe6ec1830ae3c9bc0",
+          "cached": "1b8f3d9c3afe8910e6febe7fe6ec1830ae3c9bc0",
+          "cacheMatches": true,
+          "latestPR": 16,
+          "headMatchesMergedPR": true
+        },
+        {
+          "name": "feature/trove-relay-haven-contribution-refinement",
+          "protected": false,
+          "sha": "9b61084acbc13513ee8d49c4d3ab54677e654499",
+          "cached": "9b61084acbc13513ee8d49c4d3ab54677e654499",
+          "cacheMatches": true,
+          "latestPR": 39,
+          "headMatchesMergedPR": true
+        },
+        {
+          "name": "feature/trove-seller-management",
+          "protected": false,
+          "sha": "9bd1cd23cace35e2674e5f48a75a75951cf02ed0",
+          "cached": "9bd1cd23cace35e2674e5f48a75a75951cf02ed0",
+          "cacheMatches": true,
+          "latestPR": 14,
+          "headMatchesMergedPR": true
+        },
+        {
+          "name": "feature/upload-security-and-malware-scanning",
+          "protected": false,
+          "sha": "03ece9c522b9a2570595ac5c62e612827d435e7f",
+          "cached": "03ece9c522b9a2570595ac5c62e612827d435e7f",
+          "cacheMatches": true,
+          "latestPR": 55,
+          "headMatchesMergedPR": true
+        },
+        {
+          "name": "main",
+          "protected": true,
+          "sha": "61b1708d05d327f1530be261d81317749e103009",
+          "cached": "052e886d6af04742e4aa05d0e626ee6dae2391ca",
+          "cacheMatches": false,
+          "latestPR": null,
+          "headMatchesMergedPR": false
+        }
+      ],
+      "localBranches": [
+        {
+          "branch": "feature/backend-PostgreSQL-TCP-connectivity-Node.js-Supabase-HTTPS",
+          "ancestorOfLocalHead": false,
+          "uniquePatchCommits": [
+            "a6fb16f0b51130bbf2e5a1f099c7af09d8431646",
+            "8558e59a36463cc6ec21cb98b7a4e685797cfb51"
+          ],
+          "equivalentPatchCommits": [
+            "90ab72537f6755450cae0416f654b4126438f0e9"
+          ]
+        },
+        {
+          "branch": "feature/backend-network-security-foundation-google-syn-authentication",
+          "ancestorOfLocalHead": false,
+          "uniquePatchCommits": [
+            "a6fb16f0b51130bbf2e5a1f099c7af09d8431646"
+          ],
+          "equivalentPatchCommits": [
+            "90ab72537f6755450cae0416f654b4126438f0e9"
+          ]
+        },
+        {
+          "branch": "feature/backend-supabase-auth-integration",
+          "ancestorOfLocalHead": false,
+          "uniquePatchCommits": [],
+          "equivalentPatchCommits": [
+            "90ab72537f6755450cae0416f654b4126438f0e9"
+          ]
+        },
+        {
+          "branch": "feature/bff-and-haven-matching-stabilization",
+          "ancestorOfLocalHead": true,
+          "uniquePatchCommits": [],
+          "equivalentPatchCommits": []
+        },
+        {
+          "branch": "feature/final-platform-and-showcase-readiness",
+          "ancestorOfLocalHead": false,
+          "uniquePatchCommits": [
+            "edf06fa77fef67f9bcf89c6cfc5eb8917b587be6",
+            "0a09576fc7a628c0c599e2d3fffccdd1a1d6f603",
+            "24360290c538493b220b51a7e09ba05224317138",
+            "a25e4faf00b1aee5b3f66ffd2a68bef006bbe9d2",
+            "35452bbbd4bbc0639cd5958c978cb2a334833d1d",
+            "ed6064c9e210c3489713598d447fe46c9dee1819",
+            "1833ccb35c3938f8fe2ab52affb98d18c003f861",
+            "777d9322e2396e65b53d49690e3b126a92f80591",
+            "f2107d9a2b01f5a1a68673bfbe49e73b6ca63125",
+            "afe2aa190d0777535fcf96f47c713bde6dd5f24a",
+            "30591fefcaf156a4bed5ecd3410c84ed536c66ad",
+            "2d8b36ba6d3fb76a76566bdb5c99bc56c6702955",
+            "18fdabf7c36c60c1dc16a44212041a716ba91ebe",
+            "0474f6a514bac17dd0136d30cb9a6eebf77df191",
+            "0cf9023c0cfcaace4c9ba49409eab839b11c435a",
+            "9392b54f1fe61ce7f9513365756ee44ae384b153",
+            "c46b23adf4fc5c37bd2bd90575a9c000c0caae0e",
+            "0fae74319b4e8b49274a8259d0bf4c5052dedd6a",
+            "6fce745fb7fa6797c3cf8eef2877e32897b7193c",
+            "4feb0251d956687713a61d74e13c7b57ed852a04",
+            "82eb4344e84709f6ad8c544d276b303ed0ae07b7",
+            "6bad6401e6080ae62de4a678f331d9aa69d84757"
+          ],
+          "equivalentPatchCommits": []
+        },
+        {
+          "branch": "feature/forge-haven-contribution-refinement",
+          "ancestorOfLocalHead": false,
+          "uniquePatchCommits": [
+            "edf06fa77fef67f9bcf89c6cfc5eb8917b587be6",
+            "0a09576fc7a628c0c599e2d3fffccdd1a1d6f603",
+            "24360290c538493b220b51a7e09ba05224317138",
+            "a25e4faf00b1aee5b3f66ffd2a68bef006bbe9d2",
+            "35452bbbd4bbc0639cd5958c978cb2a334833d1d",
+            "ed6064c9e210c3489713598d447fe46c9dee1819",
+            "1833ccb35c3938f8fe2ab52affb98d18c003f861",
+            "777d9322e2396e65b53d49690e3b126a92f80591",
+            "f2107d9a2b01f5a1a68673bfbe49e73b6ca63125",
+            "afe2aa190d0777535fcf96f47c713bde6dd5f24a",
+            "30591fefcaf156a4bed5ecd3410c84ed536c66ad",
+            "2d8b36ba6d3fb76a76566bdb5c99bc56c6702955",
+            "18fdabf7c36c60c1dc16a44212041a716ba91ebe",
+            "0474f6a514bac17dd0136d30cb9a6eebf77df191",
+            "0cf9023c0cfcaace4c9ba49409eab839b11c435a",
+            "9392b54f1fe61ce7f9513365756ee44ae384b153",
+            "c46b23adf4fc5c37bd2bd90575a9c000c0caae0e",
+            "0fae74319b4e8b49274a8259d0bf4c5052dedd6a",
+            "6fce745fb7fa6797c3cf8eef2877e32897b7193c"
+          ],
+          "equivalentPatchCommits": []
+        },
+        {
+          "branch": "feature/forge-skill-opportunity-intelligence",
+          "ancestorOfLocalHead": true,
+          "uniquePatchCommits": [],
+          "equivalentPatchCommits": []
+        },
+        {
+          "branch": "feature/haven-contributions-claims-and-allocation",
+          "ancestorOfLocalHead": false,
+          "uniquePatchCommits": [
+            "edf06fa77fef67f9bcf89c6cfc5eb8917b587be6",
+            "0a09576fc7a628c0c599e2d3fffccdd1a1d6f603",
+            "24360290c538493b220b51a7e09ba05224317138",
+            "a25e4faf00b1aee5b3f66ffd2a68bef006bbe9d2",
+            "35452bbbd4bbc0639cd5958c978cb2a334833d1d",
+            "ed6064c9e210c3489713598d447fe46c9dee1819",
+            "1833ccb35c3938f8fe2ab52affb98d18c003f861",
+            "777d9322e2396e65b53d49690e3b126a92f80591",
+            "f2107d9a2b01f5a1a68673bfbe49e73b6ca63125",
+            "afe2aa190d0777535fcf96f47c713bde6dd5f24a",
+            "30591fefcaf156a4bed5ecd3410c84ed536c66ad",
+            "2d8b36ba6d3fb76a76566bdb5c99bc56c6702955",
+            "18fdabf7c36c60c1dc16a44212041a716ba91ebe",
+            "0474f6a514bac17dd0136d30cb9a6eebf77df191",
+            "0cf9023c0cfcaace4c9ba49409eab839b11c435a",
+            "9392b54f1fe61ce7f9513365756ee44ae384b153",
+            "c46b23adf4fc5c37bd2bd90575a9c000c0caae0e"
+          ],
+          "equivalentPatchCommits": []
+        },
+        {
+          "branch": "feature/haven-final-stabilization",
+          "ancestorOfLocalHead": false,
+          "uniquePatchCommits": [
+            "edf06fa77fef67f9bcf89c6cfc5eb8917b587be6",
+            "0a09576fc7a628c0c599e2d3fffccdd1a1d6f603",
+            "24360290c538493b220b51a7e09ba05224317138",
+            "a25e4faf00b1aee5b3f66ffd2a68bef006bbe9d2",
+            "35452bbbd4bbc0639cd5958c978cb2a334833d1d",
+            "ed6064c9e210c3489713598d447fe46c9dee1819",
+            "1833ccb35c3938f8fe2ab52affb98d18c003f861",
+            "777d9322e2396e65b53d49690e3b126a92f80591",
+            "f2107d9a2b01f5a1a68673bfbe49e73b6ca63125",
+            "afe2aa190d0777535fcf96f47c713bde6dd5f24a",
+            "30591fefcaf156a4bed5ecd3410c84ed536c66ad",
+            "2d8b36ba6d3fb76a76566bdb5c99bc56c6702955",
+            "18fdabf7c36c60c1dc16a44212041a716ba91ebe",
+            "0474f6a514bac17dd0136d30cb9a6eebf77df191",
+            "0cf9023c0cfcaace4c9ba49409eab839b11c435a",
+            "9392b54f1fe61ce7f9513365756ee44ae384b153",
+            "c46b23adf4fc5c37bd2bd90575a9c000c0caae0e",
+            "0fae74319b4e8b49274a8259d0bf4c5052dedd6a",
+            "6fce745fb7fa6797c3cf8eef2877e32897b7193c",
+            "4feb0251d956687713a61d74e13c7b57ed852a04",
+            "82eb4344e84709f6ad8c544d276b303ed0ae07b7"
+          ],
+          "equivalentPatchCommits": []
+        },
+        {
+          "branch": "feature/haven-fulfillment-and-social-impact",
+          "ancestorOfLocalHead": false,
+          "uniquePatchCommits": [
+            "edf06fa77fef67f9bcf89c6cfc5eb8917b587be6",
+            "0a09576fc7a628c0c599e2d3fffccdd1a1d6f603",
+            "24360290c538493b220b51a7e09ba05224317138",
+            "a25e4faf00b1aee5b3f66ffd2a68bef006bbe9d2",
+            "35452bbbd4bbc0639cd5958c978cb2a334833d1d",
+            "ed6064c9e210c3489713598d447fe46c9dee1819",
+            "1833ccb35c3938f8fe2ab52affb98d18c003f861",
+            "777d9322e2396e65b53d49690e3b126a92f80591",
+            "f2107d9a2b01f5a1a68673bfbe49e73b6ca63125",
+            "afe2aa190d0777535fcf96f47c713bde6dd5f24a",
+            "30591fefcaf156a4bed5ecd3410c84ed536c66ad",
+            "2d8b36ba6d3fb76a76566bdb5c99bc56c6702955",
+            "18fdabf7c36c60c1dc16a44212041a716ba91ebe",
+            "0474f6a514bac17dd0136d30cb9a6eebf77df191",
+            "0cf9023c0cfcaace4c9ba49409eab839b11c435a",
+            "9392b54f1fe61ce7f9513365756ee44ae384b153",
+            "c46b23adf4fc5c37bd2bd90575a9c000c0caae0e",
+            "0fae74319b4e8b49274a8259d0bf4c5052dedd6a",
+            "6fce745fb7fa6797c3cf8eef2877e32897b7193c",
+            "4feb0251d956687713a61d74e13c7b57ed852a04",
+            "82eb4344e84709f6ad8c544d276b303ed0ae07b7"
+          ],
+          "equivalentPatchCommits": []
+        },
+        {
+          "branch": "feature/haven-need-management-and-matching",
+          "ancestorOfLocalHead": false,
+          "uniquePatchCommits": [
+            "edf06fa77fef67f9bcf89c6cfc5eb8917b587be6",
+            "0a09576fc7a628c0c599e2d3fffccdd1a1d6f603",
+            "24360290c538493b220b51a7e09ba05224317138",
+            "a25e4faf00b1aee5b3f66ffd2a68bef006bbe9d2",
+            "35452bbbd4bbc0639cd5958c978cb2a334833d1d",
+            "ed6064c9e210c3489713598d447fe46c9dee1819",
+            "1833ccb35c3938f8fe2ab52affb98d18c003f861",
+            "777d9322e2396e65b53d49690e3b126a92f80591",
+            "f2107d9a2b01f5a1a68673bfbe49e73b6ca63125",
+            "afe2aa190d0777535fcf96f47c713bde6dd5f24a",
+            "30591fefcaf156a4bed5ecd3410c84ed536c66ad",
+            "2d8b36ba6d3fb76a76566bdb5c99bc56c6702955",
+            "18fdabf7c36c60c1dc16a44212041a716ba91ebe",
+            "0474f6a514bac17dd0136d30cb9a6eebf77df191",
+            "0cf9023c0cfcaace4c9ba49409eab839b11c435a"
+          ],
+          "equivalentPatchCommits": []
+        },
+        {
+          "branch": "feature/haven-organization-onboarding",
+          "ancestorOfLocalHead": false,
+          "uniquePatchCommits": [
+            "edf06fa77fef67f9bcf89c6cfc5eb8917b587be6",
+            "0a09576fc7a628c0c599e2d3fffccdd1a1d6f603",
+            "24360290c538493b220b51a7e09ba05224317138",
+            "a25e4faf00b1aee5b3f66ffd2a68bef006bbe9d2",
+            "35452bbbd4bbc0639cd5958c978cb2a334833d1d",
+            "ed6064c9e210c3489713598d447fe46c9dee1819",
+            "1833ccb35c3938f8fe2ab52affb98d18c003f861",
+            "777d9322e2396e65b53d49690e3b126a92f80591",
+            "f2107d9a2b01f5a1a68673bfbe49e73b6ca63125",
+            "afe2aa190d0777535fcf96f47c713bde6dd5f24a",
+            "30591fefcaf156a4bed5ecd3410c84ed536c66ad",
+            "2d8b36ba6d3fb76a76566bdb5c99bc56c6702955",
+            "18fdabf7c36c60c1dc16a44212041a716ba91ebe",
+            "0474f6a514bac17dd0136d30cb9a6eebf77df191"
+          ],
+          "equivalentPatchCommits": []
+        },
+        {
+          "branch": "feature/haven-postgres-acceptance",
+          "ancestorOfLocalHead": true,
+          "uniquePatchCommits": [],
+          "equivalentPatchCommits": []
+        },
+        {
+          "branch": "feature/haven-resource-management-and-discovery",
+          "ancestorOfLocalHead": false,
+          "uniquePatchCommits": [
+            "edf06fa77fef67f9bcf89c6cfc5eb8917b587be6",
+            "0a09576fc7a628c0c599e2d3fffccdd1a1d6f603",
+            "24360290c538493b220b51a7e09ba05224317138",
+            "a25e4faf00b1aee5b3f66ffd2a68bef006bbe9d2",
+            "35452bbbd4bbc0639cd5958c978cb2a334833d1d",
+            "ed6064c9e210c3489713598d447fe46c9dee1819",
+            "1833ccb35c3938f8fe2ab52affb98d18c003f861",
+            "777d9322e2396e65b53d49690e3b126a92f80591",
+            "f2107d9a2b01f5a1a68673bfbe49e73b6ca63125",
+            "afe2aa190d0777535fcf96f47c713bde6dd5f24a",
+            "30591fefcaf156a4bed5ecd3410c84ed536c66ad",
+            "2d8b36ba6d3fb76a76566bdb5c99bc56c6702955",
+            "18fdabf7c36c60c1dc16a44212041a716ba91ebe",
+            "0474f6a514bac17dd0136d30cb9a6eebf77df191",
+            "0cf9023c0cfcaace4c9ba49409eab839b11c435a",
+            "9392b54f1fe61ce7f9513365756ee44ae384b153"
+          ],
+          "equivalentPatchCommits": []
+        },
+        {
+          "branch": "feature/haven-resource-social-impact-intelligence",
+          "ancestorOfLocalHead": true,
+          "uniquePatchCommits": [],
+          "equivalentPatchCommits": []
+        },
+        {
+          "branch": "feature/integrated-security-acceptance",
+          "ancestorOfLocalHead": true,
+          "uniquePatchCommits": [],
+          "equivalentPatchCommits": []
+        },
+        {
+          "branch": "feature/monitoring-and-data-retention",
+          "ancestorOfLocalHead": true,
+          "uniquePatchCommits": [],
+          "equivalentPatchCommits": []
+        },
+        {
+          "branch": "feature/production-deployment-readiness",
+          "ancestorOfLocalHead": true,
+          "uniquePatchCommits": [],
+          "equivalentPatchCommits": []
+        },
+        {
+          "branch": "feature/relay-commercial-transaction-lifecycle",
+          "ancestorOfLocalHead": false,
+          "uniquePatchCommits": [
+            "edf06fa77fef67f9bcf89c6cfc5eb8917b587be6",
+            "0a09576fc7a628c0c599e2d3fffccdd1a1d6f603",
+            "24360290c538493b220b51a7e09ba05224317138",
+            "a25e4faf00b1aee5b3f66ffd2a68bef006bbe9d2",
+            "35452bbbd4bbc0639cd5958c978cb2a334833d1d",
+            "ed6064c9e210c3489713598d447fe46c9dee1819",
+            "1833ccb35c3938f8fe2ab52affb98d18c003f861",
+            "777d9322e2396e65b53d49690e3b126a92f80591",
+            "f2107d9a2b01f5a1a68673bfbe49e73b6ca63125"
+          ],
+          "equivalentPatchCommits": []
+        },
+        {
+          "branch": "feature/relay-fair-market-price-benchmark",
+          "ancestorOfLocalHead": false,
+          "uniquePatchCommits": [
+            "edf06fa77fef67f9bcf89c6cfc5eb8917b587be6",
+            "0a09576fc7a628c0c599e2d3fffccdd1a1d6f603",
+            "24360290c538493b220b51a7e09ba05224317138",
+            "a25e4faf00b1aee5b3f66ffd2a68bef006bbe9d2",
+            "35452bbbd4bbc0639cd5958c978cb2a334833d1d",
+            "ed6064c9e210c3489713598d447fe46c9dee1819",
+            "1833ccb35c3938f8fe2ab52affb98d18c003f861",
+            "777d9322e2396e65b53d49690e3b126a92f80591",
+            "f2107d9a2b01f5a1a68673bfbe49e73b6ca63125",
+            "afe2aa190d0777535fcf96f47c713bde6dd5f24a"
+          ],
+          "equivalentPatchCommits": []
+        },
+        {
+          "branch": "feature/relay-individual-selling-and-community-listings",
+          "ancestorOfLocalHead": false,
+          "uniquePatchCommits": [
+            "edf06fa77fef67f9bcf89c6cfc5eb8917b587be6",
+            "0a09576fc7a628c0c599e2d3fffccdd1a1d6f603",
+            "24360290c538493b220b51a7e09ba05224317138",
+            "a25e4faf00b1aee5b3f66ffd2a68bef006bbe9d2",
+            "35452bbbd4bbc0639cd5958c978cb2a334833d1d",
+            "ed6064c9e210c3489713598d447fe46c9dee1819",
+            "1833ccb35c3938f8fe2ab52affb98d18c003f861",
+            "777d9322e2396e65b53d49690e3b126a92f80591",
+            "f2107d9a2b01f5a1a68673bfbe49e73b6ca63125",
+            "afe2aa190d0777535fcf96f47c713bde6dd5f24a",
+            "30591fefcaf156a4bed5ecd3410c84ed536c66ad",
+            "2d8b36ba6d3fb76a76566bdb5c99bc56c6702955"
+          ],
+          "equivalentPatchCommits": []
+        },
+        {
+          "branch": "feature/relay-listing-creation-and-editing",
+          "ancestorOfLocalHead": false,
+          "uniquePatchCommits": [
+            "edf06fa77fef67f9bcf89c6cfc5eb8917b587be6",
+            "0a09576fc7a628c0c599e2d3fffccdd1a1d6f603",
+            "24360290c538493b220b51a7e09ba05224317138",
+            "a25e4faf00b1aee5b3f66ffd2a68bef006bbe9d2",
+            "35452bbbd4bbc0639cd5958c978cb2a334833d1d"
+          ],
+          "equivalentPatchCommits": []
+        },
+        {
+          "branch": "feature/relay-product-discovery-and-analytics",
+          "ancestorOfLocalHead": false,
+          "uniquePatchCommits": [
+            "edf06fa77fef67f9bcf89c6cfc5eb8917b587be6",
+            "0a09576fc7a628c0c599e2d3fffccdd1a1d6f603",
+            "24360290c538493b220b51a7e09ba05224317138",
+            "a25e4faf00b1aee5b3f66ffd2a68bef006bbe9d2",
+            "35452bbbd4bbc0639cd5958c978cb2a334833d1d",
+            "ed6064c9e210c3489713598d447fe46c9dee1819",
+            "1833ccb35c3938f8fe2ab52affb98d18c003f861",
+            "777d9322e2396e65b53d49690e3b126a92f80591"
+          ],
+          "equivalentPatchCommits": []
+        },
+        {
+          "branch": "feature/relay-resale-intelligence",
+          "ancestorOfLocalHead": true,
+          "uniquePatchCommits": [],
+          "equivalentPatchCommits": []
+        },
+        {
+          "branch": "feature/relay-seller-analytics-and-reuse-insights",
+          "ancestorOfLocalHead": false,
+          "uniquePatchCommits": [
+            "edf06fa77fef67f9bcf89c6cfc5eb8917b587be6",
+            "0a09576fc7a628c0c599e2d3fffccdd1a1d6f603",
+            "24360290c538493b220b51a7e09ba05224317138",
+            "a25e4faf00b1aee5b3f66ffd2a68bef006bbe9d2",
+            "35452bbbd4bbc0639cd5958c978cb2a334833d1d",
+            "ed6064c9e210c3489713598d447fe46c9dee1819",
+            "1833ccb35c3938f8fe2ab52affb98d18c003f861",
+            "777d9322e2396e65b53d49690e3b126a92f80591",
+            "f2107d9a2b01f5a1a68673bfbe49e73b6ca63125",
+            "afe2aa190d0777535fcf96f47c713bde6dd5f24a",
+            "30591fefcaf156a4bed5ecd3410c84ed536c66ad"
+          ],
+          "equivalentPatchCommits": []
+        },
+        {
+          "branch": "feature/relay-seller-dashboard-analytics-and-listing-management",
+          "ancestorOfLocalHead": false,
+          "uniquePatchCommits": [
+            "edf06fa77fef67f9bcf89c6cfc5eb8917b587be6",
+            "0a09576fc7a628c0c599e2d3fffccdd1a1d6f603",
+            "24360290c538493b220b51a7e09ba05224317138",
+            "a25e4faf00b1aee5b3f66ffd2a68bef006bbe9d2",
+            "35452bbbd4bbc0639cd5958c978cb2a334833d1d",
+            "ed6064c9e210c3489713598d447fe46c9dee1819"
+          ],
+          "equivalentPatchCommits": []
+        },
+        {
+          "branch": "feature/relay-seller-onboarding-and-category-configuration",
+          "ancestorOfLocalHead": false,
+          "uniquePatchCommits": [
+            "edf06fa77fef67f9bcf89c6cfc5eb8917b587be6",
+            "0a09576fc7a628c0c599e2d3fffccdd1a1d6f603",
+            "24360290c538493b220b51a7e09ba05224317138",
+            "a25e4faf00b1aee5b3f66ffd2a68bef006bbe9d2"
+          ],
+          "equivalentPatchCommits": []
+        },
+        {
+          "branch": "feature/rls-and-session-revocation",
+          "ancestorOfLocalHead": true,
+          "uniquePatchCommits": [],
+          "equivalentPatchCommits": []
+        },
+        {
+          "branch": "feature/security-and-nonfunctional-hardening",
+          "ancestorOfLocalHead": true,
+          "uniquePatchCommits": [],
+          "equivalentPatchCommits": []
+        },
+        {
+          "branch": "feature/shared-marketplace-intelligence",
+          "ancestorOfLocalHead": true,
+          "uniquePatchCommits": [],
+          "equivalentPatchCommits": []
+        },
+        {
+          "branch": "feature/shared-notification-system",
+          "ancestorOfLocalHead": false,
+          "uniquePatchCommits": [
+            "edf06fa77fef67f9bcf89c6cfc5eb8917b587be6",
+            "0a09576fc7a628c0c599e2d3fffccdd1a1d6f603",
+            "24360290c538493b220b51a7e09ba05224317138",
+            "a25e4faf00b1aee5b3f66ffd2a68bef006bbe9d2",
+            "35452bbbd4bbc0639cd5958c978cb2a334833d1d",
+            "ed6064c9e210c3489713598d447fe46c9dee1819",
+            "1833ccb35c3938f8fe2ab52affb98d18c003f861"
+          ],
+          "equivalentPatchCommits": []
+        },
+        {
+          "branch": "feature/shared-notifications-navigation-and-forge-payments",
+          "ancestorOfLocalHead": false,
+          "uniquePatchCommits": [
+            "edf06fa77fef67f9bcf89c6cfc5eb8917b587be6",
+            "0a09576fc7a628c0c599e2d3fffccdd1a1d6f603",
+            "24360290c538493b220b51a7e09ba05224317138",
+            "a25e4faf00b1aee5b3f66ffd2a68bef006bbe9d2",
+            "35452bbbd4bbc0639cd5958c978cb2a334833d1d",
+            "ed6064c9e210c3489713598d447fe46c9dee1819",
+            "1833ccb35c3938f8fe2ab52affb98d18c003f861",
+            "777d9322e2396e65b53d49690e3b126a92f80591",
+            "f2107d9a2b01f5a1a68673bfbe49e73b6ca63125",
+            "afe2aa190d0777535fcf96f47c713bde6dd5f24a",
+            "30591fefcaf156a4bed5ecd3410c84ed536c66ad",
+            "2d8b36ba6d3fb76a76566bdb5c99bc56c6702955",
+            "18fdabf7c36c60c1dc16a44212041a716ba91ebe"
+          ],
+          "equivalentPatchCommits": []
+        },
+        {
+          "branch": "feature/trove-analytics-and-product-insights",
+          "ancestorOfLocalHead": false,
+          "uniquePatchCommits": [
+            "edf06fa77fef67f9bcf89c6cfc5eb8917b587be6",
+            "0a09576fc7a628c0c599e2d3fffccdd1a1d6f603",
+            "24360290c538493b220b51a7e09ba05224317138"
+          ],
+          "equivalentPatchCommits": []
+        },
+        {
+          "branch": "feature/trove-commercial-intelligence",
+          "ancestorOfLocalHead": true,
+          "uniquePatchCommits": [],
+          "equivalentPatchCommits": []
+        },
+        {
+          "branch": "feature/trove-payments-orders-tracking-notifications",
+          "ancestorOfLocalHead": false,
+          "uniquePatchCommits": [
+            "edf06fa77fef67f9bcf89c6cfc5eb8917b587be6"
+          ],
+          "equivalentPatchCommits": []
+        },
+        {
+          "branch": "feature/trove-post-purchase-refinements",
+          "ancestorOfLocalHead": false,
+          "uniquePatchCommits": [
+            "edf06fa77fef67f9bcf89c6cfc5eb8917b587be6",
+            "0a09576fc7a628c0c599e2d3fffccdd1a1d6f603"
+          ],
+          "equivalentPatchCommits": []
+        },
+        {
+          "branch": "feature/trove-product-discovery",
+          "ancestorOfLocalHead": false,
+          "uniquePatchCommits": [
+            "90ab72537f6755450cae0416f654b4126438f0e9",
+            "a6fb16f0b51130bbf2e5a1f099c7af09d8431646",
+            "8558e59a36463cc6ec21cb98b7a4e685797cfb51",
+            "1a7a808d351a14b0f5771ccccdd967c5ac1162bd",
+            "425d661f55cf793ff58c94bdc6b442af931931f9",
+            "972acacafcda0b764431eec30ced53fce36227d7",
+            "f81da7a47480e9f74913e33af6806e7eb3be14be"
+          ],
+          "equivalentPatchCommits": []
+        },
+        {
+          "branch": "feature/trove-purchase-payments",
+          "ancestorOfLocalHead": true,
+          "uniquePatchCommits": [],
+          "equivalentPatchCommits": []
+        },
+        {
+          "branch": "feature/trove-relay-haven-contribution-refinement",
+          "ancestorOfLocalHead": false,
+          "uniquePatchCommits": [
+            "edf06fa77fef67f9bcf89c6cfc5eb8917b587be6",
+            "0a09576fc7a628c0c599e2d3fffccdd1a1d6f603",
+            "24360290c538493b220b51a7e09ba05224317138",
+            "a25e4faf00b1aee5b3f66ffd2a68bef006bbe9d2",
+            "35452bbbd4bbc0639cd5958c978cb2a334833d1d",
+            "ed6064c9e210c3489713598d447fe46c9dee1819",
+            "1833ccb35c3938f8fe2ab52affb98d18c003f861",
+            "777d9322e2396e65b53d49690e3b126a92f80591",
+            "f2107d9a2b01f5a1a68673bfbe49e73b6ca63125",
+            "afe2aa190d0777535fcf96f47c713bde6dd5f24a",
+            "30591fefcaf156a4bed5ecd3410c84ed536c66ad",
+            "2d8b36ba6d3fb76a76566bdb5c99bc56c6702955",
+            "18fdabf7c36c60c1dc16a44212041a716ba91ebe",
+            "0474f6a514bac17dd0136d30cb9a6eebf77df191",
+            "0cf9023c0cfcaace4c9ba49409eab839b11c435a",
+            "9392b54f1fe61ce7f9513365756ee44ae384b153",
+            "c46b23adf4fc5c37bd2bd90575a9c000c0caae0e",
+            "0fae74319b4e8b49274a8259d0bf4c5052dedd6a"
+          ],
+          "equivalentPatchCommits": []
+        },
+        {
+          "branch": "feature/trove-seller-management",
+          "ancestorOfLocalHead": false,
+          "uniquePatchCommits": [
+            "90ab72537f6755450cae0416f654b4126438f0e9",
+            "a6fb16f0b51130bbf2e5a1f099c7af09d8431646",
+            "8558e59a36463cc6ec21cb98b7a4e685797cfb51",
+            "1a7a808d351a14b0f5771ccccdd967c5ac1162bd",
+            "425d661f55cf793ff58c94bdc6b442af931931f9",
+            "972acacafcda0b764431eec30ced53fce36227d7",
+            "f81da7a47480e9f74913e33af6806e7eb3be14be"
+          ],
+          "equivalentPatchCommits": []
+        },
+        {
+          "branch": "feature/upload-security-and-malware-scanning",
+          "ancestorOfLocalHead": true,
+          "uniquePatchCommits": [],
+          "equivalentPatchCommits": []
+        },
+        {
+          "branch": "main",
+          "ancestorOfLocalHead": true,
+          "uniquePatchCommits": [],
+          "equivalentPatchCommits": []
+        }
+      ],
+      "mergedPRs": 58,
+      "openPRs": 0,
+      "closedUnmergedPRs": 0
+    },
+    "pullRequests": [
+      {
+        "number": 58,
+        "title": "Feature/haven postgres acceptance",
+        "headRefName": "feature/haven-postgres-acceptance",
+        "headRefOid": "06c82a7d20cf16a935da0891ee4b8dd2cd3d3c40",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2027-01-01T14:12:56Z",
+        "mergeCommit": "61b1708d05d327f1530be261d81317749e103009",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/58",
+        "updatedAt": "2027-01-01T14:12:56Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [
+          {
+            "name": "worktree-secret-guard",
+            "status": "COMPLETED",
+            "conclusion": "SUCCESS",
+            "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/actions/runs/53150028956/job/164586896265"
+          },
+          {
+            "name": "api",
+            "status": "COMPLETED",
+            "conclusion": "SUCCESS",
+            "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/actions/runs/53150028956/job/164586896541"
+          },
+          {
+            "name": "web",
+            "status": "COMPLETED",
+            "conclusion": "SUCCESS",
+            "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/actions/runs/53150028956/job/164586896631"
+          },
+          {
+            "name": "python",
+            "status": "COMPLETED",
+            "conclusion": "FAILURE",
+            "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/actions/runs/53150028956/job/164586896643"
+          }
+        ],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 57,
+        "title": "Feature/integrated security acceptance",
+        "headRefName": "feature/integrated-security-acceptance",
+        "headRefOid": "0fffc91bc22e1ce94871c374ab84fe5a6bd12c53",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2027-01-01T13:34:20Z",
+        "mergeCommit": "2c7e7cadb3a8adb9dd3e236e42cf882872340289",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/57",
+        "updatedAt": "2027-01-01T13:34:20Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [
+          {
+            "name": "web",
+            "status": "COMPLETED",
+            "conclusion": "SUCCESS",
+            "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/actions/runs/53145503154/job/164572657805"
+          },
+          {
+            "name": "api",
+            "status": "COMPLETED",
+            "conclusion": "SUCCESS",
+            "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/actions/runs/53145503154/job/164572658092"
+          },
+          {
+            "name": "python",
+            "status": "COMPLETED",
+            "conclusion": "FAILURE",
+            "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/actions/runs/53145503154/job/164572658070"
+          },
+          {
+            "name": "worktree-secret-guard",
+            "status": "COMPLETED",
+            "conclusion": "SUCCESS",
+            "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/actions/runs/53145503154/job/164572658047"
+          }
+        ],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 56,
+        "title": "Feature/monitoring and data retention",
+        "headRefName": "feature/monitoring-and-data-retention",
+        "headRefOid": "5b92a0f9b9b84c3549c99cbab8ecb7e6e63736e0",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2027-01-01T12:22:46Z",
+        "mergeCommit": "2ae6adb7ba0cf3888fc2c38c4fa612d23d45c2b7",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/56",
+        "updatedAt": "2027-01-01T12:22:46Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [
+          {
+            "name": "web",
+            "status": "COMPLETED",
+            "conclusion": "SUCCESS",
+            "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/actions/runs/53137840432/job/164548627754"
+          },
+          {
+            "name": "api",
+            "status": "COMPLETED",
+            "conclusion": "SUCCESS",
+            "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/actions/runs/53137840432/job/164548628028"
+          },
+          {
+            "name": "python",
+            "status": "COMPLETED",
+            "conclusion": "FAILURE",
+            "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/actions/runs/53137840432/job/164548627959"
+          },
+          {
+            "name": "worktree-secret-guard",
+            "status": "COMPLETED",
+            "conclusion": "SUCCESS",
+            "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/actions/runs/53137840432/job/164548627994"
+          }
+        ],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 55,
+        "title": "Feature/upload security and malware scanning",
+        "headRefName": "feature/upload-security-and-malware-scanning",
+        "headRefOid": "03ece9c522b9a2570595ac5c62e612827d435e7f",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-12-31T17:59:01Z",
+        "mergeCommit": "9ed949091f1d1783b553fe3d9c4697776c64b1e9",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/55",
+        "updatedAt": "2026-12-31T17:59:01Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [
+          {
+            "name": "web",
+            "status": "COMPLETED",
+            "conclusion": "SUCCESS",
+            "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/actions/runs/53011644973/job/164142687338"
+          },
+          {
+            "name": "api",
+            "status": "COMPLETED",
+            "conclusion": "SUCCESS",
+            "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/actions/runs/53011644973/job/164142687185"
+          },
+          {
+            "name": "python",
+            "status": "COMPLETED",
+            "conclusion": "FAILURE",
+            "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/actions/runs/53011644973/job/164142686919"
+          },
+          {
+            "name": "worktree-secret-guard",
+            "status": "COMPLETED",
+            "conclusion": "SUCCESS",
+            "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/actions/runs/53011644973/job/164142687208"
+          }
+        ],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 54,
+        "title": "Feature/bff and haven matching stabilization",
+        "headRefName": "feature/bff-and-haven-matching-stabilization",
+        "headRefOid": "921ab7745050bfa357238c87b85f7b586dbcb160",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-12-31T06:21:10Z",
+        "mergeCommit": "052e886d6af04742e4aa05d0e626ee6dae2391ca",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/54",
+        "updatedAt": "2026-12-31T06:21:10Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [
+          {
+            "name": "web",
+            "status": "COMPLETED",
+            "conclusion": "FAILURE",
+            "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/actions/runs/52915079695/job/163821512292"
+          },
+          {
+            "name": "api",
+            "status": "COMPLETED",
+            "conclusion": "FAILURE",
+            "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/actions/runs/52915079695/job/163821512628"
+          },
+          {
+            "name": "python",
+            "status": "COMPLETED",
+            "conclusion": "FAILURE",
+            "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/actions/runs/52915079695/job/163821512446"
+          },
+          {
+            "name": "worktree-secret-guard",
+            "status": "COMPLETED",
+            "conclusion": "SUCCESS",
+            "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/actions/runs/52915079695/job/163821512532"
+          }
+        ],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 53,
+        "title": "Feature/rls and session revocation",
+        "headRefName": "feature/rls-and-session-revocation",
+        "headRefOid": "3c5c7136ec58c4daa1897f4ae4ffab7db20416c6",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-12-30T18:45:20Z",
+        "mergeCommit": "81bbe25fc656009734df77251daef08d7e9c6082",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/53",
+        "updatedAt": "2026-12-30T18:45:20Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [
+          {
+            "name": "web",
+            "status": "COMPLETED",
+            "conclusion": "SUCCESS",
+            "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/actions/runs/52816129083/job/163489891733"
+          },
+          {
+            "name": "api",
+            "status": "COMPLETED",
+            "conclusion": "SUCCESS",
+            "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/actions/runs/52816129083/job/163489891021"
+          },
+          {
+            "name": "python",
+            "status": "COMPLETED",
+            "conclusion": "FAILURE",
+            "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/actions/runs/52816129083/job/163489891701"
+          },
+          {
+            "name": "worktree-secret-guard",
+            "status": "COMPLETED",
+            "conclusion": "SUCCESS",
+            "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/actions/runs/52816129083/job/163489891510"
+          }
+        ],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 52,
+        "title": "Feature/security and nonfunctional hardening",
+        "headRefName": "feature/security-and-nonfunctional-hardening",
+        "headRefOid": "2bac936b853a79a799556f04f004356deef1c468",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-12-30T17:45:43Z",
+        "mergeCommit": "eb65128d9e7fe898d05ed3ea6993a10a4638ca57",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/52",
+        "updatedAt": "2026-12-30T17:45:43Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [
+          {
+            "name": "web",
+            "status": "COMPLETED",
+            "conclusion": "SUCCESS",
+            "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/actions/runs/52805524730/job/163453657201"
+          },
+          {
+            "name": "api",
+            "status": "COMPLETED",
+            "conclusion": "SUCCESS",
+            "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/actions/runs/52805524730/job/163453656565"
+          },
+          {
+            "name": "python",
+            "status": "COMPLETED",
+            "conclusion": "FAILURE",
+            "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/actions/runs/52805524730/job/163453656946"
+          },
+          {
+            "name": "worktree-secret-guard",
+            "status": "COMPLETED",
+            "conclusion": "SUCCESS",
+            "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/actions/runs/52805524730/job/163453656911"
+          }
+        ],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 51,
+        "title": "Feature/haven resource social impact intelligence",
+        "headRefName": "feature/haven-resource-social-impact-intelligence",
+        "headRefOid": "661884e9513df02c6fdbe215a66ecab311b32337",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-12-26T06:01:37Z",
+        "mergeCommit": "5999563d1ee324c7d3a214e43e0eabf4fbd8cda2",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/51",
+        "updatedAt": "2026-12-26T06:01:37Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 50,
+        "title": "Feature/forge skill opportunity intelligence",
+        "headRefName": "feature/forge-skill-opportunity-intelligence",
+        "headRefOid": "0e3d7c13794fa7de3d16c86ae0ed80d27f5e8ee4",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-12-25T18:46:26Z",
+        "mergeCommit": "1a02dbd95f4298dca299fde5ac4305a94f5de8d2",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/50",
+        "updatedAt": "2026-12-25T18:46:26Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 49,
+        "title": "Feature/relay resale intelligence",
+        "headRefName": "feature/relay-resale-intelligence",
+        "headRefOid": "eed5b51a5d52d3c175cbc0f2e0cfb454c73256e7",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-12-25T15:31:50Z",
+        "mergeCommit": "ea32bb1994ce89241beb3f89248ec89a9769ce81",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/49",
+        "updatedAt": "2026-12-25T15:31:50Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 48,
+        "title": "Feature/trove commercial intelligence",
+        "headRefName": "feature/trove-commercial-intelligence",
+        "headRefOid": "abaad0f9a8faa8009b4f21e3de84aecf1762db2c",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-12-25T10:42:44Z",
+        "mergeCommit": "168c7a960527e7e084ab57661036a8c22d6279c7",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/48",
+        "updatedAt": "2026-12-25T10:42:45Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 47,
+        "title": "Feature/shared marketplace intelligence",
+        "headRefName": "feature/shared-marketplace-intelligence",
+        "headRefOid": "3c23820c42726d4e9fa01082002e6ba55e7d37cb",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-12-24T19:16:14Z",
+        "mergeCommit": "44999d580e73a177f903723d1211fe3e9f5501c9",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/47",
+        "updatedAt": "2026-12-24T19:16:14Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 46,
+        "title": "Prepare CONFLUMIX for secure production deployment",
+        "headRefName": "feature/production-deployment-readiness",
+        "headRefOid": "63349715d2c20042096d603f32e2401c19dd5f5d",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-12-22T17:50:02Z",
+        "mergeCommit": "251950ec74f508bebb030c98b1ff804ff9ad46c9",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/46",
+        "updatedAt": "2026-12-22T17:50:02Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 45,
+        "title": "Feature/final platform and showcase readiness",
+        "headRefName": "feature/final-platform-and-showcase-readiness",
+        "headRefOid": "363f585d0e50a2719f715786e4436483e50dc101",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-12-21T05:28:56Z",
+        "mergeCommit": "8cedeb15944461177deae38e16dd7283a23029a3",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/45",
+        "updatedAt": "2026-12-21T05:28:57Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 44,
+        "title": "Feature/haven final stabilization",
+        "headRefName": "feature/haven-final-stabilization",
+        "headRefOid": "e9f36ca5f1cc28b1d47f465ca0a3ce90416f9dce",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-12-21T05:26:37Z",
+        "mergeCommit": "ad60cc931b09670670a4667b5ade02064abf37e2",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/44",
+        "updatedAt": "2026-12-21T05:26:37Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 43,
+        "title": "Nationwide Location Infrastructure, Smart Attributes and System-Wide UI/UX Enhancements",
+        "headRefName": "feature/nationwide-location-and-smart-attributes",
+        "headRefOid": "e92202e638ffd076cff61aadaa253b51cdf59be7",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-12-20T23:50:33Z",
+        "mergeCommit": "654b9e4f64386198664e1ecd8213ddd907d8aac5",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/43",
+        "updatedAt": "2026-12-20T23:50:33Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 42,
+        "title": "Shared Platform: Unified Discovery, Lifecycle Integration and UI/UX Refinements",
+        "headRefName": "feature/shared-discovery-lifecycle",
+        "headRefOid": "e6e953caaeb82bcefd22b1a2f22980db8e8ce324",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-12-20T15:30:29Z",
+        "mergeCommit": "8f156cc9cfc2cccad9ccacb9d5ee87344956117a",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/42",
+        "updatedAt": "2026-12-20T15:30:29Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 41,
+        "title": "Feature/haven fulfillment and social impact",
+        "headRefName": "feature/haven-fulfillment-and-social-impact",
+        "headRefOid": "0ae858934a89955795fea57b387c7bf18cef3cd8",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-12-19T20:34:18Z",
+        "mergeCommit": "1440ca4498e181af1e04803d1c260c5a2560bb6f",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/41",
+        "updatedAt": "2026-12-19T20:34:19Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 40,
+        "title": "Feature/forge haven contribution refinement",
+        "headRefName": "feature/forge-haven-contribution-refinement",
+        "headRefOid": "c89db53d9826bc733eeb4c9085ab7a932d913641",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-12-19T18:38:05Z",
+        "mergeCommit": "645706eb4f1e247d37b32a8b3f29299739a5aa7d",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/40",
+        "updatedAt": "2026-12-19T18:38:05Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 39,
+        "title": "Feature/trove relay haven contribution refinement",
+        "headRefName": "feature/trove-relay-haven-contribution-refinement",
+        "headRefOid": "9b61084acbc13513ee8d49c4d3ab54677e654499",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-12-19T16:00:03Z",
+        "mergeCommit": "14c57a623c0c4c67d8c50b98403fd82f10745fef",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/39",
+        "updatedAt": "2026-12-19T16:00:03Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 38,
+        "title": "Complete shared account functionality and HAVEN integration",
+        "headRefName": "feature/shared-platform-integration",
+        "headRefOid": "4bdb9398b939b3e66fac5e3c684d5dfc3779811d",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-12-19T14:42:50Z",
+        "mergeCommit": "d526d34c6a59eef0bfb8b143c1ee9a670436398f",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/38",
+        "updatedAt": "2026-12-19T14:42:50Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 37,
+        "title": "Feature/haven contributions claims and allocation",
+        "headRefName": "feature/haven-contributions-claims-and-allocation",
+        "headRefOid": "20711c4137b2ecb35297d4290956fb8863122e36",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-12-19T08:55:47Z",
+        "mergeCommit": "840a405086ac27a8dfab325cc552985e416b81b6",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/37",
+        "updatedAt": "2026-12-19T08:55:48Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 36,
+        "title": "Feature/haven resource management and discovery",
+        "headRefName": "feature/haven-resource-management-and-discovery",
+        "headRefOid": "c35c674b0321fa04b13af72b873ae9289ee35bf9",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-12-18T19:07:57Z",
+        "mergeCommit": "b91aa3874286a8532d683722c01e8f439f61fbb5",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/36",
+        "updatedAt": "2026-12-18T19:07:58Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 35,
+        "title": "Feature/haven need management and matching",
+        "headRefName": "feature/haven-need-management-and-matching",
+        "headRefOid": "2855af60e7a1de55778cdee54576ac29b0498bad",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-12-18T14:24:50Z",
+        "mergeCommit": "560ce6a82b56686de24be642b05e7649d7307251",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/35",
+        "updatedAt": "2026-12-18T14:24:50Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 34,
+        "title": "Feature/haven organization onboarding",
+        "headRefName": "feature/haven-organization-onboarding",
+        "headRefOid": "bdb84ba44f853874314fd22c380fdf769e257efa",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-12-18T07:57:52Z",
+        "mergeCommit": "019e3ef3362b044b0c92e69a63ac64a788c93d18",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/34",
+        "updatedAt": "2026-12-18T07:57:52Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 33,
+        "title": "Feature/shared notifications navigation and forge payments",
+        "headRefName": "feature/shared-notifications-navigation-and-forge-payments",
+        "headRefOid": "bcae8f2b3ef8fc8ddf41a5525b6b316a615329ae",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-12-17T19:13:27Z",
+        "mergeCommit": "b7c1754b33de9eefd137d59aaafd6245bcd1ddba",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/33",
+        "updatedAt": "2026-12-17T19:13:27Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 32,
+        "title": "Feature/relay individual selling and community listings",
+        "headRefName": "feature/relay-individual-selling-and-community-listings",
+        "headRefOid": "c872233da8a1345b6695b4dd818db369b89b573b",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-12-16T18:45:53Z",
+        "mergeCommit": "f3d9086831cb2fc39303eeb2087cbbb0cbc88fdc",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/32",
+        "updatedAt": "2026-12-16T18:45:53Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 31,
+        "title": "FORGE: Notification Integration, Category Hierarchy, Custom Skills and Analytics Refinements",
+        "headRefName": "feature/forge-notification-integration",
+        "headRefOid": "1dfc52406f870e2c05f486089b9b67ada716112b",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-12-16T18:00:55Z",
+        "mergeCommit": "e3a4cdeda0b4cbfdce129233af029ff96303cbe9",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/31",
+        "updatedAt": "2026-12-16T18:00:56Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 30,
+        "title": "Feature/relay seller analytics and reuse insights",
+        "headRefName": "feature/relay-seller-analytics-and-reuse-insights",
+        "headRefOid": "33c42a14224c2a06ac266069ce3f7314efb929e9",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-12-15T20:56:30Z",
+        "mergeCommit": "7497f4dbf9ad59043dd88bdf9de08a56b1504d6e",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/30",
+        "updatedAt": "2026-12-15T20:56:30Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 29,
+        "title": "Feature/relay fair market price benchmark",
+        "headRefName": "feature/relay-fair-market-price-benchmark",
+        "headRefOid": "d34094d49ab9498a203381a5c2c7095b11b43c70",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-12-14T17:09:07Z",
+        "mergeCommit": "1da76f91c9e6aa09871548e55455a0eb5c25c8ef",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/29",
+        "updatedAt": "2026-12-14T17:09:07Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 28,
+        "title": "Feature/relay commercial transaction lifecycle",
+        "headRefName": "feature/relay-commercial-transaction-lifecycle",
+        "headRefOid": "5e251e305090b4f4b83b860b80f80b2d609ba036",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-12-14T15:11:27Z",
+        "mergeCommit": "b1005d87b58e7d4b97b96e3134eb380cbfea8877",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/28",
+        "updatedAt": "2026-12-14T15:11:27Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 27,
+        "title": "Shared Safepay Sandbox Configuration and Verification",
+        "headRefName": "feature/shared-safepay-configuration",
+        "headRefOid": "2a13b5667881b0a66e3bff044a2871a441cc55e5",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-12-13T13:06:10Z",
+        "mergeCommit": "5c2d8ca0f24cbb6c17d77b9680f4d48541293890",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/27",
+        "updatedAt": "2026-12-13T13:06:10Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 26,
+        "title": "FORGE: Complete Task Execution, Workroom, Feedback and Analytics",
+        "headRefName": "feature/forge-execution-and-analytics",
+        "headRefOid": "3d1486557fc5a5a5c740d9dd8189dc9da9913555",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-12-12T20:40:38Z",
+        "mergeCommit": "c1742778613d2598643ea4d01c76316dba35edbe",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/26",
+        "updatedAt": "2026-12-12T20:40:38Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 25,
+        "title": "Feature/relay product discovery and analytics",
+        "headRefName": "feature/relay-product-discovery-and-analytics",
+        "headRefOid": "c28cecdf2bd7110ff4278f4439a6e41fcb248062",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-12-12T16:21:01Z",
+        "mergeCommit": "97777fd841355c5e30441077c9338ac672bc034b",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/25",
+        "updatedAt": "2026-12-12T16:21:02Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 24,
+        "title": "Feature/shared notification system",
+        "headRefName": "feature/shared-notification-system",
+        "headRefOid": "e037a01319ea1376d5d24cec63852b309114dd3a",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-12-12T13:41:47Z",
+        "mergeCommit": "935940b88ce686922ea9380d5bcdf17e1293b7f0",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/24",
+        "updatedAt": "2026-12-12T13:41:47Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 23,
+        "title": "Feature/relay seller dashboard analytics and listing management",
+        "headRefName": "feature/relay-seller-dashboard-analytics-and-listing-management",
+        "headRefOid": "bf6f97995c4989f3572c966c0d8fc14c233079a8",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-12-12T12:23:35Z",
+        "mergeCommit": "96ddb5c22ed0b0dfbc4cf8203a68abbda5da51ee",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/23",
+        "updatedAt": "2026-12-12T12:23:35Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 22,
+        "title": "Feature/relay listing creation and editing",
+        "headRefName": "feature/relay-listing-creation-and-editing",
+        "headRefOid": "2e3a6f68638e8e401c4d1cbad622c78702903844",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-12-11T20:22:12Z",
+        "mergeCommit": "0c1f0c60d40ca4f00bc019e94b335d6dd8d7ea18",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/22",
+        "updatedAt": "2026-12-11T20:22:12Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 21,
+        "title": "Feature/relay seller onboarding and category configuration",
+        "headRefName": "feature/relay-seller-onboarding-and-category-configuration",
+        "headRefOid": "065d7651c8a8157df1f67c6e5fdc0c238b242286",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-12-11T16:51:15Z",
+        "mergeCommit": "f1c1f77b42a2f8c80d8881f9e5d40a28e045bede",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/21",
+        "updatedAt": "2026-12-11T16:51:15Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 20,
+        "title": "Feature/trove analytics and product insights",
+        "headRefName": "feature/trove-analytics-and-product-insights",
+        "headRefOid": "7807211e313737bccaedd059b08bb842014aba6e",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-12-11T13:21:01Z",
+        "mergeCommit": "377009050d670d48f75689c9bbb23c3c4d870a43",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/20",
+        "updatedAt": "2026-12-11T13:21:01Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 19,
+        "title": "Feature/trove post purchase refinements",
+        "headRefName": "feature/trove-post-purchase-refinements",
+        "headRefOid": "6bcf580a427bee4426d8e1dab529d2d55dd980eb",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-12-11T12:02:10Z",
+        "mergeCommit": "b16988a24cbd620bb210d2d7bf45d67e8bb5c5ff",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/19",
+        "updatedAt": "2026-12-11T12:02:10Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 18,
+        "title": "Implement payment integration, order management, shipment tracking, n\u2026",
+        "headRefName": "feature/trove-payments-orders-tracking-notifications",
+        "headRefOid": "4fe7e6221c20f61b5635daa22fd9f05fee99c9b9",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-12-10T20:21:44Z",
+        "mergeCommit": "d0819f341dd76eed135b0629c0cb67603c4f6a2d",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/18",
+        "updatedAt": "2026-12-10T20:21:44Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 17,
+        "title": "feat(forge): implement BE-TSM-04 and BE-TSM-05",
+        "headRefName": "feature/forge-be-tsm-04-05",
+        "headRefOid": "b422bc0c526365ab16ce8d9a14bf969016b772d4",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-12-10T17:18:01Z",
+        "mergeCommit": "6dfc4e264ed9dfe77d9b5a9ffaf63cc5ea876511",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/17",
+        "updatedAt": "2026-12-12T20:12:42Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 16,
+        "title": "Feature/trove product discovery",
+        "headRefName": "feature/trove-product-discovery",
+        "headRefOid": "1b8f3d9c3afe8910e6febe7fe6ec1830ae3c9bc0",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-12-09T14:08:58Z",
+        "mergeCommit": "2e335f9d4d1864d38cdb437293ec571eb6c90d59",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/16",
+        "updatedAt": "2026-12-09T14:08:58Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 15,
+        "title": "Feature/forge be tsm 01 03",
+        "headRefName": "feature/forge-be-tsm-01-03",
+        "headRefOid": "7197b8c0a3f56997fd4e293399207f5289204de6",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-12-09T12:21:22Z",
+        "mergeCommit": "5909538ec415d60a1ebb2456f813daa5d0eb0369",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/15",
+        "updatedAt": "2026-12-12T20:15:40Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 14,
+        "title": "Feature/trove seller management",
+        "headRefName": "feature/trove-seller-management",
+        "headRefOid": "9bd1cd23cace35e2674e5f48a75a75951cf02ed0",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-12-09T10:09:05Z",
+        "mergeCommit": "1f6c4c739ea685a498f8e1b471f4ed828f5f873b",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/14",
+        "updatedAt": "2026-12-09T10:09:05Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 13,
+        "title": "Feature/trove seller management",
+        "headRefName": "feature/trove-seller-management",
+        "headRefOid": "a6918bf00f7646101e40d4d7ac1cf6a78bf803c9",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-12-08T12:23:23Z",
+        "mergeCommit": "fa12f685c2f7cc7ee6848c212e7e4298a692e478",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/13",
+        "updatedAt": "2026-12-08T12:23:23Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 12,
+        "title": "Feature/backend postgre sql tcp connectivity node.js supabase https",
+        "headRefName": "feature/backend-PostgreSQL-TCP-connectivity-Node.js-Supabase-HTTPS",
+        "headRefOid": "b53e162da4bf2ef5f30b43a098ca6205bcba6253",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-12-06T12:51:06Z",
+        "mergeCommit": "ddba1f8e2303d56e02afb41916daa78b62bd21cf",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/12",
+        "updatedAt": "2026-12-07T20:50:58Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 11,
+        "title": "Feature/backend network security foundation google syn authentication",
+        "headRefName": "feature/backend-network-security-foundation-google-syn-authentication",
+        "headRefOid": "569e055ccffcc76c689d98fc74ad2dc90a1e41d8",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-12-05T08:28:58Z",
+        "mergeCommit": "a907c7a1b9e3ffef304aa88b6cefdbd05b167d13",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/11",
+        "updatedAt": "2026-12-07T20:51:01Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 10,
+        "title": "Implement ASP.NET Core backend, Supabase DB schema, and end-to-end au\u2026",
+        "headRefName": "feature/backend-supabase-auth-integration",
+        "headRefOid": "90ab72537f6755450cae0416f654b4126438f0e9",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-12-04T05:37:19Z",
+        "mergeCommit": "0b9041bbeec26bbeea8ba734cbf49ebfdfb086af",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/10",
+        "updatedAt": "2026-12-07T20:51:08Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 9,
+        "title": "Feature/system utility states",
+        "headRefName": "feature/system-utility-states",
+        "headRefOid": "b60da9ac2e914fb334150dd1f1fd566ea4737506",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-11-14T06:24:46Z",
+        "mergeCommit": "67cc5ba315851fdc0111510ae287cd6a9c5650da",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/9",
+        "updatedAt": "2026-11-15T06:26:51Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 8,
+        "title": "Feature/admin moderation",
+        "headRefName": "feature/admin-moderation",
+        "headRefOid": "50291f8198cc0681540b40cf4431edcb23b8b4b3",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-11-08T14:36:45Z",
+        "mergeCommit": "e37fb881a4041db842eab6eacf8a155c6bf437a9",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/8",
+        "updatedAt": "2026-11-15T06:26:53Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 7,
+        "title": "Feature/analytics cross integration",
+        "headRefName": "feature/analytics-cross-integration",
+        "headRefOid": "d5dedc77716d6c5ed8ba8b517e42a8ede539933b",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-11-08T13:20:20Z",
+        "mergeCommit": "4cf1571a97dc88c824dc51994a1107977e559120",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/7",
+        "updatedAt": "2026-11-15T06:26:55Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 6,
+        "title": "Feature/shared buyer experience",
+        "headRefName": "feature/shared-buyer-experience",
+        "headRefOid": "20182bbf905abef2fbb94bc23ee1f2ec8d26bb26",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-11-08T09:03:03Z",
+        "mergeCommit": "f2d927721a5be9995783baaee15e1a3982187b79",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/6",
+        "updatedAt": "2026-11-15T06:26:57Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 5,
+        "title": "Feature/donation social impact",
+        "headRefName": "feature/donation-social-impact",
+        "headRefOid": "31dfc8445c766c8f2f70b52eb16ddf951c4af783",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-11-08T04:47:17Z",
+        "mergeCommit": "bd39c0f0d819b24dd219aa45db65897813be6751",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/5",
+        "updatedAt": "2026-11-15T06:26:58Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 4,
+        "title": "Feature/reuse product marketplace",
+        "headRefName": "feature/reuse-product-marketplace",
+        "headRefOid": "a9f72439cdc96229225ecb5679eeb3034d136ef0",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-11-07T08:04:00Z",
+        "mergeCommit": "cd03c91c773e3e8be5e331325c009bf77d626933",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/4",
+        "updatedAt": "2026-11-15T06:27:00Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 3,
+        "title": "feat: implement soft-skills marketplace task flows",
+        "headRefName": "feature/soft-skills-marketplace",
+        "headRefOid": "96007c1ad375ed1d49f70a1e60569f9183bf6dec",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-11-05T06:08:13Z",
+        "mergeCommit": "882210e412f4395c0ec4bd31994b1eda4c3acba9",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/3",
+        "updatedAt": "2026-11-15T06:27:01Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 2,
+        "title": "New Product Marketplace: Frontend Implementation",
+        "headRefName": "feature/new-product-marketplace",
+        "headRefOid": "ce3bd51fb058272d840107ea8c456a7f92fa0988",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-11-04T17:13:45Z",
+        "mergeCommit": "e2b46e6a71ab3a41e095ad8c74a0b04968019865",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/2",
+        "updatedAt": "2026-11-15T06:27:02Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      },
+      {
+        "number": 1,
+        "title": "Add web application Authentication , shared platform and project documents ",
+        "headRefName": "feature/auth-discovery-pages",
+        "headRefOid": "924b43b5eea440c6bb60675e4678127d575fbb32",
+        "baseRefName": "main",
+        "state": "MERGED",
+        "mergedAt": "2026-10-24T18:01:07Z",
+        "mergeCommit": "c9e1d1864a45b6f9aeb0c69e307d99fb25813b2e",
+        "reviewDecision": "",
+        "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/pull/1",
+        "updatedAt": "2026-11-15T06:27:03Z",
+        "mergeability": "NOT_APPLICABLE_ALREADY_MERGED",
+        "checks": [],
+        "mergeCommitRepresentedInLiveMain": true,
+        "featurePreservation": "Merge commit reachable; this alone does not prove no later semantic regression"
+      }
+    ],
+    "mergeGraph": {
+      "cachedMainToLiveMain": {
+        "ahead_by": 4,
+        "behind_by": 0,
+        "commits": [
+          {
+            "message": "Feature/upload security and malware scanning (#55)",
+            "parents": [
+              "052e886d6af04742e4aa05d0e626ee6dae2391ca"
+            ],
+            "sha": "9ed949091f1d1783b553fe3d9c4697776c64b1e9"
+          },
+          {
+            "message": "Feature/monitoring and data retention (#56)",
+            "parents": [
+              "9ed949091f1d1783b553fe3d9c4697776c64b1e9"
+            ],
+            "sha": "2ae6adb7ba0cf3888fc2c38c4fa612d23d45c2b7"
+          },
+          {
+            "message": "Feature/integrated security acceptance (#57)",
+            "parents": [
+              "2ae6adb7ba0cf3888fc2c38c4fa612d23d45c2b7"
+            ],
+            "sha": "2c7e7cadb3a8adb9dd3e236e42cf882872340289"
+          },
+          {
+            "message": "Feature/haven postgres acceptance (#58)",
+            "parents": [
+              "2c7e7cadb3a8adb9dd3e236e42cf882872340289"
+            ],
+            "sha": "61b1708d05d327f1530be261d81317749e103009"
+          }
+        ],
+        "status": "ahead",
+        "total_commits": 4
+      },
+      "latestPRHead": {
+        "message": "Merge branch 'main' into feature/haven-postgres-acceptance",
+        "parents": [
+          "8c50174905404aae85964dfcf00713aded5dcc0c",
+          "2c7e7cadb3a8adb9dd3e236e42cf882872340289"
+        ],
+        "sha": "06c82a7d20cf16a935da0891ee4b8dd2cd3d3c40",
+        "tree": "8842b4b26132966549f61fe65b8a2a41f2fc0bd6"
+      },
+      "ciCheckout": {
+        "parents": [
+          "2c7e7cadb3a8adb9dd3e236e42cf882872340289",
+          "06c82a7d20cf16a935da0891ee4b8dd2cd3d3c40"
+        ],
+        "sha": "5c011fc25a35c8b16a8b0a27d6983151935473c4",
+        "tree": "8842b4b26132966549f61fe65b8a2a41f2fc0bd6"
+      },
+      "ciTreeEqualsLiveMain": true,
+      "historicalMergesRemainReachable": 58,
+      "note": "GitHub three-dot comparison is not a direct tree diff after squash integration; local git cherry plus signs do not prove missing features"
+    },
+    "directTreeComparison": {
+      "localBlobs": 1944,
+      "remoteBlobs": 1944,
+      "remoteTreeTruncated": false,
+      "differences": [
+        {
+          "path": "AGENTS.md",
+          "local": "18ce084f8910a76b3df9a5a2d3b2b7c2f90946cf",
+          "remote": "632c2de1b796df6e06f481ed569a78d7fe1246cf"
+        },
+        {
+          "path": "apps/api/HavenMatchingService.cs",
+          "local": "524edd6c705296cb948b3edd95f5cabd8edd26af",
+          "remote": "f0f6c53d6603716a8ace71e0dbb0ec5cb48c588a"
+        },
+        {
+          "path": "apps/api/Program.cs",
+          "local": "3203c01f75e43c8cb4de1bb85329d7c105f17800",
+          "remote": "d73e38cd7df37f39e86af58da1db5ba607e353e8"
+        },
+        {
+          "path": "apps/web/next-env.d.ts",
+          "local": "a419cbe4e3a5e8d4b481b851dbf4ac767de069e6",
+          "remote": "ce4e94a6b10f160ee021fe18939af160d2927dcf"
+        },
+        {
+          "path": "docs/CONFLUMIX_SECURITY.md",
+          "local": "04cd8aa61bf87a2e6e4bc21b8894b35dbc0dec2c",
+          "remote": "e17e9555baca53f90c17a602ed9ff803241d4dea"
+        },
+        {
+          "path": "docs/backend-flow.md",
+          "local": "95cfb428c435217200a8dd19dd803614c014121d",
+          "remote": "b1ea1b16ab965aec724016aa6e55331ea7258abb"
+        },
+        {
+          "path": "docs/data-science/IMPLEMENTATION_CHECKLIST.md",
+          "local": "e85d2954aa4d3186c7b17a76d2dac3e5a96a599a",
+          "remote": "505775316e6f97a2738f316b9d850cb38da64922"
+        },
+        {
+          "path": "docs/frontend-flow.md",
+          "local": "f5dcae9b95a8ea35976fff59c18a07cef565b876",
+          "remote": "f9cbcbe95e72772538a6cc628adc47591551f27b"
+        },
+        {
+          "path": "docs/security/SECURITY_CONTROL_COMPLIANCE_MATRIX.csv",
+          "local": "6538674922d1eb532fbc2c378047c0dd45d6c32b",
+          "remote": "88f0b664f8a88b603b4df5e94d73a31889ca0f38"
+        },
+        {
+          "path": "docs/security/SECURITY_IMPLEMENTATION_TRACKER.md",
+          "local": "95fb53c1f096f20126edbd46500a481a14806372",
+          "remote": "b6e0e2c0ab366e9c7eb7ff8b44d6f83a143a3b00"
+        },
+        {
+          "path": "docs/structure.md",
+          "local": "c6a9408a9f4f69aa6d90791b2b917241e95fbf74",
+          "remote": "0229b1874084008e1df6db856589f02cdd750f83"
+        },
+        {
+          "path": "docs/testing/NON_FUNCTIONAL_96_POINT_ACCEPTANCE_LEDGER.md",
+          "local": "0059005cb3e5231857e1e96f4d7640039a563006",
+          "remote": "118516ca5b13dd4eabbeecad4a74bae2954eeb00"
+        },
+        {
+          "path": "docs/testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md",
+          "local": "e85395c96b4437478c42bf4ea649d742922a05a2",
+          "remote": "932ac32e80483fe95ec6455991fe115d1074b078"
+        },
+        {
+          "path": "docs/testing/evidence/CONFIGURATION_11_INTEGRATED_ACCEPTANCE.json",
+          "local": "9af398e15fc727dbfca38a51ef599af19e3a2865",
+          "remote": "8692a4bf67dfa60fd01edd929206248d6e75820d"
+        },
+        {
+          "path": "workflow.md",
+          "local": "a65c02cf414a8eb63c72faa8f051686397dcc93a",
+          "remote": "e9a449349fe73a790b9d329c319208c60e637d8f"
+        }
+      ],
+      "applicationObservabilityRepairs": [
+        "apps/api/HavenMatchingService.cs",
+        "apps/api/Program.cs"
+      ],
+      "generatedNextFile": "apps/web/next-env.d.ts",
+      "documentationOrEvidenceDifferences": 12,
+      "sourcePatchPreparedOnly": ".tmp\\config12\\source-reconciliation.patch",
+      "sourcePatchApplied": false
+    },
+    "lossProvenance": [
+      {
+        "pr": 56,
+        "ahead_by": 2,
+        "behind_by": 0,
+        "merge_base": "02ab5d13a02620a84e3b99e5ced2a99b6cc1544d",
+        "status": "ahead",
+        "files": [
+          {
+            "additions": 1,
+            "deletions": 1,
+            "filename": "apps/api/HavenMatchingService.cs",
+            "status": "modified"
+          },
+          {
+            "additions": 0,
+            "deletions": 1,
+            "filename": "apps/api/Program.cs",
+            "status": "modified"
+          },
+          {
+            "additions": 1,
+            "deletions": 1,
+            "filename": "docs/security/SECURITY_CONTROL_COMPLIANCE_MATRIX.csv",
+            "status": "modified"
+          }
+        ]
+      },
+      {
+        "pr": 57,
+        "ahead_by": 3,
+        "behind_by": 0,
+        "merge_base": "601af5b8f3d7c8e988a30f6c78cd65edc70a8f34",
+        "status": "ahead",
+        "files": [
+          {
+            "additions": 1,
+            "deletions": 1,
+            "filename": "apps/api/HavenMatchingService.cs",
+            "status": "modified"
+          },
+          {
+            "additions": 0,
+            "deletions": 1,
+            "filename": "apps/api/Program.cs",
+            "status": "modified"
+          },
+          {
+            "additions": 248,
+            "deletions": 248,
+            "filename": "docs/security/SECURITY_CONTROL_COMPLIANCE_MATRIX.csv",
+            "status": "modified"
+          },
+          {
+            "additions": 0,
+            "deletions": 135,
+            "filename": "docs/testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md",
+            "status": "modified"
+          }
+        ]
+      },
+      {
+        "pr": 58,
+        "ahead_by": 4,
+        "behind_by": 0,
+        "merge_base": "8c50174905404aae85964dfcf00713aded5dcc0c",
+        "status": "ahead",
+        "files": [
+          {
+            "additions": 1,
+            "deletions": 1,
+            "filename": "apps/api/HavenMatchingService.cs",
+            "status": "modified"
+          },
+          {
+            "additions": 0,
+            "deletions": 1,
+            "filename": "apps/api/Program.cs",
+            "status": "modified"
+          },
+          {
+            "additions": 248,
+            "deletions": 248,
+            "filename": "docs/security/SECURITY_CONTROL_COMPLIANCE_MATRIX.csv",
+            "status": "modified"
+          },
+          {
+            "additions": 0,
+            "deletions": 287,
+            "filename": "docs/testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md",
+            "status": "modified"
+          }
+        ]
+      }
+    ],
+    "semanticFindings": [
+      "Live main lost HavenMatchingCycle.Failed(error) in the worker catch, so cancellation/failure can retain not_committed_or_unconfirmed rather than their accepted classifications; evaluator SQL/scoring/schedule are unchanged",
+      "Live main lacks ScannerEnabled startup observation; scanning defaults and enforcement code remain present",
+      "Live main lacks Configuration11/11A handover sections and configuration11A evidence; existing other evidence values match exactly",
+      "Live main CSV reverted accepted10.1 classification to unverified; original247control bodies unchanged",
+      "Generated next-env dev-versus-production paths are not a marketplace regression",
+      "All45remote feature branch heads map to merged PRs, including two FORGE branch-name aliases. No new historical feature merge is recommended"
+    ],
+    "database": {
+      "scope": "Configuration12 read-only schema/privilege reconciliation",
+      "mutations": 0,
+      "role": {
+        "restricted": true,
+        "runtimeMember": true,
+        "serverVersion": "17.12"
+      },
+      "catalog": {
+        "appTables": 115,
+        "rlsTables": 25,
+        "browserSelectGrants": 0
+      },
+      "constraints": {
+        "total": 859,
+        "unvalidated": 0,
+        "foreignKeys": 332
+      },
+      "theme": {
+        "present": true,
+        "dataType": "text",
+        "default": "'light'::text"
+      },
+      "promotionIndexes": [
+        {
+          "name": "promotion_pkey",
+          "definition": "CREATE UNIQUE INDEX promotion_pkey ON app.promotion USING btree (id)"
+        },
+        {
+          "name": "idx_promotion_store_enabled",
+          "definition": "CREATE INDEX idx_promotion_store_enabled ON app.promotion USING btree (store_id, enabled, start_date, end_date)"
+        },
+        {
+          "name": "uq_promotion_id_store",
+          "definition": "CREATE UNIQUE INDEX uq_promotion_id_store ON app.promotion USING btree (id, store_id)"
+        },
+        {
+          "name": "ix_promotion_store_schedule",
+          "definition": "CREATE INDEX ix_promotion_store_schedule ON app.promotion USING btree (store_id, enabled, start_date, end_date)"
+        }
+      ],
+      "migrationHistoryAccess": {
+        "schemaUsage": false
+      },
+      "secondSegment": {
+        "backendSsl": false
+      },
+      "verifyFull": true,
+      "sessionPort": 5432,
+      "diagnosticConnections": 1,
+      "utc": "2027-01-01T14:19:05.1362243+00:00",
+      "localMigrationFiles": 83,
+      "remoteMainMigrationFiles": 83,
+      "lastPrivilegedHostedHistoryCount": 84,
+      "currentHostedHistoryCount": "UNVERIFIED_RESTRICTED_ROLE_HAS_NO_SCHEMA_USAGE",
+      "missingOriginalSource": "20261231060331_shared_account_theme_preference",
+      "themeApiFrontendPersistenceSource": "Not found in local/current-main source",
+      "timestampMappings": {
+        "20261206065757": "20261206070000",
+        "20261210134324": "20261210180000",
+        "20261212175130": "20261212170000",
+        "20261212204039": "20261213000000",
+        "20261212205136": "20261213010000"
+      },
+      "provenance": "Unverified; recover exact original SQL/statements/checksum/actor from author or authorized migration history, never reconstruct from column"
+    },
+    "ci": {
+      "runId": 53150028956,
+      "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/actions/runs/53150028956",
+      "status": "completed",
+      "conclusion": "failure",
+      "headSha": "06c82a7d20cf16a935da0891ee4b8dd2cd3d3c40",
+      "checkedOutSha": "5c011fc25a35c8b16a8b0a27d6983151935473c4",
+      "tree": "8842b4b26132966549f61fe65b8a2a41f2fc0bd6",
+      "jobs": [
+        {
+          "name": "worktree-secret-guard",
+          "conclusion": "success",
+          "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/actions/runs/53150028956/job/164586896265",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run python scripts/Scan-PublicSecrets.py",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "name": "api",
+          "conclusion": "success",
+          "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/actions/runs/53150028956/job/164586896541",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run dotnet build apps/api/Conflumix.Api.csproj --configuration Release",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run dotnet run --project tests/backend/RequestProtection.Tests",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run dotnet run --project tests/backend/AnalyticsRuntime.Tests",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run dotnet run --project tests/backend/Deployment.Tests",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run dotnet run --project tests/backend/JwtValidation.Tests",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run dotnet run --project tests/backend/UploadScanning.Tests",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run dotnet run --project tests/backend/RelayResale.Tests",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run dotnet run --project tests/backend/TaskPublisherRules.Tests",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run dotnet run --project tests/backend/TaskExecutionRules.Tests",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run dotnet run --project tests/backend/HavenSharedPaymentContractChecks",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run dotnet list apps/api/Conflumix.Api.csproj package --vulnerable --include-transitive",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "name": "web",
+          "conclusion": "success",
+          "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/actions/runs/53150028956/job/164586896631",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm ci --prefix apps/web",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run node tests/frontend/password-location-security.cjs",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run node tests/frontend/identity-singleflight.cjs",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run node tests/frontend/account-metadata-reads.cjs",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run node tests/frontend/private-product-media.cjs",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run node tests/frontend/public-media-csp.cjs",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run node tests/frontend/account-security-policy.cjs",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run node tests/frontend/bff-session-prototype.cjs",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm --prefix apps/web run typecheck",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm --prefix apps/web run lint",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm --prefix apps/web run build",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run npm --prefix apps/web audit --audit-level=high",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38",
+              "conclusion": "success"
+            },
+            {
+              "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        },
+        {
+          "name": "python",
+          "conclusion": "failure",
+          "url": "https://github.com/imzeesh-mughal1044/CONFLUMIX/actions/runs/53150028956/job/164586896643",
+          "steps": [
+            {
+              "name": "Set up job",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run python -m pip install -r services/analytics/requirements-dev.txt pip-audit==2.10.1 bandit==1.9.4",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run python -m pip check",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run python -m pytest tests -q",
+              "conclusion": "success"
+            },
+            {
+              "name": "Run python -m pip_audit -r services/analytics/requirements.txt",
+              "conclusion": "failure"
+            },
+            {
+              "name": "Run python -m bandit -r services/analytics/src -ll",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Run python tests/operations/operational-signals.py",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Run actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1",
+              "conclusion": "skipped"
+            },
+            {
+              "name": "Post Run actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803",
+              "conclusion": "success"
+            },
+            {
+              "name": "Complete job",
+              "conclusion": "success"
+            }
+          ]
+        }
+      ],
+      "pytest": {
+        "passed": 435,
+        "warnings": 2,
+        "durationSeconds": 29.97,
+        "platform": "GitHub Linux/Python3.13"
+      },
+      "web": {
+        "npmCi": "PASS",
+        "typecheck": "PASS",
+        "lint": "PASS0errors5warnings",
+        "productionBuild": "PASS124staticPages",
+        "highSeverityAuditGate": "PASS",
+        "remainingModerateFindings": 9,
+        "jsYaml": "4.3.3"
+      },
+      "unresolvedStep": "python -m pip_audit -r services/analytics/requirements.txt",
+      "unresolvedFinding": "Pillow13.0.0/CVE-2026-137940",
+      "skippedAfterAuditFailure": [
+        "Bandit",
+        "operational-signals"
+      ],
+      "newRunOnFinalMainRef": "Not initiated; exact CI checkout tree equals observed main tree"
+    },
+    "githubPolicy": {
+      "classicProtectionEndpoint": "404BranchNotProtected",
+      "activeRuleset": {
+        "id": 25418200,
+        "name": "Protect Main",
+        "enforcement": "active",
+        "conditions": {
+          "ref_name": {
+            "exclude": [],
+            "include": [
+              "~DEFAULT_BRANCH"
+            ]
+          }
+        },
+        "rules": [
+          {
+            "type": "deletion"
+          },
+          {
+            "type": "non_fast_forward"
+          },
+          {
+            "type": "pull_request",
+            "parameters": {
+              "required_approving_review_count": 0,
+              "dismiss_stale_reviews_on_push": false,
+              "required_reviewers": [],
+              "require_code_owner_review": false,
+              "require_last_push_approval": false,
+              "required_review_thread_resolution": true,
+              "require_extra_approval_for_unattributed_changes": false,
+              "allowed_merge_methods": [
+                "merge",
+                "squash",
+                "rebase"
+              ]
+            }
+          }
+        ]
+      },
+      "interpretation": "Active PR/thread-resolution/deletion/non-fast-forward rules apply; required approvals0, no required-status-check rule observed. Failed audit still blocks the recommended engineering release gate."
+    },
+    "pillowOfficialBoundedCheck": {
+      "latest": {
+        "http": 200,
+        "version": "13.0.0",
+        "requiresPython": ">=3.11",
+        "artifactCount": 83
+      },
+      "patched": {
+        "http": 404
+      },
+      "advisories": [
+        {
+          "id": "GHSA-rr9w-vmjp-9cg9",
+          "aliases": [
+            "CVE-2026-137940"
+          ],
+          "fixed_in": [],
+          "link": "https://osv.dev/vulnerability/GHSA-rr9w-vmjp-9cg9",
+          "withdrawn": null
+        }
+      ]
+    },
+    "localVerification": {
+      "state": "localHEAD8c50174 plus subsequent documentation-only edits",
+      "apiRelease": "PASS0warnings0errors",
+      "isolationSelfTests": {
+        "matching": 9,
+        "lifecycle": 9,
+        "actualPostgres": "NOT_EXECUTED"
+      },
+      "pipCheck": "PASS",
+      "bandit": "PASS0issues0skippedFiles",
+      "operationalSignals": 18,
+      "frontendAssertions": {
+        "password": 36,
+        "identity": 9,
+        "metadata": 11,
+        "privateMedia": 8,
+        "publicMediaCsp": 16,
+        "accountSecurity": 19,
+        "bff": 20
+      },
+      "authenticatedReads": {
+        "startedUtc": "2027-01-01T14:19:25.221544+00:00",
+        "checks": [
+          {
+            "check": "Normal provider sign-in and API identity",
+            "role": "community",
+            "status": 200,
+            "passed": true,
+            "clientMs": 1668.568,
+            "failureCategory": null,
+            "privateNoStore": true,
+            "correlation32": true,
+            "expectedIdentity": true
+          },
+          {
+            "check": "Normal provider sign-in and API identity",
+            "role": "professional",
+            "status": 200,
+            "passed": true,
+            "clientMs": 138.493,
+            "failureCategory": null,
+            "privateNoStore": true,
+            "correlation32": true,
+            "expectedIdentity": true
+          },
+          {
+            "check": "Normal provider sign-in and API identity",
+            "role": "haven",
+            "status": 200,
+            "passed": true,
+            "clientMs": 129.544,
+            "failureCategory": null,
+            "privateNoStore": true,
+            "correlation32": true,
+            "expectedIdentity": true
+          },
+          {
+            "check": "API health",
+            "role": null,
+            "status": 200,
+            "passed": true,
+            "clientMs": 2.336,
+            "failureCategory": null,
+            "privateNoStore": true,
+            "correlation32": true
+          },
+          {
+            "check": "Database readiness",
+            "role": null,
+            "status": 200,
+            "passed": true,
+            "clientMs": 104.79,
+            "failureCategory": null,
+            "privateNoStore": true,
+            "correlation32": true
+          },
+          {
+            "check": "TROVE discovery",
+            "role": null,
+            "status": 200,
+            "passed": true,
+            "clientMs": 355.953,
+            "failureCategory": null,
+            "privateNoStore": false,
+            "correlation32": true
+          },
+          {
+            "check": "RELAY discovery",
+            "role": null,
+            "status": 200,
+            "passed": true,
+            "clientMs": 1616.204,
+            "failureCategory": null,
+            "privateNoStore": false,
+            "correlation32": true
+          },
+          {
+            "check": "FORGE discovery analytics",
+            "role": null,
+            "status": 200,
+            "passed": true,
+            "clientMs": 617.586,
+            "failureCategory": null,
+            "privateNoStore": false,
+            "correlation32": true
+          },
+          {
+            "check": "HAVEN resource analytics",
+            "role": null,
+            "status": 200,
+            "passed": true,
+            "clientMs": 594.607,
+            "failureCategory": null,
+            "privateNoStore": false,
+            "correlation32": true
+          },
+          {
+            "check": "TROVE browse analytics",
+            "role": null,
+            "status": 200,
+            "passed": true,
+            "clientMs": 1997.662,
+            "failureCategory": null,
+            "privateNoStore": false,
+            "correlation32": true
+          },
+          {
+            "check": "Shared account read",
+            "role": "community",
+            "status": 200,
+            "passed": true,
+            "clientMs": 285.819,
+            "failureCategory": null,
+            "privateNoStore": true,
+            "correlation32": true
+          },
+          {
+            "check": "Shared account read",
+            "role": "community",
+            "status": 200,
+            "passed": true,
+            "clientMs": 856.409,
+            "failureCategory": null,
+            "privateNoStore": true,
+            "correlation32": true
+          },
+          {
+            "check": "Shared account read",
+            "role": "professional",
+            "status": 200,
+            "passed": true,
+            "clientMs": 213.451,
+            "failureCategory": null,
+            "privateNoStore": true,
+            "correlation32": true
+          },
+          {
+            "check": "Shared account read",
+            "role": "professional",
+            "status": 200,
+            "passed": true,
+            "clientMs": 475.823,
+            "failureCategory": null,
+            "privateNoStore": true,
+            "correlation32": true
+          },
+          {
+            "check": "Shared account read",
+            "role": "haven",
+            "status": 200,
+            "passed": true,
+            "clientMs": 209.448,
+            "failureCategory": null,
+            "privateNoStore": true,
+            "correlation32": true
+          },
+          {
+            "check": "Shared account read",
+            "role": "haven",
+            "status": 200,
+            "passed": true,
+            "clientMs": 556.5,
+            "failureCategory": null,
+            "privateNoStore": true,
+            "correlation32": true
+          },
+          {
+            "check": "TROVE owner intelligence",
+            "role": "community",
+            "status": 200,
+            "passed": true,
+            "clientMs": 1960.344,
+            "failureCategory": null,
+            "privateNoStore": true,
+            "correlation32": true
+          },
+          {
+            "check": "Professional RELAY intelligence",
+            "role": "professional",
+            "status": 200,
+            "passed": true,
+            "clientMs": 1851.328,
+            "failureCategory": null,
+            "privateNoStore": true,
+            "correlation32": true
+          },
+          {
+            "check": "Community RELAY intelligence",
+            "role": "community",
+            "status": 200,
+            "passed": true,
+            "clientMs": 1117.8,
+            "failureCategory": null,
+            "privateNoStore": true,
+            "correlation32": true
+          },
+          {
+            "check": "FORGE publisher intelligence",
+            "role": "community",
+            "status": 200,
+            "passed": true,
+            "clientMs": 1694.53,
+            "failureCategory": null,
+            "privateNoStore": true,
+            "correlation32": true
+          },
+          {
+            "check": "FORGE solver intelligence",
+            "role": "professional",
+            "status": 200,
+            "passed": true,
+            "clientMs": 1578.359,
+            "failureCategory": null,
+            "privateNoStore": true,
+            "correlation32": true
+          },
+          {
+            "check": "HAVEN organization intelligence",
+            "role": "haven",
+            "status": 200,
+            "passed": true,
+            "clientMs": 2832.817,
+            "failureCategory": null,
+            "privateNoStore": true,
+            "correlation32": true
+          },
+          {
+            "check": "HAVEN organization needs",
+            "role": "haven",
+            "status": 200,
+            "passed": true,
+            "clientMs": 856.777,
+            "failureCategory": null,
+            "privateNoStore": true,
+            "correlation32": true
+          },
+          {
+            "check": "HAVEN resource-owner intelligence",
+            "role": "community",
+            "status": 200,
+            "passed": true,
+            "clientMs": 1229.745,
+            "failureCategory": null,
+            "privateNoStore": true,
+            "correlation32": true
+          },
+          {
+            "check": "HAVEN contribution claims",
+            "role": "community",
+            "status": 200,
+            "passed": true,
+            "clientMs": 647.66,
+            "failureCategory": null,
+            "privateNoStore": true,
+            "correlation32": true
+          },
+          {
+            "check": "Organization ownership prerequisite",
+            "role": "haven",
+            "status": 200,
+            "passed": true,
+            "clientMs": 564.482,
+            "failureCategory": null,
+            "privateNoStore": true,
+            "correlation32": true
+          },
+          {
+            "check": "Owned need isolation prerequisites",
+            "role": "haven",
+            "status": 200,
+            "passed": true,
+            "clientMs": 844.8,
+            "failureCategory": null,
+            "privateNoStore": true,
+            "correlation32": true
+          },
+          {
+            "check": "Existing owned need read",
+            "role": "haven",
+            "status": 200,
+            "passed": true,
+            "clientMs": 859.818,
+            "failureCategory": null,
+            "privateNoStore": true,
+            "correlation32": true
+          },
+          {
+            "check": "Foreign account private need denied",
+            "role": "community",
+            "status": 403,
+            "passed": true,
+            "clientMs": 570.354,
+            "failureCategory": null,
+            "privateNoStore": true,
+            "correlation32": true
+          },
+          {
+            "check": "Owned resource isolation prerequisites",
+            "role": "community",
+            "status": 200,
+            "passed": true,
+            "clientMs": 593.947,
+            "failureCategory": null,
+            "privateNoStore": true,
+            "correlation32": true
+          },
+          {
+            "check": "Anonymous protected rejection",
+            "role": null,
+            "status": 401,
+            "passed": true,
+            "clientMs": 5.931,
+            "failureCategory": null,
+            "privateNoStore": true,
+            "correlation32": true
+          },
+          {
+            "check": "Anonymous protected rejection",
+            "role": null,
+            "status": 401,
+            "passed": true,
+            "clientMs": 4.976,
+            "failureCategory": null,
+            "privateNoStore": true,
+            "correlation32": true
+          },
+          {
+            "check": "Anonymous protected rejection",
+            "role": null,
+            "status": 401,
+            "passed": true,
+            "clientMs": 4.582,
+            "failureCategory": null,
+            "privateNoStore": true,
+            "correlation32": true
+          },
+          {
+            "check": "Anonymous protected rejection",
+            "role": null,
+            "status": 401,
+            "passed": true,
+            "clientMs": 2.018,
+            "failureCategory": null,
+            "privateNoStore": true,
+            "correlation32": true
+          },
+          {
+            "check": "Anonymous protected rejection",
+            "role": null,
+            "status": 401,
+            "passed": true,
+            "clientMs": 2.486,
+            "failureCategory": null,
+            "privateNoStore": true,
+            "correlation32": true
+          },
+          {
+            "check": "No public metrics endpoint",
+            "role": null,
+            "status": 404,
+            "passed": true,
+            "clientMs": 22.656,
+            "failureCategory": null,
+            "privateNoStore": false,
+            "correlation32": true
+          }
+        ],
+        "matchingSamples": [],
+        "businessWrites": 0,
+        "finishedUtc": "2027-01-01T14:19:58.716622+00:00"
+      },
+      "previousSameSourceEvidence": "Config11full local builds/tests plus Config11A435Python tests/7backend projects; no repeated expensive suites",
+      "localLedger": {
+        "assignment_points": 96,
+        "assignment_status_counts": {
+          "COMPLETE AND VERIFIED": 23,
+          "PARTIALLY IMPLEMENTED": 71,
+          "BLOCKED \u2014 APPROVAL REQUIRED": 1,
+          "BLOCKED \u2014 EXTERNAL DEPENDENCY": 1
+        },
+        "security_controls": 247,
+        "security_status_counts": {
+          "PARTIALLY IMPLEMENTED": 174,
+          "COMPLETE AND VERIFIED": 6,
+          "NOT APPLICABLE \u2014 JUSTIFIED": 31,
+          "BLOCKED \u2014 EXTERNAL DEPENDENCY": 31,
+          "BLOCKED \u2014 APPROVAL REQUIRED": 4,
+          "IMPLEMENTED BUT UNVERIFIED": 1
+        },
+        "security_section_counts": {
+          "1. SECURE DEVELOPMENT & CODE HYGIENE": {
+            "PARTIALLY IMPLEMENTED": 9,
+            "COMPLETE AND VERIFIED": 1
+          },
+          "2. INJECTION & INPUT SECURITY": {
+            "PARTIALLY IMPLEMENTED": 15,
+            "NOT APPLICABLE \u2014 JUSTIFIED": 3
+          },
+          "3. AUTHENTICATION & IDENTITY SECURITY": {
+            "PARTIALLY IMPLEMENTED": 20,
+            "COMPLETE AND VERIFIED": 1
+          },
+          "4. AUTHORIZATION & ACCESS CONTROL": {
+            "PARTIALLY IMPLEMENTED": 12
+          },
+          "5. API & BACKEND SECURITY": {
+            "PARTIALLY IMPLEMENTED": 16
+          },
+          "6. DATABASE & DATA SECURITY": {
+            "PARTIALLY IMPLEMENTED": 14,
+            "BLOCKED \u2014 EXTERNAL DEPENDENCY": 2,
+            "BLOCKED \u2014 APPROVAL REQUIRED": 1
+          },
+          "7. FILE UPLOAD SECURITY": {
+            "PARTIALLY IMPLEMENTED": 9
+          },
+          "8. FRONTEND SECURITY": {
+            "PARTIALLY IMPLEMENTED": 8,
+            "COMPLETE AND VERIFIED": 1
+          },
+          "9. SECRETS & ENVIRONMENT VARIABLES": {
+            "PARTIALLY IMPLEMENTED": 9
+          },
+          "10. AI FEATURE SECURITY": {
+            "COMPLETE AND VERIFIED": 1,
+            "NOT APPLICABLE \u2014 JUSTIFIED": 14
+          },
+          "11. ABUSE PROTECTION & DoS PREVENTION": {
+            "COMPLETE AND VERIFIED": 1,
+            "PARTIALLY IMPLEMENTED": 10,
+            "BLOCKED \u2014 EXTERNAL DEPENDENCY": 1
+          },
+          "12. SECURE DEPLOYMENT & PRODUCTION CONFIGURATION": {
+            "BLOCKED \u2014 EXTERNAL DEPENDENCY": 13,
+            "BLOCKED \u2014 APPROVAL REQUIRED": 1,
+            "PARTIALLY IMPLEMENTED": 1
+          },
+          "13. AI & MACHINE LEARNING SECURITY": {
+            "NOT APPLICABLE \u2014 JUSTIFIED": 14
+          },
+          "14. LOGGING, MONITORING & INCIDENT DETECTION": {
+            "PARTIALLY IMPLEMENTED": 13,
+            "COMPLETE AND VERIFIED": 1,
+            "BLOCKED \u2014 EXTERNAL DEPENDENCY": 1
+          },
+          "15. DEPENDENCY & SOFTWARE SUPPLY CHAIN SECURITY": {
+            "PARTIALLY IMPLEMENTED": 11,
+            "BLOCKED \u2014 EXTERNAL DEPENDENCY": 1
+          },
+          "16. SECURE DEPLOYMENT & PRODUCTION CONFIGURATION": {
+            "BLOCKED \u2014 EXTERNAL DEPENDENCY": 12,
+            "BLOCKED \u2014 APPROVAL REQUIRED": 1,
+            "PARTIALLY IMPLEMENTED": 1,
+            "IMPLEMENTED BUT UNVERIFIED": 1
+          },
+          "17. PRIVACY & PERSONAL DATA PROTECTION": {
+            "PARTIALLY IMPLEMENTED": 10
+          },
+          "18. SECURITY TESTING & FINAL AUDIT": {
+            "PARTIALLY IMPLEMENTED": 16,
+            "BLOCKED \u2014 APPROVAL REQUIRED": 1,
+            "BLOCKED \u2014 EXTERNAL DEPENDENCY": 1
+          }
+        },
+        "verification": "All original96 requirement bodies and all247 Word control bodies match exactly. Counts/evidence fields structurally reconciled; this does not prove implementation claims."
+      },
+      "remoteMainLedger": {
+        "assignment_points": 96,
+        "assignment_status_counts": {
+          "COMPLETE AND VERIFIED": 23,
+          "PARTIALLY IMPLEMENTED": 71,
+          "BLOCKED \u2014 APPROVAL REQUIRED": 1,
+          "BLOCKED \u2014 EXTERNAL DEPENDENCY": 1
+        },
+        "security_controls": 247,
+        "security_status_counts": {
+          "PARTIALLY IMPLEMENTED": 174,
+          "COMPLETE AND VERIFIED": 5,
+          "NOT APPLICABLE \u2014 JUSTIFIED": 31,
+          "BLOCKED \u2014 EXTERNAL DEPENDENCY": 31,
+          "BLOCKED \u2014 APPROVAL REQUIRED": 4,
+          "IMPLEMENTED BUT UNVERIFIED": 2
+        },
+        "security_section_counts": {
+          "1. SECURE DEVELOPMENT & CODE HYGIENE": {
+            "PARTIALLY IMPLEMENTED": 9,
+            "COMPLETE AND VERIFIED": 1
+          },
+          "2. INJECTION & INPUT SECURITY": {
+            "PARTIALLY IMPLEMENTED": 15,
+            "NOT APPLICABLE \u2014 JUSTIFIED": 3
+          },
+          "3. AUTHENTICATION & IDENTITY SECURITY": {
+            "PARTIALLY IMPLEMENTED": 20,
+            "COMPLETE AND VERIFIED": 1
+          },
+          "4. AUTHORIZATION & ACCESS CONTROL": {
+            "PARTIALLY IMPLEMENTED": 12
+          },
+          "5. API & BACKEND SECURITY": {
+            "PARTIALLY IMPLEMENTED": 16
+          },
+          "6. DATABASE & DATA SECURITY": {
+            "PARTIALLY IMPLEMENTED": 14,
+            "BLOCKED \u2014 EXTERNAL DEPENDENCY": 2,
+            "BLOCKED \u2014 APPROVAL REQUIRED": 1
+          },
+          "7. FILE UPLOAD SECURITY": {
+            "PARTIALLY IMPLEMENTED": 9
+          },
+          "8. FRONTEND SECURITY": {
+            "PARTIALLY IMPLEMENTED": 8,
+            "COMPLETE AND VERIFIED": 1
+          },
+          "9. SECRETS & ENVIRONMENT VARIABLES": {
+            "PARTIALLY IMPLEMENTED": 9
+          },
+          "10. AI FEATURE SECURITY": {
+            "IMPLEMENTED BUT UNVERIFIED": 1,
+            "NOT APPLICABLE \u2014 JUSTIFIED": 14
+          },
+          "11. ABUSE PROTECTION & DoS PREVENTION": {
+            "COMPLETE AND VERIFIED": 1,
+            "PARTIALLY IMPLEMENTED": 10,
+            "BLOCKED \u2014 EXTERNAL DEPENDENCY": 1
+          },
+          "12. SECURE DEPLOYMENT & PRODUCTION CONFIGURATION": {
+            "BLOCKED \u2014 EXTERNAL DEPENDENCY": 13,
+            "BLOCKED \u2014 APPROVAL REQUIRED": 1,
+            "PARTIALLY IMPLEMENTED": 1
+          },
+          "13. AI & MACHINE LEARNING SECURITY": {
+            "NOT APPLICABLE \u2014 JUSTIFIED": 14
+          },
+          "14. LOGGING, MONITORING & INCIDENT DETECTION": {
+            "PARTIALLY IMPLEMENTED": 13,
+            "COMPLETE AND VERIFIED": 1,
+            "BLOCKED \u2014 EXTERNAL DEPENDENCY": 1
+          },
+          "15. DEPENDENCY & SOFTWARE SUPPLY CHAIN SECURITY": {
+            "PARTIALLY IMPLEMENTED": 11,
+            "BLOCKED \u2014 EXTERNAL DEPENDENCY": 1
+          },
+          "16. SECURE DEPLOYMENT & PRODUCTION CONFIGURATION": {
+            "BLOCKED \u2014 EXTERNAL DEPENDENCY": 12,
+            "BLOCKED \u2014 APPROVAL REQUIRED": 1,
+            "PARTIALLY IMPLEMENTED": 1,
+            "IMPLEMENTED BUT UNVERIFIED": 1
+          },
+          "17. PRIVACY & PERSONAL DATA PROTECTION": {
+            "PARTIALLY IMPLEMENTED": 10
+          },
+          "18. SECURITY TESTING & FINAL AUDIT": {
+            "PARTIALLY IMPLEMENTED": 16,
+            "BLOCKED \u2014 APPROVAL REQUIRED": 1,
+            "BLOCKED \u2014 EXTERNAL DEPENDENCY": 1
+          }
+        },
+        "verification": "All original96 requirement bodies and all247 Word control bodies match exactly. Counts/evidence fields structurally reconciled; this does not prove implementation claims."
+      },
+      "sourceHashes": {
+        "apps/api/Program.cs": "234c3753e012cd89b6bd5a81ead3c5d954cd9bcf395a9a6d32664f799f3b831f",
+        "apps/api/HavenMatchingService.cs": "80defd953c4d355d247c834136d6f391ce963e7ea16257e9fe3c6c41326f8554",
+        ".github/workflows/security-verification.yml": "b7923edba33a2cd0433f7fb27f6886a7b2a1ba7208e243c2d031f6fdd9785024",
+        "apps/web/package-lock.json": "0a67c3f09bd94611f3b08e2b29e5762fb1e9964a0285cfddf86da43cbd620c47",
+        "services/analytics/requirements.txt": "7c7ba74e1d28cfc69f1399b39cbb7270933136108e99fa7970a65ba0c3f236e7"
+      },
+      "secretPatternGuard": {
+        "reviewed_text_files": 1738,
+        "findings": [],
+        "limitation": "Pattern guard only; no values printed. Does not certify history, arbitrary passwords, provider logs, or all secret formats."
+      },
+      "whitespace": "PASS git diff --check; line-ending normalization notices only",
+      "conflictMarkers": "None found in apps/services/tests/scripts/docs/AGENTS/workflow scan excluding generated dependencies/build outputs",
+      "applicationSourceEdits": false
+    },
+    "resourceDeferral": {
+      "source": "Earlier lead-accepted resource assessment; not repeated",
+      "stoppedAvailableGiB": [
+        1.5874,
+        1.6024,
+        1.6211,
+        1.6771,
+        1.7083,
+        1.7731,
+        1.7899
+      ],
+      "usablePhysicalGiB": 7.883,
+      "recommendedInitialHeadroomGiB": "3\u20133.25",
+      "diskFreeGiBAtAssessment": 174.56,
+      "installation": "DEFERRED"
+    },
+    "releaseGates": {
+      "repositoryIntegration": "PARTIAL:all58PRsmerged; semantic/document losses need lead-prepared reconciliation; audit fails",
+      "academicDemonstration": "CONDITIONAL_LOCAL_READY; source-backed scope, approved credentials and external services required",
+      "production": "NOT_READY",
+      "configuration12": "PARTIAL_NOT_CLOSED",
+      "programmeClosure": "Requires repaired actual main regression/CI acceptance, authoritative migration reconciliation and explicit resolution/deferral of remaining gates"
+    },
+    "restrictions": {
+      "migrations": 0,
+      "hostedSettings": 0,
+      "schemaOrRoleChanges": 0,
+      "manualRefreshPosts": 0,
+      "payments": 0,
+      "installs": 0,
+      "deployments": 0,
+      "poolMaximum": 4,
+      "freshnessSeconds": 120,
+      "servicesRestarted": false,
+      "postgresTransactionalEquivalence": "Unverified/deferred",
+      "operationalBackup": "Deferred"
+    },
+    "finalHealth": {
+      "MeasuredUtc": "2027-01-01T14:30:36.0695630Z",
+      "Checks": [
+        {
+          "Url": "http://localhost:3000",
+          "Status": 200,
+          "ElapsedMs": 375.3718
+        },
+        {
+          "Url": "http://localhost:5000/health",
+          "Status": 200,
+          "ElapsedMs": 19.0562
+        },
+        {
+          "Url": "http://localhost:5000/health/db",
+          "Status": 200,
+          "ElapsedMs": 210.56140000000002
+        },
+        {
+          "Url": "http://localhost:8000/health",
+          "Status": 200,
+          "ElapsedMs": 2088.5615000000003
+        }
+      ],
+      "Listeners": [
+        {
+          "LocalPort": 5000,
+          "OwningProcess": 23128
+        },
+        {
+          "LocalPort": 3000,
+          "OwningProcess": 23940
+        },
+        {
+          "LocalPort": 8000,
+          "OwningProcess": 3540
+        },
+        {
+          "LocalPort": 5000,
+          "OwningProcess": 23128
+        }
+      ],
+      "ProcessObservations": [
+        {
+          "ProcessId": 3540,
+          "Name": "python",
+          "WorkingSetBytes": 40710144,
+          "CumulativeCpuSeconds": 12.640625
+        },
+        {
+          "ProcessId": 23128,
+          "Name": "Conflumix.Api",
+          "WorkingSetBytes": 188182528,
+          "CumulativeCpuSeconds": 51.9375
+        },
+        {
+          "ProcessId": 23940,
+          "Name": "node",
+          "WorkingSetBytes": 113508352,
+          "CumulativeCpuSeconds": 22.65625
+        }
+      ]
+    },
+    "manualStagingPaths": [
+      "AGENTS.md",
+      "docs/CONFLUMIX_SECURITY.md",
+      "docs/DEVELOPMENT.md",
+      "docs/backend-flow.md",
+      "docs/database/DATABASE_ARCHITECTURE.md",
+      "docs/database/MIGRATION_PLAN.md",
+      "docs/frontend-flow.md",
+      "docs/security/FINAL_SECURITY_VERIFICATION.md",
+      "docs/security/SECURITY_IMPLEMENTATION_TRACKER.md",
+      "docs/structure.md",
+      "docs/testing/NON_FUNCTIONAL_96_POINT_ACCEPTANCE_LEDGER.md",
+      "docs/testing/NON_FUNCTIONAL_LEAD_ACTIONS.md",
+      "docs/testing/NON_FUNCTIONAL_PENDING_APPROVALS.md",
+      "docs/testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md",
+      "docs/testing/evidence/CONFIGURATION_11_INTEGRATED_ACCEPTANCE.json",
+      "workflow.md"
+    ]
   }
 }

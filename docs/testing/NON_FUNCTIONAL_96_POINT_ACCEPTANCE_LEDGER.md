@@ -6949,3 +6949,11 @@ All96 IDs were reassessed against their original clauses and accumulated Configu
 | 96 | PARTIALLY IMPLEMENTED | integrated |
 
 Reproducible commands, exact failures, marketplace coverage, manual gates and the separate247-control transition are recorded in [the integrated handover](NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md#configuration11-integrated-acceptance--1-january-2027). Original requirements, subrequirement IDs and historical results are unchanged.
+
+## Configuration12 preservation checkpoint — 1 January2027
+
+All96original requirement bodies remain exact and totals23complete/71partial/
+2blocked remain unchanged. Live main retains these classifications but lost the
+Configuration11evidence appendix; recover it through the lead-prepared integration
+procedure. No new whole-point acceptance is inferred from58merged PRs or passing
+builds. See the existing non-functional handover's Configuration12section.

@@ -808,3 +808,11 @@ Resolved 27 conflicted files / 51 hunks against both branches and ancestor; pres
 ### Configuration10 — 31 December 2026
 
 API request references now flow to analytics with caller-provided scope/reference headers removed; the console formatter withholds raw framework/exception state, while matching outcomes retain confirmed-commit semantics and the existing evaluator contract. [Operational contracts and limitations](security/MONITORING_BACKUP_AND_RETENTION.md#configuration10--31-december-2026).
+
+### Configuration12 source binding — 1 January2027
+
+Backend business flows/UI/formulas were not changed. Live main61b1708d has the same
+marketplace/auth/analytics blobs as local8c50174 except the documented API worker/
+startup observations and generated Next types; accepted documentation was partly
+lost during prior integration. Exact source/CI tree proof and lead-prepared recovery:
+[Configuration12 final integration/release gates](testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md#configuration12--final-integration-and-release-gates--1-january-2027). Do not interpret healthy routes as full workflow/production acceptance.

@@ -1,5 +1,7 @@
 # Conflumix Security
 
+> **Configuration12 release gate,1January2027:** Accepted/local96=23/71/2;247=6/1/174/35/31. Live main currently has stale5/2matrix status and lost accepted observability/evidence. No global control activation or comprehensive compliance is certified. [Configuration12 final integration/release gates](testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md#configuration12--final-integration-and-release-gates--1-january-2027).
+
 ## BE-DON-01 security implementation (2026-12-18)
 
 Applied migration `20261218054915` adds private owner-RLS profile/document tables, creator-composite FK and narrowly scoped runtime operations, with no browser grants or organization-bucket policies. Real tests passed cross-account file read/removal denial, private bytes/no-store/nosniff, direct Storage denial, stale-write/concurrent-create controls, suspension restrictions and eight restricted-login RLS/constraint assertions. All temporary rows/files were removed. Existing three unrelated security-advisor findings remain outside this group. [Evidence](database/BE_DON_01_VERIFICATION.md).
