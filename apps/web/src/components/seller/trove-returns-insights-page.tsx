@@ -45,7 +45,7 @@ export function TroveReturnsInsightsPage(){
       <section className="returns-panel"><p className="section-kicker">Category pattern</p><h2>Category × reason frequency</h2>
         {categories.length?<div className="return-heatmap"><table><thead><tr><th>Category</th>{heatReasons.map(value=><th key={value}>{label(value)}</th>)}</tr></thead><tbody>
           {categories.map(category=><tr key={category}><th>{category}</th>{heatReasons.map(value=>{const count=data.categoryReason.find(item=>item.category===category&&item.reason===value)?.count??0;
-            return <td key={value} style={{backgroundColor:`rgba(11,93,99,${count/maxHeat*.5})`}}>{count}</td>})}</tr>)}</tbody></table></div>:<p>No category and reason observations. The chart will populate after supported requests are recorded.</p>}
+            return <td key={value} style={{backgroundColor:`var(--heat-${1+Math.min(4,Math.floor(count/maxHeat*4))})`}}><span className="heatmap-value">{count}</span></td>})}</tr>)}</tbody></table></div>:<p>No category and reason observations. The chart will populate after supported requests are recorded.</p>}
         <p className="insight-note">Cell values are request counts. Colour intensity is relative to the largest observed cell.</p></section>
       <section className="returns-panel"><p className="section-kicker">Time evidence</p><h2>Monthly request activity</h2>
         <div className="return-line" role="img" aria-label={trend.length?"Monthly return request counts":"Monthly return chart with no observations"}>

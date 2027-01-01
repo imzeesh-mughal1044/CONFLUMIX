@@ -15,12 +15,12 @@
 .haven-organization-analytics>.haven-panel p{font-size:14px;line-height:1.7;color:var(--text-secondary)}
 .haven-organization-analytics>.haven-panel h3:not(:first-child){margin-top:20px}
 .haven-analytics-methodology{max-width:100%;min-width:0;border:1px solid var(--border);border-radius:12px;background:var(--surface);padding:4px 20px}
-.haven-analytics-methodology>summary{color:var(--brand);font-size:14px;font-weight:600;line-height:1.5;min-height:44px;cursor:pointer;padding-block:12px}
+.haven-analytics-methodology>summary{color:var(--text-link);font-size:14px;font-weight:600;line-height:1.5;min-height:44px;cursor:pointer;padding-block:12px}
 .haven-analytics-methodology dl{display:grid;gap:0;margin:0}
 .haven-analytics-methodology dl>div{display:grid;grid-template-columns:minmax(120px,170px) minmax(0,1fr);gap:12px 24px;padding-block:16px;border-top:1px solid var(--border)}
 .haven-main .haven-analytics-methodology dt{font-size:13px;font-weight:600;line-height:1.65}
 .haven-main .haven-analytics-methodology dd{font-size:13px;line-height:1.75;color:var(--text-secondary);margin:0;min-width:0;white-space:normal;overflow-wrap:anywhere}
 .haven-analytics-quality{list-style:none;padding:16px 0;margin:0;border-top:1px solid var(--border);display:flex;flex-wrap:wrap;gap:8px}
-.haven-analytics-quality li{font-size:12px;line-height:1.6;padding:6px 10px;border-radius:7px;background:var(--page-bg,#F3F6F6);color:var(--text-secondary);overflow-wrap:anywhere}
-.haven-analytics-methodology>summary:focus-visible,.haven-organization-analytics .haven-overflow:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+.haven-analytics-quality li{font-size:12px;line-height:1.6;padding:6px 10px;border-radius:7px;background:var(--page,var(--surface));color:var(--text-secondary);overflow-wrap:anywhere}
+.haven-analytics-methodology>summary:focus-visible,.haven-organization-analytics .haven-overflow:focus-visible{outline:3px solid var(--focus-ring);outline-offset:3px}
 @media(max-width:700px){.haven-organization-analytics .haven-charts{grid-template-columns:minmax(0,1fr)}.haven-analytics-methodology{padding-inline:16px}.haven-analytics-methodology dl>div{grid-template-columns:minmax(0,1fr);gap:6px}.haven-organization-analytics .haven-analytics-heading h2{font-size:20px}}

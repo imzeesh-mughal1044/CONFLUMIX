@@ -1,0 +1,346 @@
+{
+  "measured": [
+    {
+      "theme": "light",
+      "foreground": "--text",
+      "background": "--surface",
+      "ratio": 16.718,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "--text-secondary",
+      "background": "--surface",
+      "ratio": 6.304,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "--text",
+      "background": "--surface-elevated",
+      "ratio": 16.718,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "--primary-fg",
+      "background": "--primary",
+      "ratio": 7.608,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "--primary-fg",
+      "background": "--primary-hover",
+      "ratio": 10.272,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "--primary-fg",
+      "background": "--primary-pressed",
+      "ratio": 12.481,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "--primary-soft-fg",
+      "background": "--primary-soft-bg",
+      "ratio": 6.505,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "--accent-fg",
+      "background": "--accent",
+      "ratio": 5.884,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "--accent-fg",
+      "background": "--accent-hover",
+      "ratio": 4.736,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "--rating-filled",
+      "background": "--surface",
+      "ratio": 3.807,
+      "minimum": 3
+    },
+    {
+      "theme": "light",
+      "foreground": "--rating-empty",
+      "background": "--surface",
+      "ratio": 4.104,
+      "minimum": 3
+    },
+    {
+      "theme": "light",
+      "foreground": "--rating-hover",
+      "background": "--surface",
+      "ratio": 5.317,
+      "minimum": 3
+    },
+    {
+      "theme": "light",
+      "foreground": "--success",
+      "background": "--success-bg",
+      "ratio": 4.676,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "--success-solid-fg",
+      "background": "--success-solid",
+      "ratio": 5.259,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "--warning",
+      "background": "--warning-bg",
+      "ratio": 6.201,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "--warning-solid-fg",
+      "background": "--warning-solid",
+      "ratio": 6.795,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "--error",
+      "background": "--error-bg",
+      "ratio": 5.764,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "--error-solid-fg",
+      "background": "--error-solid",
+      "ratio": 6.574,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "--info",
+      "background": "--info-bg",
+      "ratio": 5.367,
+      "minimum": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "--info-solid-fg",
+      "background": "--info-solid",
+      "ratio": 6.018,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "--text",
+      "background": "--surface",
+      "ratio": 14.829,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "--text-secondary",
+      "background": "--surface",
+      "ratio": 9.305,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "--text",
+      "background": "--surface-elevated",
+      "ratio": 11.984,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "--primary-fg",
+      "background": "--primary",
+      "ratio": 8.694,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "--primary-fg",
+      "background": "--primary-hover",
+      "ratio": 10.656,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "--primary-fg",
+      "background": "--primary-pressed",
+      "ratio": 6.794,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "--primary-soft-fg",
+      "background": "--primary-soft-bg",
+      "ratio": 6.919,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "--accent-fg",
+      "background": "--accent",
+      "ratio": 5.884,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "--accent-fg",
+      "background": "--accent-hover",
+      "ratio": 7.137,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "--rating-filled",
+      "background": "--surface",
+      "ratio": 10.312,
+      "minimum": 3
+    },
+    {
+      "theme": "dark",
+      "foreground": "--rating-empty",
+      "background": "--surface",
+      "ratio": 6.457,
+      "minimum": 3
+    },
+    {
+      "theme": "dark",
+      "foreground": "--rating-hover",
+      "background": "--surface",
+      "ratio": 11.744,
+      "minimum": 3
+    },
+    {
+      "theme": "dark",
+      "foreground": "--success",
+      "background": "--success-bg",
+      "ratio": 7.402,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "--success-solid-fg",
+      "background": "--success-solid",
+      "ratio": 9.323,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "--warning",
+      "background": "--warning-bg",
+      "ratio": 8.529,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "--warning-solid-fg",
+      "background": "--warning-solid",
+      "ratio": 10.59,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "--error",
+      "background": "--error-bg",
+      "ratio": 6.975,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "--error-solid-fg",
+      "background": "--error-solid",
+      "ratio": 6.423,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "--info",
+      "background": "--info-bg",
+      "ratio": 7.779,
+      "minimum": 4.5
+    },
+    {
+      "theme": "dark",
+      "foreground": "--info-solid-fg",
+      "background": "--info-solid",
+      "ratio": 9.406,
+      "minimum": 4.5
+    }
+  ],
+  "limitations": [
+    {
+      "theme": "light",
+      "foreground": "#718083",
+      "background": "#FFFFFF",
+      "foregroundToken": "--text-muted",
+      "backgroundToken": "--surface",
+      "ratio": 4.104,
+      "required": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "#718083",
+      "background": "#FFFFFF",
+      "foregroundToken": "--text-placeholder",
+      "backgroundToken": "--input-bg",
+      "ratio": 4.104,
+      "required": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "#8DA6A8",
+      "background": "#FFFFFF",
+      "foregroundToken": "--border-interactive",
+      "backgroundToken": "--input-bg",
+      "ratio": 2.576,
+      "required": 3
+    },
+    {
+      "theme": "light",
+      "foreground": "#14201F",
+      "background": "#CC4D19",
+      "foregroundToken": "--accent-fg",
+      "backgroundToken": "--accent-pressed",
+      "ratio": 3.696,
+      "required": 4.5
+    },
+    {
+      "theme": "light",
+      "foreground": "#FF6B2C",
+      "background": "#FFFFFF",
+      "foregroundToken": "--chart-2",
+      "backgroundToken": "--chart-bg",
+      "ratio": 2.841,
+      "required": 3
+    },
+    {
+      "theme": "light",
+      "foreground": "#C9A227",
+      "background": "#FFFFFF",
+      "foregroundToken": "--chart-5",
+      "backgroundToken": "--chart-bg",
+      "ratio": 2.419,
+      "required": 3
+    }
+  ],
+  "resolutions": {
+    "Light muted/placeholder normal text": "Use existing --text-secondary through --metadata-text and --control-placeholder.",
+    "Light essential control border": "Use existing --primary through --control-border; decorative borders remain prescribed.",
+    "Light accent pressed foreground": "Use existing --text-on-dark through --accent-pressed-fg; immutable accent and semantic palette remain unchanged.",
+    "Light orange/gold chart lines": "Use existing --text-accent / --rating-filled through --chart-line-2 / --chart-line-5; filled marks retain exact series colors with a compliant outline."
+  }
+}

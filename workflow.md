@@ -1245,3 +1245,13 @@ Both branch histories are preserved above. Later applied-migration evidence supe
 ## Final shared-platform demonstration checkpoint — 2026-12-21
 
 Final stabilization: source/API/web build and203 Python tests pass;64 restricted checks,58 authenticated read assertions,7 variant/cart assertions,9 permanent-image reads,15 startup assertions,31 typed-control checks and7 profile-reader checks recorded.20 primary records curated (16 reused/four new),six licensed covers uploaded, twelve explicit demo locations selected; all genuine/history records preserved. Shared profile/temporary-fixture and owner-only acceptance remain gates. No Git write, migration, import, lifecycle activation, deployment or genuine payment. [Evidence](docs/testing/FINAL_SHARED_PLATFORM_ACCEPTANCE.md).
+
+
+## Shared appearance and FORGE ratings — 2026-12-25
+
+Shared appearance and FORGE graphical ratings implemented in the working tree. Guest storage, account API extension, role-specific overview, light-preserving tokens, UX brief and controlled tests are implemented. Appearance migration requires lead approval; .NET SDK and browser environment block full acceptance. No Git write or database mutation. [Implementation, tests and approval limits](docs/testing/SHARED_APPEARANCE_FORGE_RATINGS.md).
+
+
+## CONFLUMIX Deep Teal Graphite — 2026-12-26
+
+Official dual-theme revision updates UX dictionary before runtime implementation, separates ten immutable brand values from 106 exact Light/Dark semantic pairs, migrates source colors, and inventories all 159 routes/seven widths. No Git write/database migration. Browser bootstrap is unavailable; readiness is limited to source and executed automated checks. [Report and verification limits](docs/testing/DEEP_TEAL_GRAPHITE_HANDOVER.md).

@@ -1,0 +1,171 @@
+{
+  "scope": "Direct authored background/text declaration pairs, not computed browser inheritance. Disabled/decorative previews excluded. Existing semantic foregrounds selected only when compliant in both themes.",
+  "checked": 503,
+  "corrections": [
+    {
+      "file": "apps\\web\\src\\app\\public.css",
+      "selector": ".button--light",
+      "background": "surface-elevated",
+      "previousForeground": "primary-fg",
+      "previousRatios": [
+        1,
+        1.379
+      ],
+      "foreground": "primary-soft-fg"
+    },
+    {
+      "file": "apps\\web\\src\\app\\public.css",
+      "selector": ".button--light:hover",
+      "background": "surface-elevated",
+      "previousForeground": "primary-fg",
+      "previousRatios": [
+        1,
+        1.379
+      ],
+      "foreground": "primary-soft-fg"
+    },
+    {
+      "file": "apps\\web\\src\\app\\public.css",
+      "selector": ".local-intro select",
+      "background": "input-bg",
+      "previousForeground": "primary-fg",
+      "previousRatios": [
+        1,
+        1.045
+      ],
+      "foreground": "primary-soft-fg"
+    },
+    {
+      "file": "apps\\web\\src\\app\\public.css",
+      "selector": ".promotion-controls > button",
+      "background": "surface",
+      "previousForeground": "primary-fg",
+      "previousRatios": [
+        1,
+        1.114
+      ],
+      "foreground": "primary-soft-fg"
+    },
+    {
+      "file": "apps\\web\\src\\app\\public.css",
+      "selector": ".product-toast",
+      "background": "surface",
+      "previousForeground": "primary-fg",
+      "previousRatios": [
+        1,
+        1.114
+      ],
+      "foreground": "primary-soft-fg"
+    },
+    {
+      "file": "apps\\web\\src\\app\\public.css",
+      "selector": ".product-gallery__main > span",
+      "background": "surface",
+      "previousForeground": "primary-fg",
+      "previousRatios": [
+        1,
+        1.114
+      ],
+      "foreground": "primary-soft-fg"
+    },
+    {
+      "file": "apps\\web\\src\\app\\public.css",
+      "selector": ".image-viewer > button",
+      "background": "media-placeholder",
+      "previousForeground": "primary-fg",
+      "previousRatios": [
+        1.153,
+        1.239
+      ],
+      "foreground": "primary-soft-fg"
+    },
+    {
+      "file": "apps\\web\\src\\app\\public.css",
+      "selector": ".image-drag-handle",
+      "background": "media-placeholder",
+      "previousForeground": "primary-fg",
+      "previousRatios": [
+        1.153,
+        1.239
+      ],
+      "foreground": "primary-soft-fg"
+    },
+    {
+      "file": "apps\\web\\src\\app\\public.css",
+      "selector": ".import-quality-heatmap td.is-missing",
+      "background": "surface",
+      "previousForeground": "primary-fg",
+      "previousRatios": [
+        1,
+        1.114
+      ],
+      "foreground": "primary-soft-fg"
+    },
+    {
+      "file": "apps\\web\\src\\app\\public.css",
+      "selector": ".product-gallery__count",
+      "background": "surface",
+      "previousForeground": "primary-fg",
+      "previousRatios": [
+        1,
+        1.114
+      ],
+      "foreground": "primary-soft-fg"
+    },
+    {
+      "file": "apps\\web\\src\\app\\public.css",
+      "selector": ".seller-sidebar__badge",
+      "background": "surface",
+      "previousForeground": "primary-fg",
+      "previousRatios": [
+        1,
+        1.114
+      ],
+      "foreground": "primary-soft-fg"
+    },
+    {
+      "file": "apps\\web\\src\\app\\public.css",
+      "selector": ".management-sections button.is-active span",
+      "background": "surface-elevated",
+      "previousForeground": "primary-fg",
+      "previousRatios": [
+        1,
+        1.379
+      ],
+      "foreground": "primary-soft-fg"
+    },
+    {
+      "file": "apps\\web\\src\\app\\public.css",
+      "selector": ".reuse-media-cover",
+      "background": "media-placeholder",
+      "previousForeground": "primary-fg",
+      "previousRatios": [
+        1.153,
+        1.239
+      ],
+      "foreground": "primary-soft-fg"
+    },
+    {
+      "file": "apps\\web\\src\\app\\public.css",
+      "selector": ".reuse-gallery__expand>span",
+      "background": "surface",
+      "previousForeground": "primary-fg",
+      "previousRatios": [
+        1,
+        1.114
+      ],
+      "foreground": "primary-soft-fg"
+    },
+    {
+      "file": "apps\\web\\src\\components\\donations\\haven-need-polish.css",
+      "selector": ".haven-need-upload input::file-selector-button",
+      "background": "input-bg",
+      "previousForeground": "primary-fg",
+      "previousRatios": [
+        1,
+        1.045
+      ],
+      "foreground": "primary-soft-fg"
+    }
+  ]
+}

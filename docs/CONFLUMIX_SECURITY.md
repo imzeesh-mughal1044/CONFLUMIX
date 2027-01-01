@@ -1954,3 +1954,13 @@ not falsely claimed as already constrained dropdowns. No readiness claim.
 ## Final shared-platform demonstration checkpoint — 2026-12-21
 
 Fresh restricted64/read58/cart7/media9 checks pass for the documented subset. Private product bucket remains non-public; nine primary image references work. Automatic review blocked temporary profile/cleanup mutation acceptance; organization-owner authentication and full write/security acceptance remain pending. Known Next.js advisory and undeployed private-analytics hosting are deployment gates. No privilege/RLS/TLS relaxation. [Evidence](testing/FINAL_SHARED_PLATFORM_ACCEPTANCE.md).
+
+
+## Shared appearance and FORGE ratings — 2026-12-25
+
+Appearance uses the existing authenticated account identity/rate-limit boundary, enum validation and parameterized account-scoped SQL. Guest cookie stores only an enum. Account/guest isolation and stale responses have controlled tests. No database grants, RLS, lifecycle activation or review-record mutations occurred; hosted schema/runtime validation and browser acceptance remain pending. [Implementation, tests and approval limits](testing/SHARED_APPEARANCE_FORGE_RATINGS.md).
+
+
+## CONFLUMIX Deep Teal Graphite — 2026-12-26
+
+No schema/grant/RLS/lifecycle/payment operation was changed or activated. The existing appearance migration proposal remains unapplied. Cross-tab messages carry only a generic appearance invalidation, never user IDs/tokens. Source palette/contrast and regression checks do not establish browser/session security acceptance. [Report and verification limits](testing/DEEP_TEAL_GRAPHITE_HANDOVER.md).

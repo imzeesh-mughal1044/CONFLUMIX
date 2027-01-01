@@ -722,3 +722,13 @@ not falsely claimed as already constrained dropdowns. No readiness claim.
 ## Final shared-platform demonstration checkpoint — 2026-12-21
 
 Public-profile geographic IDs resolve through the public catalogue with legacy/failure fallback. Seller charts retain filters, cancel stale requests and refresh on focus/listing changes; actual error/retry behavior passed. Private authoring/organization acceptance remains incomplete. Marketplace CSS/navigation preserved. [Evidence](testing/FINAL_SHARED_PLATFORM_ACCEPTANCE.md).
+
+
+## Shared appearance and FORGE ratings — 2026-12-25
+
+Account appearance cards and footer selector share one provider. Server preference/pre-paint resolution, independent guest cookie, auth/OS/focus updates and failed-save rollback are implemented. FORGE workroom and role profiles/overviews reuse graphical stars and genuine reputation reads. [Implementation, tests and approval limits](testing/SHARED_APPEARANCE_FORGE_RATINGS.md).
+
+
+## CONFLUMIX Deep Teal Graphite — 2026-12-26
+
+Deep Teal Graphite replaces provisional palettes. Shared controls, overlays, native input states, official Light logo mastheads, analytics SVG/heatmaps and FORGE stars use semantic tokens. Guest/account tab invalidation is centralized; layout and review contracts are preserved. [Report and verification limits](testing/DEEP_TEAL_GRAPHITE_HANDOVER.md).

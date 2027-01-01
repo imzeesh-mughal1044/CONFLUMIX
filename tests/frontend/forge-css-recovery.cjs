@@ -17,7 +17,8 @@ function rule(selector, declarations, media) {
   css.walkRules(node => {
     if (!node.selectors.includes(selector)) return;
     if (media && (node.parent.type !== 'atrule' || node.parent.params.replaceAll(' ', '') !== media)) return;
-    const values = Object.fromEntries(node.nodes.filter(n => n.type === 'decl').map(n => [n.prop, n.value]));
+    // Theme tokens preserve the exact approved Light fallback, including #fff.
+    const values = Object.fromEntries(node.nodes.filter(n => n.type === 'decl').map(n => [n.prop, n.value.replace(/var\(--theme-[\w-]+,([^()]+)\)/g, '$1')]));
     if (Object.entries(declarations).every(([key, value]) => values[key] === value)) found = true;
   });
   assert.ok(found, `Missing approved rule: ${selector} ${media || ''}`);
@@ -28,17 +29,17 @@ rule('.header-forge-dashboard summary::-webkit-details-marker', { display: 'none
 rule('.header-forge-dashboard summary svg', { transform: 'rotate(90deg)' });
 rule('.header-forge-dashboard[open] summary svg', { transform: 'rotate(-90deg)' });
 rule('.header-forge-dashboard nav', { position: 'absolute', right: '0', width: '230px' });
-rule('.header-forge-dashboard nav a.is-active', { background: 'var(--brand)', color: '#fff' });
+rule('.header-forge-dashboard nav a.is-active', { background: 'var(--surface-selected)', color: 'var(--primary-soft-fg)' });
 rule('.header-forge-dashboard :focus-visible', { 'outline-offset': '2px' });
 rule('.mobile-forge-dashboard', { padding: '10px 12px' });
-rule('.mobile-forge-dashboard a.is-active', { background: '#fff' });
+rule('.mobile-forge-dashboard a.is-active', { background: 'var(--surface-selected)' });
 rule('.header-forge-dashboard', { display: 'none' }, '(max-width:1100px)');
 rule('.public-app[data-forge-nav="true"] .menu-toggle', { display: 'grid' }, '(max-width:1280px)');
 rule('.forge-studio', { 'max-width': '1240px' });
 rule('.forge-studio-metrics', { display: 'grid', 'grid-template-columns': 'repeat(3,minmax(0,1fr))' });
 rule('.forge-profile fieldset', { display: 'grid', gap: '16px' });
 rule('.forge-profile label', { display: 'grid', gap: '8px' });
-rule('.forge-profile input', { border: '1px solid var(--border)' });
+rule('.forge-profile input', { border: '1px solid var(--control-border)' });
 rule('.forge-profile textarea', { 'min-height': '100px' });
 rule('.forge-profile-photo', { width: '88px', height: '88px', 'object-fit': 'cover' });
 rule('.forge-profile-choices label', { display: 'flex', 'min-height': '44px' });

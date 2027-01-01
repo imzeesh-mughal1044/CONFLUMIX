@@ -616,3 +616,13 @@ not falsely claimed as already constrained dropdowns. No readiness claim.
 ## Final shared-platform demonstration checkpoint — 2026-12-21
 
 Final shared acceptance adds public-profile geographic captions, seller analytical refresh coordination, regression checks and portable deploy/ templates. The20-record primary demonstration collection is external; no source-image or credential runtime dependency was introduced. [Evidence](testing/FINAL_SHARED_PLATFORM_ACCEPTANCE.md).
+
+
+## Shared appearance and FORGE ratings — 2026-12-25
+
+Root theme provider, server preference resolver, semantic appearance stylesheet and shared FORGE star/overview components extend existing modules; database proposal remains unapplied. [Implementation, tests and approval limits](testing/SHARED_APPEARANCE_FORGE_RATINGS.md).
+
+
+## CONFLUMIX Deep Teal Graphite — 2026-12-26
+
+The official dual-theme dictionary lives in app/theme-tokens.css and maps Tailwind 4/shared component tokens. The existing provider/persistence architecture is retained. All 159 page routes have a source/verification matrix; browser cases remain unexecuted. [Report and verification limits](testing/DEEP_TEAL_GRAPHITE_HANDOVER.md).

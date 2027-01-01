@@ -21,12 +21,12 @@
   line-height: 1;
 }
 .task-dashboard--posted .task-summary-strip > button[aria-pressed="true"] {
-  border-color: var(--brand);
-  background: var(--brand-light);
+  border-color: var(--primary);
+  background: var(--primary-soft-bg);
 }
 .task-dashboard--posted button:focus-visible,
 .task-dashboard--posted a:focus-visible {
-  outline: 2px solid var(--brand);
+  outline: 2px solid var(--focus-ring);
   outline-offset: 3px;
 }
 .task-dashboard--posted .task-management-list {
@@ -34,7 +34,7 @@
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 11px;
-  background: #fff;
+  background: var(--surface);
 }
 .task-dashboard--posted .task-management-list > table {
   width: 100%;
@@ -51,7 +51,7 @@
   overflow-wrap: anywhere;
 }
 .task-dashboard--posted .task-management-list thead {
-  background: var(--surface-subtle, var(--page));
+  background: var(--surface-subtle);
   color: var(--text-secondary);
 }
 .task-dashboard--posted .task-management-list tbody tr + tr {
@@ -74,7 +74,7 @@
   padding: 4px 0;
   border: 0;
   background: transparent;
-  color: var(--brand);
+  color: var(--text-link);
   font: inherit;
   font-weight: 700;
   text-decoration: none;
@@ -83,15 +83,15 @@
 .task-dashboard--posted .task-row-actions a:hover { text-decoration: underline; }
 .task-dashboard--posted .task-row-actions button { color: var(--error); }
 .task-dashboard--posted .task-row-actions > span {
-  color: var(--text-muted);
+  color: var(--metadata-text);
   font-size: .8rem;
 }
 .task-dashboard--posted .task-management-status {
   display: inline-block;
   padding: 4px 8px;
   border-radius: 6px;
-  background: var(--brand-light);
-  color: var(--brand);
+  background: var(--primary-soft-bg);
+  color: var(--text-link);
   font-size: .8rem;
   font-weight: 700;
   text-transform: capitalize;
@@ -112,7 +112,7 @@
   padding: 16px;
   border: 1px solid var(--border);
   border-radius: 11px;
-  background: #fff;
+  background: var(--surface);
 }
 .task-dashboard--posted section[aria-label="Publisher descriptive analytics"] dt {
   color: var(--text-secondary);
@@ -144,7 +144,7 @@
     padding: 16px;
     border: 1px solid var(--border);
     border-radius: 11px;
-    background: #fff;
+    background: var(--surface);
   }
   .task-dashboard--posted .task-management-cards h2 { margin: 10px 0; font-size: 1.1rem; overflow-wrap: anywhere; }
   .task-dashboard--posted .task-management-cards dl {

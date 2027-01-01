@@ -611,3 +611,13 @@ not falsely claimed as already constrained dropdowns. No readiness claim.
 ## Final shared-platform demonstration checkpoint — 2026-12-21
 
 Merged transaction-pool override restored to false: existing restricted API uses the approved bounded session topology. Numeric specification SQL, persisted variants/cart and two-account read boundaries passed. No DDL, lifecycle activation, checkout submission or payment. [Evidence](testing/FINAL_SHARED_PLATFORM_ACCEPTANCE.md).
+
+
+## Shared appearance and FORGE ratings — 2026-12-25
+
+Authorized profile/appearance GET/PUT extend shared account settings. Missing column defaults safely on read and returns explicit unavailable on write. Existing FORGE role reputation query adds published review totals/recent details; submission contracts and lifecycle guards remain unchanged. SDK/live acceptance blocked. [Implementation, tests and approval limits](testing/SHARED_APPEARANCE_FORGE_RATINGS.md).
+
+
+## CONFLUMIX Deep Teal Graphite — 2026-12-26
+
+No C# endpoint/auth/business changes in this visual revision. TROVE Python adds exact already-plotted histogram bins and availability rows to its existing response, forwarded unchanged by the existing API. Legacy PNG keys are retained. All 203 Python analytics tests pass; live deployment and authenticated acceptance remain separate. [Report and verification limits](testing/DEEP_TEAL_GRAPHITE_HANDOVER.md).

@@ -6,13 +6,13 @@ import { BoxPlot, StatisticsList, analyticalValue } from "./forge-statistics";
 import { ForgeGroupedBarChart } from "./forge-grouped-bar-chart";
 
 const compensationSeries = [
-  {key:"offered",label:"Original offered",color:"#526365"},
-  {key:"requested",label:"Recorded requested",color:"#0B5D63"},
-  {key:"minimum",label:"Solver minimum",color:"#718083"},
-  {key:"preferred",label:"Solver preferred",color:"#08484D"},
-  {key:"maximum",label:"Solver maximum",color:"#6A8A89"},
-  {key:"negotiated",label:"Latest negotiated offer (see decision)",color:"#C87931"},
-  {key:"agreed",label:"Assigned agreed",color:"#FF6B2C"},
+  {key:"offered",label:"Original offered",color:"var(--chart-3)"},
+  {key:"requested",label:"Recorded requested",color:"var(--chart-1)"},
+  {key:"minimum",label:"Solver minimum",color:"var(--chart-6)"},
+  {key:"preferred",label:"Solver preferred",color:"var(--chart-1)"},
+  {key:"maximum",label:"Solver maximum",color:"var(--chart-4)"},
+  {key:"negotiated",label:"Latest negotiated offer (see decision)",color:"var(--chart-2)"},
+  {key:"agreed",label:"Assigned agreed",color:"var(--chart-2)"},
 ];
 
 function CompensationCharts({data,message}:{data:ProposalAnalytics|null;message:string}) {

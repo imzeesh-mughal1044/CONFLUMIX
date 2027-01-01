@@ -147,3 +147,8 @@ Both approved migrations remain applied; no replay or new migration. Restricted-
 ## Shared/HAVEN content reconciliation - 2026-12-20
 
 Both branch histories are preserved above. Later applied-migration evidence supersedes historical pending notes. Lifecycle mutations remain disabled; authenticated mutation acceptance is still pending. Current reconciliation and exact verification: [merge verification](../testing/SHARED_HAVEN_MERGE_RESOLUTION_20261220.md).
+
+
+## Shared appearance and FORGE ratings — 2026-12-25
+
+Existing app.user_setting schema inspected; additive theme column proposal is outside migration history and requires lead approval. API safely defaults read/explicitly rejects persistence before application. No hosted schema, grant, policy or record was changed. [Implementation, tests and approval limits](../testing/SHARED_APPEARANCE_FORGE_RATINGS.md).

@@ -544,3 +544,13 @@ not falsely claimed as already constrained dropdowns. No readiness claim.
 ## Final shared-platform demonstration checkpoint — 2026-12-21
 
 [x] NPM-02 numeric filtered cohort agrees with real Python output. [x] NPM-08 refresh/error/retry behavior. [x] TSM-02/07 four persisted typed briefs plus original task; TSM-08/09 existing role separation retained. [x]203 Python tests. [ ] Private organization geographical summaries/matching refresh and full owner browser acceptance. Empty/service-error distinctions retained; no fabricated sales, earnings or impact. [Evidence](../testing/FINAL_SHARED_PLATFORM_ACCEPTANCE.md).
+
+
+## Shared appearance and FORGE ratings — 2026-12-25
+
+USER account/review and FORGE TSM-08/09 presentation reuses existing published role-specific SQL mean/count/frequency, preserving written-only denominator distinctions and empty/error states. No predictive score, new Python requirement or blanket academic completion is claimed; live numerical/reviewer acceptance remains blocked. [Implementation, tests and approval limits](../testing/SHARED_APPEARANCE_FORGE_RATINGS.md).
+
+
+## CONFLUMIX Deep Teal Graphite — 2026-12-26
+
+Appearance-only coverage reuses existing metrics across shared USER pages, TROVE NPM/DS, RELAY RUS, FORGE TSM-08/09 and HAVEN DON analytics. Python exposes the exact existing plotted bins/availability rows so React can render both themes without changing analysis. All 203 analytics tests pass. Heatmap quantization changes colors only. No predictive or new academic-methodology completion claim; visual/live acceptance remains pending. [Report and verification limits](../testing/DEEP_TEAL_GRAPHITE_HANDOVER.md).

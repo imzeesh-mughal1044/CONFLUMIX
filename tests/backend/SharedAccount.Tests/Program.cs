@@ -39,6 +39,8 @@ Check(Parse(("from","2026-12-20"),("to","2026-12-19")) is null,"Reject reversed 
 var date=Parse(("from","2026-12-18"),("to","2026-12-18"));
 Check(date?.From==new DateTime(2026,12,17,19,0,0,DateTimeKind.Utc)&&date.Until==date.From.Value.AddDays(1),"Pakistan dates use inclusive local day and exclusive UTC upper bound");
 var valid=new AccountProfileEndpoints.ProfileInput("Account User","Public name","Optional bio","+923001234567","Karachi",false,"123:456");
+foreach(var theme in new[]{"light","dark","system"})Check(AccountProfileEndpoints.ValidAppearance(theme),"Shared appearance accepts "+theme);
+foreach(var theme in new string?[]{null,"","Dark","auto","dark; DROP TABLE app.user_setting"})Check(!AccountProfileEndpoints.ValidAppearance(theme),"Shared appearance rejects unsupported value");
 Check(AccountProfileEndpoints.Validate(valid).Count==0,"Valid shared profile accepted");
 Check(AccountProfileEndpoints.Validate(valid with{FullName=""}).ContainsKey("fullName"),"Empty required name rejected");
 Check(AccountProfileEndpoints.Validate(valid with{DisplayName=new string('a',81)}).ContainsKey("displayName"),"Display name database boundary enforced");

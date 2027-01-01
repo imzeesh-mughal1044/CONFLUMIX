@@ -1,0 +1,2025 @@
+{
+  "generated": "2026-12-26",
+  "scope": "All frontend CSS and TypeScript color string/template occurrences. Binary/uploaded media is unmodified and excluded; URL fragments are not colors.",
+  "categories": {
+    "immutable brand asset or brand token": 1,
+    "theme-dependent semantic appearance": 2,
+    "genuine media content": 3,
+    "approved visualization color": 4,
+    "necessary third-party exception": 5,
+    "incorrect hardcoded appearance value": 6
+  },
+  "occurrences": [
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 3,
+      "property": "--brand-primary",
+      "selector": ":root",
+      "value": "#0B5D63",
+      "category": 1,
+      "classification": "immutable brand asset or brand token"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 4,
+      "property": "--brand-primary-hover",
+      "selector": ":root",
+      "value": "#08484D",
+      "category": 1,
+      "classification": "immutable brand asset or brand token"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 5,
+      "property": "--brand-primary-active",
+      "selector": ":root",
+      "value": "#063A3E",
+      "category": 1,
+      "classification": "immutable brand asset or brand token"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 6,
+      "property": "--brand-primary-light",
+      "selector": ":root",
+      "value": "#E2F0F0",
+      "category": 1,
+      "classification": "immutable brand asset or brand token"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 7,
+      "property": "--brand-primary-subtle",
+      "selector": ":root",
+      "value": "#F0F7F7",
+      "category": 1,
+      "classification": "immutable brand asset or brand token"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 8,
+      "property": "--brand-accent",
+      "selector": ":root",
+      "value": "#FF6B2C",
+      "category": 1,
+      "classification": "immutable brand asset or brand token"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 9,
+      "property": "--brand-accent-hover",
+      "selector": ":root",
+      "value": "#E85B20",
+      "category": 1,
+      "classification": "immutable brand asset or brand token"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 10,
+      "property": "--brand-accent-active",
+      "selector": ":root",
+      "value": "#CC4D19",
+      "category": 1,
+      "classification": "immutable brand asset or brand token"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 11,
+      "property": "--brand-accent-light",
+      "selector": ":root",
+      "value": "#FFF0E8",
+      "category": 1,
+      "classification": "immutable brand asset or brand token"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 12,
+      "property": "--brand-accent-subtle",
+      "selector": ":root",
+      "value": "#FFF7F2",
+      "category": 1,
+      "classification": "immutable brand asset or brand token"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 33,
+      "property": "--page",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#F3F6F6",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 34,
+      "property": "--surface",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#FFFFFF",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 35,
+      "property": "--surface-subtle",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#EAF0F0",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 36,
+      "property": "--surface-elevated",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#FFFFFF",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 37,
+      "property": "--surface-recessed",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#F0F7F7",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 38,
+      "property": "--surface-hover",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#F0F7F7",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 39,
+      "property": "--surface-pressed",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#E2F0F0",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 40,
+      "property": "--surface-selected",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#E2F0F0",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 41,
+      "property": "--surface-brand-subtle",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#F0F7F7",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 42,
+      "property": "--surface-accent-subtle",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#FFF7F2",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 43,
+      "property": "--surface-accent-selected",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#FFF0E8",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 44,
+      "property": "--input-bg",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#FFFFFF",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 45,
+      "property": "--media-placeholder",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#EAF0F0",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 47,
+      "property": "--text",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#14201F",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 48,
+      "property": "--text-secondary",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#526365",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 49,
+      "property": "--text-muted",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#718083",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 50,
+      "property": "--text-placeholder",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#718083",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 51,
+      "property": "--text-link",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#0B5D63",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 52,
+      "property": "--text-link-hover",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#08484D",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 53,
+      "property": "--text-accent",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#A83B10",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 54,
+      "property": "--on-primary",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#FFFFFF",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 55,
+      "property": "--on-accent",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#14201F",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 56,
+      "property": "--text-on-dark",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#FFFFFF",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 57,
+      "property": "--disabled-text",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#929B9D",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 59,
+      "property": "--border-subtle",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#EAF0F0",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 60,
+      "property": "--border",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#DDE4E5",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 61,
+      "property": "--border-strong",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#C9D4D5",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 62,
+      "property": "--border-interactive",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#8DA6A8",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 63,
+      "property": "--border-selected",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#0B5D63",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 64,
+      "property": "--border-accent",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#FF6B2C",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 65,
+      "property": "--divider",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#DDE4E5",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 66,
+      "property": "--focus-ring",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#0B5D63",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 68,
+      "property": "--primary",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#0B5D63",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 69,
+      "property": "--primary-hover",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#08484D",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 70,
+      "property": "--primary-pressed",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#063A3E",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 71,
+      "property": "--primary-fg",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#FFFFFF",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 72,
+      "property": "--primary-soft-bg",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#E2F0F0",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 73,
+      "property": "--primary-soft-hover",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#D4E8E8",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 74,
+      "property": "--primary-soft-fg",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#0B5D63",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 76,
+      "property": "--accent",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#FF6B2C",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 77,
+      "property": "--accent-hover",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#E85B20",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 78,
+      "property": "--accent-pressed",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#CC4D19",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 79,
+      "property": "--accent-fg",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#14201F",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 80,
+      "property": "--accent-soft-bg",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#FFF0E8",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 81,
+      "property": "--accent-soft-fg",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#A83B10",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 83,
+      "property": "--disabled-bg",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#E6EAEB",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 84,
+      "property": "--disabled-border",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#DDE4E5",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 86,
+      "property": "--success",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#237A57",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 87,
+      "property": "--success-bg",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#E7F5EC",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 88,
+      "property": "--success-border",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#B8E0C7",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 89,
+      "property": "--success-solid",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#237A57",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 90,
+      "property": "--success-solid-fg",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#FFFFFF",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 91,
+      "property": "--warning",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#8A4B08",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 92,
+      "property": "--warning-bg",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#FFF4D6",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 93,
+      "property": "--warning-border",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#F0D99A",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 94,
+      "property": "--warning-solid",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#8A4B08",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 95,
+      "property": "--warning-solid-fg",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#FFFFFF",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 96,
+      "property": "--error",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#B42318",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 97,
+      "property": "--error-bg",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#FEECEB",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 98,
+      "property": "--error-border",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#F5C2BE",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 99,
+      "property": "--error-solid",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#B42318",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 100,
+      "property": "--error-solid-hover",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#912018",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 101,
+      "property": "--error-solid-pressed",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#751B14",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 102,
+      "property": "--error-solid-fg",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#FFFFFF",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 103,
+      "property": "--info",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#176B87",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 104,
+      "property": "--info-bg",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#E8F4F8",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 105,
+      "property": "--info-border",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#B8DCE8",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 106,
+      "property": "--info-solid",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#176B87",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 107,
+      "property": "--info-solid-fg",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#FFFFFF",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 109,
+      "property": "--chart-1",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#0B5D63",
+      "category": 4,
+      "classification": "approved visualization color"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 110,
+      "property": "--chart-2",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#FF6B2C",
+      "category": 4,
+      "classification": "approved visualization color"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 111,
+      "property": "--chart-3",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#14201F",
+      "category": 4,
+      "classification": "approved visualization color"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 112,
+      "property": "--chart-4",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#6C9A9C",
+      "category": 4,
+      "classification": "approved visualization color"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 113,
+      "property": "--chart-5",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#C9A227",
+      "category": 4,
+      "classification": "approved visualization color"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 114,
+      "property": "--chart-6",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#8A9698",
+      "category": 4,
+      "classification": "approved visualization color"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 115,
+      "property": "--chart-bg",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#FFFFFF",
+      "category": 4,
+      "classification": "approved visualization color"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 116,
+      "property": "--chart-plot",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#FFFFFF",
+      "category": 4,
+      "classification": "approved visualization color"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 117,
+      "property": "--chart-axis-text",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#526365",
+      "category": 4,
+      "classification": "approved visualization color"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 118,
+      "property": "--chart-axis-line",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#8DA6A8",
+      "category": 4,
+      "classification": "approved visualization color"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 119,
+      "property": "--chart-grid",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#DDE4E5",
+      "category": 4,
+      "classification": "approved visualization color"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 120,
+      "property": "--chart-legend",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#526365",
+      "category": 4,
+      "classification": "approved visualization color"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 121,
+      "property": "--chart-tooltip-bg",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#FFFFFF",
+      "category": 4,
+      "classification": "approved visualization color"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 122,
+      "property": "--chart-tooltip-border",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#C9D4D5",
+      "category": 4,
+      "classification": "approved visualization color"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 123,
+      "property": "--chart-tooltip-text",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#14201F",
+      "category": 4,
+      "classification": "approved visualization color"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 124,
+      "property": "--chart-crosshair",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#8DA6A8",
+      "category": 4,
+      "classification": "approved visualization color"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 125,
+      "property": "--chart-reference",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#718083",
+      "category": 4,
+      "classification": "approved visualization color"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 127,
+      "property": "--heat-1",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#F0F7F7",
+      "category": 4,
+      "classification": "approved visualization color"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 128,
+      "property": "--heat-2",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#C5E3E3",
+      "category": 4,
+      "classification": "approved visualization color"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 129,
+      "property": "--heat-3",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#82BDBF",
+      "category": 4,
+      "classification": "approved visualization color"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 130,
+      "property": "--heat-4",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#39898D",
+      "category": 4,
+      "classification": "approved visualization color"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 131,
+      "property": "--heat-5",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#0B5D63",
+      "category": 4,
+      "classification": "approved visualization color"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 133,
+      "property": "--rating-filled",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#A67C16",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 134,
+      "property": "--rating-empty",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#718083",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 135,
+      "property": "--rating-hover",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#8A6510",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 136,
+      "property": "--rating-selected",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#A67C16",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 137,
+      "property": "--rating-disabled",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#929B9D",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 138,
+      "property": "--rating-value",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#14201F",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 139,
+      "property": "--rating-count",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#526365",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 141,
+      "property": "--skeleton-base",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#EAF0F0",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 142,
+      "property": "--skeleton-highlight",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#F3F6F6",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 143,
+      "property": "--spinner",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "#0B5D63",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 145,
+      "property": "--shadow-sm",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "0 1px 2px rgba(20,32,31,.06)",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 146,
+      "property": "--shadow-md",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "0 8px 24px rgba(20,32,31,.09)",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 147,
+      "property": "--shadow-lg",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "0 12px 28px rgba(20,32,31,.12)",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 148,
+      "property": "--modal-backdrop",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "rgba(20,32,31,.45)",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 149,
+      "property": "--drawer-backdrop",
+      "selector": ":root, html[data-theme=\"light\"], .theme-brand-masthead, .appearance-preview--light",
+      "value": "rgba(20,32,31,.35)",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 166,
+      "property": "--page",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#0E1718",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 167,
+      "property": "--surface",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#152224",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 168,
+      "property": "--surface-subtle",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#1B2B2D",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 169,
+      "property": "--surface-elevated",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#213336",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 170,
+      "property": "--surface-recessed",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#101C1E",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 171,
+      "property": "--surface-hover",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#263B3E",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 172,
+      "property": "--surface-pressed",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#2C4548",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 173,
+      "property": "--surface-selected",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#173D40",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 174,
+      "property": "--surface-brand-subtle",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#132D30",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 175,
+      "property": "--surface-accent-subtle",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#2C211C",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 176,
+      "property": "--surface-accent-selected",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#39271E",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 177,
+      "property": "--input-bg",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#101C1E",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 178,
+      "property": "--media-placeholder",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#1B2B2D",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 180,
+      "property": "--text",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#F0F5F4",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 181,
+      "property": "--text-secondary",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#B5C7C8",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 182,
+      "property": "--text-muted",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#91A7A9",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 183,
+      "property": "--text-placeholder",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#91A7A9",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 184,
+      "property": "--text-link",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#59C3C5",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 185,
+      "property": "--text-link-hover",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#79D5D6",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 186,
+      "property": "--text-accent",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#FF996D",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 187,
+      "property": "--on-primary",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#0E1718",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 188,
+      "property": "--on-accent",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#14201F",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 189,
+      "property": "--text-on-dark",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#FFFFFF",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 190,
+      "property": "--disabled-text",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#718789",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 192,
+      "property": "--border-subtle",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#25383B",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 193,
+      "property": "--border",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#304649",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 194,
+      "property": "--border-strong",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#486063",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 195,
+      "property": "--border-interactive",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#658487",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 196,
+      "property": "--border-selected",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#59C3C5",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 197,
+      "property": "--border-accent",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#FF6B2C",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 198,
+      "property": "--divider",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#304649",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 199,
+      "property": "--focus-ring",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#79D5D6",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 201,
+      "property": "--primary",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#59C3C5",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 202,
+      "property": "--primary-hover",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#79D5D6",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 203,
+      "property": "--primary-pressed",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#43ADB0",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 204,
+      "property": "--primary-fg",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#0E1718",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 205,
+      "property": "--primary-soft-bg",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#173D40",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 206,
+      "property": "--primary-soft-hover",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#20494C",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 207,
+      "property": "--primary-soft-fg",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#79D5D6",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 209,
+      "property": "--accent",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#FF6B2C",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 210,
+      "property": "--accent-hover",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#FF8956",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 211,
+      "property": "--accent-pressed",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#F25E24",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 212,
+      "property": "--accent-fg",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#14201F",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 213,
+      "property": "--accent-soft-bg",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#39271E",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 214,
+      "property": "--accent-soft-fg",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#FF996D",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 216,
+      "property": "--disabled-bg",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#202D2F",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 217,
+      "property": "--disabled-border",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#304649",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 219,
+      "property": "--success",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#83D6A6",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 220,
+      "property": "--success-bg",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#18382B",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 221,
+      "property": "--success-border",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#356B50",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 222,
+      "property": "--success-solid",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#83D6A6",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 223,
+      "property": "--success-solid-fg",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#10251A",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 224,
+      "property": "--warning",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#F4CD79",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 225,
+      "property": "--warning-bg",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#3B301B",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 226,
+      "property": "--warning-border",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#79602F",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 227,
+      "property": "--warning-solid",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#F4CD79",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 228,
+      "property": "--warning-solid-fg",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#292010",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 229,
+      "property": "--error",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#FF9A96",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 230,
+      "property": "--error-bg",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#3D2426",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 231,
+      "property": "--error-border",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#814347",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 232,
+      "property": "--error-solid",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#F07878",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 233,
+      "property": "--error-solid-hover",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#FF9692",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 234,
+      "property": "--error-solid-pressed",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#E26767",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 235,
+      "property": "--error-solid-fg",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#2B1114",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 236,
+      "property": "--info",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#8DD0EA",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 237,
+      "property": "--info-bg",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#19333F",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 238,
+      "property": "--info-border",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#3D6578",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 239,
+      "property": "--info-solid",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#8DD0EA",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 240,
+      "property": "--info-solid-fg",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#10242D",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 242,
+      "property": "--chart-1",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#59C3C5",
+      "category": 4,
+      "classification": "approved visualization color"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 243,
+      "property": "--chart-2",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#FF8956",
+      "category": 4,
+      "classification": "approved visualization color"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 244,
+      "property": "--chart-3",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#D9E6E5",
+      "category": 4,
+      "classification": "approved visualization color"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 245,
+      "property": "--chart-4",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#82AEB0",
+      "category": 4,
+      "classification": "approved visualization color"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 246,
+      "property": "--chart-5",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#EBCB65",
+      "category": 4,
+      "classification": "approved visualization color"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 247,
+      "property": "--chart-6",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#A0B0B3",
+      "category": 4,
+      "classification": "approved visualization color"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 248,
+      "property": "--chart-bg",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#152224",
+      "category": 4,
+      "classification": "approved visualization color"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 249,
+      "property": "--chart-plot",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#152224",
+      "category": 4,
+      "classification": "approved visualization color"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 250,
+      "property": "--chart-axis-text",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#B5C7C8",
+      "category": 4,
+      "classification": "approved visualization color"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 251,
+      "property": "--chart-axis-line",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#658487",
+      "category": 4,
+      "classification": "approved visualization color"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 252,
+      "property": "--chart-grid",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#304649",
+      "category": 4,
+      "classification": "approved visualization color"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 253,
+      "property": "--chart-legend",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#B5C7C8",
+      "category": 4,
+      "classification": "approved visualization color"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 254,
+      "property": "--chart-tooltip-bg",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#213336",
+      "category": 4,
+      "classification": "approved visualization color"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 255,
+      "property": "--chart-tooltip-border",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#486063",
+      "category": 4,
+      "classification": "approved visualization color"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 256,
+      "property": "--chart-tooltip-text",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#F0F5F4",
+      "category": 4,
+      "classification": "approved visualization color"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 257,
+      "property": "--chart-crosshair",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#658487",
+      "category": 4,
+      "classification": "approved visualization color"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 258,
+      "property": "--chart-reference",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#91A7A9",
+      "category": 4,
+      "classification": "approved visualization color"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 260,
+      "property": "--heat-1",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#173D40",
+      "category": 4,
+      "classification": "approved visualization color"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 261,
+      "property": "--heat-2",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#23565A",
+      "category": 4,
+      "classification": "approved visualization color"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 262,
+      "property": "--heat-3",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#327A7E",
+      "category": 4,
+      "classification": "approved visualization color"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 263,
+      "property": "--heat-4",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#49A5A8",
+      "category": 4,
+      "classification": "approved visualization color"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 264,
+      "property": "--heat-5",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#79D5D6",
+      "category": 4,
+      "classification": "approved visualization color"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 266,
+      "property": "--rating-filled",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#EBCB65",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 267,
+      "property": "--rating-empty",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#91A7A9",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 268,
+      "property": "--rating-hover",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#F4D984",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 269,
+      "property": "--rating-selected",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#EBCB65",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 270,
+      "property": "--rating-disabled",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#718789",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 271,
+      "property": "--rating-value",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#F0F5F4",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 272,
+      "property": "--rating-count",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#B5C7C8",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 274,
+      "property": "--skeleton-base",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#213336",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 275,
+      "property": "--skeleton-highlight",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#2C4548",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 276,
+      "property": "--spinner",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "#59C3C5",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 278,
+      "property": "--shadow-sm",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "0 1px 3px rgba(0,0,0,0.20)",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 279,
+      "property": "--shadow-md",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "0 4px 12px rgba(0,0,0,0.24)",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 280,
+      "property": "--shadow-lg",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "0 12px 32px rgba(0,0,0,0.32)",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 281,
+      "property": "--modal-backdrop",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "rgba(0,0,0,0.65)",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    },
+    {
+      "file": "apps/web/src/app/theme-tokens.css",
+      "line": 282,
+      "property": "--drawer-backdrop",
+      "selector": "html[data-theme=\"dark\"], .appearance-preview--dark,\nhtml[data-theme=\"dark\"] .theme-brand-masthead :is(.header-account__menu,.header-notification-menu,.header-forge-dashboard nav,.header-haven-dashboard nav)",
+      "value": "rgba(0,0,0,0.55)",
+      "category": 2,
+      "classification": "theme-dependent semantic appearance"
+    }
+  ],
+  "undefinedCssVariables": [],
+  "exceptions": [
+    {
+      "kind": "immutable brand asset",
+      "scope": "Official CONFLUMIX PNG artwork and supplied external sign-in/provider assets",
+      "reason": "Unmodified image content; Light mastheads preserve the official teal/orange artwork."
+    },
+    {
+      "kind": "approved visualization color",
+      "scope": "services/analytics/src/trove.py legacy PNG outputs",
+      "reason": "Retained for API backward compatibility; current frontend renders supplied exact bins/frequencies as semantic SVG. Older deployed analytics is explicitly unavailable for Dark plots until upgraded."
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-const palette = ["#0B5D63", "#FF6B2C", "#718083"];
+const palette = ["var(--chart-1)", "var(--chart-2)", "var(--chart-6)"];
 
 /** Matching-only chart: HTML labels stay readable at every viewport width. */
 export function MatchingChart({title, rows, series, unit, message}: {
