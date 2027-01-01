@@ -41,6 +41,14 @@ class AnalyticalResultCache:
         self.bytes = 0
         self.generation += 1
 
+    @staticmethod
+    def _observed_cache_call(scope, operation, *args):
+        try:
+            return operation(*args)
+        except Exception:
+            scope["conflumix.computation_cache_failure"] = True
+            raise
+
     def _read(self, key):
         entry = self.entries.get(key)
         if entry and entry[0] <= self.clock():
@@ -111,7 +119,7 @@ class AnalyticalResultCache:
         if size > self.maximum_input_bytes:
             return await self.app(scope, replay, send)
         key = (scope["path"], owner, digest.digest())
-        if entry := self._read(key):
+        if entry := self._observed_cache_call(scope, self._read, key):
             scope["conflumix.computation_cache"] = "hit"
             self.hits += 1
             return await self._deliver(entry, send, b"hit")
@@ -149,8 +157,8 @@ class AnalyticalResultCache:
             if (start and start["status"] == 200 and captured <= self.maximum_entry_bytes
                     and content_type.startswith(b"application/json")
                     and b"set-cookie" not in dict(response_headers) and generation == self.generation):
-                self._write(key, response_headers, b"".join(bodies))
-                future.set_result(self._read(key))
+                self._observed_cache_call(scope, self._write, key, response_headers, b"".join(bodies))
+                future.set_result(self._observed_cache_call(scope, self._read, key))
             else:
                 future.set_result(None)
         finally:

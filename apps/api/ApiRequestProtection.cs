@@ -45,11 +45,14 @@ public static class ApiRequestProtection
         return app.Use(async (context, next) =>
         {
             var started = Stopwatch.GetTimestamp();
+            var reference = Activity.Current?.TraceId.ToHexString() ?? Guid.NewGuid().ToString("N");
+            context.Items["Conflumix.RequestReference"] = reference;
             OperationalTelemetry.Started();
             context.Response.OnStarting(() =>
             {
                 context.Response.Headers.XContentTypeOptions = "nosniff";
                 context.Response.Headers.XFrameOptions = "DENY";
+                context.Response.Headers["X-Conflumix-Request-Id"] = reference;
                 context.Response.Headers["Referrer-Policy"] = "no-referrer";
                 if (context.User.Identity?.IsAuthenticated == true ||
                     context.GetEndpoint()?.Metadata.GetOrderedMetadata<IAuthorizeData>().Count > 0 ||
@@ -75,7 +78,7 @@ public static class ApiRequestProtection
                 OperationalTelemetry.Completed(route, method, status, elapsed);
                 logger.LogInformation("HTTP {Method} {Route} returned {StatusCode} at {UtcTime:o} in {ElapsedMs:F1}ms; reference {Reference}",
                     method, route, status, DateTimeOffset.UtcNow, elapsed,
-                    Activity.Current?.Id ?? context.TraceIdentifier);
+                    reference);
             }
         });
     }

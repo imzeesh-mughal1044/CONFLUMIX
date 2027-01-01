@@ -14,7 +14,7 @@ internal sealed class ReuseReservationExpiryService(
         {
             try { await ReleaseExpired(stoppingToken); }
             catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested) { break; }
-            catch (Exception error) { logger.LogError(error, "RELAY reservation expiry check failed"); }
+            catch (Exception error) { logger.LogError("RELAY reservation expiry check failed; category {Category}.", error.GetType().Name); }
             try { if (!await timer.WaitForNextTickAsync(stoppingToken)) break; }
             catch (OperationCanceledException) { break; }
         }

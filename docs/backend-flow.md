@@ -803,3 +803,8 @@ refresh; backup/global security activations remain deferred. Stop at09.
 ### 2026-12-31 — Configuration09 controlled merge checkpoint
 
 Resolved 27 conflicted files / 51 hunks against both branches and ancestor; preserved marketplace implementations and Configuration01–09 security contracts. Original 96/247 classifications are unchanged. Hosted theme migration 20261231060331 exists but is absent from both inspected branch trees; no history repair performed. See [controlled merge handover](testing/CONFIGURATION_09_MERGE_RESOLUTION.md) for per-file decisions, tests, service observations and limitations. No Git writes or Configuration10 work.
+
+
+### Configuration10 — 31 December 2026
+
+API request references now flow to analytics with caller-provided scope/reference headers removed; the console formatter withholds raw framework/exception state, while matching outcomes retain confirmed-commit semantics and the existing evaluator contract. [Operational contracts and limitations](security/MONITORING_BACKUP_AND_RETENTION.md#configuration10--31-december-2026).

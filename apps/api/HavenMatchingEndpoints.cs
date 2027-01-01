@@ -13,6 +13,7 @@ public static class HavenMatchingEndpoints {
   using var deadline=CancellationTokenSource.CreateLinkedTokenSource(ct);deadline.CancelAfter(TimeSpan.FromSeconds(110));ct=deadline.Token;
   try {
   using var cycle=new HavenMatchingCycle("refresh",logs.CreateLogger("HavenMatchingRefresh"));
+  try {
   await using var c=await db.DataSource.OpenObservedConnectionAsync(ct);cycle.Acquired();
   if(!await HavenMatchingService.Ready(c,ct))return Results.StatusCode(503);
   await using var tx=await c.BeginTransactionAsync(System.Data.IsolationLevel.RepeatableRead,ct);cycle.TransactionStarted();
@@ -20,6 +21,7 @@ public static class HavenMatchingEndpoints {
   if(!await HavenMatchingService.Run(c,tx,ct)){cycle.Outcome("lock_busy");return Results.Conflict(new{error="A matching evaluation is already running. Retry shortly."});}
   await cycle.Snapshot(c,tx,ct);await tx.CommitAsync(ct);cycle.TransactionEnded();cycle.Outcome("committed");await cycle.AfterCommit(c,ct);
   return Results.Ok(new{evaluatedAt=DateTimeOffset.UtcNow});
+  }catch(Exception error){cycle.Failed(error);throw;}
   }catch(OperationCanceledException)when(deadline.IsCancellationRequested&&!requestCancellation.IsCancellationRequested){return Results.Problem(statusCode:503,title:"Matching evaluation deadline exceeded",detail:"The request reached its bounded deadline. Check matching freshness after a scheduled cycle before retrying.");}
  }
  internal static async Task<object?> Payload(NpgsqlConnection c,NpgsqlTransaction tx,Guid actor,string role,Guid? need,CancellationToken ct,string? workspace=null){

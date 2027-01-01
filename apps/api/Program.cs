@@ -8,7 +8,9 @@ using Microsoft.IdentityModel.Tokens;
 using Npgsql;
 
 var builder = WebApplication.CreateBuilder(args);
-builder.Logging.AddJsonConsole(options => { options.IncludeScopes = false; options.TimestampFormat = "O"; options.UseUtcTimestamp = true; });
+builder.Logging.ClearProviders();
+builder.Logging.AddConsole(options => options.FormatterName = "conflumix-safe-json")
+    .AddConsoleFormatter<SafeOperationalConsoleFormatter, Microsoft.Extensions.Logging.Console.ConsoleFormatterOptions>();
 ProductionDeployment.Validate(builder.Configuration, builder.Environment);
 // Covers endpoints without a smaller explicit limit; a validated single upload
 // is at most 5 MiB. Existing stricter per-endpoint limits remain in effect.
@@ -137,6 +139,7 @@ builder.Services.AddSingleton(provider =>
     new ProfileStore(provider.GetRequiredService<ConflumixDatabase>().DataSource));
 
 var app = builder.Build();
+app.Logger.LogInformation("Scanner startup enabled {ScannerEnabled}.", builder.Configuration.GetValue<bool>("MalwareScan:Enabled"));
 app.Logger.LogInformation("HAVEN worker registration count {Count}; process {ProcessId}.",app.Services.GetServices<IHostedService>().Count(service=>service is HavenMatchingWorker),Environment.ProcessId);
 app.UseApiRequestProtection();
 if (allowedOrigins.Length == 0)
@@ -149,7 +152,7 @@ app.UseExceptionHandler(exceptionApp =>
     exceptionApp.Run(async context =>
     {
         var exception = context.Features.Get<IExceptionHandlerFeature>()?.Error;
-        var reference = Activity.Current?.Id ?? context.TraceIdentifier;
+        var reference = context.Items["Conflumix.RequestReference"] as string ?? Activity.Current?.TraceId.ToHexString() ?? context.TraceIdentifier;
         var route = (context.GetEndpoint() as Microsoft.AspNetCore.Routing.RouteEndpoint)?.RoutePattern.RawText ?? "unmatched";
         var logger = context.RequestServices.GetRequiredService<ILoggerFactory>()
             .CreateLogger("Conflumix.Api.UnhandledException");

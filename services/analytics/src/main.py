@@ -1,6 +1,8 @@
 """CONFLUMIX health and approved FORGE descriptive analytical calculations."""
 
 from fastapi import FastAPI
+from .telemetry import configure_library_logging
+configure_library_logging()
 from .access import AnalyticsAccess
 from pydantic import BaseModel, Field
 from .publisher import publisher_summary
