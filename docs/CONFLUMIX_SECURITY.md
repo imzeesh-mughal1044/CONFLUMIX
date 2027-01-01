@@ -2137,13 +2137,3 @@ CONFIGURATION_09_RESOURCE_CAPACITY.md and CONFIGURATION_09_MALWARE_SCANNING.md
 under docs/security. No status promotion:96 totals23/71/2;247 totals5/2/174/35/31.
 Full requirement bodies preserved. No evaluator/freshness changes or additional
 refresh; backup/global security activations remain deferred. Stop at09.
-
-
-### Configuration10 — 31 December 2026
-
-Application/framework console output now uses a bounded metadata boundary; persistent audit integrity and provider-wide Auth/Storage log coverage remain separate, incomplete controls. No external telemetry or destructive retention was activated. [Operational contracts and limitations](security/MONITORING_BACKUP_AND_RETENTION.md#configuration10--31-december-2026).
-
-
-### Configuration11 integrated review — 1 January 2027
-
-Latest acceptance is PARTIAL, without production sign-off. Only10.1moves to verified after descriptive-only AI applicability review; updated247totals6/1/174/35/31and unchanged96totals are reconciled in the existing ledgers. Preserve ownership/CSP/VerifyFull/pool4 and deferred global controls. [Current integrated handover](testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md#configuration11-integrated-acceptance--1-january-2027) supersedes earlier readiness summaries, not their historical failures/measurements.

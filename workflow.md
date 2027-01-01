@@ -1557,15 +1557,3 @@ Resolved 27 conflicted files / 51 hunks against both branches and ancestor; pres
 ### 2026-12-31 — Configuration09 CI audit follow-up
 
 Read-only inspection of Actions run53004730518 confirmed passing builds/tests followed by js-yaml4.3.2 and Pillow13.0.0 audit failures. A compatible js-yaml4.3.3 lockfile patch passes the existing high-severity gate. Pillow13.1.0 is named by the maintainer advisory but is not currently installable from PyPI; requirements and audit gates remain unchanged. No 96/247 classification promotion, Git writes, database changes or Configuration10 work. See [CI investigation](docs/testing/CONFIGURATION_09_CI_FAILURE_RESOLUTION.md).
-
-
-### Configuration10 — 31 December 2026
-
-Configuration10 implemented the existing monitoring/retention extension and tested it without migrations, controlled matching refreshes, real payments or security activation. Scoped read-only database inspection and isolated regression results are distinguished from hosted operational acceptance; complete measurements and final service status are handed over directly. [Operational contracts and limitations](docs/security/MONITORING_BACKUP_AND_RETENTION.md#configuration10--31-december-2026).
-
-Configuration10 verification completed 1 January 2027 (PKT): API Release build passed; ten targeted backend projects passed; Python 435 tests passed (82.29s), Bandit reported no issues, operational legacy 18 checks and seven frontend regression scripts passed. Typecheck passed; lint retained five existing warnings. Final web/API/database/analytics health checks returned 200; anonymous profile and analytics documentation returned 401, and public metrics returned 404. Existing Pillow/theme, backup, audit/provider coverage and sustained matching-freshness limitations remain. No controlled refresh or hosted/database mutation was performed.
-
-
-## 2027-01-01 — Configuration11 integrated acceptance
-
-Clean baseline02ab5d1; read-only history/migration/source review and343individual requirement reassessments. Compatible semver lock patches, deterministic lifecycle fixture SELECT and reusable DPAPI GET/browser acceptance added; no application/statistical/UI rewrite.22backend projects/435Python tests pass; the legacy FORGE adapter metadata assertion was corrected and reverified, while the original lifecycle rollback test failed its dataset-count assumption, rolled back, and only corrected SELECT was reverified. Final frontend CI-equivalent checks and13settled-content pages pass; initial false-positive/loading captures remain. A stays23/71/2; B becomes6/1/174/35/31solely10.1applicability. OverallPARTIAL/productionNOTREADY; longer HAVEN trace implies stale intervals despite passing364sHTTPwindow. [Single integrated handover](docs/testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md#configuration11-integrated-acceptance--1-january-2027). No Git/hosted/DDL/payment/destructive retention/controlled refresh or Config12work.
