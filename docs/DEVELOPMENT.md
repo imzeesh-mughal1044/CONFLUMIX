@@ -249,6 +249,52 @@ version-controlled. See [`supabase/README.md`](../supabase/README.md) and
 anything to the shared hosted project. `supabase start` requires Docker but is
 optional; the team uses hosted Supabase.
 
+## Isolated PostgreSQL acceptance (Configuration11A)
+
+The ordinary application still uses hosted Supabase. PostgreSQL mutation acceptance
+is separate: `SharedLifecycle.Tests` now requires `--isolated` and never reads API
+User Secrets. Both PostgreSQL runners accept only the explicitly configured
+`CONFLUMIX_ISOLATED_POSTGRES` process environment variable, literal loopback
+`127.0.0.1:55432`, database `conflumix_11a_synthetic`, PostgreSQL major17 and the
+restricted `conflumix_api_login` role. They verify the server address, role and
+database comment `CONFLUMIX Configuration11A synthetic-only disposable database`
+before mutation. Keep the isolated password outside Git/history; do not copy the
+hosted connection or enable these tests against Supabase.
+
+No suitable server exists on the inspected machine. Installation and isolated
+schema/role provisioning require lead approval. Repository migrations depend on
+managed Auth/Storage schemas, so plain PostgreSQL installation alone is not a
+validated schema bootstrap. The synthetic fixture specification is
+`tests/integration/haven_matching_isolated_fixtures.json`; it is **not an executable
+SQL seed**. Full schema/seed and cross-version/concurrency acceptance remain pending.
+
+Offline safety checks (no PostgreSQL required):
+
+```powershell
+dotnet run --project tests/backend/HavenMatching.Postgres.Tests -- --isolation-self-test
+dotnet run --project tests/backend/SharedLifecycle.Tests -- --isolation-self-test
+```
+
+Only after approved provisioning, reviewed synthetic fixtures and secure process
+configuration, run from the repository root:
+
+```powershell
+dotnet run --project tests/backend/HavenMatching.Postgres.Tests -- --preflight
+dotnet run --project tests/backend/HavenMatching.Postgres.Tests -- --baseline-rollback
+dotnet run --project tests/backend/SharedLifecycle.Tests -- --isolated
+dotnet run --project tests/backend/SharedLifecycle.Tests -- --isolated --extended
+```
+
+The baseline runner invokes the actual evaluator without starting the API host or
+provider workers, takes three REPEATABLE READ samples and verifies matching-state
+rollback. It deliberately supports only small fixtures (256 rows per compared
+table/4MiB serialized digest input), and is **not** a complete transactional
+equivalence, commit, cancellation, financial-integrity or concurrency suite. The
+extended lifecycle suite can commit isolated technical fixtures/fence revisions;
+keep its cleanup and original failed evidence. Never run the old hosted rollback
+command as a substitute. See the current
+[Configuration11A gate](testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md#configuration11a--1-january-2027).
+
 ## Environment variable ownership
 
 ### Safepay Sandbox webhook testing
