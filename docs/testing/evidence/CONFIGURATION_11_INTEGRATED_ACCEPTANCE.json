@@ -1,0 +1,4378 @@
+{
+  "configuration": 11,
+  "datePKT": "2027-01-01",
+  "verdict": "PARTIAL; production NOT READY; sustained matching reliability FAIL",
+  "repository": {
+    "branch": "feature/monitoring-and-data-retention",
+    "entryHead": "02ab5d1",
+    "entryWorktree": "clean",
+    "latestCachedOriginMain": "052e886",
+    "gitWrites": false,
+    "localSqlMigrations": 83,
+    "themeSourceFoundInLocalReferences": false,
+    "currentPrivilegedMigrationHistoryAccess": false,
+    "lastPriorPrivilegedHostedEntries": 84,
+    "unrepairedTimestampMappings": 5
+  },
+  "ledgerBefore": {
+    "assignment_points": 96,
+    "assignment_status_counts": {
+      "COMPLETE AND VERIFIED": 23,
+      "PARTIALLY IMPLEMENTED": 71,
+      "BLOCKED \u2014 APPROVAL REQUIRED": 1,
+      "BLOCKED \u2014 EXTERNAL DEPENDENCY": 1
+    },
+    "security_controls": 247,
+    "security_status_counts": {
+      "PARTIALLY IMPLEMENTED": 174,
+      "COMPLETE AND VERIFIED": 5,
+      "NOT APPLICABLE \u2014 JUSTIFIED": 31,
+      "BLOCKED \u2014 EXTERNAL DEPENDENCY": 31,
+      "BLOCKED \u2014 APPROVAL REQUIRED": 4,
+      "IMPLEMENTED BUT UNVERIFIED": 2
+    },
+    "security_section_counts": {
+      "1. SECURE DEVELOPMENT & CODE HYGIENE": {
+        "PARTIALLY IMPLEMENTED": 9,
+        "COMPLETE AND VERIFIED": 1
+      },
+      "2. INJECTION & INPUT SECURITY": {
+        "PARTIALLY IMPLEMENTED": 15,
+        "NOT APPLICABLE \u2014 JUSTIFIED": 3
+      },
+      "3. AUTHENTICATION & IDENTITY SECURITY": {
+        "PARTIALLY IMPLEMENTED": 20,
+        "COMPLETE AND VERIFIED": 1
+      },
+      "4. AUTHORIZATION & ACCESS CONTROL": {
+        "PARTIALLY IMPLEMENTED": 12
+      },
+      "5. API & BACKEND SECURITY": {
+        "PARTIALLY IMPLEMENTED": 16
+      },
+      "6. DATABASE & DATA SECURITY": {
+        "PARTIALLY IMPLEMENTED": 14,
+        "BLOCKED \u2014 EXTERNAL DEPENDENCY": 2,
+        "BLOCKED \u2014 APPROVAL REQUIRED": 1
+      },
+      "7. FILE UPLOAD SECURITY": {
+        "PARTIALLY IMPLEMENTED": 9
+      },
+      "8. FRONTEND SECURITY": {
+        "PARTIALLY IMPLEMENTED": 8,
+        "COMPLETE AND VERIFIED": 1
+      },
+      "9. SECRETS & ENVIRONMENT VARIABLES": {
+        "PARTIALLY IMPLEMENTED": 9
+      },
+      "10. AI FEATURE SECURITY": {
+        "IMPLEMENTED BUT UNVERIFIED": 1,
+        "NOT APPLICABLE \u2014 JUSTIFIED": 14
+      },
+      "11. ABUSE PROTECTION & DoS PREVENTION": {
+        "COMPLETE AND VERIFIED": 1,
+        "PARTIALLY IMPLEMENTED": 10,
+        "BLOCKED \u2014 EXTERNAL DEPENDENCY": 1
+      },
+      "12. SECURE DEPLOYMENT & PRODUCTION CONFIGURATION": {
+        "BLOCKED \u2014 EXTERNAL DEPENDENCY": 13,
+        "BLOCKED \u2014 APPROVAL REQUIRED": 1,
+        "PARTIALLY IMPLEMENTED": 1
+      },
+      "13. AI & MACHINE LEARNING SECURITY": {
+        "NOT APPLICABLE \u2014 JUSTIFIED": 14
+      },
+      "14. LOGGING, MONITORING & INCIDENT DETECTION": {
+        "PARTIALLY IMPLEMENTED": 13,
+        "COMPLETE AND VERIFIED": 1,
+        "BLOCKED \u2014 EXTERNAL DEPENDENCY": 1
+      },
+      "15. DEPENDENCY & SOFTWARE SUPPLY CHAIN SECURITY": {
+        "PARTIALLY IMPLEMENTED": 11,
+        "BLOCKED \u2014 EXTERNAL DEPENDENCY": 1
+      },
+      "16. SECURE DEPLOYMENT & PRODUCTION CONFIGURATION": {
+        "BLOCKED \u2014 EXTERNAL DEPENDENCY": 12,
+        "BLOCKED \u2014 APPROVAL REQUIRED": 1,
+        "PARTIALLY IMPLEMENTED": 1,
+        "IMPLEMENTED BUT UNVERIFIED": 1
+      },
+      "17. PRIVACY & PERSONAL DATA PROTECTION": {
+        "PARTIALLY IMPLEMENTED": 10
+      },
+      "18. SECURITY TESTING & FINAL AUDIT": {
+        "PARTIALLY IMPLEMENTED": 16,
+        "BLOCKED \u2014 APPROVAL REQUIRED": 1,
+        "BLOCKED \u2014 EXTERNAL DEPENDENCY": 1
+      }
+    },
+    "verification": "All original96 requirement bodies and all247 Word control bodies match exactly. Counts/evidence fields structurally reconciled; this does not prove implementation claims."
+  },
+  "ledgerAfter": {
+    "assignment_points": 96,
+    "assignment_status_counts": {
+      "COMPLETE AND VERIFIED": 23,
+      "PARTIALLY IMPLEMENTED": 71,
+      "BLOCKED \u2014 APPROVAL REQUIRED": 1,
+      "BLOCKED \u2014 EXTERNAL DEPENDENCY": 1
+    },
+    "security_controls": 247,
+    "security_status_counts": {
+      "PARTIALLY IMPLEMENTED": 174,
+      "COMPLETE AND VERIFIED": 6,
+      "NOT APPLICABLE \u2014 JUSTIFIED": 31,
+      "BLOCKED \u2014 EXTERNAL DEPENDENCY": 31,
+      "BLOCKED \u2014 APPROVAL REQUIRED": 4,
+      "IMPLEMENTED BUT UNVERIFIED": 1
+    },
+    "security_section_counts": {
+      "1. SECURE DEVELOPMENT & CODE HYGIENE": {
+        "PARTIALLY IMPLEMENTED": 9,
+        "COMPLETE AND VERIFIED": 1
+      },
+      "2. INJECTION & INPUT SECURITY": {
+        "PARTIALLY IMPLEMENTED": 15,
+        "NOT APPLICABLE \u2014 JUSTIFIED": 3
+      },
+      "3. AUTHENTICATION & IDENTITY SECURITY": {
+        "PARTIALLY IMPLEMENTED": 20,
+        "COMPLETE AND VERIFIED": 1
+      },
+      "4. AUTHORIZATION & ACCESS CONTROL": {
+        "PARTIALLY IMPLEMENTED": 12
+      },
+      "5. API & BACKEND SECURITY": {
+        "PARTIALLY IMPLEMENTED": 16
+      },
+      "6. DATABASE & DATA SECURITY": {
+        "PARTIALLY IMPLEMENTED": 14,
+        "BLOCKED \u2014 EXTERNAL DEPENDENCY": 2,
+        "BLOCKED \u2014 APPROVAL REQUIRED": 1
+      },
+      "7. FILE UPLOAD SECURITY": {
+        "PARTIALLY IMPLEMENTED": 9
+      },
+      "8. FRONTEND SECURITY": {
+        "PARTIALLY IMPLEMENTED": 8,
+        "COMPLETE AND VERIFIED": 1
+      },
+      "9. SECRETS & ENVIRONMENT VARIABLES": {
+        "PARTIALLY IMPLEMENTED": 9
+      },
+      "10. AI FEATURE SECURITY": {
+        "COMPLETE AND VERIFIED": 1,
+        "NOT APPLICABLE \u2014 JUSTIFIED": 14
+      },
+      "11. ABUSE PROTECTION & DoS PREVENTION": {
+        "COMPLETE AND VERIFIED": 1,
+        "PARTIALLY IMPLEMENTED": 10,
+        "BLOCKED \u2014 EXTERNAL DEPENDENCY": 1
+      },
+      "12. SECURE DEPLOYMENT & PRODUCTION CONFIGURATION": {
+        "BLOCKED \u2014 EXTERNAL DEPENDENCY": 13,
+        "BLOCKED \u2014 APPROVAL REQUIRED": 1,
+        "PARTIALLY IMPLEMENTED": 1
+      },
+      "13. AI & MACHINE LEARNING SECURITY": {
+        "NOT APPLICABLE \u2014 JUSTIFIED": 14
+      },
+      "14. LOGGING, MONITORING & INCIDENT DETECTION": {
+        "PARTIALLY IMPLEMENTED": 13,
+        "COMPLETE AND VERIFIED": 1,
+        "BLOCKED \u2014 EXTERNAL DEPENDENCY": 1
+      },
+      "15. DEPENDENCY & SOFTWARE SUPPLY CHAIN SECURITY": {
+        "PARTIALLY IMPLEMENTED": 11,
+        "BLOCKED \u2014 EXTERNAL DEPENDENCY": 1
+      },
+      "16. SECURE DEPLOYMENT & PRODUCTION CONFIGURATION": {
+        "BLOCKED \u2014 EXTERNAL DEPENDENCY": 12,
+        "BLOCKED \u2014 APPROVAL REQUIRED": 1,
+        "PARTIALLY IMPLEMENTED": 1,
+        "IMPLEMENTED BUT UNVERIFIED": 1
+      },
+      "17. PRIVACY & PERSONAL DATA PROTECTION": {
+        "PARTIALLY IMPLEMENTED": 10
+      },
+      "18. SECURITY TESTING & FINAL AUDIT": {
+        "PARTIALLY IMPLEMENTED": 16,
+        "BLOCKED \u2014 APPROVAL REQUIRED": 1,
+        "BLOCKED \u2014 EXTERNAL DEPENDENCY": 1
+      }
+    },
+    "verification": "All original96 requirement bodies and all247 Word control bodies match exactly. Counts/evidence fields structurally reconciled; this does not prove implementation claims."
+  },
+  "statusTransitions": [
+    {
+      "control": "10.1",
+      "from": "IMPLEMENTED BUT UNVERIFIED",
+      "to": "COMPLETE AND VERIFIED",
+      "reason": "Current application applicability inventory verifies descriptive-only analytics and no AI/model integration. Conditional AI controls remain inapplicable; no AI-service security claim."
+    }
+  ],
+  "backendProjects": [
+    {
+      "project": "RequestProtection.Tests",
+      "exit": 0
+    },
+    {
+      "project": "AnalyticsRuntime.Tests",
+      "exit": 0
+    },
+    {
+      "project": "Deployment.Tests",
+      "exit": 0
+    },
+    {
+      "project": "JwtValidation.Tests",
+      "exit": 0
+    },
+    {
+      "project": "UploadScanning.Tests",
+      "exit": 0
+    },
+    {
+      "project": "RelayResale.Tests",
+      "exit": 0
+    },
+    {
+      "project": "TaskPublisherRules.Tests",
+      "exit": 0
+    },
+    {
+      "project": "TaskExecutionRules.Tests",
+      "exit": 0
+    },
+    {
+      "project": "HavenSharedPaymentContractChecks",
+      "exit": 0
+    },
+    {
+      "project": "AccessIsolation.Tests",
+      "exit": 0
+    },
+    {
+      "project": "SharedAccount.Tests",
+      "exit": 0
+    },
+    {
+      "project": "HavenMatchingFreshness.Tests",
+      "exit": 0
+    },
+    {
+      "project": "HavenMatchingPerformance.Tests",
+      "exit": 0
+    },
+    {
+      "project": "GeographyAttributes.Tests",
+      "exit": 0
+    },
+    {
+      "project": "MarketplaceIntelligence.Tests",
+      "exit": 0
+    },
+    {
+      "project": "ForgeIntelligence.Tests",
+      "exit": 0
+    },
+    {
+      "project": "HavenContributionRules.Tests",
+      "exit": 0
+    },
+    {
+      "project": "HavenNeedRules.Tests",
+      "exit": 0
+    },
+    {
+      "project": "HavenProfileRules.Tests",
+      "exit": 0
+    },
+    {
+      "project": "HavenResourceRules.Tests",
+      "exit": 0
+    },
+    {
+      "project": "SharedLifecycle.Tests",
+      "exit": 1
+    }
+  ],
+  "backendFailure": {
+    "project": "SharedLifecycle.Tests",
+    "original": "FAIL: expected two existing eligible sources, got3; transaction rolled back.",
+    "fix": "One deterministic source per mode; actual READ ONLY PostgreSQL selection returned2rows/2modes.",
+    "remaining": "Full mutation/rollback/concurrency matrix not rerun; isolated approved population required. No pass or PostgreSQL transaction-equivalence claim."
+  },
+  "frontendCI": {
+    "scripts": [
+      {
+        "script": "password-location-security",
+        "exit": 0
+      },
+      {
+        "script": "identity-singleflight",
+        "exit": 0
+      },
+      {
+        "script": "account-metadata-reads",
+        "exit": 0
+      },
+      {
+        "script": "private-product-media",
+        "exit": 0
+      },
+      {
+        "script": "public-media-csp",
+        "exit": 0
+      },
+      {
+        "script": "account-security-policy",
+        "exit": 0
+      },
+      {
+        "script": "bff-session-prototype",
+        "exit": 0
+      }
+    ],
+    "typecheckExit": 0,
+    "lintExit": 0,
+    "lintWarnings": 5,
+    "productionBuildExit": 0,
+    "staticPages": 124,
+    "npmCiExit": 0,
+    "npmPolicy": "Remote restriction unchanged; unrs-resolver postinstall blocked by existing allowScripts policy. Build passed without bypass."
+  },
+  "python": {
+    "localVersion": "3.14.7",
+    "workflowTarget": "3.13",
+    "testsPassed": 435,
+    "seconds": 224.77,
+    "warnings": 2,
+    "warningTypes": [
+      "OpenTelemetry deprecation",
+      "Starlette/httpx deprecation"
+    ],
+    "pipCheck": "PASS",
+    "banditIssues": 0,
+    "banditSkipped": 0,
+    "operationalLegacyAssertions": 18,
+    "newGithubActionsRun": false
+  },
+  "dependencies": {
+    "npmRoot": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "npmWeb": {
+      "info": 0,
+      "low": 0,
+      "moderate": 9,
+      "high": 0,
+      "critical": 0,
+      "total": 9
+    },
+    "npmRemaining": [
+      {
+        "package": "@typescript-eslint/eslint-plugin",
+        "severity": "moderate",
+        "affectedRange": "6.16.0 - 8.72.2",
+        "fixAvailable": true
+      },
+      {
+        "package": "@typescript-eslint/parser",
+        "severity": "moderate",
+        "affectedRange": "6.16.0 - 8.72.2",
+        "fixAvailable": true
+      },
+      {
+        "package": "@typescript-eslint/type-utils",
+        "severity": "moderate",
+        "affectedRange": "6.16.0 - 8.72.2",
+        "fixAvailable": true
+      },
+      {
+        "package": "@typescript-eslint/typescript-estree",
+        "severity": "moderate",
+        "affectedRange": "6.16.0 - 8.72.2",
+        "fixAvailable": true
+      },
+      {
+        "package": "@typescript-eslint/utils",
+        "severity": "moderate",
+        "affectedRange": "6.16.0 - 8.72.2",
+        "fixAvailable": true
+      },
+      {
+        "package": "exceljs",
+        "severity": "moderate",
+        "affectedRange": ">=3.5.0",
+        "fixAvailable": {
+          "name": "exceljs",
+          "version": "3.4.0",
+          "isSemVerMajor": true
+        }
+      },
+      {
+        "package": "minimatch",
+        "severity": "moderate",
+        "affectedRange": "7.0.0 - 11.0.7",
+        "fixAvailable": true
+      },
+      {
+        "package": "typescript-eslint",
+        "severity": "moderate",
+        "affectedRange": "<=8.72.2",
+        "fixAvailable": true
+      },
+      {
+        "package": "uuid",
+        "severity": "moderate",
+        "affectedRange": "<11.1.1",
+        "fixAvailable": {
+          "name": "exceljs",
+          "version": "3.4.0",
+          "isSemVerMajor": true
+        }
+      }
+    ],
+    "semverPatches": {
+      "6.3.1": "6.3.2",
+      "7.8.5": "7.8.6"
+    },
+    "dotnet": "No known vulnerable packages reported by current NuGet sources.",
+    "pythonFindings": [
+      {
+        "package": "pillow",
+        "version": "13.0.0",
+        "advisories": [
+          {
+            "id": "CVE-2026-137940",
+            "aliases": [
+              "GHSA-rr9w-vmjp-9cg9"
+            ],
+            "publishedFixVersions": []
+          }
+        ]
+      }
+    ],
+    "pillowOfficialLatest": "13.0.0",
+    "pillow13_1_0MetadataHttp": 404,
+    "pillowMaintainerSeverity": "Low",
+    "pillowExposure": "No ImageMath/untrusted TIFF path identified; Matplotlib PNG functionality preserved. Audit gate remains failing."
+  },
+  "liveReadOnly": {
+    "startedUtc": "2027-01-01T12:27:14.502242+00:00",
+    "checks": [
+      {
+        "check": "Normal provider sign-in and API identity",
+        "role": "community",
+        "status": 200,
+        "passed": true,
+        "clientMs": 12457.897,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true,
+        "expectedIdentity": true
+      },
+      {
+        "check": "Normal provider sign-in and API identity",
+        "role": "professional",
+        "status": 200,
+        "passed": true,
+        "clientMs": 187.146,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true,
+        "expectedIdentity": true
+      },
+      {
+        "check": "Normal provider sign-in and API identity",
+        "role": "haven",
+        "status": 200,
+        "passed": true,
+        "clientMs": 130.481,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true,
+        "expectedIdentity": true
+      },
+      {
+        "check": "API health",
+        "role": null,
+        "status": 200,
+        "passed": true,
+        "clientMs": 226.446,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Database readiness",
+        "role": null,
+        "status": 200,
+        "passed": true,
+        "clientMs": 196.895,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "TROVE discovery",
+        "role": null,
+        "status": 200,
+        "passed": true,
+        "clientMs": 1296.117,
+        "failureCategory": null,
+        "privateNoStore": false,
+        "correlation32": true
+      },
+      {
+        "check": "RELAY discovery",
+        "role": null,
+        "status": 200,
+        "passed": true,
+        "clientMs": 6435.489,
+        "failureCategory": null,
+        "privateNoStore": false,
+        "correlation32": true
+      },
+      {
+        "check": "FORGE discovery analytics",
+        "role": null,
+        "status": 200,
+        "passed": true,
+        "clientMs": 1086.794,
+        "failureCategory": null,
+        "privateNoStore": false,
+        "correlation32": true
+      },
+      {
+        "check": "HAVEN resource analytics",
+        "role": null,
+        "status": 200,
+        "passed": true,
+        "clientMs": 1359.612,
+        "failureCategory": null,
+        "privateNoStore": false,
+        "correlation32": true
+      },
+      {
+        "check": "TROVE browse analytics",
+        "role": null,
+        "status": 200,
+        "passed": true,
+        "clientMs": 4845.283,
+        "failureCategory": null,
+        "privateNoStore": false,
+        "correlation32": true
+      },
+      {
+        "check": "Shared account read",
+        "role": "community",
+        "status": 200,
+        "passed": true,
+        "clientMs": 434.887,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Shared account read",
+        "role": "community",
+        "status": 200,
+        "passed": true,
+        "clientMs": 1381.527,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Shared account read",
+        "role": "professional",
+        "status": 200,
+        "passed": true,
+        "clientMs": 235.935,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Shared account read",
+        "role": "professional",
+        "status": 200,
+        "passed": true,
+        "clientMs": 595.22,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Shared account read",
+        "role": "haven",
+        "status": 200,
+        "passed": true,
+        "clientMs": 225.424,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Shared account read",
+        "role": "haven",
+        "status": 200,
+        "passed": true,
+        "clientMs": 522.892,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "TROVE owner intelligence",
+        "role": "community",
+        "status": 200,
+        "passed": true,
+        "clientMs": 6305.67,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Professional RELAY intelligence",
+        "role": "professional",
+        "status": 200,
+        "passed": true,
+        "clientMs": 4578.662,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Community RELAY intelligence",
+        "role": "community",
+        "status": 200,
+        "passed": true,
+        "clientMs": 2950.401,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "FORGE publisher intelligence",
+        "role": "community",
+        "status": 200,
+        "passed": true,
+        "clientMs": 4371.522,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "FORGE solver intelligence",
+        "role": "professional",
+        "status": 200,
+        "passed": true,
+        "clientMs": 4434.218,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "HAVEN organization intelligence",
+        "role": "haven",
+        "status": 200,
+        "passed": true,
+        "clientMs": 4096.844,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "HAVEN organization needs",
+        "role": "haven",
+        "status": 200,
+        "passed": true,
+        "clientMs": 891.77,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "HAVEN resource-owner intelligence",
+        "role": "community",
+        "status": 200,
+        "passed": true,
+        "clientMs": 1994.397,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "HAVEN contribution claims",
+        "role": "community",
+        "status": 200,
+        "passed": true,
+        "clientMs": 756.024,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Organization ownership prerequisite",
+        "role": "haven",
+        "status": 200,
+        "passed": true,
+        "clientMs": 635.457,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Anonymous protected rejection",
+        "role": null,
+        "status": 401,
+        "passed": true,
+        "clientMs": 15.69,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Anonymous protected rejection",
+        "role": null,
+        "status": 401,
+        "passed": true,
+        "clientMs": 13.239,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Anonymous protected rejection",
+        "role": null,
+        "status": 401,
+        "passed": true,
+        "clientMs": 8.254,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Anonymous protected rejection",
+        "role": null,
+        "status": 401,
+        "passed": true,
+        "clientMs": 5.807,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Anonymous protected rejection",
+        "role": null,
+        "status": 401,
+        "passed": true,
+        "clientMs": 13.699,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "No public metrics endpoint",
+        "role": null,
+        "status": 404,
+        "passed": true,
+        "clientMs": 5.96,
+        "failureCategory": null,
+        "privateNoStore": false,
+        "correlation32": true
+      },
+      {
+        "check": "Sustained matching",
+        "role": "haven",
+        "status": 200,
+        "passed": true,
+        "clientMs": 1661.709,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Sustained analytics",
+        "role": "haven",
+        "status": 200,
+        "passed": true,
+        "clientMs": 1756.41,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Sustained matching",
+        "role": "haven",
+        "status": 200,
+        "passed": true,
+        "clientMs": 1803.383,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Sustained analytics",
+        "role": "haven",
+        "status": 200,
+        "passed": true,
+        "clientMs": 2626.043,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Sustained matching",
+        "role": "haven",
+        "status": 200,
+        "passed": true,
+        "clientMs": 1760.559,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Sustained analytics",
+        "role": "haven",
+        "status": 200,
+        "passed": true,
+        "clientMs": 1361.722,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Sustained matching",
+        "role": "haven",
+        "status": 200,
+        "passed": true,
+        "clientMs": 2206.522,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Sustained analytics",
+        "role": "haven",
+        "status": 200,
+        "passed": true,
+        "clientMs": 1337.771,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Sustained matching",
+        "role": "haven",
+        "status": 200,
+        "passed": true,
+        "clientMs": 3672.988,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Sustained analytics",
+        "role": "haven",
+        "status": 200,
+        "passed": true,
+        "clientMs": 2086.759,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Sustained matching",
+        "role": "haven",
+        "status": 200,
+        "passed": true,
+        "clientMs": 1615.284,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Sustained analytics",
+        "role": "haven",
+        "status": 200,
+        "passed": true,
+        "clientMs": 1171.85,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Sustained matching",
+        "role": "haven",
+        "status": 200,
+        "passed": true,
+        "clientMs": 1781.707,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Sustained analytics",
+        "role": "haven",
+        "status": 200,
+        "passed": true,
+        "clientMs": 1272.943,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Sustained matching",
+        "role": "haven",
+        "status": 200,
+        "passed": true,
+        "clientMs": 2072.153,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Sustained analytics",
+        "role": "haven",
+        "status": 200,
+        "passed": true,
+        "clientMs": 1757.873,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Sustained matching",
+        "role": "haven",
+        "status": 200,
+        "passed": true,
+        "clientMs": 2167.084,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Sustained analytics",
+        "role": "haven",
+        "status": 200,
+        "passed": true,
+        "clientMs": 1636.927,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Sustained matching",
+        "role": "haven",
+        "status": 200,
+        "passed": true,
+        "clientMs": 1731.02,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Sustained analytics",
+        "role": "haven",
+        "status": 200,
+        "passed": true,
+        "clientMs": 1406.882,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Sustained matching",
+        "role": "haven",
+        "status": 200,
+        "passed": true,
+        "clientMs": 2244.471,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Sustained analytics",
+        "role": "haven",
+        "status": 200,
+        "passed": true,
+        "clientMs": 1667.172,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Sustained matching",
+        "role": "haven",
+        "status": 200,
+        "passed": true,
+        "clientMs": 1668.274,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Sustained analytics",
+        "role": "haven",
+        "status": 200,
+        "passed": true,
+        "clientMs": 1337.821,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Sustained matching",
+        "role": "haven",
+        "status": 200,
+        "passed": true,
+        "clientMs": 1894.959,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Sustained analytics",
+        "role": "haven",
+        "status": 200,
+        "passed": true,
+        "clientMs": 1443.175,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Sustained matching",
+        "role": "haven",
+        "status": 200,
+        "passed": true,
+        "clientMs": 3746.555,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Sustained analytics",
+        "role": "haven",
+        "status": 200,
+        "passed": true,
+        "clientMs": 2326.198,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Sustained matching",
+        "role": "haven",
+        "status": 200,
+        "passed": true,
+        "clientMs": 1692.185,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Sustained analytics",
+        "role": "haven",
+        "status": 200,
+        "passed": true,
+        "clientMs": 1212.863,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Sustained matching",
+        "role": "haven",
+        "status": 200,
+        "passed": true,
+        "clientMs": 1738.753,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Sustained analytics",
+        "role": "haven",
+        "status": 200,
+        "passed": true,
+        "clientMs": 1212.264,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Sustained matching",
+        "role": "haven",
+        "status": 200,
+        "passed": true,
+        "clientMs": 3561.984,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Sustained analytics",
+        "role": "haven",
+        "status": 200,
+        "passed": true,
+        "clientMs": 1462.199,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Sustained matching",
+        "role": "haven",
+        "status": 200,
+        "passed": true,
+        "clientMs": 1711.524,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Sustained analytics",
+        "role": "haven",
+        "status": 200,
+        "passed": true,
+        "clientMs": 1199.876,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Sustained matching",
+        "role": "haven",
+        "status": 200,
+        "passed": true,
+        "clientMs": 1874.301,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Sustained analytics",
+        "role": "haven",
+        "status": 200,
+        "passed": true,
+        "clientMs": 2350.604,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      }
+    ],
+    "matchingSamples": [
+      {
+        "utc": "2027-01-01T12:28:28.766085+00:00",
+        "elapsedSeconds": 0.0,
+        "matching": {
+          "check": "Sustained matching",
+          "role": "haven",
+          "status": 200,
+          "passed": true,
+          "clientMs": 1661.709,
+          "failureCategory": null,
+          "privateNoStore": true,
+          "correlation32": true
+        },
+        "analytics": {
+          "check": "Sustained analytics",
+          "role": "haven",
+          "status": 200,
+          "passed": true,
+          "clientMs": 1756.41,
+          "failureCategory": null,
+          "privateNoStore": true,
+          "correlation32": true
+        }
+      },
+      {
+        "utc": "2027-01-01T12:28:48.766428+00:00",
+        "elapsedSeconds": 20.0,
+        "matching": {
+          "check": "Sustained matching",
+          "role": "haven",
+          "status": 200,
+          "passed": true,
+          "clientMs": 1803.383,
+          "failureCategory": null,
+          "privateNoStore": true,
+          "correlation32": true
+        },
+        "analytics": {
+          "check": "Sustained analytics",
+          "role": "haven",
+          "status": 200,
+          "passed": true,
+          "clientMs": 2626.043,
+          "failureCategory": null,
+          "privateNoStore": true,
+          "correlation32": true
+        }
+      },
+      {
+        "utc": "2027-01-01T12:29:08.766749+00:00",
+        "elapsedSeconds": 40.001,
+        "matching": {
+          "check": "Sustained matching",
+          "role": "haven",
+          "status": 200,
+          "passed": true,
+          "clientMs": 1760.559,
+          "failureCategory": null,
+          "privateNoStore": true,
+          "correlation32": true
+        },
+        "analytics": {
+          "check": "Sustained analytics",
+          "role": "haven",
+          "status": 200,
+          "passed": true,
+          "clientMs": 1361.722,
+          "failureCategory": null,
+          "privateNoStore": true,
+          "correlation32": true
+        }
+      },
+      {
+        "utc": "2027-01-01T12:29:28.766431+00:00",
+        "elapsedSeconds": 60.001,
+        "matching": {
+          "check": "Sustained matching",
+          "role": "haven",
+          "status": 200,
+          "passed": true,
+          "clientMs": 2206.522,
+          "failureCategory": null,
+          "privateNoStore": true,
+          "correlation32": true
+        },
+        "analytics": {
+          "check": "Sustained analytics",
+          "role": "haven",
+          "status": 200,
+          "passed": true,
+          "clientMs": 1337.771,
+          "failureCategory": null,
+          "privateNoStore": true,
+          "correlation32": true
+        }
+      },
+      {
+        "utc": "2027-01-01T12:29:48.766252+00:00",
+        "elapsedSeconds": 80.0,
+        "matching": {
+          "check": "Sustained matching",
+          "role": "haven",
+          "status": 200,
+          "passed": true,
+          "clientMs": 3672.988,
+          "failureCategory": null,
+          "privateNoStore": true,
+          "correlation32": true
+        },
+        "analytics": {
+          "check": "Sustained analytics",
+          "role": "haven",
+          "status": 200,
+          "passed": true,
+          "clientMs": 2086.759,
+          "failureCategory": null,
+          "privateNoStore": true,
+          "correlation32": true
+        }
+      },
+      {
+        "utc": "2027-01-01T12:30:08.766662+00:00",
+        "elapsedSeconds": 100.001,
+        "matching": {
+          "check": "Sustained matching",
+          "role": "haven",
+          "status": 200,
+          "passed": true,
+          "clientMs": 1615.284,
+          "failureCategory": null,
+          "privateNoStore": true,
+          "correlation32": true
+        },
+        "analytics": {
+          "check": "Sustained analytics",
+          "role": "haven",
+          "status": 200,
+          "passed": true,
+          "clientMs": 1171.85,
+          "failureCategory": null,
+          "privateNoStore": true,
+          "correlation32": true
+        }
+      },
+      {
+        "utc": "2027-01-01T12:30:28.766341+00:00",
+        "elapsedSeconds": 120.0,
+        "matching": {
+          "check": "Sustained matching",
+          "role": "haven",
+          "status": 200,
+          "passed": true,
+          "clientMs": 1781.707,
+          "failureCategory": null,
+          "privateNoStore": true,
+          "correlation32": true
+        },
+        "analytics": {
+          "check": "Sustained analytics",
+          "role": "haven",
+          "status": 200,
+          "passed": true,
+          "clientMs": 1272.943,
+          "failureCategory": null,
+          "privateNoStore": true,
+          "correlation32": true
+        }
+      },
+      {
+        "utc": "2027-01-01T12:30:48.766487+00:00",
+        "elapsedSeconds": 140.001,
+        "matching": {
+          "check": "Sustained matching",
+          "role": "haven",
+          "status": 200,
+          "passed": true,
+          "clientMs": 2072.153,
+          "failureCategory": null,
+          "privateNoStore": true,
+          "correlation32": true
+        },
+        "analytics": {
+          "check": "Sustained analytics",
+          "role": "haven",
+          "status": 200,
+          "passed": true,
+          "clientMs": 1757.873,
+          "failureCategory": null,
+          "privateNoStore": true,
+          "correlation32": true
+        }
+      },
+      {
+        "utc": "2027-01-01T12:31:08.766388+00:00",
+        "elapsedSeconds": 160.0,
+        "matching": {
+          "check": "Sustained matching",
+          "role": "haven",
+          "status": 200,
+          "passed": true,
+          "clientMs": 2167.084,
+          "failureCategory": null,
+          "privateNoStore": true,
+          "correlation32": true
+        },
+        "analytics": {
+          "check": "Sustained analytics",
+          "role": "haven",
+          "status": 200,
+          "passed": true,
+          "clientMs": 1636.927,
+          "failureCategory": null,
+          "privateNoStore": true,
+          "correlation32": true
+        }
+      },
+      {
+        "utc": "2027-01-01T12:31:28.766285+00:00",
+        "elapsedSeconds": 180.0,
+        "matching": {
+          "check": "Sustained matching",
+          "role": "haven",
+          "status": 200,
+          "passed": true,
+          "clientMs": 1731.02,
+          "failureCategory": null,
+          "privateNoStore": true,
+          "correlation32": true
+        },
+        "analytics": {
+          "check": "Sustained analytics",
+          "role": "haven",
+          "status": 200,
+          "passed": true,
+          "clientMs": 1406.882,
+          "failureCategory": null,
+          "privateNoStore": true,
+          "correlation32": true
+        }
+      },
+      {
+        "utc": "2027-01-01T12:31:48.766456+00:00",
+        "elapsedSeconds": 200.0,
+        "matching": {
+          "check": "Sustained matching",
+          "role": "haven",
+          "status": 200,
+          "passed": true,
+          "clientMs": 2244.471,
+          "failureCategory": null,
+          "privateNoStore": true,
+          "correlation32": true
+        },
+        "analytics": {
+          "check": "Sustained analytics",
+          "role": "haven",
+          "status": 200,
+          "passed": true,
+          "clientMs": 1667.172,
+          "failureCategory": null,
+          "privateNoStore": true,
+          "correlation32": true
+        }
+      },
+      {
+        "utc": "2027-01-01T12:32:08.766281+00:00",
+        "elapsedSeconds": 220.0,
+        "matching": {
+          "check": "Sustained matching",
+          "role": "haven",
+          "status": 200,
+          "passed": true,
+          "clientMs": 1668.274,
+          "failureCategory": null,
+          "privateNoStore": true,
+          "correlation32": true
+        },
+        "analytics": {
+          "check": "Sustained analytics",
+          "role": "haven",
+          "status": 200,
+          "passed": true,
+          "clientMs": 1337.821,
+          "failureCategory": null,
+          "privateNoStore": true,
+          "correlation32": true
+        }
+      },
+      {
+        "utc": "2027-01-01T12:32:28.767059+00:00",
+        "elapsedSeconds": 240.001,
+        "matching": {
+          "check": "Sustained matching",
+          "role": "haven",
+          "status": 200,
+          "passed": true,
+          "clientMs": 1894.959,
+          "failureCategory": null,
+          "privateNoStore": true,
+          "correlation32": true
+        },
+        "analytics": {
+          "check": "Sustained analytics",
+          "role": "haven",
+          "status": 200,
+          "passed": true,
+          "clientMs": 1443.175,
+          "failureCategory": null,
+          "privateNoStore": true,
+          "correlation32": true
+        }
+      },
+      {
+        "utc": "2027-01-01T12:32:48.766656+00:00",
+        "elapsedSeconds": 260.001,
+        "matching": {
+          "check": "Sustained matching",
+          "role": "haven",
+          "status": 200,
+          "passed": true,
+          "clientMs": 3746.555,
+          "failureCategory": null,
+          "privateNoStore": true,
+          "correlation32": true
+        },
+        "analytics": {
+          "check": "Sustained analytics",
+          "role": "haven",
+          "status": 200,
+          "passed": true,
+          "clientMs": 2326.198,
+          "failureCategory": null,
+          "privateNoStore": true,
+          "correlation32": true
+        }
+      },
+      {
+        "utc": "2027-01-01T12:33:08.766311+00:00",
+        "elapsedSeconds": 280.002,
+        "matching": {
+          "check": "Sustained matching",
+          "role": "haven",
+          "status": 200,
+          "passed": true,
+          "clientMs": 1692.185,
+          "failureCategory": null,
+          "privateNoStore": true,
+          "correlation32": true
+        },
+        "analytics": {
+          "check": "Sustained analytics",
+          "role": "haven",
+          "status": 200,
+          "passed": true,
+          "clientMs": 1212.863,
+          "failureCategory": null,
+          "privateNoStore": true,
+          "correlation32": true
+        }
+      },
+      {
+        "utc": "2027-01-01T12:33:28.766642+00:00",
+        "elapsedSeconds": 300.001,
+        "matching": {
+          "check": "Sustained matching",
+          "role": "haven",
+          "status": 200,
+          "passed": true,
+          "clientMs": 1738.753,
+          "failureCategory": null,
+          "privateNoStore": true,
+          "correlation32": true
+        },
+        "analytics": {
+          "check": "Sustained analytics",
+          "role": "haven",
+          "status": 200,
+          "passed": true,
+          "clientMs": 1212.264,
+          "failureCategory": null,
+          "privateNoStore": true,
+          "correlation32": true
+        }
+      },
+      {
+        "utc": "2027-01-01T12:33:48.766542+00:00",
+        "elapsedSeconds": 320.001,
+        "matching": {
+          "check": "Sustained matching",
+          "role": "haven",
+          "status": 200,
+          "passed": true,
+          "clientMs": 3561.984,
+          "failureCategory": null,
+          "privateNoStore": true,
+          "correlation32": true
+        },
+        "analytics": {
+          "check": "Sustained analytics",
+          "role": "haven",
+          "status": 200,
+          "passed": true,
+          "clientMs": 1462.199,
+          "failureCategory": null,
+          "privateNoStore": true,
+          "correlation32": true
+        }
+      },
+      {
+        "utc": "2027-01-01T12:34:08.766816+00:00",
+        "elapsedSeconds": 340.001,
+        "matching": {
+          "check": "Sustained matching",
+          "role": "haven",
+          "status": 200,
+          "passed": true,
+          "clientMs": 1711.524,
+          "failureCategory": null,
+          "privateNoStore": true,
+          "correlation32": true
+        },
+        "analytics": {
+          "check": "Sustained analytics",
+          "role": "haven",
+          "status": 200,
+          "passed": true,
+          "clientMs": 1199.876,
+          "failureCategory": null,
+          "privateNoStore": true,
+          "correlation32": true
+        }
+      },
+      {
+        "utc": "2027-01-01T12:34:28.766656+00:00",
+        "elapsedSeconds": 360.002,
+        "matching": {
+          "check": "Sustained matching",
+          "role": "haven",
+          "status": 200,
+          "passed": true,
+          "clientMs": 1874.301,
+          "failureCategory": null,
+          "privateNoStore": true,
+          "correlation32": true
+        },
+        "analytics": {
+          "check": "Sustained analytics",
+          "role": "haven",
+          "status": 200,
+          "passed": true,
+          "clientMs": 2350.604,
+          "failureCategory": null,
+          "privateNoStore": true,
+          "correlation32": true
+        }
+      }
+    ],
+    "businessWrites": 0,
+    "observationSeconds": 364.236,
+    "finishedUtc": "2027-01-01T12:34:33.002364+00:00"
+  },
+  "supplementalReadOnly": {
+    "startedUtc": "2027-01-01T12:45:11.850226+00:00",
+    "checks": [
+      {
+        "check": "Normal provider sign-in and API identity",
+        "role": "community",
+        "status": 200,
+        "passed": true,
+        "clientMs": 283.307,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true,
+        "expectedIdentity": true
+      },
+      {
+        "check": "Normal provider sign-in and API identity",
+        "role": "professional",
+        "status": 200,
+        "passed": true,
+        "clientMs": 111.25,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true,
+        "expectedIdentity": true
+      },
+      {
+        "check": "Normal provider sign-in and API identity",
+        "role": "haven",
+        "status": 200,
+        "passed": true,
+        "clientMs": 205.069,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true,
+        "expectedIdentity": true
+      },
+      {
+        "check": "API health",
+        "role": null,
+        "status": 200,
+        "passed": true,
+        "clientMs": 3.513,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Database readiness",
+        "role": null,
+        "status": 200,
+        "passed": true,
+        "clientMs": 163.17,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "TROVE discovery",
+        "role": null,
+        "status": 200,
+        "passed": true,
+        "clientMs": 342.312,
+        "failureCategory": null,
+        "privateNoStore": false,
+        "correlation32": true
+      },
+      {
+        "check": "RELAY discovery",
+        "role": null,
+        "status": 200,
+        "passed": true,
+        "clientMs": 899.872,
+        "failureCategory": null,
+        "privateNoStore": false,
+        "correlation32": true
+      },
+      {
+        "check": "FORGE discovery analytics",
+        "role": null,
+        "status": 200,
+        "passed": true,
+        "clientMs": 1442.649,
+        "failureCategory": null,
+        "privateNoStore": false,
+        "correlation32": true
+      },
+      {
+        "check": "HAVEN resource analytics",
+        "role": null,
+        "status": 200,
+        "passed": true,
+        "clientMs": 1082.502,
+        "failureCategory": null,
+        "privateNoStore": false,
+        "correlation32": true
+      },
+      {
+        "check": "TROVE browse analytics",
+        "role": null,
+        "status": 200,
+        "passed": true,
+        "clientMs": 79978.054,
+        "failureCategory": null,
+        "privateNoStore": false,
+        "correlation32": true
+      },
+      {
+        "check": "Shared account read",
+        "role": "community",
+        "status": 200,
+        "passed": true,
+        "clientMs": 414.857,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Shared account read",
+        "role": "community",
+        "status": 200,
+        "passed": true,
+        "clientMs": 848.348,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Shared account read",
+        "role": "professional",
+        "status": 200,
+        "passed": true,
+        "clientMs": 229.383,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Shared account read",
+        "role": "professional",
+        "status": 200,
+        "passed": true,
+        "clientMs": 1312.963,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Shared account read",
+        "role": "haven",
+        "status": 200,
+        "passed": true,
+        "clientMs": 309.306,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Shared account read",
+        "role": "haven",
+        "status": 200,
+        "passed": true,
+        "clientMs": 589.062,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "TROVE owner intelligence",
+        "role": "community",
+        "status": 200,
+        "passed": true,
+        "clientMs": 2297.652,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Professional RELAY intelligence",
+        "role": "professional",
+        "status": 200,
+        "passed": true,
+        "clientMs": 2876.218,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Community RELAY intelligence",
+        "role": "community",
+        "status": 200,
+        "passed": true,
+        "clientMs": 1718.984,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "FORGE publisher intelligence",
+        "role": "community",
+        "status": 200,
+        "passed": true,
+        "clientMs": 2896.115,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "FORGE solver intelligence",
+        "role": "professional",
+        "status": 200,
+        "passed": true,
+        "clientMs": 2821.316,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "HAVEN organization intelligence",
+        "role": "haven",
+        "status": 200,
+        "passed": true,
+        "clientMs": 4675.769,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "HAVEN organization needs",
+        "role": "haven",
+        "status": 200,
+        "passed": true,
+        "clientMs": 1563.254,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "HAVEN resource-owner intelligence",
+        "role": "community",
+        "status": 200,
+        "passed": true,
+        "clientMs": 2540.809,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "HAVEN contribution claims",
+        "role": "community",
+        "status": 200,
+        "passed": true,
+        "clientMs": 938.549,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Organization ownership prerequisite",
+        "role": "haven",
+        "status": 200,
+        "passed": true,
+        "clientMs": 698.271,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Owned need isolation prerequisites",
+        "role": "haven",
+        "status": 200,
+        "passed": true,
+        "clientMs": 770.535,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Existing owned need read",
+        "role": "haven",
+        "status": 200,
+        "passed": true,
+        "clientMs": 903.842,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Foreign account private need denied",
+        "role": "community",
+        "status": 403,
+        "passed": true,
+        "clientMs": 545.989,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Owned resource isolation prerequisites",
+        "role": "community",
+        "status": 200,
+        "passed": true,
+        "clientMs": 623.573,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Anonymous protected rejection",
+        "role": null,
+        "status": 401,
+        "passed": true,
+        "clientMs": 2.755,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Anonymous protected rejection",
+        "role": null,
+        "status": 401,
+        "passed": true,
+        "clientMs": 2.872,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Anonymous protected rejection",
+        "role": null,
+        "status": 401,
+        "passed": true,
+        "clientMs": 3.221,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Anonymous protected rejection",
+        "role": null,
+        "status": 401,
+        "passed": true,
+        "clientMs": 3.901,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "Anonymous protected rejection",
+        "role": null,
+        "status": 401,
+        "passed": true,
+        "clientMs": 2.989,
+        "failureCategory": null,
+        "privateNoStore": true,
+        "correlation32": true
+      },
+      {
+        "check": "No public metrics endpoint",
+        "role": null,
+        "status": 404,
+        "passed": true,
+        "clientMs": 16.644,
+        "failureCategory": null,
+        "privateNoStore": false,
+        "correlation32": true
+      }
+    ],
+    "matchingSamples": [],
+    "businessWrites": 0,
+    "finishedUtc": "2027-01-01T12:47:19.250340+00:00"
+  },
+  "unavailableCoverage": [
+    "No owned native-resource candidate for community foreign-ID read.",
+    "No genuine Google/MFA/recovery/global revocation operation.",
+    "No new payment/refund/physical fulfillment or genuine marketplace mutation acceptance."
+  ],
+  "browser": {
+    "pages": [
+      {
+        "role": null,
+        "route": "/",
+        "widths": [
+          {
+            "width": 1920,
+            "overflow": false
+          },
+          {
+            "width": 1440,
+            "overflow": false
+          },
+          {
+            "width": 1024,
+            "overflow": false
+          },
+          {
+            "width": 768,
+            "overflow": false
+          },
+          {
+            "width": 390,
+            "overflow": false
+          }
+        ],
+        "apiReads": [
+          {
+            "path": "/api/intelligence/engagement/config",
+            "status": 200
+          },
+          {
+            "path": "/api/discovery",
+            "status": 200
+          },
+          {
+            "path": "/api/discovery",
+            "status": 200
+          },
+          {
+            "path": "/api/discovery",
+            "status": 200
+          },
+          {
+            "path": "/api/discovery",
+            "status": 200
+          }
+        ],
+        "failedReadCount": 0,
+        "requiredReadStatuses": [],
+        "readyMs": 932,
+        "status": 200,
+        "actualRoute": "/",
+        "identityVerified": true,
+        "csp": true,
+        "nosniff": true,
+        "serviceFailure": false,
+        "passed": true
+      },
+      {
+        "role": null,
+        "route": "/new-products/browse",
+        "widths": [
+          {
+            "width": 1920,
+            "overflow": false
+          },
+          {
+            "width": 1440,
+            "overflow": false
+          },
+          {
+            "width": 1024,
+            "overflow": false
+          },
+          {
+            "width": 768,
+            "overflow": false
+          },
+          {
+            "width": 390,
+            "overflow": false
+          }
+        ],
+        "apiReads": [
+          {
+            "path": "/api/intelligence/engagement/config",
+            "status": 200
+          },
+          {
+            "path": "/api/trove/discovery",
+            "status": 200
+          },
+          {
+            "path": "/api/trove/discovery/categories",
+            "status": 200
+          },
+          {
+            "path": "/api/trove/discovery/facets",
+            "status": 200
+          },
+          {
+            "path": "/api/stores/{id}/logo",
+            "status": 200
+          },
+          {
+            "path": "/api/analytics/trove/browse",
+            "status": 200
+          }
+        ],
+        "failedReadCount": 1,
+        "requiredReadStatuses": [
+          200
+        ],
+        "readyMs": 2226,
+        "status": 200,
+        "actualRoute": "/new-products/browse",
+        "identityVerified": true,
+        "csp": true,
+        "nosniff": true,
+        "serviceFailure": false,
+        "passed": true
+      },
+      {
+        "role": null,
+        "route": "/reuse/browse",
+        "widths": [
+          {
+            "width": 1920,
+            "overflow": false
+          },
+          {
+            "width": 1440,
+            "overflow": false
+          },
+          {
+            "width": 1024,
+            "overflow": false
+          },
+          {
+            "width": 768,
+            "overflow": false
+          },
+          {
+            "width": 390,
+            "overflow": false
+          }
+        ],
+        "apiReads": [
+          {
+            "path": "/api/intelligence/engagement/config",
+            "status": 200
+          },
+          {
+            "path": "/api/reuse/discovery/categories",
+            "status": 200
+          },
+          {
+            "path": "/api/reuse/discovery",
+            "status": 200
+          },
+          {
+            "path": "/api/stores/{id}/logo",
+            "status": 200
+          }
+        ],
+        "failedReadCount": 0,
+        "requiredReadStatuses": [
+          200
+        ],
+        "readyMs": 682,
+        "status": 200,
+        "actualRoute": "/reuse/browse",
+        "identityVerified": true,
+        "csp": true,
+        "nosniff": true,
+        "serviceFailure": false,
+        "passed": true
+      },
+      {
+        "role": null,
+        "route": "/tasks",
+        "widths": [
+          {
+            "width": 1920,
+            "overflow": false
+          },
+          {
+            "width": 1440,
+            "overflow": false
+          },
+          {
+            "width": 1024,
+            "overflow": false
+          },
+          {
+            "width": 768,
+            "overflow": false
+          },
+          {
+            "width": 390,
+            "overflow": false
+          }
+        ],
+        "apiReads": [
+          {
+            "path": "/api/intelligence/engagement/config",
+            "status": 200
+          },
+          {
+            "path": "/api/tasks/discovery/references",
+            "status": 200
+          },
+          {
+            "path": "/api/tasks/discovery",
+            "status": 200
+          },
+          {
+            "path": "/api/tasks/discovery",
+            "status": 200
+          },
+          {
+            "path": "/api/tasks/discovery",
+            "status": 200
+          },
+          {
+            "path": "/api/tasks/discovery",
+            "status": 200
+          },
+          {
+            "path": "/api/tasks/discovery",
+            "status": 200
+          },
+          {
+            "path": "/api/tasks/discovery",
+            "status": 200
+          },
+          {
+            "path": "/api/tasks/discovery",
+            "status": 200
+          }
+        ],
+        "failedReadCount": 0,
+        "requiredReadStatuses": [],
+        "readyMs": 627,
+        "status": 200,
+        "actualRoute": "/tasks",
+        "identityVerified": true,
+        "csp": true,
+        "nosniff": true,
+        "serviceFailure": false,
+        "passed": true
+      },
+      {
+        "role": null,
+        "route": "/donations",
+        "widths": [
+          {
+            "width": 1920,
+            "overflow": false
+          },
+          {
+            "width": 1440,
+            "overflow": false
+          },
+          {
+            "width": 1024,
+            "overflow": false
+          },
+          {
+            "width": 768,
+            "overflow": false
+          },
+          {
+            "width": 390,
+            "overflow": false
+          }
+        ],
+        "apiReads": [
+          {
+            "path": "/api/intelligence/engagement/config",
+            "status": 200
+          },
+          {
+            "path": "/api/haven/impact",
+            "status": 200
+          },
+          {
+            "path": "/api/haven/resources",
+            "status": 200
+          },
+          {
+            "path": "/api/haven/needs",
+            "status": 200
+          },
+          {
+            "path": "/api/haven/resources/{id}/images/{id}",
+            "status": 200
+          },
+          {
+            "path": "/api/haven/resources/{id}/images/{id}",
+            "status": 200
+          }
+        ],
+        "failedReadCount": 1,
+        "requiredReadStatuses": [],
+        "readyMs": 687,
+        "status": 200,
+        "actualRoute": "/donations",
+        "identityVerified": true,
+        "csp": true,
+        "nosniff": true,
+        "serviceFailure": false,
+        "passed": true
+      },
+      {
+        "role": "community",
+        "route": "/account/profile",
+        "widths": [
+          {
+            "width": 1920,
+            "overflow": false
+          },
+          {
+            "width": 1440,
+            "overflow": false
+          },
+          {
+            "width": 1024,
+            "overflow": false
+          },
+          {
+            "width": 768,
+            "overflow": false
+          },
+          {
+            "width": 390,
+            "overflow": false
+          }
+        ],
+        "apiReads": [
+          {
+            "path": "/api/intelligence/engagement/config",
+            "status": 200
+          },
+          {
+            "path": "/api/account/profile",
+            "status": 200
+          },
+          {
+            "path": "/api/account/profile",
+            "status": 200
+          },
+          {
+            "path": "/api/notifications/counts",
+            "status": 200
+          },
+          {
+            "path": "/api/trove/cart",
+            "status": 200
+          },
+          {
+            "path": "/api/reuse/cart",
+            "status": 200
+          },
+          {
+            "path": "/api/auth/me",
+            "status": 200
+          },
+          {
+            "path": "/api/trove/saved-products",
+            "status": 200
+          },
+          {
+            "path": "/api/reuse/saved-listings",
+            "status": 200
+          },
+          {
+            "path": "/api/notifications",
+            "status": 200
+          },
+          {
+            "path": "/api/haven/organization/me",
+            "status": 200
+          },
+          {
+            "path": "/api/account/addresses",
+            "status": 200
+          },
+          {
+            "path": "/api/seller/marketplaces",
+            "status": 200
+          },
+          {
+            "path": "/api/tasks/profiles/me",
+            "status": 200
+          },
+          {
+            "path": "/api/account/profile/photo",
+            "status": 200
+          },
+          {
+            "path": "/api/account/profile/photo",
+            "status": 200
+          }
+        ],
+        "failedReadCount": 4,
+        "requiredReadStatuses": [
+          200
+        ],
+        "readyMs": 1507,
+        "status": 200,
+        "actualRoute": "/account/profile",
+        "identityVerified": true,
+        "csp": true,
+        "nosniff": true,
+        "serviceFailure": false,
+        "passed": true
+      },
+      {
+        "role": "community",
+        "route": "/dashboard/new-products/products",
+        "widths": [
+          {
+            "width": 1920,
+            "overflow": false
+          },
+          {
+            "width": 1440,
+            "overflow": false
+          },
+          {
+            "width": 1024,
+            "overflow": false
+          },
+          {
+            "width": 768,
+            "overflow": false
+          },
+          {
+            "width": 390,
+            "overflow": false
+          }
+        ],
+        "apiReads": [
+          {
+            "path": "/api/intelligence/engagement/config",
+            "status": 200
+          },
+          {
+            "path": "/api/seller/marketplaces",
+            "status": 200
+          },
+          {
+            "path": "/api/seller/onboarding",
+            "status": 200
+          },
+          {
+            "path": "/api/auth/me",
+            "status": 200
+          },
+          {
+            "path": "/api/seller/trove/categories/status",
+            "status": 200
+          },
+          {
+            "path": "/api/seller/trove/store",
+            "status": 200
+          },
+          {
+            "path": "/api/seller/trove/stock-alerts",
+            "status": 200
+          },
+          {
+            "path": "/api/seller/trove/products/section-counts",
+            "status": 200
+          },
+          {
+            "path": "/api/seller/trove/orders/actionable-count",
+            "status": 200
+          },
+          {
+            "path": "/api/seller/trove/products",
+            "status": 200
+          }
+        ],
+        "failedReadCount": 0,
+        "requiredReadStatuses": [
+          200
+        ],
+        "readyMs": 14601,
+        "status": 200,
+        "actualRoute": "/dashboard/new-products/products",
+        "identityVerified": true,
+        "csp": true,
+        "nosniff": true,
+        "serviceFailure": false,
+        "passed": true
+      },
+      {
+        "role": "community",
+        "route": "/account/reuse/listings/analytics",
+        "widths": [
+          {
+            "width": 1920,
+            "overflow": false
+          },
+          {
+            "width": 1440,
+            "overflow": false
+          },
+          {
+            "width": 1024,
+            "overflow": false
+          },
+          {
+            "width": 768,
+            "overflow": false
+          },
+          {
+            "width": 390,
+            "overflow": false
+          }
+        ],
+        "apiReads": [
+          {
+            "path": "/api/intelligence/engagement/config",
+            "status": 200
+          },
+          {
+            "path": "/api/notifications/counts",
+            "status": 200
+          },
+          {
+            "path": "/api/account/profile",
+            "status": 200
+          },
+          {
+            "path": "/api/trove/cart",
+            "status": 200
+          },
+          {
+            "path": "/api/reuse/cart",
+            "status": 200
+          },
+          {
+            "path": "/api/notifications",
+            "status": 200
+          },
+          {
+            "path": "/api/trove/saved-products",
+            "status": 200
+          },
+          {
+            "path": "/api/reuse/saved-listings",
+            "status": 200
+          },
+          {
+            "path": "/api/tasks/profiles/me",
+            "status": 200
+          },
+          {
+            "path": "/api/auth/me",
+            "status": 200
+          },
+          {
+            "path": "/api/account/reuse/listings/intelligence",
+            "status": 200
+          },
+          {
+            "path": "/api/seller/marketplaces",
+            "status": 200
+          },
+          {
+            "path": "/api/tasks/profiles/me",
+            "status": 200
+          },
+          {
+            "path": "/api/haven/organization/me",
+            "status": 200
+          },
+          {
+            "path": "/api/account/profile/photo",
+            "status": 200
+          }
+        ],
+        "failedReadCount": 0,
+        "requiredReadStatuses": [
+          200
+        ],
+        "readyMs": 2605,
+        "status": 200,
+        "actualRoute": "/account/reuse/listings/analytics",
+        "identityVerified": true,
+        "csp": true,
+        "nosniff": true,
+        "serviceFailure": false,
+        "passed": true
+      },
+      {
+        "role": "community",
+        "route": "/dashboard/tasks/publisher/analytics",
+        "widths": [
+          {
+            "width": 1920,
+            "overflow": false
+          },
+          {
+            "width": 1440,
+            "overflow": false
+          },
+          {
+            "width": 1024,
+            "overflow": false
+          },
+          {
+            "width": 768,
+            "overflow": false
+          },
+          {
+            "width": 390,
+            "overflow": false
+          }
+        ],
+        "apiReads": [
+          {
+            "path": "/api/intelligence/engagement/config",
+            "status": 200
+          },
+          {
+            "path": "/api/account/profile",
+            "status": 200
+          },
+          {
+            "path": "/api/trove/cart",
+            "status": 200
+          },
+          {
+            "path": "/api/tasks/profiles/me",
+            "status": 200
+          },
+          {
+            "path": "/api/notifications/counts",
+            "status": 200
+          },
+          {
+            "path": "/api/notifications",
+            "status": 200
+          },
+          {
+            "path": "/api/trove/saved-products",
+            "status": 200
+          },
+          {
+            "path": "/api/reuse/cart",
+            "status": 200
+          },
+          {
+            "path": "/api/reuse/saved-listings",
+            "status": 200
+          },
+          {
+            "path": "/api/tasks/profiles/me",
+            "status": 200
+          },
+          {
+            "path": "/api/auth/me",
+            "status": 200
+          },
+          {
+            "path": "/api/account/profile/photo",
+            "status": 200
+          },
+          {
+            "path": "/api/seller/marketplaces",
+            "status": 200
+          },
+          {
+            "path": "/api/tasks/profiles/me",
+            "status": 200
+          },
+          {
+            "path": "/api/haven/organization/me",
+            "status": 200
+          },
+          {
+            "path": "/api/tasks/profiles/{id}/photo",
+            "status": 200
+          },
+          {
+            "path": "/api/tasks/analytics/intelligence",
+            "status": 200
+          }
+        ],
+        "failedReadCount": 0,
+        "requiredReadStatuses": [
+          200
+        ],
+        "readyMs": 4632,
+        "status": 200,
+        "actualRoute": "/dashboard/tasks/publisher/analytics",
+        "identityVerified": true,
+        "csp": true,
+        "nosniff": true,
+        "serviceFailure": false,
+        "passed": true
+      },
+      {
+        "role": "professional",
+        "route": "/dashboard/reuse/analytics",
+        "widths": [
+          {
+            "width": 1920,
+            "overflow": false
+          },
+          {
+            "width": 1440,
+            "overflow": false
+          },
+          {
+            "width": 1024,
+            "overflow": false
+          },
+          {
+            "width": 768,
+            "overflow": false
+          },
+          {
+            "width": 390,
+            "overflow": false
+          }
+        ],
+        "apiReads": [
+          {
+            "path": "/api/intelligence/engagement/config",
+            "status": 200
+          },
+          {
+            "path": "/api/auth/me",
+            "status": 200
+          },
+          {
+            "path": "/api/seller/onboarding",
+            "status": 200
+          },
+          {
+            "path": "/api/seller/marketplaces",
+            "status": 200
+          },
+          {
+            "path": "/api/seller/reuse/categories/status",
+            "status": 200
+          },
+          {
+            "path": "/api/seller/reuse/store",
+            "status": 200
+          },
+          {
+            "path": "/api/account/profile",
+            "status": 200
+          },
+          {
+            "path": "/api/notifications/counts",
+            "status": 200
+          },
+          {
+            "path": "/api/trove/cart",
+            "status": 200
+          },
+          {
+            "path": "/api/reuse/cart",
+            "status": 200
+          },
+          {
+            "path": "/api/trove/saved-products",
+            "status": 200
+          },
+          {
+            "path": "/api/reuse/saved-listings",
+            "status": 200
+          },
+          {
+            "path": "/api/notifications",
+            "status": 200
+          },
+          {
+            "path": "/api/seller/marketplaces",
+            "status": 200
+          },
+          {
+            "path": "/api/tasks/profiles/me",
+            "status": 200
+          },
+          {
+            "path": "/api/haven/organization/me",
+            "status": 200
+          },
+          {
+            "path": "/api/account/profile/photo",
+            "status": 200
+          },
+          {
+            "path": "/api/seller/reuse/listings/intelligence",
+            "status": 200
+          }
+        ],
+        "failedReadCount": 3,
+        "requiredReadStatuses": [
+          200
+        ],
+        "readyMs": 4912,
+        "status": 200,
+        "actualRoute": "/dashboard/reuse/analytics",
+        "identityVerified": true,
+        "csp": true,
+        "nosniff": true,
+        "serviceFailure": false,
+        "passed": true
+      },
+      {
+        "role": "professional",
+        "route": "/dashboard/tasks/solver/analytics",
+        "widths": [
+          {
+            "width": 1920,
+            "overflow": false
+          },
+          {
+            "width": 1440,
+            "overflow": false
+          },
+          {
+            "width": 1024,
+            "overflow": false
+          },
+          {
+            "width": 768,
+            "overflow": false
+          },
+          {
+            "width": 390,
+            "overflow": false
+          }
+        ],
+        "apiReads": [
+          {
+            "path": "/api/intelligence/engagement/config",
+            "status": 200
+          },
+          {
+            "path": "/api/tasks/profiles/me",
+            "status": 200
+          },
+          {
+            "path": "/api/notifications/counts",
+            "status": 200
+          },
+          {
+            "path": "/api/account/profile",
+            "status": 200
+          },
+          {
+            "path": "/api/trove/cart",
+            "status": 200
+          },
+          {
+            "path": "/api/notifications",
+            "status": 200
+          },
+          {
+            "path": "/api/reuse/cart",
+            "status": 200
+          },
+          {
+            "path": "/api/trove/saved-products",
+            "status": 200
+          },
+          {
+            "path": "/api/reuse/saved-listings",
+            "status": 200
+          },
+          {
+            "path": "/api/tasks/profiles/me",
+            "status": 200
+          },
+          {
+            "path": "/api/auth/me",
+            "status": 200
+          },
+          {
+            "path": "/api/seller/marketplaces",
+            "status": 200
+          },
+          {
+            "path": "/api/tasks/profiles/me",
+            "status": 200
+          },
+          {
+            "path": "/api/tasks/profiles/{id}/photo",
+            "status": 200
+          },
+          {
+            "path": "/api/account/profile/photo",
+            "status": 200
+          },
+          {
+            "path": "/api/haven/organization/me",
+            "status": 200
+          },
+          {
+            "path": "/api/tasks/analytics/intelligence",
+            "status": 200
+          }
+        ],
+        "failedReadCount": 0,
+        "requiredReadStatuses": [
+          200
+        ],
+        "readyMs": 4388,
+        "status": 200,
+        "actualRoute": "/dashboard/tasks/solver/analytics",
+        "identityVerified": true,
+        "csp": true,
+        "nosniff": true,
+        "serviceFailure": false,
+        "passed": true
+      },
+      {
+        "role": "haven",
+        "route": "/dashboard/donations",
+        "widths": [
+          {
+            "width": 1920,
+            "overflow": false
+          },
+          {
+            "width": 1440,
+            "overflow": false
+          },
+          {
+            "width": 1024,
+            "overflow": false
+          },
+          {
+            "width": 768,
+            "overflow": false
+          },
+          {
+            "width": 390,
+            "overflow": false
+          }
+        ],
+        "apiReads": [
+          {
+            "path": "/api/intelligence/engagement/config",
+            "status": 200
+          },
+          {
+            "path": "/api/notifications/counts",
+            "status": 200
+          },
+          {
+            "path": "/api/trove/cart",
+            "status": 200
+          },
+          {
+            "path": "/api/reuse/cart",
+            "status": 200
+          },
+          {
+            "path": "/api/notifications",
+            "status": 200
+          },
+          {
+            "path": "/api/trove/saved-products",
+            "status": 200
+          },
+          {
+            "path": "/api/reuse/saved-listings",
+            "status": 200
+          },
+          {
+            "path": "/api/tasks/profiles/me",
+            "status": 200
+          },
+          {
+            "path": "/api/auth/me",
+            "status": 200
+          },
+          {
+            "path": "/api/account/profile",
+            "status": 200
+          },
+          {
+            "path": "/api/tasks/profiles/me",
+            "status": 200
+          },
+          {
+            "path": "/api/haven/organization/me",
+            "status": 200
+          },
+          {
+            "path": "/api/haven/organization/needs",
+            "status": 200
+          },
+          {
+            "path": "/api/haven/matching",
+            "status": 200
+          }
+        ],
+        "failedReadCount": 0,
+        "requiredReadStatuses": [
+          200,
+          200
+        ],
+        "readyMs": 4577,
+        "status": 200,
+        "actualRoute": "/dashboard/donations",
+        "identityVerified": true,
+        "csp": true,
+        "nosniff": true,
+        "serviceFailure": false,
+        "passed": true
+      },
+      {
+        "role": "haven",
+        "route": "/dashboard/donations/analytics",
+        "widths": [
+          {
+            "width": 1920,
+            "overflow": false
+          },
+          {
+            "width": 1440,
+            "overflow": false
+          },
+          {
+            "width": 1024,
+            "overflow": false
+          },
+          {
+            "width": 768,
+            "overflow": false
+          },
+          {
+            "width": 390,
+            "overflow": false
+          }
+        ],
+        "apiReads": [
+          {
+            "path": "/api/intelligence/engagement/config",
+            "status": 200
+          },
+          {
+            "path": "/api/notifications/counts",
+            "status": 200
+          },
+          {
+            "path": "/api/account/profile",
+            "status": 200
+          },
+          {
+            "path": "/api/reuse/cart",
+            "status": 200
+          },
+          {
+            "path": "/api/trove/cart",
+            "status": 200
+          },
+          {
+            "path": "/api/haven/organization/me",
+            "status": 200
+          },
+          {
+            "path": "/api/auth/me",
+            "status": 200
+          },
+          {
+            "path": "/api/trove/saved-products",
+            "status": 200
+          },
+          {
+            "path": "/api/reuse/saved-listings",
+            "status": 200
+          },
+          {
+            "path": "/api/tasks/profiles/me",
+            "status": 200
+          },
+          {
+            "path": "/api/notifications",
+            "status": 200
+          },
+          {
+            "path": "/api/tasks/profiles/me",
+            "status": 200
+          },
+          {
+            "path": "/api/haven/organization/me",
+            "status": 200
+          },
+          {
+            "path": "/api/haven/intelligence",
+            "status": 200
+          }
+        ],
+        "failedReadCount": 0,
+        "requiredReadStatuses": [
+          200
+        ],
+        "readyMs": 5658,
+        "status": 200,
+        "actualRoute": "/dashboard/donations/analytics",
+        "identityVerified": true,
+        "csp": true,
+        "nosniff": true,
+        "serviceFailure": false,
+        "passed": true
+      }
+    ],
+    "security": [
+      {
+        "route": "/auth/login",
+        "passed": true
+      },
+      {
+        "route": "/auth/register",
+        "passed": true
+      },
+      {
+        "route": "/auth/forgot-password",
+        "passed": true
+      }
+    ],
+    "blockedBusinessWrites": 1,
+    "runtimeErrorCategories": []
+  },
+  "initialBrowserLimitations": [
+    "First checker accepted headings despite a TROVE error-state screenshot; not content acceptance.",
+    "Second checker captured an organization loading placeholder; not settled-content acceptance.",
+    "Final checker waits for actual required API responses and settled content. Earlier captures retained locally. Initial transient catalogue failure did not reproduce in public network inspection; application cause unproven."
+  ],
+  "performance": {
+    "scope": "Sequential local production-web/API/analytics observations, n=5 each; no capacity or p95 claim. No payloads persisted.",
+    "routes": [
+      {
+        "service": "web",
+        "samples": [
+          {
+            "status": 200,
+            "clientMs": 119.469
+          },
+          {
+            "status": 200,
+            "clientMs": 23.238
+          },
+          {
+            "status": 200,
+            "clientMs": 41.789
+          },
+          {
+            "status": 200,
+            "clientMs": 25.621
+          },
+          {
+            "status": 200,
+            "clientMs": 41.288
+          }
+        ],
+        "minMs": 23.238,
+        "medianMs": 41.288,
+        "maxMs": 119.469
+      },
+      {
+        "service": "api",
+        "samples": [
+          {
+            "status": 200,
+            "clientMs": 2.395
+          },
+          {
+            "status": 200,
+            "clientMs": 4.908
+          },
+          {
+            "status": 200,
+            "clientMs": 2.282
+          },
+          {
+            "status": 200,
+            "clientMs": 26.344
+          },
+          {
+            "status": 200,
+            "clientMs": 3.979
+          }
+        ],
+        "minMs": 2.282,
+        "medianMs": 3.979,
+        "maxMs": 26.344
+      },
+      {
+        "service": "database",
+        "samples": [
+          {
+            "status": 200,
+            "clientMs": 114.091
+          },
+          {
+            "status": 200,
+            "clientMs": 109.368
+          },
+          {
+            "status": 200,
+            "clientMs": 109.895
+          },
+          {
+            "status": 200,
+            "clientMs": 111.008
+          },
+          {
+            "status": 200,
+            "clientMs": 110.037
+          }
+        ],
+        "minMs": 109.368,
+        "medianMs": 110.037,
+        "maxMs": 114.091
+      },
+      {
+        "service": "trove",
+        "samples": [
+          {
+            "status": 200,
+            "clientMs": 194.229
+          },
+          {
+            "status": 200,
+            "clientMs": 143.279
+          },
+          {
+            "status": 200,
+            "clientMs": 146.961
+          },
+          {
+            "status": 200,
+            "clientMs": 132.252
+          },
+          {
+            "status": 200,
+            "clientMs": 121.476
+          }
+        ],
+        "minMs": 121.476,
+        "medianMs": 143.279,
+        "maxMs": 194.229
+      },
+      {
+        "service": "analytics",
+        "samples": [
+          {
+            "status": 200,
+            "clientMs": 139.322
+          },
+          {
+            "status": 200,
+            "clientMs": 25.025
+          },
+          {
+            "status": 200,
+            "clientMs": 15.997
+          },
+          {
+            "status": 200,
+            "clientMs": 4.982
+          },
+          {
+            "status": 200,
+            "clientMs": 4.116
+          }
+        ],
+        "minMs": 4.116,
+        "medianMs": 15.997,
+        "maxMs": 139.322
+      }
+    ],
+    "security": [
+      {
+        "check": "invalid JWT",
+        "status": 401,
+        "allowOrigin": null,
+        "nosniff": true
+      },
+      {
+        "check": "unapproved CORS",
+        "status": 204,
+        "allowOrigin": null,
+        "nosniff": true
+      },
+      {
+        "check": "approved CORS",
+        "status": 204,
+        "allowOrigin": "http://localhost:3000",
+        "nosniff": true
+      },
+      {
+        "check": "analytics protected docs",
+        "status": 401,
+        "allowOrigin": null,
+        "nosniff": true
+      },
+      {
+        "check": "invalid sort",
+        "status": 400,
+        "allowOrigin": null,
+        "nosniff": true
+      }
+    ]
+  },
+  "productionProcessResources": [
+    {
+      "Pid": 11368,
+      "Name": "node",
+      "WorkingSetBytes": 216772608,
+      "CpuDeltaSeconds": 0.0,
+      "WindowSeconds": 2.0365919,
+      "LogicalProcessors": 8,
+      "NormalizedCpuPercent": 0.0
+    },
+    {
+      "Pid": 22120,
+      "Name": "Conflumix.Api",
+      "WorkingSetBytes": 152223744,
+      "CpuDeltaSeconds": 0.015625,
+      "WindowSeconds": 2.0365919,
+      "LogicalProcessors": 8,
+      "NormalizedCpuPercent": 0.09590163841857567
+    },
+    {
+      "Pid": 21548,
+      "Name": "python",
+      "WorkingSetBytes": 45477888,
+      "CpuDeltaSeconds": 0.0,
+      "WindowSeconds": 2.0365919,
+      "LogicalProcessors": 8,
+      "NormalizedCpuPercent": 0.0
+    }
+  ],
+  "database": {
+    "acquireMs": 2062.1317,
+    "utc": "2027-01-01T12:39:44.6115719+00:00",
+    "verifyFull": true,
+    "runtimeLauncherPoolMax": 4,
+    "diagnosticConnections": 1,
+    "role": {
+      "restricted": true,
+      "runtimeMember": true,
+      "backendPid": 4134021,
+      "readOnly": "on"
+    },
+    "roleClientMs": 424.16949999999997,
+    "schema": {
+      "appTables": 115,
+      "rlsTables": 25,
+      "browserSelect": 0
+    },
+    "schemaClientMs": 215.05840000000035,
+    "constraints": {
+      "constraints": 859,
+      "notValidated": 0,
+      "foreignKeys": 332
+    },
+    "constraintsClientMs": 202.3041000000003,
+    "theme": {
+      "present": true,
+      "dataType": "text",
+      "default": "'light'::text"
+    },
+    "themeClientMs": 215.7750000000001,
+    "snapshot": {
+      "ageSeconds": 38.544616,
+      "completedUtc": "2027-01-01T12:39:07.287957+00:00"
+    },
+    "snapshotClientMs": 102.75990000000002,
+    "lock": {
+      "held": 0,
+      "waiters": 0
+    },
+    "lockClientMs": 109.94679999999971,
+    "promotionIndexes": [
+      "promotion_pkey",
+      "idx_promotion_store_enabled",
+      "uq_promotion_id_store",
+      "ix_promotion_store_schedule",
+      "promotion_event_pkey",
+      "ix_promotion_event_store_time",
+      "promotion_scope_pkey",
+      "uq_promotion_scope_product",
+      "uq_promotion_scope_category",
+      "ix_promotion_scope_store_product",
+      "ix_promotion_scope_store_category"
+    ],
+    "promotionIndexesClientMs": 187.2491,
+    "migrationAccess": {
+      "schemaVisible": false
+    },
+    "migrationAccessClientMs": 203.43499999999995,
+    "secondSegment": {
+      "backendSsl": false
+    },
+    "secondSegmentClientMs": 113.49760000000015,
+    "lifecycleFixtureSelection": {
+      "selected": 2,
+      "modes": 2
+    },
+    "lifecycleFixtureSelectionClientMs": 121.29109999999991,
+    "rollback": true,
+    "wallMs": 4306.7051
+  },
+  "matching": {
+    "httpWindowSeconds": 364.236,
+    "httpPairs": 19,
+    "httpWindow": "38/38 HTTP200: scoped PASS",
+    "overallReliability": "FAIL: broader consecutive-cycle trace implies stale intervals; historical08B/10 failures retained.",
+    "outcomes": {
+      "committed": 24,
+      "cancelled": 1
+    },
+    "cycles": [
+      {
+        "source": "worker",
+        "processId": 11200,
+        "backendPid": 4134021,
+        "snapshotStartedAt": "2027-01-01T12:26:09.698228Z",
+        "outcome": "committed",
+        "wallMs": 31686.3095,
+        "acquisitionMs": 2746.7082,
+        "transactionMs": 28211.6118,
+        "transactionDurationIsUpperBound": false,
+        "commandCount": 227,
+        "clientCommandMs": 26189.715399999994,
+        "acquisitionCompleted": true,
+        "acquisitionAttemptUpperBoundMs": 2746.7082,
+        "outsideClientCommandsMs": 2749.8859000000048,
+        "snapshotAgeBeforeCommitSeconds": 27.90794,
+        "snapshotAgeAfterCommitSeconds": 28.138143,
+        "remainingFreshnessAfterCommitSeconds": 91.861857,
+        "commandsTruncated": false,
+        "timingScope": "Client operations include network and reader residence; outside time includes application, scheduling and uninstrumented transaction control. Not PostgreSQL CPU.",
+        "loggedUtc": "2027-01-01T12:26:38.0182323+00:00"
+      },
+      {
+        "source": "worker",
+        "processId": 11200,
+        "backendPid": 4134051,
+        "snapshotStartedAt": "2027-01-01T12:27:07.279028Z",
+        "outcome": "committed",
+        "wallMs": 27646.4186,
+        "acquisitionMs": 1208.2812,
+        "transactionMs": 26223.6263,
+        "transactionDurationIsUpperBound": false,
+        "commandCount": 227,
+        "clientCommandMs": 26116.6827,
+        "acquisitionCompleted": true,
+        "acquisitionAttemptUpperBoundMs": 1208.2812,
+        "outsideClientCommandsMs": 321.4546999999984,
+        "snapshotAgeBeforeCommitSeconds": 26.006646,
+        "snapshotAgeAfterCommitSeconds": 26.225516,
+        "remainingFreshnessAfterCommitSeconds": 93.774484,
+        "commandsTruncated": false,
+        "timingScope": "Client operations include network and reader residence; outside time includes application, scheduling and uninstrumented transaction control. Not PostgreSQL CPU.",
+        "loggedUtc": "2027-01-01T12:27:33.6239786+00:00"
+      },
+      {
+        "source": "worker",
+        "processId": 11200,
+        "backendPid": 4134021,
+        "snapshotStartedAt": "2027-01-01T12:28:06.066816Z",
+        "outcome": "committed",
+        "wallMs": 26860.4151,
+        "acquisitionMs": 0.051,
+        "transactionMs": 26650.3336,
+        "transactionDurationIsUpperBound": false,
+        "commandCount": 227,
+        "clientCommandMs": 26527.479799999994,
+        "acquisitionCompleted": true,
+        "acquisitionAttemptUpperBoundMs": 0.051,
+        "outsideClientCommandsMs": 332.88430000000517,
+        "snapshotAgeBeforeCommitSeconds": 26.441504,
+        "snapshotAgeAfterCommitSeconds": 26.650241,
+        "remainingFreshnessAfterCommitSeconds": 93.349759,
+        "commandsTruncated": false,
+        "timingScope": "Client operations include network and reader residence; outside time includes application, scheduling and uninstrumented transaction control. Not PostgreSQL CPU.",
+        "loggedUtc": "2027-01-01T12:28:32.8302266+00:00"
+      },
+      {
+        "source": "worker",
+        "processId": 11200,
+        "backendPid": 4134040,
+        "snapshotStartedAt": "2027-01-01T12:29:06.078076Z",
+        "outcome": "committed",
+        "wallMs": 28129.3656,
+        "acquisitionMs": 0.0616,
+        "transactionMs": 27909.5265,
+        "transactionDurationIsUpperBound": false,
+        "commandCount": 227,
+        "clientCommandMs": 27659.040699999983,
+        "acquisitionCompleted": true,
+        "acquisitionAttemptUpperBoundMs": 0.0616,
+        "outsideClientCommandsMs": 470.2633000000169,
+        "snapshotAgeBeforeCommitSeconds": 27.699053,
+        "snapshotAgeAfterCommitSeconds": 27.911332,
+        "remainingFreshnessAfterCommitSeconds": 92.088668,
+        "commandsTruncated": false,
+        "timingScope": "Client operations include network and reader residence; outside time includes application, scheduling and uninstrumented transaction control. Not PostgreSQL CPU.",
+        "loggedUtc": "2027-01-01T12:29:34.1039929+00:00"
+      },
+      {
+        "source": "worker",
+        "processId": 11200,
+        "backendPid": 4134051,
+        "snapshotStartedAt": "2027-01-01T12:30:06.096213Z",
+        "outcome": "committed",
+        "wallMs": 29904.7989,
+        "acquisitionMs": 0.0608,
+        "transactionMs": 29610.3892,
+        "transactionDurationIsUpperBound": false,
+        "commandCount": 227,
+        "clientCommandMs": 29593.551900000028,
+        "acquisitionCompleted": true,
+        "acquisitionAttemptUpperBoundMs": 0.0608,
+        "outsideClientCommandsMs": 311.18619999997463,
+        "snapshotAgeBeforeCommitSeconds": 29.388079,
+        "snapshotAgeAfterCommitSeconds": 29.607955,
+        "remainingFreshnessAfterCommitSeconds": 90.392045,
+        "commandsTruncated": false,
+        "timingScope": "Client operations include network and reader residence; outside time includes application, scheduling and uninstrumented transaction control. Not PostgreSQL CPU.",
+        "loggedUtc": "2027-01-01T12:30:35.8743715+00:00"
+      },
+      {
+        "source": "worker",
+        "processId": 11200,
+        "backendPid": 4134040,
+        "snapshotStartedAt": "2027-01-01T12:31:07.637932Z",
+        "outcome": "committed",
+        "wallMs": 30488.8876,
+        "acquisitionMs": 1471.5688,
+        "transactionMs": 28704.7644,
+        "transactionDurationIsUpperBound": false,
+        "commandCount": 227,
+        "clientCommandMs": 28705.221,
+        "acquisitionCompleted": true,
+        "acquisitionAttemptUpperBoundMs": 1471.5688,
+        "outsideClientCommandsMs": 312.0977999999959,
+        "snapshotAgeBeforeCommitSeconds": 28.460613,
+        "snapshotAgeAfterCommitSeconds": 28.705148,
+        "remainingFreshnessAfterCommitSeconds": 91.29485199999999,
+        "commandsTruncated": false,
+        "timingScope": "Client operations include network and reader residence; outside time includes application, scheduling and uninstrumented transaction control. Not PostgreSQL CPU.",
+        "loggedUtc": "2027-01-01T12:31:36.4628457+00:00"
+      },
+      {
+        "source": "worker",
+        "processId": 11200,
+        "backendPid": 4134040,
+        "snapshotStartedAt": "2027-01-01T12:32:07.175553Z",
+        "outcome": "committed",
+        "wallMs": 27730.2211,
+        "acquisitionMs": 1106.5319,
+        "transactionMs": 26320.3352,
+        "transactionDurationIsUpperBound": false,
+        "commandCount": 227,
+        "clientCommandMs": 26335.22239999999,
+        "acquisitionCompleted": true,
+        "acquisitionAttemptUpperBoundMs": 1106.5319,
+        "outsideClientCommandsMs": 288.46680000000924,
+        "snapshotAgeBeforeCommitSeconds": 26.074479,
+        "snapshotAgeAfterCommitSeconds": 26.319999,
+        "remainingFreshnessAfterCommitSeconds": 93.680001,
+        "commandsTruncated": false,
+        "timingScope": "Client operations include network and reader residence; outside time includes application, scheduling and uninstrumented transaction control. Not PostgreSQL CPU.",
+        "loggedUtc": "2027-01-01T12:32:33.7018995+00:00"
+      },
+      {
+        "source": "worker",
+        "processId": 11200,
+        "backendPid": 4134051,
+        "snapshotStartedAt": "2027-01-01T12:33:06.061928Z",
+        "outcome": "committed",
+        "wallMs": 31183.1667,
+        "acquisitionMs": 0.1025,
+        "transactionMs": 30965.8641,
+        "transactionDurationIsUpperBound": false,
+        "commandCount": 227,
+        "clientCommandMs": 30822.57129999999,
+        "acquisitionCompleted": true,
+        "acquisitionAttemptUpperBoundMs": 0.1025,
+        "outsideClientCommandsMs": 360.492900000012,
+        "snapshotAgeBeforeCommitSeconds": 30.703055,
+        "snapshotAgeAfterCommitSeconds": 30.96615,
+        "remainingFreshnessAfterCommitSeconds": 89.03385,
+        "commandsTruncated": false,
+        "timingScope": "Client operations include network and reader residence; outside time includes application, scheduling and uninstrumented transaction control. Not PostgreSQL CPU.",
+        "loggedUtc": "2027-01-01T12:33:37.1471473+00:00"
+      },
+      {
+        "source": "worker",
+        "processId": 11200,
+        "backendPid": 4134021,
+        "snapshotStartedAt": "2027-01-01T12:34:06.121709Z",
+        "outcome": "committed",
+        "wallMs": 31223.6189,
+        "acquisitionMs": 0.0973,
+        "transactionMs": 30963.3637,
+        "transactionDurationIsUpperBound": false,
+        "commandCount": 227,
+        "clientCommandMs": 30742.189300000002,
+        "acquisitionCompleted": true,
+        "acquisitionAttemptUpperBoundMs": 0.0973,
+        "outsideClientCommandsMs": 481.3322999999982,
+        "snapshotAgeBeforeCommitSeconds": 30.655125,
+        "snapshotAgeAfterCommitSeconds": 30.962759,
+        "remainingFreshnessAfterCommitSeconds": 89.037241,
+        "commandsTruncated": false,
+        "timingScope": "Client operations include network and reader residence; outside time includes application, scheduling and uninstrumented transaction control. Not PostgreSQL CPU.",
+        "loggedUtc": "2027-01-01T12:34:37.202492+00:00"
+      },
+      {
+        "source": "worker",
+        "processId": 11200,
+        "backendPid": 4134051,
+        "snapshotStartedAt": "2027-01-01T12:35:06.059479Z",
+        "outcome": "committed",
+        "wallMs": 29492.8241,
+        "acquisitionMs": 0.0884,
+        "transactionMs": 29185.6263,
+        "transactionDurationIsUpperBound": false,
+        "commandCount": 227,
+        "clientCommandMs": 29024.0835,
+        "acquisitionCompleted": true,
+        "acquisitionAttemptUpperBoundMs": 0.0884,
+        "outsideClientCommandsMs": 468.65220000000045,
+        "snapshotAgeBeforeCommitSeconds": 28.787502,
+        "snapshotAgeAfterCommitSeconds": 29.185351,
+        "remainingFreshnessAfterCommitSeconds": 90.814649,
+        "commandsTruncated": false,
+        "timingScope": "Client operations include network and reader residence; outside time includes application, scheduling and uninstrumented transaction control. Not PostgreSQL CPU.",
+        "loggedUtc": "2027-01-01T12:35:35.4600692+00:00"
+      },
+      {
+        "source": "worker",
+        "processId": 11200,
+        "backendPid": 4134040,
+        "snapshotStartedAt": "2027-01-01T12:36:07.691067Z",
+        "outcome": "committed",
+        "wallMs": 32136.1266,
+        "acquisitionMs": 1585.7192,
+        "transactionMs": 30293.9685,
+        "transactionDurationIsUpperBound": false,
+        "commandCount": 227,
+        "clientCommandMs": 30159.20080000003,
+        "acquisitionCompleted": true,
+        "acquisitionAttemptUpperBoundMs": 1585.7192,
+        "outsideClientCommandsMs": 391.2065999999686,
+        "snapshotAgeBeforeCommitSeconds": 30.065123,
+        "snapshotAgeAfterCommitSeconds": 30.293626,
+        "remainingFreshnessAfterCommitSeconds": 89.706374,
+        "commandsTruncated": false,
+        "timingScope": "Client operations include network and reader residence; outside time includes application, scheduling and uninstrumented transaction control. Not PostgreSQL CPU.",
+        "loggedUtc": "2027-01-01T12:36:38.1022997+00:00"
+      },
+      {
+        "source": "worker",
+        "processId": 11200,
+        "backendPid": 4134040,
+        "snapshotStartedAt": "2027-01-01T12:37:06.05972Z",
+        "outcome": "committed",
+        "wallMs": 27939.3728,
+        "acquisitionMs": 0.0769,
+        "transactionMs": 27722.3486,
+        "transactionDurationIsUpperBound": false,
+        "commandCount": 227,
+        "clientCommandMs": 27571.7109,
+        "acquisitionCompleted": true,
+        "acquisitionAttemptUpperBoundMs": 0.0769,
+        "outsideClientCommandsMs": 367.58500000000276,
+        "snapshotAgeBeforeCommitSeconds": 27.504432,
+        "snapshotAgeAfterCommitSeconds": 27.724329,
+        "remainingFreshnessAfterCommitSeconds": 92.275671,
+        "commandsTruncated": false,
+        "timingScope": "Client operations include network and reader residence; outside time includes application, scheduling and uninstrumented transaction control. Not PostgreSQL CPU.",
+        "loggedUtc": "2027-01-01T12:37:33.90347+00:00"
+      },
+      {
+        "source": "worker",
+        "processId": 11200,
+        "backendPid": 4134051,
+        "snapshotStartedAt": "2027-01-01T12:38:07.07251Z",
+        "outcome": "committed",
+        "wallMs": 26842.7616,
+        "acquisitionMs": 1012.7363,
+        "transactionMs": 25616.2723,
+        "transactionDurationIsUpperBound": false,
+        "commandCount": 227,
+        "clientCommandMs": 25450.819399999993,
+        "acquisitionCompleted": true,
+        "acquisitionAttemptUpperBoundMs": 1012.7363,
+        "outsideClientCommandsMs": 379.2059000000081,
+        "snapshotAgeBeforeCommitSeconds": 25.414345,
+        "snapshotAgeAfterCommitSeconds": 25.614619,
+        "remainingFreshnessAfterCommitSeconds": 94.385381,
+        "commandsTruncated": false,
+        "timingScope": "Client operations include network and reader residence; outside time includes application, scheduling and uninstrumented transaction control. Not PostgreSQL CPU.",
+        "loggedUtc": "2027-01-01T12:38:32.8094084+00:00"
+      },
+      {
+        "source": "worker",
+        "processId": 11200,
+        "backendPid": 4134040,
+        "snapshotStartedAt": "2027-01-01T12:39:07.287957Z",
+        "outcome": "committed",
+        "wallMs": 28074.773,
+        "acquisitionMs": 1216.461,
+        "transactionMs": 26558.633,
+        "transactionDurationIsUpperBound": false,
+        "commandCount": 227,
+        "clientCommandMs": 26439.848199999997,
+        "acquisitionCompleted": true,
+        "acquisitionAttemptUpperBoundMs": 1216.461,
+        "outsideClientCommandsMs": 418.463800000005,
+        "snapshotAgeBeforeCommitSeconds": 26.348089,
+        "snapshotAgeAfterCommitSeconds": 26.563162,
+        "remainingFreshnessAfterCommitSeconds": 93.436838,
+        "commandsTruncated": false,
+        "timingScope": "Client operations include network and reader residence; outside time includes application, scheduling and uninstrumented transaction control. Not PostgreSQL CPU.",
+        "loggedUtc": "2027-01-01T12:39:34.0551319+00:00"
+      },
+      {
+        "source": "worker",
+        "processId": 11200,
+        "backendPid": 4134040,
+        "snapshotStartedAt": "2027-01-01T12:40:06.159331Z",
+        "outcome": "committed",
+        "wallMs": 29915.3087,
+        "acquisitionMs": 0.1002,
+        "transactionMs": 29593.0476,
+        "transactionDurationIsUpperBound": false,
+        "commandCount": 227,
+        "clientCommandMs": 29426.73460000001,
+        "acquisitionCompleted": true,
+        "acquisitionAttemptUpperBoundMs": 0.1002,
+        "outsideClientCommandsMs": 488.47389999998995,
+        "snapshotAgeBeforeCommitSeconds": 29.183403,
+        "snapshotAgeAfterCommitSeconds": 29.593033,
+        "remainingFreshnessAfterCommitSeconds": 90.40696700000001,
+        "commandsTruncated": false,
+        "timingScope": "Client operations include network and reader residence; outside time includes application, scheduling and uninstrumented transaction control. Not PostgreSQL CPU.",
+        "loggedUtc": "2027-01-01T12:40:35.8840229+00:00"
+      },
+      {
+        "source": "worker",
+        "processId": 11200,
+        "backendPid": 4134051,
+        "snapshotStartedAt": "2027-01-01T12:41:07.598965Z",
+        "outcome": "committed",
+        "wallMs": 32160.8933,
+        "acquisitionMs": 1434.4928,
+        "transactionMs": 30248.2576,
+        "transactionDurationIsUpperBound": false,
+        "commandCount": 227,
+        "clientCommandMs": 30242.28910000001,
+        "acquisitionCompleted": true,
+        "acquisitionAttemptUpperBoundMs": 1434.4928,
+        "outsideClientCommandsMs": 484.1113999999907,
+        "snapshotAgeBeforeCommitSeconds": 29.837207,
+        "snapshotAgeAfterCommitSeconds": 30.248124,
+        "remainingFreshnessAfterCommitSeconds": 89.751876,
+        "commandsTruncated": false,
+        "timingScope": "Client operations include network and reader residence; outside time includes application, scheduling and uninstrumented transaction control. Not PostgreSQL CPU.",
+        "loggedUtc": "2027-01-01T12:41:38.1326177+00:00"
+      },
+      {
+        "source": "worker",
+        "processId": 11200,
+        "backendPid": 4134021,
+        "snapshotStartedAt": "2027-01-01T12:42:07.706359Z",
+        "outcome": "committed",
+        "wallMs": 29195.3493,
+        "acquisitionMs": 1549.3188,
+        "transactionMs": 27258.0094,
+        "transactionDurationIsUpperBound": false,
+        "commandCount": 227,
+        "clientCommandMs": 27235.65430000001,
+        "acquisitionCompleted": true,
+        "acquisitionAttemptUpperBoundMs": 1549.3188,
+        "outsideClientCommandsMs": 410.3761999999915,
+        "snapshotAgeBeforeCommitSeconds": 26.934943,
+        "snapshotAgeAfterCommitSeconds": 27.260239,
+        "remainingFreshnessAfterCommitSeconds": 92.739761,
+        "commandsTruncated": false,
+        "timingScope": "Client operations include network and reader residence; outside time includes application, scheduling and uninstrumented transaction control. Not PostgreSQL CPU.",
+        "loggedUtc": "2027-01-01T12:42:35.1613815+00:00"
+      },
+      {
+        "source": "worker",
+        "processId": 11200,
+        "backendPid": 4134051,
+        "snapshotStartedAt": "2027-01-01T12:43:07.203414Z",
+        "outcome": "committed",
+        "wallMs": 31704.9049,
+        "acquisitionMs": 1039.0773,
+        "transactionMs": 30366.912,
+        "transactionDurationIsUpperBound": false,
+        "commandCount": 227,
+        "clientCommandMs": 30279.677899999995,
+        "acquisitionCompleted": true,
+        "acquisitionAttemptUpperBoundMs": 1039.0773,
+        "outsideClientCommandsMs": 386.1497000000054,
+        "snapshotAgeBeforeCommitSeconds": 30.150822,
+        "snapshotAgeAfterCommitSeconds": 30.366564,
+        "remainingFreshnessAfterCommitSeconds": 89.633436,
+        "commandsTruncated": false,
+        "timingScope": "Client operations include network and reader residence; outside time includes application, scheduling and uninstrumented transaction control. Not PostgreSQL CPU.",
+        "loggedUtc": "2027-01-01T12:43:37.6796383+00:00"
+      },
+      {
+        "source": "worker",
+        "processId": 11200,
+        "backendPid": 4134021,
+        "snapshotStartedAt": "2027-01-01T12:44:07.133016Z",
+        "outcome": "committed",
+        "wallMs": 30985.5098,
+        "acquisitionMs": 1068.1612,
+        "transactionMs": 29605.7891,
+        "transactionDurationIsUpperBound": false,
+        "commandCount": 227,
+        "clientCommandMs": 29597.02929999999,
+        "acquisitionCompleted": true,
+        "acquisitionAttemptUpperBoundMs": 1068.1612,
+        "outsideClientCommandsMs": 320.3193000000101,
+        "snapshotAgeBeforeCommitSeconds": 29.258373,
+        "snapshotAgeAfterCommitSeconds": 29.60506,
+        "remainingFreshnessAfterCommitSeconds": 90.39493999999999,
+        "commandsTruncated": false,
+        "timingScope": "Client operations include network and reader residence; outside time includes application, scheduling and uninstrumented transaction control. Not PostgreSQL CPU.",
+        "loggedUtc": "2027-01-01T12:44:36.9524929+00:00"
+      },
+      {
+        "source": "worker",
+        "processId": 11200,
+        "backendPid": 4134051,
+        "snapshotStartedAt": "2027-01-01T12:45:07.733769Z",
+        "outcome": "committed",
+        "wallMs": 107601.4627,
+        "acquisitionMs": 1560.0972,
+        "transactionMs": 105728.1203,
+        "transactionDurationIsUpperBound": false,
+        "commandCount": 227,
+        "clientCommandMs": 105288.69839999998,
+        "acquisitionCompleted": true,
+        "acquisitionAttemptUpperBoundMs": 1560.0972,
+        "outsideClientCommandsMs": 752.6671000000206,
+        "snapshotAgeBeforeCommitSeconds": 106.049007,
+        "snapshotAgeAfterCommitSeconds": 106.268513,
+        "remainingFreshnessAfterCommitSeconds": 13.731487000000001,
+        "commandsTruncated": false,
+        "timingScope": "Client operations include network and reader residence; outside time includes application, scheduling and uninstrumented transaction control. Not PostgreSQL CPU.",
+        "loggedUtc": "2027-01-01T12:46:53.5235366+00:00"
+      },
+      {
+        "source": "worker",
+        "processId": 11200,
+        "backendPid": 4135771,
+        "snapshotStartedAt": "2027-01-01T12:47:17.042426Z",
+        "outcome": "committed",
+        "wallMs": 30684.5521,
+        "acquisitionMs": 1176.0763,
+        "transactionMs": 29198.3695,
+        "transactionDurationIsUpperBound": false,
+        "commandCount": 227,
+        "clientCommandMs": 28806.230900000013,
+        "acquisitionCompleted": true,
+        "acquisitionAttemptUpperBoundMs": 1176.0763,
+        "outsideClientCommandsMs": 702.244899999987,
+        "snapshotAgeBeforeCommitSeconds": 28.896419,
+        "snapshotAgeAfterCommitSeconds": 29.19944,
+        "remainingFreshnessAfterCommitSeconds": 90.80056,
+        "commandsTruncated": false,
+        "timingScope": "Client operations include network and reader residence; outside time includes application, scheduling and uninstrumented transaction control. Not PostgreSQL CPU.",
+        "loggedUtc": "2027-01-01T12:47:45.8676845+00:00"
+      },
+      {
+        "source": "worker",
+        "processId": 11200,
+        "backendPid": 4134051,
+        "snapshotStartedAt": "2027-01-01T12:48:17.268834Z",
+        "outcome": "committed",
+        "wallMs": 33805.6459,
+        "acquisitionMs": 1306.6444,
+        "transactionMs": 32199.9198,
+        "transactionDurationIsUpperBound": false,
+        "commandCount": 227,
+        "clientCommandMs": 32136.614200000004,
+        "acquisitionCompleted": true,
+        "acquisitionAttemptUpperBoundMs": 1306.6444,
+        "outsideClientCommandsMs": 362.3872999999985,
+        "snapshotAgeBeforeCommitSeconds": 31.892681,
+        "snapshotAgeAfterCommitSeconds": 32.197983,
+        "remainingFreshnessAfterCommitSeconds": 87.802017,
+        "commandsTruncated": false,
+        "timingScope": "Client operations include network and reader residence; outside time includes application, scheduling and uninstrumented transaction control. Not PostgreSQL CPU.",
+        "loggedUtc": "2027-01-01T12:48:48.99037+00:00"
+      },
+      {
+        "source": "worker",
+        "processId": 11200,
+        "backendPid": 4135771,
+        "snapshotStartedAt": "2027-01-01T12:49:17.285677Z",
+        "outcome": "committed",
+        "wallMs": 35553.1117,
+        "acquisitionMs": 1206.7846,
+        "transactionMs": 33894.5224,
+        "transactionDurationIsUpperBound": false,
+        "commandCount": 227,
+        "clientCommandMs": 33924.00260000001,
+        "acquisitionCompleted": true,
+        "acquisitionAttemptUpperBoundMs": 1206.7846,
+        "outsideClientCommandsMs": 422.32449999999517,
+        "snapshotAgeBeforeCommitSeconds": 33.481958,
+        "snapshotAgeAfterCommitSeconds": 33.894041,
+        "remainingFreshnessAfterCommitSeconds": 86.105959,
+        "commandsTruncated": false,
+        "timingScope": "Client operations include network and reader residence; outside time includes application, scheduling and uninstrumented transaction control. Not PostgreSQL CPU.",
+        "loggedUtc": "2027-01-01T12:49:50.7347114+00:00"
+      },
+      {
+        "source": "worker",
+        "processId": 11200,
+        "backendPid": 4134051,
+        "snapshotStartedAt": "2027-01-01T12:50:17.200325Z",
+        "outcome": "committed",
+        "wallMs": 35517.9909,
+        "acquisitionMs": 1317.2862,
+        "transactionMs": 33946.3124,
+        "transactionDurationIsUpperBound": false,
+        "commandCount": 227,
+        "clientCommandMs": 33729.50270000003,
+        "acquisitionCompleted": true,
+        "acquisitionAttemptUpperBoundMs": 1317.2862,
+        "outsideClientCommandsMs": 471.2019999999684,
+        "snapshotAgeBeforeCommitSeconds": 33.573889,
+        "snapshotAgeAfterCommitSeconds": 33.945702,
+        "remainingFreshnessAfterCommitSeconds": 86.054298,
+        "commandsTruncated": false,
+        "timingScope": "Client operations include network and reader residence; outside time includes application, scheduling and uninstrumented transaction control. Not PostgreSQL CPU.",
+        "loggedUtc": "2027-01-01T12:50:50.6977717+00:00"
+      },
+      {
+        "source": "worker",
+        "processId": 11200,
+        "backendPid": 4135771,
+        "snapshotStartedAt": "2027-01-01T12:51:17.475513Z",
+        "outcome": "cancelled",
+        "wallMs": 9495.8516,
+        "acquisitionMs": 1441.246,
+        "transactionMs": 7802.5646,
+        "transactionDurationIsUpperBound": true,
+        "commandCount": 23,
+        "clientCommandMs": 7916.8837,
+        "acquisitionCompleted": true,
+        "acquisitionAttemptUpperBoundMs": 1441.246,
+        "outsideClientCommandsMs": 137.72189999999955,
+        "snapshotAgeBeforeCommitSeconds": null,
+        "snapshotAgeAfterCommitSeconds": null,
+        "remainingFreshnessAfterCommitSeconds": null,
+        "commandsTruncated": false,
+        "timingScope": "Client operations include network and reader residence; outside time includes application, scheduling and uninstrumented transaction control. Not PostgreSQL CPU.",
+        "loggedUtc": "2027-01-01T12:51:24.6973876+00:00"
+      }
+    ],
+    "derivedStaleIntervals": [
+      {
+        "previousSnapshotUtc": "2027-01-01T12:44:07.133016Z",
+        "nextSnapshotUtc": "2027-01-01T12:45:07.733769Z",
+        "derivedPriorSnapshotAgeSeconds": 166.64976000000001,
+        "derivedStaleLowerBoundSeconds": 46.649760000000015,
+        "scope": "Derived from consecutive local worker stamps and precommit server-age observation; not a sampled HTTP503 or a database CPU measurement."
+      },
+      {
+        "previousSnapshotUtc": "2027-01-01T12:45:07.733769Z",
+        "nextSnapshotUtc": "2027-01-01T12:47:17.042426Z",
+        "derivedPriorSnapshotAgeSeconds": 158.20507600000002,
+        "derivedStaleLowerBoundSeconds": 38.20507600000002,
+        "scope": "Derived from consecutive local worker stamps and precommit server-age observation; not a sampled HTTP503 or a database CPU measurement."
+      }
+    ],
+    "latency": {
+      "matching": {
+        "n": 19,
+        "medianMs": 1803.383,
+        "empiricalP95Ms": 3746.555,
+        "maxMs": 3746.555,
+        "qualification": "n19 empirical p95 equals maximum; not a production tail estimate."
+      },
+      "analytics": {
+        "n": 19,
+        "medianMs": 1443.175,
+        "empiricalP95Ms": 2626.043,
+        "maxMs": 2626.043,
+        "qualification": "n19 empirical p95 equals maximum; not a production tail estimate."
+      }
+    },
+    "controlledRefreshPosts": 0,
+    "cancelledCycle": "Normal graceful API restart; not a committed cycle.",
+    "equivalence": "No complete isolated PostgreSQL transaction equivalence or operational recovery claim."
+  },
+  "blockedControls": [
+    {
+      "id": "6.4",
+      "requirement": "Database Encryption at Rest",
+      "prerequisite": "Provider/dashboard access; approval for new infrastructure or costs",
+      "limitation": "90 app tables have RLS disabled behind restricted schema/table grants. Database port/network policy and provider backup settings are not verified. Configuration01 now verifies local client-to-pooler certificates/hostname using VerifyFull; observed backend ssl=false and hosted enforcement/client readiness remain open (CONFIGURATION_01_DATABASE_TLS.md)."
+    },
+    {
+      "id": "6.10",
+      "requirement": "Database Backup Security",
+      "prerequisite": "Consolidated Configuration06 lead-action procedure: destination, encryption/key custody, exact sensitive export scope, maintenance tools/identity, isolated target, Storage copier, off-machine retention and actual drill.",
+      "limitation": "Actual backup entitlement/restore points unverified; exact destination/encryption/export scope and compatible isolated target need lead approval. No genuine DB/Auth/Storage-byte/config restore or portable-encryption/off-machine drill. Five hosted/local migration timestamps differ; no history repair. Synthetic checks do not establish operational recovery."
+    },
+    {
+      "id": "6.11",
+      "requirement": "Backup Restoration Testing",
+      "prerequisite": "Consolidated Configuration06 lead-action procedure: destination, encryption/key custody, exact sensitive export scope, maintenance tools/identity, isolated target, Storage copier, off-machine retention and actual drill.",
+      "limitation": "Actual backup entitlement/restore points unverified; exact destination/encryption/export scope and compatible isolated target need lead approval. No genuine DB/Auth/Storage-byte/config restore or portable-encryption/off-machine drill. Five hosted/local migration timestamps differ; no history repair. Synthetic checks do not establish operational recovery."
+    },
+    {
+      "id": "11.5",
+      "requirement": "Bot Protection",
+      "prerequisite": "Provider keys/dashboard configuration; no production bypass",
+      "limitation": "No configured server-verified CAPTCHA or equivalent authentication bot protection was found."
+    },
+    {
+      "id": "12.1",
+      "requirement": "HTTPS Enforcement",
+      "prerequisite": "Lead-managed deployment and hosted configuration acceptance",
+      "limitation": "Deployment guide is preparation evidence, not proof of deployed HTTPS, headers, secrets, backups or account entitlements."
+    },
+    {
+      "id": "12.2",
+      "requirement": "HTTP Strict Transport Security (HSTS)",
+      "prerequisite": "Lead-managed deployment and hosted configuration acceptance",
+      "limitation": "Deployment guide is preparation evidence, not proof of deployed HTTPS, headers, secrets, backups or account entitlements."
+    },
+    {
+      "id": "12.3",
+      "requirement": "Production Security Headers",
+      "prerequisite": "Lead-managed deployment and hosted configuration acceptance",
+      "limitation": "Deployment guide is preparation evidence, not proof of deployed HTTPS, headers, secrets, backups or account entitlements."
+    },
+    {
+      "id": "12.4",
+      "requirement": "Debug Mode Disabled",
+      "prerequisite": "Lead-managed deployment and hosted configuration acceptance",
+      "limitation": "Deployment guide is preparation evidence, not proof of deployed HTTPS, headers, secrets, backups or account entitlements."
+    },
+    {
+      "id": "12.5",
+      "requirement": "Development Credential Removal",
+      "prerequisite": "Lead decision and separate approval for account changes",
+      "limitation": "Blueprint account-removal text conflicts with this assignment's explicit preservation of genuine academic demonstration accounts."
+    },
+    {
+      "id": "12.6",
+      "requirement": "Production Secret Configuration",
+      "prerequisite": "Lead-managed deployment and hosted configuration acceptance",
+      "limitation": "Deployment guide is preparation evidence, not proof of deployed HTTPS, headers, secrets, backups or account entitlements."
+    },
+    {
+      "id": "12.7",
+      "requirement": "Database Access Restriction",
+      "prerequisite": "Lead-managed deployment and hosted configuration acceptance",
+      "limitation": "Deployment guide is preparation evidence, not proof of deployed HTTPS, headers, secrets, backups or account entitlements. Config07 leaves live routes unmarked/default-off; isolated PostgreSQL, real policy/function/pool verification, consumer/writer/provider integration and separately approved rollout remain outstanding. Operational backup deferred. No genuine sessions invalidated."
+    },
+    {
+      "id": "12.8",
+      "requirement": "Secure CORS Configuration",
+      "prerequisite": "Lead-managed deployment and hosted configuration acceptance",
+      "limitation": "Deployment guide is preparation evidence, not proof of deployed HTTPS, headers, secrets, backups or account entitlements."
+    },
+    {
+      "id": "12.10",
+      "requirement": "Backup Configuration",
+      "prerequisite": "Consolidated Configuration06 lead-action procedure: destination, encryption/key custody, exact sensitive export scope, maintenance tools/identity, isolated target, Storage copier, off-machine retention and actual drill.",
+      "limitation": "Actual backup entitlement/restore points unverified; exact destination/encryption/export scope and compatible isolated target need lead approval. No genuine DB/Auth/Storage-byte/config restore or portable-encryption/off-machine drill. Five hosted/local migration timestamps differ; no history repair. Synthetic checks do not establish operational recovery."
+    },
+    {
+      "id": "12.11",
+      "requirement": "Server and Runtime Updates",
+      "prerequisite": "Lead-managed deployment and hosted configuration acceptance",
+      "limitation": "Deployment guide is preparation evidence, not proof of deployed HTTPS, headers, secrets, backups or account entitlements."
+    },
+    {
+      "id": "12.12",
+      "requirement": "Production Environment Validation",
+      "prerequisite": "Lead-managed deployment and hosted configuration acceptance",
+      "limitation": "Deployment guide is preparation evidence, not proof of deployed HTTPS, headers, secrets, backups or account entitlements."
+    },
+    {
+      "id": "12.13",
+      "requirement": "Deployment Access Control",
+      "prerequisite": "Lead-managed repository/hosting review",
+      "limitation": "Repository and deployment access settings are controlled by the project lead and were not inspected remotely."
+    },
+    {
+      "id": "12.14",
+      "requirement": "Production Error Handling",
+      "prerequisite": "Lead-managed deployment and hosted configuration acceptance",
+      "limitation": "Deployment guide is preparation evidence, not proof of deployed HTTPS, headers, secrets, backups or account entitlements."
+    },
+    {
+      "id": "12.15",
+      "requirement": "Production Security Verification",
+      "prerequisite": "Lead-managed deployment and hosted configuration acceptance",
+      "limitation": "Deployment guide is preparation evidence, not proof of deployed HTTPS, headers, secrets, backups or account entitlements."
+    },
+    {
+      "id": "14.11",
+      "requirement": "Alerting System",
+      "prerequisite": "Hosting/alert destination configuration",
+      "limitation": "Local measurements/alerts only; no central ingestion, external delivery, approved retention executor or incident-response exercise. Configuration10 retains this classification: local bounded evaluation is not central delivery; provider audit/hosting capture and approved retention/recovery remain incomplete."
+    },
+    {
+      "id": "15.12",
+      "requirement": "Repository Access Control",
+      "prerequisite": "Lead-managed repository/hosting review",
+      "limitation": "Repository and deployment access settings are controlled by the project lead and were not inspected remotely."
+    },
+    {
+      "id": "16.1",
+      "requirement": "Production HTTPS",
+      "prerequisite": "Lead-managed deployment and hosted configuration acceptance",
+      "limitation": "Prepared configuration is not production acceptance; overlaps section 12 and requires lead-managed deployment."
+    },
+    {
+      "id": "16.2",
+      "requirement": "Debug Mode Disabled",
+      "prerequisite": "Lead-managed deployment and hosted configuration acceptance",
+      "limitation": "Prepared configuration is not production acceptance; overlaps section 12 and requires lead-managed deployment."
+    },
+    {
+      "id": "16.3",
+      "requirement": "Test Account Removal",
+      "prerequisite": "Lead decision and separate approval for account changes",
+      "limitation": "Blueprint account-removal text conflicts with this assignment's explicit preservation of genuine academic demonstration accounts."
+    },
+    {
+      "id": "16.4",
+      "requirement": "Production Secret Validation",
+      "prerequisite": "Lead-managed deployment and hosted configuration acceptance",
+      "limitation": "Prepared configuration is not production acceptance; overlaps section 12 and requires lead-managed deployment."
+    },
+    {
+      "id": "16.5",
+      "requirement": "Secure CORS Configuration",
+      "prerequisite": "Lead-managed deployment and hosted configuration acceptance",
+      "limitation": "Prepared configuration is not production acceptance; overlaps section 12 and requires lead-managed deployment."
+    },
+    {
+      "id": "16.6",
+      "requirement": "Security Header Verification",
+      "prerequisite": "Lead-managed deployment and hosted configuration acceptance",
+      "limitation": "Prepared configuration is not production acceptance; overlaps section 12 and requires lead-managed deployment."
+    },
+    {
+      "id": "16.8",
+      "requirement": "Database Exposure Prevention",
+      "prerequisite": "Lead-managed deployment and hosted configuration acceptance",
+      "limitation": "Prepared configuration is not production acceptance; overlaps section 12 and requires lead-managed deployment."
+    },
+    {
+      "id": "16.9",
+      "requirement": "Production Error Handling",
+      "prerequisite": "Lead-managed deployment and hosted configuration acceptance",
+      "limitation": "Prepared configuration is not production acceptance; overlaps section 12 and requires lead-managed deployment."
+    },
+    {
+      "id": "16.10",
+      "requirement": "Backup Configuration",
+      "prerequisite": "Consolidated Configuration06 lead-action procedure: destination, encryption/key custody, exact sensitive export scope, maintenance tools/identity, isolated target, Storage copier, off-machine retention and actual drill.",
+      "limitation": "Actual backup entitlement/restore points unverified; exact destination/encryption/export scope and compatible isolated target need lead approval. No genuine DB/Auth/Storage-byte/config restore or portable-encryption/off-machine drill. Five hosted/local migration timestamps differ; no history repair. Synthetic checks do not establish operational recovery."
+    },
+    {
+      "id": "16.11",
+      "requirement": "Deployment Access Control",
+      "prerequisite": "Lead-managed repository/hosting review",
+      "limitation": "Repository and deployment access settings are controlled by the project lead and were not inspected remotely."
+    },
+    {
+      "id": "16.12",
+      "requirement": "Configuration Review",
+      "prerequisite": "Lead-managed deployment and hosted configuration acceptance",
+      "limitation": "Prepared configuration is not production acceptance; overlaps section 12 and requires lead-managed deployment."
+    },
+    {
+      "id": "16.14",
+      "requirement": "Rollback Plan",
+      "prerequisite": "Lead-managed deployment and hosted configuration acceptance",
+      "limitation": "Prepared configuration is not production acceptance; overlaps section 12 and requires lead-managed deployment."
+    },
+    {
+      "id": "16.15",
+      "requirement": "Production Smoke Testing",
+      "prerequisite": "Lead-managed deployment and hosted configuration acceptance",
+      "limitation": "Prepared configuration is not production acceptance; overlaps section 12 and requires lead-managed deployment."
+    },
+    {
+      "id": "18.16",
+      "requirement": "Backup Recovery Testing",
+      "prerequisite": "Consolidated Configuration06 lead-action procedure: destination, encryption/key custody, exact sensitive export scope, maintenance tools/identity, isolated target, Storage copier, off-machine retention and actual drill.",
+      "limitation": "Actual backup entitlement/restore points unverified; exact destination/encryption/export scope and compatible isolated target need lead approval. No genuine DB/Auth/Storage-byte/config restore or portable-encryption/off-machine drill. Five hosted/local migration timestamps differ; no history repair. Synthetic checks do not establish operational recovery."
+    },
+    {
+      "id": "18.18",
+      "requirement": "Final Security Sign-Off",
+      "prerequisite": "Lead review after outstanding dependencies close",
+      "limitation": "Coverage remains bounded; not a penetration test, every-ownership-route certification or production approval."
+    }
+  ],
+  "finalHealth": {
+    "utc": "2027-01-01T13:02:05.281563+00:00",
+    "normalDevelopmentWeb": true,
+    "independentServices": true,
+    "checks": [
+      {
+        "service": "web",
+        "status": 200,
+        "clientMs": 26767.832,
+        "correlationLength": 0
+      },
+      {
+        "service": "api",
+        "status": 200,
+        "clientMs": 5.232,
+        "correlationLength": 32
+      },
+      {
+        "service": "database",
+        "status": 200,
+        "clientMs": 105.407,
+        "correlationLength": 32
+      },
+      {
+        "service": "analytics",
+        "status": 200,
+        "clientMs": 49.951,
+        "correlationLength": 32
+      },
+      {
+        "service": "anonymous account",
+        "status": 401,
+        "clientMs": 4.97,
+        "correlationLength": 32
+      },
+      {
+        "service": "anonymous analytics docs",
+        "status": 401,
+        "clientMs": 10.393,
+        "correlationLength": 32
+      },
+      {
+        "service": "metrics",
+        "status": 404,
+        "clientMs": 7.803,
+        "correlationLength": 32
+      }
+    ]
+  },
+  "servicePids": {
+    "developmentWeb3000": 5620,
+    "api5000": 22120,
+    "analytics8000": 21548
+  },
+  "restrictions": {
+    "gitWrites": false,
+    "migrationsOrDdl": false,
+    "hostedChanges": false,
+    "paymentsOrRefundsInitiated": false,
+    "controlledRefreshPosts": 0,
+    "destructiveRetention": false,
+    "globalSecurityActivation": false,
+    "normalScheduledWorkersContinued": true,
+    "rollbackFixtureAttemptDisclosed": true
+  },
+  "sourceHashes": {
+    "tests/frontend/configuration11-acceptance.cjs": "484a9f09ec87e0c742430d3cb853f492aabd518c1551ff5cab2d872aa2a40d4b",
+    "tests/integration/configuration11_readonly.py": "53623d61a53ab56a04a7421097a8d57afd4980ad19f4bd1a853d3560b8be64d1",
+    "tests/integration/shared_lifecycle_rollback.sql": "0248901ac3a92015afc2ae074b2a3b9d876c7408c25fb8cee170cefe0fab9415",
+    "apps/web/package-lock.json": "0a67c3f09bd94611f3b08e2b29e5762fb1e9964a0285cfddf86da43cbd620c47",
+    "tests/backend/ForgePaymentChecks/Program.cs": "cb5e84531cc115952131c8df41d33977a62f6edd79ce556760069f188a11daef"
+  },
+  "additionalBackendProjects": {
+    "initialAttempts": [
+      {
+        "project": "ForgePaymentChecks --adapter-only",
+        "exit": -532462766
+      },
+      {
+        "project": "LocalCredentialChecks",
+        "exit": 0
+      }
+    ],
+    "final": [
+      {
+        "project": "ForgePaymentChecks --adapter-only",
+        "exit": 0,
+        "assertions": 12,
+        "scope": "All provider HTTP intercepted; no database/payment operations."
+      },
+      {
+        "project": "LocalCredentialChecks",
+        "exit": 0,
+        "rolesVerified": 3,
+        "scope": "Actual protected DPAPI private-pipe reads; no authentication/business write."
+      }
+    ],
+    "startupAssertions": 13,
+    "originalAdapterFailure": "KeyNotFoundException: stale assignment_id metadata expectation. Corrected to exact supported source/order_id contract and forbidden-extra-key assertion. Original failure retained."
+  },
+  "backendProjectPassCount": 22,
+  "finalWarmDevelopmentWeb": {
+    "utc": "2027-01-01T13:09:00.623443+00:00",
+    "status": 200,
+    "warmDevelopmentClientMs": 1180.697
+  },
+  "closingHealth": {
+    "utc": "2027-01-01T13:12:18.405983+00:00",
+    "samples": [
+      {
+        "service": "web",
+        "status": 200,
+        "clientMs": 210.889
+      },
+      {
+        "service": "api",
+        "status": 200,
+        "clientMs": 3.235
+      },
+      {
+        "service": "database",
+        "status": 200,
+        "clientMs": 102.982
+      },
+      {
+        "service": "analytics",
+        "status": 200,
+        "clientMs": 28.376
+      }
+    ]
+  },
+  "finalSecretPatternGuard": {
+    "reviewed_text_files": 1734,
+    "findings": [],
+    "limitation": "Pattern guard only; no values printed. Does not certify history, arbitrary passwords, provider logs, or all secret formats."
+  },
+  "verificationScope": "Local Windows workflow-equivalent checks; Python3.14.7 used, CI Linux/Python3.13 and containers not exercised. No actual GitHub Actions run initiated."
+}

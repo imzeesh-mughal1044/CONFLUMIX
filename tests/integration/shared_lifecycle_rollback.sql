@@ -10,18 +10,22 @@ DECLARE src record; tid uuid; dest uuid; other_owner uuid; req uuid; category uu
  checks text[]:=ARRAY[]::text[]; n integer; source_count integer:=0; msg text;
 BEGIN
  FOR src IN
-  SELECT i.id,'trove'::text AS mode,o.buyer_user_id AS owner,i.quantity,o.id AS order_id
+  -- Select one deterministic source per mode; additional genuine acquisitions
+  -- must not enlarge this rollback fixture population or invalidate its count.
+  (SELECT i.id,'trove'::text AS mode,o.buyer_user_id AS owner,i.quantity,o.id AS order_id
   FROM app.sales_order_item i JOIN app.sales_order o ON o.id=i.order_id
   WHERE o.status='completed' AND o.completed_at IS NOT NULL AND i.listing_id IS NOT NULL AND o.inventory_restored_at IS NULL
    AND EXISTS(SELECT 1 FROM app.shipment s WHERE s.order_id=o.id AND s.status='delivered')
    AND (o.payment_method='cod' AND o.payment_state='offline_recorded' OR o.payment_method='safepay_sandbox' AND o.payment_state='sandbox_confirmed')
    AND NOT EXISTS(SELECT 1 FROM app.return_request r WHERE r.order_item_id=i.id)
    AND NOT EXISTS(SELECT 1 FROM app.trove_refund_resolution r WHERE r.order_id=o.id)
+  ORDER BY i.id LIMIT 1)
   UNION ALL
-  SELECT t.id,'reuse',t.buyer_user_id,t.quantity,NULL::uuid FROM app.reuse_transaction t
+  (SELECT t.id,'reuse',t.buyer_user_id,t.quantity,NULL::uuid FROM app.reuse_transaction t
   WHERE t.status='completed' AND t.completed_at IS NOT NULL AND t.payment_state IN ('offline_recorded','sandbox_confirmed')
    AND t.inventory_restored_at IS NULL AND NOT EXISTS(SELECT 1 FROM app.return_request r WHERE r.reuse_transaction_id=t.id)
    AND NOT EXISTS(SELECT 1 FROM app.reuse_refund_resolution r WHERE r.transaction_id=t.id)
+  ORDER BY t.id LIMIT 1)
  LOOP
   source_count:=source_count+1;
   SELECT id INTO other_owner FROM app.app_user WHERE id<>src.owner LIMIT 1;

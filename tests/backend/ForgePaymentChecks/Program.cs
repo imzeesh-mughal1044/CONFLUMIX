@@ -39,7 +39,9 @@ if(args.Contains("--adapter-only"))
     await adapter.StartAsync(id,12345,"forge",CancellationToken.None);
     using(var payload=JsonDocument.Parse(transport.LastBody!))
     {Check(payload.RootElement.GetProperty("amount").GetInt64()==12345,"Shared adapter preserves minor-unit amount");
-        Check(payload.RootElement.GetProperty("metadata").GetProperty("assignment_id").GetGuid()==id,"FORGE setup metadata binds assignment");}
+        var metadata=payload.RootElement.GetProperty("metadata");
+        Check(metadata.GetProperty("order_id").GetGuid()==id,"FORGE subject uses the provider-supported order reference");
+        Check(metadata.GetProperty("source").GetString()=="hosted"&&metadata.EnumerateObject().Count()==2&&!metadata.TryGetProperty("assignment_id",out _),"FORGE setup excludes unsupported provider metadata keys");}
     foreach(var mode in new[]{"trove","reuse","forge"})
     {
         var url=new Uri(await adapter.ResumeAsync(id,"track_technical",mode,CancellationToken.None));
