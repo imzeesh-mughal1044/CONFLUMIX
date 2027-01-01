@@ -1,5 +1,7 @@
 # Conflumix Security
 
+> **Configuration12 release gate,1January2027:** Accepted/local96=23/71/2;247=6/1/174/35/31. Live main currently has stale5/2matrix status and lost accepted observability/evidence. No global control activation or comprehensive compliance is certified. [Configuration12 final integration/release gates](testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md#configuration12--final-integration-and-release-gates--1-january-2027).
+
 ## BE-DON-01 security implementation (2026-12-18)
 
 Applied migration `20261218054915` adds private owner-RLS profile/document tables, creator-composite FK and narrowly scoped runtime operations, with no browser grants or organization-bucket policies. Real tests passed cross-account file read/removal denial, private bytes/no-store/nosniff, direct Storage denial, stale-write/concurrent-create controls, suspension restrictions and eight restricted-login RLS/constraint assertions. All temporary rows/files were removed. Existing three unrelated security-advisor findings remain outside this group. [Evidence](database/BE_DON_01_VERIFICATION.md).
@@ -2137,3 +2139,31 @@ CONFIGURATION_09_RESOURCE_CAPACITY.md and CONFIGURATION_09_MALWARE_SCANNING.md
 under docs/security. No status promotion:96 totals23/71/2;247 totals5/2/174/35/31.
 Full requirement bodies preserved. No evaluator/freshness changes or additional
 refresh; backup/global security activations remain deferred. Stop at09.
+
+
+### Configuration10 — 31 December 2026
+
+Application/framework console output now uses a bounded metadata boundary; persistent audit integrity and provider-wide Auth/Storage log coverage remain separate, incomplete controls. No external telemetry or destructive retention was activated. [Operational contracts and limitations](security/MONITORING_BACKUP_AND_RETENTION.md#configuration10--31-december-2026).
+
+
+### Configuration11 integrated review — 1 January 2027
+
+Latest acceptance is PARTIAL, without production sign-off. Only10.1moves to verified after descriptive-only AI applicability review; updated247totals6/1/174/35/31and unchanged96totals are reconciled in the existing ledgers. Preserve ownership/CSP/VerifyFull/pool4 and deferred global controls. [Current integrated handover](testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md#configuration11-integrated-acceptance--1-january-2027) supersedes earlier readiness summaries, not their historical failures/measurements.
+
+### Configuration12A disposition — 1 January2027
+
+This supersedes the earlier instruction to wait for a Pillow patch for this
+application: the production and supported academic dependency chain now excludes
+Pillow/Matplotlib/Seaborn through an authorized PNG-renderer replacement. Local
+runtime/development/installed-environment audits return0/no known vulnerabilities;
+actual repaired-branch Linux CI and post-merge main verification remain mandatory.
+No audit exception or security status promotion was applied. Bandit’s unchanged
+`-ll` gate passes; its all-severity report retains one lowB405 import warning in
+academic SVG construction (Element/SubElement/tostring only, no XML parsing).
+Web still has9moderate advisories,0high/critical. Original96=23/71/2 and
+247=6/1/174/35/31; theme migration provenance,83/84history visibility, five timestamp
+mappings, both promotion indexes, native recovery, isolated PostgreSQL and global
+security activation boundaries remain unchanged. No hosted mutation/deployment.
+Lead: review/stage only the explicit paths, create the reconciliation PR manually,
+require all four jobs green, then verify actual merged main. Programme remains
+PARTIAL/production NOT READY. [Evidence and exact handover](testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md#configuration12a--integration-repair-and-pillow-independent-rendering--1-january-2027).

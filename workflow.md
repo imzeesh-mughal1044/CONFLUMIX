@@ -1557,3 +1557,57 @@ Resolved 27 conflicted files / 51 hunks against both branches and ancestor; pres
 ### 2026-12-31 — Configuration09 CI audit follow-up
 
 Read-only inspection of Actions run53004730518 confirmed passing builds/tests followed by js-yaml4.3.2 and Pillow13.0.0 audit failures. A compatible js-yaml4.3.3 lockfile patch passes the existing high-severity gate. Pillow13.1.0 is named by the maintainer advisory but is not currently installable from PyPI; requirements and audit gates remain unchanged. No 96/247 classification promotion, Git writes, database changes or Configuration10 work. See [CI investigation](docs/testing/CONFIGURATION_09_CI_FAILURE_RESOLUTION.md).
+
+
+### Configuration10 — 31 December 2026
+
+Configuration10 implemented the existing monitoring/retention extension and tested it without migrations, controlled matching refreshes, real payments or security activation. Scoped read-only database inspection and isolated regression results are distinguished from hosted operational acceptance; complete measurements and final service status are handed over directly. [Operational contracts and limitations](docs/security/MONITORING_BACKUP_AND_RETENTION.md#configuration10--31-december-2026).
+
+Configuration10 verification completed 1 January 2027 (PKT): API Release build passed; ten targeted backend projects passed; Python 435 tests passed (82.29s), Bandit reported no issues, operational legacy 18 checks and seven frontend regression scripts passed. Typecheck passed; lint retained five existing warnings. Final web/API/database/analytics health checks returned 200; anonymous profile and analytics documentation returned 401, and public metrics returned 404. Existing Pillow/theme, backup, audit/provider coverage and sustained matching-freshness limitations remain. No controlled refresh or hosted/database mutation was performed.
+
+
+## 2027-01-01 — Configuration11 integrated acceptance
+
+Clean baseline02ab5d1; read-only history/migration/source review and343individual requirement reassessments. Compatible semver lock patches, deterministic lifecycle fixture SELECT and reusable DPAPI GET/browser acceptance added; no application/statistical/UI rewrite.22backend projects/435Python tests pass; the legacy FORGE adapter metadata assertion was corrected and reverified, while the original lifecycle rollback test failed its dataset-count assumption, rolled back, and only corrected SELECT was reverified. Final frontend CI-equivalent checks and13settled-content pages pass; initial false-positive/loading captures remain. A stays23/71/2; B becomes6/1/174/35/31solely10.1applicability. OverallPARTIAL/productionNOTREADY; longer HAVEN trace implies stale intervals despite passing364sHTTPwindow. [Single integrated handover](docs/testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md#configuration11-integrated-acceptance--1-january-2027). No Git/hosted/DDL/payment/destructive retention/controlled refresh or Config12work.
+
+## 2027-01-01 — Configuration11A bounded matching investigation/preparation
+
+Historical slow upsert mapped and restricted read-only catalog/wait sample captured;
+root cause of75sclient stall remains unknown. No evaluator rewrite or activation.
+New isolated PostgreSQL baseline/safety entry point and synthetic scenario specification
+prepared; existing lifecycle mutation runner now refuses hosted fallback. API and
+seven backend projects,435Python tests and targeted offline/security checks pass.
+Full PostgreSQL equivalence, lifecycle matrix and20minute acceptance stop at the
+missing isolated-environment approval gate. Counts/classifications unchanged.
+[Current findings and exact setup request](docs/testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md#configuration11a--1-january-2027).
+
+## 2027-01-01 — Configuration12 final repository/release-gate assessment
+
+Clean feature/haven-postgres-acceptance8c50174baseline. Read-only GitHub inventory:
+58/58PRs merged,42local/46remote branches; cached main052e886stale versus live61b1708d.
+Direct1944blob comparison found15differences including2observability regressions
+and lost11/11Adocs/evidence; no automatic source reconciliation. Exact Actions
+checkout5c011fc/tree8842b4b2equals main tree: API/Web/guard PASS,Python435tests PASS
+then sole Pillow audit FAIL; Bandit/operations skipped remotely but fresh local
+checks pass. Local APIRelease/offline gates/7frontend scripts/36authorized GETs/
+original96and247body checks pass. Classifications remain23/71/2and6/1/174/35/31;
+main's stale5/2must be reconciled. Fresh restricted DB catalog confirms themecolumn/
+both indexes; current hosted history remains inaccessible. Installation/resource/
+performance/provider/global-control deferrals preserved. Existing handover/evidence
+updated only; no Git/PR/DB/deploy/refresh/payment writes. Configuration12PARTIAL,
+not closed until lead-prepared reconciliation and actual repaired main acceptance.
+
+## Configuration12A — 1 January2027
+
+Verified clean lead-prepared main-based branch61b1708d. Restored missing accepted
+sections/evidence/control metadata from preserved74417c1 after checking for
+independent main additions, plus the two reviewed API observations. Replaced only
+TROVE chart construction and all five academic exporters with Pillow-independent
+Pygal/resvg; statistical calculations/contracts/UI remain unchanged.452Python
+tests pass, with final17chart/academic tests repeated after visual anchor correction;
+all11backend projects/offline runners and10frontend checks pass. Exact CI Python
+audit exits0. Genuine36read-only checks and responsive before/after chart checks
+pass. No Git/hosted writes, migrations, refresh, payments, system installation,
+extended HAVEN/resource investigation or unrelated implementation. Actual new
+GitHub CI/main integration still pending. Full evidence/limits live only in the
+existing handover’s Configuration12A section and integrated JSON.

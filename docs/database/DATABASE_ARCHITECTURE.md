@@ -1,5 +1,7 @@
 # CONFLUMIX Database Architecture
 
+> **Configuration12 status clarification,1January2027:** The initial draft/scaffold statements below are historical, not claims that the current application has no backend/database. Current source has persisted marketplace APIs and restricted PostgreSQL integration;83local migration sources,115app tables/25RLS/859validated constraints were verified read-only. Current hosted history count/provenance remains unverified; see MIGRATION_PLAN.md and the final non-functional handover. No schema change in12.
+
 > **Status: REVIEW DRAFT.** This document describes the proposed PostgreSQL
 > design in [`schema.sql`](./schema.sql). It is a design and review artifact, not
 > evidence of a deployed database. No migration has been executed against

@@ -51,6 +51,7 @@ jobs:
           dotnet-version: 10.0.x
       - run: dotnet build apps/api/Conflumix.Api.csproj --configuration Release
       - run: dotnet run --project tests/backend/RequestProtection.Tests
+      - run: dotnet run --project tests/backend/HavenMatching.Postgres.Tests -- --isolation-self-test
       - run: dotnet run --project tests/backend/AnalyticsRuntime.Tests
       - run: dotnet run --project tests/backend/Deployment.Tests
       - run: dotnet run --project tests/backend/JwtValidation.Tests
@@ -77,6 +78,8 @@ jobs:
       - run: python -m pytest tests -q
         working-directory: services/analytics
       - run: python -m pip_audit -r services/analytics/requirements.txt
+      - run: python -m pip_audit -r services/analytics/requirements-dev.txt
+      - run: python -m pip_audit
       - run: python -m bandit -r services/analytics/src -ll
       - run: python tests/operations/operational-signals.py
 

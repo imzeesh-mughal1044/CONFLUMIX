@@ -1,5 +1,7 @@
 # Final security verification — 29 December 2026
 
+> **Historical report clarification,1January2027:** The dated29December test/count statements below are historical. Current accepted/local247totals are6verified/1unverified/174partial/35blocked/31N/A;96totals23/71/2. Main has documented integration regressions and Python audit failure. Current source-bound evidence and all release gates are in the existing non-functional handover's Configuration12section; no comprehensive security sign-off.
+
 All 247 original Word control texts across 18 sections are retained in the [independent matrix](SECURITY_CONTROL_COMPLIANCE_MATRIX.csv). The original 96 assignment points are a separate [ledger](../testing/NON_FUNCTIONAL_96_POINT_ACCEPTANCE_LEDGER.md). A partial whole control does not mean its individual protections are absent. No overall security percentage, penetration-test certification or production sign-off is claimed.
 
 ## Whole-control counts
@@ -101,3 +103,21 @@ The earlier failed OS-trust handshake and later isolated-only pass are historica
 ## Configurations 04/05 local closure - 30 December 2026
 
 Known reusable demo plaintext password fields are retired after encrypted roundtrip,3genuine SDK account/refresh/local-logout and10workspace observations. One existing HAVEN-derived CurrentUserDPAPI store, protected ACLs and18file0password-match scoped audit are verified; production/full-history secrets are not thereby certified. Actual normal-provider settings/issuance, isolated security fixtures and genuine/manual gaps are in [Configuration04](CONFIGURATION_04_AUTHENTICATION_VERIFICATION.md) and [Configuration05](CONFIGURATION_05_LOCAL_CREDENTIAL_PROTECTION.md). Index removal is now deferred; counts/statuses remain unchanged, no provider/schema/role/password/factor/Git/payment/deployment change.
+
+### Configuration12A disposition — 1 January2027
+
+This supersedes the earlier instruction to wait for a Pillow patch for this
+application: the production and supported academic dependency chain now excludes
+Pillow/Matplotlib/Seaborn through an authorized PNG-renderer replacement. Local
+runtime/development/installed-environment audits return0/no known vulnerabilities;
+actual repaired-branch Linux CI and post-merge main verification remain mandatory.
+No audit exception or security status promotion was applied. Bandit’s unchanged
+`-ll` gate passes; its all-severity report retains one lowB405 import warning in
+academic SVG construction (Element/SubElement/tostring only, no XML parsing).
+Web still has9moderate advisories,0high/critical. Original96=23/71/2 and
+247=6/1/174/35/31; theme migration provenance,83/84history visibility, five timestamp
+mappings, both promotion indexes, native recovery, isolated PostgreSQL and global
+security activation boundaries remain unchanged. No hosted mutation/deployment.
+Lead: review/stage only the explicit paths, create the reconciliation PR manually,
+require all four jobs green, then verify actual merged main. Programme remains
+PARTIAL/production NOT READY. [Evidence and exact handover](../testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md#configuration12a--integration-repair-and-pillow-independent-rendering--1-january-2027).

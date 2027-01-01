@@ -2,18 +2,13 @@
 
 from __future__ import annotations
 
-import base64
 from collections import Counter
-from io import BytesIO
 from typing import Any
 
-import matplotlib
-
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from pydantic import BaseModel, Field
+from . import charts
 
 
 class BrowseRecord(BaseModel):
@@ -33,13 +28,6 @@ class ProductRequest(BaseModel):
     applicable_fields: dict[str, bool] = Field(default_factory=dict)
     ratings: list[Any] = Field(default_factory=list, max_length=10000)
     return_reasons: list[str | None] = Field(default_factory=list, max_length=10000)
-
-
-def _figure_data_uri(figure: plt.Figure) -> str:
-    output = BytesIO()
-    figure.savefig(output, format="png", dpi=130, bbox_inches="tight", metadata={"Software": "CONFLUMIX Analytics"})
-    plt.close(figure)
-    return "data:image/png;base64," + base64.b64encode(output.getvalue()).decode("ascii")
 
 
 def browse_analytics(payload: BrowseRequest) -> dict[str, Any]:
@@ -76,19 +64,12 @@ def browse_analytics(payload: BrowseRequest) -> dict[str, Any]:
     histogram = None
     availability_chart = None
     if not prices.empty:
-        figure, axis = plt.subplots(figsize=(6.4, 3.2))
-        axis.hist(prices, bins=min(10, max(3, int(np.sqrt(len(prices))))), color="#0B5D63", edgecolor="white")
-        axis.set(title="Product price distribution", xlabel="Price (PKR)", ylabel="Products")
-        figure.tight_layout()
-        histogram = _figure_data_uri(figure)
+        histogram = charts.data_uri(charts.histogram(prices, min(10, max(3, int(np.sqrt(len(prices))))),
+            "Product price distribution", "Price (PKR)", "Products", height=416))
     if not category_counts.empty:
         chart_frame = frame.assign(category=categories).loc[categories.ne("")].groupby("category", sort=True)["available"].mean().mul(100)
-        figure, axis = plt.subplots(figsize=(6.4, 3.4))
-        chart_frame.plot.bar(ax=axis, color="#FF6B2C")
-        axis.set(title="Availability by category", xlabel="", ylabel="Available (%)", ylim=(0, 100))
-        axis.tick_params(axis="x", labelrotation=35)
-        figure.tight_layout()
-        availability_chart = _figure_data_uri(figure)
+        availability_chart = charts.data_uri(charts.bars(chart_frame.index, chart_frame.values,
+            "Availability by category", "", "Available (%)", color=charts.ORANGE, percentage=True))
 
     return {"status": "available" if statistics else "insufficient_data", "totalObservations": total,
             "validObservations": int(valid_price.sum()),
@@ -109,11 +90,8 @@ def product_analytics(payload: ProductRequest) -> dict[str, Any]:
     top_reason = reason_counts.most_common(1)[0][0] if reason_counts else None
     chart = None
     if len(valid):
-        figure, axis = plt.subplots(figsize=(5.8, 3.1))
-        axis.bar(list(frequency.keys()), list(frequency.values()), color="#0B5D63")
-        axis.set(title="Verified rating distribution", xlabel="Rating", ylabel="Reviews")
-        figure.tight_layout()
-        chart = _figure_data_uri(figure)
+        chart = charts.data_uri(charts.bars(frequency.keys(), frequency.values(),
+            "Verified rating distribution", "Rating", "Reviews", width=754, height=403))
     return {
         "status": "available" if len(valid) else "insufficient_data",
         "totalObservations": len(payload.ratings), "validObservations": len(valid),

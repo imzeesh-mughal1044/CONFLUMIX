@@ -404,3 +404,36 @@ Security hardening/main merge resolved through working-tree edits only;26index c
 ## Configuration11 checkpoint — 1 January 2027
 
 Integrated acceptance is PARTIAL; production is not ready. Read docs/testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md#configuration11-integrated-acceptance--1-january-2027 before further work. Ledger A remains23/71/2; B is6verified/1unverified/174partial/35blocked/31N/A (only10.1applicability promoted). Preserve the passing364sHTTPwindow and longer telemetry-derived stale intervals together. Theme provenance, Pillow release, operational backup and deferred global controls remain unresolved. No further controlled refresh or Config12authorization is inferred.
+
+Configuration11A preparation: matching optimization and full PostgreSQL equivalence
+remain blocked pending an approved isolated PostgreSQL17 synthetic environment.
+SharedLifecycle.Tests requires --isolated and must never fall back to hosted
+User Secrets, even for rollback tests. No evaluator rewrite/activation, refresh,
+schema installation or Configuration12 approval is inferred. Use the existing
+handover's Configuration11A section and docs/DEVELOPMENT.md isolated-test procedure.
+
+## Configuration12 integration checkpoint — 1 January2027
+
+All58GitHub PRs are merged; current local HEAD8c50174 differs from live main61b1708d
+in15blobs. Do not remerge historical branches. Main lost accepted worker failure/
+cancellation classification,scanner startup marker and11/11Adocumentation/evidence;
+its247CSV is stale5/2versus accepted/local6/1. See existing final handover's
+Configuration12section. Agent source reconciliation waits for a lead-prepared fresh
+main-based branch; no Git/PR writes, hosted changes or deployment are authorized.
+PostgreSQL installation/transactional acceptance are DEFERRED after resource review,
+not a repeated setup request. Academic conditional; production NOT READY. Stop12.
+
+## Configuration12A reconciliation checkpoint — 1 January2027
+
+The lead-prepared reconciliation branch starts at actual main61b1708d. Accepted
+11/11A/12 sections, machine-readable evidence and247classifications are restored
+from feature/final-integration-evidence74417c1 after checking main-only differences.
+The worker classification and scanner startup observations are repaired. Runtime
+and all five academic chart exporters now use Pygal/resvg with a bundled licensed
+font, preserving PNG fields and Pandas/NumPy definitions without Pillow. Do not
+reintroduce Matplotlib/Seaborn/Pillow through a supported optional group. CI audits
+runtime, development and installed packages and exercises the real offline worker.
+Local452Python tests/audits pass; actual repaired-branch/main CI is still required.
+Preserve23/71/2 and6/1/174/35/31, migration provenance/backup/isolated PostgreSQL
+deferrals and all existing authorization/freshness/pool/TLS controls. No Git writes.
+See the existing handover's Configuration12A section for scope and limitations.

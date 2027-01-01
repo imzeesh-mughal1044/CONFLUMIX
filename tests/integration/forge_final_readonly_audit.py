@@ -1,17 +1,36 @@
 """Fresh HTTP/CORS/auth-boundary audit; no valid credentials or database writes."""
 import base64
-import io
 import json
 import re
+import struct
+import zlib
 from pathlib import Path
 
 import httpx
-from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 API = "http://localhost:5000"
 WEB = "http://localhost:3000"
 EMPTY = "00000000-0000-0000-0000-000000000000"
+
+
+def verify_logo_png(data):
+    """PNG container/CRC verification formerly supplied by Image.verify().
+
+    The fixed shared logo is PNG; this is not a general image-upload validator.
+    Actual pixel decoding is verified separately in the browser acceptance run.
+    """
+    assert data[:8] == b"\x89PNG\r\n\x1a\n" and len(data) <= 6 * 1024 * 1024
+    assert all(0 < v <= 8192 for v in struct.unpack(">II", data[16:24]))
+    offset, kinds = 8, []
+    while offset < len(data):
+        length = int.from_bytes(data[offset:offset + 4], "big")
+        assert offset + length + 12 <= len(data)
+        chunk = data[offset + 4:offset + 8 + length]
+        assert zlib.crc32(chunk) == int.from_bytes(data[offset + 8 + length:offset + 12 + length], "big")
+        kinds.append(chunk[:4])
+        offset += length + 12
+    assert kinds[0] == b"IHDR" and b"IDAT" in kinds and kinds[-1] == b"IEND"
 
 
 def mapped_routes():
@@ -74,7 +93,7 @@ def main():
             check(response.status_code == 307 and "/auth/" in response.headers.get("location", ""), f"Guest protection {path}")
         response = client.get(WEB + "/CONFLUMIX_nav.png", headers={"Cache-Control": "no-cache"})
         check(response.status_code == 200, "Shared raw logo unavailable")
-        Image.open(io.BytesIO(response.content)).verify()
+        verify_logo_png(response.content)
         print(json.dumps({"assertions": count, "mapped_forge_routes": len(mapped_routes()), "private_route_templates": len(private), "persisted_public_tasks": all_tasks["total"], "status": "PASS"}))
         print("READ ONLY/no valid sessions. Invalid unsigned expired fixture rejection does not independently certify expiry handling of a valid signed token. Cross-account HTTP/browser acceptance remains separate.")
 

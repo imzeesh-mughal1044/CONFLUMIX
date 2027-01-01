@@ -803,3 +803,25 @@ refresh; backup/global security activations remain deferred. Stop at09.
 ### 2026-12-31 — Configuration09 controlled merge checkpoint
 
 Resolved 27 conflicted files / 51 hunks against both branches and ancestor; preserved marketplace implementations and Configuration01–09 security contracts. Original 96/247 classifications are unchanged. Hosted theme migration 20261231060331 exists but is absent from both inspected branch trees; no history repair performed. See [controlled merge handover](testing/CONFIGURATION_09_MERGE_RESOLUTION.md) for per-file decisions, tests, service observations and limitations. No Git writes or Configuration10 work.
+
+
+### Configuration10 — 31 December 2026
+
+API request references now flow to analytics with caller-provided scope/reference headers removed; the console formatter withholds raw framework/exception state, while matching outcomes retain confirmed-commit semantics and the existing evaluator contract. [Operational contracts and limitations](security/MONITORING_BACKUP_AND_RETENTION.md#configuration10--31-december-2026).
+
+### Configuration12 source binding — 1 January2027
+
+Backend business flows/UI/formulas were not changed. Live main61b1708d has the same
+marketplace/auth/analytics blobs as local8c50174 except the documented API worker/
+startup observations and generated Next types; accepted documentation was partly
+lost during prior integration. Exact source/CI tree proof and lead-prepared recovery:
+[Configuration12 final integration/release gates](testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md#configuration12--final-integration-and-release-gates--1-january-2027). Do not interpret healthy routes as full workflow/production acceptance.
+
+### Configuration12A — 1 January2027
+
+Gateway extraction, authorization, statistical definitions, API fields and caching
+are unchanged. Only TROVE Python image construction now uses Pygal → internal
+static SVG → resvg PNG; labels are escaped, tooltip scripts removed and a licensed
+font is bundled. Worker failure/cancellation classification and the scanner startup
+observation are restored without changing evaluator/scan configuration. Existing
+[acceptance and limitations](testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md#configuration12a--integration-repair-and-pillow-independent-rendering--1-january-2027).

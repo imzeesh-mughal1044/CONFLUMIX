@@ -919,3 +919,29 @@ refresh; backup/global security activations remain deferred. Stop at09.
 ### 2026-12-31 — Configuration09 controlled merge checkpoint
 
 Resolved 27 conflicted files / 51 hunks against both branches and ancestor; preserved marketplace implementations and Configuration01–09 security contracts. Original 96/247 classifications are unchanged. Hosted theme migration 20261231060331 exists but is absent from both inspected branch trees; no history repair performed. See [controlled merge handover](testing/CONFIGURATION_09_MERGE_RESOLUTION.md) for per-file decisions, tests, service observations and limitations. No Git writes or Configuration10 work.
+
+
+### Configuration10 — 31 December 2026
+
+Next development request URLs, Server Function arguments and browser-console forwarding are no longer copied to terminal logs. This affects diagnostic output only; UI, routes, authentication and production CSP behavior are preserved. [Operational contracts and limitations](security/MONITORING_BACKUP_AND_RETENTION.md#configuration10--31-december-2026).
+
+Configuration10 also normalizes existing authentication callback and account-security console events to UTC JSON metadata without changing authentication behavior.
+
+### Configuration12 source binding — 1 January2027
+
+Frontend business flows/UI/formulas were not changed. Live main61b1708d has the same
+marketplace/auth/analytics blobs as local8c50174 except the documented API worker/
+startup observations and generated Next types; accepted documentation was partly
+lost during prior integration. Exact source/CI tree proof and lead-prepared recovery:
+[Configuration12 final integration/release gates](testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md#configuration12--final-integration-and-release-gates--1-january-2027). Do not interpret healthy routes as full workflow/production acceptance.
+
+### Configuration12A — 1 January2027
+
+No frontend implementation or CSS changed. Existing PNG consumers and alt text
+remain in the TROVE browse and seller dashboard components. Genuine before/after
+checks at1440/768/390px passed with decoded images and no page overflow. The
+rating PNG renderer component is currently not mounted by product-details, which
+uses completeness only; the seller order-value histogram is returned/typed but
+not mounted by its panel. Both response contracts remain tested and were decoded
+in an explicitly isolated browser gallery; this is not live-page acceptance.
+Existing [full handover](testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md#configuration12a--integration-repair-and-pillow-independent-rendering--1-january-2027).

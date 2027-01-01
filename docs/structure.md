@@ -1,5 +1,7 @@
 # CONFLUMIX - Repository Structure
 
+> **Configuration12,1January2027:** Existing four-mode architecture is preserved. All58PRs are merged, but actual main has narrow observability/documentation regressions; source/ancestry/test binding and the exact lead-controlled plan are in [Configuration12 final integration/release gates](testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md#configuration12--final-integration-and-release-gates--1-january-2027). No application files added or rewritten in12.
+
 ## Configuration11A isolated matching preparation — 1 January2027
 
 `tests/backend/PostgresIsolation.cs` gates the new `HavenMatching.Postgres.Tests`
@@ -825,3 +827,23 @@ refresh; backup/global security activations remain deferred. Stop at09.
 ### 2026-12-31 — Configuration09 controlled merge checkpoint
 
 Resolved 27 conflicted files / 51 hunks against both branches and ancestor; preserved marketplace implementations and Configuration01–09 security contracts. Original 96/247 classifications are unchanged. Hosted theme migration 20261231060331 exists but is absent from both inspected branch trees; no history repair performed. See [controlled merge handover](testing/CONFIGURATION_09_MERGE_RESOLUTION.md) for per-file decisions, tests, service observations and limitations. No Git writes or Configuration10 work.
+
+
+### Configuration10 — 31 December 2026
+
+Operational implementation lives in SafeOperationalConsoleFormatter, the existing analytics telemetry/retention modules and Review-OperationalSignals.LocalAlertEvaluator; isolated coverage is in RequestProtection.Tests and test_operational_monitoring.py. [Operational contracts and limitations](security/MONITORING_BACKUP_AND_RETENTION.md#configuration10--31-december-2026).
+
+
+### Configuration11 acceptance infrastructure — 1 January 2027
+
+`tests/integration/configuration11_readonly.py` reuses external DPAPI identities for genuine GETs/optional matching observation. `tests/frontend/configuration11-acceptance.cjs` requires actual data responses and settled content while blocking business writes. Existing lifecycle rollback SQL selects one deterministic source/mode. [Integrated evidence and scope](testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md#configuration11-integrated-acceptance--1-january-2027). Application architecture, routes and frontend/backend flows are unchanged.
+
+### Configuration12A — secure chart rendering and reconciliation
+
+`services/analytics/src/charts.py` supplies the seven existing PNG contracts through
+Pygal/resvg; `academic_charts.py` supplies the existing isolated EDA exports. The
+bundled font and notice live in `src/fonts/`. Regression coverage is in
+`test_chart_rendering.py`, `test_academic_exports.py` and the existing backend
+`HavenMatching.Postgres.Tests/WorkerObservabilityChecks.cs` offline runner. No new
+endpoint, frontend component, database object or system renderer is introduced.
+See [the existing handover](testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md#configuration12a--integration-repair-and-pillow-independent-rendering--1-january-2027).

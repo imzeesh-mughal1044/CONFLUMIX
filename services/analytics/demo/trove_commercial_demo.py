@@ -2,7 +2,7 @@
 
 Writes a labelled component-test response under ignored .tmp only. Demonstrates
 Pandas cross-tabs, NumPy quantiles and Decimal allocation through production
-functions, plus a Matplotlib/Seaborn export for academic inspection.
+functions, plus a Pygal/resvg PNG export for academic inspection.
 """
 from datetime import datetime, timezone
 from pathlib import Path
@@ -30,12 +30,9 @@ def build():
 if __name__=='__main__':
     result=build();out=Path('.tmp/trove-intelligence');out.mkdir(parents=True,exist_ok=True)
     (out/'isolated-fixture.json').write_text(json.dumps(result),encoding='utf8')
-    import matplotlib
-    matplotlib.use('Agg')
-    import matplotlib.pyplot as plt
+    from src.charts import bars, png_bytes
     import pandas as pd
-    import seaborn as sns
     frame=pd.DataFrame(result['categories'])
-    fig,ax=plt.subplots(figsize=(8,4));sns.barplot(data=frame,x='label',y='count',ax=ax,color='#0B5D63')
-    ax.set(title='ISOLATED FIXTURE · observed category views',xlabel='Category',ylabel='Detail views');fig.tight_layout();fig.savefig(out/'isolated-academic-demo.png');plt.close(fig)
+    (out/'isolated-academic-demo.png').write_bytes(png_bytes(bars(frame['label'], frame['count'],
+        'ISOLATED FIXTURE · observed category views', 'Category', 'Detail views', width=1040, height=520)))
     print('Isolated fixture generated; no network or database writes.')

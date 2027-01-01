@@ -757,3 +757,21 @@ CONFIGURATION_09_RESOURCE_CAPACITY.md and CONFIGURATION_09_MALWARE_SCANNING.md
 under docs/security. No status promotion:96 totals23/71/2;247 totals5/2/174/35/31.
 Full requirement bodies preserved. No evaluator/freshness changes or additional
 refresh; backup/global security activations remain deferred. Stop at09.
+
+
+### Configuration11 regression — 1 January 2027
+
+Complete435-test numerical/chart/cache suite passes for shared and four-marketplace descriptive adapters. No formula, score, eligibility, DSA or analytics source changed. Genuine analytical reads and settled-content browser checks remain distinct from fixtures. Sustained matching reliability and full isolated PostgreSQL equivalence are unaccepted; no synthetic observations were persisted as business data. [Integrated scope/limitations](../testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md#configuration11-integrated-acceptance--1-january-2027).
+
+### Configuration12A rendering checkpoint — 1 January2027
+
+NPM-02/NPM-03 (TROVE Group1) and NPM-08 (BE-NPM-01 seller dashboard) retain the
+same authorized extraction, Pandas/NumPy cleaning, aggregates, definitions and
+all seven image fields. Thirteen isolated before/after cases match every non-image
+response field exactly. Histograms retain equal-width NumPy bins; academic boxes
+retain linear percentiles and observed1.5-IQR whiskers, rather than Pygal defaults.
+All five existing TROVE/RELAY/FORGE/HAVEN/shared EDA scripts retain labelled fixture
+PNG/numerical exports through the secure renderer. Five executable smoke tests
+now protect those entry points. This authorized library substitution does not
+rewrite original requirements, promote96/247statuses or certify deferred PostgreSQL
+transaction equivalence. See [the handover](../testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md#configuration12a--integration-repair-and-pillow-independent-rendering--1-january-2027).

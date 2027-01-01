@@ -20,7 +20,7 @@ for calculations and does not write marketplace data.
 Implemented endpoints:
 
 - `POST /v1/trove/browse-analysis` — validated price statistics, availability,
-  category frequency, quartiles and Matplotlib charts.
+  category frequency, quartiles and server-rendered PNG charts.
 - `POST /v1/trove/product-analysis` — valid rating frequency/percentages,
   mean/median, listing completeness and supported return-reason frequency.
 - `POST /v1/trove/seller-dashboard-analysis` — seller dashboard KPIs,
@@ -31,6 +31,42 @@ Empty or insufficient datasets return explicit availability states rather than
 `NaN`, infinity or fabricated values.
 
 ## Prerequisites
+
+### Pillow-independent rendering — 1 January 2027
+
+Production and the five isolated academic demonstration scripts use Pygal 3.1.3
+for chart layout and resvg-py 0.6.0 for PNG rasterization. Neither dependency
+requires Pillow, Matplotlib, Seaborn, Cairo, Chrome or a host font installation.
+The existing `data:image/png;base64,` fields, empty states and frontend consumers
+are preserved. Pandas/NumPy calculations and cache authorization are unchanged.
+SVG is an internal intermediate, never an endpoint input or response. Labels
+are escaped and tooltip scripts are removed from the generated SVG tree.
+
+`src/charts.py` implements the seven production figures: browse price histogram
+and category availability; product rating distribution; seller weekly recorded
+completed-order value, order-status donut, completed quantity by category and
+order-value histogram. NumPy supplies the original equal-width histogram bins.
+`src/academic_charts.py` preserves combined fixture exports, annotated skill
+co-occurrence and NumPy linear-quartile/observed 1.5-IQR box plots; Pygal's default
+quartile convention must not replace those definitions.
+
+Both supported manifests inherit the same secure renderer; no vulnerable optional
+visualization group is retained. CI audits runtime requirements, development
+requirements and the installed environment. Use a fresh environment when moving
+from the old manifests: installing a new manifest does not remove obsolete
+Matplotlib/Seaborn/Pillow packages. The local maintenance performed for this change
+also removed those three obsolete packages after baseline comparison.
+
+The bundled `src/fonts/DejaVuSans.ttf` retains the prior renderer's font and its
+redistribution notice in `src/fonts/LICENSE_DEJAVU`. It was copied unchanged from
+the previously installed official Matplotlib distribution, SHA-256
+`3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22`.
+Docker already copies this directory with `src/`; no OS packages are required.
+Python 3.13 Linux execution remains a GitHub/hosting verification boundary;
+Windows tests and official Linux wheel resolution do not prove Linux execution.
+
+Reconciliation, chart inventory, tests and outstanding release gates are recorded
+in the existing [acceptance handover](../../docs/testing/NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md).
 
 - Python 3.11 or newer (Python 3.14 was used when the manifest was pinned).
 - No database or WSL installation is required to run the scaffold.

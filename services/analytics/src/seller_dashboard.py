@@ -2,18 +2,12 @@
 
 from __future__ import annotations
 
-import base64
-from io import BytesIO
 from typing import Any
 
-import matplotlib
-
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import seaborn as sns
 from pydantic import BaseModel, Field
+from . import charts as rendering
 
 
 class DashboardOrder(BaseModel):
@@ -58,13 +52,6 @@ ORDER_STATUSES = {
     "return_requested", "return_approved", "return_rejected", "returned",
 }
 ACTIVE_PRODUCT_STATUSES = {"published", "sold_out"}
-
-
-def _chart(figure: plt.Figure) -> str:
-    output = BytesIO()
-    figure.savefig(output, format="png", dpi=130, bbox_inches="tight", metadata={"Software": "CONFLUMIX Analytics"})
-    plt.close(figure)
-    return "data:image/png;base64," + base64.b64encode(output.getvalue()).decode("ascii")
 
 
 def _number(value: Any) -> float | None:
@@ -174,18 +161,21 @@ def seller_dashboard_analytics(payload: SellerDashboardRequest) -> dict[str, Any
 
     charts: dict[str, str | None] = {"weeklyOrderValue": None, "orderStatus": None, "categorySales": None, "orderValueHistogram": None}
     if not weekly_value.empty:
-        figure, axis = plt.subplots(figsize=(7.2, 3.4)); axis.plot(weekly_value.index, weekly_value.values, marker="o", color="#0B5D63")
-        axis.set(title="Weekly recorded completed-order value", xlabel="Week", ylabel="Value (PKR)"); figure.autofmt_xdate(); figure.tight_layout()
-        charts["weeklyOrderValue"] = _chart(figure)
+        charts["weeklyOrderValue"] = rendering.data_uri(rendering.line(
+            [value.date().isoformat() for value in weekly_value.index], weekly_value.values,
+            "Weekly recorded completed-order value", "Week", "Value (PKR)"))
     if not status_counts.empty:
-        figure, axis = plt.subplots(figsize=(5.2, 3.8)); axis.pie(status_counts.values, labels=status_counts.index, autopct="%1.0f%%", startangle=90, wedgeprops={"width": .42})
-        axis.set_title("Order status distribution"); figure.tight_layout(); charts["orderStatus"] = _chart(figure)
+        charts["orderStatus"] = rendering.data_uri(rendering.donut(
+            status_counts.index, status_counts.values, "Order status distribution"))
     if not category_quantity.empty:
-        figure, axis = plt.subplots(figsize=(7.2, 3.8)); category_quantity.sort_values().plot.barh(ax=axis, color="#FF6B2C")
-        axis.set(title="Completed-order quantity by category", xlabel="Quantity", ylabel="Category"); figure.tight_layout(); charts["categorySales"] = _chart(figure)
+        ordered = category_quantity.sort_values()
+        charts["categorySales"] = rendering.data_uri(rendering.bars(ordered.index, ordered.values,
+            "Completed-order quantity by category", "Quantity", "Category", horizontal=True,
+            color=rendering.ORANGE, width=936, height=494))
     if not completed_values.empty:
-        figure, axis = plt.subplots(figsize=(6.4, 3.4)); sns.histplot(completed_values, bins=min(10, max(1, int(np.sqrt(len(completed_values))))), ax=axis, color="#0B5D63")
-        axis.set(title="Completed-order value distribution", xlabel="Order value (PKR)", ylabel="Orders"); figure.tight_layout(); charts["orderValueHistogram"] = _chart(figure)
+        charts["orderValueHistogram"] = rendering.data_uri(rendering.histogram(
+            completed_values, min(10, max(1, int(np.sqrt(len(completed_values))))),
+            "Completed-order value distribution", "Order value (PKR)", "Orders"))
 
     kpis = {
         "totalCompletedOrderValue": _number(completed_values.sum()) if len(completed_values) else None,

@@ -119,3 +119,31 @@ CONFIGURATION_09_RESOURCE_CAPACITY.md and CONFIGURATION_09_MALWARE_SCANNING.md
 under docs/security. No status promotion:96 totals23/71/2;247 totals5/2/174/35/31.
 Full requirement bodies preserved. No evaluator/freshness changes or additional
 refresh; backup/global security activations remain deferred. Stop at09.
+
+## Configuration12 scoped boundary — 1 January2027
+
+Earlier broad setup/activation proposals are not authorization. Isolated PostgreSQL
+installation/transactional acceptance stays deferred after the accepted resource
+assessment. Current executable boundary is lead-controlled Git preparation for
+narrow reconciliation and authorized owner-only read access to missing migration
+history/source. No global control,provider,DDL,deployment or payment activation.
+See the existing final non-functional handover for exact actions; do not request
+the consumed matching refresh again.
+
+### Configuration12A disposition — 1 January2027
+
+This supersedes the earlier instruction to wait for a Pillow patch for this
+application: the production and supported academic dependency chain now excludes
+Pillow/Matplotlib/Seaborn through an authorized PNG-renderer replacement. Local
+runtime/development/installed-environment audits return0/no known vulnerabilities;
+actual repaired-branch Linux CI and post-merge main verification remain mandatory.
+No audit exception or security status promotion was applied. Bandit’s unchanged
+`-ll` gate passes; its all-severity report retains one lowB405 import warning in
+academic SVG construction (Element/SubElement/tostring only, no XML parsing).
+Web still has9moderate advisories,0high/critical. Original96=23/71/2 and
+247=6/1/174/35/31; theme migration provenance,83/84history visibility, five timestamp
+mappings, both promotion indexes, native recovery, isolated PostgreSQL and global
+security activation boundaries remain unchanged. No hosted mutation/deployment.
+Lead: review/stage only the explicit paths, create the reconciliation PR manually,
+require all four jobs green, then verify actual merged main. Programme remains
+PARTIAL/production NOT READY. [Evidence and exact handover](NON_FUNCTIONAL_REQUIREMENTS_VERIFICATION.md#configuration12a--integration-repair-and-pillow-independent-rendering--1-january-2027).

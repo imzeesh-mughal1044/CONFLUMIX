@@ -12,6 +12,7 @@ using Npgsql;
 // workers, provider clients, schema provisioning, User Secrets or hosted fallback.
 if (args.SequenceEqual(new[] { "--isolation-self-test" }))
 {
+    await WorkerObservabilityChecks.Run();
     Console.WriteLine($"PASS {PostgresIsolation.SelfTest()} offline isolation configuration checks; no PostgreSQL test claimed.");
     return;
 }

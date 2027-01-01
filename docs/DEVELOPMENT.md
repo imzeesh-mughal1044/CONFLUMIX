@@ -251,6 +251,8 @@ optional; the team uses hosted Supabase.
 
 ## Isolated PostgreSQL acceptance (Configuration11A)
 
+Configuration12 disposition: isolated installation remains DEFERRED after the accepted resource assessment (stopped-services available RAM1.59–1.79GiB,below the required testing headroom). Do not install or repeat resource measurement under Configuration12. The preparation commands below are future gated procedures, not current authorization.
+
 The ordinary application still uses hosted Supabase. PostgreSQL mutation acceptance
 is separate: `SharedLifecycle.Tests` now requires `--isolated` and never reads API
 User Secrets. Both PostgreSQL runners accept only the explicitly configured
@@ -481,3 +483,16 @@ FORGE intelligence needs no new dependency, migration or environment variable: r
 ## Configurations 04/05 encrypted local acceptance - 30 December 2026
 
 Use the established root npm run dev launcher after inspecting3000/5000/8000 ownership. Existing VerifyFull/restricted session5432/pool4 retained. Approved demo passwords are no longer in the external .env/professional JSON: shared browser/Python/C# harnesses retrieve the existing HAVEN-derived CurrentUserDPAPI records. No password in argv/history/reports or browser cookie export. For future masked re-entry only use scripts/Set-ConflumixDemoCredential.ps1 -Role community|professional|haven as documented; no repeated setup is needed now. [Exact working configuration and recovery commands](security/CONFIGURATION_05_LOCAL_CREDENTIAL_PROTECTION.md).
+
+### Configuration12A chart environment — 1 January2027
+
+Use the supported analytics manifests for both runtime and academic scripts; they
+now use Pygal/resvg with a bundled DejaVu font and need no OS renderer. Prefer a
+fresh virtual environment when replacing the former Matplotlib/Seaborn manifests:
+pip installation alone leaves obsolete packages installed. The local approved
+environment was checked after removal of Pillow/Matplotlib/Seaborn; pip check and
+its complete installed-package audit passed. Independent analytics restart reused
+the existing launcher/shared-key mechanism; web and API were preserved. No Python
+runtime, database server, Docker or system service was installed. Preserve the
+Config11A PostgreSQL resource deferral. See services/analytics/README.md and the
+existing acceptance handover for exact tests and the still-pending Linux CI gate.

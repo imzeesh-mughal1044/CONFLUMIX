@@ -3,10 +3,9 @@ from pathlib import Path
 import sys
 import numpy as np
 import pandas as pd
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-import seaborn as sns
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'services' / 'analytics'))
+from src.charts import histogram
+from src.academic_charts import boxes, save_panels
 
 
 def main():
@@ -16,13 +15,10 @@ def main():
         "unresolvedAgeDays":[2,5,7,10,14,20,1,8,12,16,21,30]})
     frame["outstanding"]=frame.requested-frame.received
     frame.to_csv(output/"ISOLATED_fixture_observations.csv",index=False)
-    figure,axes=plt.subplots(1,2,figsize=(11,4.5))
-    sns.histplot(data=frame,x="unresolvedAgeDays",bins=6,ax=axes[0],color="#0B5D63")
-    sns.boxplot(data=frame,x="category",y="unresolvedAgeDays",ax=axes[1],color="#B0C7C7")
-    figure.suptitle("ISOLATED ACADEMIC FIXTURES — not marketplace activity")
-    axes[0].set(xlabel="Current unresolved age (days)",ylabel="Fixture records")
-    axes[1].set(xlabel="Fixture category",ylabel="Current unresolved age (days)")
-    figure.tight_layout();figure.savefig(output/"ISOLATED_age_distribution.png",dpi=150);plt.close(figure)
+    save_panels(output/"ISOLATED_age_distribution.png", "ISOLATED ACADEMIC FIXTURES — not marketplace activity", [
+        histogram(frame.unresolvedAgeDays, 6, "Current unresolved age distribution", "Current unresolved age (days)", "Fixture records"),
+        boxes({name: group.unresolvedAgeDays for name, group in frame.groupby("category", sort=False)},
+              "Unresolved age by fixture category", "Fixture category", "Current unresolved age (days)")])
     summary=frame.groupby(["category","unit"])[["requested","received","outstanding"]].sum()
     summary.to_csv(output/"ISOLATED_compatible_quantity_summary.csv")
     stats={"mean":float(np.mean(frame.unresolvedAgeDays)),"median":float(np.median(frame.unresolvedAgeDays)),
