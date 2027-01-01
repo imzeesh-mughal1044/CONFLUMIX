@@ -16,12 +16,42 @@ public static class AccountProfileEndpoints
     {
         var g=app.MapGroup("/api/account/profile").RequireAuthorization().RequireRateLimiting("seller");
         g.MapGet("",Read);g.MapPut("",Save);
+        g.MapGet("/appearance",ReadAppearance);g.MapPut("/appearance",SaveAppearance);
         g.MapPost("/photo",Upload).DisableAntiforgery()
             .WithMetadata(new Microsoft.AspNetCore.Mvc.RequestSizeLimitAttribute(6*1024*1024));
         g.MapDelete("/photo",RemovePhoto);
         g.MapGet("/photo",PrivatePhoto);
         app.MapGet("/api/users/{id:guid}",Public).RequireRateLimiting("seller");
         app.MapGet("/api/users/{id:guid}/photo",PublicPhoto).RequireRateLimiting("seller");
+    }
+
+    public sealed record AppearanceInput(string? ThemePreference);
+    public static bool ValidAppearance(string? value)=>value is "light" or "dark" or "system";
+    static async Task<IResult> ReadAppearance(ClaimsPrincipal user,ProfileStore profiles,ConflumixDatabase db,HttpContext context,CancellationToken ct)
+    {
+        if(db.DataSource is null)return Results.StatusCode(503);
+        var p=await Identity(user,profiles,ct);if(p is null)return Results.Unauthorized();
+        context.Response.Headers.CacheControl="private, no-store";
+        await using var c=await db.DataSource.OpenConnectionAsync(ct);
+        // JSON extraction remains safe until the separately approved column exists.
+        await using var q=new NpgsqlCommand("SELECT coalesce(to_jsonb(s)->>'theme_preference','light') FROM app.user_setting s WHERE user_id=@actor",c);
+        q.Parameters.AddWithValue("actor",p.AccountId);
+        return Results.Ok(new{themePreference=(string?)await q.ExecuteScalarAsync(ct)??"light"});
+    }
+    static async Task<IResult> SaveAppearance(AppearanceInput input,ClaimsPrincipal user,ProfileStore profiles,ConflumixDatabase db,CancellationToken ct)
+    {
+        if(!ValidAppearance(input.ThemePreference))return Results.ValidationProblem(new Dictionary<string,string[]>{{"themePreference",["Choose light, dark or system."]}});
+        if(db.DataSource is null)return Results.StatusCode(503);
+        var p=await Identity(user,profiles,ct);if(p is null)return Results.Unauthorized();
+        await using var c=await db.DataSource.OpenConnectionAsync(ct);
+        await using var q=new NpgsqlCommand("UPDATE app.user_setting SET theme_preference=@theme,updated_at=now() WHERE user_id=@actor RETURNING theme_preference",c);
+        q.Parameters.AddWithValue("actor",p.AccountId);q.Parameters.AddWithValue("theme",input.ThemePreference!);
+        try {
+            var saved=(string?)await q.ExecuteScalarAsync(ct);
+            return saved is null?Results.Conflict(new{error="Account settings are unavailable. Reload and retry."}):Results.Ok(new{themePreference=saved});
+        } catch(PostgresException e) when(e.SqlState==PostgresErrorCodes.UndefinedColumn) {
+            return Results.Json(new{error="Saving appearance is unavailable until the account theme migration is approved and applied."},statusCode:503);
+        }
     }
 
     public static Dictionary<string,string[]> Validate(ProfileInput i)

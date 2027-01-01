@@ -18,9 +18,9 @@ export function AccountAnalytics(){
   <div className="dashboard-two-column">
    <section><h3>Activity by marketplace</h3>
     <svg viewBox="0 0 500 230" role="img" aria-label="Retained activity distribution">
-     <line x1="40" y1="190" x2="480" y2="190" stroke="#718083"/><line x1="40" y1="20" x2="40" y2="190" stroke="#718083"/>
+     <line x1="40" y1="190" x2="480" y2="190" stroke="var(--chart-line-6)"/><line x1="40" y1="20" x2="40" y2="190" stroke="var(--chart-line-6)"/>
      {activity.map((row,i)=><g key={row.mode}>
-      <rect x={60+i*80} y={190-row.count/max*150} width="45" height={row.count/max*150} fill="#0B5D63"><title>{`${modeName(row.mode)}: ${row.count} retained events`}</title></rect>
+      <rect x={60+i*80} y={190-row.count/max*150} width="45" height={row.count/max*150} fill="var(--chart-1)"><title>{`${modeName(row.mode)}: ${row.count} retained events`}</title></rect>
       <text x={82+i*80} y={180-row.count/max*150} textAnchor="middle" fontSize="12">{row.count}</text>
       <text x={60+i*80} y="215" fontSize="12">{modeName(row.mode)}</text>
      </g>)}
@@ -29,12 +29,12 @@ export function AccountAnalytics(){
    </section>
    <section><h3>Confirmed / recorded payment months</h3>
     <svg viewBox="0 0 500 230" role="img" aria-label="Incoming and outgoing recorded monthly payments">
-     <line x1="40" y1="190" x2="480" y2="190" stroke="#718083"/><line x1="40" y1="20" x2="40" y2="190" stroke="#718083"/>
+     <line x1="40" y1="190" x2="480" y2="190" stroke="var(--chart-line-6)"/><line x1="40" y1="20" x2="40" y2="190" stroke="var(--chart-line-6)"/>
      {months.length>0&&<><text x="36" y="194" textAnchor="end" fontSize="11">0</text><text x="40" y="14" fontSize="11">PKR · max {moneyMax.toLocaleString('en-PK')}</text></>}
      {['outgoing','incoming'].map((direction,i)=>{
-      const rows=months.filter(row=>row.direction===direction),color=i?'#FF6B2C':'#0B5D63';
+      const rows=months.filter(row=>row.direction===direction),color=i?"var(--chart-2)":"var(--chart-1)";
       return <g key={direction}>
-       <polyline fill="none" stroke={color} strokeWidth="3" points={rows.map(row=>`${x(row.month)},${y(row.amount)}`).join(' ')}/>
+       <polyline fill="none" stroke={String(color).replace(/--chart-(\d)/g,"--chart-line-$1")} strokeWidth="3" points={rows.map(row=>`${x(row.month)},${y(row.amount)}`).join(' ')}/>
        {rows.map(row=><circle key={row.month} cx={x(row.month)} cy={y(row.amount)} r={i?4:6} fill={color}><title>{`${row.month} · ${direction}: ${row.currency} ${row.amount} · Sandbox / offline recorded`}</title></circle>)}
       </g>;
      })}

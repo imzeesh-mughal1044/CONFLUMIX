@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import {SemanticBarChart} from "@/components/system/semantic-bar-chart";
 import type {
   BrowseAnalytics,
   ProductAnalytics,
@@ -67,29 +68,29 @@ export function BrowseAnalyticsSummary({
           value={stats.mostFrequentCategory ?? "Unavailable"}
         />
       </div>
-      {data.charts && (
+      {(data.charts || data.histogramBins || data.categoryAvailabilityRows) && (
         <div className="trove-analysis__charts">
-          {data.charts.priceHistogram && (
+          {(data.histogramBins || data.charts?.priceHistogram) && (
             <figure>
-              <Image
+              {data.histogramBins ? <SemanticBarChart title="Product price distribution" rows={data.histogramBins.map(bin => ({label: `${money.format(bin.from)}–${money.format(bin.to)}`, value: bin.count}))} x="Price (PKR)" y="Products"/> : <LegacyChartImage><Image
                 unoptimized
-                src={data.charts.priceHistogram}
+                src={data.charts!.priceHistogram!}
                 width={832}
                 height={416}
                 alt="Histogram of valid product prices for the current filters"
-              />
+              /></LegacyChartImage>}
               <figcaption>Complete filtered price distribution.</figcaption>
             </figure>
           )}
-          {data.charts.categoryAvailability && (
+          {(data.categoryAvailabilityRows || data.charts?.categoryAvailability) && (
             <figure>
-              <Image
+              {data.categoryAvailabilityRows ? <SemanticBarChart title="Availability by category" rows={data.categoryAvailabilityRows} x="Category" y="Available (%)" height={442} series={2}/> : <LegacyChartImage><Image
                 unoptimized
-                src={data.charts.categoryAvailability}
+                src={data.charts!.categoryAvailability!}
                 width={832}
                 height={442}
                 alt="Bar chart of product availability percentages by category"
-              />
+              /></LegacyChartImage>}
               <figcaption>Availability percentage by category.</figcaption>
             </figure>
           )}
@@ -136,15 +137,7 @@ export function ProductRatingAnalysis({
         <strong>{number.format(data.medianRating ?? 0)}</strong> median ·{" "}
         {data.validObservations} valid reviews
       </p>
-      {data.ratingDistributionChart && (
-        <Image
-          unoptimized
-          src={data.ratingDistributionChart}
-          width={754}
-          height={403}
-          alt="Rating frequency for values one through five"
-        />
-      )}
+      <SemanticBarChart title="Rating frequency for values one through five" rows={[1,2,3,4,5].map(rating => ({label: String(rating), value: data.ratingFrequency[String(rating)]}))} x="Rating" y="Reviews" width={754} height={403}/>
       {data.mostFrequentReturnReason && (
         <p>
           Most frequent supported return reason:{" "}
@@ -153,6 +146,10 @@ export function ProductRatingAnalysis({
       )}
     </div>
   );
+}
+
+function LegacyChartImage({children}: {children: React.ReactNode}) {
+  return <div className="legacy-analytics-image"><div className="legacy-analytics-image__light">{children}</div><p className="legacy-analytics-image__dark" role="status">Theme-aware chart data requires the updated analytics service. Recorded statistics remain available above.</p></div>;
 }
 function Metric({ label, value }: { label: string; value: string }) {
   return (

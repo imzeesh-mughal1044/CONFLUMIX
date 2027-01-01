@@ -48,7 +48,7 @@ def browse_analytics(payload: BrowseRequest) -> dict[str, Any]:
     if frame.empty:
         return {"status": "no_data", "totalObservations": 0, "validObservations": 0,
                 "excludedObservations": 0, "filters": payload.filters, "statistics": None,
-                "charts": None}
+                "charts": None, "histogramBins": [], "categoryAvailabilityRows": []}
 
     frame = frame.drop_duplicates(subset=["id"], keep="last")
     duplicate_count = raw_count - len(frame)
@@ -75,14 +75,20 @@ def browse_analytics(payload: BrowseRequest) -> dict[str, Any]:
 
     histogram = None
     availability_chart = None
+    histogram_bins = []
+    availability_rows = []
     if not prices.empty:
         figure, axis = plt.subplots(figsize=(6.4, 3.2))
-        axis.hist(prices, bins=min(10, max(3, int(np.sqrt(len(prices))))), color="#0B5D63", edgecolor="white")
+        counts, edges, _ = axis.hist(prices, bins=min(10, max(3, int(np.sqrt(len(prices))))), color="#0B5D63", edgecolor="white")
+        # Expose the exact existing plotted bins for semantic frontend rendering.
+        histogram_bins = [{"from": float(edges[i]), "to": float(edges[i + 1]), "count": int(count)}
+                          for i, count in enumerate(counts)]
         axis.set(title="Product price distribution", xlabel="Price (PKR)", ylabel="Products")
         figure.tight_layout()
         histogram = _figure_data_uri(figure)
     if not category_counts.empty:
         chart_frame = frame.assign(category=categories).loc[categories.ne("")].groupby("category", sort=True)["available"].mean().mul(100)
+        availability_rows = [{"label": str(label), "value": float(value)} for label, value in chart_frame.items()]
         figure, axis = plt.subplots(figsize=(6.4, 3.4))
         chart_frame.plot.bar(ax=axis, color="#FF6B2C")
         axis.set(title="Availability by category", xlabel="", ylabel="Available (%)", ylim=(0, 100))
@@ -94,7 +100,8 @@ def browse_analytics(payload: BrowseRequest) -> dict[str, Any]:
             "validObservations": int(valid_price.sum()),
             "excludedObservations": int((~valid_price).sum()) + duplicate_count,
             "filters": payload.filters, "statistics": statistics,
-            "charts": {"priceHistogram": histogram, "categoryAvailability": availability_chart}}
+            "charts": {"priceHistogram": histogram, "categoryAvailability": availability_chart},
+            "histogramBins": histogram_bins, "categoryAvailabilityRows": availability_rows}
 
 
 def product_analytics(payload: ProductRequest) -> dict[str, Any]:

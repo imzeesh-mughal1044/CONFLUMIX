@@ -1,4 +1,5 @@
 "use client";
+import {heatmapBackground} from "@/lib/chart-theme";
 import {ThemeSelect} from "@/components/system/theme-select";
 
 import Image from "next/image";
@@ -344,10 +345,10 @@ function AskingPriceHistory({ entries }: { entries: ReuseListing["priceHistory"]
   const points = ordered.map((entry, index) => `${32 + index / Math.max(1, ordered.length - 1) * 536},${140 - (entry.askingPrice - min) / Math.max(1, max - min) * 110}`).join(" ");
   return <div className="reuse-benchmark-history">
     <svg viewBox="0 0 600 175" role="img" aria-label={`Recorded asking prices from ${money.format(prices[0])} to ${money.format(prices.at(-1) ?? 0)}`}>
-      <line x1="32" x2="568" y1="140" y2="140" stroke="#DDE4E5" />
-      <polyline points={points} fill="none" stroke="#0B5D63" strokeWidth="3" strokeLinejoin="round" />
+      <line x1="32" x2="568" y1="140" y2="140" stroke="var(--text-secondary)" />
+      <polyline points={points} fill="none" stroke="var(--text-secondary)" strokeWidth="3" strokeLinejoin="round" />
       {ordered.map((entry, index) => <circle key={entry.id} cx={32 + index / Math.max(1, ordered.length - 1) * 536}
-        cy={140 - (entry.askingPrice - min) / Math.max(1, max - min) * 110} r="5" fill="#FF6B2C">
+        cy={140 - (entry.askingPrice - min) / Math.max(1, max - min) * 110} r="5" fill="var(--text-secondary)">
         <title>{new Date(entry.changedAt).toLocaleDateString("en-PK")}: {money.format(entry.askingPrice)}</title>
       </circle>)}
     </svg>
@@ -369,9 +370,9 @@ function SpecificationHeatmap({ data }: { data: NonNullable<Extract<ReuseBenchma
     </tr></thead><tbody>{specifications.map(specification => <tr key={specification}>
       <th scope="row">{specification}</th>{conditions.map(condition => {
         const cell = data.cells.find(entry => entry.specification === specification && entry.condition === condition);
-        return <td key={condition} style={cell ? { backgroundColor: `rgba(11,93,99,${0.12 + cell.median / highest * 0.38})` } : undefined}
+        return <td key={condition} style={{ backgroundColor: heatmapBackground(cell?.median??null,highest) }}
           title={cell ? `${specification}, ${condition}: ${money.format(cell.median)} from ${cell.count} listings` : "Insufficient observations"}>
-          {cell ? <>{money.format(cell.median)}<small>n={cell.count}</small></> : "—"}
+          {cell ? <mark className="heatmap-value">{money.format(cell.median)}<small>n={cell.count}</small></mark> : "—"}
         </td>;
       })}</tr>)}</tbody></table></div>
   </div>;
@@ -390,14 +391,14 @@ function MarketAskingTrend({ points }: { points: Extract<ReuseBenchmarkResult,
     <h3>Recorded comparable asking-price history</h3>
     <p>Monthly medians use actual persisted price-history entries, one latest recorded price per listing per month. The shaded band is Q1–Q3; each month has at least five listings.</p>
     <svg viewBox="0 0 600 180" role="img" aria-label="Monthly recorded comparable asking-price medians and quartile band">
-      <line x1="28" x2="572" y1="145" y2="145" stroke="#DDE4E5" />
-      <polygon points={band} fill="#E2F0F0" />
-      <polyline points={median} fill="none" stroke="#0B5D63" strokeWidth="3" />
-      {points.map((point, index) => <circle key={point.month} cx={x(index)} cy={y(point.median)} r="5" fill="#FF6B2C">
+      <line x1="28" x2="572" y1="145" y2="145" stroke="var(--text-secondary)" />
+      <polygon points={band} fill="var(--text-secondary)" />
+      <polyline points={median} fill="none" stroke="var(--text-secondary)" strokeWidth="3" />
+      {points.map((point, index) => <circle key={point.month} cx={x(index)} cy={y(point.median)} r="5" fill="var(--text-secondary)">
         <title>{point.month}: median {money.format(point.median)} from {point.count} listings; middle 50% {money.format(point.q1)}–{money.format(point.q3)}</title>
       </circle>)}
-      <text x="28" y="171" fontSize="12" fill="#526365">{points[0].month}</text>
-      <text x="572" y="171" textAnchor="end" fontSize="12" fill="#526365">{points.at(-1)!.month}</text>
+      <text x="28" y="171" fontSize="12" fill="var(--text-secondary)">{points[0].month}</text>
+      <text x="572" y="171" textAnchor="end" fontSize="12" fill="var(--text-secondary)">{points.at(-1)!.month}</text>
     </svg>
   </div>;
 }
@@ -411,15 +412,15 @@ function PairedSaleComparison({ groups, correlation }: { groups: Extract<ReuseBe
     <h3>Original asking versus completed merchandise price</h3>
     <p>Each point is a privacy-safe subgroup median from at least ten completed sales, not an individual transaction. The diagonal means equal prices.</p>
     <svg viewBox="0 0 600 200" role="img" aria-label="Aggregate direct and negotiated sale price comparison">
-      <line x1="42" x2="542" y1="160" y2="160" stroke="#526365" />
-      <line x1="42" x2="42" y1="35" y2="160" stroke="#526365" />
-      <line x1={x(0)} x2={x(max)} y1={y(0)} y2={y(max)} stroke="#9AA9AA" strokeDasharray="6 5" />
+      <line x1="42" x2="542" y1="160" y2="160" stroke="var(--text-secondary)" />
+      <line x1="42" x2="42" y1="35" y2="160" stroke="var(--text-secondary)" />
+      <line x1={x(0)} x2={x(max)} y1={y(0)} y2={y(max)} stroke="var(--text-secondary)" strokeDasharray="6 5" />
       {groups.map(group => <circle key={group.kind} cx={x(group.medianOriginalAsking)} cy={y(group.medianCompletedPrice)}
-        r="9" fill={group.kind === "negotiated" ? "#FF6B2C" : "#0B5D63"}>
+        r="9" fill={group.kind === "negotiated" ? "var(--chart-2)" : "var(--chart-1)"}>
         <title>{group.kind}: median ask {money.format(group.medianOriginalAsking)}, median completed price {money.format(group.medianCompletedPrice)}, n={group.count}</title>
       </circle>)}
-      <text x="542" y="187" textAnchor="end" fontSize="12" fill="#526365">Original ask →</text>
-      <text x="47" y="28" fontSize="12" fill="#526365">Completed price ↑</text>
+      <text x="542" y="187" textAnchor="end" fontSize="12" fill="var(--text-secondary)">Original ask →</text>
+      <text x="47" y="28" fontSize="12" fill="var(--text-secondary)">Completed price ↑</text>
     </svg>
     <dl>{groups.map(group => <div key={group.kind}><dt>{group.kind === "direct" ? "Direct" : "Negotiated"} sales · n={group.count}</dt>
       <dd>Median difference {money.format(group.medianDifference)} ({group.medianPercentageDifference.toFixed(1)}%)</dd></div>)}</dl>

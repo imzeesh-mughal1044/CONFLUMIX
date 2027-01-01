@@ -1,3 +1,4 @@
+import {RatingStars} from "@/components/system/star-rating";
 import type { WorkroomContext } from "@/services/task-execution-api";
 
 const date = new Intl.DateTimeFormat("en-PK", { dateStyle: "medium", timeStyle: "short" });
@@ -12,7 +13,7 @@ export function TaskFeedbackPanel({ reviews, pendingReceivedCount, children }: {
   const own = reviews.filter(review => review.isOwn);
   const renderReview = (review: WorkroomContext["reviews"][number]) => <article key={review.id}>
     <p><strong>{review.isOwn ? "You" : review.authorName || "Assignment participant"}</strong> · <time dateTime={review.createdAt}>{date.format(new Date(review.createdAt))}</time></p>
-    <p>{review.rating===null?"Written feedback":`${review.rating}/5`} · {statuses[review.status] || "Unavailable"}</p><p>{review.comment}</p>
+    <p>{review.rating===null?"Written feedback":<RatingStars value={review.rating}/>} · {statuses[review.status] || "Unavailable"}</p><p>{review.comment}</p>
   </article>;
   return <section id="workroom-feedback" className="workroom-panel" aria-labelledby="workroom-feedback-title">
     <h2 id="workroom-feedback-title">Task feedback</h2>

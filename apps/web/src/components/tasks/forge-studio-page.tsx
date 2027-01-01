@@ -1,4 +1,5 @@
 "use client";
+import {ForgeRatingOverview} from "./forge-rating-overview";
 import Link from "next/link";
 import {ForgePaymentSummary} from "./forge-payment-summary";
 import {ForgeCountChart} from "./forge-count-chart";

@@ -4,6 +4,8 @@ export type AnalyticsStatus =
   | "no_data"
   | "unavailable";
 export type BrowseAnalytics = {
+  histogramBins?: {from: number; to: number; count: number}[];
+  categoryAvailabilityRows?: {label: string; value: number}[];
   status: AnalyticsStatus;
   totalObservations: number;
   validObservations: number;

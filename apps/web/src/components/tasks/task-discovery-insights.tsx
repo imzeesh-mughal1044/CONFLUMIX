@@ -18,9 +18,9 @@ export function TaskDiscoveryInsights({query}:{query:string}) {
 function Bars({title,x,y,rows,empty}:{title:string;x:string;y:string;rows:{label:string;value:number}[];empty:string}) {
   const max=Math.max(1,...rows.map(row=>row.value));
   return <figure style={{margin:"16px 0",padding:16,border:"1px solid var(--border)",borderRadius:10,background:"white"}}><figcaption>{title}</figcaption><svg viewBox="0 0 640 250" role="img" aria-label={title} style={{width:"100%",maxWidth:720,height:"auto"}}>
-    {[0,1,2,3,4].map(i=><g key={i}><line x1="45" x2="620" y1={205-i*42} y2={205-i*42} stroke="#DDE4E5"/><text x="4" y={209-i*42} fontSize="10">{(max*i/4).toFixed(1)}</text></g>)}
+    {[0,1,2,3,4].map(i=><g key={i}><line x1="45" x2="620" y1={205-i*42} y2={205-i*42} stroke="var(--chart-grid)"/><text x="4" y={209-i*42} fontSize="10">{(max*i/4).toFixed(1)}</text></g>)}
     <text x="4" y="17" fontSize="11">{y}</text><text x="250" y="245" fontSize="11">{x}</text>
-    {rows.map((row,i)=><rect key={row.label} x={50+i*560/rows.length} width={Math.max(2,500/rows.length)} y={205-row.value/max*168} height={row.value/max*168} fill="#0B5D63"><title>{row.label}: {row.value}</title></rect>)}
+    {rows.map((row,i)=><rect key={row.label} x={50+i*560/rows.length} width={Math.max(2,500/rows.length)} y={205-row.value/max*168} height={row.value/max*168} fill="var(--chart-1)"><title>{row.label}: {row.value}</title></rect>)}
     {!rows.length&&<text x="170" y="120" fontSize="13">{empty}</text>}
   </svg><ul style={{display:"flex",gap:"8px 24px",flexWrap:"wrap",fontSize:".875rem"}}>{rows.map(row=><li key={row.label}>{row.label}: {row.value}</li>)}</ul></figure>;
 }

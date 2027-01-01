@@ -14,13 +14,13 @@
 }
 .haven-matching-page .haven-need-filters > * { min-width: 0; }
 .haven-matching-page .haven-need-filters label { font-size: .85rem; font-weight: 650; color: var(--text-secondary); }
-.haven-matching-page .haven-need-filters :is(input, select) { border-color: var(--border-strong); color: var(--text); font-weight: 400; min-height: 46px; }
+.haven-matching-page .haven-need-filters :is(input, select) { border-color: var(--control-border); color: var(--text); font-weight: 400; min-height: 46px; }
 .haven-matching-page .haven-need-filters > button { height: 46px; min-height: 46px; padding: 10px 16px; font-size: .85rem; white-space: nowrap; }
 .haven-matching-page > p[role] { margin: 0; padding: 16px 18px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); overflow-wrap: anywhere; }
 .haven-matching-page > p[role=alert] { border-color: var(--error-border); background: var(--error-bg); color: var(--error); }
 .haven-matching-page .haven-matching-definition { margin: 0; color: var(--text-secondary); font-size: .85rem; line-height: 1.6; }
-.haven-matching-page .haven-matching-availability { margin: 0; padding: 20px; border: 1px solid var(--border); border-radius: 12px; background: var(--brand-subtle); font-size: .88rem; line-height: 1.65; color: var(--text-secondary); }
-.haven-matching-page .haven-matching-availability strong { display: block; margin-bottom: 6px; color: var(--brand); font-size: 1.12rem; font-weight: 700; }
+.haven-matching-page .haven-matching-availability { margin: 0; padding: 20px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-brand-subtle); font-size: .88rem; line-height: 1.65; color: var(--text-secondary); }
+.haven-matching-page .haven-matching-availability strong { display: block; margin-bottom: 6px; color: var(--text-link); font-size: 1.12rem; font-weight: 700; }
 .haven-matching-page .haven-matching-need { margin: 0; padding: 16px 20px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); font-size: .85rem; line-height: 1.65; }
 .haven-matching-page .haven-matching-market { padding: 22px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); min-width: 0; }
 .haven-matching-page .haven-matching-market > h2 { margin: 0 0 18px; font-size: 1.25rem; line-height: 1.35; }
@@ -32,9 +32,9 @@
 .haven-matching-page .haven-panel h3 { margin: 8px 0 12px; font-size: 1.08rem; line-height: 1.45; }
 .haven-matching-page .haven-panel p { margin: 10px 0; color: var(--text-secondary); line-height: 1.6; font-size: .88rem; }
 .haven-matching-page .haven-panel > p:first-child { margin-top: 0; }
-.haven-matching-page .haven-panel .haven-match-score { padding: 12px; border-radius: 8px; background: var(--brand-subtle); color: var(--brand); }
+.haven-matching-page .haven-panel .haven-match-score { padding: 12px; border-radius: 8px; background: var(--surface-brand-subtle); color: var(--text-link); }
 .haven-matching-page details { min-width: 0; margin: 14px 0 0; }
-.haven-matching-page summary { color: var(--brand); font-size: .88rem; font-weight: 650; }
+.haven-matching-page summary { color: var(--text-link); font-size: .88rem; font-weight: 650; }
 .haven-matching-page details li { margin-bottom: 8px; line-height: 1.6; font-size: .85rem; }
 .haven-matching-page .haven-need-analytics { min-width: 0; margin: 8px 0 0; padding-top: 24px; border-top: 1px solid var(--border); }
 .haven-matching-page .haven-need-analytics > h2 { margin: 0 0 14px; font-size: 1.45rem; line-height: 1.35; }
@@ -51,7 +51,7 @@
 .haven-matching-page .haven-match-heatmap :is(th, td) { padding: 12px; line-height: 1.5; }
 .haven-matching-page .haven-match-heatmap th { background: var(--surface-subtle); font-weight: 650; }
 .haven-matching-page :is(p, h2, h3, li, a) { overflow-wrap: anywhere; word-break: normal; }
-.haven-matching-page a { color: var(--brand); }
+.haven-matching-page a { color: var(--text-link); }
 .haven-matching-page .haven-actions { margin-top: 16px; }
 @media (max-width: 1150px) {
   .haven-matching-page .haven-need-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }

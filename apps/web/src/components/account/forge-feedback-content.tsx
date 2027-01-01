@@ -1,3 +1,4 @@
+import {RatingStars} from "@/components/system/star-rating";
 import type { FeedbackTab, TaskFeedbackPage } from "@/services/task-feedback-api";
 
 const date = new Intl.DateTimeFormat("en-PK", { dateStyle: "medium", timeStyle: "short" });
@@ -20,7 +21,7 @@ export function ForgeFeedbackContent({ data, tab, loading, error, onRetry }: {
         <p><strong>{tab==="submitted"?"You":item.authorName||"Assignment participant"}</strong>
           {item.createdAt&&<> · <time dateTime={item.createdAt}>{date.format(new Date(item.createdAt))}</time></>}
         </p>
-        <p>{item.rating==null?"Written feedback":`${item.rating}/5`} · {labels[item.status||""]||"Unavailable"}</p><p>{item.comment}</p>
+        <p>{item.rating==null?"Written feedback":<RatingStars value={item.rating}/>} · {labels[item.status||""]||"Unavailable"}</p><p>{item.comment}</p>
       </>}
       <a className="button button--secondary" href={`/dashboard/tasks/work/${encodeURIComponent(item.taskId)}${tab==="pending"?"#workroom-feedback":""}`}>{tab==="pending"?"Leave task feedback":"View task workroom"}</a>
     </article>)}</div>

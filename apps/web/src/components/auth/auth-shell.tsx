@@ -14,7 +14,7 @@ export function AuthShell({ eyebrow = "One account · Four marketplaces", brandT
   const flow = transition ?? (brandTitle === "Welcome back." ? "signin" : brandTitle === "Your next exchange starts here." ? "signup" : undefined);
   return (
     <main className={`auth-shell${compact ? " auth-shell--compact" : ""}${flow ? ` auth-shell--${flow}` : ""}`}>
-      <section className="brand-panel" aria-labelledby="brand-heading">
+      <section className="brand-panel theme-brand-masthead" aria-labelledby="brand-heading">
         <div className="brand-orbit brand-orbit--one" />
         <div className="brand-orbit brand-orbit--two" />
         <Link href="/" className="brand-link" aria-label="CONFLUMIX home">
@@ -29,7 +29,7 @@ export function AuthShell({ eyebrow = "One account · Four marketplaces", brandT
           <span><i aria-hidden="true" />Buy</span><span><i aria-hidden="true" />Reuse</span><span><i aria-hidden="true" />Tasks</span><span><i aria-hidden="true" />Donate</span>
         </div>
       </section>
-      <section className="mobile-brand-panel" aria-label="CONFLUMIX account access">
+      <section className="mobile-brand-panel theme-brand-masthead" aria-label="CONFLUMIX account access">
         <Link href="/" className="mobile-brand-link" aria-label="CONFLUMIX home">
           <Image unoptimized src="/CONFLUMIX_nav.png" alt="CONFLUMIX" width={990} height={185} sizes="152px" priority />
         </Link>

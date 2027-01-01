@@ -26,6 +26,10 @@ def test_browse_statistics_clean_duplicates_and_invalid_prices() -> None:
     assert body["statistics"]["priceRange"] == 30
     assert body["statistics"]["availabilityPercentage"] == 60
     assert body["charts"]["priceHistogram"].startswith("data:image/png;base64,")
+    assert sum(row["count"] for row in body["histogramBins"]) == body["validObservations"]
+    assert body["histogramBins"][0]["from"] == 10
+    assert body["histogramBins"][-1]["to"] == 40
+    assert {row["label"]: row["value"] for row in body["categoryAvailabilityRows"]} == {"Audio": 50, "Home": 2 / 3 * 100}
 
 
 def test_product_rating_and_completeness_statistics() -> None:

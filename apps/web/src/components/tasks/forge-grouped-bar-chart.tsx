@@ -16,7 +16,7 @@ export function ForgeGroupedBarChart({ title, units, series, rows, emptyMessage 
     <p>{series.map(item => <span key={item.key} style={{ display: "inline-block", marginRight: 16 }}><span aria-hidden="true" style={{ color: item.color }}>■ </span>{item.label}</span>)}</p>
     <div style={{ overflowX: "auto", maxWidth: "100%" }} tabIndex={0} role="region" aria-label={`${title}: scrollable chart and data`}>
       <svg width={width} height="310" viewBox={`0 0 ${width} 310`} role="img" aria-label={`${title}. ${units}. Exact values in the table below.`}>
-        {[0, 1, 2, 3, 4].map(i => <g key={i}><line x1="70" x2={width - 20} y1={230 - i * 48} y2={230 - i * 48} stroke="#DDE4E5"/><text x="4" y={234 - i * 48} fontSize="10">{display(max * i / 4)}</text></g>)}
+        {[0, 1, 2, 3, 4].map(i => <g key={i}><line x1="70" x2={width - 20} y1={230 - i * 48} y2={230 - i * 48} stroke="var(--chart-grid)"/><text x="4" y={234 - i * 48} fontSize="10">{display(max * i / 4)}</text></g>)}
         <text x="5" y="16" fontSize="12">{units}</text><text x={width / 2} y="302" fontSize="12">{title.includes("compensation") ? "Submitted proposal" : "Declared skill"}</text>
         {rows.map((row, index) => <g key={row.key}>
           {series.map((item, s) => { const value = row.values[item.key]; if (value === null || value === undefined) return null;

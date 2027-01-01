@@ -7,6 +7,10 @@ import "@/components/system/workspace-navigation.css";
 import {EngagementObserver} from "@/components/system/engagement-observer";
 import {FeedbackProvider} from "@/components/system/feedback-provider";
 import {GeographicUrlObserver} from "@/components/system/geographic-url-observer";
+import {ThemeProvider} from "@/components/system/theme-provider";
+import {readServerTheme} from "@/lib/server-theme";
+import {themeBootstrap} from "@/lib/theme";
+import "./appearance.css";
 
 export const metadata: Metadata = {
   title: { default: "CONFLUMIX", template: "%s | CONFLUMIX" },

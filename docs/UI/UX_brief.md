@@ -8,6 +8,11 @@
 **Primary background:** Cool White
 **Design philosophy:** Unified, accessible, trustworthy, efficient, consistent, and responsive.
 
+Light is the initial appearance. Color examples describe Light unless the implemented
+CONFLUMIX Deep Teal Graphite overrides in §2.6 apply; layout, typography, brand assets and marketplace identities
+remain shared in both appearances. Account/guest persistence and current approval limits
+are documented in §24.5.
+
 > **Repository context note (read first).** The frontend is implemented in `apps/web/` with Next.js, React, TypeScript, and Tailwind CSS and targets Vercel. This document is the active standard for that implementation.
 
 ## Marketplace-First Design Philosophy — Global Frontend Standard
@@ -48,6 +53,7 @@ CONFLUMIX is one unified platform containing TROVE for new products, RELAY for p
 
 1. [Product Identity and Design Philosophy](#1-product-identity-and-design-philosophy)
 2. [Official Brand Color Palette](#2-official-brand-color-palette)
+   - [Official dual-theme semantic dictionary](#26-official-dual-theme-semantic-dictionary--conflumix-deep-teal-graphite)
 3. [Logo and Brand Asset Rules](#3-logo-and-brand-asset-rules)
 4. [Typography System](#4-typography-system)
 5. [Spacing, Layout, and Grid](#5-spacing-layout-and-grid)
@@ -55,8 +61,10 @@ CONFLUMIX is one unified platform containing TROVE for new products, RELAY for p
 7. [Buttons](#7-buttons)
 8. [Navigation Bar](#8-navigation-bar)
 9. [Marketplace Mode Identity](#9-marketplace-mode-identity)
+   - [FORGE graphical reputation](#931-forge-graphical-reputation)
 10. [Cards and Content Containers](#10-cards-and-content-containers)
 11. [Forms, Inputs, and Validation](#11-forms-inputs-and-validation)
+   - [Appearance cards and rating inputs](#117-appearance-cards-and-rating-inputs)
 12. [Dropdowns, Menus, Tabs, and Filters](#12-dropdowns-menus-tabs-and-filters)
 13. [Badges, Chips, and Status Indicators](#13-badges-chips-and-status-indicators)
 14. [Icons and Imagery](#14-icons-and-imagery)
@@ -67,15 +75,19 @@ CONFLUMIX is one unified platform containing TROVE for new products, RELAY for p
 19. [Empty, Loading, Error, and Success States](#19-empty-loading-error-and-success-states)
 20. [Responsive Design](#20-responsive-design)
 21. [Accessibility Requirements](#21-accessibility-requirements)
+   - [Appearance and star accessibility](#216-appearance-and-star-accessibility)
 22. [Data Visualization and Analytics Pages](#22-data-visualization-and-analytics-pages)
+   - [Official charts and FORGE ratings](#224-official-dual-theme-charts-and-forge-ratings)
 23. [Content and Microcopy](#23-content-and-microcopy)
 24. [Design Tokens and Component Architecture](#24-design-tokens-and-component-architecture)
+   - [Single token and resolution architecture](#245-single-token-and-resolution-architecture)
 25. [Suggested Tailwind/CSS Usage](#25-suggested-tailwindcss-usage)
 26. [Performance and Visual Stability](#26-performance-and-visual-stability)
 27. [Anti-Patterns to Avoid](#27-anti-patterns-to-avoid)
 28. [Page-Level Design Checklist](#28-page-level-design-checklist)
 29. [Definition of Done](#29-definition-of-done)
 30. [Repository-Specific Implementation Notes](#30-repository-specific-implementation-notes)
+33. [Appearance and Theme Management](#33-appearance-and-theme-management)
 
 ---
 
@@ -214,72 +226,165 @@ Rules:
 - Ensure distinguishability for color-vision deficiencies.
 - Avoid using orange for every series.
 - Use semantic status colors only when the data represents those statuses.
-- Keep chart backgrounds white or very lightly tinted.
+- Use theme-defined chart/plot backgrounds (§22.4); Light remains white or lightly tinted.
 - Avoid unnecessary 3D charts and decorative gradients.
 
-### 2.5 CSS custom properties
+### 2.5 Runtime CSS custom properties
 
-The frontend should expose canonical colors through centralized design tokens. Adapt the syntax to the existing styling system.
+The actual immutable names are `--brand-primary`, `--brand-primary-hover`,
+`--brand-primary-active`, `--brand-primary-light`, `--brand-primary-subtle` and
+their `--brand-accent*` equivalents. Theme-dependent names are listed completely
+in §2.6/§22.4. Do not introduce a second `--color-brand-*` dictionary.
 
 ```css
-:root {
-  /* Brand */
-  --color-brand-primary: #0B5D63;
-  --color-brand-primary-hover: #08484D;
-  --color-brand-primary-active: #063A3E;
-  --color-brand-primary-light: #E2F0F0;
-  --color-brand-primary-subtle: #F0F7F7;
+/* globals.css imports the one runtime dictionary after Tailwind 4. */
+@import "tailwindcss";
+@import "./theme-tokens.css";
 
-  --color-brand-accent: #FF6B2C;
-  --color-brand-accent-hover: #E85B20;
-  --color-brand-accent-active: #CC4D19;
-  --color-brand-accent-light: #FFF0E8;
-  --color-brand-accent-subtle: #FFF7F2;
-
-  /* Surfaces */
-  --color-background: #F3F6F6;
-  --color-surface: #FFFFFF;
-  --color-surface-subtle: #EAF0F0;
-
-  /* Borders */
-  --color-border: #DDE4E5;
-  --color-border-strong: #C9D4D5;
-  --color-border-interactive: #8DA6A8;
-
-  /* Text */
-  --color-text-primary: #14201F;
-  --color-text-secondary: #526365;
-  --color-text-muted: #718083;
-  --color-text-on-dark: #FFFFFF;
-
-  /* Disabled */
-  --color-disabled-background: #E6EAEB;
-  --color-disabled-text: #929B9D;
-
-  /* Status */
-  --color-success: #237A57;
-  --color-success-background: #E7F5EC;
-  --color-success-border: #B8E0C7;
-
-  --color-warning: #8A4B08;
-  --color-warning-background: #FFF4D6;
-  --color-warning-border: #F0D99A;
-
-  --color-error: #B42318;
-  --color-error-background: #FEECEB;
-  --color-error-border: #F5C2BE;
-
-  --color-info: #176B87;
-  --color-info-background: #E8F4F8;
-  --color-info-border: #B8DCE8;
+.marketplace-card {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
 }
 ```
 
-All component styles should reference these tokens rather than duplicating hex codes throughout the application.
+### 2.6 Official dual-theme semantic dictionary — CONFLUMIX Deep Teal Graphite
 
-If Tailwind CSS is already configured, map these values into the existing Tailwind theme or CSS-variable approach. Do not create competing token systems.
+This 2026-12-26 dictionary supersedes the earlier provisional Dark palette.
+User-facing choices are Light, Dark and System Default. All immutable brand values
+in §2.1 remain unchanged in both appearances. The accessible interactive teal is a
+tonal derivative, never a replacement for the original brand artwork or brand tokens.
+`app/theme-tokens.css` is the runtime source; every component references these semantic
+variables. Light and the full-width light logo mastheads share the Light definitions.
+No per-marketplace palette or provider is permitted.
 
----
+**Surfaces**
+
+| Actual CSS token | Light | Dark |
+|---|---|---|
+| `--page` | `#F3F6F6` | `#0E1718` |
+| `--surface` | `#FFFFFF` | `#152224` |
+| `--surface-subtle` | `#EAF0F0` | `#1B2B2D` |
+| `--surface-elevated` | `#FFFFFF` | `#213336` |
+| `--surface-recessed` | `#F0F7F7` | `#101C1E` |
+| `--surface-hover` | `#F0F7F7` | `#263B3E` |
+| `--surface-pressed` | `#E2F0F0` | `#2C4548` |
+| `--surface-selected` | `#E2F0F0` | `#173D40` |
+| `--surface-brand-subtle` | `#F0F7F7` | `#132D30` |
+| `--surface-accent-subtle` | `#FFF7F2` | `#2C211C` |
+| `--surface-accent-selected` | `#FFF0E8` | `#39271E` |
+| `--input-bg` | `#FFFFFF` | `#101C1E` |
+| `--media-placeholder` | `#EAF0F0` | `#1B2B2D` |
+
+**Text**
+
+| Actual CSS token | Light | Dark |
+|---|---|---|
+| `--text` | `#14201F` | `#F0F5F4` |
+| `--text-secondary` | `#526365` | `#B5C7C8` |
+| `--text-muted` | `#718083` | `#91A7A9` |
+| `--text-placeholder` | `#718083` | `#91A7A9` |
+| `--text-link` | `#0B5D63` | `#59C3C5` |
+| `--text-link-hover` | `#08484D` | `#79D5D6` |
+| `--text-accent` | `#A83B10` | `#FF996D` |
+| `--on-primary` | `#FFFFFF` | `#0E1718` |
+| `--on-accent` | `#14201F` | `#14201F` |
+| `--text-on-dark` | `#FFFFFF` | `#FFFFFF` |
+| `--disabled-text` | `#929B9D` | `#718789` |
+
+**Borders**
+
+| Actual CSS token | Light | Dark |
+|---|---|---|
+| `--border-subtle` | `#EAF0F0` | `#25383B` |
+| `--border` | `#DDE4E5` | `#304649` |
+| `--border-strong` | `#C9D4D5` | `#486063` |
+| `--border-interactive` | `#8DA6A8` | `#658487` |
+| `--border-selected` | `#0B5D63` | `#59C3C5` |
+| `--border-accent` | `#FF6B2C` | `#FF6B2C` |
+| `--divider` | `#DDE4E5` | `#304649` |
+| `--focus-ring` | `#0B5D63` | `#79D5D6` |
+
+**Primary actions**
+
+| Actual CSS token | Light | Dark |
+|---|---|---|
+| `--primary` | `#0B5D63` | `#59C3C5` |
+| `--primary-hover` | `#08484D` | `#79D5D6` |
+| `--primary-pressed` | `#063A3E` | `#43ADB0` |
+| `--primary-fg` | `#FFFFFF` | `#0E1718` |
+| `--primary-soft-bg` | `#E2F0F0` | `#173D40` |
+| `--primary-soft-hover` | `#D4E8E8` | `#20494C` |
+| `--primary-soft-fg` | `#0B5D63` | `#79D5D6` |
+
+**Accent actions**
+
+| Actual CSS token | Light | Dark |
+|---|---|---|
+| `--accent` | `#FF6B2C` | `#FF6B2C` |
+| `--accent-hover` | `#E85B20` | `#FF8956` |
+| `--accent-pressed` | `#CC4D19` | `#F25E24` |
+| `--accent-fg` | `#14201F` | `#14201F` |
+| `--accent-soft-bg` | `#FFF0E8` | `#39271E` |
+| `--accent-soft-fg` | `#A83B10` | `#FF996D` |
+
+**Disabled controls**
+
+| Actual CSS token | Light | Dark |
+|---|---|---|
+| `--disabled-bg` | `#E6EAEB` | `#202D2F` |
+| `--disabled-border` | `#DDE4E5` | `#304649` |
+
+**Semantic status**
+
+| Actual CSS token | Light | Dark |
+|---|---|---|
+| `--success` | `#237A57` | `#83D6A6` |
+| `--success-bg` | `#E7F5EC` | `#18382B` |
+| `--success-border` | `#B8E0C7` | `#356B50` |
+| `--success-solid` | `#237A57` | `#83D6A6` |
+| `--success-solid-fg` | `#FFFFFF` | `#10251A` |
+| `--warning` | `#8A4B08` | `#F4CD79` |
+| `--warning-bg` | `#FFF4D6` | `#3B301B` |
+| `--warning-border` | `#F0D99A` | `#79602F` |
+| `--warning-solid` | `#8A4B08` | `#F4CD79` |
+| `--warning-solid-fg` | `#FFFFFF` | `#292010` |
+| `--error` | `#B42318` | `#FF9A96` |
+| `--error-bg` | `#FEECEB` | `#3D2426` |
+| `--error-border` | `#F5C2BE` | `#814347` |
+| `--error-solid` | `#B42318` | `#F07878` |
+| `--error-solid-hover` | `#912018` | `#FF9692` |
+| `--error-solid-pressed` | `#751B14` | `#E26767` |
+| `--error-solid-fg` | `#FFFFFF` | `#2B1114` |
+| `--info` | `#176B87` | `#8DD0EA` |
+| `--info-bg` | `#E8F4F8` | `#19333F` |
+| `--info-border` | `#B8DCE8` | `#3D6578` |
+| `--info-solid` | `#176B87` | `#8DD0EA` |
+| `--info-solid-fg` | `#FFFFFF` | `#10242D` |
+
+**Loading**
+
+| Actual CSS token | Light | Dark |
+|---|---|---|
+| `--skeleton-base` | `#EAF0F0` | `#213336` |
+| `--skeleton-highlight` | `#F3F6F6` | `#2C4548` |
+| `--spinner` | `#0B5D63` | `#59C3C5` |
+
+**Elevation**
+
+| Actual CSS token | Light | Dark |
+|---|---|---|
+| `--shadow-sm` | `0 1px 2px rgba(20,32,31,.06)` | `0 1px 3px rgba(0,0,0,0.20)` |
+| `--shadow-md` | `0 8px 24px rgba(20,32,31,.09)` | `0 4px 12px rgba(0,0,0,0.24)` |
+| `--shadow-lg` | `0 12px 28px rgba(20,32,31,.12)` | `0 12px 32px rgba(0,0,0,0.32)` |
+| `--modal-backdrop` | `rgba(20,32,31,.45)` | `rgba(0,0,0,0.65)` |
+| `--drawer-backdrop` | `rgba(20,32,31,.35)` | `rgba(0,0,0,0.55)` |
+
+Essential control boundaries use `--border-interactive`; decorative separators
+may use lower-contrast `--border`. Text or star combinations that fail WCAG thresholds
+must use an already defined compliant semantic foreground and be reported with ratios,
+without changing the prescribed token values. Preserve the 4 px spacing scale, radii,
+Neue Montreal, layouts, density and all marketplace workflows.
 
 ## 3. Logo and Brand Asset Rules
 
@@ -335,6 +440,17 @@ Only generate or modify logo assets when the source file is available and the re
 > **Repository assets present at the time of writing (root directory):** `CONFLUMIX.jpeg`, `CONFLUMIX - brand.jpeg`, `CONFLUMIX - icon.jpeg`, `CONFLUMIX_nav.png` (navbar lockup), `CONFLUMIX_iden.png` (identity lockup), and `CONFLUMIX_fav.png` (favicon source). Treat these as the authoritative brand assets. When `apps/web/` is scaffolded, these should be moved into the frontend's `public/` (or equivalent static asset) directory rather than referenced from the repository root. Do not regenerate or approximate logos unless a verified source is available.
 
 ---
+
+### 3.4 Theme-aware official logo mastheads
+
+Keep `/CONFLUMIX_nav.png` transparent and unmodified, at its existing responsive
+size/aspect ratio. Until an approved alternate asset exists, place the official
+logo on an intentional full-width Light brand masthead wherever Dark would reduce
+legibility: page `#F3F6F6`, text `#14201F`, secondary `#526365`, interactive teal
+`#0B5D63`, border `#DDE4E5`. Scope the Light tokens to that masthead only; remaining
+content follows the selected theme. Apply this to navigation, authentication,
+footer, system and restricted-admin logo placements. No logo card, pill, filter,
+recoloring, new artwork, decorative border or shadow is permitted.
 
 ## 4. Typography System
 
@@ -652,6 +768,13 @@ Avoid glowing orange shadows, excessive blur, neumorphism, and permanent hover-l
 
 ---
 
+### 6.4 Dual-theme elevation and focus
+
+Use the exact elevation tokens in §2.6. In Dark, elevated panels use `--surface-elevated`,
+modals use `--modal-backdrop`, drawers use `--drawer-backdrop`. Retain the existing
+Light shadows, padding and radii. Focus is 3 px `--focus-ring`, offset 2 px.
+No glow, glassmorphism or decorative theme-change animation is introduced.
+
 ## 7. Buttons
 
 Buttons are one of the most important parts of the CONFLUMIX design system.
@@ -776,6 +899,18 @@ Do not make buttons jump, scale dramatically, or shift surrounding content durin
 
 ---
 
+### 7.8 Theme-dependent button contracts
+
+Primary default/hover/pressed backgrounds and borders use `--primary`,
+`--primary-hover`, `--primary-pressed`, with `--primary-fg` text/icons in every state.
+Secondary buttons use surface/default text/interactive border, then surface-hover
+and primary border, then surface-pressed. Ghost/icon controls use secondary text,
+hover surface/primary text and pressed surface; selection uses selected surface and
+primary-soft foreground. Accent controls use the exact accent action palette, never
+white on standard orange. Destructive actions use error-solid/hover/pressed and
+error-solid-fg. Disabled controls use the complete disabled palette, not opacity alone.
+All confirmation, authorization and request behavior is preserved.
+
 ## 8. Navigation Bar
 
 ### 8.1 Overall style
@@ -790,7 +925,7 @@ The default navbar should use:
 - Consistent vertical alignment.
 - Adequate spacing between navigation items and utility controls.
 
-Do not use a dark teal navbar as the default unless a specific page or later approved design requires it.
+The default Light navbar remains light. Dark contextual navigation follows §8.7; official logos use §3.4 Light mastheads.
 
 ### 8.2 Desktop navbar
 
@@ -843,6 +978,16 @@ If the navbar is sticky:
 - Maintain keyboard access and visible focus.
 
 ---
+
+### 8.7 Dual-theme navigation
+
+The approved full-width light logo masthead is the sole intentional Light region in
+Dark navigation. Remaining contextual/mobile navigation uses surface/default,
+primary/secondary text, surface-hover and surface-selected/primary-soft-fg with a
+primary indicator. Search uses input-bg, interactive border and placeholder tokens.
+Sidebar groups and widths remain unchanged: muted headings, secondary labels,
+hover surface/primary text, selected surface/primary-soft text, divider separators,
+subtle identity cards and elevated tooltips. Notification counts remain genuine.
 
 ## 9. Marketplace Mode Identity
 
@@ -918,6 +1063,25 @@ Use the shared design system for:
 Present important task metadata clearly, such as budget, deadline, required skills, and task status.
 
 Use consistent badges and cards. Do not introduce a separate visual theme for freelancers or task owners.
+
+#### 9.3.1 FORGE graphical reputation
+
+`StarRatingInput` replaces both workroom rating dropdowns: required publisher feedback
+during completion, and the existing optional solver participant feedback. Written comments,
+completed-assignment eligibility, authorization and duplicate-review prevention remain in
+the existing API. No rating records are stored in browser storage.
+
+`RatingStars` displays five full, fractional or empty stars and a one-decimal average with
+an accessible description. Partial fill uses the unrounded actual average. Unrated profiles
+show five empty stars and “No reviews yet”, never an invented average. Written-only feedback
+is counted as a review, separately from the number of numerical ratings.
+
+Publisher and Solver Studio and Manage Profile reuse the existing role-specific completed
+assignment reputation query. The overview includes the genuine average, total published
+review count, rated-review count and five horizontal count/distribution bars. The denominator
+is rated reviews; unrated comments cannot dilute the mean. Up to ten recent published role
+reviews appear with a link to the existing review page. Shared feedback lists, workroom
+reviews, solver proposal cards and public FORGE average displays reuse graphical stars.
 
 ### 9.4 HAVEN — Donation & Social Impact Marketplace
 
@@ -1031,6 +1195,14 @@ Emphasize:
 
 ---
 
+### 10.7 Dual-theme cards and media
+
+Cards use surface/default border, primary headings, secondary descriptions and muted
+metadata. Interactive hover uses surface-hover/interactive border; selection uses
+surface-selected/border-selected. Preserve each marketplace's distinct metadata and
+image proportions. Media fallback containers use media-placeholder. Never filter,
+invert, recolor or darken genuine product/resource/profile media.
+
 ## 11. Forms, Inputs, and Validation
 
 ### 11.1 Input appearance
@@ -1098,6 +1270,30 @@ The focus indicator must remain visible against the surrounding background and m
 
 ---
 
+### 11.7 Appearance cards and rating inputs
+
+Account Settings → Appearance offers Light Theme, Dark Theme and System Default radio
+preview cards. Cards use a visible selection outline and a native checked indicator.
+They use three columns where space allows and one column below 600 px. The shared footer
+also provides a labelled compact Appearance selector, including for guests.
+
+Rating inputs use five native radio buttons with labels “1 star: Poor” through
+“5 stars: Excellent”. Pointer hover previews the candidate while a marker retains the actual
+selection; the description distinguishes preview and selected values. Touch selects directly.
+The browser supplies arrow-key/Space selection within the radio group. Required ratings cannot
+be cleared; optional solver ratings can be cleared without losing written feedback.
+Controls remain disabled during the existing request, and submission remains explicit.
+
+### 11.8 Complete control appearance
+
+Text/email/password/number/date/file/search/telephone/textarea controls use input-bg,
+primary text/labels, text-placeholder, muted help and border-interactive. Hover/focus
+borders use primary, visible focus uses focus-ring, invalid states use error.
+Autofill, date/number/password icons and disabled native controls must remain readable.
+Unchecked checkbox/radio/switch controls use input-bg and border-interactive; checked
+and indeterminate states use primary background/border and primary-fg indicators.
+Native color-scheme follows the resolved appearance outside Light mastheads.
+
 ## 12. Dropdowns, Menus, Tabs, and Filters
 
 ### 12.1 Dropdown menus
@@ -1132,6 +1328,15 @@ Dropdowns should open and close predictably, support keyboard use, and avoid bei
 
 ---
 
+### 12.4 Dual-theme menus, tabs and filters
+
+Dropdown triggers use input-bg/border-interactive. Menus (including portals) use
+surface-elevated/border-strong with primary text, secondary details, surface-hover,
+selected surface/primary-soft-fg, dividers and disabled text. Apply to locations,
+categories, dynamic attributes, multiselect, sorting, units and account/mode menus.
+Tabs/filter chips use secondary inactive text, hover surface, selected surface and
+primary-soft foreground, with primary underline. Existing URL/filter state is preserved.
+
 ## 13. Badges, Chips, and Status Indicators
 
 Use semantic and brand colors appropriately.
@@ -1159,6 +1364,14 @@ Rules:
 
 ---
 
+### 13.1 Dual-theme badge contracts
+
+Neutral badges use subtle surface/secondary text/default border. Brand badges use
+primary-soft-bg/primary-soft-fg and selected border. Promotional badges use accent
+soft background/foreground. Status badges use the complete success/warning/error/info
+palette from §2.6, with readable labels/icons. Do not treat every cancellation as
+a critical error or create arbitrary colors for each database status.
+
 ## 14. Icons and Imagery
 
 ### 14.1 Icon style
@@ -1174,7 +1387,7 @@ Suggested sizes:
 - 24 px: prominent controls.
 - 32 px or larger: empty-state illustrations where appropriate.
 
-> **Repository note:** No icon library is configured yet because the frontend is not scaffolded. Until an approved library is chosen, prefer **Lucide** (`lucide-react`) for its consistent outline style and React/Next.js compatibility. Do not add more than one icon library. Record the decision before installing.
+> **Repository note:** The implemented frontend uses shared icons in `components/public/icons.tsx` and existing inline SVG. Reuse those assets and conventions. This appearance/rating enhancement adds no icon library; any later library change needs its own recorded decision.
 
 ### 14.2 Icon colors
 
@@ -1386,6 +1599,15 @@ For operations that affect multiple listings or records:
 
 ---
 
+### 17.5 Dual-theme tables and pagination
+
+Table containers/rows use surface and primary text; headers use subtle surface,
+secondary cells use secondary text, separators use divider, hover uses surface-hover
+and selected rows use surface-selected/primary indicator. Sorting uses secondary
+icons and primary for active sorting. Pagination uses secondary text/default border,
+hover surface and primary/primary-fg for current page, with the disabled palette.
+Keep all existing responsive table scrolling inside its container.
+
 ## 18. Modals, Drawers, Toasts, and Notifications
 
 ### 18.1 Modals
@@ -1427,6 +1649,15 @@ Use drawers for appropriate side panels, filters, contextual details, or multi-s
 - Do not display notification badges when no unread notifications exist.
 
 ---
+
+### 18.5 Dual-theme overlays and notification contracts
+
+Dialog panels use surface-elevated/border-strong; primary headings, secondary
+descriptions/close controls and divider header/footer separators. Use semantic modal
+or drawer backdrops and retain focus traps, Escape, confirmation and dismissal.
+Drawers use elevated surface. Notification panels are elevated; read items use
+surface, unread items primary-soft-bg and primary indicators, muted dates/dividers.
+Toasts use the matching status palette without changing seen/read persistence.
 
 ## 19. Empty, Loading, Error, and Success States
 
@@ -1470,6 +1701,14 @@ Avoid unnecessarily large decorative illustrations.
 - Use success styling without excessive celebration animations.
 
 ---
+
+### 19.5 Dual-theme state and footer contracts
+
+Skeletons use skeleton-base/highlight; spinners use spinner. Preserve dimensions and
+reduced motion. Empty panels use default surface, muted/primary icon, primary heading
+and secondary description. Errors/success use their truthful semantic state palettes.
+The footer uses recessed surface, primary headings, secondary links, link-hover,
+muted supporting text and divider; its official logo uses a full-width Light masthead.
 
 ## 20. Responsive Design
 
@@ -1587,6 +1826,28 @@ Use automated accessibility checks where available, supplemented by manual keybo
 
 ---
 
+### 21.6 Appearance and star accessibility
+
+Maintain 44 px minimum touch targets, visible keyboard focus, fieldset/legend grouping,
+individual star labels and status/error announcements in both appearances. Rating inputs
+use outlined versus filled stars, a selected marker and text feedback, not color alone.
+Read-only star groups have an accessible numeric description; decorative glyphs are hidden
+from assistive technology. Disabled stars retain their selected state with muted treatment.
+Theme changes require no page reload or decorative transition. The document sets `color-scheme`
+so native selects and date controls follow the resolved appearance.
+
+Acceptance must include keyboard, touch, contrast, logo legibility, hydration and first-paint
+checks at 1920, 1440, 1024, 768 and 390 px. Source/markup tests do not replace these browser checks. The 2026-12-26 route matrix explicitly marks all unavailable browser coverage.
+
+### 21.7 Dual-theme acceptance
+
+Verify normal text 4.5:1, qualifying large text 3:1 and essential boundaries/graphical
+indicators 3:1 across default, hover, pressed, selected, focused and disabled states
+where applicable. Report prescribed noncompliant pairs and ratios; use a defined
+compliant token rather than inventing colors. Never infer accessibility from brightness.
+Validate keyboard, status labels, dialogs, stars, 44 px targets and non-color cues.
+Required widths are 1920, 1440, 1280, 1024, 768, 390 and 360 px.
+
 ## 22. Data Visualization and Analytics Pages
 
 CONFLUMIX includes a shared Data Science and analytics layer.
@@ -1624,6 +1885,66 @@ Use this order where applicable:
 - Ensure the chart remains understandable without relying exclusively on color.
 
 ---
+
+### 22.4 Official dual-theme charts and FORGE ratings
+
+Preserve all genuine data, Python/Pandas/NumPy/FastAPI integration, category/series mapping, formulas and empty/error distinctions. Colors change appearance only.
+
+**Charts**
+
+| Actual CSS token | Light | Dark |
+|---|---|---|
+| `--chart-1` | `#0B5D63` | `#59C3C5` |
+| `--chart-2` | `#FF6B2C` | `#FF8956` |
+| `--chart-3` | `#14201F` | `#D9E6E5` |
+| `--chart-4` | `#6C9A9C` | `#82AEB0` |
+| `--chart-5` | `#C9A227` | `#EBCB65` |
+| `--chart-6` | `#8A9698` | `#A0B0B3` |
+| `--chart-bg` | `#FFFFFF` | `#152224` |
+| `--chart-plot` | `#FFFFFF` | `#152224` |
+| `--chart-axis-text` | `#526365` | `#B5C7C8` |
+| `--chart-axis-line` | `#8DA6A8` | `#658487` |
+| `--chart-grid` | `#DDE4E5` | `#304649` |
+| `--chart-legend` | `#526365` | `#B5C7C8` |
+| `--chart-tooltip-bg` | `#FFFFFF` | `#213336` |
+| `--chart-tooltip-border` | `#C9D4D5` | `#486063` |
+| `--chart-tooltip-text` | `#14201F` | `#F0F5F4` |
+| `--chart-crosshair` | `#8DA6A8` | `#658487` |
+| `--chart-reference` | `#718083` | `#91A7A9` |
+
+**Heatmap**
+
+| Actual CSS token | Light | Dark |
+|---|---|---|
+| `--heat-1` | `#F0F7F7` | `#173D40` |
+| `--heat-2` | `#C5E3E3` | `#23565A` |
+| `--heat-3` | `#82BDBF` | `#327A7E` |
+| `--heat-4` | `#39898D` | `#49A5A8` |
+| `--heat-5` | `#0B5D63` | `#79D5D6` |
+
+**Ratings**
+
+| Actual CSS token | Light | Dark |
+|---|---|---|
+| `--rating-filled` | `#A67C16` | `#EBCB65` |
+| `--rating-empty` | `#718083` | `#91A7A9` |
+| `--rating-hover` | `#8A6510` | `#F4D984` |
+| `--rating-selected` | `#A67C16` | `#EBCB65` |
+| `--rating-disabled` | `#929B9D` | `#718789` |
+| `--rating-value` | `#14201F` | `#F0F5F4` |
+| `--rating-count` | `#526365` | `#B5C7C8` |
+
+Apply chart tokens and the contrast mappings in §25.1 to bars, lines, areas, pies/donuts, histograms, scatter,
+boxplots, heatmaps, axes, grids, legends, crosshairs, references and tooltips.
+Heat intensity progresses from heat-1 through heat-5; missing values use the neutral
+missing-data surface, remain labeled and never masquerade as zero. Category mappings
+and analytical status meaning remain stable between themes.
+
+FORGE stars use filled/empty/hover/selected/disabled/value/count tokens. Gold is a
+rating/visualization color, not a new brand primary. Preserve five keyboard/touch
+radio targets, hover preview, focus, descriptions, role-separated genuine averages,
+fractional fill, review counts and empty stars/“No reviews yet”. Review eligibility,
+numeric storage and duplicate guards remain unchanged.
 
 ## 23. Content and Microcopy
 
@@ -1745,76 +2066,62 @@ The names may be adapted to the existing codebase, but the visual rules must rem
 
 ---
 
+### 24.5 Single token and resolution architecture
+
+`app/theme-tokens.css` contains immutable brand variables plus the exact Light/Dark
+semantic dictionary in §2.6/§22.4. `appearance.css` contains shared component contracts;
+component CSS references those semantic variables. Tailwind 4 maps to the same CSS
+variables via `@theme inline`; it must not duplicate color literals. Legacy names
+are aliases, not extra palettes. The existing root provider, enum allowlist,
+server resolution and pre-paint script remain the single preference implementation.
+See §33 for deterministic storage/auth/multiple-tab behavior and approval boundaries.
+
 ## 25. Suggested Tailwind/CSS Usage
 
-If the project uses Tailwind CSS, integrate the palette with the existing configuration. Use CSS custom properties where they fit the project's architecture.
-
-Example:
+Tailwind 4 is already configured through `@tailwindcss/postcss` and the CSS import.
+`theme-tokens.css` maps utilities with `@theme inline` to the same semantic variables;
+there is no separate JS/Tailwind color palette or framework migration.
 
 ```css
-:root {
-  --color-brand-primary: #0B5D63;
-  --color-brand-primary-hover: #08484D;
-  --color-brand-accent: #FF6B2C;
-  --color-brand-accent-hover: #E85B20;
-
-  --color-background: #F3F6F6;
-  --color-surface: #FFFFFF;
-  --color-border: #DDE4E5;
-
-  --color-text-primary: #14201F;
-  --color-text-secondary: #526365;
-  --color-text-muted: #718083;
-
-  --radius-control: 10px;
-  --radius-card: 14px;
-
-  --transition-fast: 150ms;
-  --transition-standard: 200ms;
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-primary: var(--primary);
+  --color-on-primary: var(--primary-fg);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--accent-fg);
+  --color-foreground: var(--text);
+  --color-secondary: var(--text-secondary);
+  --color-border: var(--border);
 }
 ```
 
-Example button styling:
+Authored components use the existing CSS architecture and semantic tokens. Keep
+Neue Montreal, spacing, radii, motion, density and responsive rules in their existing
+owners. Components must not add literal Light/Dark values, duplicate the dictionary,
+or use route-specific Dark patches. Use `primary-fg` for primary fills, `accent-fg`
+for accent fills, and the measured pressed-state correction described below.
 
-```css
-.button-primary {
-  background-color: var(--color-brand-primary);
-  color: #FFFFFF;
-  border: 1px solid var(--color-brand-primary);
-  border-radius: var(--radius-control);
-  transition:
-    background-color var(--transition-fast) ease,
-    border-color var(--transition-fast) ease,
-    box-shadow var(--transition-fast) ease;
-}
+### 25.1 Measured accessibility mappings
 
-.button-primary:hover:not(:disabled) {
-  background-color: #08484D;
-  border-color: #08484D;
-}
+Prescribed tokens remain exact. Actual noncompliant uses map to an existing compliant
+token through a component alias; no unrelated colors or palette changes are allowed.
 
-.button-primary:active:not(:disabled) {
-  background-color: #063A3E;
-}
+| Prescribed Light pairing | Measured ratio | Required | Implemented use |
+|---|---:|---:|---|
+| Muted `#718083` / white | 4.104:1 | 4.5:1 normal text | `--metadata-text` → `--text-secondary` |
+| Placeholder `#718083` / white input | 4.104:1 | 4.5:1 normal text | `--control-placeholder` → `--text-secondary` |
+| Interactive border `#8DA6A8` / white input | 2.576:1 | 3:1 essential boundary | `--control-border` → `--primary` |
+| Accent foreground `#14201F` / pressed `#CC4D19` | 3.696:1 | 4.5:1 normal text | `--accent-pressed-fg` → `--text-on-dark` |
+| Orange chart `#FF6B2C` / white plot | 2.841:1 | 3:1 meaningful stroke | `--chart-line-2` → `--text-accent` |
+| Gold chart `#C9A227` / white plot | 2.419:1 | 3:1 meaningful stroke | `--chart-line-5` → `--rating-filled` |
 
-.button-primary:focus-visible {
-  outline: 3px solid #9AD1D3;
-  outline-offset: 2px;
-}
-
-.button-primary:disabled {
-  background-color: #E6EAEB;
-  border-color: #E6EAEB;
-  color: #929B9D;
-  cursor: not-allowed;
-}
-```
-
-This is a reference example. Adapt selectors and component conventions to the repository rather than introducing a parallel styling architecture.
-
-> **Tailwind mapping note:** Expose the palette through `tailwind.config` `theme.extend.colors` using semantic names (`brand.primary`, `brand.accent`, `surface`, `border`, `text`, `success`, `warning`, `error`, `info`) or via CSS variables referenced by Tailwind. Configure `fontFamily.sans` to the Neue Montreal stack from §4, and `boxShadow`/`borderRadius` extensions to match the tokens in §6. Do not define colors in both a Tailwind theme and a separate parallel CSS system; choose one canonical source.
-
----
+Dark component aliases return to the specified Dark muted/placeholder/interactive
+border/accent/series values. Other chart stroke aliases reference their matching
+series directly. Filled marks retain exact series colors and receive a compliant
+outline. Heatmap labels use a neutral semantic backing to remain readable on every
+intensity without changing values or adding a new color scale. These source checks
+do not replace computed-style/browser accessibility acceptance.
 
 ## 26. Performance and Visual Stability
 
@@ -1867,6 +2174,13 @@ The following are prohibited unless a specific, justified requirement is approve
 
 ---
 
+### 27.1 Dual-theme prohibited patterns
+
+No arbitrary slate/purple/black palettes, universal white text, accidental white
+cards/dropdowns, site inversion/media filters, recolored logo, neon/glow/glass,
+new layouts, four marketplace themes, duplicate providers/dictionaries, route-specific
+color patches, business-rule changes, fabricated data or unauthorized migrations.
+
 ## 28. Page-Level Design Checklist
 
 Before considering any page visually complete, verify the following.
@@ -1903,6 +2217,14 @@ Before considering any page visually complete, verify the following.
 - [ ] Reduced motion is supported.
 - [ ] Color is not the only indicator of state.
 
+### Dual-theme review
+- [ ] Immutable brand values match §2.1 in both themes.
+- [ ] Complete semantic palette matches §2.6 and §22.4.
+- [ ] Official logos use an unmodified asset on intentional Light mastheads.
+- [ ] All routes/components have a coverage matrix, with untested states explicit.
+- [ ] Charts, stars, forms, overlays and all seven widths have direct visual evidence.
+- [ ] Legitimate hardcoded assets/provider/visualization exceptions are documented.
+
 ### Quality
 - [ ] No horizontal overflow at target viewport sizes.
 - [ ] No unnecessary animations.
@@ -1928,6 +2250,14 @@ Before considering any page visually complete, verify the following.
 10. Practical CSS examples are included.
 11. No major section contains only vague generalities.
 12. The file has been reviewed for contradictory color values, duplicate rules, and missing interaction states.
+13. Light, Dark and System Default have passed visual/keyboard/contrast and first-paint/hydration checks at all required widths.
+14. Guest storage and account-isolated authenticated persistence have been verified, including logout/login and cross-device restore; the appearance migration has explicit lead approval before application.
+15. FORGE stars, fractional and empty states, review totals/distributions and role separation have passed real API acceptance, including invalid/unauthorized/duplicate rejection.
+
+16. A route/component matrix records Light, Dark, System, desktop/mobile, states, accessibility, functional regression and remaining issues for every applicable route.
+17. Representative before/after screenshots and direct inspection exist at all seven widths; brand/semantic separation, chart mappings and mastheads are reconciled with actual code.
+
+Items 13–17 are acceptance gates, not claims of completed testing. See the dated verification report for executed checks and environment blockers.
 
 ---
 
@@ -1937,10 +2267,10 @@ This section records findings from inspecting the CONFLUMIX repository and recon
 
 ### 30.1 Current frontend state
 
-- `apps/web/` is **not yet scaffolded** (contains only `.gitkeep`).
-- No `package.json`, `tailwind.config`, or `tsconfig.json` exists in the repository yet.
+- `apps/web/` implements the Next.js App Router frontend, React components and the shared appearance provider.
+- Existing `package.json`, TypeScript configuration and Tailwind 4 CSS imports are preserved; no new styling dependency was installed.
 - The documented, agreed stack is **Next.js, React, TypeScript, Tailwind CSS**, deployed to **Vercel** (`README.md`, `docs/structure.md`).
-- **Recommendation:** when the frontend is initialized, apply this brief's tokens at that point. This document does not scaffold the app or install dependencies.
+- The implemented root provider and shared CSS variables extend the existing application. This enhancement adds no dependency or alternative styling framework.
 
 ### 30.2 Brand assets in the repository root
 
@@ -1955,7 +2285,7 @@ The following real logo/icon assets exist at the repository root and should be t
 | `CONFLUMIX_iden.png` | Identity / wordmark lockup |
 | `CONFLUMIX_fav.png` | Favicon source (interlocking symbol) |
 
-- **Recommendation:** when `apps/web/` is scaffolded, relocate the production assets into the framework's static directory (e.g., `apps/web/public/`) and reference them from there. Do not reference repository-root image paths from application code.
+- Production assets are served from `apps/web/public/`; the official navigation image remains `/CONFLUMIX_nav.png`. Do not reference repository-root image paths from application code.
 - Prefer the navbar lockup (`CONFLUMIX_nav.png`) for the navbar and the icon/favicon source (`CONFLUMIX_fav.png` / `CONFLUMIX - icon.jpeg`) for the favicon and compact marks.
 - Convert JPEG brand assets to PNG/SVG where an approved vector or lossless source becomes available; JPEG compression is not ideal for logos.
 - **Do not** redraw or approximate the mark.
@@ -1967,10 +2297,10 @@ The following real logo/icon assets exist at the repository root and should be t
 - **Resolution adopted here:** use the PRD's official name in headings and documentation; “Tasks” is acceptable only as a short navigational label.
 - This is a **documentation/naming conflict, not a functional conflict.** It requires no code change.
 
-### 30.4 No existing components to preserve yet
+### 30.4 Existing components and marketplace preservation
 
-- Because no UI code exists, there are **no existing navbar, button, form, card, or token implementations** to reconcile or migrate.
-- Therefore no conflicts between an existing implementation and this specification were found. Section 30.3 is the only documented discrepancy (naming only).
+- Existing shared shell, typography, forms, marketplace cards, HAVEN Studio sidebar and seller/FORGE layouts are preservation requirements. Shared appearance extends existing tokens and authored CSS.
+- Light declaration equivalence is covered by automated tests; browser comparison and authenticated acceptance must still be recorded separately.
 
 ### 30.5 Remaining decisions that genuinely require clarification
 
@@ -2000,6 +2330,41 @@ The following real logo/icon assets exist at the repository root and should be t
 - Category custom-attribute controls use visible labels, inline errors, explicit edit/remove actions, and confirmation before safe removal. Existing-listing references block removal rather than deleting historical values.
 
 ---
+
+## 33. Appearance and Theme Management
+
+The stored preference is `light`, `dark` or `system`; resolved appearance is only
+`light`/`dark`. New accounts/guests start Light. Explicit choices override the OS.
+System Default uses standard browser `matchMedia("(prefers-color-scheme: dark)")`,
+and a change listener updates only while System is selected. No Chrome-profile API
+or theme-change layout animation is used. The existing provider/server bootstrap
+avoids unnecessary framework replacement and pre-paint mismatch in normal operation.
+
+Account Settings uses three native radio preview cards: default surface/border,
+hover surface/interactive border, selected surface/selected border/primary-soft text,
+and a visible radio/focus ring. Previews portray the actual masthead, search,
+marketplace navigation and listing cards. Light and Dark previews remain fixed to
+their own appearance; System depicts both. Account Settings is the only place to change and save appearance; the footer has no theme selector.
+
+Guest enum storage remains a first-party one-year SameSite=Lax cookie, Secure on
+HTTPS, read before server render. Login restores the account's authorized preference
+(default Light), logout restores the independent browser guest preference, and
+account changes discard stale requests. Account preference never overwrites guest
+storage. Shared tabs invalidate through a same-origin BroadcastChannel and re-read
+the appropriate account/cookie on focus; no credentials or IDs are broadcast.
+
+The existing account appearance GET/PUT extension remains private and actor-scoped. TROVE analytics now supplies the exact existing histogram bins/category rows for semantic SVG rendering; no recalculation of metrics or image inversion is introduced. Older deployed analytics retains its Light PNG fallback and gives an explicit Dark chart-data-unavailable state until upgraded.
+The proposed `app.user_setting.theme_preference` column is **unapplied** pending
+explicit lead approval. Before application the safe GET returns Light, while saving
+returns an explicit unavailable error and rolls back the preview. No database migration
+is authorized by this visual revision. Cross-device persistence requires approved
+schema/API deployment; offline server fallback to Light is documented, not guaranteed
+saved-account first paint. Browser hydration/persistence acceptance must be tested.
+
+Coverage spans the existing shared platform, all four marketplaces, seller centers,
+FORGE studios, HAVEN Studio/sidebar, cart/transactions, admin boundaries, media
+placeholders, dialogs/portals, filters/locations/specifications, states and analytics.
+Do not activate deferred marketplace operations or alter layouts to change appearance.
 
 *End of CONFLUMIX UI/UX Design System Brief.*
 # Shop Sections UX

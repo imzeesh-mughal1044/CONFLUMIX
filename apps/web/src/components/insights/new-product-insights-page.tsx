@@ -1,4 +1,5 @@
 "use client";
+import {heatmapBackground} from "@/lib/chart-theme";
 import {useLocationId} from "@/services/geographic-navigation";
 import {ThemeSelect} from "@/components/system/theme-select";
 
@@ -110,19 +111,19 @@ function WeeklyLine({ rows, empty }: { rows: { week: string; orderCount: number 
   const points = rows.map((row, index) => `${40 + index * 520 / Math.max(1, rows.length - 1)},${150 - row.orderCount * 110 / max}`).join(" ");
   return <section className="insights-panel"><h2>Weekly order activity</h2><p>Unique orders by placement week in Pakistan time. Vertical axis: orders; horizontal axis: week.</p>
     <div className="insights-line-frame" role="img" aria-label={rows.length ? `Weekly order activity: ${rows.map(row => `${row.week}: ${row.orderCount}`).join(", ")}` : "Empty weekly order chart, orders by week"}>
-      <svg viewBox="0 0 600 190" preserveAspectRatio="none" aria-hidden="true"><path d="M40 25 V150 H575" fill="none" stroke="#8ea9aa" strokeWidth="2"/><path d="M40 95 H575 M40 40 H575" fill="none" stroke="#e0e9e9" strokeWidth="1"/>
-        {rows.length > 1 && <polyline points={points} fill="none" stroke="#0b5d63" strokeWidth="3" strokeLinejoin="round"/>}
-        {rows.map((row, index) => <circle key={row.week} cx={40 + index * 520 / Math.max(1, rows.length - 1)} cy={150 - row.orderCount * 110 / max} r="5" fill="#ff6b2c"><title>{row.week}: {row.orderCount} orders</title></circle>)}
-        <text x="8" y="42" fontSize="11" fill="#526365">{max}</text><text x="20" y="154" fontSize="11" fill="#526365">0</text></svg>
+      <svg viewBox="0 0 600 190" preserveAspectRatio="none" aria-hidden="true"><path d="M40 25 V150 H575" fill="none" stroke="var(--chart-line-6)" strokeWidth="2"/><path d="M40 95 H575 M40 40 H575" fill="none" stroke="var(--chart-line-6)" strokeWidth="1"/>
+        {rows.length > 1 && <polyline points={points} fill="none" stroke="var(--chart-line-1)" strokeWidth="3" strokeLinejoin="round"/>}
+        {rows.map((row, index) => <circle key={row.week} cx={40 + index * 520 / Math.max(1, rows.length - 1)} cy={150 - row.orderCount * 110 / max} r="5" fill="var(--chart-2)"><title>{row.week}: {row.orderCount} orders</title></circle>)}
+        <text x="8" y="42" fontSize="11" fill="var(--chart-3)">{max}</text><text x="20" y="154" fontSize="11" fill="var(--chart-3)">0</text></svg>
       {!rows.length && <span>{empty}</span>}</div><div className="insights-line-labels"><span>{rows.at(0)?.week ?? "Week"}</span><span>{rows.at(-1)?.week ?? "Week"}</span></div></section>;
 }
 
 function OrderStatusRing({ rows, empty }: { rows: { status: string; count: number }[]; empty: string }) {
-  const colors = ["#0b5d63", "#ff6b2c", "#68a7a2", "#a4c6c3", "#d39b72", "#8a9b9d", "#c2d6d6", "#835d68", "#9b8065"];
+  const colors = ["var(--chart-1)", "var(--chart-2)", "var(--chart-6)", "var(--chart-6)", "var(--chart-6)", "var(--chart-6)", "var(--chart-6)", "var(--chart-6)", "var(--chart-6)"];
   const total = rows.reduce((sum, row) => sum + row.count, 0);
   let offset = 0;
   const stops = rows.map((row, index) => { const start = offset; offset += row.count / total * 100; return `${colors[index % colors.length]} ${start}% ${offset}%`; });
-  return <section className="insights-panel"><h2>Order status distribution</h2><p>Distinct orders by current lifecycle status.</p><div className="insights-ring-layout"><div className="insights-ring" style={{ background: total ? `conic-gradient(${stops.join(",")})` : "#e6eeee" }} role="img" aria-label={total ? rows.map(row => `${row.status}: ${row.count}`).join(", ") : empty}><span>{total ? total : "—"}<small>orders</small></span></div><ul className="insights-ring-legend">{rows.length ? rows.map((row, index) => <li key={row.status}><i style={{ background: colors[index % colors.length] }} />{row.status.replaceAll("_", " ")} <strong>{row.count}</strong></li>) : <li>{empty}</li>}</ul></div></section>;
+  return <section className="insights-panel"><h2>Order status distribution</h2><p>Distinct orders by current lifecycle status.</p><div className="insights-ring-layout"><div className="insights-ring" style={{ background: total ? `conic-gradient(${stops.join(",")})` : "var(--chart-6)" }} role="img" aria-label={total ? rows.map(row => `${row.status}: ${row.count}`).join(", ") : empty}><span>{total ? total : "—"}<small>orders</small></span></div><ul className="insights-ring-legend">{rows.length ? rows.map((row, index) => <li key={row.status}><i style={{ background: colors[index % colors.length] }} />{row.status.replaceAll("_", " ")} <strong>{row.count}</strong></li>) : <li>{empty}</li>}</ul></div></section>;
 }
 
 function ReturnHeatmap({ rows, empty }: { rows: { category: string; reason: string; count: number }[]; empty: string }) {
@@ -130,5 +131,5 @@ function ReturnHeatmap({ rows, empty }: { rows: { category: string; reason: stri
   const reasons = [...new Set(rows.map(row => row.reason))];
   const max = Math.max(1, ...rows.map(row => row.count));
   return <section className="insights-panel"><h2>Return category × reason</h2><p>Request counts by category and reported reason. Color intensity represents frequency, not return severity.</p>
-    {rows.length ? <div className="insights-heatmap-scroll"><table className="insights-heatmap"><caption>Return requests by category and reason</caption><thead><tr><th scope="col">Category</th>{reasons.map(reason => <th key={reason} scope="col">{reason.replaceAll("_", " ")}</th>)}</tr></thead><tbody>{categories.map(category => <tr key={category}><th scope="row">{category}</th>{reasons.map(reason => { const count = rows.find(row => row.category === category && row.reason === reason)?.count ?? 0; return <td key={reason} style={{ background: count ? `rgba(11,93,99,${.12 + .7 * count / max})` : "#f4f8f8", color: count / max > .65 ? "#fff" : "#14201f" }} title={`${category}, ${reason.replaceAll("_", " ")}: ${count}`}>{count}</td>; })}</tr>)}</tbody></table></div> : <div className="insights-heatmap-empty" role="img" aria-label="Empty category by return reason heatmap">Category × return reason grid · {empty}</div>}</section>;
+    {rows.length ? <div className="insights-heatmap-scroll"><table className="insights-heatmap"><caption>Return requests by category and reason</caption><thead><tr><th scope="col">Category</th>{reasons.map(reason => <th key={reason} scope="col">{reason.replaceAll("_", " ")}</th>)}</tr></thead><tbody>{categories.map(category => <tr key={category}><th scope="row">{category}</th>{reasons.map(reason => { const count = rows.find(row => row.category === category && row.reason === reason)?.count ?? 0; return <td key={reason} style={{ background: heatmapBackground(count,max) }} title={`${category}, ${reason.replaceAll("_", " ")}: ${count}`}><mark className="heatmap-value">{count}</mark></td>; })}</tr>)}</tbody></table></div> : <div className="insights-heatmap-empty" role="img" aria-label="Empty category by return reason heatmap">Category × return reason grid · {empty}</div>}</section>;
 }

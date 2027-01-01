@@ -1,4 +1,5 @@
 "use client";
+import {heatmapBackground} from "@/lib/chart-theme";
 import {ThemeSelect} from "@/components/system/theme-select";
 
 import Link from "next/link";
@@ -74,5 +75,5 @@ function Empty({message}:{message:string}) { return <div className="reuse-advanc
 function DurationBox({row}:{row:{condition:string;count:number;min:number;q1:number;median:number;q3:number;max:number}}) {
   const span = Math.max(1,row.max-row.min);
   const position = (value:number) => 12+(value-row.min)/span*76;
-  return <div className="reuse-advanced__box"><strong>{row.condition} · n={row.count}</strong><svg viewBox="0 0 100 44" role="img" aria-label={`${row.condition}: minimum ${row.min}, first quartile ${row.q1}, median ${row.median}, third quartile ${row.q3}, maximum ${row.max} days`}><line x1="12" x2="88" y1="20" y2="20" stroke="#526365" strokeWidth="1"/><line x1="12" x2="12" y1="15" y2="25" stroke="#526365" strokeWidth="1"/><line x1="88" x2="88" y1="15" y2="25" stroke="#526365" strokeWidth="1"/><rect x={position(row.q1)} y="12" width={Math.max(1,position(row.q3)-position(row.q1))} height="16" fill="#e2f0f0" stroke="#0b5d63"/><line x1={position(row.median)} x2={position(row.median)} y1="12" y2="28" stroke="#0b5d63" strokeWidth="2"/><text x="12" y="41" fontSize="5">{row.min}d</text><text x="88" y="41" textAnchor="end" fontSize="5">{row.max}d</text></svg></div>;
+  return <div className="reuse-advanced__box"><strong>{row.condition} · n={row.count}</strong><svg viewBox="0 0 100 44" role="img" aria-label={`${row.condition}: minimum ${row.min}, first quartile ${row.q1}, median ${row.median}, third quartile ${row.q3}, maximum ${row.max} days`}><line x1="12" x2="88" y1="20" y2="20" stroke="var(--chart-line-3)" strokeWidth="1"/><line x1="12" x2="12" y1="15" y2="25" stroke="var(--chart-line-3)" strokeWidth="1"/><line x1="88" x2="88" y1="15" y2="25" stroke="var(--chart-line-3)" strokeWidth="1"/><rect x={position(row.q1)} y="12" width={Math.max(1,position(row.q3)-position(row.q1))} height="16" fill="var(--primary-soft-bg)" stroke="var(--chart-line-1)"/><line x1={position(row.median)} x2={position(row.median)} y1="12" y2="28" stroke="var(--chart-line-1)" strokeWidth="2"/><text x="12" y="41" fontSize="5">{row.min}d</text><text x="88" y="41" textAnchor="end" fontSize="5">{row.max}d</text></svg></div>;
 }
