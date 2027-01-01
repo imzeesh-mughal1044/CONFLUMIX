@@ -139,7 +139,6 @@ builder.Services.AddSingleton(provider =>
     new ProfileStore(provider.GetRequiredService<ConflumixDatabase>().DataSource));
 
 var app = builder.Build();
-app.Logger.LogInformation("Scanner startup enabled {ScannerEnabled}.", builder.Configuration.GetValue<bool>("MalwareScan:Enabled"));
 app.Logger.LogInformation("HAVEN worker registration count {Count}; process {ProcessId}.",app.Services.GetServices<IHostedService>().Count(service=>service is HavenMatchingWorker),Environment.ProcessId);
 app.UseApiRequestProtection();
 if (allowedOrigins.Length == 0)

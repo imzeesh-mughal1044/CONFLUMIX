@@ -2137,8 +2137,3 @@ CONFIGURATION_09_RESOURCE_CAPACITY.md and CONFIGURATION_09_MALWARE_SCANNING.md
 under docs/security. No status promotion:96 totals23/71/2;247 totals5/2/174/35/31.
 Full requirement bodies preserved. No evaluator/freshness changes or additional
 refresh; backup/global security activations remain deferred. Stop at09.
-
-
-### Configuration10 — 31 December 2026
-
-Application/framework console output now uses a bounded metadata boundary; persistent audit integrity and provider-wide Auth/Storage log coverage remain separate, incomplete controls. No external telemetry or destructive retention was activated. [Operational contracts and limitations](security/MONITORING_BACKUP_AND_RETENTION.md#configuration10--31-december-2026).

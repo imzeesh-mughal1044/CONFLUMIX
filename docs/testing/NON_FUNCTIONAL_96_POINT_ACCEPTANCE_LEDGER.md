@@ -6819,8 +6819,3 @@ CONFIGURATION_09_RESOURCE_CAPACITY.md and CONFIGURATION_09_MALWARE_SCANNING.md
 under docs/security. No status promotion:96 totals23/71/2;247 totals5/2/174/35/31.
 Full requirement bodies preserved. No evaluator/freshness changes or additional
 refresh; backup/global security activations remain deferred. Stop at09.
-
-
-### Configuration10 evidence — 31 December 2026
-
-Points73/74/75/77 retain their original bodies and classifications. Added a sanitized framework/application console boundary, request correlation, bounded local alert thresholds/cooldown/recovery, and read-only grouped retention previews. Provider-wide audit/central delivery, retention activation and operational backup remain incomplete. See docs/security/MONITORING_BACKUP_AND_RETENTION.md#configuration10--31-december-2026; isolated tests and restricted aggregate observations are not whole-platform acceptance.

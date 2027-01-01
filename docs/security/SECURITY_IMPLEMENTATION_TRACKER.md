@@ -759,8 +759,3 @@ Resolved 27 conflicted files / 51 hunks against both branches and ancestor; pres
 ### 2026-12-31 — Configuration09 CI audit follow-up
 
 Read-only inspection of Actions run53004730518 confirmed passing builds/tests followed by js-yaml4.3.2 and Pillow13.0.0 audit failures. A compatible js-yaml4.3.3 lockfile patch passes the existing high-severity gate. Pillow13.1.0 is named by the maintainer advisory but is not currently installable from PyPI; requirements and audit gates remain unchanged. No 96/247 classification promotion, Git writes, database changes or Configuration10 work. See [CI investigation](../testing/CONFIGURATION_09_CI_FAILURE_RESOLUTION.md).
-
-
-### Configuration10 — 31 December 2026
-
-Configuration10 adds local privacy/correlation, alert-state and retention-preview evidence. Original96 points73/74/75/77 and applicable247 controls retain their classifications; central delivery, provider coverage and approved recovery/retention remain gated. [Operational contracts and limitations](MONITORING_BACKUP_AND_RETENTION.md#configuration10--31-december-2026).
