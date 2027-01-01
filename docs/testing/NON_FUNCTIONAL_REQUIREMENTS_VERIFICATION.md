@@ -1,5 +1,7 @@
 # Non-functional continuation handover - 30 December 2026
 
+> **Current1January2027:** See the Configuration12 section below. Local accepted96totals23/71/2and247totals6/1/174/35/31remain; live main has documented reconciliation regressions. Academic demonstration conditional; production NOT READY. Earlier dated counts are historical.
+
 ## A. Completed implementation
 
 The requested continuation produced verified local source improvements and exact operator procedures. **The full96-point assignment and247-control security blueprint remain incomplete.** Ledger A moved19 ->23complete,75 ->71partial, with2blocked unchanged. Ledger B remains5verified,2implemented/unverified,174partial,35blocked,31justified N/A. Every original requirement body/title is preserved and structurally reconciled; these are separate denominators.
